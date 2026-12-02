@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "jira": "S15P31E109-105",
+  "frozen_utc": "2026-10-20T06:16:05.805528+00:00",
+  "status": "frozen_before_cross_benchmark_measurement",
+  "pinned_baseline_commit": "8f56c35ac5c3144a8aba0f30c47fa789c78356b0",
+  "local_git_head": "ee3956e3322f7d34a3621e9bcb8320395d5c359d",
+  "artifact_state": "local uncommitted; identified by SHA256, no Git writes",
+  "cohort_path": "contract/cohort.json",
+  "cohort_sha256": "b49790280f4fd94d48171542b0c41d4281e70079a0ebaf5d420773d1db3ec02d",
+  "input_audit_path": "contract/input_audit.json",
+  "input_audit_sha256": "9922775c64b7b7c698e8aa1783564c3e42025dad85299b854e163d4e5b65e3f1",
+  "baseline_base": "experiments/boundary_detection/20261020_s1bench_unified",
+  "baseline_methods": [
+    "egemma_kts_1fps",
+    "clip_rbf_pelt_budget",
+    "e109_lab_tw5",
+    "frame_difference_4fps",
+    "uniform"
+  ],
+  "score_sources": [
+    {
+      "name": "mobile_fusion_tcn",
+      "family": "mobile",
+      "method": "fusion_tcn",
+      "path": "experiments/boundary_detection/20261020_S15P31E109-91_supervised_observation/runs/20261020_full41_mobile_v2/fusion_tcn_oof_scores.npz",
+      "sha256": "ac428008b72c02c5bff6ed14ac7022f613fa653c5424089e352c7bcad62e1e20",
+      "protocol_path": "experiments/boundary_detection/20261020_S15P31E109-91_supervised_observation/runs/20261020_full41_mobile_v2/protocol.json",
+      "protocol_sha256": "53b666b0dd2de190e1b42e34bfba9cc6bca7a85771b23b99c62b763b928c4332"
+    },
+    {
+      "name": "mobile_diff_tcn",
+      "family": "mobile",
+      "method": "diff_tcn",
+      "path": "experiments/boundary_detection/20261020_S15P31E109-91_supervised_observation/runs/20261020_full41_mobile_v2/diff_tcn_oof_scores.npz",
+      "sha256": "ee850554571914d3895ac4f9e1df5510190aae4daa3e1cee1452299780ed5273",
+      "protocol_path": "experiments/boundary_detection/20261020_S15P31E109-91_supervised_observation/runs/20261020_full41_mobile_v2/protocol.json",
+      "protocol_sha256": "53b666b0dd2de190e1b42e34bfba9cc6bca7a85771b23b99c62b763b928c4332"
+    },
+    {
+      "name": "mobile_vector_tcn",
+      "family": "mobile",
+      "method": "vector_tcn",
+      "path": "experiments/boundary_detection/20261020_S15P31E109-91_supervised_observation/runs/20261020_full41_mobile_v2/vector_tcn_oof_scores.npz",
+      "sha256": "6b9c765b0b23fb8fc03d5231ce83e661e3c65460c17ee08e7adee9c105b3458d",
+      "protocol_path": "experiments/boundary_detection/20261020_S15P31E109-91_supervised_observation/runs/20261020_full41_mobile_v2/protocol.json",
+      "protocol_sha256": "53b666b0dd2de190e1b42e34bfba9cc6bca7a85771b23b99c62b763b928c4332"
+    },
+    {
+      "name": "mobile_fusion_mlp",
+      "family": "mobile",
+      "method": "fusion_mlp",
+      "path": "experiments/boundary_detection/20261020_S15P31E109-91_supervised_observation/runs/20261020_full41_mobile_v2/fusion_mlp_oof_scores.npz",
+      "sha256": "c38e698fafa26aca4cc9e21cacd23db41496fc2a35952a18c17881fb43f06052",
+      "protocol_path": "experiments/boundary_detection/20261020_S15P31E109-91_supervised_observation/runs/20261020_full41_mobile_v2/protocol.json",
+      "protocol_sha256": "53b666b0dd2de190e1b42e34bfba9cc6bca7a85771b23b99c62b763b928c4332"
+    },
+    {
+      "name": "dino_fusion_tcn",
+      "family": "dino",
+      "method": "fusion_tcn",
+      "path": "experiments/boundary_detection/20261020_S15P31E109-91_supervised_observation/runs/20261020_full41_dino_v2/fusion_tcn_oof_scores.npz",
+      "sha256": "ed9f76459b69bd554b9e8d41c40d3ae134dc23dab28b273a1355e99470ebb7e2",
+      "protocol_path": "experiments/boundary_detection/20261020_S15P31E109-91_supervised_observation/runs/20261020_full41_dino_v2/protocol.json",
+      "protocol_sha256": "dfca5e1960f413edca1c7cdc6b460c321a6de4339df1303e289f069769482b80"
+    }
+  ],
+  "rates_per_minute": [
+    2,
+    4,
+    8
+  ],
+  "tolerances_s": [
+    0.5,
+    1,
+    3,
+    5
+  ],
+  "candidate_budget": "Python round(rate * pinned manifest duration_s / 60); integer; report requested and actual k",
+  "truth": "Sorted CSV tuples; every interval start except first; round 3 decimals, unique; same-label splits retained; 32 videos/419 starts",
+  "selectors": {
+    "native_observation_times": "PRIMARY: exact train_v2.order_frames(score), filter 0<times[index]<duration, preserve order, first k indices; emit sorted unique times; no NMS or label use",
+    "center_adapter": "DIAGNOSTIC: interior index1..n-2; local peaks >=left and >right sorted(-score,index), then all interiors same sort; stable dedup indices; filter0<t<duration; firstk; sorted unique times; no NMS/labels"
+  },
+  "time_grid": "Use hash-verified original feature receipts times, assert shape=score length and 0.5s positive grid; no assumed npz times field",
+  "matching": "One-to-one maximize match count then minimize sum absolute error; inclusive tolerance; all candidates count in precision denominator",
+  "metrics": [
+    "pooled_precision",
+    "pooled_recall",
+    "pooled_f1",
+    "macro_video_f1",
+    "pooled_matched_mae_s",
+    "per_video_actual_candidates"
+  ],
+  "aggregation": "micro sum TP/FP/FN across32; macro unweighted32 video F1; MAE total matched absolute error / TP; null if TP0",
+  "baseline_validation": "Recompute all 5 methods x3 budgets x4 tolerances from pinned candidates; compare pinned summary integer totals exact, rounded4 P/R/F1/macro and rounded3 MAE",
+  "interpretation": "Already exposed development data; OOF excludes test video and source_group from training and validation per receipts. Head trained for A paired observation, not boundary F1. No independent final generalization, semantic accuracy, interval IoU or latency claim.",
+  "forbidden": [
+    "retraining",
+    "downloads",
+    "API calls",
+    "new feature/model inference",
+    "final all41 trained weights on same videos",
+    "label-dependent selection",
+    "result-dependent protocol edits"
+  ],
+  "failure_policy": "Stop on input/hash/group/schema mismatch; retain failure log; new run ID for rerun; do not modify frozen contract",
+  "freeze_source_sha256": "d89b9a43dc31a8489fc78c6a41bbfb9d999b9b14eb5d0bf58a9936781f312865"
+}

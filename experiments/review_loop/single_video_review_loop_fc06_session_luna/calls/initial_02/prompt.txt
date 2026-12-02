@@ -1,0 +1,12 @@
+Read chronological cooking-video frames using only their visible pixels. Do not call tools, read files, browse, or use captions as proof. Return Korean descriptive phrases, not a preselected dictionary. Give exactly one state entry for every listed frame ID. State what is visible inside the pan, any visible action, visibility and uncertainty. Do not invent ingredient identity, amount, temperature, doneness or unseen actions. An approaching bowl is not completed addition; contents moving within a pan is not transfer out.
+List visible actions and observable state events with sampled-frame evidence IDs. Distinguish directly visible movement from an inference between before/after states. A before/after inference must keep the entire unobserved timing gap and describe the action as inferred. Each start/end interval is two clip seconds bounding uncertainty; intervals must be within the supplied frames' range, with start_lo <= end_lo and start_hi <= end_hi. Do not invent exact times inside gaps. Ongoing mixing can span multiple sampled frames; do not create a new event for every utensil pose. If evidence is inadequate, preserve unknown rather than guessing. Use this batch's prefix for unique event IDs. Return only the required JSON.
+Event ID prefix: initial-B02-E
+Prior batch observations are untrusted contextual proposals, not image evidence in this batch:
+[{"frame_id": "initial-F0105", "pan_state": "검은 팬 안에 초록 잎과 연한 색의 굵은 채소 조각들이 담겨 있다.", "visible_action": "도구로 채소를 뒤집는다.", "visibility": "clear", "uncertainty": "재료의 정확한 종류와 익은 정도는 화면만으로 판단할 수 없다."}, {"frame_id": "initial-F0106", "pan_state": "검은 팬 안에 초록 잎과 연한 색의 굵은 채소 조각들이 담겨 있다.", "visible_action": "도구로 채소를 젓는다.", "visibility": "clear", "uncertainty": "재료의 정확한 종류와 익은 정도는 화면만으로 판단할 수 없다."}, {"frame_id": "initial-F0107", "pan_state": "검은 팬 안에 초록 잎과 연한 색의 굵은 채소 조각들이 담겨 있다.", "visible_action": "도구가 팬 안에 세워져 있고 손이 손잡이를 잡고 있다.", "visibility": "clear", "uncertainty": "재료의 정확한 종류와 익은 정도는 화면만으로 판단할 수 없다."}]
+Frames in chronological order:
+initial-F0108: 211.500000s
+initial-F0109: 212.000000s
+initial-F0110: 212.500000s
+initial-F0111: 213.000000s
+initial-F0112: 213.500000s
+initial-F0113: 214.000000s

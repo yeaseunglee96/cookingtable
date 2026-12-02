@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-199",
+  "title": "현황판은 어떤 원본을 읽어 작업 상태를 보여 주나요?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-199",
+  "snapshot": {
+    "head": "6fb8d4ed3d28f5dd03a6e5895f0fd7e2eefd46c1",
+    "dirty": true,
+    "digest": "dbc99371990f1509b9b18e9209e7b6fca5d06a460185e94fa3f3de3e781b79f8",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "entry": {
+      "path": "tools/coordination_dashboard/index.html",
+      "sha256": "0792fce78af57b8d2ca24bb96a75b8ace5f96038584845099685bf29f35e5f77",
+      "start_line": 4,
+      "end_line": 6
+    },
+    "source": {
+      "path": "tools/coordination_dashboard/sources.json",
+      "sha256": "30ee3d68b60ae163efc03cfeedaf24674883733df31ae076d97ebbe7f7c28b0f",
+      "start_line": 3,
+      "end_line": 7
+    },
+    "usage": {
+      "path": "tools/coordination_dashboard/README.md",
+      "sha256": "4b54b62c67dc65ec5b18928ea16835c8829d3f88a80cbb5f137d48b4029a9cc9",
+      "start_line": 1,
+      "end_line": 28
+    }
+  },
+  "steps": [
+    {
+      "id": "entry",
+      "title": "1. 현황판의 화면 진입점",
+      "source_ids": [
+        "entry"
+      ],
+      "explanation": "loopback 현황판은 역할 진행률과 연구/서비스 구조를 보여 줍니다. 화면의 파일 읽기와 실제 연구 실행은 다른 기능입니다.",
+      "input": "현황판 URL 열기",
+      "output": "정해진 화면 요소",
+      "reason": "상태 관측과 모델 실행을 구분합니다.",
+      "question": "이 화면을 열면 모델이 실행되나요?",
+      "answer": "아니요. 현황판은 읽기 전용입니다.",
+      "next": [
+        "source"
+      ]
+    },
+    {
+      "id": "source",
+      "title": "2. 등록한 연구 원본 범위",
+      "source_ids": [
+        "source"
+      ],
+      "explanation": "등록한 실험 루트와 active 표시는 이전 검수 자료와 현재 AI100을 분리합니다. 미등록 디렉터리를 임의로 읽지 않는 계약입니다.",
+      "input": "원본 id와 실험 경로",
+      "output": "등록된 연구 원본 목록",
+      "reason": "같은 run 이름이 다른 자료를 가리키는 혼동을 줄입니다.",
+      "question": "과거 점수와 현재 점수를 바로 비교해도 되나요?",
+      "answer": "자료와 조건이 달라 직접 비교하지 않습니다.",
+      "next": [
+        "usage"
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "3. 실행과 한계",
+      "source_ids": [
+        "usage"
+      ],
+      "explanation": "Python 로컬 서버의 실행법과 원본·최신성 한계를 읽습니다. 코드 구현과 실제 서버/DB 적용 여부를 구분합니다.",
+      "input": "로컬 상태 파일",
+      "output": "상태 관측 화면",
+      "reason": "로컬 파일 존재를 원격 공유나 운영 적용으로 바꾸지 않습니다.",
+      "question": "Jira 상태는 실시간 원격 조회인가요?",
+      "answer": "별도 도구가 저장한 마지막 조회 스냅샷입니다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-199",
+    "walkthrough_id": "S15P31E109-199",
+    "snapshot_digest": "dbc99371990f1509b9b18e9209e7b6fca5d06a460185e94fa3f3de3e781b79f8"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

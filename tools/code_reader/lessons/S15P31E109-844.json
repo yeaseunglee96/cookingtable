@@ -1,0 +1,279 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-844",
+  "title": "판독이 실패한 빈 기록이 점수와 랭킹에 잡히지 않게 한 길",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-844",
+  "issues": [
+    {
+      "key": "S15P31E109-844",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-844",
+      "relation": "implements"
+    }
+  ],
+  "snapshot": {
+    "head": "6a0839db9f5545cfb49889ca851ae8d4ad3cdfe4",
+    "dirty": false,
+    "digest": "11a8c904002b48240d93866b2d6f3e0655eb9b12ff9c6d30d42630357e8b55dd",
+    "mode": "commit-blob-hashes"
+  },
+  "sources": {
+    "send-original": {
+      "path": "apps/cooking_app/src/lib/sendOriginal.ts",
+      "sha256": "7ab11bbd6c1bd0e42eddabe4a2a9d16d0f36be6763872275e403e0998fac7764",
+      "start_line": 32,
+      "end_line": 32,
+      "commit": "bc1665e80a28ae7b6eafd62ccc59aace5ecba572"
+    },
+    "old-award": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "0193d0e6ef0eeaa652f6f73c32874f43f7450d88045db272985f97eadaecccd5",
+      "start_line": 108,
+      "end_line": 114,
+      "commit": "bc1665e80a28ae7b6eafd62ccc59aace5ecba572"
+    },
+    "put": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "a173cab8bd56b70545b368fae0b3bb2cf3f40518b0634f0466348466923ba825",
+      "start_line": 108,
+      "end_line": 112,
+      "commit": "6a0839db9f5545cfb49889ca851ae8d4ad3cdfe4"
+    },
+    "award-record": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "a173cab8bd56b70545b368fae0b3bb2cf3f40518b0634f0466348466923ba825",
+      "start_line": 117,
+      "end_line": 136,
+      "commit": "6a0839db9f5545cfb49889ca851ae8d4ad3cdfe4"
+    },
+    "post-steps": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "a173cab8bd56b70545b368fae0b3bb2cf3f40518b0634f0466348466923ba825",
+      "start_line": 182,
+      "end_line": 184,
+      "commit": "6a0839db9f5545cfb49889ca851ae8d4ad3cdfe4"
+    },
+    "me": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "a173cab8bd56b70545b368fae0b3bb2cf3f40518b0634f0466348466923ba825",
+      "start_line": 237,
+      "end_line": 239,
+      "commit": "6a0839db9f5545cfb49889ca851ae8d4ad3cdfe4"
+    },
+    "me-records": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "a173cab8bd56b70545b368fae0b3bb2cf3f40518b0634f0466348466923ba825",
+      "start_line": 242,
+      "end_line": 243,
+      "commit": "6a0839db9f5545cfb49889ca851ae8d4ad3cdfe4"
+    },
+    "ranks": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "a173cab8bd56b70545b368fae0b3bb2cf3f40518b0634f0466348466923ba825",
+      "start_line": 439,
+      "end_line": 451,
+      "commit": "6a0839db9f5545cfb49889ca851ae8d4ad3cdfe4"
+    },
+    "missions": {
+      "path": "services/app-service/src/main/java/com/robotable/app/Missions.java",
+      "sha256": "a73e471858addc6b0c1a8f3306301920381f1efaf5efdd13439daffb9f26f139",
+      "start_line": 52,
+      "end_line": 62,
+      "commit": "6a0839db9f5545cfb49889ca851ae8d4ad3cdfe4"
+    },
+    "badges": {
+      "path": "services/app-service/src/main/java/com/robotable/app/Badges.java",
+      "sha256": "3a19004be857d6110576414874afd398d04450fb8ef16a58b128b335287569cd",
+      "start_line": 46,
+      "end_line": 49,
+      "commit": "6a0839db9f5545cfb49889ca851ae8d4ad3cdfe4"
+    },
+    "app-restore": {
+      "path": "apps/cooking_app/src/lib/state.tsx",
+      "sha256": "0b3eda42d2df2834e59479072a99133de92d98fddf8efe7362040b8d55b4dea6",
+      "start_line": 331,
+      "end_line": 333,
+      "commit": "bc1665e80a28ae7b6eafd62ccc59aace5ecba572"
+    },
+    "test-ghost": {
+      "path": "services/app-service/src/test/java/com/robotable/app/RecordPointsIntegrationTest.java",
+      "sha256": "74388a9cc31670fe5671dd03897b3bda1e0915df3c635f24f35d22016b042c4b",
+      "start_line": 77,
+      "end_line": 87,
+      "commit": "6a0839db9f5545cfb49889ca851ae8d4ad3cdfe4"
+    },
+    "test-legacy": {
+      "path": "services/app-service/src/test/java/com/robotable/app/RecordPointsIntegrationTest.java",
+      "sha256": "74388a9cc31670fe5671dd03897b3bda1e0915df3c635f24f35d22016b042c4b",
+      "start_line": 110,
+      "end_line": 126,
+      "commit": "6a0839db9f5545cfb49889ca851ae8d4ad3cdfe4"
+    }
+  },
+  "steps": [
+    {
+      "id": "problem",
+      "title": "왜 빈 기록에 점수가 붙었나",
+      "source_ids": [
+        "send-original",
+        "old-award"
+      ],
+      "explanation": "앱은 판독을 시작할 때 원본을 보내면서 서버에 기록을 먼저 만듭니다(sendOriginal의 PUT /records/{id}). 고치기 전 putRecord는 기록이 만들어지는 그 순간 요리 기록 100점, 공유 표시 점수, 미션, 배지를 줬습니다. 판독이 실패하면 단계는 오지 않으니, 단계 없는 기록에 점수만 남았습니다.",
+      "input": "판독 시작 때의 PUT /records/{id}",
+      "output": "단계 0개 기록과 점수",
+      "reason": "앱은 카드를 저장할 때 +100점을 주므로 휴대폰 점수와 서버 점수가 어긋났습니다. 11-16 eval1: 앱 150점, /me 250점, 랭킹 200점.",
+      "question": "고치기 전 코드는 어디에 고정했나요?",
+      "answer": "이 MR의 기준인 master bc1665e80a에 고정했습니다.",
+      "next": [
+        "timing"
+      ]
+    },
+    {
+      "id": "timing",
+      "title": "점수는 단계가 처음 저장될 때 준다",
+      "source_ids": [
+        "put",
+        "award-record",
+        "post-steps"
+      ],
+      "explanation": "putRecord는 기록에 단계가 이미 있을 때만 awardRecord를 부릅니다. postSteps는 단계 이력을 넣은 뒤 awardRecord를 부릅니다. awardRecord는 요리 기록, 공유 표시, 그 주의 미션, 배지를 dedupe_key로 한 번씩만 줍니다. 모집 평가 기록의 evaluation-steps도 postSteps를 그대로 부르므로 같은 길입니다.",
+      "input": "PUT /records/{id}, POST /records/{id}/steps",
+      "output": "awarded 목록",
+      "reason": "앱의 syncRecord는 두 응답의 awarded를 합쳐 쓰므로(appsvc.ts), 점수가 PUT에서 POST로 옮겨 가도 앱이 받는 목록은 같습니다.",
+      "question": "같은 기록을 여러 번 보내면요?",
+      "answer": "dedupe_key 때문에 처음 한 번만 들어갑니다. 시험 pointsComeOnceWithTheFirstSteps가 다시 보낸 PUT과 두 번째 단계 저장에서 새 점수가 없음을 확인합니다.",
+      "next": [
+        "sums"
+      ]
+    },
+    {
+      "id": "sums",
+      "title": "이미 붙은 빈 기록 점수는 합계에서 뺀다",
+      "source_ids": [
+        "me",
+        "me-records",
+        "ranks"
+      ],
+      "explanation": "/me 점수 합계와 주간 랭킹 점수는 record_id가 있는 점수 중 그 기록에 단계가 없는 것을 뺍니다. 랭킹 점수는 weekly_score 뷰 대신 같은 조건(배지·주간 보상 제외)의 쿼리로 바로 셉니다. /me 기록 수와 랭킹의 기록 수·마지막 날은 단계가 있고 지우지 않은 기록만 셉니다.",
+      "input": "score_event, record, step_revision, record_tombstone",
+      "output": "/me points·records, 랭킹 score·records",
+      "reason": "운영 데이터는 지우지 않고 합계에서만 빼서, 되돌리기 쉽고 마이그레이션도 필요 없습니다(이예승의 V51과 겹치지 않음).",
+      "question": "지운 기록의 점수는요?",
+      "answer": "앱처럼 남겨 둡니다(지워도 휴대폰 점수는 줄지 않음). 기록 수에서만 빠집니다. 시험 aDeletedRecordKeepsItsPointsButLeavesTheCounts.",
+      "next": [
+        "counts"
+      ]
+    },
+    {
+      "id": "counts",
+      "title": "미션과 배지도 같은 기록만 센다",
+      "source_ids": [
+        "missions",
+        "badges"
+      ],
+      "explanation": "미션 진행과 참여자 수, 배지의 기록 수와 연속 날짜는 단계가 있고 지우지 않은 기록만 셉니다. 그래서 빈 기록이 '첫 기록' 배지나 미션을 채우지 않습니다.",
+      "input": "그 주의 기록",
+      "output": "미션 진행, 배지 판단",
+      "reason": "앱이 휴대폰에 있는 기록(지운 것 제외)으로 배지와 미션을 세는 것과 맞춥니다.",
+      "question": "미션은 언제 판단하나요?",
+      "answer": "awardRecord 안에서, 곧 단계가 처음 저장될 때 판단합니다. 그때는 이 기록도 단계가 있어 셈에 들어갑니다.",
+      "next": [
+        "app"
+      ]
+    },
+    {
+      "id": "app",
+      "title": "왜 /me까지 고쳐야 했나",
+      "source_ids": [
+        "app-restore"
+      ],
+      "explanation": "새 휴대폰에서 로그인하면 앱은 서버 기록을 되살리는데, 단계 없는 기록은 이미 건너뜁니다(state.tsx, S15P31E109-510). 그런데 점수는 서버의 /me 값을 받아 '줄지 않게' 맞춥니다. 그래서 /me에 빈 기록 점수가 남아 있으면 평가자 휴대폰에도 그 점수가 그대로 보입니다.",
+      "input": "GET /records, GET /me",
+      "output": "새 휴대폰의 기록장과 점수",
+      "reason": "앱은 바꾸지 않고 서버만 고쳐도 새 휴대폰의 점수가 맞게 됩니다.",
+      "question": "이미 높은 점수가 보이는 휴대폰은요?",
+      "answer": "앱이 점수를 줄이지 않으므로 그 휴대폰은 그대로입니다. 새로 로그인하는 휴대폰부터 맞는 점수를 받습니다.",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "시험",
+      "source_ids": [
+        "test-ghost",
+        "test-legacy"
+      ],
+      "explanation": "새 RecordPointsIntegrationTest 4개가 단계 없는 기록, 844 이전에 붙은 빈 기록 점수(운영과 같은 모양으로 score_event를 직접 넣음), 한 번만 주는 점수, 지운 기록을 확인합니다. 기존 AppApiIntegrationTest는 '단계 없이 저장한 기록도 점수를 받는다'를 전제로 시험 데이터를 만들고 있어, 앱이 실제로 보내는 대로 기록 뒤에 단계를 저장하게 바꿨습니다(saved 도우미). 지표 시험은 단계가 있는 기록 수 칸만 바뀌었습니다.",
+      "input": "./mvnw test (services/app-service)",
+      "output": "전체 통과(수치는 MR)",
+      "reason": "기대값은 그 주 미션 순번에 흔들리지 않게 응답에 실제로 붙은 점수를 더해 만듭니다.",
+      "question": "운영에서도 확인했나요?",
+      "answer": "배포 뒤 eval1의 랭킹이 200점에서 100점, /me가 250점에서 150점이 되는지 확인합니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "problem",
+      "to": "timing",
+      "kind": "reading_order",
+      "source_ids": [
+        "old-award",
+        "put"
+      ],
+      "explanation": "고치기 전과 후의 putRecord"
+    },
+    {
+      "from": "timing",
+      "to": "sums",
+      "kind": "data_flow",
+      "source_ids": [
+        "award-record",
+        "me"
+      ],
+      "explanation": "score_event가 합계로"
+    },
+    {
+      "from": "sums",
+      "to": "counts",
+      "kind": "calls",
+      "source_ids": [
+        "award-record",
+        "missions"
+      ],
+      "explanation": "awardRecord가 미션·배지를 부름"
+    },
+    {
+      "from": "counts",
+      "to": "app",
+      "kind": "http",
+      "source_ids": [
+        "me",
+        "app-restore"
+      ],
+      "explanation": "GET /me를 앱이 받음"
+    },
+    {
+      "from": "app",
+      "to": "tests",
+      "kind": "reading_order",
+      "source_ids": [
+        "app-restore",
+        "test-ghost"
+      ],
+      "explanation": "시험으로 확인한 범위"
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-844",
+    "walkthrough_id": "S15P31E109-844",
+    "snapshot_digest": "11a8c904002b48240d93866b2d6f3e0655eb9b12ff9c6d30d42630357e8b55dd"
+  },
+  "limitations": [
+    "운영 배포와 운영 확인은 아직입니다.",
+    "weekly_score 뷰는 지우지 않았습니다. 이제 이 뷰를 읽는 코드는 없습니다.",
+    "앱이 AV1처럼 서버가 받지 않는 영상을 올리기 전에 알려 주는 일은 이 MR에 없습니다."
+  ]
+}

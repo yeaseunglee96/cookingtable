@@ -1,0 +1,187 @@
+{
+ "schema_version": "1.0",
+ "id": "S15P31E109-871",
+ "title": "운영 27B에 구간 묶기를 어떻게 더 가르치고, 무엇을 넘어야 교체하나?",
+ "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-871",
+ "issues": [
+  {
+   "key": "S15P31E109-871",
+   "url": "https://ssafy.atlassian.net/browse/S15P31E109-871",
+   "relation": "implements"
+  },
+  {
+   "key": "S15P31E109-856",
+   "url": "https://ssafy.atlassian.net/browse/S15P31E109-856",
+   "relation": "relates"
+  }
+ ],
+ "snapshot": {
+  "head": "3e7b430f96d02dd70dd072d38f0ccde0e31e1303",
+  "dirty": false,
+  "digest": "3bd1e483a8382ee0030ef9c3a00348ef5e74cefd4821874efc0b933082656dca",
+  "mode": "worktree-file-hashes"
+ },
+ "sources": {
+  "text-overlap": {
+   "path": "experiments/boundary_detection/20261116_S15P31E109-871_grouping_ft/make_text_examples.py",
+   "sha256": "560a87e79ab1447d2e2c2f626f7dac0662e4e261929f21cb317e7f69df75916c",
+   "start_line": 22,
+   "end_line": 46
+  },
+  "mix": {
+   "path": "experiments/boundary_detection/20261116_S15P31E109-871_grouping_ft/pod/build_mix.py",
+   "sha256": "a4b46143c1e59f5320f3cb9793cda504a3e7812ac21e9bc7c1648950768281ad",
+   "start_line": 11,
+   "end_line": 30
+  },
+  "init-adapter": {
+   "path": "experiments/boundary_detection/20261116_S15P31E109-871_grouping_ft/pod/train_cont.py",
+   "sha256": "2405c4176ef82499deb24317ac1ccfa8c47074ff9a07246da4863b7006fc78fd",
+   "start_line": 45,
+   "end_line": 56
+  },
+  "flow": {
+   "path": "experiments/boundary_detection/20261116_S15P31E109-871_grouping_ft/pod/start.sh",
+   "sha256": "df40a78d7b0bc676dbedb5ab52d46a9a9e4a757214f05144fcb7a6616b3d8b08",
+   "start_line": 43,
+   "end_line": 73
+  },
+  "group-fixed": {
+   "path": "experiments/boundary_detection/20261116_S15P31E109-871_grouping_ft/pod/group_fixed.py",
+   "sha256": "2d24702b4ea600978160a5110b26c48b5edf919e94b960ed7373de0fcbffdd8f",
+   "start_line": 14,
+   "end_line": 30
+  },
+  "criteria": {
+   "path": "experiments/boundary_detection/20261116_S15P31E109-871_grouping_ft/score871.py",
+   "sha256": "aa244525186ec6e91a9cce82728638119585a987ebd39c94060db85802eb56ef",
+   "start_line": 104,
+   "end_line": 122
+  }
+ },
+ "steps": [
+  {
+   "id": "data",
+   "title": "1. 학습 자료: Sonnet 묶기 정답 130개와 판독 복습 130개",
+   "source_ids": [
+    "text-overlap",
+    "mix"
+   ],
+   "explanation": "make_text_examples.py는 731의 Sonnet 묶기·한국어 답 65클립을 앱과 같은 지시문(묶기 지시문에 Sonnet 판독 줄을 logText로 넣음)과 짝지어 글 예제 130개를 만든다. 평가 23편의 id·해시 앞 12자리와 겹치면 assert로 멈춘다. Pod 안 build_mix.py는 793 학습 자료 780개에서 시드 20261116으로 판독 예제 130개를 골라 섞는다.",
+   "input": "731 teacher_group 65개, 716 teacher 판독 줄, 793 ab123 examples.json",
+   "output": "/root/train/examples.json 260개",
+   "reason": "묶기를 새로 가르치되 판독을 잊지 않게 1:1로 섞는다",
+   "question": "평가 영상이 학습에 섞이지 않는다는 근거는?",
+   "answer": "make_text_examples.py 32행 assert가 클립 id와 원본 해시를 평가 23편과 대조하고, 판독 예제는 793 학습 자료(평가와 분리)에서만 고른다.",
+   "next": "train"
+  },
+  {
+   "id": "train",
+   "title": "2. 운영 LoRA에서 이어 학습",
+   "source_ids": [
+    "init-adapter"
+   ],
+   "explanation": "--init-adapter가 있으면 새 LoRA를 만들지 않고 793 어댑터 파일의 992개 텐서 이름에서 대상 496개 층을 복원해 PeftModel.from_pretrained(is_trainable=True)로 불러 이어 학습한다. 설정은 793 recovery_merge.py와 같은 r16·α32.",
+   "input": "원본 27B bf16 + 793 어댑터",
+   "output": "새 어댑터와 합친 bf16 모델",
+   "reason": "운영 모델의 판독 능력을 출발점으로 삼기 위해",
+   "question": "새 LoRA를 처음부터 만들면 무엇이 달라지나?",
+   "answer": "793이 배운 판독이 사라진 원본에서 시작하게 된다. 그래서 어댑터 파일 개수(992·496)를 assert로 확인하고 불러온다.",
+   "next": "flow"
+  },
+  {
+   "id": "flow",
+   "title": "3. Pod 흐름: 변환·평가·저장·스스로 삭제",
+   "source_ids": [
+    "flow"
+   ],
+   "explanation": "start.sh는 학습 → 793과 같은 FP8 변환 → 새 FP8을 vLLM으로 띄워 고정 판독 로그 묶기(new_fixed)와 23편 전체 흐름(new_full) → 볼륨 여유가 34GB 이상일 때만 새 FP8 저장 → 운영 FP8로 같은 고정 로그 묶기(prod_fixed) → 끝나면 스스로 삭제한다. 200분 감시가 따로 돈다.",
+   "input": "학습 결과, 고정 판독 로그 23편, 평가 사진 23편",
+   "output": "볼륨 out/new_fixed·new_full·prod_fixed, model_fp8",
+   "reason": "같은 Pod·같은 설정에서 두 모델을 비교하고 예산 상한을 지키기 위해",
+   "question": "운영 FP8을 왜 같은 Pod에서 다시 돌리나?",
+   "answer": "저장된 793 출력과 결정성이 같은지 확인하고, 묶기만의 차이를 같은 조건에서 재기 위해서다. 실패하면 저장 출력을 기준선으로 쓴다.",
+   "next": "group"
+  },
+  {
+   "id": "group",
+   "title": "4. 같은 판독 로그로 묶기만 다시",
+   "source_ids": [
+    "group-fixed"
+   ],
+   "explanation": "group_fixed.py는 운영 모델이 낸 판독 줄(readings)을 그대로 app_flow.after_read에 넣어 절반 규칙 → 묶기 → 한국어만 실행한다. temperature 0·seed 0·생각 끔은 4-7 run_pod.chat_fn 그대로다.",
+   "input": "793 run2 운영 판독 23편",
+   "output": "영상별 recipe·ko·complete",
+   "reason": "판독 차이를 빼고 묶기 능력만 비교하기 위해",
+   "question": "판독이 다른 상태에서 비교하면 어떤 문제가 있나?",
+   "answer": "856이 지적했듯 판독 변화와 묶기 변화가 섞여 원인을 나눌 수 없다.",
+   "next": "score"
+  },
+  {
+   "id": "score",
+   "title": "5. 교체 기준 판정",
+   "source_ids": [
+    "criteria"
+   ],
+   "explanation": "score871.py는 856과 같은 고정 커밋의 grouping_score 함수로 단계 안 같음(W)·경계 맞음(B)을, 793과 같은 계산으로 재료 판독을 재고 PREREG 기준 8개(G0~G3, R1~R4)를 모두 지켜야 swap=true로 낸다.",
+   "input": "out/ 폴더들",
+   "output": "score.json(criteria.swap)",
+   "reason": "결과를 본 뒤 기준을 바꾸지 않기 위해 코드로 판정",
+   "question": "G1이 왜 +5%포인트인가?",
+   "answer": "856에서 본 하락폭(−6.04%포인트)을 되돌리는 수준을 의미 있는 개선으로 학습 전에 정했다.",
+   "next": "data"
+  }
+ ],
+ "edges": [
+  {
+   "from": "data",
+   "to": "train",
+   "kind": "data_flow",
+   "source_ids": [
+    "mix",
+    "init-adapter"
+   ],
+   "explanation": "섞은 examples.json이 이어 학습의 입력이다."
+  },
+  {
+   "from": "train",
+   "to": "flow",
+   "kind": "calls",
+   "source_ids": [
+    "flow"
+   ],
+   "explanation": "start.sh가 train_cont.py를 부른다."
+  },
+  {
+   "from": "flow",
+   "to": "group",
+   "kind": "calls",
+   "source_ids": [
+    "flow",
+    "group-fixed"
+   ],
+   "explanation": "start.sh가 새 모델·운영 모델로 group_fixed.py를 부른다."
+  },
+  {
+   "from": "group",
+   "to": "score",
+   "kind": "data_flow",
+   "source_ids": [
+    "criteria"
+   ],
+   "explanation": "결과 JSON을 score871.py가 읽는다."
+  }
+ ],
+ "action": {
+  "type": "code_reading.open",
+  "method": "GET",
+  "href": "/read/S15P31E109-871",
+  "walkthrough_id": "S15P31E109-871",
+  "snapshot_digest": "3bd1e483a8382ee0030ef9c3a00348ef5e74cefd4821874efc0b933082656dca"
+ },
+ "limitations": [
+  "검증: 학습 전 기준 8개를 score871.py가 판정(swap=true). 모델 재현은 run1·run2 고정 판독 묶기 23/23 일치로 확인.",
+  "운영 교체는 하지 않았다. 운영 L40 SSH 권한 결정이 필요하다.",
+  "평가는 3초 간격·A100이며 운영 1초 간격·L40은 확인하지 않았다."
+ ]
+}

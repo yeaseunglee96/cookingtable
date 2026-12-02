@@ -1,0 +1,17 @@
+# Temporal activity-profile cache preparation
+
+Motivation from W33/W34 sampled originals:tool withdrawal before waiting/cooking,and1-5s differences between preparation,ingredient addition and later mixing remain missed. Prior threshold-based activity/flow onset-offset experiments already ran;this preparation instead retains the time order of activity around a candidate for later fixed nearest-exemplar comparison. No performance improvement is assumed.
+
+Use all32 existing SHA-verified4fps Farneback residual-flow caches and2fps classic HSV/center-motion caches. No new media decoding,flow calculation,CLIP/DINO forward,other model,training or paid API. No human boundaries,labels,source-group peers or query GT counts enter the cache transform. Full-video normalization and future frames are allowed for offline segmentation,not causal online deployment.
+
+Four nonnegative activity channels at native flow4fps times:mean of largest4/16 tile residual-speed means;mean of largest4 tile moving-area fractions;2fps center-motion linearly interpolated;2fps full HSV-difference linearly interpolated. Last2 channels add no new visual observations beyond2fps. Flow coordinates are not verified hand/pan/robot coordinates.
+
+Normalize each video/channel with scale=max(95th percentile,channel maximum/100,1e-12);clip(raw/scale,0,1). This fixed max/100 floor preserves rare bursts even when95% of frames are zero. Preserve zero channels and absolute activity levels. Record quantile,maximum,scale,floor use and cache hashes;these statistics are not fitted to GT or other videos.
+
+For each4fps time construct17 evenly spaced samples over+/-2s and+/-4s,each with4 channels,time-major flattening to68 dimensions. Clamp missing edge context to first/last activity values. Do not L2 normalize the profile:quiet and sustained motion levels must remain distinct. Future benchmark training positives/backgrounds must require full context and exclude outer validation/query-source peers. This preparation does not construct label-dependent exemplars yet.
+
+Independent verification must reconstruct all source channels,quantile normalization,time interpolation,profile vectors,shapes and hashes before use. NPZ stays ignored locally;code/protocol/receipts/failures/validation go to Git. Code is committed/pushed before preparation.89 unit tests are expected after adding6 profile invariants to83 existing tests;record actual results,not this expected count,as execution evidence.
+
+Development check:the first new unit-test pass found an incorrect expected value in the interpolation test:it assumed max-based normalization instead of the declared95th-percentile scale3.8. Corrected that expectation before any real cache derivation;did not change the declared normalization to make the test pass. No benchmark ran during this correction.
+
+Prospective benchmark direction:compare standalone activity-profile positive/background distances and fixed mixtures with a frozen existing semantic score,using unchanged candidate positions and labels. Neutral behavior for both zero distances must be explicit;never silently classify an ambiguous quiet profile as a positive. Freeze its separate configuration before numerical evaluation. No new head training or cost authorization is inferred. The85% boundary-F1 and separate interval-IoU targets remain unchanged;current best46.8% conditional F1 is a development observation.

@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-272",
+  "title": "서버 CPU 4개를 흉내 내어 S1 단계별 시간을 어떻게 재는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-272",
+  "snapshot": {
+    "head": "598b6763a31910b1bff37faf7a82c93acf35be73",
+    "dirty": false,
+    "digest": "7e8a6b49322859a8850c85db0ded9733a899ed40a5ec823c9ff41ff1ee2aff0f",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "launch": {
+      "path": "experiments/boundary_detection/20261028_S15P31E109-272_cpu_s1_timing/bench.py",
+      "sha256": "fc5f69ceafd8e847916394edff54ab4f6f0c8cef31cd0b130cbe98160ac11601",
+      "start_line": 270,
+      "end_line": 290
+    },
+    "stage": {
+      "path": "experiments/boundary_detection/20261028_S15P31E109-272_cpu_s1_timing/bench.py",
+      "sha256": "fc5f69ceafd8e847916394edff54ab4f6f0c8cef31cd0b130cbe98160ac11601",
+      "start_line": 68,
+      "end_line": 82
+    },
+    "decode": {
+      "path": "experiments/boundary_detection/20261028_S15P31E109-272_cpu_s1_timing/bench.py",
+      "sha256": "fc5f69ceafd8e847916394edff54ab4f6f0c8cef31cd0b130cbe98160ac11601",
+      "start_line": 83,
+      "end_line": 116
+    },
+    "onnx": {
+      "path": "experiments/boundary_detection/20261028_S15P31E109-272_cpu_s1_timing/bench.py",
+      "sha256": "fc5f69ceafd8e847916394edff54ab4f6f0c8cef31cd0b130cbe98160ac11601",
+      "start_line": 171,
+      "end_line": 188
+    },
+    "pipeline": {
+      "path": "experiments/boundary_detection/20261028_S15P31E109-272_cpu_s1_timing/bench.py",
+      "sha256": "fc5f69ceafd8e847916394edff54ab4f6f0c8cef31cd0b130cbe98160ac11601",
+      "start_line": 201,
+      "end_line": 260
+    },
+    "summary": {
+      "path": "experiments/boundary_detection/20261028_S15P31E109-272_cpu_s1_timing/summarize.py",
+      "sha256": "b95f8e4ba6fa5566a892f1aa9c7ab4338002a942e415896f925a02f7c41c1489",
+      "start_line": 18,
+      "end_line": 53
+    }
+  },
+  "steps": [
+    {
+      "id": "launch",
+      "title": "1. 4스레드·4코어로 묶은 자식 프로세스 띄우기",
+      "source_ids": [
+        "launch"
+      ],
+      "explanation": "bench.py는 먼저 launch로 자기 자신을 --worker 모드의 자식 프로세스로 다시 실행합니다. 자식 환경에 OMP/MKL/OPENBLAS 스레드 4개와 CUDA_VISIBLE_DEVICES=-1을 넣고, 띄운 직후 psutil로 CPU affinity를 --cpus(기본 0,1,2,3)로 묶습니다. torch를 불러오기 전에 제한을 걸어야 스레드 풀 크기가 4로 정해집니다.",
+      "input": "--cpus, --media, 저장소 경로",
+      "output": "자식 프로세스 종료 코드와 결과 JSON",
+      "reason": "서버의 vCPU 4개(2코어 × 2스레드)를 같은 모양으로 흉내 내기 위해서입니다.",
+      "question": "빈 문자열 CUDA_VISIBLE_DEVICES=\"\"를 쓰지 않은 이유는?",
+      "answer": "Windows에서는 값이 빈 환경 변수가 사라져 GPU가 그대로 보였습니다. 그래서 -1을 씁니다.",
+      "next": [
+        "stage"
+      ]
+    },
+    {
+      "id": "stage",
+      "title": "2. 단계마다 wall·CPU·메모리 재기",
+      "source_ids": [
+        "stage"
+      ],
+      "explanation": "각 단계 함수를 감싸 time.perf_counter로 wall time을, 프로세스 user+system 증가량으로 CPU time을 잽니다. FFmpeg처럼 자식 프로세스가 쓴 CPU는 따로 받아 더합니다. Peak 클래스가 20ms마다 이 프로세스와 자식의 RSS 합을 읽어 최대값을 남깁니다.",
+      "input": "단계 이름과 실행할 함수",
+      "output": "records[이름] = {wall_s, cpu_s, peak_rss_bytes}",
+      "reason": "같은 방식으로 모든 단계를 재야 단계끼리 비교하고 합칠 수 있습니다.",
+      "question": "CPU time이 wall time보다 큰 단계는 무엇을 뜻하나요?",
+      "answer": "여러 스레드가 동시에 일했다는 뜻입니다. 디코딩은 wall 46.7초에 CPU 127.7초로 평균 약 2.7개 코어를 썼습니다.",
+      "next": [
+        "decode"
+      ]
+    },
+    {
+      "id": "decode",
+      "title": "3. 기존 추출기와 같은 FFmpeg 필터로 디코딩",
+      "source_ids": [
+        "decode"
+      ],
+      "explanation": "기존 576차원 추출기의 FFmpeg 명령을 그대로 쓰고 -threads만 config 값(4)으로 바꿉니다. 1초 버킷마다 첫 프레임을 224×224 레터박스 RGB로 받고, showinfo 로그에서 실제 PTS를 읽습니다. 실행 중 50ms마다 FFmpeg 프로세스의 CPU time 표본을 읽어 마지막 값을 자식 CPU로 씁니다.",
+      "input": "720p30 입력 mp4",
+      "output": "(N, 224, 224, 3) uint8 프레임과 PTS 배열",
+      "reason": "서비스와 같은 입력을 만들어야 디코딩 시간이 실제와 맞습니다.",
+      "question": "FFmpeg CPU time이 덜 셀 수 있는 이유는?",
+      "answer": "프로세스가 끝난 뒤에는 CPU time을 읽을 수 없어서 마지막 표본을 씁니다. 최대 50ms만큼 덜 셀 수 있습니다.",
+      "next": [
+        "onnx"
+      ]
+    },
+    {
+      "id": "onnx",
+      "title": "4. ONNX Runtime 세션 준비(복사본 내보내기)",
+      "source_ids": [
+        "onnx"
+      ],
+      "explanation": "PyTorch 인코더의 깊은 복사본을 ONNX로 내보내고, intra_op 스레드 4개·순차 실행으로 세션을 만든 뒤 한 번 워밍업합니다. 이 시간은 영상별 시간에서 뺍니다. 내보낸 뒤 원래 인코더의 모든 하위 모듈이 평가 모드인지 다시 확인합니다.",
+      "input": "PyTorch 인코더",
+      "output": "ONNX Runtime 세션, 버전, ONNX 파일 sha256",
+      "reason": "같은 가중치·전처리로 두 실행기를 공정하게 비교하기 위해서입니다.",
+      "question": "왜 복사본을 내보내나요?",
+      "answer": "v1에서 원본을 공유해 내보냈더니 하위 모듈이 학습 모드로 남아 BatchNorm이 배치 통계로 계산됐습니다. PyTorch 특징이 ONNX와 최대 3.69 달라 발견했고, v1은 실패로 보존했습니다.",
+      "next": [
+        "pipeline"
+      ]
+    },
+    {
+      "id": "pipeline",
+      "title": "5. 한 영상에 S1 단계 (a)~(e) 차례로 실행",
+      "source_ids": [
+        "pipeline"
+      ],
+      "explanation": "디코딩 → MobileNet(PyTorch) → MobileNet(ONNX Runtime, 결과 차이가 1e-3을 넘으면 중단) → KTS 분당 6개(S15P31E109-271 함수) → 차분 TCN과 확인기(GPU 코드를 CPU로 옮김) → HGB(같은 행 수의 무작위 18차원 입력) → 반복 묶기 규칙 순서입니다. 입력마다 3회 반복하고 단계별 기록을 results에 쌓습니다.",
+      "input": "프레임, PTS, 미리 불러온 모델들",
+      "output": "results[]: media, repeat, samples, duration_s, stages",
+      "reason": "서비스에서 S1이 실제로 거치는 순서대로 재야 단계별 비중이 맞습니다.",
+      "question": "HGB 입력이 무작위여도 시간 측정이 괜찮은가요?",
+      "answer": "트리 추론 시간은 값보다 행 수와 트리 크기에 좌우됩니다. 다만 18차원 특징을 만드는 시간은 들어 있지 않아 한계에 적었습니다.",
+      "next": [
+        "summary"
+      ]
+    },
+    {
+      "id": "summary",
+      "title": "6. 중앙값과 서버 용량 근사 계산",
+      "source_ids": [
+        "summary"
+      ],
+      "explanation": "단계마다 3회 중앙값과 범위를 내고, PyTorch·ONNX Runtime 경로별로 영상 1분당 wall·CPU 시간을 합칩니다. AWS 문서의 t3.xlarge 값(vCPU 4, 기준 40%, 시간당 크레딧 96, 최대 2304)으로 동시 처리 편수, 메모리로 띄울 수 있는 처리 수, 크레딧 소모를 계산합니다.",
+      "input": "bench 결과 JSON",
+      "output": "summary JSON(stages, pipeline)",
+      "reason": "측정값과 계산값을 분리해, 보고서에서 근사임을 표시하기 위해서입니다.",
+      "question": "\"동시 처리 32편\"을 그대로 믿어도 되나요?",
+      "answer": "아닙니다. CPU만 본 상한이고, 이 PC 코어 기준입니다. 메모리로는 약 8~9개가 먼저 한계이고, 서버 코어가 느리면 더 줄어듭니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "launch",
+      "to": "pipeline",
+      "kind": "calls",
+      "source_ids": [
+        "launch"
+      ],
+      "explanation": "launch가 --worker 자식 프로세스를 띄우고, 그 안의 worker가 단계를 실행합니다."
+    },
+    {
+      "from": "pipeline",
+      "to": "stage",
+      "kind": "calls",
+      "source_ids": [
+        "pipeline"
+      ],
+      "explanation": "각 단계를 stage로 감싸 측정합니다."
+    },
+    {
+      "from": "pipeline",
+      "to": "decode",
+      "kind": "calls",
+      "source_ids": [
+        "pipeline"
+      ],
+      "explanation": "첫 단계에서 decode를 호출합니다."
+    },
+    {
+      "from": "onnx",
+      "to": "pipeline",
+      "kind": "data_flow",
+      "source_ids": [
+        "onnx",
+        "pipeline"
+      ],
+      "explanation": "준비한 ONNX 세션을 (b) ONNX Runtime 단계가 씁니다."
+    },
+    {
+      "from": "pipeline",
+      "to": "summary",
+      "kind": "data_flow",
+      "source_ids": [
+        "pipeline",
+        "summary"
+      ],
+      "explanation": "결과 JSON을 summarize.py가 읽어 중앙값과 근사를 계산합니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-272",
+    "walkthrough_id": "S15P31E109-272",
+    "snapshot_digest": "7e8a6b49322859a8850c85db0ded9733a899ed40a5ec823c9ff41ff1ee2aff0f"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

@@ -1,0 +1,38 @@
+jira: none  # nokey: no Jira task assigned when this run was made
+question: Does the -91 learned TCN head beat label-blind EmbeddingGemma PELT/KTS when trained on frozen EmbeddingGemma-2 1fps features?
+handoff_rows: [B, C, D]  # GEBD_EmbeddingGemma2_Research_Handoff.md section 11; BC is a supplementary control
+features:
+  tag: egemma2_280tok_full_1fps_fp32
+  source: experiments/boundary_detection/20261020_s1bench_unified/runs/20261019_unified/features
+  new_extraction: false
+variants:
+  B: L2-normalized raw embedding (768)
+  C: cosine to +/-1..8 neighbours (16; edge index clamped)
+  D: C + signed centred differences e[t+d]-e[t-d], d in 1,2,4 (16+2304)
+  BC: B + C (supplementary; separates "vector content" from "differences")
+head:
+  recipe: -91 train_v2.Head temporal=True (32 ch, 1x1 input, 3 residual k3 convs dilation 1/2/4, 1x1 output)
+  receptive_field_s: 15  # at 1fps; -91 used the same layers on a 2fps grid (7.5 s)
+  steps: 480
+  batch: 8 random 128-frame windows
+  optimizer: AdamW lr 1e-3 wd 5e-3, grad clip 5
+  seeds: [104, 205]  # OOF score = mean of seed probabilities, as in -91
+  normalization: train-fold mean/std, std floor 0.01, clip +/-10
+target: soft max_b exp(-(t-b)^2/2) with sigma 1 s over training-fold s1bench 'starts' boundaries; BCE, pos_weight = min(30, neg/pos)
+folds:
+  source: -91 runs/20261020_full41_dino_v2/protocol.json folds, mapped by video oid -> -91 cohort source_group
+  policy: test fold k, validation (k+1)%4, train the other two; whole source groups together
+checkpoint_selection: every 60 steps, validation-fold mean pooled s1bench F1 over budgets 2/4/8 x tolerance 1/3 s
+candidates:
+  rule: s1bench take(times, ranked_peaks(times, score, gap=3), budget_counts(duration)) -- same as other score methods; no fill
+  budgets_per_min: [2, 4, 8]
+evaluation: python -m s1bench evaluate --tolerances 0.5,1,3,5 (starts, one-to-one matcher)
+baselines_copied_from: experiments/boundary_detection/20261020_s1bench_unified/runs/20261019_unified/candidates
+baselines: [uniform, ptt_rbf_pelt_budget, egemma_kts_1fps, ptt_l2_pelt_budget, ptt_rbf_tree]
+bootstrap: {unit: Dataset source_group, reps: 10000, seed: 20261021, ci: 95% percentile, reference: ptt_rbf_pelt_budget}
+observation_metric_A:
+  definition: -91 A (nearest selected left < boundary <= right, right-left <= 1 s) on a 2fps grid
+  frames: each 1fps centre c contributes c-0.5 and c+0.5; -91 order_frames rule (peaks first), prefix to exact count
+  matched_counts: per-video unique frame counts of -91 native_dino_pelt_rbf common_32 (1/3/6/12 per min)
+paid_model_calls: 0
+evaluation_status: grouped cross-validation on development data already used for method selection; not a held-out test

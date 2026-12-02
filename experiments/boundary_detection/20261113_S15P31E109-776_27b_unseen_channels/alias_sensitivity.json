@@ -1,0 +1,35 @@
+{
+  "mapping": {
+    "scallion": "green onion",
+    "nori": "seaweed"
+  },
+  "selection": "post-hoc two largest clear name-variant pairs; same mapping for both models",
+  "models": {
+    "trained_27b": {
+      "original_hit": 6644,
+      "alias_hit": 7421,
+      "den": 11004,
+      "original_value": 0.6037804434751,
+      "alias_value": 0.6743911304980007,
+      "gained_pairs": {
+        "green onion | scallion": 228,
+        "seaweed | nori": 549
+      }
+    },
+    "half_baseline": {
+      "original_hit": 7304,
+      "alias_hit": 7757,
+      "den": 11004,
+      "original_value": 0.6637586332242821,
+      "alias_value": 0.7049254816430389,
+      "gained_pairs": {
+        "seaweed | nori": 453
+      }
+    }
+  },
+  "alias_difference": -0.03053435114503822,
+  "alias_difference_ci95": [
+    -0.0812637121544537,
+    0.026982432301271474
+  ]
+}

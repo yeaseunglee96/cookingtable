@@ -1,0 +1,75 @@
+# v2 사후 변형(v1 결과 확인 후 작성): 손 판정 대신 Stage 1 움직임 피크 선명 키프레임을 투입 후보로 사용. 나머지는 config.yaml과 동일.
+candidate_source: stage1_keyframes
+# v2b: 투입이 없으면 none을 허용하는 프롬프트 (원안에서 변경)
+# 사전 고정 설정. 결과를 본 뒤 바꾸면 새 Run으로 분리하고 사유를 README에 남긴다.
+videos:
+  - sha256-03c4a9ca683f   # 청경채볶음, 1280x720, 216s
+  - sha256-07562391322b   # 불고기, 1920x1080, 258s
+  - sha256-e65db103d9c6   # 필라프_3, 1920x1080, 231s
+analysis_fps: 4
+work_long_side: 640
+
+stage1:
+  scene_threshold: 27.0          # PySceneDetect ContentDetector 기본값
+  keep_percentile: 60            # 움직임 상위 40%만 후단 분석 (원안 30~40%)
+  sharp_window_s: 0.5            # 움직임 피크 ±0.5s에서 라플라시안 최대 프레임
+
+stage2:
+  yolo_weights: yolov8s-worldv2.pt
+  classes: [hand, frying pan, pot, wok, cutting board, knife, spatula, bowl, bottle, spoon, food]
+  conf: 0.15
+  pan_classes: [frying pan, pot, wok]
+  hold_classes: [bowl, bottle, spoon, food]
+  stir_classes: [spatula]
+  x3d_model: x3d_s
+  x3d_frames: 13
+  x3d_boundary_gap_s: 1.5        # t-1.5s / t+1.5s 창 임베딩의 코사인 거리
+  x3d_peak_min_distance_s: 3
+
+stage3:
+  tracker: bytetrack.yaml
+  roi_scale: 2.0                 # 팬 박스 중심 기준 2배 확대 크롭
+
+stage4:
+  clip_model: openai/clip-vit-base-patch32
+  confidence_threshold: 0.85
+  # 이 3편의 라벨을 본 뒤 작성한 일반 재료 어휘다. 독립 평가 어휘가 아님을 보고서에 명시한다.
+  vocabulary: [oil, garlic, onion, green onion, carrot, cabbage, bok choy, spinach, mushroom, bell pepper, chili, potato, tomato, egg, rice, noodles, pasta, beef, pork, chicken, bacon, shrimp, tofu, kimchi, sauce, soy sauce, salt, sugar, black pepper, sesame seeds, butter, cheese, water, broth, cream]
+  prompt: "In this cropped cooking pan area, identify the specific ingredient being added. Answer in one word. If no ingredient is being added at this moment, answer none."
+
+stage5:
+  vote_window_s: 1.5
+  min_run_s: 0.5
+
+gemini:
+  model: gemini-3.8-flash
+  thinking_level: medium
+  temperature: 0
+  max_output_tokens: 8192
+  crop_long_side: 768
+
+baseline:
+  fps: 1
+  frames_per_call: 12
+  long_side: 640
+  prompt: |
+    These are consecutive frames sampled at 1 fps from a silent cooking video. Each image is preceded by its video_time_s.
+    List every moment where an ingredient (including oil, sauce or seasoning) is being added into the pan, pot or wok.
+    Return JSON only: {"events": [{"time_s": <number>, "ingredient": "<one or two English words>"}]}. Return {"events": []} if none.
+
+evaluation:
+  adding_label_regex: "^(adding|add)\\b"
+  event_tolerance_s: 1.0         # 예측 시각이 [start-1, end+1] 안이면 적중, 일대일 매칭
+  merge_predictions_s: 3.0       # 3초 이내 연속 예측은 한 이벤트로 병합 (파이프라인·기준선 동일)
+  boundary_tolerances_s: [1.0, 2.0]
+  # 재료 일치 규칙: 소문자·복수 s 제거 후 GT 재료 토큰/동의어 중 하나와 예측이 겹치면 정답
+  synonyms:
+    seasoning: [seasoning, salt, sugar, pepper, sauce, spice, msg, soy]
+    vegetables: [vegetable, carrot, onion, pepper, cabbage, zucchini, greens, scallion]
+    greens: [greens, green, spinach, scallion, chive, lettuce, herb, bok, vegetable]
+    sauce: [sauce, soy, oyster]
+    beef: [beef, meat, bulgogi]
+    oil: [oil]
+    bok choy: [bok, pak, choy, choi, greens, cabbage]
+    garlic: [garlic]
+    shrimp: [shrimp, prawn]

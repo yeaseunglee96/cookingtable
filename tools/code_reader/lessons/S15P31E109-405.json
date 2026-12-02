@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-405",
+  "title": "자동 게시 경로 요청 횟수·동시 연결 제한",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-405",
+  "snapshot": {
+    "head": "3eed6e12504a2c448f03a6fe9d0aca41cb1addcf",
+    "dirty": false,
+    "digest": "7a568c3301c4349d1241cbcf0f206d1a2531faefd31932cf3ca6a2c57eef27b6",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "zones": {
+      "path": "infra/network/server/nginx/conf.d/k15e109-limits.conf",
+      "sha256": "b8a12599d6bc6e8ff31447b8c700ef225117663687ff3231be3c3517cab69c42",
+      "start_line": 9,
+      "end_line": 13,
+      "commit": "3eed6e12504a2c448f03a6fe9d0aca41cb1addcf"
+    },
+    "location": {
+      "path": "infra/network/server/nginx/snippets/k15e109-api.conf",
+      "sha256": "0f26eb603cb8eff45196310d319b784c6d686ac7b2c6721d11b6fc0ed7f7687b",
+      "start_line": 41,
+      "end_line": 55,
+      "commit": "3eed6e12504a2c448f03a6fe9d0aca41cb1addcf"
+    }
+  },
+  "steps": [
+    {
+      "id": "zones",
+      "title": "제한 영역 두 개",
+      "source_ids": [
+        "zones"
+      ],
+      "explanation": "k15e109_publish는 IP별 분당 30회 요청, k15e109_publish_conn은 IP별 동시 연결 수를 셉니다. 두 제한 모두 넘으면 429를 돌려줍니다(limit_conn 기본값 503을 429로 맞춤).",
+      "input": "요청 IP",
+      "output": "통과 / 429",
+      "reason": "자동 게시 경로는 한 요청이 45MB까지라, 횟수와 동시 업로드를 함께 묶어야 대역폭을 지킵니다.",
+      "question": "왜 분당 30회인가요?",
+      "answer": "공유 화면을 열면 상태 조회가 3번, 게시는 1~2번입니다. 팀 PC가 SSAFY 공용 IP 하나를 함께 쓰므로 넉넉히 잡고 burst 20을 더했습니다."
+    },
+    {
+      "id": "location",
+      "title": "자동 게시 경로",
+      "source_ids": [
+        "location"
+      ],
+      "explanation": "예승님이 11-03 서버에 직접 넣은 location을 그대로 저장소에 옮기고(45m, 300s, X-Owner-Id 지움), limit_req burst=20 nodelay와 limit_conn 4를 더했습니다. 서버에 적용한 뒤 로그인 없는 상태 조회 26번을 몰아 보내 21번 401(정상 거절), 이후 5번 429를 확인했습니다.",
+      "input": "/api/app/v1/publish/…",
+      "output": "app-service(8010)",
+      "reason": "다른 /api/app/ 경로는 1MB라 문제없었지만, 이 경로만 크고 제한이 없었습니다.",
+      "question": "게시 도중 429가 날 수 있나요?",
+      "answer": "한 사람이 1분에 30번 넘게 보내지 않는 한 없습니다. 영상 업로드는 동시에 4개까지 됩니다."
+    }
+  ],
+  "edges": [
+    {
+      "from": "zones",
+      "to": "location",
+      "kind": "reading_order",
+      "source_ids": [
+        "zones",
+        "location"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-405",
+    "walkthrough_id": "S15P31E109-405",
+    "snapshot_digest": "7a568c3301c4349d1241cbcf0f206d1a2531faefd31932cf3ca6a2c57eef27b6"
+  },
+  "limitations": [
+    "로그인한 실제 게시(사진·영상 업로드)로는 시험하지 않았습니다. 로그인 없는 상태 조회로만 제한 동작을 확인했습니다.",
+    "같은 MR의 PC 백업 받기 재시도(.ps1)는 코드 읽기 도구가 읽지 않는 형식이라 MR 본문에서 설명합니다."
+  ]
+}

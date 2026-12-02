@@ -1,0 +1,56 @@
+{
+  "status": "passed_preparation_only",
+  "completed_utc": "2026-10-20T13:36:07.914257+00:00",
+  "execution_code_commit": "0815c6983e6fd49ccacdb55651a14b7d6f75972a",
+  "validator_sha256": "e4f7051d611629ff5861f3fb35659074acd0b3cbcf8664e93f9636f5f56947ba",
+  "whole_receipt_sha256": "1237c47a54091bda2b5c35f0e626c5c1978423fb546eec2ad4a0a855334f7b1e",
+  "ordered_receipt_sha256": "01a6ff7f308616375ea9257fbe90f9bd73d2619799534ba122ce6a8213ea3018",
+  "whole_outputs": {
+    "normalizers.json": "dc9824309366ba1f9380c4bafb41f8c91260dfa167d373a90a237e23b8725eea",
+    "training_banks.json": "11664408dcc41fa6bf2f5d255c3541bf141e765c7080da1d62c0b8766e73d6ea",
+    "reference_pools.json": "c262c4a46302aae0721119a0223a822371835ba022c4649fae27049725c9dcea",
+    "pilot_checks.json": "126dcbe3bc27c529b1f87945e03a06b6369bd406ce97e7e435d41d654a54179a"
+  },
+  "ordered_outputs": {
+    "ordered_banks.json": "243c1aa37d3ba7ee45bae945a6fa70c23e4cf8ff2fa4a98523bd367519a8dd41",
+    "pilot_checks.json": "c7fafb3cc50a565b56124808cc0a6d8062b10c36a294ba4baffd81d904efa17c"
+  },
+  "maximum_sampled_interval_error": 6.217248937900877e-15,
+  "original_labels_unchanged": true,
+  "original_template_durations_unchanged": true,
+  "preparation_failures_preserved": [
+    {
+      "path": "pipeline_receipts/20261020_segment_template_prep.json",
+      "sha256": "a822714b3ced2705bd3687fe4b69305fef6d0f5e326a857c0696b7d95ff5cabd"
+    },
+    {
+      "path": "pipeline_receipts/20261020_segment_template2_prep.json",
+      "sha256": "8c6ed2cf38f99ed33eef9373ddf59e9c5c607c34573b1f26fe55ae83fd72422d"
+    }
+  ],
+  "actual_success_receipts": {
+    "pipeline_receipts/20261020_segment_template3_prep.json": "3aca8fa1cb11ea191037ed0c198c9ce3d19c3de3a765bed2c0177f9be9bd2fb5",
+    "pipeline_receipts/20261020_ordered_segment_prep.json": "6397a71d58b5c341559bdd0ebc7323e56474f8f5f64b5e4e89244fa4b0e4905d",
+    "pipeline_receipts/20261020_segment_path_grid_tests.json": "14d3ec4e8587c5381c4b12b06d3a37fe34f189d6b8ddc75edf4750bb60d9fc18"
+  },
+  "source_feature_extraction_usage": {
+    "status": "complete",
+    "completed_videos": 32,
+    "total_videos": 32,
+    "in_progress_video": null,
+    "completed_cached_frames": 17762,
+    "new_letterbox_image_frames": 17762,
+    "original_crop_control_image_frames": 16,
+    "total_successful_image_frames": 17778,
+    "batch_forward_calls": 1125,
+    "attempted_image_frames": 17778,
+    "decoded_frames": 17762,
+    "elapsed_seconds": 4538.588840600001,
+    "paid_api_calls": 0
+  },
+  "new_encoder_forwards": 0,
+  "new_trainable_heads": 0,
+  "paid_calls": 0,
+  "detector_benchmark_run": false,
+  "scope": "Numerical preparation only:32normalizers,96whole/96ordered training banks,128reference pools,64exact original controls,32pilot interval tables/64paths and96direct interval cost samples.12kernel/grid tests. Two failed adapter attempts preserved with original committed sources. No new F1 result or completed detector run."
+}

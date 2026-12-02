@@ -1,0 +1,99 @@
+{
+  "version": "0.4",
+  "date": "2026-10-12",
+  "sources": [
+    {
+      "path": "experiments/fixed_camera_pilot/report.html",
+      "sha256": "7bb869b2876b68f0342c579ba82e209eaabcbbac22b8c8ad80ede46106abae85"
+    },
+    {
+      "path": "experiments/gpu_resident_diff/summary.json",
+      "sha256": "64f538c025e315f047684bb6e408e493c5e9ad473178b9995982e90faed5f30f"
+    },
+    {
+      "path": "experiments/bulgogi_tracked/comparison.json",
+      "sha256": "f127b79b2857a4debcd650f7c7865b804aec9dcef0f8012abc1a65ae62b0354a"
+    },
+    {
+      "path": "experiments/bulgogi_tracked/candidates.json",
+      "sha256": "9dd3d0cbcc741e8da6b605487d5fc87f2c63975281b865cdc358394b75a0c834"
+    },
+    {
+      "path": "experiments/fc06_budget_diagnosis/FC06/baseline_full_tracked_mean_trace.json",
+      "sha256": "f4f8ad3fff21ac2e242374e20e17c7fb95d84c4853fa9230c355daa5d5493d64"
+    },
+    {
+      "path": "experiments/hs_v_ablation/summary.json",
+      "sha256": "e2dd3fe71705a191144fbbfc076adb7a4ad1709898b75af99291567ceee7dec7"
+    },
+    {
+      "path": "experiments/pan_full_hsv/summary.json",
+      "sha256": "cdfab82fe678bece49b0d5f17ee3139742e23ce7a75449c2b35fdc4cbd5cbf5f"
+    },
+    {
+      "path": "experiments/fc06_budget_diagnosis/summary.json",
+      "sha256": "6ad793006103e1aea9ac3443cc5d10a95aceaffa75097d2c030709e0a66a63d7"
+    },
+    {
+      "path": "experiments/methodology_review/report.html",
+      "sha256": "4830891719285442964cc191ab4bf1bd9bca6349c14ac35da9fff72cf24ed705"
+    },
+    {
+      "path": "experiments/recipe_schema_v1/schema.sql",
+      "sha256": "6113e218e73615c391ac4b56344a2134984d47620e9b43d0c3598da1d22b0b47"
+    },
+    {
+      "path": "experiments/recipe_schema_v1/tests/binary_review_results.json",
+      "sha256": "6b2cc0f7715827850db2c0bf3d1fa8b86fa64a9b04f75114ba234475df5ab682"
+    },
+    {
+      "path": "experiments/label_review_db_audit/result.json",
+      "sha256": "9b11c5b42460357046facc74490ac31aefe16db8d49e58a976f69074ce0750a5"
+    },
+    {
+      "path": "experiments/single_video_review_loop_fc06_session_luna/summary.json",
+      "sha256": "e0e52dcf2f3e077b018295213fbcc27ce99883eb85af5df416c51a65b616c200"
+    },
+    {
+      "path": "experiments/single_video_review_loop_fc06_session_luna/database_result.json",
+      "sha256": "09e025f60aff38fee5efc1b8d04e354d0e3c748404ea6cbac60b320413497865"
+    },
+    {
+      "path": "experiments/pan_full_hsv/plans/FC06/full_tracked_mean_3pm.json",
+      "sha256": "890631b898cf41c80a0846c333f9fa9678028a92658b90164339174cad01899f"
+    }
+  ],
+  "logical_canvas": [
+    1600,
+    900
+  ],
+  "cover_scenes": 9,
+  "cover_clips": 4,
+  "signal_source": "experiments/fixed_camera_pilot/FC06/signals.json",
+  "signal_samples": 120,
+  "loop_video": {
+    "file": "assets/fc06_20-23.mp4",
+    "sha256": "17895072d27c50c54bf1e79b3cad898c6151433aaa97e50b697e568d92612c96",
+    "clip": "FC06",
+    "start_s": 20,
+    "duration_s": 3
+  },
+  "missed_example_video": {
+    "file": "assets/fc06_20-30.mp4",
+    "sha256": "eace64e2c65046cfb2fea772fa741708e0b0c16b2855c2371914cbd09ebc3219",
+    "clip": "FC06",
+    "start_s": 20,
+    "duration_s": 10,
+    "selected_times_s": [
+      20,
+      30
+    ],
+    "action_window_s": [
+      22,
+      24
+    ]
+  },
+  "new_experiment_runs": 0,
+  "new_model_calls": 0,
+  "integrated_vlm_llm_result": "verified_existing_fc06_model_loop_and_db_not_label_accuracy"
+}

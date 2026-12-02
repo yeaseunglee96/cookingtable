@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "recorded_at": "2026-10-26T02:50:20.380453+00:00",
+  "jira_key": "S15P31E109-194",
+  "research_jira_key": "S15P31E109-200",
+  "kind": "source_status_projection_failure_and_completed_comparison_observation",
+  "sources": [
+    {
+      "path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/runs/frozen_compare_v1/failure.json",
+      "sha256": "2a999e43206c8c64b4e16c570f43be6e9383cacff69890d6e8766fb93aba34f7"
+    },
+    {
+      "path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/runs/frozen_compare_v1/progress.json",
+      "sha256": "2e67ec2349a8acaba1cd67cd6d03986a070bc5a500b0b5161b86d31499029405"
+    },
+    {
+      "path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/runs/frozen_compare_v2/io_retry_addendum.json",
+      "sha256": "0bfacfd17ad0482efd09ac2094dfe005d28a28cbd008bd1192321f3d08f51f84"
+    },
+    {
+      "path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/runs/frozen_compare_v2/protocol.json",
+      "sha256": "1575179d5cd65b3debf5bb2a6d737810d2a6582d98e6b4ad882fb16b50ea8b4a"
+    },
+    {
+      "path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/runs/frozen_compare_v2/completion.json",
+      "sha256": "a5c191ddfc3a84af52c45077f08bba07f1205a89eebdf5c9bfcaf32d3f3577db"
+    },
+    {
+      "path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/runs/frozen_compare_v2/results.json",
+      "sha256": "e909d649c52efd0593e9341e581a508808183f28250b71fa58ab2f0417242da0"
+    },
+    {
+      "path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/runs/result_verification_v1/verification.json",
+      "sha256": "d1375968d11e281025e4b8fd069aff77215bdf9e1db4f03ae7e951e73fc58f95"
+    },
+    {
+      "path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/runs/support_coverage_v1/protocol.json",
+      "sha256": "e687787773be83ac0cbf09af596a7817c5e8a463536dc455ca5a20a92644a5e0"
+    },
+    {
+      "path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/runs/support_coverage_v1/summary.json",
+      "sha256": "9fb911ef72d2927089286eb7375db66eaf0c05015f46ccd8c884c54bed0f1e47"
+    },
+    {
+      "path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/compare_retry.py",
+      "sha256": "692258e643aa34657db7d74d945615fd11762622b4a4bc1bc109058de1d454a7"
+    }
+  ],
+  "failure_stage": "status_projection_atomic_replace",
+  "observed_error": "PermissionError/WinError5",
+  "failed_progress": 82,
+  "target_clips": 125,
+  "reader_writer_cause": null,
+  "reader_writer_cause_reason": "failure traceback proves replace denial, not which process held a handle",
+  "retry_scope": {
+    "at": "2026-10-26T02:43:52.747300+00:00",
+    "jira": "S15P31E109-200",
+    "parent_failed_run": "runs/frozen_compare_v1",
+    "parent_failure_sha256": "2a999e43206c8c64b4e16c570f43be6e9383cacff69890d6e8766fb93aba34f7",
+    "wrapper_sha256": "692258e643aa34657db7d74d945615fd11762622b4a4bc1bc109058de1d454a7",
+    "unchanged_core_sha256": "c62be325ecb7acc255695406586dfaea6745578317ef05dab22d41a7d79a4b5c",
+    "frozen_policy": "comparison_freeze_v2.json",
+    "change": "Only bounded retries for PermissionError during same atomic JSON write. No weights/features/masks/thresholds/selection changes. Existing failed run/partial receipts untouched.",
+    "retry_events": [],
+    "quality_metrics_viewed_before_retry": false
+  },
+  "actual_retry_events": 0,
+  "core_and_failure_hashes_checked": true,
+  "completed_comparison": {
+    "at": "2026-10-26T02:43:52.686246+00:00",
+    "status": "COMPLETE",
+    "clips": 125,
+    "originals": 96,
+    "test4": false,
+    "final6": false,
+    "training": false,
+    "wall_s": 17.014750299998923,
+    "results_sha256": "e909d649c52efd0593e9341e581a508808183f28250b71fa58ab2f0417242da0",
+    "reference_status": "unreviewed_ai_only",
+    "promotion_allowed": false
+  },
+  "strict_metrics": {
+    "baseline": {
+      "tp": 1142,
+      "fp": 720,
+      "fn": 3866,
+      "precision": 0.6133190118152524,
+      "recall": 0.22803514376996806,
+      "f1": 0.3324599708879185
+    },
+    "mobile": {
+      "tp": 1196,
+      "fp": 685,
+      "fn": 3812,
+      "precision": 0.6358320042530569,
+      "recall": 0.2388178913738019,
+      "f1": 0.34722020612570764
+    },
+    "fixed_rescue": {
+      "tp": 1206,
+      "fp": 699,
+      "fn": 3802,
+      "precision": 0.6330708661417322,
+      "recall": 0.240814696485623,
+      "f1": 0.3489078547663822
+    }
+  },
+  "support": {
+    "clips": 125,
+    "originals": 96,
+    "samples": 67277,
+    "eligible_point_references": 5008,
+    "raw_references": 7418,
+    "masked_point_references": 2410,
+    "masks": {
+      "strict": {
+        "eligible_samples": 17604,
+        "eligible_fraction": 0.26166446185174724,
+        "opportunity": {
+          "1": {
+            "relaxed_maximum_matched_references": 1782,
+            "relaxed_recall_ceiling": 0.35583067092651754,
+            "individually_unreachable_references": 3226
+          },
+          "3": {
+            "relaxed_maximum_matched_references": 2546,
+            "relaxed_recall_ceiling": 0.5083865814696485,
+            "individually_unreachable_references": 2462
+          },
+          "5": {
+            "relaxed_maximum_matched_references": 3266,
+            "relaxed_recall_ceiling": 0.6521565495207667,
+            "individually_unreachable_references": 1742
+          }
+        }
+      },
+      "historical_point_sensitivity": {
+        "eligible_samples": 58074,
+        "eligible_fraction": 0.8632073368313093,
+        "opportunity": {
+          "1": {
+            "relaxed_maximum_matched_references": 5008,
+            "relaxed_recall_ceiling": 1.0,
+            "individually_unreachable_references": 0
+          },
+          "3": {
+            "relaxed_maximum_matched_references": 5008,
+            "relaxed_recall_ceiling": 1.0,
+            "individually_unreachable_references": 0
+          },
+          "5": {
+            "relaxed_maximum_matched_references": 5008,
+            "relaxed_recall_ceiling": 1.0,
+            "individually_unreachable_references": 0
+          }
+        }
+      }
+    }
+  },
+  "metric_arithmetic_checked": true,
+  "producer_independent_verification": {
+    "at": "2026-10-26T02:44:58.316712+00:00",
+    "status": "PASS",
+    "hungarian_result_rows": 4500,
+    "reference_set_checks": 250,
+    "prediction_mask_checks": 23957,
+    "clips": 125,
+    "originals": 96,
+    "test4_opened": false,
+    "final6_opened": false,
+    "source_sha256": "85185461173ca49a7349e2ceb877b72ec445a04aaf82e194c1030f2149f8231b",
+    "results_sha256": "e909d649c52efd0593e9341e581a508808183f28250b71fa58ab2f0417242da0",
+    "scope": "Independent explicit coverage/closed-unknown/full-context masks, retained point-reference denominators, source/split identities, additive rescue rule, Hungarian maximum-cardinality matches and clip/split/original counts"
+  },
+  "spring_scope": "read source/IO-wrapper, checked source/result identity and saved metric/denominator arithmetic; did not run model, Hungarian, masks or file-lock injection",
+  "launch_contract_change": "canonical control persistence versus status projection lag/error separated in draft only; actual service implementation/tests0",
+  "wrapper_static_bounds": {
+    "max_write_attempts": 40,
+    "max_retries_after_first_attempt": 39,
+    "actual_retry_events_in_v2": 0,
+    "scope": "source inspection; no fault injection"
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-940",
+  "title": "11월 17일 QA의 전송 충돌과 영상 재생 수정 따라 읽기",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-940",
+  "snapshot": {
+    "head": "1ce88cc8b77155f099289a9930413b5fbf431b5b",
+    "dirty": false,
+    "digest": "b2d7a96f06d008bbec7b4ba4295456a1ef8e3bc6ab60f47f507654a9516b1f32",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "gate": {
+      "path": "apps/cooking_app/src/lib/splitJob.ts",
+      "sha256": "afde338f8d6f5ff34dbfb6ae06b0c42b56c5e548f9874b164c039771db7aa335",
+      "start_line": 63,
+      "end_line": 65,
+      "commit": "1ce88cc8b77155f099289a9930413b5fbf431b5b"
+    },
+    "pick": {
+      "path": "apps/cooking_app/src/lib/pick.ts",
+      "sha256": "e88612ca1aa5a1d9274ac96bc36cfad556339c03f7681c855b4fd3413abc02e9",
+      "start_line": 34,
+      "end_line": 45,
+      "commit": "1ce88cc8b77155f099289a9930413b5fbf431b5b"
+    },
+    "sample": {
+      "path": "apps/cooking_app/src/lib/sample.ts",
+      "sha256": "0ebc54775233347ac6de2b3d1fcb35abb2dc4b2c9767a1ada0d2c1673a576600",
+      "start_line": 19,
+      "end_line": 67,
+      "commit": "1ce88cc8b77155f099289a9930413b5fbf431b5b"
+    },
+    "source": {
+      "path": "apps/cooking_app/src/lib/cards.ts",
+      "sha256": "98c37886f8538f902b13a3845aee0ba3b5169ea7d7ff464dfcee5789e3a08592",
+      "start_line": 13,
+      "end_line": 29,
+      "commit": "1ce88cc8b77155f099289a9930413b5fbf431b5b"
+    },
+    "policy": {
+      "path": "apps/cooking_app/src/lib/playerpolicy.ts",
+      "sha256": "d8673da57b9ea6ab047b7320956476c09e3fdd9228bcaf82e22bf1d538a5ca8e",
+      "start_line": 1,
+      "end_line": 20,
+      "commit": "1ce88cc8b77155f099289a9930413b5fbf431b5b"
+    },
+    "player": {
+      "path": "apps/cooking_app/src/components/Player.tsx",
+      "sha256": "b7cc54039d367e8589b67fca7f9c69fa26c549f54936765abb01727de3a253e0",
+      "start_line": 77,
+      "end_line": 228,
+      "commit": "1ce88cc8b77155f099289a9930413b5fbf431b5b"
+    },
+    "clock": {
+      "path": "apps/cooking_app/src/lib/cookflow.ts",
+      "sha256": "4366522a7172fb7f3332c081e9b95b76c6881af0561875741ddcca2604cc344b",
+      "start_line": 38,
+      "end_line": 50,
+      "commit": "1ce88cc8b77155f099289a9930413b5fbf431b5b"
+    },
+    "timer": {
+      "path": "apps/cooking_app/src/components/StepTimer.tsx",
+      "sha256": "1d6d253f5a488fabdcc2e27f2ba04ef9df89ad83db7fcc19776917ec2e43156b",
+      "start_line": 20,
+      "end_line": 54,
+      "commit": "1ce88cc8b77155f099289a9930413b5fbf431b5b"
+    },
+    "eta": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "5f954b5a04db9feb44e4ced5dc170637a4d541e527964e300cd3ee954e93a2f8",
+      "start_line": 459,
+      "end_line": 486,
+      "commit": "1ce88cc8b77155f099289a9930413b5fbf431b5b"
+    }
+  },
+  "steps": [
+    {
+      "id": "gate",
+      "title": "전송 슬롯을 확인하기",
+      "source_ids": [
+        "gate"
+      ],
+      "explanation": "진행 중인 실제 전송은 하나만 유지합니다. 전송 완료 뒤 서버 분석은 새 영상 입력을 막지 않습니다.",
+      "input": "영상 주소·기록 식별자·현재 작업 및 화면 상태",
+      "output": "충돌을 막은 입력 또는 현재 화면의 재생·표시 상태",
+      "reason": "기존 전송과 원본을 보존하며 중복 다운로드와 잘못된 재생을 줄입니다.",
+      "question": "이 경로에서 보존해야 할 기존 상태는 무엇인가요?",
+      "answer": "실제 전송의 초안과 완료 결과, 사용자의 음소거 선택, 현재 기록의 로컬 원본과 정지한 시간입니다.",
+      "next": [
+        "pick"
+      ]
+    },
+    {
+      "id": "pick",
+      "title": "파일 선택 전에 확인하기",
+      "source_ids": [
+        "pick"
+      ],
+      "explanation": "파일 선택기를 열기 전에 전송 상태를 확인하고, 초안을 바꾸기 전에도 공통 확인을 거칩니다.",
+      "input": "영상 주소·기록 식별자·현재 작업 및 화면 상태",
+      "output": "충돌을 막은 입력 또는 현재 화면의 재생·표시 상태",
+      "reason": "기존 전송과 원본을 보존하며 중복 다운로드와 잘못된 재생을 줄입니다.",
+      "question": "이 경로에서 보존해야 할 기존 상태는 무엇인가요?",
+      "answer": "실제 전송의 초안과 완료 결과, 사용자의 음소거 선택, 현재 기록의 로컬 원본과 정지한 시간입니다.",
+      "next": [
+        "sample"
+      ]
+    },
+    {
+      "id": "sample",
+      "title": "실제 전송과 샘플 분리하기",
+      "source_ids": [
+        "sample"
+      ],
+      "explanation": "실제 작업이 있으면 샘플은 영상 보기 화면에서 엽니다. 실제 초안이나 전송 결과를 가져가지 않습니다.",
+      "input": "영상 주소·기록 식별자·현재 작업 및 화면 상태",
+      "output": "충돌을 막은 입력 또는 현재 화면의 재생·표시 상태",
+      "reason": "기존 전송과 원본을 보존하며 중복 다운로드와 잘못된 재생을 줄입니다.",
+      "question": "이 경로에서 보존해야 할 기존 상태는 무엇인가요?",
+      "answer": "실제 전송의 초안과 완료 결과, 사용자의 음소거 선택, 현재 기록의 로컬 원본과 정지한 시간입니다.",
+      "next": [
+        "source"
+      ]
+    },
+    {
+      "id": "source",
+      "title": "기기의 원본을 먼저 찾기",
+      "source_ids": [
+        "source"
+      ],
+      "explanation": "현재 기록의 로컬 파일 조회가 끝날 때까지 기다립니다. 다른 기록의 파일이나 불필요한 서버 사본을 먼저 재생하지 않습니다.",
+      "input": "영상 주소·기록 식별자·현재 작업 및 화면 상태",
+      "output": "충돌을 막은 입력 또는 현재 화면의 재생·표시 상태",
+      "reason": "기존 전송과 원본을 보존하며 중복 다운로드와 잘못된 재생을 줄입니다.",
+      "question": "이 경로에서 보존해야 할 기존 상태는 무엇인가요?",
+      "answer": "실제 전송의 초안과 완료 결과, 사용자의 음소거 선택, 현재 기록의 로컬 원본과 정지한 시간입니다.",
+      "next": [
+        "policy"
+      ]
+    },
+    {
+      "id": "policy",
+      "title": "영상 선택과 화면 상태 판단하기",
+      "source_ids": [
+        "policy"
+      ],
+      "explanation": "원격 영상의 헤더와 서명 주소, 명시한 캐시 선택을 보존합니다. 디스크 캐시 기본 활성화는 보류하며 화면 밖에서 재생하지 않도록 공통 조건을 둡니다.",
+      "input": "영상 주소·기록 식별자·현재 작업 및 화면 상태",
+      "output": "충돌을 막은 입력 또는 현재 화면의 재생·표시 상태",
+      "reason": "기존 전송과 원본을 보존하며 중복 다운로드와 잘못된 재생을 줄입니다.",
+      "question": "이 경로에서 보존해야 할 기존 상태는 무엇인가요?",
+      "answer": "실제 전송의 초안과 완료 결과, 사용자의 음소거 선택, 현재 기록의 로컬 원본과 정지한 시간입니다.",
+      "next": [
+        "player"
+      ]
+    },
+    {
+      "id": "player",
+      "title": "화면을 벗어나면 정지하기",
+      "source_ids": [
+        "player"
+      ],
+      "explanation": "화면 focus와 앱 상태가 바뀌면 재생을 멈추고, 늦게 도착한 반복 재생·seek가 다시 소리를 내지 못하게 합니다. 전체화면 버튼도 여기서 실제 VideoView를 엽니다.",
+      "input": "영상 주소·기록 식별자·현재 작업 및 화면 상태",
+      "output": "충돌을 막은 입력 또는 현재 화면의 재생·표시 상태",
+      "reason": "기존 전송과 원본을 보존하며 중복 다운로드와 잘못된 재생을 줄입니다.",
+      "question": "이 경로에서 보존해야 할 기존 상태는 무엇인가요?",
+      "answer": "실제 전송의 초안과 완료 결과, 사용자의 음소거 선택, 현재 기록의 로컬 원본과 정지한 시간입니다.",
+      "next": [
+        "clock"
+      ]
+    },
+    {
+      "id": "clock",
+      "title": "실제 경과 시간 누적하기",
+      "source_ids": [
+        "clock"
+      ],
+      "explanation": "타이머는 초마다 1을 빼는 대신 재생한 밀리초를 누적합니다. 잠깐 멈췄다 이어도 소수 초를 잃지 않습니다.",
+      "input": "영상 주소·기록 식별자·현재 작업 및 화면 상태",
+      "output": "충돌을 막은 입력 또는 현재 화면의 재생·표시 상태",
+      "reason": "기존 전송과 원본을 보존하며 중복 다운로드와 잘못된 재생을 줄입니다.",
+      "question": "이 경로에서 보존해야 할 기존 상태는 무엇인가요?",
+      "answer": "실제 전송의 초안과 완료 결과, 사용자의 음소거 선택, 현재 기록의 로컬 원본과 정지한 시간입니다.",
+      "next": [
+        "timer"
+      ]
+    },
+    {
+      "id": "timer",
+      "title": "보이는 타이머만 갱신하기",
+      "source_ids": [
+        "timer"
+      ],
+      "explanation": "화면이 보이고 앱이 앞에 있을 때만 시간이 갑니다. 종료 callback은 한 번만 전하며 다른 화면은 다시 그리지 않습니다.",
+      "input": "영상 주소·기록 식별자·현재 작업 및 화면 상태",
+      "output": "충돌을 막은 입력 또는 현재 화면의 재생·표시 상태",
+      "reason": "기존 전송과 원본을 보존하며 중복 다운로드와 잘못된 재생을 줄입니다.",
+      "question": "이 경로에서 보존해야 할 기존 상태는 무엇인가요?",
+      "answer": "실제 전송의 초안과 완료 결과, 사용자의 음소거 선택, 현재 기록의 로컬 원본과 정지한 시간입니다.",
+      "next": [
+        "eta"
+      ]
+    },
+    {
+      "id": "eta",
+      "title": "업로드와 전체 ETA 구분하기",
+      "source_ids": [
+        "eta"
+      ],
+      "explanation": "전송 속도로 구한 업로드 시간과 AI 분석을 포함한 전체 예상 시간에 다른 이름을 붙입니다. 시각이 없으면 로딩과 안내를 보입니다.",
+      "input": "영상 주소·기록 식별자·현재 작업 및 화면 상태",
+      "output": "충돌을 막은 입력 또는 현재 화면의 재생·표시 상태",
+      "reason": "기존 전송과 원본을 보존하며 중복 다운로드와 잘못된 재생을 줄입니다.",
+      "question": "이 경로에서 보존해야 할 기존 상태는 무엇인가요?",
+      "answer": "실제 전송의 초안과 완료 결과, 사용자의 음소거 선택, 현재 기록의 로컬 원본과 정지한 시간입니다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "limitations": [
+    "자동 시험 1,179건과 타입 검사는 통과했지만 수정 APK의 실기기 시험과 실제 데이터 사용량 비교는 아직 하지 않았습니다. 기존 0.4.7의 랭킹 표시는 수정본 시험과 구분합니다.",
+    "복수 업로드 대기열은 구현하지 않았으며 전송 중 새 입력을 명시적으로 막습니다. 전체 항목별 한계는 apps/cooking_app/docs/qa/20261117-feedback-940.md에 있습니다."
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-940",
+    "walkthrough_id": "S15P31E109-940",
+    "snapshot_digest": "b2d7a96f06d008bbec7b4ba4295456a1ef8e3bc6ab60f47f507654a9516b1f32"
+  }
+}

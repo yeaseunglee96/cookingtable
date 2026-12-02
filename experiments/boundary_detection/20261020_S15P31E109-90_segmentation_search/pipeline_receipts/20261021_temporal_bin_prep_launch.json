@@ -1,0 +1,52 @@
+{
+  "status": "feature_preparation_verified_live",
+  "execution_code_commit": "79f258c7172ab95c61f1b873d077886d8f46c9f7",
+  "started_utc": "2026-10-20T17:09:28.727527+00:00",
+  "pid": 5852,
+  "create_time": 1792516167.5422573,
+  "command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "run_temporal_bin_prep.py"
+  ],
+  "source_hashes": {
+    "run_temporal_bin_prep.py": "f180ddf8db5e503663f4da774860b657353b3da0d803f84c0a60fddeafe3875b",
+    "temporal_bin_features.py": "1e448263ba0fc5172e4fc74c78183616abf47abf3b1450891985d9b7e3ebc0af",
+    "test_temporal_bins.py": "ca11206091d88a27d56bb28848d6da60550ac12de3cc9ded503862b9cbd26fd9",
+    "TEMPORAL_BIN_PROTOCOL.md": "ae6b063882d34c874efa9c789207f7346f3604c7eb08c00696577cac5f800a80",
+    "derive_temporal_bin_cache.py": "001d553359652eaa0cc6a62444d183b43875f525fdebbe67f45766c71fafab8e",
+    "verify_temporal_bin_cache.py": "216ac246ccaaa0a627ba345ec9735e66cb2d838412ecb189d84f0cb6a4ab3ebf",
+    "segment_template_energy.py": "76c293aceb4bd08a177274087ca859093e25c128fed829de1f7d6c63874a5108",
+    "publish_temporal_bin_preparation.py": "b65769fb26210cf17665d89b75b84430d8bf85a92ee08be1df0b5f5c426fc98c"
+  },
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "test_temporal_bins",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.27704819999053143,
+      "stdout": "pipeline_receipts/temporal_bin_tests.out.txt",
+      "stderr": "pipeline_receipts/temporal_bin_tests.err.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "62eb12bda1bed0a28a94458a6f008ed110419ef2569abe32dbde5ed7ca5a476c"
+    }
+  ],
+  "current_step": "derive",
+  "paid_calls": 0,
+  "child_pid": 33328,
+  "child_create_time": 1792516169.0236747,
+  "child_command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "derive_temporal_bin_cache.py"
+  ],
+  "observed_utc": "2026-10-20T17:10:19.249035+00:00",
+  "wrapper_session_id": 49264,
+  "scope": "3math tests passed;label-free feature preparation only,no new detector run or F1."
+}

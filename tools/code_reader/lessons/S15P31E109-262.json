@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-262",
+  "title": "주간 랭킹은 점수와 순위를 어떻게 계산하는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-262",
+  "snapshot": {
+    "head": "92f672b3b3319501586e5ca6102b02a588fae45d",
+    "dirty": true,
+    "digest": "a5e85339fc6b88b708a762a065359efbe218beb5f4bad36ee197919f15d611db",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "score": {
+      "path": "apps/cooking_app/src/lib/ranking.ts",
+      "sha256": "79a4637bc940d06e978a129674f8dc9da07581f4271f7d65b11856ef4e3bf9a2",
+      "start_line": 11,
+      "end_line": 16
+    },
+    "rank": {
+      "path": "apps/cooking_app/src/lib/ranking.ts",
+      "sha256": "79a4637bc940d06e978a129674f8dc9da07581f4271f7d65b11856ef4e3bf9a2",
+      "start_line": 25,
+      "end_line": 34
+    }
+  },
+  "steps": [
+    {
+      "id": "score",
+      "title": "이번 주 점수",
+      "source_ids": [
+        "score"
+      ],
+      "explanation": "이번 주(월~일)에 저장한 기록마다 영상 100P, 단계를 고쳤으면 +50P, 공유물 앱 표시 +20P를 더하고, 이번 주에 완료한 미션 보너스를 더합니다. 배지 포인트는 누적 보상이라 주간 점수에 넣지 않습니다.",
+      "input": "기록 목록, 완료 미션 키",
+      "output": "주간 점수",
+      "reason": "저장된 누적 포인트에는 날짜가 없어서, 기록 날짜로 주간 점수를 다시 계산합니다.",
+      "question": "지난주 기록은?",
+      "answer": "weekStart 이전이라 세지 않습니다(단위 시험).",
+      "next": [
+        "rank"
+      ]
+    },
+    {
+      "id": "rank",
+      "title": "순위와 다음 등수까지",
+      "source_ids": [
+        "rank"
+      ],
+      "explanation": "다른 참가자 목록에 '나'를 넣어 점수순으로 정렬하고(동점이면 나를 위로) 순위를 붙입니다. toNext는 바로 위 사람을 넘는 데 필요한 점수를 돌려줍니다. 지금은 서버에 랭킹 API가 없어 '예시 ·'로 표시한 참가자 6명과 비교합니다.",
+      "input": "내 점수, 참가자 목록",
+      "output": "순위 목록, 다음 등수까지 점수",
+      "reason": "경쟁 동기를 주되, 예시 참가자를 실제 사용자처럼 보이지 않게 이름과 색으로 구분합니다.",
+      "question": "실제 랭킹은 언제?",
+      "answer": "팀 서버에 주간 점수 수집·조회 API가 생기면 rankRows에 실제 목록을 넘기면 됩니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "score",
+      "to": "rank",
+      "kind": "data_flow",
+      "source_ids": [
+        "score",
+        "rank"
+      ],
+      "explanation": "weeklyScore 결과를 rankRows에 넘깁니다(홈·랭킹 화면)."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-262",
+    "walkthrough_id": "S15P31E109-262",
+    "snapshot_digest": "a5e85339fc6b88b708a762a065359efbe218beb5f4bad36ee197919f15d611db"
+  },
+  "limitations": [
+    "검증: 단위 시험 21/21(랭킹 3건 추가), tsc 0, 웹 헤드리스로 계란말이 기록 후 랭킹 '6위 · 270P'(100+20+미션 150), '31P 더 모으면 5위' 확인. 실제 다른 사용자 순위는 서버 필요(미구현).",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

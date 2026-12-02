@@ -1,0 +1,116 @@
+{
+  "schema_sha256": "6113e218e73615c391ac4b56344a2134984d47620e9b43d0c3598da1d22b0b47",
+  "scope": "Binary review decisions and exact-version training adoption; synthetic in-memory fixtures",
+  "checked_at_utc": "2026-10-11T21:48:26.802Z",
+  "checks": [
+    {
+      "id": "accept_without_manual_reason_or_timing",
+      "expected": "accept",
+      "passed": true,
+      "error": null,
+      "rows": [
+        {
+          "reason": "",
+          "active_seconds": "0.000"
+        }
+      ]
+    },
+    {
+      "id": "reject_without_manual_reason",
+      "expected": "accept",
+      "passed": true,
+      "error": null,
+      "rows": []
+    },
+    {
+      "id": "revise_not_a_human_action",
+      "expected": "reject",
+      "passed": true,
+      "error": {
+        "message": "new row for relation \"review_decision\" violates check constraint \"review_decision_decision_check\"",
+        "code": "23514"
+      },
+      "rows": null
+    },
+    {
+      "id": "unreviewed_proposal_export_blocked",
+      "expected": "reject",
+      "passed": true,
+      "error": {
+        "message": "Training export requires an explicit accept decision for this annotation version",
+        "code": "P0001"
+      },
+      "rows": null
+    },
+    {
+      "id": "rejected_proposal_export_blocked",
+      "expected": "reject",
+      "passed": true,
+      "error": {
+        "message": "Training export requires an explicit accept decision for this annotation version",
+        "code": "P0001"
+      },
+      "rows": null
+    },
+    {
+      "id": "accepted_proposal_exports_without_manual_label_copy",
+      "expected": "accept",
+      "passed": true,
+      "error": null,
+      "rows": []
+    },
+    {
+      "id": "acceptance_of_another_version_does_not_transfer",
+      "expected": "reject",
+      "passed": true,
+      "error": {
+        "message": "Training export requires an explicit accept decision for this annotation version",
+        "code": "P0001"
+      },
+      "rows": null
+    },
+    {
+      "id": "latest_rejection_blocks_new_export",
+      "expected": "reject",
+      "passed": true,
+      "error": {
+        "message": "Training export requires an explicit accept decision for this annotation version",
+        "code": "P0001"
+      },
+      "rows": null
+    },
+    {
+      "id": "latest_acceptance_permits_export",
+      "expected": "accept",
+      "passed": true,
+      "error": null,
+      "rows": []
+    },
+    {
+      "id": "sealed_label_cannot_be_manually_edited",
+      "expected": "reject",
+      "passed": true,
+      "error": {
+        "message": "annotation is append-only; create a new version or result",
+        "code": "P0001"
+      },
+      "rows": null
+    },
+    {
+      "id": "unsealed_proposal_cannot_be_reviewed",
+      "expected": "reject",
+      "passed": true,
+      "error": {
+        "message": "Review a sealed proposal; revisions require a new annotation version",
+        "code": "P0001"
+      },
+      "rows": null
+    }
+  ],
+  "limitations": [
+    "Reviewer identity must be supplied by an authenticated human-review endpoint; a free-text ID alone does not prove human identity.",
+    "Previously exported files are immutable historical artifacts; downstream withdrawal after a later rejection is not implemented."
+  ],
+  "passed": 11,
+  "failed": 0
+}

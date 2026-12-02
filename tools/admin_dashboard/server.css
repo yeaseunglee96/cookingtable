@@ -1,0 +1,138 @@
+/* 서버 화면 지표 격자 — 시안 A 벤토(2026-10-30 사용자 선택). 모든 규칙은 .sb 안에서만 쓴다.
+   2차 수정: 작업 칸의 빈 공간을 없애고, 그래프는 칸 크기 그대로 축·시각과 함께 크게 그린다. */
+:root { --sb-accent: #8cace6; --sb-ink: #111214; --sb-ink-on: #f1f2f4; --sb-ink-soft: #a5a9b0; --sb-line: var(--primary); --sb-safe: rgba(30, 142, 62, .1); --sb-job: rgba(0, 0, 0, .05);
+  /* S15P31E109-849: 밝은 테마는 개요 그림(.ov-fig)처럼 옅은 푸른 회색 판 위 흰 칸, 어두운 칸 없이 같은 흰 칸으로 */
+  --sb-panel: var(--sc-low); --sb-pad: 24px; --sb-tile: var(--surface); --sb-dark-bg: var(--surface); --sb-dark-ink: var(--on-surface); --sb-dark-soft: var(--on-surface-variant); --sb-dark-line: none;
+  --sb-pill: var(--sc-high); --sb-pill-ink: var(--on-surface); }
+:root[data-theme="dark"] { --sb-safe: rgba(109, 213, 140, .1); --sb-job: rgba(255, 255, 255, .05);
+  --sb-panel: transparent; --sb-pad: 0; --sb-tile: var(--sc); --sb-dark-bg: var(--sb-ink); --sb-dark-ink: var(--sb-ink-on); --sb-dark-soft: var(--sb-ink-soft); --sb-dark-line: inset 0 0 0 1px rgba(255, 255, 255, .1);
+  --sb-pill: var(--sb-ink); --sb-pill-ink: var(--sb-ink-on); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sb-safe: rgba(109, 213, 140, .1); --sb-job: rgba(255, 255, 255, .05);
+  --sb-panel: transparent; --sb-pad: 0; --sb-tile: var(--sc); --sb-dark-bg: var(--sb-ink); --sb-dark-ink: var(--sb-ink-on); --sb-dark-soft: var(--sb-ink-soft); --sb-dark-line: inset 0 0 0 1px rgba(255, 255, 255, .1);
+  --sb-pill: var(--sb-ink); --sb-pill-ink: var(--sb-ink-on); } }
+
+.sb { display: grid; gap: 16px; grid-template-columns: repeat(12, minmax(0, 1fr)); padding: var(--sb-pad); border-radius: 20px; background: var(--sb-panel); }
+.sb .t { position: relative; min-width: 0; overflow: hidden; border-radius: 22px; background: var(--sb-tile); padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+.sb .t.dark { background: var(--sb-dark-bg); color: var(--sb-dark-ink); box-shadow: var(--sb-dark-line); }
+.sb .t.dark .sub { color: var(--sb-dark-ink); }
+.sb .head { display: flex; justify-content: space-between; align-items: start; gap: 8px 16px; flex-wrap: wrap; }
+.sb .k { font-size: 13px; line-height: 1.4; font-variant-numeric: tabular-nums; color: var(--on-surface-variant); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.sb .dot-sep::before { content: "·"; }
+.sb .name { font-size: 17px; font-weight: 700; }
+.sb .v { font-size: clamp(30px, 2.8vw, 40px); line-height: 1.1; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.sb .v small { font-size: 15px; font-weight: 400; color: var(--on-surface-variant); margin-left: 6px; letter-spacing: 0; }
+.sb .t.dark .v small { color: var(--sb-dark-soft); }
+.sb .sub { font-size: 13px; color: var(--on-surface-variant); line-height: 1.55; }
+.sb .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: end; gap: 8px; }
+.sb .pill { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 12px; border-radius: 999px; font-size: 13px; background: var(--sb-pill); color: var(--sb-pill-ink); white-space: nowrap; }
+.sb .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--sb-accent); }
+.sb .pill.warn::before { background: #f5b400; }
+.sb .t.dark .pill { background: var(--sb-pill); }
+.sb .state { flex-shrink: 0; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+.sb .state.ok { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+.sb .state.warn { background: var(--warn-container); color: var(--on-warn-container); }
+.sb .state.bad { background: var(--error-container); color: var(--on-error-container); }
+.sb .state svg { width: 14px; height: 14px; fill: currentColor; }
+
+/* 그래프: 칸 크기에 맞춰 JS가 다시 그린다 */
+.sb .plot { height: 190px; margin: 0 -6px; cursor: crosshair; }
+.sb .plot svg { display: block; overflow: visible; }
+.sb .grid { stroke: var(--outline-variant); stroke-width: 1; }
+.sb .ax { font-size: 12px; fill: var(--on-surface-variant); font-variant-numeric: tabular-nums; }
+.sb .note { font-size: 12px; font-weight: 700; fill: #1e8e3e; }
+.sb .note.thr-t { fill: #d93025; }
+.sb .band { fill: var(--sb-safe); }
+.sb .job-band { fill: var(--sb-job); }
+.sb .burst .band + text, .sb .note { paint-order: stroke; stroke: var(--sb-tile); stroke-width: 3px; }
+.sb .ln { fill: none; stroke: var(--sb-line); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.sb .end { fill: var(--sb-line); stroke: var(--sb-tile); stroke-width: 2; }
+.sb .thr { stroke: #d93025; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.sb .bar { fill: var(--sb-line); opacity: .45; }
+.sb .bar.now { opacity: 1; }
+.sb .cross { stroke: var(--on-surface); stroke-width: 1; stroke-opacity: .4; }
+.sb .hover { fill: var(--sb-line); stroke: var(--sb-tile); stroke-width: 2; }
+.sb-tip { position: fixed; z-index: 60; pointer-events: none; padding: 8px 12px; border-radius: 12px; background: var(--sb-ink); color: var(--sb-ink-on); font-size: 13px; line-height: 1.45; box-shadow: var(--elev-2); opacity: 0; transition: opacity .1s; white-space: nowrap; }
+.sb-tip.on { opacity: 1; }
+.sb-tip b { font-variant-numeric: tabular-nums; }
+.sb-tip .soft { color: var(--sb-ink-soft); }
+
+/* 작업 칸: 실행 중 1건 + 대기열 목록 */
+.sb .job { border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.sb .job.run { background: var(--sb-ink); color: var(--sb-ink-on); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.sb .job.run .k { color: var(--sb-ink-soft); }
+.sb .job .title { font-size: 17px; font-weight: 700; }
+.sb .stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.sb .stages li { font-size: 12px; color: var(--sb-ink-soft); display: flex; flex-direction: column; gap: 6px; }
+.sb .stages li span { height: 6px; border-radius: 3px; background: #3a3d42; }
+.sb .stages li.done span { background: var(--sb-ink-on); }
+.sb .stages li.now { color: var(--sb-ink-on); font-weight: 700; }
+.sb .stages li.now span { background: var(--sb-accent); }
+.sb .queue { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.sb .queue li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 4px; border-top: 1px solid var(--outline-variant); font-size: 15px; }
+.sb .queue .qn { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--sc-highest); font-size: 12px; font-weight: 700; }
+
+/* 점 격자: 24시간 CPU */
+.sb .heatmap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 10px; align-items: center; }
+.sb .dl { font-size: 12px; color: var(--on-surface-variant); white-space: nowrap; }
+.sb .dots { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; }
+.sb .dots i { display: block; aspect-ratio: 1; max-width: 34px; border-radius: 50%; background: var(--sb-line); cursor: default; }
+.sb .dticks { display: grid; grid-template-columns: repeat(4, 1fr); font-size: 12px; color: var(--on-surface-variant); }
+.sb .heat .heatmap { margin: auto 0; }
+
+/* 디스크 원 */
+.sb .ringrow { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; margin: auto 0; }
+.sb .ring { display: block; width: min(210px, 100%); height: auto; aspect-ratio: 1; flex-shrink: 0; }
+.sb .ringrow .v { margin-top: 0; }
+.sb .ring-bg { fill: none; stroke: var(--sc-highest); stroke-width: 18; }
+.sb .ring-fg { fill: none; stroke: var(--sb-line); stroke-width: 18; stroke-linecap: round; }
+.sb .ring-warn { stroke: #d93025; stroke-width: 3; stroke-linecap: round; }
+.sb .ring text { font-size: 22px; font-weight: 700; fill: var(--on-surface); font-variant-numeric: tabular-nums; }
+
+/* 배치: 작업 7 + CPU 5 / 버스트 6 + 메모리 6 / 요청 5 + 디스크 4 + 경보 3 */
+.sb .jobs { grid-column: span 7; }
+.sb .heat { grid-column: span 5; }
+.sb .burst, .sb .mem { grid-column: span 6; }
+.sb .reqs { grid-column: span 5; }
+.sb .disk { grid-column: span 4; }
+.sb .alert { grid-column: span 3; }
+
+@media (max-width: 1200px) {
+  .sb { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .sb .jobs, .sb .heat, .sb .burst, .sb .mem { grid-column: 1 / -1; }
+  .sb .reqs { grid-column: 1 / -1; }
+  .sb .disk, .sb .alert { grid-column: span 3; }
+}
+@media (max-width: 600px) {
+  :root { --sb-pad: 16px; }
+  .sb { grid-template-columns: 1fr; }
+  .sb > * { grid-column: 1 / -1 !important; }
+  .sb .t { padding: 16px; }
+  .sb .queue li { grid-template-columns: 28px minmax(0, 1fr); }
+  .sb .queue li .k { grid-column: 2; }
+  .sb .plot { height: 160px; }
+}
+
+/* S15P31E109-847: 실제 값 화면. 수집 실패 문구, 판독 처리 세 숫자, 지금 볼 것 목록 */
+.sv-fail { margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--error-container); color: var(--on-error-container); font-size: 14px; line-height: 1.5; }
+.sv-fail b { margin-right: 6px; }
+.sv-fail-w { margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: var(--w-bad, var(--error)); }
+.sv-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0 4px; }
+.sv-counts > div { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 14px; background: var(--sc-low); }
+.sv-counts span { font-size: 13px; color: var(--on-surface-variant); }
+.sv-counts b { font-size: 32px; line-height: 1.1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sv-counts small { font-size: 13px; color: var(--on-surface-variant); }
+.sv-counts .bad b { color: var(--error, #d93025); }
+.sv-notes { margin: 8px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.6; }
+.sv-notes .soft { color: var(--on-surface-variant); font-size: 13px; }
+.sv-notes .mono { font-size: 12px; color: var(--on-surface-variant); }
+.sv-alerts { margin: 8px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.55; display: flex; flex-direction: column; gap: 4px; }
+.sv-alerts li.bad::marker { color: #d93025; }
+.sv-alerts li.warn::marker { color: #f5b400; }
+.sb .dots i.none { background: transparent; box-shadow: inset 0 0 0 1px var(--outline-variant); }
+.sb .queue .qn.bad { background: var(--error-container); color: var(--on-error-container); }
+.sb .reqs .foot { flex-direction: column; align-items: stretch; padding-top: 12px; border-top: 1px solid var(--outline-variant); }
+.sb .reqs .foot .v small { margin-right: 14px; }
+@media (max-width: 600px) { .sv-counts { gap: 8px; } .sv-counts b { font-size: 26px; } }
+.sv-cap { margin: 18px 0 0; font-size: 13px; color: var(--on-surface-variant); text-align: center; }
+/* S15P31E109-851: 판독 Pod GPU 사용률 24시간 그래프 칸 */
+.sb .gpu { grid-column: 1 / -1; }

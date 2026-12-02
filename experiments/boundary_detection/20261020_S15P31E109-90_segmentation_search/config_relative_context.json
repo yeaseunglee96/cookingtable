@@ -1,0 +1,58 @@
+{
+  "task": "S15P31E109-90",
+  "feature_set": "20261020_local_clip_dino_2fps",
+  "spatial_feature_set": "20261020_dino_spatial_tiles_2fps_v1",
+  "spatial_projection_seed": 90,
+  "spatial_projection_dim": 256,
+  "spatial_feature_key": "dino_spatial_rp256",
+  "seed": "S15P31E109-90-v1",
+  "encoders": [
+    "clip",
+    "dino_mean",
+    "dino_spatial_rp256"
+  ],
+  "windows_s": [
+    1,
+    2
+  ],
+  "proposal_source": "20261020_wave19_late_fusion_all32",
+  "neighbors": 3,
+  "descriptor": "transition",
+  "negative_modes": [
+    "uniform",
+    "proposals"
+  ],
+  "mixtures": [
+    "template",
+    "with_hsv",
+    "with_votes",
+    "with_both"
+  ],
+  "floors": [
+    0.35,
+    0.45,
+    0.5,
+    0.55
+  ],
+  "spacing_s": [
+    0.5,
+    1,
+    2
+  ],
+  "cap_per_min": [
+    null,
+    3,
+    6
+  ],
+  "support_radius_s": 1,
+  "paid_api_calls_allowed": false,
+  "new_encoder_training": false,
+  "new_trainable_head": false,
+  "scope": "Fixed numerical transforms of user-approved frozen CLIP/DINO only. Compare original transition,unit difference and independently per-video centered transition on unchanged frozen proposal positions. No fitted transform,trainable head,encoder forwards or paid calls. Original1728 configurations remain exact controls;verify all55296 control predictions after completion.",
+  "descriptor_modes": [
+    "transition",
+    "unit_difference",
+    "centered_transition"
+  ],
+  "selector": "positive_pruned"
+}

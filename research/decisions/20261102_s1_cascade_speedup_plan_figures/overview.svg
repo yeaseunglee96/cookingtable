@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" role="img" aria-labelledby="s1plan-title s1plan-desc">
+<title id="s1plan-title">S1 향후 계획의 두 트랙</title><desc id="s1plan-desc">트랙 1은 값싼 CPU 신호로 후보를 고른 뒤 그 주변에서만 IVN을 돌려 처리 시간을 줄입니다. 트랙 2는 EPIC-KITCHENS-100 88시간의 이미 추출된 특징으로 TCN 계열 모델을 사전학습하고 우리 사람 검수 16편에서 미세조정·평가합니다.</desc>
+<defs><marker id="s1plan-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6" fill="none" stroke="#5b5162"/></marker></defs>
+<g font-family="Pretendard,sans-serif" text-anchor="middle" fill="#17121b">
+<text x="20" y="34" text-anchor="start" font-size="17" font-weight="700">트랙 1 · 처리 속도</text>
+<rect x="20" y="48" width="215" height="92" fill="white" stroke="#302638"/><text x="127" y="86" font-size="18" font-weight="700">디코딩 4fps</text><text x="127" y="114" font-size="14">한 번만, 두 단계가 같이 씀</text>
+<path d="M235 94H262" fill="none" stroke="#5b5162" stroke-width="2" marker-end="url(#s1plan-arrow)"/>
+<rect x="270" y="48" width="215" height="92" fill="white" stroke="#302638"/><text x="377" y="86" font-size="18" font-weight="700">값싼 선별 (CPU)</text><text x="377" y="114" font-size="14">저수준 · KTS, 분당 8개</text>
+<path d="M485 94H512" fill="none" stroke="#5b5162" stroke-width="2" marker-end="url(#s1plan-arrow)"/>
+<rect x="520" y="48" width="215" height="92" fill="#f3eefa" stroke="#8050b9"/><text x="627" y="86" font-size="18" font-weight="700">IVN 확인 (GPU)</text><text x="627" y="114" font-size="14">후보 ±2초만, 영상의 약 49%</text>
+<path d="M735 94H762" fill="none" stroke="#5b5162" stroke-width="2" marker-end="url(#s1plan-arrow)"/>
+<rect x="770" y="48" width="210" height="92" fill="white" stroke="#302638"/><text x="875" y="86" font-size="18" font-weight="700">최종 후보</text><text x="875" y="114" font-size="14">분당 4개 → S3</text>
+<text x="20" y="194" text-anchor="start" font-size="17" font-weight="700">트랙 2 · 모델 성능</text>
+<rect x="20" y="208" width="215" height="92" fill="white" stroke="#302638"/><text x="127" y="246" font-size="18" font-weight="700">EK100 88시간</text><text x="127" y="274" font-size="14">IVN·색 특징 추출 완료</text>
+<path d="M235 254H262" fill="none" stroke="#5b5162" stroke-width="2" marker-end="url(#s1plan-arrow)"/>
+<rect x="270" y="208" width="215" height="92" fill="white" stroke="#302638"/><text x="377" y="246" font-size="18" font-weight="700">라벨 전처리</text><text x="377" y="274" font-size="14">겹침 정리, 짧은 구간 흡수</text>
+<path d="M485 254H512" fill="none" stroke="#5b5162" stroke-width="2" marker-end="url(#s1plan-arrow)"/>
+<rect x="520" y="208" width="215" height="92" fill="#f3eefa" stroke="#8050b9"/><text x="627" y="246" font-size="18" font-weight="700">TCN 계열 사전학습</text><text x="627" y="274" font-size="14">M0~M8 후보 구조</text>
+<path d="M735 254H762" fill="none" stroke="#5b5162" stroke-width="2" marker-end="url(#s1plan-arrow)"/>
+<rect x="770" y="208" width="210" height="92" fill="white" stroke="#302638"/><text x="875" y="246" font-size="18" font-weight="700">우리 16편</text><text x="875" y="274" font-size="14">미세조정 · 평가</text>
+</g></svg>

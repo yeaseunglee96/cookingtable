@@ -1,0 +1,152 @@
+{
+ "schema_version": "1.0",
+ "id": "S15P31E109-550",
+ "title": "리워드 운영자 API: 없는 ID 404와 운영자 확인 주소",
+ "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-550",
+ "issues": [
+  {
+   "key": "S15P31E109-550",
+   "url": "https://ssafy.atlassian.net/browse/S15P31E109-550",
+   "relation": "implements"
+  }
+ ],
+ "snapshot": {
+  "head": "15fecd676aacb5760a5fdd1146213de4438f6a8d",
+  "dirty": false,
+  "digest": "ff17fb4c0b246e23820cfe0b123f8b706f21b1a1c9fcc1176d09432a0d449289",
+  "mode": "commit-blob-hashes"
+ },
+ "sources": {
+  "me": {
+   "path": "services/app-service/src/main/java/com/robotable/app/RewardAdmin.java",
+   "sha256": "f69f275b4d706c40ff67481079933066d4f6ff750313196b5b97900c9668a0cb",
+   "start_line": 60,
+   "end_line": 67
+  },
+  "sub": {
+   "path": "services/app-service/src/main/java/com/robotable/app/RewardAdmin.java",
+   "sha256": "f69f275b4d706c40ff67481079933066d4f6ff750313196b5b97900c9668a0cb",
+   "start_line": 81,
+   "end_line": 112
+  },
+  "pay": {
+   "path": "services/app-service/src/main/java/com/robotable/app/Reward.java",
+   "sha256": "2ba625d53c506d4876003b31dfc383c73b896f7def159ebb918d2484c4bd5966",
+   "start_line": 77,
+   "end_line": 93
+  },
+  "test": {
+   "path": "services/app-service/src/test/java/com/robotable/app/RewardAdminLookupTest.java",
+   "sha256": "57bfba3fd568caec812b0ebe29b1a21d9dcf6e9fd91fd041cfe7660c79b28396",
+   "start_line": 57,
+   "end_line": 84
+  }
+ },
+ "steps": [
+  {
+   "id": "me",
+   "title": "GET /admin/rewards/me: 운영자 확인",
+   "source_ids": [
+    "me"
+   ],
+   "explanation": "@Caller.Admin이 운영자가 아니면 403을 던지고, 운영자면 operator와 rewards_enabled를 돌려줍니다. requireOn을 부르지 않아 리워드가 꺼져 있어도 200입니다.",
+   "input": "로그인 토큰(roles ADMIN) 또는 dev X-Owner-Id",
+   "output": "{operator, rewards_enabled} / 403",
+   "reason": "앱이 출금 목록을 읽어 운영자를 판별하면 리워드가 꺼졌을 때 운영자도 503을 받아 '운영자만' 안내가 잘못 나옵니다(MR !439 질문 2).",
+   "question": "앱은 무엇을 바꾸나요?",
+   "answer": "isRewardAdmin이 이 주소를 부르도록 바꾸면 됩니다(510, 진미리).",
+   "next": [
+    "sub"
+   ]
+  },
+  {
+   "id": "sub",
+   "title": "없는 신청 ID는 404 no_submission",
+   "source_ids": [
+    "sub"
+   ],
+   "explanation": "approve·reject·revoke가 DB 함수를 부르기 전에 신청이 있는지 먼저 봅니다. 없으면 404 no_submission입니다.",
+   "input": "POST /admin/rewards/submissions/{id}/approve|reject|revoke",
+   "output": "기존 응답 / 404",
+   "reason": "reward.approve와 revoke는 행을 못 찾으면 NULL로 계속 진행하다가 NOT NULL 제약에서 실패해 500이 났고, reject는 409 wrong_state로 답했습니다. 오타와 이미 처리된 신청을 구분할 수 없었습니다.",
+   "question": "돈이 잘못 움직일 수 있었나요?",
+   "answer": "아니요. DB가 거절해 트랜잭션이 되돌려졌습니다. 응답 코드만 틀렸습니다.",
+   "next": [
+    "pay"
+   ]
+  },
+  {
+   "id": "pay",
+   "title": "없는 출금 ID는 404 no_payout",
+   "source_ids": [
+    "pay"
+   ],
+   "explanation": "reward.set_payout_state가 내는 'no payout'을 no_payout(404)으로 바꿉니다. 전에는 어느 규칙에도 맞지 않아 500이었습니다.",
+   "input": "POST /admin/rewards/payouts/{id}/approve|cancel",
+   "output": "404 no_payout",
+   "reason": "DB 함수는 그대로 두고 문구를 코드로 바꾸는 기존 방식에 한 줄을 더했습니다. 마이그레이션이 필요 없습니다.",
+   "question": "'no verified payout method'와 헷갈리지 않나요?",
+   "answer": "그 문구에는 'no payout'이 이어서 나오지 않고, 그 규칙이 먼저 검사됩니다.",
+   "next": [
+    "test"
+   ]
+  },
+  {
+   "id": "test",
+   "title": "통합 시험",
+   "source_ids": [
+    "test"
+   ],
+   "explanation": "리워드 켠 서버와 끈 서버 두 개를 임시 PostgreSQL 16에 띄웁니다. 없는 ID 다섯 경우가 404와 코드를 받고 운영 기록이 남지 않는지, /me가 운영자에게 켜짐·꺼짐을 알려 주고 다른 사람에게 403인지 봅니다.",
+   "input": "실제 HTTP",
+   "output": "2/2, 전체 140(5 건너뜀)",
+   "reason": "고치기 전 코드에서 이 시험이 500과 404(주소 없음)로 실패하는 것을 먼저 확인했습니다.",
+   "question": "운영 토큰 경로도 시험했나요?",
+   "answer": "아니요. dev-header로만 했습니다. 운영자 판별은 기존 @Caller.Admin을 그대로 씁니다.",
+   "next": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "me",
+   "to": "sub",
+   "kind": "reading_order",
+   "source_ids": [
+    "me",
+    "sub"
+   ],
+   "explanation": "같은 RewardAdmin 안에서 이어 읽습니다."
+  },
+  {
+   "from": "sub",
+   "to": "pay",
+   "kind": "reading_order",
+   "source_ids": [
+    "sub",
+    "pay"
+   ],
+   "explanation": "신청 다음 출금입니다."
+  },
+  {
+   "from": "test",
+   "to": "sub",
+   "kind": "calls",
+   "source_ids": [
+    "test",
+    "sub"
+   ],
+   "explanation": "시험이 HTTP로 부릅니다."
+  }
+ ],
+ "action": {
+  "type": "code_reading.open",
+  "method": "GET",
+  "href": "/read/S15P31E109-550",
+  "walkthrough_id": "S15P31E109-550",
+  "snapshot_digest": "ff17fb4c0b246e23820cfe0b123f8b706f21b1a1c9fcc1176d09432a0d449289"
+ },
+ "limitations": [
+  "앱의 isRewardAdmin 변경은 510(진미리) 몫입니다.",
+  "운영 토큰 경로는 dev-header로만 시험했습니다."
+ ]
+}

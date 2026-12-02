@@ -1,0 +1,241 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-235",
+  "title": "How can methods and actual values be read directly from the research chart?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-235",
+  "snapshot": {
+    "head": "ce2321dbac5ff8af0f08a666bbe83ec7f28fb453",
+    "dirty": true,
+    "digest": "9e7c9ddf9e9147fdaa636203a70af0eaa42fe59a26d224f277e304feaa58a763",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "gate": {
+      "path": "tools/admin_dashboard/research.js",
+      "sha256": "7e50de17cc6370343c9c94975007cf7c05b1489240eeeb96ebee6edc28ee2fc7",
+      "start_line": 68,
+      "end_line": 79
+    },
+    "chart": {
+      "path": "tools/admin_dashboard/research.js",
+      "sha256": "7e50de17cc6370343c9c94975007cf7c05b1489240eeeb96ebee6edc28ee2fc7",
+      "start_line": 80,
+      "end_line": 98
+    },
+    "selection": {
+      "path": "tools/admin_dashboard/research.js",
+      "sha256": "7e50de17cc6370343c9c94975007cf7c05b1489240eeeb96ebee6edc28ee2fc7",
+      "start_line": 99,
+      "end_line": 119
+    },
+    "layout": {
+      "path": "tools/admin_dashboard/dashboard.css",
+      "sha256": "047eebc2bee381031f2472fbebb04184340d65cb2ef54fbbe0a95f76456fc2c2",
+      "start_line": 65,
+      "end_line": 66
+    },
+    "tests": {
+      "path": "tools/admin_dashboard/test_chart_readability.js",
+      "sha256": "c00953728fc10b7c91b41248459924a7386fbf0732ff678c7a60d73aa04da047",
+      "start_line": 1,
+      "end_line": 11
+    },
+    "review": {
+      "path": "tools/admin_dashboard/verification/task235-blind-chart.json",
+      "sha256": "1780143c5e1937ad1a9f786324dc170758b9affc01b30a6670645b0d6b2a5ba5",
+      "start_line": 1,
+      "end_line": 50
+    },
+    "checks": {
+      "path": "tools/admin_dashboard/verification/task235-checks.json",
+      "sha256": "6b4445cd0a34431af3a40a32ff5533f4179e67f3797d0025d83fd5dbcaeade12",
+      "start_line": 1,
+      "end_line": 53
+    }
+  },
+  "steps": [
+    {
+      "id": "gate",
+      "title": "1. Existing comparison gate remains unchanged",
+      "source_ids": [
+        "gate"
+      ],
+      "explanation": "Existing comparison gate remains unchanged",
+      "input": "Existing measured records and explicit unknown values",
+      "output": "Readable chart with unchanged scientific gate",
+      "reason": "Understand values without locating the paired table",
+      "question": "Does a clearer bar label establish a new comparison or improvement?",
+      "answer": "No. Existing eligibility, source scope and unknown values are preserved.",
+      "next": [
+        "chart"
+      ]
+    },
+    {
+      "id": "chart",
+      "title": "2. Read method labels, values, scale and missing states",
+      "source_ids": [
+        "chart"
+      ],
+      "explanation": "Read method labels, values, scale and missing states",
+      "input": "Existing measured records and explicit unknown values",
+      "output": "Readable chart with unchanged scientific gate",
+      "reason": "Understand values without locating the paired table",
+      "question": "Does a clearer bar label establish a new comparison or improvement?",
+      "answer": "No. Existing eligibility, source scope and unknown values are preserved.",
+      "next": [
+        "selection"
+      ]
+    },
+    {
+      "id": "selection",
+      "title": "3. Preserve paired table and run selection",
+      "source_ids": [
+        "selection"
+      ],
+      "explanation": "Preserve paired table and run selection",
+      "input": "Existing measured records and explicit unknown values",
+      "output": "Readable chart with unchanged scientific gate",
+      "reason": "Understand values without locating the paired table",
+      "question": "Does a clearer bar label establish a new comparison or improvement?",
+      "answer": "No. Existing eligibility, source scope and unknown values are preserved.",
+      "next": [
+        "layout"
+      ]
+    },
+    {
+      "id": "layout",
+      "title": "4. Compact responsive neutral chart layout",
+      "source_ids": [
+        "layout"
+      ],
+      "explanation": "Compact responsive neutral chart layout",
+      "input": "Existing measured records and explicit unknown values",
+      "output": "Readable chart with unchanged scientific gate",
+      "reason": "Understand values without locating the paired table",
+      "question": "Does a clearer bar label establish a new comparison or improvement?",
+      "answer": "No. Existing eligibility, source scope and unknown values are preserved.",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "5. Five focused readability and nonmutation checks",
+      "source_ids": [
+        "tests"
+      ],
+      "explanation": "Five focused readability and nonmutation checks",
+      "input": "Existing measured records and explicit unknown values",
+      "output": "Readable chart with unchanged scientific gate",
+      "reason": "Understand values without locating the paired table",
+      "question": "Does a clearer bar label establish a new comparison or improvement?",
+      "answer": "No. Existing eligibility, source scope and unknown values are preserved.",
+      "next": [
+        "review"
+      ]
+    },
+    {
+      "id": "review",
+      "title": "6. Independent image-only review and its explicit limits",
+      "source_ids": [
+        "review"
+      ],
+      "explanation": "Independent image-only review and its explicit limits",
+      "input": "Existing measured records and explicit unknown values",
+      "output": "Readable chart with unchanged scientific gate",
+      "reason": "Understand values without locating the paired table",
+      "question": "Does a clearer bar label establish a new comparison or improvement?",
+      "answer": "No. Existing eligibility, source scope and unknown values are preserved.",
+      "next": [
+        "checks"
+      ]
+    },
+    {
+      "id": "checks",
+      "title": "7. Actual browser and full-suite evidence",
+      "source_ids": [
+        "checks"
+      ],
+      "explanation": "Actual browser and full-suite evidence",
+      "input": "Existing measured records and explicit unknown values",
+      "output": "Readable chart with unchanged scientific gate",
+      "reason": "Understand values without locating the paired table",
+      "question": "Does a clearer bar label establish a new comparison or improvement?",
+      "answer": "No. Existing eligibility, source scope and unknown values are preserved.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "gate",
+      "to": "chart",
+      "kind": "reading_order",
+      "source_ids": [
+        "gate",
+        "chart"
+      ],
+      "explanation": "Read rendering, unchanged gates and actual evidence in order."
+    },
+    {
+      "from": "chart",
+      "to": "selection",
+      "kind": "reading_order",
+      "source_ids": [
+        "chart",
+        "selection"
+      ],
+      "explanation": "Read rendering, unchanged gates and actual evidence in order."
+    },
+    {
+      "from": "selection",
+      "to": "layout",
+      "kind": "reading_order",
+      "source_ids": [
+        "selection",
+        "layout"
+      ],
+      "explanation": "Read rendering, unchanged gates and actual evidence in order."
+    },
+    {
+      "from": "layout",
+      "to": "tests",
+      "kind": "reading_order",
+      "source_ids": [
+        "layout",
+        "tests"
+      ],
+      "explanation": "Read rendering, unchanged gates and actual evidence in order."
+    },
+    {
+      "from": "tests",
+      "to": "review",
+      "kind": "reading_order",
+      "source_ids": [
+        "tests",
+        "review"
+      ],
+      "explanation": "Read rendering, unchanged gates and actual evidence in order."
+    },
+    {
+      "from": "review",
+      "to": "checks",
+      "kind": "reading_order",
+      "source_ids": [
+        "review",
+        "checks"
+      ],
+      "explanation": "Read rendering, unchanged gates and actual evidence in order."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-235",
+    "walkthrough_id": "S15P31E109-235",
+    "snapshot_digest": "9e7c9ddf9e9147fdaa636203a70af0eaa42fe59a26d224f277e304feaa58a763"
+  },
+  "limitations": [
+    "Image-only Luna observation is not an independent DOM/mobile interaction PASS.",
+    "Actual metric/comparability gates and service cases are unchanged."
+  ]
+}

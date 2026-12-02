@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-222",
+  "title": "Which labels were human-reviewed and what does ten-minute normalized time measure?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-222",
+  "snapshot": {
+    "head": "844aad108b55086b443053cfe7a1c4a4e31d62e5",
+    "dirty": true,
+    "digest": "7d3cdd0b22d77501c760aa794bcb6312ac1e5e98ff16999f299554f25ae8b870",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "sidebar": {
+      "path": "tools/admin_dashboard/index.html",
+      "sha256": "be233cb3f2d247dfd9cc8d9c01bc1e97ee217991594b7e35ade29a061020c1e5",
+      "start_line": 1,
+      "end_line": 15
+    },
+    "audit": {
+      "path": "tools/admin_dashboard/audit_history.py",
+      "sha256": "458dc763d73400b513a1baee291b528b01c8bf10330a85f9c68d1903a9a440e4",
+      "start_line": 1,
+      "end_line": 155
+    },
+    "review": {
+      "path": "tools/admin_dashboard/dashboard.js",
+      "sha256": "a0b338b832793dd2072c67f217b324dbc3d9e6b3b289bc06e6ae9ccb45f243c8",
+      "start_line": 1911,
+      "end_line": 1916
+    },
+    "timing": {
+      "path": "tools/admin_dashboard/dashboard.js",
+      "sha256": "a0b338b832793dd2072c67f217b324dbc3d9e6b3b289bc06e6ae9ccb45f243c8",
+      "start_line": 1917,
+      "end_line": 1918
+    },
+    "detail": {
+      "path": "tools/admin_dashboard/dashboard.js",
+      "sha256": "a0b338b832793dd2072c67f217b324dbc3d9e6b3b289bc06e6ae9ccb45f243c8",
+      "start_line": 1919,
+      "end_line": 1920
+    },
+    "proof": {
+      "path": "tools/admin_dashboard/verification/task222-checks.json",
+      "sha256": "6c2eb8e1267e3e5791e2a486be59a78ce84e091bd361b2be7dd2b7a57429707c",
+      "start_line": 1,
+      "end_line": 341
+    }
+  },
+  "steps": [
+    {
+      "id": "sidebar",
+      "title": "1. One sidebar and no duplicate rail",
+      "source_ids": [
+        "sidebar"
+      ],
+      "explanation": "The layout contains one sidebar/nav and its existing routes. Legacy icon rail CSS/selector was removed.",
+      "input": "Pinned original source metadata and unchangedhistoricalsnapshot",
+      "output": "One sidebar and no duplicate rail",
+      "reason": "Prevent human/model/scope assumptions from storedflags",
+      "question": "Is the black selected navigation item a duplicate icon rail?",
+      "answer": "No. It is the active item in the only sidebar.",
+      "next": [
+        "audit"
+      ]
+    },
+    {
+      "id": "audit",
+      "title": "2. Read original provenance without rewriting history",
+      "source_ids": [
+        "audit"
+      ],
+      "explanation": "The audit matches historical AI/app tracks, retains explicitAI-unreviewed evidence over conflicting export flags, records CSV drift and reproduces the builder denominator.",
+      "input": "Pinned original source metadata and unchangedhistoricalsnapshot",
+      "output": "Read original provenance without rewriting history",
+      "reason": "Prevent human/model/scope assumptions from storedflags",
+      "question": "Does reviewed=true or exporthumantrue prove a human reviewed it?",
+      "answer": "No. Conflicting recipe/import provenance is retained; human_recorded denotes fields, not independently observed review.",
+      "next": [
+        "review"
+      ]
+    },
+    {
+      "id": "review",
+      "title": "3. Bind source interpretation to the audited snapshot",
+      "source_ids": [
+        "review"
+      ],
+      "explanation": "An unmatched snapshot disables the old audit. Per-video source state and neutral CSV labels separate AI application from recorded human-review flags.",
+      "input": "Pinned original source metadata and unchangedhistoricalsnapshot",
+      "output": "Bind source interpretation to the audited snapshot",
+      "reason": "Prevent human/model/scope assumptions from storedflags",
+      "question": "Are all historical videos Gemini1fps?",
+      "answer": "No. Snapshot settings contain25Luna2fps,17Gemini1fps and1unknown; current research is a different domain.",
+      "next": [
+        "timing"
+      ]
+    },
+    {
+      "id": "timing",
+      "title": "4. Show the actual denominator and scoped elapsed time",
+      "source_ids": [
+        "timing"
+      ],
+      "explanation": "The UI explains elapsed divided by aggregated video scope times600seconds. APIattempted/fps and CLIreceipt/manifest denominators remain separate.",
+      "input": "Pinned original source metadata and unchangedhistoricalsnapshot",
+      "output": "Show the actual denominator and scoped elapsed time",
+      "reason": "Prevent human/model/scope assumptions from storedflags",
+      "question": "Is the15.4min median an actual10min fullS4 or serviceE2E run?",
+      "answer": "No. It combines37historical video records with different measured scopes, partial/cache effects and assumptions.",
+      "next": [
+        "detail"
+      ]
+    },
+    {
+      "id": "detail",
+      "title": "5. Expose source flags, hashes and CSV uncertainty",
+      "source_ids": [
+        "detail"
+      ],
+      "explanation": "Detail preserves sourcehashes and conflicting flags, with actualmodel receipt provenance. CurrentCSVcontent mismatch is not used to silently recompute historicalF1.",
+      "input": "Pinned original source metadata and unchangedhistoricalsnapshot",
+      "output": "Expose source flags, hashes and CSV uncertainty",
+      "reason": "Prevent human/model/scope assumptions from storedflags",
+      "question": "Does a currentCSV mismatch mean the historical score was recalculated?",
+      "answer": "No. Originalsnapshot/data/hash are preserved; sourceuncertainty is displayed.",
+      "next": [
+        "proof"
+      ]
+    },
+    {
+      "id": "proof",
+      "title": "6. Read independent arithmetic and actual browser evidence",
+      "source_ids": [
+        "proof"
+      ],
+      "explanation": "Thirty-seven historical values were independently reproduced using the original builder;41regressionchecks and desktop/mobile/actualruntime/research checks remain distinct.",
+      "input": "Pinned original source metadata and unchangedhistoricalsnapshot",
+      "output": "Read independent arithmetic and actual browser evidence",
+      "reason": "Prevent human/model/scope assumptions from storedflags",
+      "question": "Were new model calls or original labels changed?",
+      "answer": "No. This is read-only source audit and presentation; no model/AGY/worker/publication action.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "audit",
+      "to": "review",
+      "kind": "data_flow",
+      "source_ids": [
+        "audit",
+        "review"
+      ],
+      "explanation": "Audit embeds bounded metadata in the existing UI script, without adding a proxy route."
+    },
+    {
+      "from": "detail",
+      "to": "review",
+      "kind": "calls",
+      "source_ids": [
+        "detail",
+        "review"
+      ],
+      "explanation": "sourceEvidence calls historyAudit/reviewLabel/reviewExplanation."
+    },
+    {
+      "from": "detail",
+      "to": "timing",
+      "kind": "reading_order",
+      "source_ids": [
+        "detail",
+        "timing"
+      ],
+      "explanation": "openVideo presents provenance followed by timingEvidence; this is a reading map, not an automatic call graph."
+    },
+    {
+      "from": "audit",
+      "to": "proof",
+      "kind": "data_flow",
+      "source_ids": [
+        "audit",
+        "proof"
+      ],
+      "explanation": "Independent checks compare audit output with the existing builder and originalsource hashes."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-222",
+    "walkthrough_id": "S15P31E109-222",
+    "snapshot_digest": "7d3cdd0b22d77501c760aa794bcb6312ac1e5e98ff16999f299554f25ae8b870"
+  },
+  "limitations": [
+    "Agent-authored source reading map, not a complete automated call graph.",
+    "A hash mismatch must fail409; read markers do not authorize merge."
+  ]
+}

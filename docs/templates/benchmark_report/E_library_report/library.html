@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+</head>
+<body>
+<title>E109 연구 라이브러리</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: 보고서와 같은 토큰. 머리 → 단계 띠 → 최신 벤치마크 → 기록 목록(펼치면 보고서 머리와 같은 메타 칸). 색은 데이터에만. */
+:root{
+  --bg:#f3f4f6; --paper:#ffffff; --ink:#14181f; --ink-2:#434b58; --muted:#7a828f;
+  --line:#e2e5ea; --line-2:#c3c9d2; --tint:#eef0f3; --hover:#f7f8fa;
+  --s-base:#9aa1ab; --s-color:#eb6834; --s-embed:#2a78d6; --s-multi:#1baf7a;
+  --g-a:#14181f; --g-b:#2a78d6; --g-c:#5b6472; --g-d:#b4561f; --g-r:#6a4fc4; --warn-bg:#fdf1e7;
+  --sans:"IBM Plex Sans KR","Pretendard","Malgun Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,"Malgun Gothic",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1115; --paper:#171a1f; --ink:#eef0f3; --ink-2:#b9c0ca; --muted:#8a929e;
+  --line:#272b32; --line-2:#3a3f48; --tint:#1e2229; --hover:#1b1f25;
+  --s-base:#7d848f; --s-color:#d95926; --s-embed:#3987e5; --s-multi:#199e70;
+  --g-a:#eef0f3; --g-b:#5598e7; --g-c:#9aa1ab; --g-d:#e08a55; --g-r:#a58bf0; --warn-bg:#2a1f17; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1115; --paper:#171a1f; --ink:#eef0f3; --ink-2:#b9c0ca; --muted:#8a929e;
+  --line:#272b32; --line-2:#3a3f48; --tint:#1e2229; --hover:#1b1f25;
+  --s-base:#7d848f; --s-color:#d95926; --s-embed:#3987e5; --s-multi:#199e70;
+  --g-a:#eef0f3; --g-b:#5598e7; --g-c:#9aa1ab; --g-d:#e08a55; --g-r:#a58bf0; --warn-bg:#2a1f17; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.62;margin:0;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono)}
+.k{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:2px solid var(--s-embed);outline-offset:2px;border-radius:4px}
+
+/* 머리띠: 보고서의 러닝 헤더와 같은 문법 */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.brand{display:flex;align-items:baseline;gap:10px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.brand small{font-family:var(--mono);font-weight:400;font-size:11.5px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+.nav a{font-size:13.5px;text-decoration:none;color:var(--ink-2);padding:6px 10px;border-radius:6px;white-space:nowrap}
+.nav a:hover{background:var(--tint);color:var(--ink)}
+
+/* 머리 */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;padding-block:56px 40px;align-items:end;border-bottom:1.5px solid var(--ink)}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.14;font-weight:700;letter-spacing:-.025em;margin-top:14px}
+.hero .lead{font-size:16.5px;color:var(--ink-2);max-width:56ch;margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stat{background:var(--paper);padding:16px 18px;display:grid;gap:4px;min-width:0}
+.stat .v{font-family:var(--mono);font-size:32px;line-height:1;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:15px;color:var(--muted);letter-spacing:0}
+.stat span{font-size:13px;color:var(--ink-2)}
+.stat.warn{background:var(--warn-bg)}
+.stat.warn .v{color:var(--g-d)}
+
+/* 단계 띠: S1→S4 실제 순서 */
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr);gap:10px;padding-block:28px}
+.stage{appearance:none;font:inherit;color:inherit;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:4px;cursor:pointer;position:relative;min-width:0}
+.stage:hover{border-color:var(--line-2)}
+.stage[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.stage .no{font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+.stage .no b{font-weight:500;color:var(--ink)}
+.stage .nm{font-size:15px;font-weight:600}
+.stage .ds{font-size:12.5px;color:var(--muted);line-height:1.45}
+.stage:not(:last-child)::after{content:"";position:absolute;right:-8px;top:50%;width:6px;height:1px;background:var(--line-2)}
+.stage.other::after{display:none}
+.others{display:grid;gap:6px}
+.others .stage{padding:8px 14px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.others .stage .nm{font-size:13.5px;font-weight:500}
+.others .stage::after{display:none}
+
+/* 최신 벤치마크 */
+section{padding-block:44px;border-top:1px solid var(--line)}
+.shead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.shead h2{font-size:24px}
+.shead p{color:var(--muted);font-size:13.5px}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.feature .l{padding:26px 28px;display:grid;gap:14px;align-content:start;border-right:1px solid var(--line);min-width:0}
+.feature .r{padding:22px 24px 18px;display:grid;gap:10px;align-content:start;min-width:0}
+.feature h3{font-size:21px;line-height:1.3}
+.answer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:baseline;font-weight:500}
+.answer span{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--muted);font-weight:400}
+.tagline{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:11.5px;padding:2px 8px;border-radius:5px;background:var(--tint);color:var(--ink-2);white-space:nowrap}
+.callout{border-left:3px solid var(--ink);padding:2px 0 2px 12px;font-size:14px;color:var(--ink-2)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;text-decoration:none;padding:8px 14px;border-radius:7px;border:1px solid var(--line-2);background:var(--paper);color:var(--ink)}
+.btn.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn:hover{filter:brightness(.97)}
+.fig figcaption{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--muted)}
+.fig figcaption b{color:var(--ink);font-weight:600}
+.fig{margin:0;display:grid;gap:8px}
+.fig svg{width:100%;height:auto;display:block}
+.sv-t{font-family:var(--sans);font-size:11.5px;fill:var(--ink-2)}
+.sv-m{font-family:var(--mono);font-size:10px;fill:var(--muted)}
+.sv-v{font-family:var(--mono);font-size:10.5px;fill:var(--ink)}
+.sv-g{stroke:var(--line);stroke-width:1}
+.sv-b{stroke:var(--line-2);stroke-width:1}
+
+/* 배지: 보고서와 동일 */
+.badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11.5px;font-weight:500;padding:1px 7px 1px 2px;border-radius:5px;border:1px solid currentColor;white-space:nowrap}
+.badge i{font-style:normal;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:3px;background:currentColor}
+.badge i b{color:var(--paper);font-size:10.5px;font-weight:600}
+.badge.a{color:var(--g-a)}.badge.b{color:var(--g-b)}.badge.c{color:var(--g-c)}.badge.d{color:var(--g-d);border-style:dashed}
+.badge.n{color:var(--muted);border-style:dotted}
+.badge.r{color:var(--g-r)}.badge.u{color:var(--muted);border-style:dashed}
+
+/* 목록 */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line-2);border-radius:8px;padding:0 12px;min-width:0}
+.search input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:14px;color:var(--ink);padding:9px 0;min-width:0}
+.search svg{flex:none}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{appearance:none;font:inherit;font-size:13px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);padding:6px 11px;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.count{font-size:13px;color:var(--muted);margin:2px 0 10px}
+.list{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lhead,.row{display:grid;grid-template-columns:96px minmax(0,1fr) 72px 150px 104px 20px;gap:16px;align-items:center;padding:12px 18px}
+.lhead{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);border-bottom:1.5px solid var(--ink);padding-block:10px}
+.item{border-bottom:1px solid var(--line);scroll-margin-top:72px}
+section{scroll-margin-top:56px}
+.item:last-child{border-bottom:0}
+.row{appearance:none;width:100%;font:inherit;color:inherit;background:none;border:0;text-align:left;cursor:pointer}
+.row:hover{background:var(--hover)}
+.row .dt{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.row .dt.none{color:var(--muted)}
+.row .tt{display:grid;gap:2px;min-width:0}
+.row .tt b{font-weight:500;font-size:14.5px}
+.row .tt code{font-family:var(--mono);font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .st{font-size:12.5px;color:var(--ink-2)}
+.row .st i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:var(--ink);vertical-align:1px}
+.row .st i.o{background:transparent;border:1.5px solid var(--muted)}
+.row .st i.x{background:var(--g-d)}
+.pill{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line-2);border-radius:999px;padding:1px 8px;width:max-content;color:var(--ink-2)}
+.chev{transition:transform .15s;color:var(--muted)}
+.item.open .chev{transform:rotate(90deg)}
+.grades{display:flex;gap:4px;flex-wrap:wrap}
+
+/* 펼친 기록 = 보고서 1쪽 머리와 같은 구조 */
+.doc{display:none;padding:4px 18px 24px 130px}
+.item.open .doc{display:block}
+.sheet{border-top:1.5px solid var(--ink);display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;padding-top:16px}
+.runline{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-bottom:8px;grid-column:1/-1;margin-top:-6px}
+.meta{display:grid;gap:12px;align-content:start;border-right:1px solid var(--line);padding-right:20px;min-width:0}
+.meta div{display:grid;gap:2px;min-width:0}
+.meta small{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.meta span{font-size:13.5px;overflow-wrap:anywhere}
+.meta .m{font-family:var(--mono);font-size:12.5px}
+.meta a.dep{font-family:var(--mono);font-size:12px;color:var(--s-embed);text-decoration:none;display:block;overflow-wrap:anywhere}
+.meta a.dep:hover{text-decoration:underline}
+.dbody{display:grid;gap:14px;align-content:start;min-width:0}
+.dbody h3{font-size:19px;line-height:1.35}
+.dh{display:flex;align-items:baseline;gap:8px;font-size:15px;font-weight:600}
+.dh em{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--muted);font-weight:400}
+.dbody p{color:var(--ink-2);font-size:14px}
+.dbody ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:14px;display:grid;gap:4px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpi{border:1px solid var(--line-2);border-radius:8px;padding:10px 12px;display:grid;gap:3px}
+.kpi .v{font-family:var(--mono);font-size:24px;line-height:1;font-weight:500;letter-spacing:-.03em;white-space:nowrap}
+.kpi .v small{font-size:12px;color:var(--muted);letter-spacing:0}
+.kpi .n{font-size:12px;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.kpi .n i{width:8px;height:8px;border-radius:2px;flex:none}
+.todo{background:var(--tint);border-radius:8px;padding:12px 14px;font-size:13.5px;color:var(--ink-2);display:grid;gap:4px}
+.todo b{color:var(--ink);font-weight:600}
+.empty{padding:40px 18px;text-align:center;color:var(--muted)}
+
+/* 범례 */
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:grid;gap:12px;align-content:start;min-width:0}
+.box h3{font-size:16px}
+.defs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;align-items:baseline;font-size:13.5px;color:var(--ink-2)}
+footer{padding-block:28px 64px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:960px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:28px}
+  .stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stage::after{display:none}
+  .others{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .feature{grid-template-columns:minmax(0,1fr)}
+  .feature .l{border-right:0;border-bottom:1px solid var(--line)}
+  .lhead{display:none}
+  .row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+  .row .dt{grid-column:1;grid-row:1}
+  .row .tt{grid-column:1/-1;grid-row:2}
+  .row .pill{grid-column:1;grid-row:3}
+  .row .st{grid-column:1/-1;grid-row:4}
+  .row .grades{grid-column:2;grid-row:1;justify-self:end}
+  .row .chev{display:none}
+  .doc{padding:4px 18px 22px}
+  .runline span:nth-child(2){display:none}
+  .sheet{grid-template-columns:minmax(0,1fr)}
+  .meta{border-right:0;border-bottom:1px solid var(--line);padding:0 0 14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .legend{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .stages,.others{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:minmax(0,1fr)}
+  .nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+</style>
+
+<header class="bar"><div class="wrap">
+  <div class="brand">E109 연구 라이브러리<small>Robotable 프로젝트</small></div>
+  <nav class="nav" aria-label="페이지 안 이동"><a href="#bench">최신 벤치마크</a><a href="#records">기록</a><a href="#grades">정답 등급</a><a href="report.html">보고서 양식</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <span class="k">S15P31E109 · experiments/index.csv · 2026-10-22 기준</span>
+      <h1>무엇을 시도했고,<br>왜 그렇게 나왔는지</h1>
+      <p class="lead">명세서가 성과로 보는 것은 수치보다 시도와 그 이유입니다. 팀의 실험, 참조 라벨, 지원 기록을 단계별로 모으고, 숫자마다 어떤 정답과 비교했는지 등급을 붙였습니다.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <div class="stages" id="stages" role="group" aria-label="단계로 거르기"></div>
+
+  <section id="bench">
+    <div class="shead"><h2>최신 벤치마크</h2><p>공통 보고서 양식을 적용한 첫 기록입니다.</p></div>
+    <article class="feature">
+      <div class="l">
+        <div class="tagline"><span class="chip">S15P31E109-31</span><span class="chip">S1 · 경계 후보</span><span class="badge c"><i><b>C</b></i>사람 검수 AI 포함</span></div>
+        <h3>같은 관측 예산에서 어떤 특징이 조리 경계를 더 많이 보여주나</h3>
+        <div class="answer"><span>답</span><p>임베딩 앞뒤 비교는 경계 213개 중 114개를 관측해 균일 샘플링(35개)의 3.3배였다.</p></div>
+        <p class="callout">S2 탐색 3편에서는 적응형 4방식 모두 균일보다 구간 mIoU가 낮았다. 채택은 보류 상태다.</p>
+        <div class="btns"><a class="btn pri" href="report.html">A4 보고서 열기</a><button class="btn" type="button" id="jump31">기록에서 보기</button></div>
+      </div>
+      <div class="r">
+        <figure class="fig">
+          <figcaption><b>방법별 경계 관측률</b><span class="mono">평가 11편 · 0.5장/초 · 양쪽 1초 · C</span></figcaption>
+          <svg id="fbar" viewBox="0 0 480 252" role="img" aria-label="방법별 경계 관측률 가로 막대"></svg>
+          <figcaption><span>색 = 특징 · 회색 = 기준선 · 0에서 시작</span><span class="mono">all_conditions.csv</span></figcaption>
+        </figure>
+      </div>
+    </article>
+  </section>
+
+  <section id="records">
+    <div class="shead"><h2>기록</h2><p>줄을 누르면 보고서 머리와 같은 형식으로 펼쳐집니다.</p></div>
+    <div class="tools">
+      <label class="search" for="q"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="제목, 폴더, 지라 키로 찾기" autocomplete="off"></label>
+      <div class="seg" id="gradeSeg" role="group" aria-label="정답 등급으로 거르기"></div>
+      <div class="seg" id="kindSeg" role="group" aria-label="종류로 거르기"></div>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="list">
+      <div class="lhead" aria-hidden="true"><span>실행일</span><span>기록</span><span>단계</span><span>상태</span><span>정답 등급</span><span></span></div>
+      <div id="rows"></div>
+    </div>
+  </section>
+
+  <section id="grades">
+    <div class="shead"><h2>읽는 법</h2><p>보고서 메타 칸과 같은 기준입니다.</p></div>
+    <div class="legend">
+      <div class="box"><h3>정답 등급</h3>
+        <div class="defs">
+          <span class="badge a"><i><b>A</b></i>사람 합의</span><span>두 명 이상 검수 후 합의한 labels.csv. 아직 없습니다.</span>
+          <span class="badge b"><i><b>B</b></i>사람 개인</span><span>한 사람이 만들거나 검수를 마친 개인 라벨(labels_작성자.csv, Dataset 검수본). 팀 합의가 아닙니다.</span>
+          <span class="badge c"><i><b>C</b></i>사람 검수 AI</span><span>AI 초안을 사람이 검수한 구간이 섞인 정답</span>
+          <span class="badge d"><i><b>D</b></i>기계·AI 참조</span><span>모델·어시스턴트 참조, 모델 간 일치도, 잠정 라벨. 사람 정답이 아닙니다.</span>
+          <span class="badge r"><i><b>R</b></i>회사 제공</span><span>로보터블이 준 정답 스프레드시트. 작성자·검수 절차는 기록이 없습니다.</span>
+          <span class="badge n"><i><b>–</b></i>비교 없음</span><span>속도 측정, 코드, 수집·DB 기록처럼 정답과 비교하지 않는 기록</span>
+        </div>
+      </div>
+      <div class="box"><h3>기록을 남기는 규칙</h3>
+        <div class="defs">
+          <span class="mono">01</span><span>실험 하나 = Jira 이슈 하나 = 폴더 하나</span>
+          <span class="mono">02</span><span>제목은 질문, 바로 밑에 한 문장 답. 반대 결과도 같이</span>
+          <span class="mono">03</span><span>비율은 n/N과 함께, 그림마다 분할 · 예산 · 허용오차 · 등급</span>
+          <span class="mono">04</span><span>실패·중단도 지우지 않고 상태로 남긴다</span>
+          <span class="mono">05</span><span>결론은 채택 · 보류 · 폐기 중 하나</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>원본: experiments/index.csv (51행) · 날짜는 폴더 이름에 있는 실행일만 표시</span><span>시안 v1.1 · 진미리 · 2026-10-19 작성 · 2026-10-22 갱신</span></footer>
+
+<script>
+(function(){
+const R=[{"id":"all_methods_20261013","kind":"experiment","family":"boundary_detection","path":"experiments/boundary_detection/all_methods_20261013","title":"동일 예산 전체 영상 77조건 방법 비교","stage":"S1","status":"completed","statusKo":"완료","grade":"D","ref":"어시스턴트·모델 참조, 사람 정답 아님","report":"experiments/boundary_detection/all_methods_20261013/report.html","deps":["bulgogi_tracked"],"notes":"","date":"2026-10-13","jira":""},{"id":"s1_five_methods_20261013","kind":"experiment","family":"boundary_detection","path":"experiments/boundary_detection/s1_five_methods_20261013","title":"S1 경계 탐지 다섯 방법 × 영상 10개","stage":"S1","status":"completed","statusKo":"완료","grade":"D","ref":"모델 제안 참조, 사람 정답 아님","report":"experiments/boundary_detection/s1_five_methods_20261013/report.html","deps":["lfs_transition_windows_20261012"],"notes":"","date":"2026-10-13","jira":""},{"id":"steak_roi_embeddings_20261013","kind":"experiment","family":"boundary_detection","path":"experiments/boundary_detection/steak_roi_embeddings_20261013","title":"스테이크 ROI 임베딩·시간 구조 비교","stage":"S1","status":"recorded_result","statusKo":"결과 기록","grade":"D","ref":"어시스턴트·모델 참조, 사람 정답 아님","report":"experiments/boundary_detection/steak_roi_embeddings_20261013/RESULTS.md","deps":["visual_action_annotations"],"notes":"","date":"2026-10-13","jira":""},{"id":"temporal_structure","kind":"experiment","family":"boundary_detection","path":"experiments/boundary_detection/temporal_structure","title":"저장 특징 기반 시간 구조 비교 코드","stage":"S1","status":"code_only","statusKo":"코드만","grade":"D","ref":"개발용 예시, 사람 정답 아님","report":"","deps":["fixed_camera_pilot","hs_v_ablation","pan_full_hsv","fc06_budget_diagnosis"],"notes":"","date":"","jira":""},{"id":"fixed_camera_pilot","kind":"experiment","family":"frame_sampling","path":"experiments/frame_sampling/fixed_camera_pilot","title":"고정 화각 10클립 후보 탐지 예비 실험","stage":"S2","status":"recorded_result","statusKo":"결과 기록","grade":"D","ref":"개발용 예시, 사람 정답 아님","report":"experiments/frame_sampling/fixed_camera_pilot/report.html","deps":[],"notes":"","date":"","jira":""},{"id":"hs_v_ablation","kind":"experiment","family":"frame_sampling","path":"experiments/frame_sampling/hs_v_ablation","title":"HS·V·HS+V 피처 조합 비교","stage":"S2","status":"recorded_result","statusKo":"결과 기록","grade":"D","ref":"개발용 예시, 사람 정답 아님","report":"experiments/frame_sampling/hs_v_ablation/report.html","deps":["fixed_camera_pilot","bulgogi_tracked"],"notes":"","date":"","jira":""},{"id":"pan_full_hsv","kind":"experiment","family":"frame_sampling","path":"experiments/frame_sampling/pan_full_hsv","title":"팬 ROI와 전체 화면 HSV 비교","stage":"S2","status":"recorded_result","statusKo":"결과 기록","grade":"D","ref":"개발용 예시, 사람 정답 아님","report":"experiments/frame_sampling/pan_full_hsv/report.html","deps":["fixed_camera_pilot","hs_v_ablation","bulgogi_tracked"],"notes":"","date":"","jira":""},{"id":"fc06_budget_diagnosis","kind":"experiment","family":"frame_sampling","path":"experiments/frame_sampling/fc06_budget_diagnosis","title":"FC06 짧은 재료 투입 누락과 예산 재배정","stage":"S2","status":"recorded_result","statusKo":"결과 기록","grade":"D","ref":"개발용 예시, 사람 정답 아님","report":"experiments/frame_sampling/fc06_budget_diagnosis/report.html","deps":["fixed_camera_pilot","hs_v_ablation","pan_full_hsv","bulgogi_tracked"],"notes":"","date":"","jira":""},{"id":"feature_statistics","kind":"experiment","family":"frame_sampling","path":"experiments/frame_sampling/feature_statistics","title":"피처 중첩·상관·프레임 예산 탐색","stage":"S2","status":"recorded_result","statusKo":"결과 기록","grade":"D","ref":"개발용 예시, 사람 정답 아님","report":"experiments/frame_sampling/feature_statistics/report.html","deps":["fixed_camera_pilot"],"notes":"","date":"","jira":""},{"id":"1080p_packing_20261013","kind":"experiment","family":"image_packing","path":"experiments/image_packing/1080p_packing_20261013","title":"1080p 원본의 해상도·이미지 묶음 비교","stage":"S3","status":"completed_with_invalid_outputs","statusKo":"완료 · 무효 출력 보존","grade":"D","ref":"모델 간 일치도, 정확도 아님","report":"experiments/image_packing/1080p_packing_20261013/report.html","deps":[],"notes":"22회 중 19개 유효 출력; 원본 실패 기록 보존","date":"2026-10-13","jira":""},{"id":"480p_pack4_vs8_20261012","kind":"experiment","family":"image_packing","path":"experiments/image_packing/480p_pack4_vs8_20261012","title":"480p 4장·8장 묶음과 호출 문맥 비교","stage":"S3","status":"recorded_result","statusKo":"결과 기록","grade":"D","ref":"모델 간 일치도, 정확도 아님","report":"experiments/image_packing/480p_pack4_vs8_20261012/report.html","deps":[],"notes":"","date":"2026-10-12","jira":""},{"id":"lfs_packing_benchmark_20261012","kind":"experiment","family":"image_packing","path":"experiments/image_packing/lfs_packing_benchmark_20261012","title":"해상도·프레임 장수·입력 토큰 비교","stage":"S3","status":"recorded_result","statusKo":"결과 기록","grade":"D","ref":"모델 간 일치도, 정확도 아님","report":"experiments/image_packing/lfs_packing_benchmark_20261012/report.html","deps":[],"notes":"","date":"2026-10-12","jira":""},{"id":"qhd4_native_20261012","kind":"experiment","family":"image_packing","path":"experiments/image_packing/qhd4_native_20261012","title":"원본 픽셀 2×2 시트 예비 실험","stage":"S3","status":"recorded_result","statusKo":"결과 기록","grade":"D","ref":"모델 간 일치도, 정확도 아님","report":"experiments/image_packing/qhd4_native_20261012/summary.json","deps":[],"notes":"","date":"2026-10-12","jira":""},{"id":"luna_packing_integrated_20261012","kind":"experiment","family":"image_packing","path":"experiments/image_packing/luna_packing_integrated_20261012","title":"입력 이미지 묶음 실험 통합 요약","stage":"S3","status":"recorded_result","statusKo":"결과 기록","grade":"D","ref":"모델 간 일치도, 정확도 아님","report":"experiments/image_packing/luna_packing_integrated_20261012/integrated_results.json","deps":["lfs_packing_benchmark_20261012","480p_pack4_vs8_20261012","qhd4_native_20261012","lfs_1fps_luna_20261012"],"notes":"","date":"2026-10-12","jira":""},{"id":"preprocessing_benchmark","kind":"experiment","family":"preprocessing","path":"experiments/preprocessing/preprocessing_benchmark","title":"CPU·GPU 영상 전처리 속도 비교","stage":"PRE","status":"recorded_result","statusKo":"결과 기록","grade":"-","ref":"정답 비교 없음","report":"experiments/preprocessing/preprocessing_benchmark/report.html","deps":[],"notes":"","date":"","jira":""},{"id":"gpu_resident_diff","kind":"experiment","family":"preprocessing","path":"experiments/preprocessing/gpu_resident_diff","title":"GPU 메모리 유지 방식의 프레임 차분","stage":"PRE","status":"recorded_result","statusKo":"결과 기록","grade":"-","ref":"정답 비교 없음","report":"experiments/preprocessing/gpu_resident_diff/report.html","deps":[],"notes":"","date":"","jira":""},{"id":"bulgogi_luna","kind":"experiment","family":"review_loop","path":"experiments/review_loop/bulgogi_luna","title":"불고기 전이 후보 국소 모델 판독","stage":"S3-S4","status":"recorded_result","statusKo":"결과 기록","grade":"D","ref":"모델 제안, 사람 채택 없음","report":"experiments/review_loop/bulgogi_luna/report.html","deps":["bulgogi_continuous"],"notes":"","date":"","jira":""},{"id":"bulgogi_tracked","kind":"experiment","family":"review_loop","path":"experiments/review_loop/bulgogi_tracked","title":"팬 추적·적응 샘플링·구간 라벨 파이프라인","stage":"S3-S4","status":"recorded_result","statusKo":"결과 기록","grade":"D","ref":"모델 제안, 사람 채택 없음","report":"experiments/review_loop/bulgogi_tracked/report.html","deps":["bulgogi_continuous"],"notes":"","date":"","jira":""},{"id":"single_video_review_loop_fc06","kind":"experiment","family":"review_loop","path":"experiments/review_loop/single_video_review_loop_fc06","title":"FC06 자동 검토 루프의 백엔드 실패 기록","stage":"S3-S4","status":"blocked_at_model_backend","statusKo":"중단 · 백엔드 실패","grade":"D","ref":"모델 제안, 사람 채택 없음","report":"experiments/review_loop/single_video_review_loop_fc06/report.html","deps":["hs_v_ablation","recipe_schema_v1"],"notes":"미실행과 오류 없음은 다름; 후속 session_luna 기록 참조","date":"","jira":""},{"id":"single_video_review_loop_fc06_session_luna","kind":"experiment","family":"review_loop","path":"experiments/review_loop/single_video_review_loop_fc06_session_luna","title":"FC06 모델 검토·재관측·DB 저장 완료 기록","stage":"S3-S4","status":"completed","statusKo":"완료","grade":"D","ref":"모델 제안, 사람 채택 없음","report":"experiments/review_loop/single_video_review_loop_fc06_session_luna/report.html","deps":["single_video_review_loop_fc06","recipe_schema_v1"],"notes":"","date":"","jira":""},{"id":"youtube_smoke","kind":"experiment","family":"archive","path":"experiments/archive/pilots/youtube_smoke","title":"김치볶음밥 S1·S2 초기 점검","stage":"ARC","status":"recorded_result","statusKo":"결과 기록","grade":"-","ref":"정답 비교 없음","report":"experiments/archive/pilots/youtube_smoke/report.html","deps":[],"notes":"","date":"","jira":""},{"id":"bulgogi_smoke","kind":"experiment","family":"archive","path":"experiments/archive/pilots/bulgogi_smoke","title":"불고기 996초 초기 점검","stage":"ARC","status":"recorded_result","statusKo":"결과 기록","grade":"-","ref":"정답 비교 없음","report":"experiments/archive/pilots/bulgogi_smoke/report.html","deps":[],"notes":"","date":"","jira":""},{"id":"bulgogi_continuous","kind":"experiment","family":"archive","path":"experiments/archive/pilots/bulgogi_continuous","title":"불고기 986초 연속 구간 점검","stage":"ARC","status":"recorded_result","statusKo":"결과 기록","grade":"-","ref":"정답 비교 없음","report":"experiments/archive/pilots/bulgogi_continuous/report.html","deps":[],"notes":"","date":"","jira":""},{"id":"lfs_1fps_luna_20261012","kind":"experiment","family":"archive","path":"experiments/archive/pilots/lfs_1fps_luna_20261012","title":"1fps 판독 비용의 초기 54프레임 시험","stage":"ARC","status":"partial_pilot","statusKo":"부분 시험","grade":"-","ref":"정답 비교 없음","report":"experiments/archive/pilots/lfs_1fps_luna_20261012/summary.json","deps":[],"notes":"","date":"2026-10-12","jira":""},{"id":"lfs_cooking_only_20261012","kind":"experiment","family":"archive","path":"experiments/archive/reference_labels/lfs_cooking_only_20261012","title":"모델 조리 구간 선별·참조 초안","stage":"ARC","status":"reference_draft","statusKo":"참조 초안","grade":"D","ref":"어시스턴트·모델 참조, 사람 정답 아님","report":"experiments/archive/reference_labels/lfs_cooking_only_20261012/summary.json","deps":[],"notes":"","date":"2026-10-12","jira":""},{"id":"lfs_transition_windows_20261012","kind":"experiment","family":"archive","path":"experiments/archive/reference_labels/lfs_transition_windows_20261012","title":"10영상 전환 창·모델 참조 라벨·최종 점검","stage":"ARC","status":"reference_draft","statusKo":"참조 초안","grade":"D","ref":"어시스턴트·모델 참조, 사람 정답 아님","report":"experiments/archive/reference_labels/lfs_transition_windows_20261012/final_audit.json","deps":[],"notes":"대표 상태는 final_audit.json; summary.json은 이전 시점 기록","date":"2026-10-12","jira":""},{"id":"visual_action_annotations","kind":"experiment","family":"archive","path":"experiments/archive/reference_labels/visual_action_annotations","title":"스테이크 행동 구간의 어시스턴트 검토 초안","stage":"ARC","status":"reference_draft","statusKo":"참조 초안","grade":"D","ref":"어시스턴트·모델 참조, 사람 정답 아님","report":"","deps":[],"notes":"","date":"","jira":""},{"id":"legacy","kind":"experiment","family":"archive","path":"experiments/archive/legacy","title":"기존 실험 실행 코드와 보고서 템플릿","stage":"ARC","status":"legacy_code","statusKo":"레거시 코드","grade":"-","ref":"정답 비교 없음","report":"","deps":[],"notes":"호환 실행 코드; 결과 삭제 대상이 아님","date":"","jira":""},{"id":"continuous_candidates","kind":"support","family":"research","path":"research/collections/continuous_candidates","title":"연속 조리 영상 후보 검색 기록","stage":"SUP","status":"support_record","statusKo":"지원 기록","grade":"-","ref":"정답 비교 없음","report":"","deps":[],"notes":"","date":"","jira":""},{"id":"fixed_camera_collection","kind":"support","family":"research","path":"research/collections/fixed_camera_collection","title":"고정 화각 영상 수집·화각 점검 기록","stage":"SUP","status":"support_record","statusKo":"지원 기록","grade":"-","ref":"정답 비교 없음","report":"research/collections/fixed_camera_collection/catalog.html","deps":[],"notes":"","date":"","jira":""},{"id":"methodology_review","kind":"support","family":"research","path":"research/decisions/methodology_review","title":"HSV 이후 방법론 조사·다음 비교 결정","stage":"SUP","status":"support_record","statusKo":"지원 기록","grade":"-","ref":"정답 비교 없음","report":"research/decisions/methodology_review/report.html","deps":["fc06_budget_diagnosis","hs_v_ablation","pan_full_hsv"],"notes":"","date":"","jira":""},{"id":"project_analysis","kind":"support","family":"docs","path":"docs/analysis/project_analysis","title":"자동 라벨링 성능·디테일·스키마 분석","stage":"SUP","status":"support_record","statusKo":"지원 기록","grade":"-","ref":"정답 비교 없음","report":"docs/analysis/project_analysis/report.html","deps":["preprocessing_benchmark","gpu_resident_diff"],"notes":"","date":"","jira":""},{"id":"recipe_schema_v1","kind":"support","family":"db","path":"db/prototypes/recipe_schema_v1","title":"실험용 PostgreSQL 스키마와 합성 검증","stage":"SUP","status":"support_record","statusKo":"지원 기록","grade":"-","ref":"정답 비교 없음","report":"db/prototypes/recipe_schema_v1/report.html","deps":[],"notes":"현재 db/schema.sql과 다른 초안; 중복 파일도 역사 보존","date":"","jira":""},{"id":"db_usage_audit","kind":"support","family":"docs","path":"docs/audits/db_usage_audit","title":"실험 DB의 테이블 사용 현황 점검","stage":"SUP","status":"support_record","statusKo":"지원 기록","grade":"-","ref":"정답 비교 없음","report":"docs/audits/db_usage_audit/report.html","deps":["recipe_schema_v1","single_video_review_loop_fc06","single_video_review_loop_fc06_session_luna"],"notes":"","date":"","jira":""},{"id":"label_review_db_audit","kind":"support","family":"docs","path":"docs/audits/label_review_db_audit","title":"라벨 검토 데이터의 DB 점검","stage":"SUP","status":"support_record","statusKo":"지원 기록","grade":"-","ref":"정답 비교 없음","report":"docs/audits/label_review_db_audit/result.json","deps":["recipe_schema_v1"],"notes":"","date":"","jira":""},{"id":"session_handoff","kind":"support","family":"docs","path":"docs/handoff/session_handoff","title":"기존 연구 인수인계 화면 점검","stage":"SUP","status":"support_record","statusKo":"지원 기록","grade":"-","ref":"정답 비교 없음","report":"docs/handoff/session_handoff/validation.json","deps":[],"notes":"","date":"","jira":""},{"id":"20261013_S15P31E109-19_s1_two_window","kind":"experiment","family":"boundary_detection","path":"experiments/boundary_detection/20261013_S15P31E109-19_s1_two_window","title":"S1 앞뒤 구간 비교·PELT 경계 검출 벤치마크(볶음밥·스테이크·리조또)","stage":"S1","status":"completed","statusKo":"완료","grade":"D+B","ref":"모델·팀원 행동표 참조 + 리조또 사람 개인 라벨","report":"experiments/boundary_detection/20261013_S15P31E109-19_s1_two_window/runs/20261014_bench/report.md","deps":["lfs_transition_windows_20261012"],"notes":"S15P31E109-19; 외부 AI 호출 없음","date":"2026-10-13","jira":"S15P31E109-19"},{"id":"20261016_S15P31E109-31_weekend","kind":"experiment","family":"boundary_detection","path":"experiments/boundary_detection/20261016_S15P31E109-31_weekend","title":"S1 주말 동일 관측 예산 벤치와 시각 해설 PDF","stage":"S1","status":"completed","statusKo":"완료","grade":"C","ref":"사람 라벨 + 사람 검수 AI 라벨","report":"experiments/boundary_detection/20261016_S15P31E109-31_weekend/output/pdf/s1_benchmark_illustrated_guide.pdf","deps":["20261013_S15P31E109-19_s1_two_window","persistent_multivariate_20261015"],"notes":"S15P31E109-31; 13 videos; explicit user-approved CLIP/DINOv2 extraction; Gemini 3.8 Flash medium S2","date":"2026-10-16","jira":"S15P31E109-31"},{"id":"persistent_multivariate_20261015","kind":"experiment","family":"boundary_detection","path":"experiments/boundary_detection/persistent_multivariate_20261015","title":"다변량 영속 상태 변화점 개발 실험","stage":"S1","status":"completed","statusKo":"완료","grade":"D","ref":"Codex 시각 초안, 사람 정답 아님","report":"experiments/boundary_detection/persistent_multivariate_20261015/methodology.md","deps":[],"notes":"Historical 3-video development run; no new execution or historical evidence changes","date":"2026-10-15","jira":""},{"id":"20261019_S15P31E109-89_five_stage_pilot","kind":"experiment","family":"boundary_detection","path":"experiments/boundary_detection/20261019_S15P31E109-89_five_stage_pilot","title":"5단계 하이브리드 조리 영상 통합 파일럿","stage":"S1","status":"completed","statusKo":"완료","grade":"D","ref":"과거 잠정 구간 라벨, 최종 정답 아님","report":"experiments/boundary_detection/20261019_S15P31E109-89_five_stage_pilot/runs/20261019_local_pilot/report.md","deps":["20261013_S15P31E109-19_s1_two_window"],"notes":"S15P31E109-89; one-video post-hoc development; final addition events 0; adoption deferred","date":"2026-10-19","jira":"S15P31E109-89"},{"id":"20261019_label_frequency_benchmark","kind":"experiment","family":"boundary_detection","path":"experiments/boundary_detection/20261019_label_frequency_benchmark","title":"검수 라벨 정답 가정 경계 P/R/F1 및 빈도·밀도 벤치마크","stage":"S1","status":"completed","statusKo":"완료","grade":"B","ref":"개인 사람 검수 라벨을 정답으로 사용, 팀 합의 아님","report":"experiments/boundary_detection/20261019_label_frequency_benchmark/runs/20261019_fixed_labels_v1/report.md","deps":["20261016_S15P31E109-31_weekend"],"notes":"32 videos; 451 segments; 419 boundaries; 23 offline methods; 14720 conditions independently checked; no model calls; descriptive development benchmark, not unseen test","date":"2026-10-19","jira":""},{"id":"20261020_S15P31E109-90_segmentation_search","kind":"experiment","family":"boundary_detection","path":"experiments/boundary_detection/20261020_S15P31E109-90_segmentation_search","title":"사람 분할 보존 경계 F1·구간 IoU 85% 로컬 방법 탐색","stage":"S1","status":"in_progress","statusKo":"in_progress","grade":"B","ref":"개인 사람 검수 라벨을 정답으로 사용, 팀 합의 아님","report":"experiments/boundary_detection/20261020_S15P31E109-90_segmentation_search/PROGRESS.md","deps":["20261019_label_frequency_benchmark"],"notes":"S15P31E109-90;31 completed runs;65 main policies+14 subordinate saved conditions;main F1 41.5%;balanced-bank conditional44.0% with dense recall loss/singleton recall gain;separate IoU54.4%;targets unmet;paid calls0;62 tests;independent matching/bank checks and frame reviews complete;path failure recovered;whole-configuration oracle73.8% is not detector performance;development-exposed;supervised heads unexecuted;W32 proposal-context rescoring running1728 settings;6807 frozen validation candidates/512 banks verified;68 tests;no completed-score claim; W32 completed:1728 configs/55296 conditions;main F1 43.8492%,separate IoU54.5394%;uniform conditional F1 44.0440%,proposals conditional IoU55.2613% in different policies;all matching/membership/reference-bank checks and sampled/reused visual reviews complete;targets unmet;paid0; W33 running5184 fixed relative-context configurations;initial128 proposal pools/512 banks verified and byte-identical W32;72 tests;no completed score claim;paid0; W34 running3456 activity-pooled DINO settings with exact W32 controls;initial pools/banks and32 activity-cache attachments verified;W33 partial13531 andW34 partial5184 control predictions exact,not full completion;79 unit tests;no new score claim;paid0; W32 completed raw-candidate one-to-one AP diagnostic:pooled18.64%,macro27.86%,all6807 thresholds dual-solver checked,32 original selections exact;tied-score AP density-dependent,not new detector result or85% target change;83 tests;paid0; W33 completed5184 configs/165888 saved conditions;main F144.7087%,restricted F146.8235%,separate restricted IoU55.8349%;old55296 prediction arrays/13824 training rows/8 choices exact;all matching and sampled frame reviews complete;singleton recall loss preserved;W34 pending;83 tests;paid0;85% unmet; W34 completed3456 configs/110592 conditions;main F144.8770%,separate IoU54.7812%;512 restricted matching rows/55296 old controls/13824 old training rows verified;main8 sampled/reused sheets reviewed;pooling restrictions not above W33 F146.8235%;83 tests;paid0;85% unmet; W35 running1010 fixed activity-profile/semantic-fusion configs with2 inherited policies;initial512 new4fps banks/512 old2fps banks/6807 candidates checked;full64 inherited arrays/16 training rows pending;93 tests;no new score claim;paid0; W35 completed1010 configs/32320 conditions;35 runs/73 main policies/50 conditional rows;main F149.6999%;conditional F150.1809%;separate conditional IoU57.2877%;192 family rows/64 inherited arrays/16 training aggregates checked;main+h sampled frames reviewed;93 tests;paid0;85% unmet;development-exposed; W36 completed1730 settings/55360 conditions;36 runs/75 main policies/56 conditional rows;F146.26 main/48.64 restricted below50.18 best;separate IoU58.2755%;4608 rank curves/990468 positions zero-error;192 selected utility optima/128 W35 replays exact;14 new sheets+2 identical reuses reviewed;98 tests;paid0;85% unmet; W37 completed2596 configs/83072 conditions;37 runs/77 main policies/62 conditional rows;main F150.1809 exact old32-video policy replay not gain;new mixtureF147.7044%;separate IoU58.3928% with moreFP;256 boundary rows/192 utility optima/128 controls+metrics/32 training aggregates checked;7 new sheets+9 reuses reviewed;directional4fps cache32 videos35524 positions prepared and checked not benchmarked;103 tests;paid0;85% unmet; W38 completed2020 configs/64640 conditions;38 runs/79 main policies/68 conditional rows;4/6/10-channel F149.70/48.89/48.52%;no new best;radial dense gain offset by sparse/middle loss;21504 legacy arrays exact/128 saved controls/32 training aggregates;1536 interpolations/1152 native distance samples/256 boundary rows/192 utility optima checked;7 new sheets+9 reuses reviewed;106 tests;paid0;85% unmet; W39 completed2020 configs/64640 conditions;39 runs/81 main policies/74 subordinate rows;legacy/centered/unit F149.70/44.42/44.00%;separate IoU57.01/54.90/55.74%;no new best50.18 F1/58.39 IoU;128 transforms/1536 curves/1152 native samples/256 boundary rows/192 utility optima checked;21504 legacy arrays exact;1 new sheet+15 hash-identical reuses reviewed;111 tests;paid0;85% unmet;supervisor identity failure preserved and attempt2 recovered without producer restart; W40 completed100 settings/3200 outputs/6144 state paths;40 runs/83 main policies/78 subordinate rows;generic31.00 vs actual-label24.20 F1;separate IoU43.78/42.72%;12TP lost+141FP added;main50.18 exact old32-array replay;1536 W14 arrays/128 independent selected optima/192 boundary rows/128 inherited arrays+metrics/32 training aggregates checked;7 new sheets+9 identical reuses reviewed;117 tests;no new inference in evaluator;prior606 text forwards separate;paid0;85% unmet; W41 completed2692 settings/86144 conditions;41 runs/85 main policies/86 subordinate rows;legacy/fixed/assignment/nearest F149.70/48.64/49.68/48.63%;assignment gained29TP+88FP;dense F149.66->53.64 andR45.00->50.63;singletonR52.34->63.55;sparse/middle lost;main49.70 exact W35 main32-array replay;no new best50.18 F1/58.39 IoU;320 boundary rows/256 utility optima/2048 curves/1536 distance samples checked;21504 legacy arrays exact;stored ranking21536 rows/40 choices/10 summaries;2 new sheets+14 identical reuses reviewed;124 tests;paid0;85% unmet; W42 completed3364 settings107648 predictions; joint75 conditional F152.37pct separate IoU58.67pct; dense and singleton recall losses versus content-only preserved;128 tests;paid0;85pct unmet; W43 completed3364 settings107648 predictions;late mean max min no new best;either F150.44pct dense recall48.75pct;132 tests;paid0;85pct unmet; local tile pooling prepared256 profiles1124480 region costs137 tests;fixed96 arrays exact;inherited crop retains43.1pct nominal area;not W44 detector result; letterbox20 video audit passed running;148 tests;W42 frozen relocation2s relaxed F1upper60.10pct9s67.83pct;not new detector result;paid API0;85pct unmet; letterbox32 complete17778 image forwards1125 batches paid0; full content192 profiles70280 assignments independently verified;crop/full96 channels192 profiles differ;4 fixed-scene traces reviewed;W44 detector not yet run;85pct unmet; W44 crop/full3364 configs launched148 tests;initial512 banks128 exclusions6807 candidates passed;no completed W44 score; W44 complete3364 configs107648 predictions;fullfixed F149.18pct fullassignment48.48pct no new best;dense R50.63to48.13 singleton63.55to57.94;64512 endpoint replay exact148 tests;3 new13 reused standard3 targeted sheets;44 runs91 main116 conditional rows;paid0;85pct unmet; W45 local pooling4036 configs launched;384 loader arrays1536 old curves exact;v1 checker3360 constant failure preserved;v2 initial passed151 tests;same producer no restart;repair supervisor active;no completed W45 score; W45 complete4036 configs129152 predictions;center47.61 top48.33 contrast45.80pct F1 no new best;TP/FP deltas0/+20 +8/+31 +5/+74;448 selected384 utility3072 curves verified151 tests;64512 old arrays exact;v1 failure stopped supervisor15 preserved v2 passed same producer;1 new15 reused standard3 targeted sheets;45 runs93 main128 conditional rows;paid0;85pct unmet; W46 regional joint fixed75pct content launched4036 configs;154 tests;384 source256 joint arrays zero transform error1536 W42 curves exact;initial512 banks128 exclusions6807 candidates passed;no completed W46 score; W46 complete4036 configs129152 predictions;center75 F150.84pct separateIoU59.00pct observed new IoU high;boundary F1best52.37pct unchanged;rare56to64/107 TP+17 FP+74;448 selected384 utility3072 curves256 transforms verified154 preflight tests;64512 old arrays exact;3 new13 reused standard3 targeted sheets;46 runs95 main140 conditional rows;paid0;85pct unmet; W48 complete4036 configs129152 predictions172 tests;paired1/3/7 F147.51/47.39/47.74pct groupmean/median47.59/49.94pct;best52.37pct separateIoU59.00pct unchanged;paired1 TP+33 FP+188 singleton56to68/107;21504 arrays5376 training8 choices exact v2 corrected retained v1 metadata24;448 selected384 utility3072 curves2304 samples;24 standard12 direct12 verified reuse plus3 targeted direct;47 completed97 main152 conditional W47 pending;paid0;85pct unmet; W49 complete4036 configs129152 predictions184 tests;peaks F151.54pct TP-9 FP-13 dense73to68/160 singleton56to55/107;prom025/05048.42/48.11pct episodepeak/start51.11/48.89pct;fixed-selected3s peaks59.23pct old60.10pct;21504 scalar masks448 selected384 utility512 cached curves110052 interpolation;21504 endpoint arrays5376 training8 choices exact;24 standard10 direct14 verified reuse plus3 targeted direct;48 completed99 main164 conditional W47 pending;paid0;85pct unmet; W47 complete4036 configs129152 predictions164 preflight tests;2fps diagonal F150.72pct warp1/2 F149.04/51.54pct vs4fps52.37pct;warp1 TP+7 FP+76 singleton56to60/107 dense73to69/160;fixed3s58.08/59.93pct old60.10pct;3072 curves660312 interpolation284224 diagonal points2304 independent full-grid/direct samples;64512 old arrays16128 training24 choices exact actualW42 with stale W41 prose note preserved;24 standard6 direct18 verified reuse plus3 targeted direct;49 completed101 main176 conditional W50 pending;paid0;85pct unmet; W50 complete4036 configs129152 predictions192 tests;CLIP3/DINO3/mix1/3/7 F151.35/51.40/48.92/51.56/50.34pct vs52.37pct;mix3 TP+29 FP+96 singleton56to67/107 dense73to83/160 denseF154.48to55.70pct sparse45.88to39.05pct;fixed3s CLIP3 61.49pct old60.10pct not1s improvement;640 scalar retrieval rankings256 joint transforms3072 curves2304 direct samples660312 interpolation;21504 endpoint arrays5376 training8 choices exact;24 standard6 direct18 verified reuse plus3 targeted verified reuse;50 completed103 main188 conditional no pending detector;paid0;85pct unmet; oracle-v3 throughW50 complete44 compatible runs3692224 rows;query-GT whole-configuration upper bound311/405=76.7901pct TP311 pred391 ref419 not detector performance;integer residual0/countDP7946 states/float agree32 witnesses triple matched;v2 25runs1873216 rows594/805 reproduced;no new detector run/model/paid calls;new cut combinations not bounded; W51 complete2066 configs66112 heldout predictions;51 completed105 main202 conditional no pending detector;main P54.83 R50.12 F152.37pct exact64 old endpoint arrays same-policy IoU52.48pct;new color/background fixed/q95 conditions F141.17-45.23pct no improvement;global separate-policy IoU59.00pct unchanged;24 pipeline steps passed512 selected rows474 utility optima384 independently reconstructed curves;27 review sheets13 direct14 verified reuse;paid0;human labels unchanged;85pct unmet; W52 complete2066 configs66112 heldout rows;52 completed107 main216 conditional no pending detector;main F152.37pct exact64 old arrays same-policy IoU52.48pct;new signed/unordered occupancy F146.21-49.04pct no improvement;color signed TP+20 FP+116 singleton56to66/107 sparseF145.88to39.62pct;576 strata rows1728 frequency bucket bounds103 ambiguous;512 boundary rows474 utility optima1152 fixed-tolerance rows;24 original sheets12 direct12 verified reuse;Windows260char log failure preserved18+2 step recovery no detector restart;paid0;human labels unchanged;85pct unmet; W53 complete2738 configs87616heldout;53completed109main226conditional no detector running;F152.37pct unchanged32main F1 arrays exact;conditional reverse1 IoU59.5924pct observed high same-policy F144.78pct;prior59.0027 delta+0.5897pp conditional bootstrap[-1.60,+3.58]pp not general improvement;matched one-way59.5240pct;reverse1 denseF154.48to56.21 sparse45.88to38.87 singleton56to69/107;2048curves512old arrays440208interpolation426288heldout support1152nonzero scores384selected346utility;32sheets22direct20unique10published reuse;posthoc transfer policy-key failure preserved separate192row recovery no detector restart;4numeric29poststeps passed;paid0;human density unchanged;85pct unmet; W54 complete1394configs44608heldout178432outerqueries;54completed111main244conditional;mainF152.37pct exact32oldarrays;new score-case F146.04-50.40pct no improvement;mainIoU59.22pct same-policyF143.79pct TP284FP594;point raw pooled TP+12FP+67 singleton56to58/107 sparseFP60to80;1024cues256heldout arrays54456values independently recomputed2304training samples;640boundary602utility11152ranks80choices;4numeric21poststeps;24sheets17direct15unique7reuse;review-document failure preserved corrected no detector restart;paid0 human density unchanged85pct unmet; W55 verified complete596configs19072heldout;observed conditionalF153.31695pct separate-policyIoU60.37613pct; W56 verified complete884configs28288heldout113152outerqueries;56completed115main288conditional;mainF153.58025pct TP217FP174;posthoc positioned-a0 F153.64078pct TP221FP184 delta+0.32382pp descriptive range[-1.97038,+2.60631]pp includes0;macro51.62859pct same-policyIoU55.46660pct;3s same predictions61.89320pct;384heldout cost tables9346644values independently rebuilt845unique optima896boundary rows7072ranks112choices;32sheets17direct14unique15reuse18totalunique;4plots4DOMchecks;213publication artifacts;exact grid-routing oracle65.83541pct not detector performance;paid0 original human density unchanged;primary85pct unmet continue local transient-event research; W57 verified complete2288configs73216heldout292864outerqueries;57completed117main314conditional no live detector;mainF151.21639pct TP200FP162 below prior53.64078pct;new sorted-augmented-proposals51.83312pct no improvement;separate-policyIoU58.67166pct sameF143.20611pct all32oldIoUarrays exact;1152curves4608scores288fullheldout61263values851utility896boundary18304ranks;32scenecontexts21direct14distinct11publishedreuse16totalunique4plots4DOM;212publication artifacts;selected-union GT-assisted subset ceiling73.60483pct not detector score;brief egg/sauce/serving anchors exist but scores below0.5;paid0 original human density unchanged85pct unmet continue classical local motion evidence; W58 fully published:4556configs/145792heldout records;4independent numerical checks+32actual sampled-frame contexts;main1s P52.451/R51.074/F151.753 percent,ownIoU53.101;posthoc HOF-profile conditional F154.271 percent TP216 FP161 ownIoU52.333,not independent confirmation;separate IoU-selected58.672 percent/F143.206;fixed3s mainF162.394 diagnostic;58completed/119main/364conditional rows;W59 running;85percent unmet;human density unchanged;paid0; W59 fully published6068configs/194176heldout/4independent checks/32actual frame contexts;main1sF152.5799 ownIoU52.3394;posthoc53.5099 belowW58best54.2714;separateIoU58.6717 withF143.2061 old32policy replay;59completed121main430conditional;full9216fusion-prep arrays verified;W60adapter actually running before10604config producer;human density unchanged paid0 primary85unmet; W60 fully published10604configs339328heldout4independentchecks32actualframecontexts213artifacts;main1sF152.2589 ownIoU51.5500;posthoc53.8562 belowW58best54.2714;separateIoU58.5624 withF144.2105;60completed123main640conditional;no detector running;local prominence synthetic and4heldout-panel arithmetic prep passed only;human density unchanged paid0 primary85unmet; W61 equal-budget local-score calibration9740settings prepared;64W60controls1440transforms4320mixtures4320optima passed;first startup KeyError preserved before metrics;separate v2 actual source-schema guard passed andproducer19448 live;60completed1failed1pending;no new score claim human density unchanged paid0 primary85unmet","date":"2026-10-20","jira":"S15P31E109-90"},{"id":"20261020_S15P31E109-94_s2_oracle_budget","kind":"experiment","family":"frame_sampling","path":"experiments/frame_sampling/20261020_S15P31E109-94_s2_oracle_budget","title":"S2 프레임 선별 전략 오라클 S3 시뮬레이션(비용·재현율·판독 오류 민감도)","stage":"S2","status":"completed","statusKo":"완료","grade":"B","ref":"개인 사람 검수 라벨을 정답으로 사용, 팀 합의 아님","report":"experiments/frame_sampling/20261020_S15P31E109-94_s2_oracle_budget/README.md","deps":["20261020_S15P31E109-90_segmentation_search"],"notes":"S15P31E109-94; 32 videos 451 segments 419 boundaries; S1 = W35 cross-fitted boundary_f1 predictions; oracle S3 upper bound; adaptive+S1 floor8s 23.1 frames/min R@5 98.8% vs uniform 1fps 60.1 frames/min 99.8%; spec-reading anchored floor8s 29.5 frames/min 95.0%; misread 10% precision 37% -> 65% with neighbour smoothing; model/paid calls 0; development-exposed","date":"2026-10-20","jira":"S15P31E109-94"},{"id":"20261020_s1bench_unified","kind":"experiment","family":"boundary_detection","path":"experiments/boundary_detection/20261020_s1bench_unified","title":"S1 후보 검출 59개 방법 Dataset 32편 통합 벤치마크(s1bench)","stage":"S1","status":"completed","statusKo":"완료","grade":"B","ref":"개인 사람 검수 라벨, 팀 합의 아님","report":"experiments/boundary_detection/20261020_s1bench_unified/README.md","deps":["20261016_S15P31E109-31_weekend"],"notes":"No Jira key; 32 videos and 419 boundaries; budgets 2/4/8 per min; one-to-one matching ±0.5/1/3/5 s; local EmbeddingGemma-2 and CLIP; no model API calls","date":"2026-10-20","jira":""},{"id":"20261020_S15P31E109-90_paper_top10","kind":"experiment","family":"boundary_detection","path":"experiments/boundary_detection/20261020_S15P31E109-90_paper_top10","title":"논문 기반 5설정과 차분 5설정의 32편 동일 예산 경계 비교","stage":"S1","status":"completed","statusKo":"완료","grade":"B","ref":"개인 사람 검수 라벨을 정답으로 사용, 팀 합의 아님","report":"experiments/boundary_detection/20261020_S15P31E109-90_paper_top10/runs/20261020_paper5_diff5_v1/report.md","deps":["20261019_label_frequency_benchmark"],"notes":"S15P31E109-90; 32 videos; 451 segments; 419 boundaries; 10 settings; 5120 independently matched conditions; 384 independent optimizer checks; 5 saved baseline replays; 13 reused and 19 new DINO caches; no paid or generative API calls; development-exposed; paper adaptations not Kojh reproduction; local uncommitted run","date":"2026-10-20","jira":"S15P31E109-90"},{"id":"20261020_S15P31E109-91_supervised_observation","kind":"experiment","family":"boundary_detection","path":"experiments/boundary_detection/20261020_S15P31E109-91_supervised_observation","title":"검수 체크 전체 S1 차분·벡터 지도 학습과 고유 프레임 예산 A 비교","stage":"S1","status":"completed","statusKo":"완료","grade":"B","ref":"개인 사람 검수 라벨, 팀 합의 아님, 개발 노출","report":"experiments/boundary_detection/20261020_S15P31E109-91_supervised_observation/runs/20261020_full41_comparison_v2/report.md","deps":["20261020_S15P31E109-90_paper_top10"],"notes":"S15P31E109-91; 41 videos/42 personal references/525 reviewed segments/483 internal boundaries/26 source groups; common32 separate; corrected endpoint v2; 96 group receipts independently checked; native RBF vs small fusion TCN A 38.3 vs 51.5 percent at 2269 exact unique frames; high-budget uniform stronger; final small model exported; no paid API; development-exposed; local uncommitted","date":"2026-10-20","jira":"S15P31E109-91"},{"id":"20261020_S15P31E109-100_real_gemini_pilot","kind":"experiment","family":"frame_sampling","path":"experiments/frame_sampling/20261020_S15P31E109-100_real_gemini_pilot","title":"회사 정답 2편 실제 Gemini 적응형 판독 파일럿(S2 8초 격자 이분 탐색)","stage":"S2","status":"completed","statusKo":"완료","grade":"R","ref":"회사 제공 정답 스프레드시트, 작성·검수 절차 미기록","report":"experiments/frame_sampling/20261020_S15P31E109-100_real_gemini_pilot/README.md","deps":["20261020_S15P31E109-94_s2_oracle_budget"],"notes":"S15P31E109-100; MR !67; bulgogi3 + risotto2 (company sheets 12/08; 22/37 boundaries); gemini-3.8-flash thinking medium; R@5 77.3%/54.1% vs oracle 81.8%/62.2%; frame error 29/88 and 29/106 with 45% stir confusion; 21 requests 270315 recorded tokens + 1 unmeasured HTTP 500; no S1 safety net; exploratory 2 videos x 1 run","date":"2026-10-20","jira":"S15P31E109-100"},{"id":"20261020_S15P31E109-106_motion_assist","kind":"experiment","family":"frame_sampling","path":"experiments/frame_sampling/20261020_S15P31E109-106_motion_assist","title":"실제 판독 젓기 혼동의 프레임 차분 사후 보정","stage":"S2","status":"completed","statusKo":"완료","grade":"R","ref":"회사 제공 정답 스프레드시트, 작성·검수 절차 미기록","report":"experiments/frame_sampling/20261020_S15P31E109-106_motion_assist/README.md","deps":["20261020_S15P31E109-100_real_gemini_pilot"],"notes":"S15P31E109-106; MR !69; reuses -100 reads at fixed times; motion AUC 0.79-0.87 but R@5 77.3->63.6% and 54.1->48.6% (full frame cross theta); not adopted (proposal); unstable first measurement preserved; model calls 0","date":"2026-10-20","jira":"S15P31E109-106"},{"id":"s1_four_video_archive_20261021","kind":"experiment","family":"boundary_detection","path":"experiments/boundary_detection/20261021_S15P31E109-111_four_video_archive","title":"잠정 라벨 4편 S1 후보 비교 소급 보존","stage":"S1","status":"recorded_result","statusKo":"결과 기록","grade":"D","ref":"Codex 잠정·작성자 미상 라벨, 합의 아님","report":"experiments/boundary_detection/20261021_S15P31E109-111_four_video_archive/README.md","deps":[],"notes":"historical execution no rerun","date":"2026-10-21","jira":""},{"id":"s1_steak_archive_20261021","kind":"experiment","family":"boundary_detection","path":"experiments/boundary_detection/20261021_S15P31E109-114_steak_archive","title":"스테이크 한 편 S1 후보와 짧은 동작 탐색 소급 보존","stage":"S1","status":"recorded_result","statusKo":"결과 기록","grade":"D","ref":"사용자 대략 표시와 화면 판독, 합의 아님","report":"experiments/boundary_detection/20261021_S15P31E109-114_steak_archive/README.md","deps":[],"notes":"historical video unavailable no rerun","date":"2026-10-21","jira":""},{"id":"20261021_S15P31E109-124_s2_confirm_read","kind":"experiment","family":"frame_sampling","path":"experiments/frame_sampling/20261021_S15P31E109-124_s2_confirm_read","title":"S2 적응형 이분 탐색의 확인 판독(판독 오류 대응) 오라클 비교","stage":"S2","status":"completed","statusKo":"완료","grade":"B","ref":"개인 사람 검수 라벨을 정답으로 사용, 팀 합의 아님","report":"experiments/frame_sampling/20261021_S15P31E109-124_s2_confirm_read/README.md","deps":["20261020_S15P31E109-94_s2_oracle_budget"],"notes":"S15P31E109-124; reuses -94 loader/oracle; baseline reproduced 23.08 f/min R@5 98.8%; confirm 1s at 10% independent misread 27.8->25.7 f/min and smoothed precision 64.8->70.9%; no-noise R@5 98.6%; burst errors little gain; 2s worse; conditional adoption proposal; model/paid calls 0; development-exposed","date":"2026-10-21","jira":"S15P31E109-124"}];
+const REPORT31="report.html";
+const STAGES=[["S1","경계 후보","싼 연산으로 상태가 바뀔 지점 찾기"],["S2","프레임 선택","후보 주변은 조밀하게, 나머지는 성기게"],["S3","VLM 판독","고른 프레임을 모델로 읽기"],["S4","구간·불확실성","프레임 라벨을 구간으로, 경계 폭 산출"]];
+const OTHERS=[["PRE","전처리 속도"],["ARC","보관 · 파일럿·참조"],["SUP","지원 · 수집·DB·문서"]];
+const STAGE_LABEL={S1:"S1",S2:"S2",S3:"S3","S3-S4":"S3–S4",PRE:"전처리",ARC:"보관",SUP:"지원"};
+const FAMILY={boundary_detection:"S1 경계 검출",frame_sampling:"S2 프레임 선택",image_packing:"S3 입력 최적화",review_loop:"S3–S4 판독·검수",preprocessing:"전처리",archive:"보관",research:"연구 자료",docs:"문서",db:"DB"};
+const inStage=(r,s)=>s==="S3"?(r.stage==="S3"||r.stage==="S3-S4"):s==="S4"?r.stage==="S3-S4":r.stage===s;
+
+// 풍부한 요약이 있는 기록 (README·결과 파일에서 옮김)
+const RICH={
+ "20261016_S15P31E109-31_weekend":{applied:true,author:"janghyojoon (Git 작성자)",q:"같은 관측 예산에서 어떤 특징이 조리 경계를 더 많이 보여주나",a:"임베딩 앞뒤 비교는 경계 213개 중 114개를 관측해 균일(35개)의 3.3배. S2 탐색 3편에서는 적응형 4방식 모두 균일보다 mIoU가 낮아 채택 보류.",
+   kpi:[["114","/213","S1 관측 · DINOv2 앞뒤","embed"],["35","/213","S1 관측 · 균일","base"],["0.26"," vs 0.39","S2 mIoU · DINOv2 vs 균일","embed"]],
+   data:"13편 · 64.42분 · 개발 2 / 평가 11",lim:["관측 기회이며 사건 인식 정확도가 아니다","S2는 3편·1회·거친 분류 탐색이다"]},
+ "20261013_S15P31E109-19_s1_two_window":{applied:false,author:"진미리",q:"같은 후보 수에서 앞뒤 구간 비교나 변화점 검출(PELT)이 기존 방법론 1~3보다 경계를 더 많이 찾는가",a:"리조또 사람 라벨(B)에서 앞뒤 비교·CLIP 재현율 0.514로 방법론 1(0.243)의 약 2.1배. 볶음밥 시험 5편(D 참조)은 Lab 앞뒤 5초 0.346, PELT·Lab 0.323(방법론 1 0.235).",
+   kpi:[["0.514","","리조또 재현율 · 앞뒤·CLIP · B","embed"],["0.243","","리조또 재현율 · 방법론 1 · B","base"],["0.75","","스테이크 F1 · PELT·CLIP · D","embed"]],
+   data:"볶음밥 10 · 스테이크 1 · 리조또 3",lim:["볶음밥·스테이크 기준은 사람 정답이 아니다","특징 캐시는 공유되지 않아 재실행하려면 다시 추출해야 한다"]}
+};
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const badge=g=>{const map={A:["a","사람 합의","합의"],B:["b","사람 개인","개인"],C:["c","사람 검수 AI","검수 AI"],D:["d","기계·AI 참조","참조"],R:["r","회사 제공 정답","회사"],"?":["u","미분류 참조","미분류"],"-":["n","정답 비교 없음","없음"]};
+  return g.split("+").map(x=>{const [c,t,s]=map[x]||map["?"];return `<span class="badge ${c}" title="${t}"><i><b>${x==="-"?"–":x}</b></i>${s}</span>`}).join("")};
+const dot=s=>/blocked|partial|invalid/.test(s)?"x":/reference|code|legacy|support/.test(s)?"o":"";
+
+// 통계
+(function(){
+  const exp=R.filter(r=>r.kind==="experiment").length;
+  const human=R.filter(r=>r.kind==="experiment"&&/B|C|R/.test(r.grade)).length;
+  document.getElementById("stats").innerHTML=
+   `<div class="stat"><span class="k">기록</span><div class="v">${R.length}</div><span>실험 ${exp} · 지원 ${R.length-exp}</span></div>`+
+   `<div class="stat"><span class="k">사람 정답과 비교</span><div class="v">${human}<small>/${exp}</small></div><span>B·C·R 등급이 있는 실험</span></div>`+
+   `<div class="stat"><span class="k">새 양식 적용</span><div class="v">1<small>/${exp}</small></div><span>-31 견본</span></div>`+
+   `<div class="stat warn"><span class="k">사람 합의 정답 (A)</span><div class="v">0</div><span>성능 상한 측정이 아직 없다</span></div>`;
+})();
+
+// 단계 띠
+let stage=null,grade="all",kind="all",q="";
+(function(){
+  const el=document.getElementById("stages");
+  const cnt=s=>R.filter(r=>inStage(r,s)).length;
+  el.innerHTML=STAGES.map(([s,n,d])=>`<button class="stage" type="button" data-s="${s}" aria-pressed="false"><span class="no"><span>${s}</span><b>${cnt(s)}</b></span><span class="nm">${n}</span><span class="ds">${d}</span></button>`).join("")+
+   `<div class="others">${OTHERS.map(([s,n])=>`<button class="stage other" type="button" data-s="${s}" aria-pressed="false"><span class="nm">${n}</span><span class="no"><b>${cnt(s)}</b></span></button>`).join("")}</div>`;
+  el.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;stage=stage===b.dataset.s?null:b.dataset.s;
+    el.querySelectorAll("[data-s]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.s===stage)));render();
+    document.getElementById("records").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+})();
+
+// 필터 버튼
+function seg(id,opts,get,set){const el=document.getElementById(id);el.innerHTML=opts.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${v===get()}">${t}</button>`).join("");
+  el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;set(b.dataset.v);el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===get())));render()})}
+seg("gradeSeg",[["all","모든 등급"],["human","사람 정답 포함"],["D","D 참조만"],["-","비교 없음"]],()=>grade,v=>grade=v);
+seg("kindSeg",[["all","전체"],["experiment","실험"],["support","지원"]],()=>kind,v=>kind=v);
+document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
+
+// 목록
+const sorted=[...R].sort((a,b)=>(b.date||"0").localeCompare(a.date||"0")||a.id.localeCompare(b.id));
+function detail(r){
+  const x=RICH[r.id];
+  const deps=r.deps.length?r.deps.map(d=>`<a class="dep" href="#rec-${esc(d)}" data-go="${esc(d)}">${esc(d)}</a>`).join(""):'<span class="m">없음</span>';
+  const meta=`<aside class="meta">
+    <div><small>지라</small><span class="m">${r.jira||"미기록"}</span></div>
+    <div><small>실행일</small><span class="m">${r.date||"폴더 이름에 없음"}</span></div>
+    <div><small>단계</small><span>${esc(FAMILY[r.family]||r.family)}</span></div>
+    <div><small>정답</small><span>${badge(r.grade)}</span><span style="font-size:12.5px;color:var(--ink-2)">${esc(r.ref)}</span></div>
+    ${x?`<div><small>작성</small><span>${esc(x.author)}</span></div><div><small>데이터</small><span>${esc(x.data)}</span></div>`:""}
+    <div><small>대표 결과 파일</small><span class="m">${r.report?esc(r.report.replace(r.path+"/","")):"미기록"}</span></div>
+    <div><small>먼저 볼 기록</small>${deps}</div>
+  </aside>`;
+  let body;
+  if(x){body=`<h3>${esc(x.q)}</h3><div class="answer"><span>답</span><p>${esc(x.a)}</p></div>
+    <div class="kpis">${x.kpi.map(k=>`<div class="kpi"><div class="v">${k[0]}<small>${k[1]}</small></div><div class="n"><i style="background:var(--s-${k[3]})"></i>${esc(k[2])}</div></div>`).join("")}</div>
+    <div class="dh"><em>06</em>한계</div><ul>${x.lim.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>
+    ${x.applied?`<div class="btns"><a class="btn pri" href="${REPORT31}">A4 보고서 열기</a></div>`:`<div class="todo"><b>새 양식 미적용</b>위 요약은 README에서 옮겼습니다. 보드에 올릴 때 질문 · 답 · 메타 칸만 새 양식으로 추가하면 됩니다.</div>`}`;}
+  else{body=`<h3>${esc(r.title)}</h3>
+    ${r.notes?`<p>${esc(r.notes)}</p>`:""}
+    <div class="todo"><b>요약 카드 미작성</b>질문과 한 문장 답이 아직 없습니다. 과거 기록은 원본을 그대로 두고, 이 카드만 새 양식으로 채웁니다.</div>`;}
+  return `<div class="sheet"><div class="runline"><span>${r.kind==="experiment"?"실험 기록":"지원 기록"} · ${esc(STAGE_LABEL[r.stage])}</span><span>${esc(r.id)}</span><span>${esc(r.statusKo)}</span></div>${meta}<div class="dbody">${body}</div></div>`;
+}
+function render(){
+  const list=sorted.filter(r=>(!stage||inStage(r,stage))&&(kind==="all"||r.kind===kind)&&
+    (grade==="all"||(grade==="human"?/B|C|R/.test(r.grade):r.grade===grade))&&
+    (!q||(r.title+" "+r.id+" "+r.path+" "+r.jira+" "+r.notes).toLowerCase().includes(q)));
+  document.getElementById("count").textContent=`${list.length}개 기록${stage?` · ${STAGE_LABEL[stage]||stage}`:""} · 실행일 최신순`;
+  const el=document.getElementById("rows");
+  if(!list.length){el.innerHTML='<p class="empty">조건에 맞는 기록이 없습니다. 거르기를 풀어 보세요.</p>';return}
+  el.innerHTML=list.map(r=>`<div class="item" id="rec-${esc(r.id)}">
+    <button class="row" type="button" aria-expanded="false" data-id="${esc(r.id)}">
+      <span class="dt ${r.date?"":"none"}">${r.date||"—"}</span>
+      <span class="tt"><b>${esc(r.title)}</b><code>${esc(r.path)}</code></span>
+      <span class="pill">${esc(STAGE_LABEL[r.stage])}</span>
+      <span class="st"><i class="${dot(r.status)}"></i>${esc(r.statusKo)}</span>
+      <span class="grades">${badge(r.grade)}</span>
+      <svg class="chev" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    </button><div class="doc">${detail(r)}</div></div>`).join("");
+}
+document.getElementById("rows").addEventListener("click",e=>{
+  const go=e.target.closest("[data-go]");if(go){e.preventDefault();openRec(go.dataset.go);return}
+  const b=e.target.closest(".row");if(!b)return;const it=b.parentElement,o=!it.classList.contains("open");it.classList.toggle("open",o);b.setAttribute("aria-expanded",String(o))});
+function openRec(id){stage=null;grade="all";kind="all";q="";document.getElementById("q").value="";
+  document.querySelectorAll("#stages [data-s]").forEach(x=>x.setAttribute("aria-pressed","false"));
+  document.querySelectorAll("#gradeSeg button,#kindSeg button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v==="all")));
+  render();const it=document.getElementById("rec-"+id);if(!it)return;it.classList.add("open");it.querySelector(".row").setAttribute("aria-expanded","true");it.scrollIntoView({block:"start",behavior:"auto"})}
+document.getElementById("jump31").addEventListener("click",()=>openRec("20261016_S15P31E109-31_weekend"));
+render();
+
+// 최신 벤치마크 막대 (보고서 그림 1과 같은 값·같은 그림)
+(function(){
+  const NS="http://www.w3.org/2000/svg",s=document.getElementById("fbar"),N=213;
+  const M=[["Foote·DINOv2","embed",115],["앞뒤 비교·DINOv2","embed",114],["앞뒤 비교·CLIP","embed",112],["앞뒤 비교·HSV","color",102],["앞뒤 비교·Lab","color",101],["PMSC 창 3초","multi",99],["PELT·Lab","color",85],["기존 흑백 차분","base",57],["균일 샘플링","base",35]];
+  const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);s.appendChild(e);return e};
+  const tx=(x,y,str,c,an)=>{const e=el("text",{x,y,class:c,"text-anchor":an||"start"});e.textContent=str};
+  const L=124,Rr=430,T=4,rh=25.5,bh=14,x=v=>L+(Rr-L)*v;
+  [0,.25,.5,.75,1].forEach(v=>{el("line",{x1:x(v),x2:x(v),y1:T,y2:T+rh*M.length,class:"sv-g"});tx(x(v),T+rh*M.length+14,v*100+"%","sv-m","middle")});
+  M.forEach((d,i)=>{const y=T+i*rh+(rh-bh)/2,v=d[2]/N,w=x(v)-L;tx(L-8,y+bh/2+4,d[0],"sv-t","end");
+    el("path",{d:`M${L},${y} h${w-3} a3,3 0 0 1 3,3 v${bh-6} a3,3 0 0 1 -3,3 h${-(w-3)} z`,fill:`var(--s-${d[1]})`});
+    tx(x(v)+5,y+bh/2+3.5,`${d[2]}/${N}  ${(v*100).toFixed(1)}%`,"sv-v")});
+  el("line",{x1:L,x2:L,y1:T,y2:T+rh*M.length,class:"sv-b"});
+})();
+})();
+</script>
+</body>
+</html>

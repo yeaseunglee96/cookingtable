@@ -1,0 +1,68 @@
+{
+  "at": "2026-10-26T05:29:19.348464+00:00",
+  "jira": "S15P31E109-200",
+  "question": "Can a CPU nonlinear learner on the same frozen18D features/targets/native train rows improve extension-candidate decisions over the selected linear18D native extension at the same support?",
+  "method": "HistGradientBoostingRegressor weighted squared_error predicts triangular AI target score clipped[0,1]; not a calibrated probability. Changes nonlinear learner AND BCE-to-weightedMSE loss,not a pure architecture ablation.",
+  "training": {
+    "assigned_clips": 106,
+    "assigned_originals": 77,
+    "actual_loss_clips": 88,
+    "actual_loss_originals": 71,
+    "rows": 38374,
+    "features": 18,
+    "max_leaf_nodes": [
+      7,
+      15,
+      31
+    ],
+    "max_iter": 200,
+    "chunk_trees": 20,
+    "learning_rate": 0.05,
+    "min_samples_leaf": 64,
+    "l2_regularization": 1.0,
+    "max_bins": 255,
+    "early_stopping": false,
+    "categorical_features": null,
+    "warm_start": true,
+    "random_state": 200,
+    "normalization": "none; trees use unchanged raw18D; train histogram bins only",
+    "targets": "same max triangular1sec from point-validAIrefs",
+    "sample_weight": "1+(min(20,(N-sum(y))/sum(y))-1)*y;train rows only",
+    "threads": 4,
+    "soft_budget_s_per_model": 45,
+    "budget_check": "between20treechunks; possible overshoot by onechunk,STOP betweenchunks/models"
+  },
+  "thresholds": [
+    0.2,
+    0.35,
+    0.5,
+    0.65,
+    0.8
+  ],
+  "rule": "Protected prior18Dcommon union predictions unchanged. Newtree rawscore peaks/NMS3 under same native mask; retain ONLY common-outside center >3sec fromallprotectedcommon. This REPLACES priorlinear native additions,not adding to allpreviousnative outputs; same support/reference denominator.",
+  "selection": "validation19 only;P>=selectedlinear native-extensionP,R>=itsR,F1>itsF1;highestF1,lowerFP,feweradded,fewerleaves,higherthreshold. None=>keep priorlinear native research policy,operatingMobile unchanged. Freeze precedes train/all125descriptive metric.",
+  "scope": "Initial125/96originals; historical4 feature/target/score/normalization/fit/selection/evaluationexcluded;sharedguardJSONparsedwhole;AI100pseudo-label fitting explicitly userauthorized;reviewed:false/provenance unchanged;officialfinal6unknown.",
+  "budget": "3CPUmodels*200trees,15policies,no encoder/decode/download/modelAPI/paid/server/environmentchange;CPU-only localexisting sklearn1.9.1;no widening after results.",
+  "exposure": "seventhfamily15plusprior90=105plannedconfig evaluations,notunique policies orwholeprojectsearchcount;repeated development validation19,not independent evaluation.",
+  "primary_source": {
+    "url": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingRegressor.html",
+    "read_scope": "official1.9.1 class signature and early_stopping/warm_start/loss/max_leaf_nodes parameters",
+    "local_sklearn_version": "1.9.1"
+  },
+  "source_sha256": {
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/cpu_tree_native_union.py": "ebd4065b5102ba13f96d3d93769ad114f0d4ea85dd8f368020ead96178433e3c",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/native_extension_union.py": "ef6d92453121b0ea4d0aee010428b3a2b306e597ba9a82af34d48236e326c32f",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/short_linear.py": "fae5f822d84cc44fea3fc38be14aa8114070eb859112c50370cb13099685c6c3",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/linear_union.py": "86ff87a71c699d5eee547e60b579ba360333ecf85409fc92d5b336fa30c6decb",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/compare.py": "c62be325ecb7acc255695406586dfaea6745578317ef05dab22d41a7d79a4b5c",
+    "experiments/boundary_detection/20261022_S15P31E109-134_ai50_best_embedding_signals/ai50_model.py": "082c296ba3559b5da329ed3f5a136b7728376ab4b2fa31b7be81fe949159e9bf",
+    "experiments/boundary_detection/20261022_S15P31E109-134_ai50_best_embedding_signals/ai50_evaluate.py": "e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b"
+  },
+  "feature18_sha256": "e6e44b0daa47c812787103d6419bd34413e787071a173e2b0051cb4f095a0547",
+  "parent_native_results_sha256": "3f4a32828b149163d1c203430131c3d1ce991e21f9e1f1d76c07d21feea6d46a",
+  "parent_native_predictions_sha256": "d36517be44f281cc090f0b80c8b52205de9af258aae2b42554000ec07a1d8fb9",
+  "parent_common_predictions_sha256": "dd467479a94df7c0e7d5e67b341918e9b2207c6235d9d49c1491f8d54e3c61f3",
+  "authorization_addendum_sha256": "7ada5412c5840992c7a659075520760f04f607dded19a1120d9eeb5946eb38a4",
+  "paid_calls": 0,
+  "promotion_allowed": false
+}

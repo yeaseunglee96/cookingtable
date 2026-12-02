@@ -1,0 +1,235 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-795",
+  "title": "원본 영상 전송과 분석 대기를 백그라운드에서 이어 가는 경로",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-795",
+  "snapshot": {
+    "head": "d441a760805c307c0ebab131bc5b1c63bf0bf7f6",
+    "dirty": false,
+    "digest": "5f171474bd5bd722581024c9830a3b66d8fa4bc138e63afb4254a25d84749d84",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "install": {
+      "path": "apps/cooking_app/src/lib/bgSplit.ts",
+      "sha256": "e50bc54e51d08bb3612e6546d3ffe538a68925acb06d331eca6c5d3bfff26232",
+      "start_line": 124,
+      "end_line": 138
+    },
+    "job": {
+      "path": "apps/cooking_app/src/lib/bgSplit.ts",
+      "sha256": "e50bc54e51d08bb3612e6546d3ffe538a68925acb06d331eca6c5d3bfff26232",
+      "start_line": 75,
+      "end_line": 94
+    },
+    "notice": {
+      "path": "apps/cooking_app/src/lib/bgnotice.ts",
+      "sha256": "1d78adccca7aa9035dee057714eec5e5687fdbe511f24388c801a69de8092df8",
+      "start_line": 89,
+      "end_line": 108
+    },
+    "follow": {
+      "path": "apps/cooking_app/src/lib/bgSplit.ts",
+      "sha256": "e50bc54e51d08bb3612e6546d3ffe538a68925acb06d331eca6c5d3bfff26232",
+      "start_line": 99,
+      "end_line": 118
+    },
+    "service": {
+      "path": "apps/cooking_app/modules/split-keepalive/android/src/main/java/expo/modules/splitkeepalive/SplitKeepAliveService.kt",
+      "sha256": "d37af7867fdfcc5f982f45ae22043d7c6b4948a2c4448b3dea7bfa5d0e6686bf",
+      "start_line": 38,
+      "end_line": 57
+    },
+    "ios": {
+      "path": "apps/cooking_app/modules/split-keepalive/ios/SplitKeepAliveModule.swift",
+      "sha256": "44a968f5f615d3b04b78812a5885917e083f4fcf3bac08f91fa79eb5ba0cd20a",
+      "start_line": 8,
+      "end_line": 27
+    },
+    "tests": {
+      "path": "apps/cooking_app/tests/bgnotice.test.ts",
+      "sha256": "82180d5c13adb7cde2aa5a4f55e41aeb6ad02248f29db63a920f07e8fcb245ad",
+      "start_line": 49,
+      "end_line": 68
+    }
+  },
+  "steps": [
+    {
+      "id": "install",
+      "title": "1. 앱 시작 때 한 번 연결",
+      "source_ids": [
+        "install"
+      ],
+      "explanation": "headless 작업 SplitKeepAlive를 등록하고 splitJobs를 구독한다. -792 끝 알림이 이 실행을 건너뛰도록 주인 함수를 넘긴다.",
+      "input": "앱 시작(_layout.tsx)",
+      "output": "splitJobs 구독, 동작 줄이기 값",
+      "reason": "서비스의 JS 작업이 앱 실행과 같은 수명을 갖게 한다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "splitJobs 구독, 동작 줄이기 값",
+      "next": [
+        "job"
+      ]
+    },
+    {
+      "id": "job",
+      "title": "2. 단계 나누기 실행을 따라가기",
+      "source_ids": [
+        "job"
+      ],
+      "explanation": "자동 나누기가 실제 전송을 시작하면 서비스를 켜고, 전송 % 변화마다 알림을 다시 그린다. end=sent면 서버 조회로 넘어가고 다른 끝은 끝 알림을 남긴다.",
+      "input": "splitJobs의 stage·detail·end",
+      "output": "start/update/finish 호출",
+      "reason": "-783 업로드와 -792 화면은 바꾸지 않고 바깥에서 따라간다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "start/update/finish 호출",
+      "next": [
+        "notice"
+      ]
+    },
+    {
+      "id": "notice",
+      "title": "3. 알림 문구와 예상 완료 시각",
+      "source_ids": [
+        "notice"
+      ],
+      "explanation": "전송 속도로 남은 전송 시간을, 영상 1분당 20초 가정으로 분석 시간을 더해 예상 시각을 만든다. 동작 줄이기면 움직이는 막대와 시계를 끈다.",
+      "input": "detail 문구, 시작 시각, 동작 줄이기",
+      "output": "제목·본문·막대·링크·닫힘 문구",
+      "reason": "순수 함수라 시험으로 문구를 고정한다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "제목·본문·막대·링크·닫힘 문구",
+      "next": [
+        "follow"
+      ]
+    },
+    {
+      "id": "follow",
+      "title": "4. 전송 뒤 서버 단계 조회",
+      "source_ids": [
+        "follow"
+      ],
+      "explanation": "10초마다 상태 화면과 같은 reconcilePointer로 서버 상태를 읽고 2~4단계 알림을 그린다. 끝나거나 1시간이 지나면 끝 알림을 남기고 멈춘다.",
+      "input": "recordId, 현재 계정 토큰",
+      "output": "서버 단계 알림, 끝 알림",
+      "reason": "계정이 바뀌면 다른 계정의 작업을 보여 주지 않는다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "서버 단계 알림, 끝 알림",
+      "next": [
+        "service"
+      ]
+    },
+    {
+      "id": "service",
+      "title": "5. Android 포그라운드 서비스",
+      "source_ids": [
+        "service"
+      ],
+      "explanation": "dataSync 포그라운드 서비스로 알림을 띄우고 headless JS 작업을 시작한다. 앱을 밀어 닫거나 시간 한도에 걸리면 멈췄다고 알리고 끝낸다.",
+      "input": "JS가 넘긴 알림 내용",
+      "output": "상태 표시줄 진행 알림, wake lock",
+      "reason": "RN은 백그라운드에서 JS 타이머를 멈추므로 headless 작업이 있어야 조회가 이어진다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "상태 표시줄 진행 알림, wake lock",
+      "next": [
+        "ios"
+      ]
+    },
+    {
+      "id": "ios",
+      "title": "6. iOS의 짧은 백그라운드 시간",
+      "source_ids": [
+        "ios"
+      ],
+      "explanation": "beginBackgroundTask로 iOS가 허용하는 짧은 시간만 요청한다. 진행 알림과 백그라운드 서버 조회는 없다.",
+      "input": "start/finish 호출",
+      "output": "백그라운드 시간 요청과 반납",
+      "reason": "iOS에서 가능한 범위를 정확히 표시한다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "백그라운드 시간 요청과 반납",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "7. 문구와 계산 시험",
+      "source_ids": [
+        "tests"
+      ],
+      "explanation": "전송 속도·분석 가정·서버 eta·동작 줄이기·끝 알림을 고정값으로 확인한다.",
+      "input": "고정 시각과 진행률",
+      "output": "기대 문구",
+      "reason": "실기기 없이 확인할 수 있는 범위를 시험으로 남긴다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "기대 문구",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "install",
+      "to": "job",
+      "kind": "data_flow",
+      "source_ids": [
+        "install"
+      ],
+      "explanation": "앱 시작 때 한 번 연결의 결과가 단계 나누기 실행을 따라가기로 이어진다."
+    },
+    {
+      "from": "job",
+      "to": "notice",
+      "kind": "data_flow",
+      "source_ids": [
+        "job"
+      ],
+      "explanation": "단계 나누기 실행을 따라가기의 결과가 알림 문구와 예상 완료 시각로 이어진다."
+    },
+    {
+      "from": "notice",
+      "to": "follow",
+      "kind": "data_flow",
+      "source_ids": [
+        "notice"
+      ],
+      "explanation": "알림 문구와 예상 완료 시각의 결과가 전송 뒤 서버 단계 조회로 이어진다."
+    },
+    {
+      "from": "follow",
+      "to": "service",
+      "kind": "data_flow",
+      "source_ids": [
+        "follow"
+      ],
+      "explanation": "전송 뒤 서버 단계 조회의 결과가 Android 포그라운드 서비스로 이어진다."
+    },
+    {
+      "from": "service",
+      "to": "ios",
+      "kind": "data_flow",
+      "source_ids": [
+        "service"
+      ],
+      "explanation": "Android 포그라운드 서비스의 결과가 iOS의 짧은 백그라운드 시간로 이어진다."
+    },
+    {
+      "from": "ios",
+      "to": "tests",
+      "kind": "data_flow",
+      "source_ids": [
+        "ios"
+      ],
+      "explanation": "iOS의 짧은 백그라운드 시간의 결과가 문구와 계산 시험로 이어진다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-795",
+    "walkthrough_id": "S15P31E109-795",
+    "snapshot_digest": "5f171474bd5bd722581024c9830a3b66d8fa4bc138e63afb4254a25d84749d84"
+  },
+  "limitations": [
+    "코드 경로와 단위 시험에 근거한 설명이다. Kotlin·Swift 컴파일, APK 빌드, 실기기 백그라운드 동작은 이 PC에 JDK·Android SDK·Xcode가 없어 확인하지 못했다.",
+    "소스 파일이 바뀌면 고정 커밋의 원본을 읽는다. 읽음 표시는 승인이나 완료를 뜻하지 않는다."
+  ]
+}

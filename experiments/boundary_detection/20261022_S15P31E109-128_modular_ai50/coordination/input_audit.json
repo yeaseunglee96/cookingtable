@@ -1,0 +1,67 @@
+{
+  "dataset_commit": "c19dd00720751f2aae3b950cce6f8ad67b04e1dd",
+  "source_count": 50,
+  "clip_count": 65,
+  "source_groups": {
+    "playlist-cooking-20261021": "train",
+    "PLhDx3db4BL5DflM1T5tJun_XUg28pEXAz": "validation",
+    "mpii-cooking2/s07-d72": "test",
+    "mpii-cooking2/s08": "test",
+    "youtube/UCOhHZN8vWuZSwTWhSg-hnSw": "test",
+    "youtube/UCpCT0JRX8eDUJ3BmS-S0CWQ": "test"
+  },
+  "sources_per_split": {
+    "train": 30,
+    "validation": 16,
+    "test": 4
+  },
+  "statistics": {
+    "train": {
+      "clips": 45,
+      "duration_s": 13837.359999999999,
+      "segments": 1550,
+      "boundary_candidates": 1505,
+      "known_ai_boundary_candidates": 1018,
+      "masked_candidates": 487,
+      "short_segments_le3s": 499
+    },
+    "test": {
+      "clips": 4,
+      "duration_s": 2732.993197278912,
+      "segments": 192,
+      "boundary_candidates": 188,
+      "known_ai_boundary_candidates": 92,
+      "masked_candidates": 96,
+      "short_segments_le3s": 51
+    },
+    "validation": {
+      "clips": 16,
+      "duration_s": 4680.48,
+      "segments": 499,
+      "boundary_candidates": 483,
+      "known_ai_boundary_candidates": 322,
+      "masked_candidates": 161,
+      "short_segments_le3s": 155
+    }
+  },
+  "reviewed_flags": {
+    "False": 2241
+  },
+  "selection_sha256": "7965e04c32ac873ff537e8295b361705e6e06a515ee7e51e4dd1d04b9beb8966",
+  "passed": [
+    "50 distinct original SHAs and identities",
+    "no recorded group overlap",
+    "Git LFS pointers equal expected media SHAs",
+    "label/project hashes match mask",
+    "AI pipeline_complete true, human completed false, reviewed false preserved",
+    "CSV/project rows agree",
+    "coverage, positive lengths, no gap/overlap",
+    "boundary candidates match CSV",
+    "closed unknown intervals retained"
+  ],
+  "not_yet_checked": [
+    "actual LFS media bytes/decode",
+    "feature cache",
+    "training/results"
+  ]
+}

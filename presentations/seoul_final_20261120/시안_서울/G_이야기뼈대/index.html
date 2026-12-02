@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이야기 뼈대 시안</title>
+<style>
+@font-face{font-family:"Pretendard";src:url("PretendardVariable.woff2") format("woff2");font-weight:100 900}
+:root{--bg:#0d1526;--card:#14203a;--line:#26365a;--ink:#ffffff;--sub:#b4c0d6;--dim:#7f8ca6;--acc:#ff8a2a}
+*{box-sizing:border-box}
+html{scroll-snap-type:y proximity}
+body{margin:0;background:#070c17;color:var(--ink);font-family:"Pretendard",system-ui,sans-serif;word-break:keep-all;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 16px 120px}
+.slide{position:relative;container-type:inline-size;aspect-ratio:16/9;background:var(--bg);border:1px solid var(--line);border-radius:10px;margin:0 0 28px;overflow:hidden;scroll-snap-align:center;padding:6.5cqw 7cqw 5cqw}
+.no{position:absolute;left:3cqw;top:2.4cqw;font-size:1.25cqw;color:var(--dim);font-variant-numeric:tabular-nums;letter-spacing:.05em}
+.sec{font-size:1.55cqw;color:var(--acc);font-weight:700;margin:0 0 1.4cqw}
+h2{font-size:3.9cqw;line-height:1.28;margin:0 0 2.6cqw;font-weight:800;letter-spacing:-.02em;max-width:78cqw}
+h2 em{font-style:normal;color:var(--acc)}
+.say{font-size:1.95cqw;color:var(--sub);max-width:74cqw;margin:0;line-height:1.65}
+.say b{color:var(--ink);font-weight:600}
+.src{position:absolute;right:2.6cqw;top:2.2cqw;display:flex;gap:.6cqw;flex-wrap:wrap;justify-content:flex-end;max-width:46cqw}
+.src span{font-size:1.15cqw;padding:.35cqw .9cqw;border-radius:99px;border:1px solid var(--line);color:var(--sub);background:#0f1a30}
+.src .new{border-color:var(--acc);color:var(--acc)}
+.cut{position:absolute;right:2.6cqw;bottom:2.2cqw;font-size:1.15cqw;padding:.35cqw .9cqw;border-radius:6px;background:#3a2410;color:#ffc58f}
+.ev{position:absolute;left:7cqw;bottom:2.4cqw;font-size:1.1cqw;color:var(--dim);max-width:70cqw}
+.chk{color:#ffc58f}
+.big{font-size:7cqw;font-weight:800;color:var(--acc);line-height:1;margin:2cqw 0 1cqw;font-variant-numeric:tabular-nums}
+.stairs{display:flex;align-items:flex-end;gap:1.4cqw;margin-top:3cqw;height:14cqw}
+.stairs div{flex:1;border-top:.4cqw solid var(--acc);background:#1a2945;padding:1cqw 1.2cqw;font-size:1.45cqw;color:var(--sub)}
+.stairs div b{display:block;color:var(--ink);font-size:1.8cqw}
+.lesson{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8cqw;margin-top:2.6cqw}
+.lesson div{border-top:.35cqw solid var(--acc);padding-top:1.2cqw;font-size:1.5cqw;color:var(--sub)}
+.lesson b{display:block;color:var(--ink);font-size:2.05cqw;margin-bottom:.6cqw;line-height:1.35}
+.divider{display:flex;flex-direction:column;justify-content:center}
+.divider .sec{font-size:2cqw}
+.divider h2{font-size:5cqw}
+
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2cqw;margin-top:2.4cqw;position:relative}
+.tl:before{content:"";position:absolute;left:0;right:0;top:4.2cqw;height:.25cqw;background:var(--acc);opacity:.6}
+.tl .st{position:relative}
+.tl .d{font-size:1.25cqw;color:var(--acc);font-weight:700;font-variant-numeric:tabular-nums}
+.tl .m{font-size:1.05cqw;color:#8fb3ff;min-height:2.6cqw;line-height:1.25}
+.tl .dot{width:1.4cqw;height:1.4cqw;border-radius:50%;background:var(--acc);margin:.2cqw 0 1cqw}
+.tl b{display:block;font-size:1.75cqw;color:var(--ink);line-height:1.25;margin-bottom:.5cqw}
+.tl p{margin:0;font-size:1.22cqw;color:var(--sub);line-height:1.45}
+.tl p.why{margin-top:.6cqw;color:#ffc58f}
+/* 기획용 장(덱에 들어가지 않음) */
+.plan{aspect-ratio:auto;padding:40px 36px;container-type:normal}
+.plan h1{font-size:30px;margin:0 0 6px}
+.plan p.l{color:var(--sub);margin:0 0 20px;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--dim);font-weight:600}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{display:flex;height:34px;border-radius:6px;overflow:hidden;gap:2px;margin:6px 0 4px}
+.bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700;color:#0d1526;white-space:nowrap;overflow:hidden}
+.plan h3{font-size:18px;margin:26px 0 8px}
+.plan ul,.plan ol{margin:6px 0 0;padding-left:20px;font-size:15px;color:var(--sub)}
+.plan li{margin:6px 0}
+.plan li b{color:var(--ink)}
+.tagx{display:inline-block;font-size:12px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--sub)}
+.tagx.new{border-color:var(--acc);color:var(--acc)}
+@media (max-width:700px){.plan{padding:24px 16px}table{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ===== 기획용: 전체 순서 ===== -->
+<section class="slide plan" id="plan">
+  <h1>서울 본선 이야기 뼈대 (시안 G)</h1>
+  <p class="l">2026-11-20. 장마다 큰 제목 한 줄과 발표자가 할 말만 넣었고, 디자인은 따로 정합니다. 오른쪽 위 꼬리표는 가져올 시안의 장 번호입니다(A = 트러블슈팅과 결과, B = 기업과 주고받은 이야기, C = 영상 스토리보드). 주황 꼬리표는 새로 만들어야 하는 장입니다. 이 장과 맨 끝의 "기록과 다른 점" 장은 덱에 들어가지 않습니다.</p>
+
+  <div class="bar">
+    <i style="flex:2;background:#8fa3c9">0 여는 장 2</i>
+    <i style="flex:3;background:#b9c7e2">1 받은 과제 3</i>
+    <i style="flex:10;background:#ff8a2a">2 길을 찾은 대화 셋 · 10</i>
+    <i style="flex:1;background:#ffc58f">3 시연</i>
+    <i style="flex:2;background:#b9c7e2">4 결과 2</i>
+    
+  </div>
+  <p class="l" style="margin-top:4px">덱 18장. 이야기의 절반을 "기업과 나눈 대화 세 번"에 씁니다.</p>
+
+  <table>
+    <tr><th>구간</th><th>장</th><th>15분 판</th><th>10분 판</th><th>10분 판에서 빼거나 합칠 장</th></tr>
+    <tr><td>0 여는 장 (영상, 표지)</td><td class="n">1~2</td><td class="n">0:45</td><td class="n">0:45</td><td>없음</td></tr>
+    <tr><td>1 받은 과제</td><td class="n">3~5</td><td class="n">1:30</td><td class="n">1:00</td><td>5 "사람 손이 많이 든다" 뺌</td></tr>
+    <tr><td>2-1 대화 1 · 회사에 정말 필요한 것은 무엇인가</td><td class="n">6~9</td><td class="n">2:30</td><td class="n">2:00</td><td>6을 7(시간 축)에 합침</td></tr>
+    <tr><td>2-2 대화 2 · 무엇으로 잴 것인가</td><td class="n">10~12</td><td class="n">2:00</td><td class="n">1:30</td><td>10을 11에 합침</td></tr>
+    <tr><td>2-3 대화 3 · 데이터는 어디서 계속 오는가</td><td class="n">13~15</td><td class="n">2:00</td><td class="n">1:15</td><td>14를 13·15에 나눠 합침</td></tr>
+    <tr><td>3 시연</td><td class="n">16</td><td class="n">3:00</td><td class="n">1:30</td><td>시연 길이를 줄임(라이브 요리 시간은 아직 모름)</td></tr>
+    <tr><td>4 결과</td><td class="n">17~18</td><td class="n">1:30</td><td class="n">0:45</td><td>17 "요구한 것" 뺌, 18에 수치 한 줄</td></tr>
+    
+    <tr><td><b>합계</b></td><td class="n"><b>18장</b></td><td class="n"><b>13:15</b></td><td class="n"><b>8:45</b></td><td>10분 판은 13장</td></tr>
+  </table>
+
+  <h3>조율 세션 뼈대에서 고친 것과 이유</h3>
+  <ul>
+    <li><b>"받은 과제"에 로보터블 소개 장(3)을 따로 둠.</b> 참고 입상작 두 팀 모두 기업 소개로 시작했고, 이야기가 "기업 중심"으로 읽히려면 회사가 무엇을 하는지 먼저 보여야 합니다.</li>
+    <li><b>대화 1을 시간 축으로 세움(7장).</b> 색 → 임베딩 → KTS → AI 읽기 → 자체 27B를 하나씩 한계를 보고 넘어간 순서로 보여 주고, 사이에 멘토링 주차를 겁니다(장효준 님 결정, 11/20). 날짜는 기록으로 확인한 것만 장에 썼습니다(맨 끝 장).</li>
+    <li><b>"후배에게" 장을 뺌(장효준 님 결정, 11/20).</b> 교보재가 되고 싶다는 것은 발표의 태도로 둡니다.</li>
+    <li><b>감사 장(THANKS TO, 멘토 사진·성함 틀)을 뺌(장효준 님 결정, 11/20).</b> 덱은 결과(18장)에서 끝납니다. 대신할 맺음 장은 장효준 님이 정할 때까지 만들지 않습니다.</li>
+    <li><b>대화 1의 "로보터블은 S1에 비중을 덜 둬도 된다고 했다"를 고침(4장).</b> 일지에는 "둘 다 중요하다, S1은 후보가 다소 과하게 나와도 무방하다"로 적혀 있습니다.</li>
+    <li><b>대화 2의 사람 일치 수치를 바꿈(11장).</b> 시안 A가 짚은 대로 0.81~0.86은 2명·6편 값입니다. 6명·18편 기록의 "370곳 중 50곳"을 씁니다.</li>
+    <li><b>시연(16)은 5주차 대화로 엶.</b> "로봇 대신 사람의 요리를 무대에"가 기업과 나눈 대화에서 나왔다는 고리를 살립니다.</li>
+  </ul>
+</section>
+
+<!-- ===== 0 여는 장 ===== -->
+<section class="slide divider" id="s1">
+  <span class="no">01</span>
+  <div class="src"><span>C 짧은 판 28초</span></div>
+  <p class="sec">0 · 오프닝 영상</p>
+  <h2>요리 한 번이, <em>두 곳의 데이터</em>로</h2>
+  <p class="say">(영상 재생, 말 없음) 로보터블 주방의 가스 불 → 휴대폰으로 찍은 요리 → 서버와 AI → 단계 라벨 → 사람에게는 리워드, 로보터블에는 학습 데이터.</p>
+</section>
+
+<section class="slide divider" id="s2">
+  <span class="no">02</span>
+  <div class="src"><span>B-1 표지</span></div>
+  <p class="sec">로보터블 연계 프로젝트 · E109</p>
+  <h2>기업과 <em>일곱 번</em> 대화하며 길을 찾은 기록</h2>
+  <p class="say">저희는 7주 동안 로보터블과 일곱 번 만났습니다. 오늘은 무엇을 만들었는지보다, <b>그 대화에서 길을 어떻게 찾았는지</b> 말씀드리겠습니다.</p>
+</section>
+
+<!-- ===== 1 받은 과제 ===== -->
+<section class="slide" id="s3">
+  <span class="no">03</span>
+  <div class="src"><span class="new">새로 만듦</span><span>로봇 영상: C 컷 9</span></div>
+  <p class="sec">1 · 받은 과제</p>
+  <h2>로보터블은 요리 로봇의 <em>뇌</em>를 키우는 회사입니다</h2>
+  <p class="say">로보터블은 로봇이 주방에서 요리하는 시스템을 만드는 창원의 스타트업입니다. 조리 상태를 판단하는 <b>뇌</b>와 재료를 볶는 <b>몸</b>이 있고, 저희가 맡은 것은 뇌가 배울 데이터였습니다.</p>
+  <p class="ev">근거: 1주차 일지 "회사 및 명세서 설명"</p>
+</section>
+
+<section class="slide" id="s4">
+  <span class="no">04</span>
+  <div class="src"><span>B-9</span><span>지금 덱 "영상 한 편을 네 단계로"</span></div>
+  <p class="sec">1 · 받은 과제 · 멘토링 1주차</p>
+  <h2>요리 영상 한 편에서 <em>단계가 바뀌는 순간</em>을 찾는 일</h2>
+  <p class="say">바뀔 만한 곳을 싸게 찾고(S1), 그 주변을 고르고(S2), AI가 장면을 읽고(S3), 사람이 붙인 라벨과 비교합니다(S4). 로보터블은 "첫 단계는 후보가 넘쳐도 괜찮지만, <b>재료 넣는 순간은 놓치지 말라</b>"고 했습니다.</p>
+  <p class="ev">근거: 1주차 일지 Q3·Q6</p>
+</section>
+
+<section class="slide" id="s5">
+  <span class="no">05</span>
+  <div class="src"><span>A-3</span></div>
+  <p class="sec">1 · 받은 과제</p>
+  <h2>단계 라벨은 <em>사람 손</em>이 많이 듭니다</h2>
+  <p class="say">저희가 3분짜리 요리 영상을 직접 나눠 보니 9분이 걸렸습니다. 공개 데이터셋 Ego4D는 영상 1시간에 주석 작업이 약 68시간 들었습니다.</p>
+  <p class="ev">68시간은 외부 논문 값(구간 라벨이 아닌 주석 포함). 3분에 9분은 한 번 잰 값</p>
+  <span class="cut">10분 판에서 뺌</span>
+</section>
+
+<!-- ===== 2-1 대화 1 ===== -->
+<section class="slide" id="s6">
+  <span class="no">06</span>
+  <div class="src"><span>B-3</span><span>A-4 위쪽</span></div>
+  <p class="sec">2 · 대화 1 · 회사에 정말 필요한 것은 무엇인가 · 멘토링 2주차</p>
+  <h2>어디서 단계가 바뀌는지, <em>기준부터 애매</em>했습니다</h2>
+  <p class="say">양파를 넣는 순간인지, 볶기 시작한 순간인지 정할 수 없었습니다. 창원 방문에서 로보터블은 "<b>변화가 생기는 모든 지점</b>을 경계로 잡자", "방법 하나보다 여러 방식을 섞는 파이프라인이 맞을 것"이라고 했습니다.</p>
+  <p class="ev">근거: 2주차 일지 Q2·Q5 (일지 요약, 인터뷰 확인 후 인용으로)</p>
+  <span class="cut">10분 판: 7장에 합침</span>
+</section>
+
+<section class="slide" id="s7">
+  <span class="no">07</span>
+  <div class="src"><span class="new">새로 만듦</span><span>수치: A-4, A-5, A-8</span></div>
+  <p class="sec">2 · 대화 1</p>
+  <h2>처음부터 계획한 길이 <em>아니었습니다</em></h2>
+  <p class="say" style="font-size:1.7cqw">방법을 한꺼번에 정해 두고 간 것이 아닙니다. 하나를 끝까지 써 보고, 모자란 곳이 보이면 다음으로 넘어갔습니다.</p>
+  <div class="tl">
+    <div class="st"><span class="d">10/13</span><div class="m">← 2주차 "변화가 생기는 모든 지점"</div><div class="dot"></div><b>색 변화</b><p>화면 색이 바뀌는 곳을 경계 후보로</p><p class="why">뒤집기·젓기처럼 색이 그대로인 동작을 놓침</p></div>
+    <div class="st"><span class="d">10/13</span><div class="m">&nbsp;</div><div class="dot"></div><b>임베딩</b><p>AI가 사진을 숫자 묶음으로 바꿔 비교. 경계를 13% 더 맞힘</p><p class="why">변화 값을 어디서 끊어 단계로 볼지는 따로 정해야 했음</p></div>
+    <div class="st"><span class="d">10/22</span><div class="m">← 3주차 방법 정리 페이지 공유</div><div class="dot"></div><b>KTS</b><p>임베딩 변화를 구간으로 묶어 경계를 고르는 방법</p><p class="why">양념 넣기는 우연 수준. 숫자만으로는 AI가 다시 읽은 수준의 57~70%</p></div>
+    <div class="st"><span class="d">11/2</span><div class="m">← 4주차 "무엇을 놓치나", "토큰 절감도"</div><div class="dot"></div><b>AI가 장면을 읽음</b><p>경계 찾기에 AI 읽기를 더함</p><p class="why">품질 확인까지 붙이니 판독의 약 7배 비용, 테스터용 API 한도 300달러</p></div>
+    <div class="st"><span class="d">11/14</span><div class="m">&nbsp;</div><div class="dot"></div><b>자체 27B</b><p>Claude가 만든 답으로 가르친 우리 모델이 앱에서 돎</p><p class="why" style="color:var(--sub)">처리할 때 외부 API 0회</p></div>
+  </div>
+</section>
+
+<section class="slide" id="s8">
+  <span class="no">08</span>
+  <div class="src"><span class="new">새로 만듦</span></div>
+  <p class="sec">2 · 대화 1 · 깨달음</p>
+  <h2>임베딩도 결국 <em>트랜스포머가 읽고 남긴 숫자</em>였습니다</h2>
+  <p class="say">그렇다면 숫자로 줄이기 전에, AI에게 장면을 직접 읽히는 편이 낫다고 판단했습니다. 재 보니 가장 좋은 숫자 방법도 AI가 다시 읽은 수준의 <b>57~70%</b>에서 멈췄고, 그때부터 경계 찾기에 AI 읽기를 더했습니다.</p>
+  <p class="ev">57~70%: 11/2 결정 문서. 기준은 AI(Luna) 판독이고 사람 정답 아님</p>
+</section>
+
+<section class="slide" id="s9">
+  <span class="no">09</span>
+  <div class="src"><span class="new">새로 만듦</span><span>수치: A-5, A-12</span></div>
+  <p class="sec">2 · 대화 1</p>
+  <h2>버린 길이 아니라, <em>올라온 계단</em>이었습니다</h2>
+  <p class="say">앞의 방법들이 AI가 무엇을 읽어야 하는지 알려 줬습니다. 공개 사람 정답에서 첫 단계(숫자로 찾기)에 AI 읽기를 더하자 0.623이 <b>0.657</b>로 올랐습니다.</p>
+  <div class="stairs">
+    <div style="height:40%"><b>색 · 임베딩</b>싸게 훑기</div>
+    <div style="height:60%"><b>KTS</b>바뀐 곳을 구간으로</div>
+    <div style="height:80%"><b>AI 읽기</b>놓친 곳을 읽음</div>
+    <div style="height:100%"><b>자체 27B</b>같은 일을 우리 GPU에서</div>
+  </div>
+</section>
+
+<!-- ===== 2-2 대화 2 ===== -->
+<section class="slide" id="s10">
+  <span class="no">10</span>
+  <div class="src"><span>A-6</span><span>B-6</span></div>
+  <p class="sec">2 · 대화 2 · 무엇으로 잴 것인가 · 멘토링 4주차</p>
+  <h2>점수가 0.7대에서 멈췄을 때, <em>"무엇을 놓치는지 보라"</em></h2>
+  <p class="say">4주차에 점수가 0.7 초반에서 오르지 않는다고 보고했습니다. 로보터블은 숫자 하나보다 <b>어떤 행동과 경계를 놓치는지</b>가 더 중요하다고 했습니다.</p>
+  <p class="ev">0.72는 로보터블 시트 기준, 우리 사람 라벨로는 0.58. 따옴표는 일지 요약(인터뷰 확인 후 인용으로)</p>
+  <span class="cut">10분 판: 11장에 합침</span>
+</section>
+
+<section class="slide" id="s11">
+  <span class="no">11</span>
+  <div class="src"><span>A-6 (수치 교체)</span></div>
+  <p class="sec">2 · 대화 2</p>
+  <h2>사람끼리도 단계를 <em>다르게</em> 나눴습니다</h2>
+  <p class="big">370곳 중 50곳</p>
+  <p class="say">팀원 여섯 명이 같은 영상 18편을 나눠 보니, 한 사람이 단계를 바꾼 곳 가운데 다른 사람도 같은 뜻으로 둔 곳은 이만큼이었습니다. <b>정답 하나에 맞춰 채점하는 방식</b>부터 맞지 않았습니다.</p>
+  <p class="ev">근거: 실험 나무(11/11 23:34), 공개 요리 영상 3분 클립 18편·6명. 놓친 320곳 중 115곳은 묶는 굵기 차이</p>
+</section>
+
+<section class="slide" id="s12">
+  <span class="no">12</span>
+  <div class="src"><span>A-7</span><span>A-9</span><span>A-8</span></div>
+  <p class="sec">2 · 대화 2 · 우리만의 자</p>
+  <h2>"다른 일로 넘어갔나"를 재는 자를 만들자, <em>무엇을 가르칠지</em> 보였습니다</h2>
+  <p class="say">로봇에게 필요한 건 다음 단계로 넘어가도 되는지입니다. 큰 AI가 사진을 보고 "재료나 작업이 바뀌었나"를 판정하게 했더니, 우리 모델이 다른 일을 한 단계로 묶고 있었습니다. 그 묶기를 자체 27B 모델에 가르쳐 <b>51.9% → 58.4%</b>로 올렸습니다.</p>
+  <p class="ev">자: 사람 경계 0.610 vs 10초 자르기 0.144(9편, 판정 Opus). 58.4%는 3인칭 16편·1회, 선생 답은 Claude Sonnet</p>
+</section>
+
+<!-- ===== 2-3 대화 3 ===== -->
+<section class="slide" id="s13">
+  <span class="no">13</span>
+  <div class="src"><span>B-9</span><span>B-4</span></div>
+  <p class="sec">2 · 대화 3 · 데이터는 어디서 계속 오는가 · 멘토링 1·2주차</p>
+  <h2>처음 받은 과제에 <em>앱은 없었습니다</em></h2>
+  <p class="say">받은 영상은 15편이었습니다. 창원 방문에서 로보터블은 "모델 하나보다, <b>학습 데이터를 계속 만들어 내는 구조</b>와 레시피 아카이브가 필요하다"고 했습니다.</p>
+  <p class="ev">근거: 1주차 "영상 15편 제공", 2주차 일지 "프로젝트 방향성"</p>
+</section>
+
+<section class="slide" id="s14">
+  <span class="no">14</span>
+  <div class="src"><span>B-10</span><span>A-11</span></div>
+  <p class="sec">2 · 대화 3 · 멘토링 4·5주차</p>
+  <h2>그 구조를 <em>리워드 앱</em>으로 풀어 가져갔습니다</h2>
+  <p class="say">집에서 요리를 찍어 올리면 AI가 단계를 나누고, 원본 영상·레시피·올린 사람 정보가 함께 쌓입니다. 로보터블은 앱의 핵심 가치를 <b>촬영 가이드</b>로 짚어 줬고, 5주차에 저장 형태를 직접 확인했습니다.</p>
+  <span class="cut">10분 판에서 뺌(13·15에 나눠 합침)</span>
+</section>
+
+<section class="slide" id="s15">
+  <span class="no">15</span>
+  <div class="src"><span>B-8 앞 두 칸만</span></div>
+  <p class="sec">2 · 대화 3 · 멘토링 6주차</p>
+  <h2>리워드를 파이프라인과 나누자, <em>영상이 계속 모이는 구조</em>가 생겼습니다</h2>
+  <p class="say">기술이사님은 "리워드는 원본 영상을 얻는 수단이니 파이프라인과 따로 생각하라"고 했습니다. 그래서 리워드는 영상 수집 이벤트로 떼어 냈고, 앱으로 들어온 요리 영상은 <b>단계가 나뉜 채 로보터블의 학습 데이터로</b> 쌓입니다.</p>
+  <p class="ev">근거: 6주차 일지(이진욱 기술이사), 5주차 "원본 영상·레시피·올린 사람 정보가 DB에 저장". 수집 이벤트 실제 편수는 확인 못 함</p>
+</section>
+
+<!-- ===== 3 시연 ===== -->
+<section class="slide divider" id="s16">
+  <span class="no">16</span>
+  <div class="src"><span>B-7</span><span class="new">시연 진행 화면 새로 만듦</span></div>
+  <p class="sec">3 · 시연 · 멘토링 5주차</p>
+  <h2>사람의 요리가 <em>기업의 데이터</em>가 되는 순간</h2>
+  <p class="say">로보터블은 로봇은 주로 가열만 해서 라이브보다 연출이 낫다고 했습니다. 그래서 오늘은 <b>사람의 요리</b>를 무대에 올립니다. 지금 찍은 요리가 단계 라벨이 되는 것을 보여 드리겠습니다.</p>
+  <span class="cut">10분 판: 시연을 1분 30초로</span>
+</section>
+
+<!-- ===== 4 결과 ===== -->
+<section class="slide" id="s17">
+  <span class="no">17</span>
+  <div class="src"><span>A-12</span></div>
+  <p class="sec">4 · 결과 · 요구한 것</p>
+  <h2>로보터블이 요구한 네 단계를 <em>사람 라벨</em>로 쟀습니다</h2>
+  <p class="say">첫 단계는 저희 사람 라벨에서 0.586, 첫 단계에 AI 읽기를 더하면 공개 사람 정답에서 0.657, 저희가 가르친 27B는 재료를 맞힌 시간이 <b>78%</b>였습니다.</p>
+  <p class="ev">세 수치는 자료와 자가 달라 한 줄로 합쳐 비교하지 않음(A-12 주석 그대로)</p>
+  <span class="cut">10분 판에서 뺌(18에 한 줄)</span>
+</section>
+
+<section class="slide" id="s18">
+  <span class="no">18</span>
+  <div class="src"><span>A-13</span><span>A-10</span><span>C 컷 9 다시 틀기</span></div>
+  <p class="sec">4 · 결과 · 요구한 것 + 우리가 더한 것</p>
+  <h2>같은 라벨이 <em>두 곳으로</em> 갑니다</h2>
+  <p class="say">명세에 없던 앱이 지금 저희가 가르친 27B로 돌아갑니다. 같은 라벨이 사람에게는 레시피와 리워드로, 로보터블에는 <b>로봇 학습 데이터</b>로 갑니다.</p>
+  <p class="ev"><span class="chk">수집 이벤트 실제 편수·용량은 확인 못 함(11/16 값 이후 없음). 발표 전 채워야 이 장이 섬</span></p>
+</section>
+
+
+
+<!-- ===== 기획용: 기록과 다른 점 ===== -->
+<section class="slide plan" id="facts">
+  <h1>기록과 다른 점 (사실 확인 세 가지)</h1>
+  <p class="l">근거: 멘토링 일지 1~7주차(docx), 발표\기획\A_근거수치.md, B_멘토링이야기.md, 저장소 실험 기록(origin/master). 기록과 다른 곳은 장의 문장을 기록에 맞췄습니다.</p>
+
+  <h3>1. "S1은 비중을 덜 둬도 S4에서 잘 나오면 된다"</h3>
+  <ul>
+    <li><b>일지 원문(1주차 Q6, 두 멘토 함께, 말한 사람 미상):</b> "둘 다 중요. S4가 최종이지만 S1이 잘 되어야 하며, 문제 발생 시 어느 단계인지 파악해야 함. S1은 연구 단계이므로 후보가 다소 과하게 나와도 무방."</li>
+    <li>4주차: "S1 단계에서 가능한 많은 후보를 잡아내고, 파라미터를 조정할 수 있도록" 합의. 6주차(이진욱 기술이사): "현재는 판정 기준을 느슨하게 두어도 된다."</li>
+    <li><b>다른 점:</b> "S1에 비중을 덜 둬도 된다"는 기록에 없고, 이사님 한 분의 말로 특정할 수도 없습니다. 기록이 받쳐 주는 것은 "<b>S1은 후보가 넘쳐도 괜찮다</b>"입니다. 4장 문장을 이렇게 바꿨습니다. 이사님의 실제 표현이 기억과 같다면 인터뷰에서 확인받은 뒤 바꿀 수 있습니다.</li>
+  </ul>
+
+  <h3>2. 색 → 임베딩 → KTS → AI 읽기 → 자체 27B (7·8장의 날짜와 계기)</h3>
+  <ul>
+    <li><b>장효준 님 결정(11/20):</b> "그 순서가 맞다. 처음부터 27B를 기획한 게 아니고, 처음부터 KTS까지 쓴 게 아니다." 7장은 이 순서의 시간 축으로 세웠습니다. 색과 임베딩을 같은 날 비교한 것은 사실이지만 큰 흐름을 바꾸지 않으므로 같은 날짜로 나란히 두었습니다.</li>
+    <li><b>기록으로 확인한 날짜</b>
+      <br>· 10/12 멘토링 2주차 "변화가 생기는 모든 지점을 경계로" (일지)
+      <br>· 10/13 색(Lab·HSV, 흑백 차분)과 임베딩(CLIP·DINOv2)을 같은 조건에서 비교 시작 (작업 19, README "실행 2026-10-13~14"). 10/15 HSV 발표 자료 커밋 5f7b0b08ed, 10/16 색 히스토그램 점수 점검 d53f4adf2e
+      <br>· 10/19 멘토링 3주차 방법 정리 페이지 공유 (일지, 초안 상태)
+      <br>· 10/22 Gemma 임베딩 + KTS 실험 (폴더 20261022_S15P31E109-133_gemma_kts_signal_context, 커밋 b5bf18d25c·747cbe3911). KTS라는 이름은 10/20 문서(f74fc91b98, s1bench)에 처음 나옵니다
+      <br>· 10/26 멘토링 4주차 "무엇을 놓치는지", "토큰 절감도 함께" (일지)
+      <br>· 10/28 우리 라벨에서 임베딩이 색보다 경계를 더 맞힘 0.517 → 0.586 (작업 301)
+      <br>· 11/2 "숫자만 쓰는 S1으로는 AI 재판독 수준의 57~70%" 결정 문서 (research/decisions/20261102_s1_limit_decision.md). 결정 내용은 "움직임 S1을 기본으로, AI 3초 읽기를 더하는 길을 연다"
+      <br>· 11/6 27B가 처음 나오는 커밋 (양자화 비교, 작업 435)
+      <br>· 11/14 운영 앱 판독을 Claude에서 우리 GPU의 27B로 옮김 (A_근거수치.md, RUNPOD_EXIT_20261119.md)</li>
+    <li><b>장에 쓰지 않은 것(기록으로 확인 못 함)</b>
+      <br>· "임베딩도 트랜스포머의 출력"이라는 깨달음의 날짜. 저장소 문서 전체에서 이 문장을 찾지 못했습니다. 가장 가까운 기록은 10/23 실험 "최종 임베딩 대신 인코더 내부 attention(트랜스포머가 어디를 보는지)을 쓰면 나아지는가"입니다. <b>8장 제목은 장효준 님 회고</b>이며, 화면에는 회고 표시를 하지 않았습니다.
+      <br>· 임베딩에서 KTS로 넘어간 계기 문장("변화 값을 어디서 끊을지 따로 정해야 했다")은 KTS가 하는 일을 설명한 것이고, 그 계기를 적은 기록은 찾지 못했습니다.
+      <br>· 자체 모델 생각이 처음 나온 때: 3주차 일지(초안)에 이미 "A100 80GB 서버를 활용한 자체 모델과 상용 API의 품질·속도·비용 비교 준비"가 있습니다. 27B라는 모델을 정한 것은 11/6 무렵입니다. "처음부터 27B를 기획한 게 아니다"와 어긋나지 않지만, 심사에서 "자체 모델은 언제부터 생각했나"를 물으면 3주차라고 답하는 편이 정확합니다.</li>
+    <li><b>단계마다 붙인 "모자란 것"의 근거:</b> 색 = 필라프 뒤집기·젓기 23번 중 0번(로보터블 시트 한 편, s1bench). KTS = 양념 넣기 포착률 0.25~0.41로 우연(0.22~0.27)과 비슷(s1bench), 57~70%(11/2). AI 읽기 = 품질 확인을 붙이면 판독의 약 7배, 테스터용 API 한도 300달러(A_근거수치.md T3).</li>
+    <li>운영 앱 코드에는 S1을 쓰는 흔적이 없어(앱 서버 코드 검색), 9장은 "앞 방법이 지금도 일한다"가 아니라 "무엇을 읽어야 하는지 알려 줬다"로 썼습니다.</li>
+  </ul>
+
+  <h3>3. "우리만의 기준"이 무엇이고, 어떻게 "무엇을 학습시킬지"로 이어졌나</h3>
+  <ul>
+    <li><b>기준:</b> 실험 나무 마디 3-심-2(11/12 00:12 판정). 큰 AI(Opus)가 사진을 직접 보고 ① 경계 앞뒤에서 "재료나 작업이 바뀌었나"(경계 맞음) ② 한 단계 안 두 시점이 "같은 일인가"(단계 안 같음)를 답합니다. 사람 경계 0.610 vs 10초 자르기 0.144, 사람 단계 0.903 vs 영상 전체 한 단계 0.333. 기록에 적힌 이유: "로봇이 다음 단계로 넘어가도 되는지 판단하는 데 쓸 라벨이라는 목표에 더 가깝다."</li>
+    <li><b>학습으로 이어진 고리:</b> 이 자로 잰 첫 시험(3-1)이 "너무 크게 묶는다"로 떨어졌고, 그 뒤 작업 871이 27B에 묶기를 가르치며 "단계 안 같음 +5%p 이상"을 교체 기준으로 걸었습니다(51.88% → 58.44%).</li>
+    <li><b>약점(시안 A 반영):</b> 자는 9편, 판정은 Opus 한 모델, "판단 불가" 0회. 871의 "단계 안 같음"은 사진 판정이 아니라 사람 구간과 비교한 값이라 이름은 같아도 계산이 다릅니다. 871은 1회 실행, 선생 답은 사람이 아닌 Claude Sonnet. 사람끼리 0.81~0.86은 2명·6편 값이라 쓰지 않고, 6명·18편의 "370곳 중 50곳"을 썼습니다(6명·7편에서는 평균 0.55).</li>
+    <li><b>다른 점:</b> "기준 덕분에 무엇을 학습시킬지 알았다"는 기록과 맞습니다. 다만 그 기준을 만든 것은 4주차 대화 직후가 아니라 11/11~12입니다(4주차 → 오류 분석 → 11/11 사람끼리 불일치 확인 → 11/12 자 확정).</li>
+  </ul>
+
+  <h3>정해 주셔야 할 것</h3>
+  <ol>
+    <li><b>7장 시간 축의 멘토링 주차</b>: 각 방법 사이에 건 주차(2·3·4주차)가 실제로 다음 방법을 고른 계기였는지. 지금은 날짜 순서로만 걸었습니다.</li>
+    <li><b>4장의 S1 표현</b>: 기록대로 "후보가 넘쳐도 괜찮다"로 둘지, 인터뷰에서 이사님 표현을 확인받을지.</li>
+    <li><b>18장 수집 실적</b>: 11/20 기준 실제 편수·용량을 누가 운영 DB에서 뽑을지. 이 값이 없으면 결과 장이 약합니다.</li>
+    <li><b>발표 시간과 시연 길이</b>: 15분 판과 10분 판 중 무엇인지, 라이브 요리가 몇 분인지.</li>
+  </ol>
+</section>
+
+</div>
+</body>
+</html>

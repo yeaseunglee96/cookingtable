@@ -1,0 +1,22 @@
+const {chromium}=require('playwright'); const assert=require('node:assert/strict');
+(async()=>{
+const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+const page=await browser.newPage({viewport:{width:375,height:812}});
+await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:18744/')?r.continue():r.abort());
+await page.addInitScript(()=>{if(!localStorage.getItem('fixture-init')) {let steps=[{label:'재료를 깨끗하게 씻고 한입 크기로 썰어 준비하기',start:0,end:10},{label:'팬에 넣고 골고루 볶기',start:10,end:20},{label:'완성한 요리를 접시에 담기',start:20,end:30}];localStorage.setItem('cooking-app-draft-v1',JSON.stringify({rec:{id:'synthetic',dish:'합성 검수',date:'2026-11-12',duration:30,steps,firstSteps:steps,origin:'read',readId:'fixture-read',train:false,mark:false,mime:'video/mp4'},uri:'http://127.0.0.1:18744/fake.mp4',at:new Date().toISOString()}));localStorage.setItem('fixture-init','yes')}});
+await page.goto('http://127.0.0.1:18744/app/');await page.getByText('단계가 맞게 나뉘었나요?').waitFor();await page.waitForTimeout(1200);
+assert.equal(await page.getByText('저장된 수정 이력과 초안이 달라').count(),0);
+await page.getByRole('button',{name:/1단계 재료를/}).click();
+const name=page.getByLabel('1단계 이름');await name.fill('새 재료 이름');
+assert.equal(await page.getByRole('button',{name:'모두 맞아요'}).isDisabled(),true);
+await page.getByRole('button',{name:'수정 닫기'}).click();await page.waitForTimeout(500);
+assert.ok(await page.getByText('새 재료 이름').count());
+const handle=page.getByLabel('1단계와 2단계 경계 0:10');const box=await handle.boundingBox();await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await page.mouse.move(box.x+box.width/2+12,box.y+box.height/2,{steps:5});await page.mouse.up();await page.waitForTimeout(400);
+await page.getByRole('button',{name:/2단계 팬에/}).click();await page.getByRole('button',{name:'0.5초 미루기'}).click();await page.waitForTimeout(400);await page.getByRole('button',{name:'이 단계 삭제'}).click();await page.waitForTimeout(800);
+assert.ok(await page.getByText('원본 영상은 그대로 남아요.').count());await page.getByRole('button',{name:'취소'}).click();await page.waitForTimeout(500);assert.ok(await page.getByText('팬에 넣고 골고루 볶기').count());
+await page.getByRole('button',{name:'이 단계 삭제'}).click();await page.waitForTimeout(800);await page.getByRole('button',{name:'단계 삭제',exact:true}).click();await page.waitForTimeout(600);assert.equal(await page.getByText('팬에 넣고 골고루 볶기').count(),0);
+const q=await page.evaluate(()=>JSON.parse(localStorage.getItem('cooking-review-queue-v1')));assert.deepEqual(q[0].changes.map(x=>x.kind),['label_change','boundary_move','segment_move','delete']);
+await page.goto('http://127.0.0.1:18744/app/');await page.getByText('단계가 맞게 나뉘었나요?').waitFor();await page.waitForTimeout(1000);assert.ok(await page.getByText('새 재료 이름').count());assert.equal(await page.getByText('저장된 수정 이력과 초안이 달라').count(),0);
+const widths=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,view:innerWidth}));assert.ok(widths.scroll<=widths.view);
+await page.screenshot({path:'C:/Users/SSAFY/AppData/Local/Temp/review-ui-feaxullw/final.png',fullPage:true});console.log(JSON.stringify({result:'통과',changes:q[0].changes.map(x=>x.kind),widths}));await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});

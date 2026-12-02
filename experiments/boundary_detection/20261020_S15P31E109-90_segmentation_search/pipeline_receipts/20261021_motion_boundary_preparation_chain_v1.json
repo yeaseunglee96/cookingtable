@@ -1,0 +1,91 @@
+{
+  "status": "classical_motion_feature_preparation_complete_no_detector_benchmark",
+  "started_utc": "2026-10-20T18:31:34.287477+00:00",
+  "execution_code_commit": "a1e0fc896136390b1e22300e542158eb25d58c6f",
+  "pid": 9396,
+  "create_time": 1792521093.2925134,
+  "command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "watch_motion_boundary_preparation.py"
+  ],
+  "original_processes": {
+    "native": {
+      "pid": 10320,
+      "create_time": 1792520555.5332768,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "extract_motion_boundaries.py"
+      ]
+    },
+    "wrapper": {
+      "pid": 34496,
+      "create_time": 1792520554.4974418,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "run_motion_boundary_native.py"
+      ]
+    }
+  },
+  "original_launch_sha256": "1fe7c1e44b3a96cf51fa9969e95ef368cf84c9ba2b26a48edd4d003db801ca0b",
+  "pilot_receipt_sha256": "192373641559d95d1ac1d6e1f18ee5702fb46b119c82708f258a1cf4566dd28c",
+  "pilot_actual_job_sha256": "9f802688dd23a6ee7b76959fc47e093972db71e986f8e22f458f7f5e74a933e7",
+  "source_hashes": {
+    "watch_motion_boundary_preparation.py": "773504eb283cb90d7320fe39f4d3e1f5180e9dc084cc47a075478579652dff21",
+    "verify_motion_boundary_native.py": "7e4b097e554a1d065fe94693e031b71c88f568deb05935db9bce4d650cb6077f",
+    "publish_motion_boundary_features.py": "be4bc3ab5fe1f9c48ea399f4f64301d91659c14e0ffcf85bd160febf2bf78d84",
+    "motion_boundary_features.py": "c6b9df313eb11041921a7ea6b709e7c1957ce5dcc6e906e49437d12c72b42745",
+    "independent_motion_boundary_features.py": "f852ee6fe2b3fb548d89696d89973fedaf065bb8669e5161083e6f8abb185672",
+    "MOTION_BOUNDARY_FEATURE_PROTOCOL.md": "20f6dfb8c42bd6f71bbf110c7cb5758856858236171e299b3cb2d0f25a61eaab"
+  },
+  "completed_steps": [
+    {
+      "name": "replay",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "verify_motion_boundary_native.py"
+      ],
+      "pid": 5496,
+      "create_time": 1792524222.2279887,
+      "stdout": "pipeline_receipts/motion_replay_v1_stdout.txt",
+      "stderr": "pipeline_receipts/motion_replay_v1_stderr.txt",
+      "exit_code": 0,
+      "seconds": 4290.984649899998,
+      "stdout_sha256": "cef2462705eecb3341c344eecd2ea1758cee56639fa469b6052ce4833435fb46",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "publish",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "publish_motion_boundary_features.py"
+      ],
+      "pid": 30188,
+      "create_time": 1792528513.2400043,
+      "stdout": "pipeline_receipts/motion_publish_v1_stdout.txt",
+      "stderr": "pipeline_receipts/motion_publish_v1_stderr.txt",
+      "exit_code": 0,
+      "seconds": 47.331291900001816,
+      "stdout_sha256": "e35aadfe1058d325836cb8129631976914eccaab40344ec7c1f7262b33f9c865",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "current_step": null,
+  "detector_metrics_computed": false,
+  "paid_calls": 0,
+  "last_observed_utc": "2026-10-20T19:23:36.208092+00:00",
+  "original_processes_live": {
+    "native": true,
+    "wrapper": true
+  },
+  "last_native_status": "native_features_running_independent_replay_and_publication_pending",
+  "observation_problem": null,
+  "seconds": 7466.2913157,
+  "terminal_native_receipt_sha256": "c46b5dbf45d9d3c6a611ba2b28dc0c7d4645810b63157dc64e06a891f9956ee9",
+  "completed_utc": "2026-10-20T20:36:00.578210+00:00",
+  "feature_publication_sha256": "7611419ebd0d438ea8375af47508783f41cc2592a7396471d710f5f74b566147"
+}

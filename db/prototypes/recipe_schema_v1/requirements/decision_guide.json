@@ -1,0 +1,110 @@
+{
+  "artifact_version": "1.1.0-draft",
+  "human_review_policy": {
+    "authority": "User instruction in this session on 2026-10-12",
+    "actions": ["accept", "reject"],
+    "presented_context": ["원본 근거 구간", "제안 라벨", "짧은 판단 이유"],
+    "automatic_metadata": ["검토자 신원", "대상 라벨 버전", "결정 시각", "검토 활동 시간"],
+    "no_manual_input_required": ["단어 수정", "경계 수정", "이유 작성", "보류 선택", "DB 관계 입력"],
+    "rejection_semantics": "제안을 채택하지 않음. 조리 미수행이나 사실의 부정을 자동 확정하지 않음.",
+    "system_responsibility": "기각 후 재관측·용어 정규화·새 제안 생성. 예산을 소진하면 미해결로 보존.",
+    "export_policy": "봉인된 해당 라벨 버전의 최신 명시적 accept 결정 필요. 새 버전은 다시 검토.",
+    "implementation_boundary": "DB 결정·export 제약 구현. 로그인 신원 검증, 두 선택 화면, 자동 재처리 작업자는 애플리케이션 구현 필요."
+  },
+  "status": "design_proposal_not_company_approved",
+  "created_at_utc": "2026-10-11T03:02:52Z",
+  "research_scope": "Company purpose, recipe-to-observation semantics, vocabulary selection, API contract, and evaluation requirements. This file is not the database schema or a measured inference result.",
+  "sources": [
+    {"id": "S_SPEC", "kind": "provided_project_specification", "path": "../../../17_로보터블_SSAFY 프로젝트 명세서_최종.docx", "sha256": "4626e0ebeafcd9d47828d39defd531126bf2bde2a91fb5a5219e6c76bbda1198", "read_method": "python-docx paragraphs and full table cells; source file unmodified", "authority_scope": "Project scope and promised materials, not proof that the materials have been delivered."},
+    {"id": "S_COMPANY", "kind": "company_official_website", "url": "https://www.robotable.me/", "accessed_on": "2026-10-11", "authority_scope": "Public company positioning; not this project's integration contract."},
+    {"id": "S_KITCHEN", "kind": "company_official_website", "url": "https://one-kitchen.robotable.me/", "accessed_on": "2026-10-11", "authority_scope": "Public cooking-robot offerings; not a company-approved recipe or labeling dictionary."},
+    {"id": "S_ANNOUNCEMENT", "kind": "news_reporting_company_announcement", "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=05615366645450560", "published_on": "2026-05-19", "accessed_on": "2026-10-11", "authority_scope": "Company-stated multimodal-data strategy; deployment and project integration remain unverified."},
+    {"id": "S_EGO4D", "kind": "dataset_official_documentation", "url": "https://ego4d-data.org/docs/benchmarks/hands-and-objects/", "accessed_on": "2026-10-11", "authority_scope": "Design precedent for pre/post states, critical frames, action/object distinction. Not our ground truth."},
+    {"id": "S_EPIC", "kind": "dataset_official_documentation", "url": "https://epic-kitchens.github.io/2024", "accessed_on": "2026-10-11", "authority_scope": "Design precedent for temporal action and verb/noun labels. Not a directly interchangeable fixed-camera company dataset."},
+    {"id": "S_OSCAR", "kind": "research_authors_paper", "url": "https://arxiv.org/abs/2507.03330", "accessed_on": "2026-10-11", "authority_scope": "Research precedent that object status can contribute to recipe-progress tracking; no performance claim for our pipeline."},
+    {"id": "S_USER_MEMORY", "kind": "user_recollection", "claim": "The company may need reasons for labeling inference.", "confirmation": "unconfirmed; original specification does not make per-label inference explanations an explicit mandatory feature"}
+  ],
+  "purpose": {
+    "direct_user": "사내 데이터 구축 담당자",
+    "direct_outcome": "조리 동작과 상태 전이의 구간 라벨을 생성·검토하고 사람 정답과 비교",
+    "downstream_consumer": "로봇의 다음 동작 판단 모델을 위한 학습 데이터 담당자",
+    "optimization_target": "동일한 채택 품질에서 필요한 라벨의 누락과 사람 수정 시간 및 실제 처리 비용을 줄임",
+    "explicit_project_exclusions": ["딥러닝 모델 학습·파인튜닝", "레시피 자동 생성", "지정 3종 외 요리 지원", "계정·로그인 등 서비스 인프라"],
+    "project_status_limits": ["공개 회사 전략과 이 프로젝트의 실제 시스템 통합은 다름", "회사 제공 예정 15편·정답·어휘·가이드의 실제 수령은 별도 확인", "기존 파일럿의 영상과 AI 시각 검토는 회사 평가용 정답이 아님", "이전 5개 행동 태그는 임시 제안이며 회사 필수 태그 목록이 아님"]
+  },
+  "requirements": [
+    {"id": "R01", "priority": "core", "rule": "관측 사실, 의미 라벨, 기대 레시피, 인간 검토 결정을 분리한다.", "why": "레시피에 적힌 행동을 영상에서 본 것처럼 생성하는 오류 방지", "storage_implication": "Separate observation/assertion, recipe/step, alignment, and review entities.", "acceptance": "레시피에 소스 투입이 있어도 보이지 않으면 observation을 생성하지 않는다.", "sources": ["S_SPEC"]},
+    {"id": "R02", "priority": "core", "rule": "각 행동 및 상태 라벨은 실제 소비자·후속 판단과 생략 시 놓칠 오류가 있어야 한다.", "why": "예쁘지만 사용되지 않는 태그 수집과 검토 비용을 피함", "storage_implication": "Vocabulary definitions retain consumer, decision use, include/exclude rules, boundary rule, and observability limits.", "acceptance": "태그 추가 제안에는 어떤 판단이 달라지는지와 사람간 구별 가능성 기록이 있다.", "sources": ["S_SPEC"]},
+    {"id": "R03", "priority": "core", "rule": "unknown, 가림, 미샘플링, 화면 밖, 시작/끝 잘림을 미발생과 구분한다.", "why": "증거가 없음을 행동 없음으로 학습시키는 오류 방지", "storage_implication": "Coverage intervals, observability state, temporal uncertainty, and truncation flags are first-class data.", "acceptance": "부분 표본의 무관측은 missing_confirmed가 될 수 없다.", "sources": ["S_SPEC"]},
+    {"id": "R04", "priority": "core", "rule": "시간은 원본 presentation time 기준이며 구간과 경계 불확실성을 분리한다.", "why": "샘플 간 중간값을 실제 경계처럼 저장하는 오류 방지", "storage_implication": "Video/clip time origin, source offset, start/end uncertainty bounds, and estimate policy.", "acceptance": "10초 미발생/11초 발생이라면 시작 경계 [10,11]을 보존한다.", "sources": ["S_SPEC"]},
+    {"id": "R05", "priority": "core", "rule": "동작 구간과 객체 상태 전이는 서로 다른 라벨 축이다.", "why": "볶기 동작량이 큰 구간과 끓음 시작처럼 작은 변화 경계를 모두 보존", "storage_implication": "Action/event/state assertions with pre/post evidence and object references; no requirement that every action changes state.", "acceptance": "반복 젓기 내내 새 경계를 만들지 않고, 영상에서 확인 가능한 기포 상태 전이는 별도로 표현한다.", "sources": ["S_SPEC", "S_EGO4D"]},
+    {"id": "R06", "priority": "optional_recipe_extension", "rule": "레시피 단계와 실제 시각 이벤트·상태는 many-to-many로 대응하며 미대응 사건을 보존한다.", "why": "한 단계에 투입·혼합이 여러 번 나타나고 한 투입이 여러 단계와 관련될 수 있음", "storage_implication": "Alignment relation with support role, partial/full outcome, repeated instance, and reviewer status.", "acceptance": "양파를 두 번 나눠 넣으면 레시피 투입 단계 하나에 관측 이벤트 둘을 연결한다.", "sources": ["S_SPEC"]},
+    {"id": "R07", "priority": "optional_recipe_extension", "rule": "필수·선택·조건부·반복·병렬 및 대체 허용을 별도 축으로 정의한다.", "why": "정상적인 선택 생략·병렬 작업·반복을 레시피 불일치로 오판하지 않음", "storage_implication": "Step obligation, condition predicate, repetition policy, dependency edges, parallel groups, allowed alternatives.", "acceptance": "고명 선택 단계가 없어도 missing이 아니다; 수분조건이 불명확하면 조건부 단계 누락을 확정하지 않는다.", "sources": ["S_SPEC"]},
+    {"id": "R08", "priority": "core", "rule": "API 호출마다 사전과 경계 규칙의 버전을 고정하고 모델의 새 태그 생성은 제안 영역에 격리한다.", "why": "실험마다 의미가 바뀌거나 같은 태그 이름을 다른 정의로 쓰는 오류 방지", "storage_implication": "Run references immutable vocabulary version and prompt/config snapshots; canonical term FK, separate taxonomy suggestions.", "acceptance": "사전에 없는 태그가 최종 라벨 테이블에 바로 들어가지 않는다.", "sources": ["S_SPEC"]},
+    {"id": "R09", "priority": "core", "rule": "라벨 이유는 원본 증거·관찰·규칙·결론·불확실성의 짧은 연결로 표현한다.", "why": "담당자가 판단을 재확인·수정하고 오류 원인을 추적", "storage_implication": "Evidence links and concise justification; no dependence on hidden chain-of-thought.", "acceptance": "정답처럼 보이는 긴 설명 대신 확인 가능한 시점·ROI·관찰 근거가 있다.", "sources": ["S_USER_MEMORY", "S_SPEC"]},
+    {"id": "R10", "priority": "core", "rule": "검토된 관측과 가설을 구분하여 학습 데이터로 내보낸다.", "why": "AI 초안을 회사 정답이나 사람GT로 둔갑시키는 오류 방지", "storage_implication": "Producer type, review state, ground-truth provenance, export policy/version, selected assertions.", "acceptance": "company_ground_truth와model_proposal는 같은 플래그로 취급하지 않는다.", "sources": ["S_SPEC"]},
+    {"id": "R11", "priority": "core", "rule": "평가용 영상과 정답을 개발 파라미터 선택·프롬프트 예시에서 분리한다.", "why": "최종 성능을 개발 영상에 대한 과적합 수치로 보고하지 않음", "storage_implication": "Dataset split, run eligibility, frozen evaluation policy and reference.", "acceptance": "최종 6편에 맞춘 재실험은 최종 단회평가와 별도 보고한다.", "sources": ["S_SPEC"]},
+    {"id": "R12", "priority": "downstream_export_guard", "rule": "다음 동작 예측의 입력에는 판단 시점 이후 정보를 넣지 않는다.", "why": "후행 프레임과 완료 라벨을 입력에 포함해 미래 예측 성능이 부풀려지는 오류 방지", "storage_implication": "Task-specific input cutoff and target horizon; distinguish evidence used for offline annotation from evidence allowed as training input.", "acceptance": "오프라인라벨의 사후 근거는 보존하지만 next_action 모델 입력은 cutoff 이전 표본으로 제한한다.", "sources": ["S_SPEC", "S_EPIC"]}
+  ],
+  "minimum_sufficient_label_selection": {
+    "principle": "Company-defined downstream decisions and observable distinctions determine tag count. A fixed mandatory count is not justified yet.",
+    "admission_questions": ["누가 이 라벨을 읽어 어떤 후속 판단을 하는가?", "이 라벨을 빼면 어느 실패나 잘못된 다음 동작을 구분하지 못하는가?", "현재 센서·화각·시간 표본에서 서로 다른 사람이 일관되게 관찰할 수 있는가?", "더 거친 기존 라벨과 속성 조합으로 같은 판단을 할 수 있는가?", "경계·포함·제외·불명 규칙과 평가 표본이 있는가?"],
+    "selection_gate": "소비 판단과 생략 오류가 없으면 보류한다. 관측 불가능하면 숫자·상태를 추측하지 않고 unknown을 남긴다. 독립적인 사람 검토로 구별되지 않으면 병합하거나 정의를 수정한다. 새 정의는 새 버전으로 관리한다.",
+    "candidate_facets": ["행동 종류", "상태 전이 종류", "대상 객체 및 재료 식별 가능성", "시작·종료 및 불확실성", "관측 가능성", "증거·생성·검토 출처"],
+    "not_action_classes": ["unknown", "occluded", "not_sampled", "needs_review"],
+    "provisional_examples": [
+      {"candidate": "재료 투입", "consumer_decision": "다음 혼합·가열 단계 학습 시작 조건", "omission_error": "접근한 그릇과 실제 재료 유입을 구분하지 못함", "visual_rule": "재료가 경계를 넘어 목표 용기에 들어가는 모습 또는 전후 대상 상태 차이", "limitation": "전후만으로추정한투입은직접관찰과구분; 재료이름/양은별도unknown가능", "admission": "pilot_candidate_not_approved"},
+      {"candidate": "젓기·혼합 동작 구간", "consumer_decision": "조작 지속시간 및 다음 전환 학습", "omission_error": "큰 움직임이 지속되는 구간을 많은경계로잘못나눔", "visual_rule": "도구·팬내용물의 반복 조작; 시작/끝 정의와 짧은중단병합정책 고정", "limitation": "섞임완료·균질도·가열완료를동작만으로확정하지않음", "admission": "pilot_candidate_not_approved"},
+      {"candidate": "내용물 배출", "consumer_decision": "공정 종료 또는 다음 용기 진행 학습", "omission_error": "팬 안 위치이동과 완성물외부이동혼동", "visual_rule": "내용물이 목표 용기 밖의 다른 용기로 이동", "limitation": "맛·익음완료를확정하지않음", "admission": "pilot_candidate_not_approved"},
+      {"candidate": "내용물 존재 상태", "consumer_decision": "투입 전후 실제 변화 확인", "omission_error": "그릇접근을투입완료로취급", "visual_rule": "같은팬영역에서내용물존재/부재를관측", "limitation": "가림은부재아님; 존재만으로재료식별불가", "admission": "conditional_on_consumer"},
+      {"candidate": "가시 기포 상태", "consumer_decision": "기포발생을전환조건으로쓰는레시피의구간학습", "omission_error": "동작량이작은상태전이를누락", "visual_rule": "내용물표면에서기포가관찰됨", "limitation": "끓음/온도/안전한익음과동일하지않음", "admission": "conditional_on_recipe_and_observability"},
+      {"candidate": "가시 표면 색 변화", "consumer_decision": "색변화를다음단계조건으로쓰는절차", "omission_error": "저움직임갈변후전환누락", "visual_rule": "같은대상표면의전후색변화와조명조건검토", "limitation": "조명/소스색변화와혼동; 익음확정불가", "admission": "conditional_on_recipe_and_evidence"},
+      {"candidate": "가열 설정 변경", "consumer_decision": "명시적으로보이는설정조작구간학습", "omission_error": "열원조절후공정전환누락", "visual_rule": "화면내조작부/표시/불꽃변화등직접증거", "limitation": "팬온도수치추정금지; 화면밖설정은unknown", "admission": "conditional_on_sensor_and_camera"},
+      {"candidate": "도구 접촉·파지", "consumer_decision": "하위도구조작데이터가실제로필요한경우", "omission_error": "접근과실제접촉혼동", "visual_rule": "손/도구/대상의접촉이식별가능", "limitation": "현재과제의저시간해상도상위구간라벨에는불필요할수있음", "admission": "defer_until_consumer_requirement"}
+    ]
+  },
+  "recipe_semantics": {
+    "status": "design_example_not_company_recipe",
+    "step_dimensions": {"obligation": ["required", "optional", "conditional"], "repetition": ["once", "bounded_repeat", "repeat_until"], "ordering": ["depends_on", "may_parallel", "alternative_to"]},
+    "unknown_condition_policy": "Cannot infer obligation satisfaction from an unobserved condition; preserve condition_unknown.",
+    "alignment_outcomes": ["supported", "partially_supported", "unmatched_observation", "not_observed", "condition_unknown", "not_applicable", "optional_not_taken", "needs_review"],
+    "missing_confirmation_gate": ["필수 또는 조건충족으로필수가된 단계", "평가대상 실행·관련시간 범위 확정", "해당 행동과 전후 상태를 볼 수 있는 커버리지 확보", "가림·화면밖·컷·미샘플 구간 부재 또는 별도센서증거", "전체관련구간 사람검토 완료", "허용된 대체단계·병렬·반복 정책 확인"],
+    "synthetic_bulgogi_example": [
+      {"expected_step": "팬에 준비된 재료 투입", "obligation": "required", "observed_example": "고기와양파가각각다른시점에유입", "mapping": "one recipe step to two observed events", "non_claim": "실제 회사 레시피와 실측 이벤트 아님"},
+      {"expected_step": "조작하며 볶기", "obligation": "required", "repetition": "repeat_until", "observed_example": "젓기3구간사이에무조작구간", "mapping": "multiple action segments plus state observations support one step", "non_claim": "단순 무조작은 가열 중단이나 단계 누락을 뜻하지 않음"},
+      {"expected_step": "너무 마르면 물 추가", "obligation": "conditional", "observed_example": "팬이가려져수분조건불명", "mapping": "condition_unknown; missing cannot be confirmed", "non_claim": "RGB만으로 실제 수분량을 정확히 측정했다는 뜻 아님"},
+      {"expected_step": "접시에 옮기며 다른 용기 준비", "obligation": "required", "ordering": "may_parallel", "observed_example": "배출과다른손의용기준비시간겹침", "mapping": "parallel observed segments; do not force a single exclusive timeline", "non_claim": "로봇 양팔 동작명령 생성 아님"},
+      {"expected_step": "선택 고명 추가", "obligation": "optional", "observed_example": "전체가시검토에서고명없음", "mapping": "optional_not_taken", "non_claim": "미수행 오류 아님"}
+    ]
+  },
+  "api_contract_proposal": {
+    "not_a_live_api_result": true,
+    "pass_A_observation": {"input": ["video_id/time_origin/clip_offset", "source samples with timestamps and IDs", "sample/ROI/preprocessing metadata", "pinned dictionary IDs and full include/exclude/boundary/unknown rules", "covered intervals and unsampled gaps", "output schema version"], "withhold": ["expected recipe steps as supposed visual facts", "future labels as input features for next-action training"], "output": ["observed facts with sample references", "canonical term IDs or unknown/unlisted observation", "direct versus inferred evidence type", "subject/object references", "boundary intervals and truncation", "concise evidence-linked justification", "unknown reason and review flag", "separate vocabulary suggestion list"], "prohibited": ["fill missing events to make recipe complete", "replace unknown quantity/temperature/identity with plausible values", "create new canonical terms", "claim human verification"]},
+    "pass_B_alignment": {"input": ["frozen recipe version and step constraints", "existing observed assertions and evidence IDs", "coverage and review information", "fixed matching rules"], "output": ["many-to-many step/assertion alignments", "match support and unresolved cases", "unexpected observations", "possible discrepancies requiring review"], "prohibited": ["create new visual observations", "convert partial-sample non-observation to confirmed omission", "hide unexpected actions"]},
+    "server_validation": ["schema/version and term enumeration", "sample and assertion references belong to same video/run", "times lie within video bounds and uncertainty brackets", "recipe/alignment versions match", "each conclusion references adequate evidence", "unknown fields are consistent with reason/status", "unsupported claims enter review rather than accepted export"],
+    "reason_format": {"evidence_sample_ids": ["demo_pre", "demo_post"], "observation": "팬에 없던 밝은 조각이 이후 프레임에 존재한다.", "rule_id": "demo_material_increase_rule", "conclusion": "재료 투입 후보", "uncertainty": "실제 유입 순간과 재료 정체는 표본에서 보이지 않는다.", "origin": "synthetic_design_example"}
+  },
+  "evaluation": {
+    "required_by_spec": ["human-boundary recall", "mean boundary error on matched boundaries", "read frame count as cost proxy"],
+    "recommended_to_connect_to_business": ["false boundary count and precision", "action/transition/object correctness", "missed events including candidates-outside full audit", "accepted labeled events and accepted time coverage", "active correction minutes per video minute", "cost per accepted labeled event or usable minute", "uncertainty/review coverage and unresolved workload"],
+    "guardrails": ["Do not report low matched-only boundary error without recall and misses.", "Adoption ratio alone can be inflated by proposing only easy few labels; report full-coverage omissions.", "Count union of time intervals per relevant output head to avoid overlap double-counting.", "Include retries, image/token accounting, local processing and human time; unavailable costs remain unknown.", "Independent human reference is not the model's self-review.", "Choose goals after human disagreement and simplest baseline measurement; no invented company pass threshold."]
+  },
+  "company_questions": [
+    {"priority": 1, "question": "회사 지정 3종 요리·정답 포맷·어휘 목록·S1~S4 기준서의 현재 버전과 수령 위치는?", "changes": "회사 사전·레시피·평가 계약 확정"},
+    {"priority": 1, "question": "후속 학습에서 action sequence·state transition·recipe progress 중 무엇을 목표로 하고 어느 시점에 다음 동작을 예측하는가?", "changes": "라벨축·시간해상도·미래정보 차단 정책"},
+    {"priority": 1, "question": "같은 '볶기'는 조작 구간인가, 가열을 포함한 상위 레시피 단계인가? 짧은 멈춤을 어느 간격에서 병합하는가?", "changes": "구간 정의 및 사람 간 일치"},
+    {"priority": 1, "question": "RGB 영상 외 온도·깊이·로봇로그·오디오가 실제 이 과제 입력으로 제공되는가?", "changes": "관측가능 속성과 증거 출처"},
+    {"priority": 2, "question": "재료 이름·양·익음은 필수인가? 미확정일 때 허용된 상위명과 unknown 정책은?", "changes": "최소사전 크기와 검토부담"},
+    {"priority": 2, "question": "라벨 이유는 모든 라벨의 필수 필드인가, 불확실 사례 검토용인가? 필요한 증거와 설명 형식은?", "changes": "근거필드 의무 및 검토UX"},
+    {"priority": 2, "question": "표준 레시피는 회사가 승인하는가? 선택·조건부·반복·병렬·대체 수행의 기준은?", "changes": "추가기능 단계매칭·불일치 정책"},
+    {"priority": 2, "question": "허용 경계 오차와 불확실 구간을 학습용으로 채택할 기준, 사람검토 책임자는?", "changes": "평가·export 승인정책"},
+    {"priority": 3, "question": "검토 작업의 실제 단가·API 사용한도·사용량기록을 어떻게 집계하는가?", "changes": "실비와ROI 측정"},
+    {"priority": 3, "question": "오프라인 일괄처리만 필요한가, 실시간 판단 지연도 평가하는가?", "changes": "GPU 배치크기·시스템지연 측정"}
+  ],
+  "implementation_responsibility": {
+    "database": ["referential integrity and same-video/version composite keys", "non-null/allowed values/time ordering", "append-only source/version history where specified", "normalized main entities and explicit evidence relationships"],
+    "application_and_review": ["whether a frame actually supports a visual conclusion", "recipe conditional applicability and allowed alternatives", "whether coverage is enough to assert nonperformance", "training/export quality policy", "consumer use and taxonomy approval"],
+    "jsonb_scope": "Raw external response, prompt/config snapshot only; observations/steps/alignments/evidence are normalized.",
+    "graph_database": "Not required. Many-to-many and dependency graphs can be represented by normalized tables and foreign keys. JSON-LD can be an export format later if required by a real consumer."
+  }
+}

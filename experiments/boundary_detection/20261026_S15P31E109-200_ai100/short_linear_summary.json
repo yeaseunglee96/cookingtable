@@ -1,0 +1,119 @@
+{
+  "at": "2026-10-26T03:51:04.185587+00:00",
+  "jira": "S15P31E109-200",
+  "run": "short_linear_v1",
+  "round_status": "VERIFIED_HYPOTHESIS_NOT_ACCEPTED",
+  "selected": null,
+  "baseline_fallback": "frozen MobileNet",
+  "reference_status": "unreviewed_ai_only",
+  "source_commit": "f690a22b0fd24c0eac466bc5fce0928fdf5bc5c8",
+  "fit_originals": 77,
+  "fit_clips": 106,
+  "validation_originals": 19,
+  "validation_clips": 19,
+  "fit_rows": 38374,
+  "models": 3,
+  "policies": 15,
+  "feasible": 0,
+  "baseline_validation": {
+    "tp": 142,
+    "fp": 104,
+    "fn": 439,
+    "precision": 0.5772357723577236,
+    "recall": 0.24440619621342513,
+    "f1": 0.343409915356711
+  },
+  "best_observed_but_not_selected": {
+    "lambda": 0.001,
+    "threshold": 0.35,
+    "validation_micro": {
+      "1": {
+        "tp": 127,
+        "fp": 222,
+        "fn": 454,
+        "precision": 0.3638968481375358,
+        "recall": 0.21858864027538727,
+        "f1": 0.2731182795698925
+      },
+      "3": {
+        "tp": 169,
+        "fp": 180,
+        "fn": 412,
+        "precision": 0.48424068767908307,
+        "recall": 0.2908777969018933,
+        "f1": 0.3634408602150538
+      },
+      "5": {
+        "tp": 199,
+        "fp": 150,
+        "fn": 382,
+        "precision": 0.5702005730659025,
+        "recall": 0.342512908777969,
+        "f1": 0.42795698924731185
+      }
+    },
+    "feasible": false
+  },
+  "coverage": {
+    "all_development": {
+      "point_valid_references": 5008,
+      "samples": 67277,
+      "masks": {
+        "common": {
+          "eligible_samples": 17604,
+          "fraction": 0.26166446185174724,
+          "relaxed_3s_matchable_references": 2546,
+          "relaxed_3s_recall_ceiling": 0.5083865814696485
+        },
+        "native": {
+          "eligible_samples": 44424,
+          "fraction": 0.6603148178426506,
+          "relaxed_3s_matchable_references": 4809,
+          "relaxed_3s_recall_ceiling": 0.9602635782747604
+        }
+      }
+    },
+    "train": {
+      "point_valid_references": 4427,
+      "samples": 58100,
+      "masks": {
+        "common": {
+          "eligible_samples": 15210,
+          "fraction": 0.261790017211704,
+          "relaxed_3s_matchable_references": 2253,
+          "relaxed_3s_recall_ceiling": 0.508922520894511
+        },
+        "native": {
+          "eligible_samples": 38374,
+          "fraction": 0.6604819277108434,
+          "relaxed_3s_matchable_references": 4247,
+          "relaxed_3s_recall_ceiling": 0.959340411113621
+        }
+      }
+    },
+    "validation": {
+      "point_valid_references": 581,
+      "samples": 9177,
+      "masks": {
+        "common": {
+          "eligible_samples": 2394,
+          "fraction": 0.2608695652173913,
+          "relaxed_3s_matchable_references": 293,
+          "relaxed_3s_recall_ceiling": 0.504302925989673
+        },
+        "native": {
+          "eligible_samples": 6050,
+          "fraction": 0.6592568377465403,
+          "relaxed_3s_matchable_references": 562,
+          "relaxed_3s_recall_ceiling": 0.9672977624784854
+        }
+      }
+    }
+  },
+  "verification_path": "runs/short_linear_verification_v1/verification.json",
+  "report": "short_linear_report.html",
+  "historical4_feature_target_score_clips": 0,
+  "paid_calls": 0,
+  "promotion_allowed": false,
+  "next_hypothesis_proposal": "A trained standalone score may complement fixed Mobile predictions; if pursued, preregister a new run and preserve this failed family; never widen this run."
+}

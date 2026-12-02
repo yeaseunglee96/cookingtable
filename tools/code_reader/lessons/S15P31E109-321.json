@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-321",
+  "title": "단계 시작 장면 고르기",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-321",
+  "snapshot": {
+    "head": "33db81f74f6eabe7bb646c524d1db5ba77a3613e",
+    "dirty": true,
+    "digest": "1f2eabe5aa120d41ca20f9664e6603731a6fd3058fa0d4ef036cfbfbb4cd90a9",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "fp": {
+      "path": "apps/cooking_app/src/components/FramePick.tsx",
+      "sha256": "f157213f68b861fd8f59c81d3e197eb790fcd92d747ca37567b197de7af36b8c",
+      "start_line": 10,
+      "end_line": 10
+    },
+    "wire": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "sha256": "c9b45c7f27f065534ac084a3d04c5768c6d1bee3ed467f77e0cfe9bcb968823f",
+      "start_line": 63,
+      "end_line": 63
+    }
+  },
+  "steps": [
+    {
+      "id": "fp",
+      "title": "장면 5장 고르기",
+      "source_ids": [
+        "fp"
+      ],
+      "explanation": "현재 경계의 -4·-2·0·+2·+4초 장면을 앞뒤 단계 안으로 제한해 뽑고(Media.thumbs), 누른 장면의 시각을 onPick으로 돌려줍니다. 지금 경계와 같은 장면은 주황 테두리입니다.",
+      "input": "영상·경계·앞뒤 범위",
+      "output": "고른 시각",
+      "reason": "와이어프레임 04 '이 단계가 시작되는 장면을 골라 주세요'",
+      "question": "왜 범위를 제한하나요?",
+      "answer": "고른 장면이 이웃 단계를 통째로 삼키지 않게 하려는 것입니다.",
+      "next": [
+        "wire"
+      ]
+    },
+    {
+      "id": "wire",
+      "title": "결과 화면 연결",
+      "source_ids": [
+        "wire"
+      ],
+      "explanation": "두 번째 단계부터 '경계 고치기'를 열면 도구 버튼 아래 장면 고르기가 보입니다. 고르면 기존 moveBoundary(1초 최소·0.5초 단위)로 경계를 옮기고 영상도 그 시각으로 이동합니다.",
+      "input": "고른 시각",
+      "output": "단계 목록",
+      "reason": "새 계산 없이 이미 테스트된 moveBoundary를 재사용",
+      "question": "첫 단계는요?",
+      "answer": "첫 단계 시작은 영상 시작이라 고를 경계가 없습니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-321",
+    "walkthrough_id": "S15P31E109-321",
+    "snapshot_digest": "1f2eabe5aa120d41ca20f9664e6603731a6fd3058fa0d4ef036cfbfbb4cd90a9"
+  },
+  "limitations": [
+    "AI가 헷갈린 단계만 모아 보기는 확신도가 오는 분석 서버 연결 뒤",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

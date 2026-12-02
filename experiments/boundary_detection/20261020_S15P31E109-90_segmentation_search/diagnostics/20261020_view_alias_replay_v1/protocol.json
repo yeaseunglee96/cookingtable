@@ -1,0 +1,79 @@
+{
+  "created_utc": "2026-10-20T02:40:07.271018+00:00",
+  "execution_code_commit": "dee24e93df1f3f0d45bb546c6606c7f1bda34775",
+  "execution_source_sha256": "09d8d20e5a77548075fe9ecaf0e67a59c8ebd8159ae3bc447ccf58fab82ecb39",
+  "source_hashes": {
+    "view_profile_model.py": "72c8d606600e24649e9995c497ef31d7d478ae6129cb14d1659a58a5bec2a252",
+    "content_profile_model.py": "8ee71fac1ea9e682f27c600660e4852a318efb07a062975ff1431335a9bb425e",
+    "directed_profile_model.py": "4f196ea1c0aff11b6d0ee2d2bc623f9c128ff4a1565d1cc8d363a820ad7899ca",
+    "activity_fusion.py": "598127a439a75ec5ace9e0103e487249eb4f581a893be7ff8ae4547c127ec2a9",
+    "context_neighbor_pool.py": "cd0c6707efca03ed87179ecd3f00232b1b1a3a34e349d9f311487d0d14b6b759",
+    "query_score_archive.py": "6a6c76a01195f4d6d80fd827014373d280c6044e3eb32551d9467eb138f7c76c",
+    "relative_context.py": "777342ad6de5be9c705b6322b59a957a223f621a62a9b17b7d3d764c07b76838",
+    "search.py": "bd0f63510a7fb0adc0401e8c7e815d1a85e76e41dede28ee4167714b2b4a4eab"
+  },
+  "actual_config": {
+    "task": "S15P31E109-90",
+    "score_archive_run": "20261020_wave36_query_calibration32",
+    "source_comparison_run": "20261020_wave42_joint_profiles32/j",
+    "activity_feature_set": "20261020_activity_profiles_4fps_v1",
+    "legacy_feature_set": "20261020_activity_profiles_4fps_v1",
+    "control_runs": [
+      "20261020_wave35_activity_fusion32/h",
+      "20261020_wave37_archived_blend32/h"
+    ],
+    "representations": [
+      "legacy4",
+      "fixed4",
+      "assignment4",
+      "fullfixed4",
+      "fullassignment4"
+    ],
+    "profile_windows_s": [
+      2,
+      4
+    ],
+    "negative_modes": [
+      "uniform",
+      "proposals"
+    ],
+    "hybrid_profile_weights": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "floors": [
+      0.35,
+      0.45,
+      0.5,
+      0.55
+    ],
+    "spacing_s": [
+      0.5,
+      1,
+      2
+    ],
+    "cap_per_min": [
+      null,
+      6
+    ],
+    "expected_configurations": 3364,
+    "paid_api_calls_allowed": false,
+    "new_encoder_training": false,
+    "new_trainable_head": false,
+    "status": "predeclared_before_execution",
+    "content_feature_set": "20261020_tile_content_profiles_v1",
+    "legacy_curve_source_run": "20261020_wave38_directed_profiles32",
+    "endpoint_curve_source_run": "20261020_wave41_content_profiles32",
+    "view_content_profiles": {
+      "fullfixed4": "fixed4",
+      "fullassignment4": "assignment4"
+    },
+    "full_content_feature_set": "20261020_tile_content_profiles_v1"
+  },
+  "real_config_sha256": "efdab6e2b997937e2bd9b320dba50e126d5ea271e3a9b3e2e7665a1d8c186075",
+  "override": "full_content_feature_set intentionally equals published crop content cache. Full-view role names are aliases in THIS integration control only.",
+  "scope": "No new input representation,model forward,parameter selection or detector benchmark. Compare1024 recomputed curves and128 saved-selected arrays with W41. No F1/IoU recomputation.",
+  "new_model_forwards": 0,
+  "paid_calls": 0
+}

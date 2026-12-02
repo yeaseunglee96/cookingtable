@@ -1,0 +1,218 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-554",
+  "title": "로그인 없이도 AI 단계 나누기 — 비회원 판독과 횟수 안내",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-554",
+  "snapshot": {
+    "head": "04567c04ebfec1a39211c8e5e9f4e6fefede9976",
+    "dirty": false,
+    "digest": "c027904820a2fa63ab814b61b5a115344ed56210d6b62a03ecec09f4dc1b4c73",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "screen": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "a104a2e3e83f6b6bc6eb61035f656cd03eb558b55830937ec966b369d22a8d60",
+      "start_line": 294,
+      "end_line": 315,
+      "commit": "04567c04ebfec1a39211c8e5e9f4e6fefede9976"
+    },
+    "access": {
+      "path": "apps/cooking_app/src/lib/readserve.ts",
+      "sha256": "c2b0763ba2d563fbfd6adadce4b5c5efda1332d5c5e2143cd4782624d6c83f89",
+      "start_line": 18,
+      "end_line": 48,
+      "commit": "04567c04ebfec1a39211c8e5e9f4e6fefede9976"
+    },
+    "guestcall": {
+      "path": "apps/cooking_app/src/lib/appsvc.ts",
+      "sha256": "62e98a674c6653ffd46953894aa36bbb048fed7596176af7f1b3617479650500",
+      "start_line": 67,
+      "end_line": 96,
+      "commit": "04567c04ebfec1a39211c8e5e9f4e6fefede9976"
+    },
+    "endpoints": {
+      "path": "services/app-service/src/main/java/com/robotable/app/StepReader.java",
+      "sha256": "2ee35d4d97b81987300387589f70e4f87cef3d424270b38fc78450d559faa90d",
+      "start_line": 211,
+      "end_line": 236,
+      "commit": "04567c04ebfec1a39211c8e5e9f4e6fefede9976"
+    },
+    "limits": {
+      "path": "services/app-service/src/main/java/com/robotable/app/StepReader.java",
+      "sha256": "2ee35d4d97b81987300387589f70e4f87cef3d424270b38fc78450d559faa90d",
+      "start_line": 153,
+      "end_line": 209,
+      "commit": "04567c04ebfec1a39211c8e5e9f4e6fefede9976"
+    },
+    "migration": {
+      "path": "services/app-service/src/main/resources/db/migration/V23__guest_read.sql",
+      "sha256": "0c1d4f5c6f42d91d7b98d8601cc39521cf7d3c2ff5d164f15ac1dcb981ce5eaa",
+      "start_line": 1,
+      "end_line": 16,
+      "commit": "04567c04ebfec1a39211c8e5e9f4e6fefede9976"
+    },
+    "words": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "a104a2e3e83f6b6bc6eb61035f656cd03eb558b55830937ec966b369d22a8d60",
+      "start_line": 39,
+      "end_line": 53,
+      "commit": "04567c04ebfec1a39211c8e5e9f4e6fefede9976"
+    }
+  },
+  "steps": [
+    {
+      "id": "screen",
+      "title": "1. 분석 화면: 비회원에게도 단계 나누기 버튼",
+      "source_ids": [
+        "screen"
+      ],
+      "explanation": "휴대폰에서 로그인하지 않았으면(needLogin) 서버에 비회원 남은 횟수를 묻고(guestStatus), 남아 있으면 '로그인 없이도 자동으로 나눠 드려요 · 비회원은 하루 N번 · 오늘 M번 남음 · 로그인하면 하루 K번' 카드와 '단계 나누기' 버튼을 보여 줍니다. 다 썼으면 로그인 안내와 직접 나누기를 보여 줍니다.",
+      "question": "웹에서는?",
+      "answer": "웹은 로그인 카드 자체가 없던 화면이라(로그인하면 페이지를 떠남) 그대로 '단계 나누기' 버튼이고, 누르면 아래 readAccess가 비회원 판독을 씁니다.",
+      "next": [
+        "access"
+      ]
+    },
+    {
+      "id": "access",
+      "title": "2. 회원인지 비회원인지 정하고 요청",
+      "source_ids": [
+        "access"
+      ],
+      "explanation": "readAccess가 로그인 토큰이 있으면 회원 status, 없으면 비회원 status를 받습니다. readSteps는 남은 횟수 0이면 guest_limit/limit으로 멈추고, 아니면 회원은 /read/steps, 비회원은 /read/guest/steps로 같은 장면 묶음을 보냅니다. 429는 서버가 준 코드(guest_daily_limit 등)로 이유를 고릅니다.",
+      "question": "예전 '로그인하세요'는 언제 나오나요?",
+      "answer": "비회원 판독이 꺼져 있거나(guest per_day 0) 서버에 닿지 못할 때만입니다.",
+      "next": [
+        "guestcall"
+      ]
+    },
+    {
+      "id": "guestcall",
+      "title": "3. 비회원 요청: 기기 ID만 붙여 보내기",
+      "source_ids": [
+        "guestcall"
+      ],
+      "explanation": "guestId는 휴대폰에 한 번 만들어 둔 무작위 ID(recipick-guest-id)를 돌려줍니다. guestCall은 로그인 토큰 없이 X-Guest-Id 머리말만 붙여 같은 서버 주소로 보내고, 사진 묶음은 휴대폰에서 xhr로 올립니다(파일 업로드 이유는 call과 같음).",
+      "question": "이 ID로 사람을 알 수 있나요?",
+      "answer": "아니요. 무작위 문자열이고, 서버도 원래 값이 아니라 HMAC 해시만 저장합니다.",
+      "next": [
+        "endpoints"
+      ]
+    },
+    {
+      "id": "endpoints",
+      "title": "4. 서버: 로그인 없는 두 주소",
+      "source_ids": [
+        "endpoints"
+      ],
+      "explanation": "/read/guest/status와 /read/guest/steps는 @Caller.Owner가 없어서 로그인 없이 열립니다. steps는 X-Guest-Id로 Who(user=null, guestKey, guestIp)를 만들고, 입력 검사(checkRequest)와 비회원 판독 꺼짐(READ_GUEST_PER_DAY=0) 확인을 거쳐 회원과 같은 readSteps()를 부릅니다. 한도 검사는 readSteps 안의 reserve()가 데이터베이스 잠금(pg_advisory_xact_lock) 안에서 checkLimits로 다시 하고, 통과하면 그 자리에서 read_usage 행을 먼저 적어 동시에 들어온 요청이 같은 남은 수를 보지 못하게 합니다(558과 합치며 바뀐 부분).",
+      "question": "회원 경로는 달라졌나요?",
+      "answer": "판독 본체는 같은 read()이고, 한도 초과 응답만 429 {error: user_daily_limit|service_daily_limit}로 코드가 붙었습니다.",
+      "next": [
+        "limits"
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "5. 한도와 해시",
+      "source_ids": [
+        "limits"
+      ],
+      "explanation": "Limit 예외는 429와 {error, member_per_day, guest_per_day}로 바뀝니다. guestKey는 X-Guest-Id(16-64자)를, guestIp는 nginx가 넣는 X-Real-IP를 READ_GUEST_SALT 키의 HmacSHA256으로 바꿉니다. guestLeft는 기기·IP·비회원 전체·서비스 전체 남은 수 중 가장 작은 값입니다.",
+      "question": "재시작하면 횟수가 초기화되나요?",
+      "answer": "READ_GUEST_SALT를 설정하지 않으면 실행마다 새 키라 비회원 횟수가 다시 셉니다. 운영 env에 넣어야 합니다.",
+      "next": [
+        "migration"
+      ]
+    },
+    {
+      "id": "migration",
+      "title": "6. DB: 회원 또는 비회원 둘 중 하나",
+      "source_ids": [
+        "migration"
+      ],
+      "explanation": "V23은 read_usage·step_read의 user_id NOT NULL을 풀고 guest_key(·guest_ip)를 더합니다. CHECK로 user_id와 guest_key 중 정확히 하나만 있게 하고, 비회원 하루 개수를 세는 인덱스를 만듭니다. 기존 행은 모두 회원 행이라 그대로 통과합니다.",
+      "question": "계정 삭제·운영자 조회는?",
+      "answer": "user_id 기준이라 비회원 행은 영향받지 않고, app_user 조인에서 빠집니다.",
+      "next": [
+        "words"
+      ]
+    },
+    {
+      "id": "words",
+      "title": "7. 안내 문구",
+      "source_ids": [
+        "words"
+      ],
+      "explanation": "unreadWhy가 이유와 횟수로 문장을 만듭니다. 비회원이 다 쓰면 '오늘 비회원 자동 나누기(하루 1번)를 모두 썼어요. 로그인하면 하루 10번까지 자동으로 나눠 드려요.', 회원이 다 쓰면 '오늘 자동 단계 나누기(하루 10번)를 모두 썼어요. 내일 다시…'입니다.",
+      "question": "숫자는 어디서 오나요?",
+      "answer": "서버 status의 per_day·member_per_day(환경 변수 값)라서 한도를 바꾸면 문구도 따라 바뀝니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "screen",
+      "to": "access",
+      "kind": "calls",
+      "source_ids": [
+        "screen",
+        "access"
+      ]
+    },
+    {
+      "from": "access",
+      "to": "guestcall",
+      "kind": "calls",
+      "source_ids": [
+        "access"
+      ]
+    },
+    {
+      "from": "guestcall",
+      "to": "endpoints",
+      "kind": "http",
+      "source_ids": [
+        "guestcall",
+        "endpoints"
+      ]
+    },
+    {
+      "from": "endpoints",
+      "to": "limits",
+      "kind": "calls",
+      "source_ids": [
+        "endpoints"
+      ]
+    },
+    {
+      "from": "limits",
+      "to": "migration",
+      "kind": "data_flow",
+      "source_ids": [
+        "limits",
+        "migration"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-554",
+    "walkthrough_id": "S15P31E109-554",
+    "snapshot_digest": "c027904820a2fa63ab814b61b5a115344ed56210d6b62a03ecec09f4dc1b4c73"
+  },
+  "issues": [
+    {
+      "key": "S15P31E109-554",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-554",
+      "relation": "이 작업"
+    }
+  ],
+  "limitations": [
+    "휴대폰 실기기에서 비회원 카드·안내 화면은 확인하지 않았습니다(웹에서 영상 고르기 자동화가 막힘).",
+    "운영 배포·V23 적용·운영 한도 값은 MR 병합 뒤 장효준 확인과 별도 승인이 필요합니다.",
+    "마이그레이션 번호는 병합 직전 master(V22까지)를 확인해 V23으로 정했습니다."
+  ]
+}

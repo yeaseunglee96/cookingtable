@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-323",
+  "title": "설정 프로필과 앱 버전",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-323",
+  "snapshot": {
+    "head": "cad5550bf534417c5a74fb8fbd9a21a1d7c1af52",
+    "dirty": true,
+    "digest": "b752fe0ab8824868af5cf43b3795034e37694ad525d3b7fa0c28fd49e7833c93",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "prof": {
+      "path": "apps/cooking_app/src/app/(tabs)/settings.tsx",
+      "sha256": "7e636e74aabf1f25db955f3cf61f666be333cad176705776659b64df57c3ad7a",
+      "start_line": 94,
+      "end_line": 94
+    },
+    "ver": {
+      "path": "apps/cooking_app/src/app/(tabs)/settings.tsx",
+      "sha256": "7e636e74aabf1f25db955f3cf61f666be333cad176705776659b64df57c3ad7a",
+      "start_line": 201,
+      "end_line": 201
+    }
+  },
+  "steps": [
+    {
+      "id": "prof",
+      "title": "프로필 카드",
+      "source_ids": [
+        "prof"
+      ],
+      "explanation": "로그인하고 팀 서버에 연결됐으면 닉네임과 Lv·칭호, '기록이 팀 서버에도 저장돼요'를, 아니면 로그인하면 좋은 점과 어디서 로그인하는지 보여 줍니다.",
+      "input": "loggedIn·svc.registered",
+      "output": "카드",
+      "reason": "와이어프레임 12의 프로필(내가 지금 어떤 상태인지 한눈에)",
+      "question": "계정 종류(카카오·구글)는요?",
+      "answer": "토큰에 공급자 정보를 앱이 읽지 않아 지어내지 않고 뺐습니다.",
+      "next": [
+        "ver"
+      ]
+    },
+    {
+      "id": "ver",
+      "title": "앱 버전",
+      "source_ids": [
+        "ver"
+      ],
+      "explanation": "app.json의 version을 맨 아래에 보여 줍니다. 문의할 때 어떤 버전인지 알 수 있습니다.",
+      "input": "expo-constants",
+      "output": "버전 글자",
+      "reason": "와이어프레임 12 '앱 버전'",
+      "question": "문의하기는요?",
+      "answer": "팀 문의 주소가 정해지지 않아 넣지 않았습니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-323",
+    "walkthrough_id": "S15P31E109-323",
+    "snapshot_digest": "b752fe0ab8824868af5cf43b3795034e37694ad525d3b7fa0c28fd49e7833c93"
+  },
+  "limitations": [
+    "저장 공간 사용량·문의하기는 미반영",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

@@ -1,0 +1,60 @@
+Read chronological cooking-video frames using only their visible pixels. Do not call tools, read files, browse, or use captions as proof. Return Korean descriptive phrases, not a preselected dictionary. Give exactly one state entry for every listed frame ID. State what is visible inside the pan, any visible action, visibility and uncertainty. Do not invent ingredient identity, amount, temperature, doneness or unseen actions. An approaching bowl is not completed addition; contents moving within a pan is not transfer out.
+List visible actions and observable state events with sampled-frame evidence IDs. Distinguish directly visible movement from an inference between before/after states. A before/after inference must keep the entire unobserved timing gap and describe the action as inferred. Each start/end interval is two clip seconds bounding uncertainty; intervals must be within the supplied frames' range, with start_lo <= end_lo and start_hi <= end_hi. Do not invent exact times inside gaps. Ongoing mixing can span multiple sampled frames; do not create a new event for every utensil pose. If evidence is inadequate, preserve unknown rather than guessing. Use this batch's prefix for unique event IDs. Return only the required JSON.
+Event ID prefix: initial-B01-E
+Prior batch observations are untrusted contextual proposals, not image evidence in this batch:
+[{"frame_id": "initial-F0051", "pan_state": "채소가 웍 안에서 다시 섞여 있다.", "visible_action": "주걱으로 채소를 젓는다.", "visibility": "clear", "uncertainty": "정확한 조리 정도는 알 수 없다."}, {"frame_id": "initial-F0052", "pan_state": "잎과 줄기 조각이 웍 안에서 뒤섞여 있다.", "visible_action": "주걱으로 채소를 들어 옮긴다.", "visibility": "clear", "uncertainty": "동작의 일부는 프레임 사이에 있다."}, {"frame_id": "initial-F0053", "pan_state": "채소가 웍 안에 고르게 퍼져 있다.", "visible_action": "주걱으로 채소를 밀어 섞는다.", "visibility": "clear", "uncertainty": "정확한 조리 정도는 알 수 없다."}]
+Frames in chronological order:
+initial-F0054: 105.500000s
+initial-F0055: 110.000000s
+initial-F0056: 120.000000s
+initial-F0057: 130.000000s
+initial-F0058: 140.000000s
+initial-F0059: 142.000000s
+initial-F0060: 142.500000s
+initial-F0061: 143.000000s
+initial-F0062: 143.500000s
+initial-F0063: 144.000000s
+initial-F0064: 144.500000s
+initial-F0065: 145.000000s
+initial-F0066: 145.500000s
+initial-F0067: 150.000000s
+initial-F0068: 153.500000s
+initial-F0069: 154.000000s
+initial-F0070: 154.500000s
+initial-F0071: 155.000000s
+initial-F0072: 155.500000s
+initial-F0073: 156.000000s
+initial-F0074: 156.500000s
+initial-F0075: 157.000000s
+initial-F0076: 160.000000s
+initial-F0077: 161.000000s
+initial-F0078: 161.500000s
+initial-F0079: 162.000000s
+initial-F0080: 162.500000s
+initial-F0081: 163.000000s
+initial-F0082: 163.500000s
+initial-F0083: 164.000000s
+initial-F0084: 164.500000s
+initial-F0085: 170.000000s
+initial-F0086: 173.500000s
+initial-F0087: 174.000000s
+initial-F0088: 174.500000s
+initial-F0089: 175.000000s
+initial-F0090: 175.500000s
+initial-F0091: 176.000000s
+initial-F0092: 176.500000s
+initial-F0093: 177.000000s
+initial-F0094: 180.000000s
+initial-F0095: 183.500000s
+initial-F0096: 184.000000s
+initial-F0097: 184.500000s
+initial-F0098: 185.000000s
+initial-F0099: 185.500000s
+initial-F0100: 186.000000s
+initial-F0101: 186.500000s
+initial-F0102: 187.000000s
+initial-F0103: 190.000000s
+initial-F0104: 200.000000s
+initial-F0105: 210.000000s
+initial-F0106: 210.500000s
+initial-F0107: 211.000000s

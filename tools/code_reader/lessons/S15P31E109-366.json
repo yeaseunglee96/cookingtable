@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-366",
+  "title": "사례 JSON 한 줄이 움직이는 전·후 와이어프레임이 되기까지",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-366",
+  "snapshot": {
+    "head": "85bddb0193c43d124c7aa119adaaff844d00a266",
+    "dirty": false,
+    "digest": "69b87dfa0f89b3dc544a08ddd0d0fcb8e9cabcf544facefe42a55ccb13ea2b62",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "build": {
+      "path": "tools/design_system/tools/build.cjs",
+      "sha256": "9c2dc1f746108b047723d8383b2d64d4b08608e3482e3f321987ad58837e7c05",
+      "start_line": 112,
+      "end_line": 136
+    },
+    "atoms": {
+      "path": "tools/design_system/wire.js",
+      "sha256": "5d2695361222dbceb71c30281edca75634f5902720be12c34805e7809b18d7c1",
+      "start_line": 94,
+      "end_line": 183
+    },
+    "pair": {
+      "path": "tools/design_system/wire.js",
+      "sha256": "5d2695361222dbceb71c30281edca75634f5902720be12c34805e7809b18d7c1",
+      "start_line": 226,
+      "end_line": 253
+    },
+    "morph": {
+      "path": "tools/design_system/wire.js",
+      "sha256": "5d2695361222dbceb71c30281edca75634f5902720be12c34805e7809b18d7c1",
+      "start_line": 255,
+      "end_line": 306
+    },
+    "auto": {
+      "path": "tools/design_system/app.js",
+      "sha256": "cf50fc4a762023ac588cf78d51fae9c93efe1a78f9f47e78f76b0d5c2425cb1d",
+      "start_line": 185,
+      "end_line": 224
+    },
+    "deploy": {
+      "path": "tools/design_system/deploy.sh",
+      "sha256": "3bf17297b00638151abd7e749a8a229e2267775226bd6da5a00cb51c40e7075f",
+      "start_line": 12,
+      "end_line": 24
+    },
+    "nginx": {
+      "path": "infra/network/server/nginx/snippets/k15e109-web.conf",
+      "sha256": "550735c17aaeb1a27057a0668aa118f7f03edaff6c5da1f1c085c1779e90b945",
+      "start_line": 21,
+      "end_line": 29
+    }
+  },
+  "steps": [
+    {
+      "id": "build",
+      "title": "1. 교과서와 사례를 data.js 하나로 묶기",
+      "source_ids": [
+        "build"
+      ],
+      "explanation": "`build.cjs`가 `cases/group*.json`을 모두 읽어 id 중복과 필수 필드(id·video·title·problem·fix·frame·before·after)를 검사합니다. 교과서 표에서 영상 주제를 붙이고, 장 번호 순서로 정렬한 뒤 `window.DS={book, cases}` 한 줄로 `data.js`에 씁니다.",
+      "input": "textbook.md, cases/group0~4.json",
+      "output": "data.js (장 20개, 사례 103개)",
+      "reason": "서버 CSP가 `script-src 'self'`라 브라우저에서 JSON을 따로 불러오지 않고, 스크립트 파일 하나로 내려보내려고",
+      "question": "사례 두 개의 id가 같으면 어떻게 되나요?",
+      "answer": "빌드가 `사례 id 중복` 오류로 멈춥니다. 조용히 덮어쓰지 않습니다.",
+      "next": [
+        "atoms"
+      ]
+    },
+    {
+      "id": "atoms",
+      "title": "2. 요소 하나를 SVG 노드 여러 개로 쪼개기",
+      "source_ids": [
+        "atoms"
+      ],
+      "explanation": "사례의 요소(`box`·`button`·`text`·`img`·`icon`·`bars` 등)를 원자(atom) 목록으로 바꿉니다. 원자 하나가 SVG 노드 하나이고, 위치·크기·색·글자 크기는 `p`에 숫자로 둡니다. 가로·세로 선도 얇은 사각형으로 바꿔 길이가 움직일 수 있게 합니다.",
+      "input": "요소 JSON 하나 (예: {t:\"button\", x, y, w, h, text})",
+      "output": "원자 배열 [{k, tag, attrs, p}]",
+      "reason": "CSS 전환(transition)으로 움직이려면 값이 SVG 속성이 아니라 CSS 속성(transform·width·height·font-size·fill)으로 들어가야 해서",
+      "question": "버튼의 채움색을 #hex로 주면 글자색은 어떻게 정해지나요?",
+      "answer": "`isDark`가 채움색 밝기를 계산해 어두우면 흰 글자, 밝으면 검은 글자를 고릅니다(사례 작성 에이전트 제안 반영).",
+      "next": [
+        "pair"
+      ]
+    },
+    {
+      "id": "pair",
+      "title": "3. 전·후 요소 짝짓기",
+      "source_ids": [
+        "pair"
+      ],
+      "explanation": "고치기 전 목록과 고친 뒤 목록에서 같은 요소를 찾습니다. 순서는 ① 같은 `k`, ② 같은 종류·같은 글자, ③ 같은 종류 중 가장 가까운 것입니다. 화면 대각선의 45%보다 멀리 떨어진 짝은 버려서, 엉뚱한 요소가 화면을 가로질러 날아가지 않게 합니다.",
+      "input": "before 배열, after 배열, frame",
+      "output": "{match: after 번호 → before 번호}",
+      "reason": "사례 작성자가 요소마다 짝 id를 달지 않아도 대부분 자연스럽게 움직이게 하려고",
+      "question": "짝이 없는 요소는 어떻게 되나요?",
+      "answer": "전에만 있으면 사라지고(투명도 0), 후에만 있으면 나타납니다. 위치는 자기 자리 그대로입니다.",
+      "next": [
+        "morph"
+      ]
+    },
+    {
+      "id": "morph",
+      "title": "4. 두 상태를 한 SVG에 담기",
+      "source_ids": [
+        "morph"
+      ],
+      "explanation": "짝지은 원자는 노드 하나에 `data-b`(전 스타일)와 `data-a`(후 스타일)를 둘 다 적습니다. 글자 내용이 다르면 노드를 둘로 나눠 서로 엇갈려 나타나게 합니다. 그리는 순서는 후 목록을 기준으로 하고, 전에만 있는 요소는 전 목록의 바로 앞 요소 뒤에 끼웁니다. `setState`는 모든 노드의 style을 `data-a` 또는 `data-b`로 바꾸기만 합니다.",
+      "input": "frame, before, after",
+      "output": "<svg class=\"wire morph\"> 문자열, setState(svg, 'a'|'b')",
+      "reason": "상태를 바꿀 때 DOM을 다시 만들지 않아야 CSS 전환이 이어져서",
+      "question": "표시 번호(산호색 원)는 언제 보이나요?",
+      "answer": "전 번호는 `mb`, 후 번호는 `ma` 클래스로 그리고, setState가 지금 상태의 것에만 `on`을 붙입니다. CSS가 0.45초 늦게 나타나게 합니다.",
+      "next": [
+        "auto"
+      ]
+    },
+    {
+      "id": "auto",
+      "title": "5. 화면에 들어오면 저절로 넘기기",
+      "source_ids": [
+        "auto"
+      ],
+      "explanation": "`IntersectionObserver`가 사례가 55% 이상 보이면 2.8초마다 전↔후를 바꾸고, 화면을 벗어나면 멈춥니다. 사용자가 스위치를 누르면 `data-manual`을 붙여 자동 넘김을 끕니다. 움직임 줄이기 설정이면 자동 넘김을 하지 않습니다.",
+      "input": "사례 article 요소",
+      "output": "스위치 aria-checked, 상태 문구, SVG data-state",
+      "reason": "긴 목록에서 보이지 않는 사례까지 타이머를 돌리지 않으려고",
+      "question": "주소에 ?state=a를 붙이면 무엇이 달라지나요?",
+      "answer": "모든 사례를 고친 뒤 상태로 고정합니다. 인쇄와 자동 확인(headless 캡처)용입니다.",
+      "next": [
+        "deploy"
+      ]
+    },
+    {
+      "id": "deploy",
+      "title": "6. 서버에 올리기",
+      "source_ids": [
+        "deploy"
+      ],
+      "explanation": "정해진 파일 목록만 tar로 묶어 SSH로 보내고, 서버에서 root 644로 바꾼 뒤 `/var/www/design_system/`과 바꿔 끼웁니다. 이전 판은 `.bak-<시각>`으로 남기고 최근 3개만 둡니다.",
+      "input": "서버 키 경로(K15_KEY 환경 변수)",
+      "output": "/var/www/design_system/",
+      "reason": "키 경로와 비밀번호를 저장소에 적지 않고, 되돌리기를 폴더 이름 바꾸기 한 번으로 하려고",
+      "question": "사례 JSON이나 미리보기 도구도 서버에 올라가나요?",
+      "answer": "아니요. FILES에 있는 화면·스크립트·data.js·글꼴만 올라갑니다.",
+      "next": [
+        "nginx"
+      ]
+    },
+    {
+      "id": "nginx",
+      "title": "7. /design/ 주소와 비밀번호",
+      "source_ids": [
+        "nginx"
+      ],
+      "explanation": "`/admin/`과 같은 비밀번호 파일과 같은 요청 제한 영역 `k15e109_admin`을 씁니다. 그래서 두 주소의 비밀번호 시도가 합쳐서 세어집니다. `add_header`를 넣지 않아 서버 공통 보안 헤더와 CSP가 그대로 붙습니다.",
+      "input": "https://k15e109.p.ssafy.io/design/ 요청",
+      "output": "401(비밀번호 없음) · 200 · 429(시도 과다)",
+      "reason": "같은 비밀번호를 쓰는 주소가 제한 없이 열려 있으면 /admin/ 제한을 우회하는 통로가 되므로",
+      "question": "처음 반영 때 무엇이 빠져 있었나요?",
+      "answer": "`limit_req`가 빠져 있었습니다. 저장소 반영 중에 발견해 서버와 저장소에 같이 넣었고, 동시 60회 요청에서 25회가 429로 막히는 것을 확인했습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "build",
+      "to": "morph",
+      "kind": "data_flow",
+      "source_ids": [
+        "build",
+        "morph"
+      ]
+    },
+    {
+      "from": "atoms",
+      "to": "morph",
+      "kind": "calls",
+      "source_ids": [
+        "morph"
+      ]
+    },
+    {
+      "from": "pair",
+      "to": "morph",
+      "kind": "calls",
+      "source_ids": [
+        "morph"
+      ]
+    },
+    {
+      "from": "auto",
+      "to": "morph",
+      "kind": "calls",
+      "source_ids": [
+        "auto"
+      ]
+    },
+    {
+      "from": "deploy",
+      "to": "nginx",
+      "kind": "data_flow",
+      "source_ids": [
+        "deploy",
+        "nginx"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-366",
+    "walkthrough_id": "S15P31E109-366",
+    "snapshot_digest": "69b87dfa0f89b3dc544a08ddd0d0fcb8e9cabcf544facefe42a55ccb13ea2b62"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

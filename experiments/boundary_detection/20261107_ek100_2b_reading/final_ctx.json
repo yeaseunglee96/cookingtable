@@ -1,0 +1,53 @@
+{
+ "declared_at": "2026-11-07 21:58 KST, 문맥 갈래 잠금 계산 전",
+ "rule": "추가 등록 2: 개발 d 그대로 잠금 1회. 판정은 같은 모델 8장 기본 대비",
+ "methods": {
+  "base": {
+   "role": "출발점 S1",
+   "dev_main": 0.5331,
+   "d_action": 15,
+   "d_object": 10
+  },
+  "lfuse:lora_e3": {
+   "role": "2B LoRA 3초 결합(앱 설정, 개발 2B 최고)",
+   "dev_main": 0.5558,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:base_e3": {
+   "role": "2B base 3초 결합",
+   "dev_main": 0.529,
+   "d_action": 15,
+   "d_object": 12
+  },
+  "lfuse:lora_w32": {
+   "role": "2B LoRA 32장 창",
+   "dev_main": 0.5392,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:base_w32": {
+   "role": "2B base 32장 창",
+   "dev_main": 0.5353,
+   "d_action": 12,
+   "d_object": 12
+  },
+  "lfuse:lora_h8": {
+   "role": "2B LoRA 8장+앞 라벨",
+   "dev_main": 0.5522,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:base_h8": {
+   "role": "2B base 8장+앞 라벨",
+   "dev_main": 0.534,
+   "d_action": 15,
+   "d_object": 10
+  }
+ },
+ "compare_to": [
+  "base",
+  "lfuse:lora_e3",
+  "lfuse:base_e3"
+ ]
+}

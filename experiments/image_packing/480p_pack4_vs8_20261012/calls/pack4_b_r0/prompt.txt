@@ -1,0 +1,13 @@
+Observe exactly the listed 4 cooking-video frames, in order. Use attached pixels only, no tools, audio or embedded captions. Each scene is contiguous at 1-second spacing. Explicit hard cuts between W1/W2/S1/S2; never infer events across cuts. In original-image condition, attachments follow the listed frame order; in sheet conditions read tiles left-to-right, top-to-bottom, then next sheet, using the explicit attachment and cell map below; no IDs are drawn on image pixels.
+Return exactly one row per frame ID. Give concise Korean visible observation (max 20 characters preferred), pan_state and visibility, plus active action codes. Definitions: stir_mix=utensil visibly redistributes pan contents; transfer_out=material visibly crossing from pan toward outside vessel, not merely holding a strainer; ingredient_addition=material visibly entering pan, not a nearby bowl; liquid_addition=visible liquid entry; lid_open/lid_close=active transition, not static covered state; flip_turn=food/pan being turned; pan_move=pan visibly lifted/tilted; scrape_clean=scraping an empty/residue-only pan; season_sprinkle=visible dispensing over food, not inferred from captions. Other allowed codes: pan_toss,idle,unknown. idle means observable with no active operation; unknown when occlusion or pixels cannot establish action. Multiple simultaneous actions allowed, but don't overlabel. One still image cannot prove motion; adjacent frames can support action, preserving ambiguity when unclear.
+Also list supported action events with first/last evidence frame IDs and a few evidence_ids; one event per contiguous activity, not each utensil pose. Exclude idle and unknown events. Mark direct_visible vs before_after; don't claim unseen duration. Static covered pan is pan_state=covered, not lid_close. No temperature, doneness, ingredient names, or amount inference. JSON only.
+Frames (ID = video-relative second):
+W1-004 = db3XAh7dIDw @ 4s
+W1-005 = db3XAh7dIDw @ 5s
+W1-006 = db3XAh7dIDw @ 6s
+W1-007 = db3XAh7dIDw @ 7s
+Attachment and frame map:
+attachment 1, row 1, column 1: W1-004 at 4s
+attachment 1, row 1, column 2: W1-005 at 5s
+attachment 1, row 2, column 1: W1-006 at 6s
+attachment 1, row 2, column 2: W1-007 at 7s

@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-772",
+  "title": "촬영 직후와 단계 보기의 뒤로",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-772",
+  "issues": [
+    {
+      "key": "S15P31E109-772",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-772",
+      "relation": "implements"
+    },
+    {
+      "key": "S15P31E109-773",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-773",
+      "relation": "implements"
+    }
+  ],
+  "snapshot": {
+    "head": "b408202e23f47ca5e123469b14920d8afeb7ab56",
+    "dirty": false,
+    "digest": "0cbd28e7fc3a8881091a20252e8da63aaac3502bd7ca7c797f4834830da056f6",
+    "mode": "commit-blob-hashes"
+  },
+  "sources": {
+    "plan": {
+      "path": "apps/cooking_app/src/lib/backplan.ts",
+      "sha256": "64f3dbf6df950f1bcec911d5edad956be63a968e99f432a7e4fd5127a2f6e0f7",
+      "start_line": 13,
+      "end_line": 22,
+      "commit": "b408202e23f47ca5e123469b14920d8afeb7ab56"
+    },
+    "analyze": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "e465e6c120df8df27bf921b40dfe13de7447abceddb7c4d790b643c5c5330c6c",
+      "start_line": 158,
+      "end_line": 170,
+      "commit": "b408202e23f47ca5e123469b14920d8afeb7ab56"
+    },
+    "bar": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "e465e6c120df8df27bf921b40dfe13de7447abceddb7c4d790b643c5c5330c6c",
+      "start_line": 310,
+      "end_line": 310,
+      "commit": "b408202e23f47ca5e123469b14920d8afeb7ab56"
+    },
+    "result": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "sha256": "63b0ab823dca6ee2b83af19a58218efdd4d14ee40d2d8eaaab43c355a4021c7d",
+      "start_line": 200,
+      "end_line": 203,
+      "commit": "b408202e23f47ca5e123469b14920d8afeb7ab56"
+    },
+    "tests": {
+      "path": "apps/cooking_app/tests/backplan.test.ts",
+      "sha256": "ceba384cf598185a6bdca82253ad30c57cf87fbed65c87943d84591e525fd5a9",
+      "start_line": 20,
+      "end_line": 29,
+      "commit": "b408202e23f47ca5e123469b14920d8afeb7ab56"
+    }
+  },
+  "steps": [
+    {
+      "id": "plan",
+      "title": "뒤로 계획 두 줄",
+      "source_ids": [
+        "plan"
+      ],
+      "explanation": "backOnAnalyze는 판독 중이면 멈출지 묻고, 판독 전이라도 방금 찍은 영상이면 버릴지 묻습니다(ask-discard-recording). backOnResult는 고치기 칸이 열려 있으면 그것부터 닫고, 보는 단계가 있으면 그 단계를 풉니다(close-look).",
+      "input": "판독 중인지, 방금 찍은 영상인지, 고치기 칸·보는 단계",
+      "output": "뒤로 동작",
+      "reason": "772: 촬영 직후 영상이 묻지 않고 사라졌고, 773: 한 단계씩 확인하기에서 뒤로가 홈까지 나갔습니다.",
+      "question": "갤러리 영상은요?",
+      "answer": "갤러리에 남아 있으니 지금처럼 바로 나갑니다.",
+      "next": [
+        "analyze"
+      ]
+    },
+    {
+      "id": "analyze",
+      "title": "요리 이름 화면(772)",
+      "source_ids": [
+        "analyze"
+      ],
+      "explanation": "freshRecording은 샘플도 아니고 크기를 아는 갤러리 영상도 아닌 경우, 곧 카메라나 따라 찍기로 방금 찍은 영상입니다. back()이 계획대로 멈출지 또는 버릴지 묻고, 휴대폰 뒤로 키가 같은 함수를 씁니다.",
+      "input": "뒤로 키",
+      "output": "확인 창 / 나가기",
+      "reason": "찍은 영상은 갤러리에 없고 단계가 생기기 전에는 초안도 남지 않아, 나가면 다시 쓸 길이 없습니다.",
+      "question": "버리고 나가면 영상 파일은요?",
+      "answer": "앱 임시 폴더에 남지만 다시 열 길이 없어 버린 것과 같습니다. 안내 문구가 그렇게 말합니다.",
+      "next": [
+        "bar"
+      ]
+    },
+    {
+      "id": "bar",
+      "title": "화면 위 뒤로 버튼",
+      "source_ids": [
+        "bar"
+      ],
+      "explanation": "\"뒤로 · 촬영 완료\"도 back()을 먼저 부르고, 나가도 될 때만 goBack으로 갑니다.",
+      "input": "화면 뒤로 버튼",
+      "output": "확인 창 / 나가기",
+      "reason": "휴대폰 뒤로와 화면 뒤로가 다르게 굴면 한쪽으로 영상을 잃습니다.",
+      "question": "판독 중에는요?",
+      "answer": "판독 중에는 이 버튼이 보이지 않습니다(busy).",
+      "next": [
+        "result"
+      ]
+    },
+    {
+      "id": "result",
+      "title": "결과 화면(773)",
+      "source_ids": [
+        "result"
+      ],
+      "explanation": "보는 단계(look)가 있으면 그 단계를 풀고 미리보기를 끄고 화면을 맨 위 개요로 올립니다. 고치기 칸은 지금처럼 closeEdit로 먼저 닫습니다.",
+      "input": "뒤로 키",
+      "output": "개요 / 고치기 칸 닫기 / 나가기",
+      "reason": "한 단계씩 확인하기 중 뒤로가 홈까지 나가 개요로 돌아갈 길이 없었습니다.",
+      "question": "단계 위치로 다시 스크롤되지는 않나요?",
+      "answer": "look과 open이 모두 비면 스크롤 효과가 아무것도 하지 않아 맨 위에 머뭅니다.",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "시험",
+      "source_ids": [
+        "tests"
+      ],
+      "explanation": "보는 단계 → close-look, 고치기 칸이 먼저, 둘 다 없으면 leave. 방금 찍은 영상 → ask-discard-recording, 갤러리·샘플 → leave, 판독 중 → ask-stop-analysis.",
+      "input": "tsx --test tests/backplan.test.ts",
+      "output": "6개 통과",
+      "reason": "npm test 목록에 들어 있는 시험이라 CI 목록으로도 돕니다.",
+      "question": "실제 화면은요?",
+      "answer": "에뮬레이터에서 촬영 직후와 샘플의 한 단계씩 확인하기로 확인합니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "plan",
+      "to": "analyze",
+      "kind": "calls",
+      "source_ids": [
+        "plan",
+        "analyze"
+      ],
+      "explanation": "분석 화면이 계획을 씀"
+    },
+    {
+      "from": "analyze",
+      "to": "bar",
+      "kind": "calls",
+      "source_ids": [
+        "analyze",
+        "bar"
+      ],
+      "explanation": "화면 뒤로도 같은 판단"
+    },
+    {
+      "from": "bar",
+      "to": "result",
+      "kind": "reading_order",
+      "source_ids": [
+        "bar",
+        "result"
+      ],
+      "explanation": "결과 화면"
+    },
+    {
+      "from": "result",
+      "to": "tests",
+      "kind": "reading_order",
+      "source_ids": [
+        "result",
+        "tests"
+      ],
+      "explanation": "시험"
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-772",
+    "walkthrough_id": "S15P31E109-772",
+    "snapshot_digest": "0cbd28e7fc3a8881091a20252e8da63aaac3502bd7ca7c797f4834830da056f6"
+  },
+  "limitations": [
+    "찍은 영상을 갤러리에 저장하거나 이어서 쓰게 하는 것은 이번 범위 밖입니다(나가기 전에 묻기만 함).",
+    "갤러리에서 고른 영상도 요리 이름 화면 제목이 \"촬영 완료\"인 문구는 그대로입니다."
+  ]
+}

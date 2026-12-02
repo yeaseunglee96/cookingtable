@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "job_id": "07562391322b_0000_bd702d514c",
+  "requested_model": "gpt-6-luna",
+  "actual_model": null,
+  "actual_model_source": "unknown",
+  "segments": [
+    {
+      "start_s": 0,
+      "end_s": 5,
+      "description": "An empty round pan rests on the stovetop; no ingredients or clear cooking action are visible.",
+      "reviewed": false
+    },
+    {
+      "start_s": 5,
+      "end_s": 9,
+      "description": "An orange burner flame becomes visible beneath the pan. A hand brings a plastic bottle over the pan near the end of the interval.",
+      "reviewed": false
+    },
+    {
+      "start_s": 9,
+      "end_s": 30,
+      "description": "A hand pours clear liquid from the bottle into the pan; a pool forms and remains spread across the pan, with no further visible utensil or food action.",
+      "reviewed": false
+    }
+  ],
+  "boundaries": [
+    {
+      "time_s": 5,
+      "kind": "cooking_event",
+      "confidence": 0.78,
+      "uncertain": false
+    },
+    {
+      "time_s": 9,
+      "kind": "cooking_event",
+      "confidence": 0.99,
+      "uncertain": false
+    }
+  ],
+  "quality_notes": [
+    "All 32 request frames were readable, SHA-256 verified, and 1280x720; the fixed overhead view has no visible scene cut.",
+    "The source image is vertical content centered within black side bars.",
+    "1 fps sampling limits timing to sampled seconds; no sub-second precision is claimed.",
+    "A green-and-white object is cropped at the top edge during the pour; its identity is unclear. Only a brief liquid stream and the resulting pool are visible."
+  ],
+  "created_utc": "2026-10-20T07:57:43.311582+00:00"
+}

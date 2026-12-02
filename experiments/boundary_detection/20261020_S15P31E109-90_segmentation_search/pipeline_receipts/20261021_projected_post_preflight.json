@@ -1,0 +1,309 @@
+{
+  "status": "passed_plan_and_prior_review_inventory_only",
+  "created_utc": "2026-10-20T15:46:29.914645+00:00",
+  "execution_code_commit": "7a076fc728f1dbd48b2d57aede3d994b082b0812",
+  "source_hashes": {
+    "analyze_run.py": "3eb682bb5219873fb5bb7d5db2a0b4be42a7fd857fbb3396cdc8efb2b060b45c",
+    "compare_runs.py": "ff3dbb9bfb431298caab0aea38d29236b768bc2851208c5931389b03b9f262e2",
+    "evaluate_projected_path_tolerances.py": "9ebb7d8b8a59f4c55d06c7cddfa10c6ddf16882c502694bfb97edf6d4d442ecb",
+    "export_projected_path_condition.py": "99fbd6a210faced32344c4ac7e4b4455d2951ca5dc8b418aa7d1eb57f121fa3d",
+    "extract_unmatched_predictions.py": "6d7a8c64c8086e80a7a911895fb5f6166fb0c00985d02e2c1e2e326d61c0da83",
+    "frequency_assignment_bounds.py": "9267a3a524f0f9bd30ddfdf86152e208bfedf59b704b4d5666e3267a5bb24a2d",
+    "inventory_projected_path_review.py": "30c1e56916ec51047c0d67a6b5855355eacd733ccb799354f9199c0ef8396dcb",
+    "make_viewer.py": "1be6d18b7d22297e518e8ca386eca29e7322ec3ad0a3b32f0e365579410ac6f8",
+    "postprocess_projected_paths.py": "726ac77b46fa6f5312e4b56c4ca9d56a95513f9ef37110ed57874b2dc4aec60f",
+    "report_projected_path_conditions.py": "cbf683edda13bf86499dff263ced13093626ffabe9f63e3ebd68cd05637c1480",
+    "report_projected_path_strata.py": "7be154681ecd0f5f675ee96cdbac4b6aa8b5769f8b3f6e8808a934a2fe0c252c",
+    "selected_tolerance_diagnostic.py": "048af202eff015828c59a8e1345097011dc92011e8818dc64af17af538d3c9d4",
+    "verify_interval_matching.py": "3c26d71ead35274bb0eae8ec9a8770c9e984ed3dba3464dfcb5007079ae6d7d4",
+    "verify_viewer.cjs": "97ec6240c914c1bc9ef0919664a211f578773a8adeb265c1c5240d166215a398",
+    "watch_projected_path_post.py": "60a345a19d0746e360be0353c1fad35e5c2978ec0e2b25e774d0ab396a09ae52"
+  },
+  "current_run_configurations_sha256": "35c90ffe683f46efb510c31a19ea6fffa120bcac2757fe3d5212bcd89df6c364",
+  "prior_publication_sha256": "5b4077eb9b65ac8eb7859c2314b6a5350faab33ea116690dd9cc454e7668aa59",
+  "prior_case_contexts_hash_checked": 32,
+  "planned_post_steps": 27,
+  "predeclared_export_conditions": {
+    "p": "positioned/reference_halves_a025",
+    "s": "sorted/reference_halves_a025"
+  },
+  "planned_review_sheets": 24,
+  "plan": [
+    {
+      "name": "fixed_tolerances",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\evaluate_projected_path_tolerances.py",
+        "20261021_wave56_projected_paths32"
+      ]
+    },
+    {
+      "name": "condition_report",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\report_projected_path_conditions.py",
+        "20261021_wave56_projected_paths32"
+      ]
+    },
+    {
+      "name": "export_positioned/reference_halves_a025",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\export_projected_path_condition.py",
+        "20261021_wave56_projected_paths32",
+        "--family",
+        "positioned/reference_halves_a025",
+        "--short-name",
+        "p"
+      ]
+    },
+    {
+      "name": "export_sorted/reference_halves_a025",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\export_projected_path_condition.py",
+        "20261021_wave56_projected_paths32",
+        "--family",
+        "sorted/reference_halves_a025",
+        "--short-name",
+        "s"
+      ]
+    },
+    {
+      "name": "interval_exports",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_interval_matching.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32\\p",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32\\s"
+      ]
+    },
+    {
+      "name": "all_strata",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\report_projected_path_strata.py",
+        "20261021_wave56_projected_paths32"
+      ]
+    },
+    {
+      "name": "main_analysis",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\analyze_run.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32"
+      ]
+    },
+    {
+      "name": "main_viewer",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\make_viewer.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32"
+      ]
+    },
+    {
+      "name": "main_dom",
+      "args": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_viewer.cjs",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32\\timeline_viewer.html"
+      ],
+      "dom_folder": "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32"
+    },
+    {
+      "name": "main_fp",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\extract_unmatched_predictions.py",
+        "20261021_wave56_projected_paths32"
+      ]
+    },
+    {
+      "name": "main_before",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave42_joint_profiles32\\j",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32"
+      ]
+    },
+    {
+      "name": "main_previous_f1peak",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave55_segment_paths32\\c",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32",
+        "--output-name",
+        "comparison_previous_f1peak"
+      ]
+    },
+    {
+      "name": "main_previous_ioupeak",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave55_segment_paths32\\r",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32",
+        "--output-name",
+        "comparison_previous_ioupeak"
+      ]
+    },
+    {
+      "name": "p_analysis",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\analyze_run.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32\\p"
+      ]
+    },
+    {
+      "name": "p_viewer",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\make_viewer.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32\\p"
+      ]
+    },
+    {
+      "name": "p_dom",
+      "args": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_viewer.cjs",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32\\p\\timeline_viewer.html"
+      ],
+      "dom_folder": "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32\\p"
+    },
+    {
+      "name": "p_fp",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\extract_unmatched_predictions.py",
+        "20261021_wave56_projected_paths32/p"
+      ]
+    },
+    {
+      "name": "p_before",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave42_joint_profiles32\\j",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32\\p"
+      ]
+    },
+    {
+      "name": "p_previous_f1peak",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave55_segment_paths32\\c",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32\\p",
+        "--output-name",
+        "comparison_previous_f1peak"
+      ]
+    },
+    {
+      "name": "p_previous_ioupeak",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave55_segment_paths32\\r",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32\\p",
+        "--output-name",
+        "comparison_previous_ioupeak"
+      ]
+    },
+    {
+      "name": "s_analysis",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\analyze_run.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32\\s"
+      ]
+    },
+    {
+      "name": "s_viewer",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\make_viewer.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32\\s"
+      ]
+    },
+    {
+      "name": "s_dom",
+      "args": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_viewer.cjs",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32\\s\\timeline_viewer.html"
+      ],
+      "dom_folder": "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32\\s"
+    },
+    {
+      "name": "s_fp",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\extract_unmatched_predictions.py",
+        "20261021_wave56_projected_paths32/s"
+      ]
+    },
+    {
+      "name": "s_before",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave42_joint_profiles32\\j",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32\\s"
+      ]
+    },
+    {
+      "name": "s_previous_f1peak",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave55_segment_paths32\\c",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32\\s",
+        "--output-name",
+        "comparison_previous_f1peak"
+      ]
+    },
+    {
+      "name": "s_previous_ioupeak",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave55_segment_paths32\\r",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32\\s",
+        "--output-name",
+        "comparison_previous_ioupeak"
+      ]
+    }
+  ],
+  "detector_outputs_analyzed": false,
+  "agent_frame_review_complete": false,
+  "paid_calls": 0
+}

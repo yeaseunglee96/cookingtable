@@ -1,0 +1,16 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>코드 따라 읽기</title><link rel="stylesheet" href="/style.css"><script src="/syntax.js" defer></script><script src="/markup.js" defer></script><script src="/app.js" defer></script><body>
+<header class="topbar"><a class="brand" id="brand" href="/">CODE READING</a><label class="picker"><span class="sr-only">읽기 자료</span><select id="lessons" aria-label="읽기 자료"></select></label><nav class="toplinks"><a href="/openapi.json">API 규격</a><a href="/fonts/OFL.txt">본문 글꼴 라이선스</a><a href="/fonts/JetBrainsMono-OFL.txt">코드 글꼴 라이선스</a></nav></header>
+<div class="page">
+<aside class="toc" aria-label="목차 — 마우스를 올리거나 Tab으로 들어오면 장 제목이 펼쳐집니다"><p class="toc-title">목차</p><ol id="toc"></ol><p class="toc-note" id="pin-note"></p></aside>
+<main id="article">
+<p id="error" role="alert"></p>
+<header class="hero"><p class="eyebrow" id="eyebrow"></p><h1 id="title"></h1><p class="lede" id="lede"></p><dl class="facts" id="facts"></dl>
+<p class="howto"><span class="term-sample">밑줄 친 말</span>에 마우스를 올리면 그 말의 근거 코드가 뜹니다. 누르면 고정되고, Esc로 닫습니다.</p></header>
+<section class="checks" id="checks" aria-labelledby="checks-title" hidden><h2 id="checks-title"></h2><p class="checks-note">⚠ 표시는 틀리면 사고가 나는 지점입니다(보안 · 데이터 쓰기 · 한도 · 실패 처리). 설명 글은 코드와 어긋날 수 있으니, 이 지점은 코드를 직접 확인하세요. 누르면 그 위치로 이동해 코드를 엽니다.</p><ol class="check-list" id="check-list"></ol></section>
+<div id="chapters"></div>
+<section class="limits" id="limits" hidden><h2>이 자료가 다루지 않는 것</h2><ul id="limit-list"></ul></section>
+<p class="footnote">읽기 전용 화면입니다. 코드를 실행하지 않고, 코드 이해 승인·작업 완료·MR 허가를 대신하지 않습니다.</p>
+</main>
+</div>
+<div id="card" class="code-card" role="dialog" aria-label="근거 코드" hidden><div class="card-check" id="card-check" hidden><p class="card-check-kinds"><span class="warn-sign" aria-hidden="true">⚠</span><strong id="card-check-kinds"></strong></p><p class="card-check-reason" id="card-check-reason"></p></div><div class="card-head"><div class="card-file"><strong id="card-name"></strong><span id="card-path"></span></div><button type="button" id="card-close" class="card-close" aria-label="코드 카드 닫기">닫기</button></div><p class="card-meta" id="card-meta"></p><pre class="card-code" id="card-code" tabindex="0"></pre><p class="card-foot" id="card-foot"></p></div>
+</body></html>

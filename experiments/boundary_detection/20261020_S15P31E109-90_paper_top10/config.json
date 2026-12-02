@@ -1,0 +1,29 @@
+{
+  "jira": "S15P31E109-90",
+  "reference_run": "experiments/boundary_detection/20261019_label_frequency_benchmark/runs/20261019_fixed_labels_v1",
+  "sample_fps": 2,
+  "candidate_budgets_per_minute": [1, 3, 6, 12],
+  "primary_budget_per_minute": 6,
+  "tolerances_seconds": [0.5, 1, 2, 5],
+  "primary_tolerance_seconds": 1,
+  "baseline_methods": ["gray_adjacent", "hsv_full", "hsv_center_proxy", "lab_tw5", "hsv_tw5"],
+  "paper_methods": ["dino_foote_novelty", "dino_kts_linear", "dino_bottomup_l2", "dino_pelt_l2_budget", "dino_pelt_rbf_budget"],
+  "dino": {
+    "repository": "facebook/dinov2-base",
+    "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+    "pooling": "L2-normalized mean of patch tokens, excluding CLS",
+    "frame_width": 320,
+    "device": "cpu",
+    "threads": 8,
+    "batch_size": 16
+  },
+  "novelty_half_window_seconds": 5,
+  "novelty_kernel": "Gaussian-tapered checkerboard, cosine self-similarity, sigma=half-window/2",
+  "novelty_nms_seconds": 1,
+  "minimum_segment_seconds": 1,
+  "pelt_penalty_bisections": 18,
+  "pelt_budget_policy": "Label-free penalty search; largest count not exceeding duration-based cap; report actual counts; no uniform fill",
+  "ground_truth": "All internal exported interval starts, same-label splits preserved; frozen 32-video personal reviewed cohort",
+  "claim_boundary": "Paper-derived adaptations, not Kojh implementation or full original-paper replication; no final action recognition or LLM cost advantage claimed",
+  "paid_api_calls": 0
+}

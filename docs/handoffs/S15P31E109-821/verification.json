@@ -1,0 +1,65 @@
+{
+  "task": "S15P31E109-821",
+  "base_source_commit": "e48bb9d7584f57600c398a312eb2becb56c4bfed",
+  "runtime_source_sha256": {
+    "modules/split-keepalive/index.ts": "7bb289275e724249f820d0dddb6b54df2a640a53bf25bb22b1cb91f40003fca7",
+    "modules/split-keepalive/android/src/main/java/expo/modules/splitkeepalive/SplitKeepAliveModule.kt": "390675c8e20461fe61d95b11c673622741ea55c69291e7164edf92c623dda970",
+    "modules/split-keepalive/android/src/main/java/expo/modules/splitkeepalive/SplitKeepAliveService.kt": "af644c5819316adc6d3fa99d004157bc11333dbc5a642571e7cca6c1389cb28e",
+    "src/lib/bgSplit.ts": "14be4d8b4dac31fb1767090326a7fc8508dd559c103c8c854dd3ce5b67ff3727"
+  },
+  "bad_apk_sha256": "db7a1fa00704abd58497b12c45bba701fbc5c0d55d93d311c54c48b3da8967c0",
+  "corrected_apk": {
+    "sha256": "9d832402afd005f7c881881cac360bf2d845c4eb218adb7e7000df8e9e03dafe",
+    "size_bytes": 106254219,
+    "signer_sha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+    "package": "com.robotable.cooking",
+    "native_service_manifest": true,
+    "native_service_dex": true,
+    "native_wait_api": true,
+    "expo_registry": true,
+    "r8_module": true,
+    "smoke_entry_absent": true,
+    "version": "0.4.0",
+    "abi": "arm64-v8a"
+  },
+  "checks": {
+    "source_export_tests_passed": 2,
+    "bgnotice_tests_passed": 12,
+    "typescript_errors": 0,
+    "bad_release_rejected": true,
+    "synthetic_apk_release_rejected": true,
+    "device_synthetic_notification_displayed": true,
+    "device_foreground_service_after_home": true,
+    "device_background_progress_update": {
+      "fixture": "synthetic_no_server_or_model_request",
+      "mode": "native",
+      "home_activity": [
+        "topResumedActivity=ActivityRecord{97458141 u0 com.sec.android.app.launcher/.activities.LauncherActivity t1360}"
+      ],
+      "first": {
+        "progress": 35,
+        "updated_ms": 1794760806638
+      },
+      "second": {
+        "progress": 60,
+        "updated_ms": 1794760814169
+      },
+      "sample_wait_seconds": 8,
+      "foreground_service": true,
+      "visible_progress_updated": true
+    },
+    "production_install": "passed",
+    "same_login_preserved": true,
+    "same_result_preserved": "9 steps, 0/9 checked",
+    "qa_package_removed": true,
+    "deployment": "not_started",
+    "app_tests_passed": 599,
+    "installed_apk_sha256": "9d832402afd005f7c881881cac360bf2d845c4eb218adb7e7000df8e9e03dafe",
+    "production_service_query": true
+  },
+  "device_model": "SM_F971N",
+  "model_requests_added": 0,
+  "product_source_commit": "5f8f305fcf",
+  "merge_request": 641,
+  "jira_status_before_merge": "완료"
+}

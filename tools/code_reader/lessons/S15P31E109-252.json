@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-252",
+  "title": "공개 웹 빌드에는 왜 둘러보기 영상이 4편만 들어가는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-252",
+  "snapshot": {
+    "head": "6a5c77e75ecc8cbe189cd146bad824acdee2979d",
+    "dirty": true,
+    "digest": "8a7c36aa3c5ccc85f4442b019de8f403a8c35b7118a8d7c9a89940df540e4cb1",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "rule": {
+      "path": "apps/cooking_app/build_feed.py",
+      "sha256": "488cf2e3a1969093636bb2c1ad5e53a27ceee990f4eea8232601b011956a6754",
+      "start_line": 12,
+      "end_line": 12
+    },
+    "write": {
+      "path": "apps/cooking_app/build_feed.py",
+      "sha256": "488cf2e3a1969093636bb2c1ad5e53a27ceee990f4eea8232601b011956a6754",
+      "start_line": 80,
+      "end_line": 93
+    }
+  },
+  "steps": [
+    {
+      "id": "rule",
+      "title": "공개 목록: 기업 제공 실험 영상만",
+      "source_ids": [
+        "rule"
+      ],
+      "explanation": "사용자 결정(2026-10-27)으로 공개 웹(https://k15e109.p.ssafy.io/app/)에는 로보터블 기업이 실험용으로 준 리조또·불고기·파스타·필라프 4편만 넣습니다. YouTube 출처 4편과 출처 미확인 김치 우동은 넣지 않습니다.",
+      "input": "Dataset video_id 앞부분",
+      "output": "공개 여부 표시",
+      "reason": "남의 영상을 공개 주소에서 다시 보여 주지 않기 위해서입니다.",
+      "question": "목록을 바꾸려면?",
+      "answer": "PUBLIC을 고치고 build_feed.py를 다시 실행합니다.",
+      "next": [
+        "write"
+      ]
+    },
+    {
+      "id": "write",
+      "title": "플랫폼별 두 파일 생성",
+      "source_ids": [
+        "write"
+      ],
+      "explanation": "같은 데이터로 feed.ts(휴대폰·Expo Go 내부 시험, 9편)와 feed.web.ts(공개 웹, 4편, 올린 사람은 '로보터블 제공')를 씁니다. Metro는 웹 빌드에서 feed.web.ts만 읽으므로 나머지 영상은 require되지 않아 웹 결과물(dist)에 아예 복사되지 않습니다.",
+      "input": "선택한 영상과 단계",
+      "output": "src/lib/feed.ts, src/lib/feed.web.ts",
+      "reason": "화면 코드를 바꾸지 않고 빌드 대상만으로 공개 범위를 나눕니다.",
+      "question": "휴대폰 앱에도 4편만 보이나요?",
+      "answer": "아니요. 휴대폰·Expo Go 빌드는 feed.ts(9편)를 씁니다. 스토어 공개 배포 전에는 같은 기준을 다시 정해야 합니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "rule",
+      "to": "write",
+      "kind": "data_flow",
+      "source_ids": [
+        "rule",
+        "write"
+      ],
+      "explanation": "PUBLIC으로 표시된 카드만 feed.web.ts에 씁니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-252",
+    "walkthrough_id": "S15P31E109-252",
+    "snapshot_digest": "8a7c36aa3c5ccc85f4442b019de8f403a8c35b7118a8d7c9a89940df540e4cb1"
+  },
+  "limitations": [
+    "검증: 웹 내보내기 dist의 mp4가 4편(07562391·4dfe8fda·ae125f5d·e65db103)뿐이고 다른 요리 이름이 화면에 없음, Android 내보내기는 mp4 9편 포함, tsc 오류 0, 단위 시험 8/8.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

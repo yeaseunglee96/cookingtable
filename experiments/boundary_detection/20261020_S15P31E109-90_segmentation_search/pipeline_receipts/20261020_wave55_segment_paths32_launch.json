@@ -1,0 +1,70 @@
+{
+  "status": "live_verified_producer_numeric_checks_and_original_review_pending",
+  "observed_utc": "2026-10-20T13:46:28.409494+00:00",
+  "processes": {
+    "wrapper": {
+      "pid": 860,
+      "create_time": 1792503549.2860172,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "run_segment_path_search.py"
+      ]
+    },
+    "producer": {
+      "pid": 9356,
+      "create_time": 1792503625.7269049,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "segment_path_search.py",
+        "--run-id",
+        "20261020_wave55_segment_paths32"
+      ]
+    }
+  },
+  "producer_execution_code_commit": "b5b256e11043b04079c9a80279cd77d3e11f3722",
+  "protocol_sha256": "9836fa8554d92f148063ceeee759c81d2ee2d29ec78040362820dc7a1f45a017",
+  "configuration_sha256": "22302fd8afe0f261ef439c72b12b3e2cce56ff9f3885242a73c5e1332fd6325c",
+  "completed_prelaunch_steps": [
+    {
+      "name": "tests",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "test_segment_templates",
+        "test_ordered_segments",
+        "test_segment_path_fast",
+        "test_segment_path_grid",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.939924999998766,
+      "stdout": "pipeline_receipts/w55_tests_stdout.txt",
+      "stderr": "pipeline_receipts/w55_tests_stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "af42998779682666cc5e0dc3a466b495f83a48cab989b976ba0da5951319878c"
+    },
+    {
+      "name": "adapter",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "probe_segment_path_adapter.py"
+      ],
+      "exit_code": 0,
+      "seconds": 74.04782429999614,
+      "stdout": "pipeline_receipts/w55_adapter_stdout.txt",
+      "stderr": "pipeline_receipts/w55_adapter_stderr.txt",
+      "stdout_sha256": "c8c1ef010c050df1db25ea4fb1768a294b961ff62459491e49b9ac1fae75b4eb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "planned_configurations": 596,
+  "planned_heldout_rows": 19072,
+  "planned_outer_query_evaluations": 76288,
+  "model_calls": 0,
+  "paid_calls": 0,
+  "scope": "Actual live-process snapshot,not a completed detector result or future liveness proof. Re-poll the same handle/PID-create_time;never restart from a stale snapshot alone."
+}

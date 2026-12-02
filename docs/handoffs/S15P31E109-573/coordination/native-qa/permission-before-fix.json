@@ -1,0 +1,19 @@
+{
+  "observed_at_kst": "2026-11-12T00:37:30+09:00",
+  "jira": "S15P31E109-614",
+  "plan": "permission-plan.json",
+  "source": "67537f1887c25e710dba4ae2a5021ac8c35ec872",
+  "apk_sha256": "925fdfa61abb3b154ffc667b720ed356c61955e53418e51392f3b323dc1a8754",
+  "environment": "Android API36 x86_64, 1080×2340 density480, 기존데이터 유지설치, airplane1, 후면 emulated 카메라",
+  "status": "실패 재현·수정 중",
+  "observations": [
+    {"step":"첫 권한 거절과 재시도","result":"최초 CAMERA granted=false. OS 대화상자를 거절해도 설명 화면 유지, 다시 누르면 OS 대화상자 재표시","evidence":["83-permission-os-ready.xml","84-permission-denied.xml","85-permission-retry.xml"]},
+    {"step":"다시 묻지 않는 상태","result":"두 번 거절 뒤 USER_FIXED, granted=false. 카메라 켜기 버튼을 눌러도 동일 화면이며 설정으로 이동하지 않음. 별도 설정 경로 문구만 표시","evidence":["86-permission-denied-twice.xml","87-permission-fixed-retry.xml"]},
+    {"step":"갤러리 대안","result":"찍어 둔 영상으로 하기를 누르면 Android picker가 열림. 선택하지 않고 뒤로 돌아옴","evidence":["88-permission-gallery.xml"]},
+    {"step":"설정 허용 후 복귀","result":"앱 버튼으로 설정을 열 수 없어 adb의 APPLICATION_DETAILS_SETTINGS로 해당 앱 설정만 열었다. 화면에서 Camera 허용 후 뒤로 복귀. dumpsys는 granted=true지만 앱은 계속 권한 꺼짐을 표시. 추가 idle XML에서도 동일","evidence":["89-permission-settings.xml","90-permission-settings-list.xml","91-permission-settings-camera.xml","92-permission-return.xml","93-permission-return-settled.xml"]},
+    {"step":"현재 우회 방법","result":"OS 허용 후 앱의 카메라 켜기를 다시 누르면 카메라 화면과 녹화 시작 버튼이 표시됨. 자동 복귀는 실패지만 완전히 접근 불가능한 상태라고 단정하지 않음","evidence":["94-permission-refresh-workaround.xml"]},
+    {"step":"마이크","result":"aapt permissions에 RECORD_AUDIO가 없음. 별도 마이크 거절·허용 시험은 비적용. 소스의 mute 촬영 설계와 일치하며 실제 녹음 품질을 검증한 것은 아님","evidence":[]}
+  ],
+  "pending": "설정 열기 CTA·AppState 복귀 재조회 수정 뒤 같은 조건 native 회귀",
+  "limits": "실기기·촬영 품질·마이크 녹음·운영 호출 제외. 시스템 부팅 ANR(77)은 앱 오류와 구분"
+}

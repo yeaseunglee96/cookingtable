@@ -1,0 +1,191 @@
+{
+  "status": "automatic_extra_f1_analysis_complete_actual_frame_review_pending",
+  "started_utc": "2026-10-20T22:47:06.848820+00:00",
+  "execution_code_commit": "e18ed93f34ce0596ed8111f9d1ed2bba1424364a",
+  "pid": 31548,
+  "create_time": 1792536425.7040105,
+  "command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-X",
+    "utf8",
+    "-u",
+    "watch_multiscale_extra_f1.py",
+    "--family",
+    "fusion/paired/profile/median/augmented/proposals"
+  ],
+  "source_hashes": {
+    "export_multiscale_fusion_condition.py": "69af8b07a49ffad334d942b957df0f9462fd105278cb60160eff145194df905b",
+    "verify_interval_matching.py": "3c26d71ead35274bb0eae8ec9a8770c9e984ed3dba3464dfcb5007079ae6d7d4",
+    "analyze_run.py": "3eb682bb5219873fb5bb7d5db2a0b4be42a7fd857fbb3396cdc8efb2b060b45c",
+    "make_viewer.py": "1be6d18b7d22297e518e8ca386eca29e7322ec3ad0a3b32f0e365579410ac6f8",
+    "verify_viewer.cjs": "97ec6240c914c1bc9ef0919664a211f578773a8adeb265c1c5240d166215a398",
+    "extract_unmatched_predictions.py": "6d7a8c64c8086e80a7a911895fb5f6166fb0c00985d02e2c1e2e326d61c0da83",
+    "compare_runs.py": "ff3dbb9bfb431298caab0aea38d29236b768bc2851208c5931389b03b9f262e2",
+    "watch_multiscale_extra_f1.py": "90015d88aba215bd3ecb0f90dccc92793d072c2a5d8d0022ee1b00cc5e34ae40"
+  },
+  "posthoc": true,
+  "rationale": "Additional posthoc review because fusion/paired/profile/median/augmented/proposals has the observed F1-selected conditional point high. Not independent selection/confirmation. Original main/paired-both-maximum-augmented-proposals/paired-both-median-augmented-proposals review is retained.",
+  "condition": "fusion/paired/profile/median/augmented/proposals",
+  "source_summary_sha256": "190bc0fae97db8d4eb543a3565fb941e81107c7c01dbe06edb9591a718bbbb00",
+  "observed_f1": 0.538562091503268,
+  "observed_same_policy_iou": 0.5121959245987693,
+  "planned_steps": 8,
+  "completed_steps": [
+    {
+      "name": "export",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\export_multiscale_fusion_condition.py",
+        "20261021_wave60_multiscale_fusion32",
+        "--family",
+        "fusion/paired/profile/median/augmented/proposals",
+        "--short-name",
+        "r"
+      ],
+      "pid": 34028,
+      "create_time": 1792537119.5416265,
+      "stdout": "pipeline_receipts/w60_extra/1.out.txt",
+      "stderr": "pipeline_receipts/w60_extra/1.err.txt",
+      "exit_code": 0,
+      "seconds": 3.9817810999811627,
+      "stdout_sha256": "1f667f8b1e4db0c37acc2688523b14a34bbf457f2ff92ac84360f6b19a29c750",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "intervals",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_interval_matching.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave60_multiscale_fusion32\\r"
+      ],
+      "pid": 22824,
+      "create_time": 1792537123.5419412,
+      "stdout": "pipeline_receipts/w60_extra/2.out.txt",
+      "stderr": "pipeline_receipts/w60_extra/2.err.txt",
+      "exit_code": 0,
+      "seconds": 0.5306846000021324,
+      "stdout_sha256": "a5c77c74ec6268f96b28f473cbd6c18a0dd1ed4cd4158c8dd923d2a92c5503d9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "analysis",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\analyze_run.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave60_multiscale_fusion32\\r"
+      ],
+      "pid": 32168,
+      "create_time": 1792537124.0729094,
+      "stdout": "pipeline_receipts/w60_extra/3.out.txt",
+      "stderr": "pipeline_receipts/w60_extra/3.err.txt",
+      "exit_code": 0,
+      "seconds": 7.455609900003765,
+      "stdout_sha256": "efa321d537d369d4444257d741a22643027890303d7821040ce520db4e01b008",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "viewer",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\make_viewer.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave60_multiscale_fusion32\\r"
+      ],
+      "pid": 26076,
+      "create_time": 1792537131.578036,
+      "stdout": "pipeline_receipts/w60_extra/4.out.txt",
+      "stderr": "pipeline_receipts/w60_extra/4.err.txt",
+      "exit_code": 0,
+      "seconds": 46.35534730000654,
+      "stdout_sha256": "9fe98991f2654b4d1daedd27c74f28601902eaf0965672ac180303adb845f1ba",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "dom",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_viewer.cjs",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave60_multiscale_fusion32\\r\\timeline_viewer.html"
+      ],
+      "pid": 31392,
+      "create_time": 1792537177.9174726,
+      "stdout": "pipeline_receipts/w60_extra/5.out.txt",
+      "stderr": "pipeline_receipts/w60_extra/5.err.txt",
+      "exit_code": 0,
+      "seconds": 0.08870990001014434,
+      "stdout_sha256": "fb3c8033d0683a6c3a1fcfc2eab8b5fc0b284bc186dc9feb0ef7b936c78dfd66",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "extra_predictions",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\extract_unmatched_predictions.py",
+        "20261021_wave60_multiscale_fusion32/r"
+      ],
+      "pid": 9528,
+      "create_time": 1792537178.023508,
+      "stdout": "pipeline_receipts/w60_extra/6.out.txt",
+      "stderr": "pipeline_receipts/w60_extra/6.err.txt",
+      "exit_code": 0,
+      "seconds": 32.51935400001821,
+      "stdout_sha256": "a61fd555bbe087129404fe7ac5944f82a03f1f16ee8daf048cd0f95892ae4c90",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "prior_best_comparison",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave58_motion_boundaries32\\r",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave60_multiscale_fusion32\\r",
+        "--output-name",
+        "comparison_prior_best"
+      ],
+      "pid": 21900,
+      "create_time": 1792537210.5534637,
+      "stdout": "pipeline_receipts/w60_extra/7.out.txt",
+      "stderr": "pipeline_receipts/w60_extra/7.err.txt",
+      "exit_code": 0,
+      "seconds": 0.7670523999840952,
+      "stdout_sha256": "229ea54c71ca2b42358e699ba3134ce509f64beaba9c48f282121140cd8acec3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "predeclared_p_comparison",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave60_multiscale_fusion32\\family_conditions",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave60_multiscale_fusion32\\r",
+        "--before-variant",
+        "fusion/paired/both/maximum/augmented/proposals",
+        "--output-name",
+        "comparison_predeclared_p"
+      ],
+      "pid": 34576,
+      "create_time": 1792537211.3356829,
+      "stdout": "pipeline_receipts/w60_extra/8.out.txt",
+      "stderr": "pipeline_receipts/w60_extra/8.err.txt",
+      "exit_code": 0,
+      "seconds": 0.808453500008909,
+      "stdout_sha256": "c98e78a3b5094ea0a23ab7d685cd58849db083dd30ad4144b17cf498f642d62d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "current_step": null,
+  "agent_frame_review_complete": false,
+  "paid_calls": 0,
+  "last_observed_utc": "2026-10-20T22:58:33.516285+00:00",
+  "original_analysis_live": true,
+  "original_analysis_status": "running",
+  "seconds": 785.2964837999898,
+  "original_continuation_sha256": "3ed0b0d7188feaaf2b0a94a464d65c1d9dd897f607a868f9a9316aa9da11c01b",
+  "completed_utc": "2026-10-20T23:00:12.144578+00:00"
+}

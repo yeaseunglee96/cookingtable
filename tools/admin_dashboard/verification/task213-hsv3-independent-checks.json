@@ -1,0 +1,68 @@
+{
+  "observed_at": "2026-10-26T17:21:55.961209+00:00",
+  "scope": "read-only stored producer evidence validation; no pixels/experiments/models rerun",
+  "result_sha256": "8a7b6791135a4d5a37c9b5871b58547781c8aece31f98f22a1ed18ab267bd58e",
+  "protocol_sha256": "fa66a1e1d98c830e480acfacbf39c807f5bf62b7bb72812f77b80f4bdf8225f9",
+  "verification_sha256": "7339fa75219753cfbdfeadbbc4b993dda81c4e23a6a3eaa98421f6063e243df6",
+  "source_updated_at": "2026-10-26T17:10:08.015088+00:00",
+  "source_clock": "result file filesystem mtime; not stage-completion or API/DB clock",
+  "arithmetic_checks": [
+    "baseline@1",
+    "baseline@3",
+    "baseline@5",
+    "mobile@1",
+    "mobile@3",
+    "mobile@5",
+    "hsv_topK@1",
+    "hsv_topK@3",
+    "hsv_topK@5"
+  ],
+  "sources": 3,
+  "samples": 432,
+  "reference_boundaries": 32,
+  "tolerance_s": 3,
+  "micro_at_3s": {
+    "baseline": {
+      "tp": 23,
+      "fp": 55,
+      "fn": 9,
+      "precision": 0.2948717948717949,
+      "recall": 0.71875,
+      "f1": 0.41818181818181815
+    },
+    "mobile": {
+      "tp": 18,
+      "fp": 34,
+      "fn": 14,
+      "precision": 0.34615384615384615,
+      "recall": 0.5625,
+      "f1": 0.42857142857142855
+    },
+    "hsv_topK": {
+      "tp": 17,
+      "fp": 35,
+      "fn": 15,
+      "precision": 0.3269230769230769,
+      "recall": 0.53125,
+      "f1": 0.40476190476190477
+    }
+  },
+  "total_timings_s": {
+    "probe_and_alignment": 41.34432109999398,
+    "software_decode_and_resize": 57.36473950000436,
+    "histogram_and_selection": 0.04336440000406583
+  },
+  "quality_scope": "Boundary-location agreement on selected exposed human-development3 only; no semantic label accuracy or independent-generalization claim.",
+  "timing_scope": "Own sequential JSON probe/PTS, software decode+resize/raw capture, histogram/selection and scoring measured separately. Hash verification is before clocks. Not model or service E2E.",
+  "limitations": [
+    "One frozen HSV condition, no new fitted model/threshold search.",
+    "Offline topK sees full video. No online/model/service throughput claim.",
+    "Direct RGB/PIL HSV preprocessing differs from previous JPEG-only diagnostic.",
+    "All input-PTS/frame proofs are measured; no historical experiment artifacts modified."
+  ],
+  "comparison_group_id": "human-dev3-softwareRGB64-PTS1fps-HSV-fixed-v1",
+  "recorded_evaluator_sha256": "e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b",
+  "recorded_generator_sha256": "0ac96e809e97f8dce17dd98e1bee0dca6e48285c91285138cefb7e7a9b893e1f",
+  "new_model_calls": 0,
+  "new_training_fits": 0
+}

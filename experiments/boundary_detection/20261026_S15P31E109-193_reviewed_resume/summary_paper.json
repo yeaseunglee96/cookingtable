@@ -1,0 +1,67 @@
+{
+  "updated_at": "2026-10-26T00:58:44.560318+00:00",
+  "round_status": "COMPLETE",
+  "research_state": "reviewable_checkpoint",
+  "method_version": "mobile_keep_tsm_rescue_v1",
+  "run_id": "paper_rescue_v1",
+  "local_results": {
+    "local_peak": {
+      "tp": 98,
+      "fp": 90,
+      "fn": 188,
+      "precision": 0.5212765957446809,
+      "recall": 0.34265734265734266,
+      "f1": 0.41350210970464135
+    },
+    "recursive": {
+      "tp": 102,
+      "fp": 105,
+      "fn": 184,
+      "precision": 0.4927536231884058,
+      "recall": 0.35664335664335667,
+      "f1": 0.41379310344827586
+    },
+    "rescue": {
+      "tp": 211,
+      "fp": 311,
+      "fn": 75,
+      "precision": 0.4042145593869732,
+      "recall": 0.7377622377622378,
+      "f1": 0.5222772277227723
+    },
+    "fixed_mobile": {
+      "tp": 190,
+      "fp": 280,
+      "fn": 96,
+      "precision": 0.40425531914893614,
+      "recall": 0.6643356643356644,
+      "f1": 0.5026455026455027
+    }
+  },
+  "rescue_delta": {
+    "tp": 21,
+    "fp": 31,
+    "fn": -21,
+    "precision": -4.075976196293851e-05,
+    "recall": 0.07342657342657344,
+    "f1": 0.019631725077269624
+  },
+  "conclusion": "Internal development F1/recall improvement observed with nearly unchanged precision and more FP; no significance or independent generalization claim",
+  "verification": [
+    "verification_paper.json",
+    "synthetic_rtp_verification.json"
+  ],
+  "promotion_allowed": false,
+  "final_evaluation_opened": false,
+  "paid_calls": 0,
+  "remaining": [
+    "source identity audit",
+    "threshold selection on fit in-sample, not nested tuning",
+    "independent final evaluation remains sealed",
+    "full decode and latency not measured",
+    "no model deployment or checkpoint resume validation",
+    "no Git commit/push/MR"
+  ],
+  "primary_report": "method_report.html",
+  "initial_round_preserved": "report.html"
+}

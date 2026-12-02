@@ -1,0 +1,5099 @@
+{
+  "kind": "historical_cli_reported_component_cost",
+  "source": "experiments/frame_sampling/20261107_youtube_app_e2e/runs/summary.json",
+  "source_sha256": "e45c062eb721373d1874b244aa78a40a7cb121110014cd07db77278d84b845c9",
+  "new_model_calls": 0,
+  "claim_boundary": "Historical CLI-reported costs are not current app invoice costs or complete unit economics. No quality-equivalent saving is established.",
+  "summary": [
+    {
+      "method": "a_sonnet",
+      "control": false,
+      "n": 8,
+      "cost_observed_n": 8,
+      "reported_call_cost_median_usd": 0.2913139,
+      "all_in_cost_usd": null
+    },
+    {
+      "method": "a_sonnet",
+      "control": true,
+      "n": 8,
+      "cost_observed_n": 8,
+      "reported_call_cost_median_usd": 0.29460635,
+      "all_in_cost_usd": null
+    },
+    {
+      "method": "b_base_mapped",
+      "control": false,
+      "n": 8,
+      "cost_observed_n": 8,
+      "reported_call_cost_median_usd": 0.122492,
+      "all_in_cost_usd": null
+    },
+    {
+      "method": "b_base_mapped",
+      "control": true,
+      "n": 8,
+      "cost_observed_n": 8,
+      "reported_call_cost_median_usd": 0.133172,
+      "all_in_cost_usd": null
+    },
+    {
+      "method": "b_base_raw",
+      "control": false,
+      "n": 8,
+      "cost_observed_n": 8,
+      "reported_call_cost_median_usd": 0.11866399999999999,
+      "all_in_cost_usd": null
+    },
+    {
+      "method": "b_base_raw",
+      "control": true,
+      "n": 8,
+      "cost_observed_n": 8,
+      "reported_call_cost_median_usd": 0.133062,
+      "all_in_cost_usd": null
+    },
+    {
+      "method": "b_lora_mapped",
+      "control": false,
+      "n": 8,
+      "cost_observed_n": 8,
+      "reported_call_cost_median_usd": 0.120303,
+      "all_in_cost_usd": null
+    },
+    {
+      "method": "b_lora_mapped",
+      "control": true,
+      "n": 8,
+      "cost_observed_n": 8,
+      "reported_call_cost_median_usd": 0.132351,
+      "all_in_cost_usd": null
+    },
+    {
+      "method": "b_lora_raw",
+      "control": false,
+      "n": 8,
+      "cost_observed_n": 8,
+      "reported_call_cost_median_usd": 0.1267393,
+      "all_in_cost_usd": null
+    },
+    {
+      "method": "b_lora_raw",
+      "control": true,
+      "n": 8,
+      "cost_observed_n": 8,
+      "reported_call_cost_median_usd": 0.132718,
+      "all_in_cost_usd": null
+    }
+  ],
+  "rows": [
+    {
+      "method": "a_sonnet",
+      "video_id": "6cTxW9PzU80",
+      "duration_s": 234,
+      "control": false,
+      "outcome": "not_cooking",
+      "calls": [
+        {
+          "stage": "read",
+          "wall_s": 35.51,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 4492,
+            "cache_read_input_tokens": 76825,
+            "cache_creation_input_tokens": 30082
+          },
+          "cli_reported_cost_usd": 0.1729385
+        },
+        {
+          "stage": "recipe",
+          "wall_s": 9.27,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 134,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15727
+          },
+          "cli_reported_cost_usd": 0.0673865
+        },
+        {
+          "stage": "ko",
+          "wall_s": 7.79,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 75,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15086
+          },
+          "cli_reported_cost_usd": 0.0642325
+        }
+      ],
+      "reported_call_cost_usd": 0.3045575,
+      "reported_call_cost_usd_per_video_minute": 0.07809166666666667,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "app_frames": 15.4,
+        "server_sheets": 0.21,
+        "read_call": 35.51,
+        "recipe_call": 9.27,
+        "ko_call": 7.79,
+        "server_total": 68.18,
+        "app_judge": 1.53
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "a_sonnet",
+      "video_id": "AvO8UPbIH30",
+      "duration_s": 72,
+      "control": false,
+      "outcome": "unread",
+      "calls": [
+        {
+          "stage": "read",
+          "wall_s": 21.69,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 1400,
+            "cache_read_input_tokens": 76274,
+            "cache_creation_input_tokens": 19501
+          },
+          "cli_reported_cost_usd": 0.0996394
+        },
+        {
+          "stage": "recipe",
+          "wall_s": 9.19,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 47,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15627
+          },
+          "cli_reported_cost_usd": 0.0661165
+        },
+        {
+          "stage": "ko",
+          "wall_s": 9.31,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 34,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15051
+          },
+          "cli_reported_cost_usd": 0.0636825
+        }
+      ],
+      "reported_call_cost_usd": 0.2294384,
+      "reported_call_cost_usd_per_video_minute": 0.19119866666666666,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "app_frames": 9.19,
+        "server_sheets": 0.13,
+        "read_call": 21.7,
+        "recipe_call": 9.19,
+        "ko_call": 9.31,
+        "server_total": 49.52,
+        "app_judge": 1.74
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "a_sonnet",
+      "video_id": "cbeUddQ1LKs",
+      "duration_s": 257,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "read",
+          "wall_s": 34.14,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 4474,
+            "cache_read_input_tokens": 79469,
+            "cache_creation_input_tokens": 35404
+          },
+          "cli_reported_cost_usd": 0.19431089999999998
+        },
+        {
+          "stage": "recipe",
+          "wall_s": 9.46,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 191,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 16390
+          },
+          "cli_reported_cost_usd": 0.07060849999999999
+        },
+        {
+          "stage": "ko",
+          "wall_s": 8.63,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 87,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15130
+          },
+          "cli_reported_cost_usd": 0.0645285
+        }
+      ],
+      "reported_call_cost_usd": 0.32944789999999996,
+      "reported_call_cost_usd_per_video_minute": 0.07691390661478599,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "app_frames": 12.64,
+        "server_sheets": 0.23,
+        "read_call": 34.14,
+        "recipe_call": 9.46,
+        "ko_call": 8.64,
+        "server_total": 65.11,
+        "app_judge": 1.35
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "a_sonnet",
+      "video_id": "HR8PD8B_8Dg",
+      "duration_s": 300,
+      "control": true,
+      "outcome": "not_cooking",
+      "calls": [
+        {
+          "stage": "read",
+          "wall_s": 38.75,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 5319,
+            "cache_read_input_tokens": 79597,
+            "cache_creation_input_tokens": 33864
+          },
+          "cli_reported_cost_usd": 0.1966137
+        },
+        {
+          "stage": "recipe",
+          "wall_s": 10.66,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 226,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 16807
+          },
+          "cli_reported_cost_usd": 0.0726265
+        },
+        {
+          "stage": "ko",
+          "wall_s": 10.3,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 107,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12593
+          },
+          "cli_reported_cost_usd": 0.054580500000000004
+        }
+      ],
+      "reported_call_cost_usd": 0.3238207,
+      "reported_call_cost_usd_per_video_minute": 0.06476414,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "app_frames": 20.88,
+        "server_sheets": 0.28,
+        "read_call": 38.75,
+        "recipe_call": 10.66,
+        "ko_call": 10.3,
+        "server_total": 80.87,
+        "app_judge": 2.04
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "a_sonnet",
+      "video_id": "IypQMXPqhew",
+      "duration_s": 89,
+      "control": true,
+      "outcome": "not_cooking",
+      "calls": [
+        {
+          "stage": "read",
+          "wall_s": 19.25,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 1641,
+            "cache_read_input_tokens": 78903,
+            "cache_creation_input_tokens": 21853
+          },
+          "cli_reported_cost_usd": 0.11172030000000001
+        },
+        {
+          "stage": "recipe",
+          "wall_s": 10.33,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 183,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15882
+          },
+          "cli_reported_cost_usd": 0.0684965
+        },
+        {
+          "stage": "ko",
+          "wall_s": 8.95,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 86,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15117
+          },
+          "cli_reported_cost_usd": 0.0644665
+        }
+      ],
+      "reported_call_cost_usd": 0.2446833,
+      "reported_call_cost_usd_per_video_minute": 0.16495503370786516,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "app_frames": 4.63,
+        "server_sheets": 0.08,
+        "read_call": 19.27,
+        "recipe_call": 10.33,
+        "ko_call": 8.95,
+        "server_total": 43.25,
+        "app_judge": 1.31
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "a_sonnet",
+      "video_id": "JCx3tnuEzFo",
+      "duration_s": 205,
+      "control": true,
+      "outcome": "not_cooking",
+      "calls": [
+        {
+          "stage": "read",
+          "wall_s": 28.03,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 3394,
+            "cache_read_input_tokens": 79267,
+            "cache_creation_input_tokens": 27860
+          },
+          "cli_reported_cost_usd": 0.15331470000000003
+        },
+        {
+          "stage": "recipe",
+          "wall_s": 14.16,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 179,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 13993
+          },
+          "cli_reported_cost_usd": 0.0609005
+        },
+        {
+          "stage": "ko",
+          "wall_s": 10.18,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 106,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15112
+          },
+          "cli_reported_cost_usd": 0.0646465
+        }
+      ],
+      "reported_call_cost_usd": 0.27886170000000005,
+      "reported_call_cost_usd_per_video_minute": 0.08161805853658538,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "app_frames": 12.83,
+        "server_sheets": 0.15,
+        "read_call": 28.04,
+        "recipe_call": 14.16,
+        "ko_call": 10.18,
+        "server_total": 65.36,
+        "app_judge": 1.6
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "a_sonnet",
+      "video_id": "kqn-Zqt1wMw",
+      "duration_s": 75,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "read",
+          "wall_s": 21.15,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 1408,
+            "cache_read_input_tokens": 78901,
+            "cache_creation_input_tokens": 20132
+          },
+          "cli_reported_cost_usd": 0.1025061
+        },
+        {
+          "stage": "recipe",
+          "wall_s": 11.59,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 102,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 13191
+          },
+          "cli_reported_cost_usd": 0.0569225
+        },
+        {
+          "stage": "ko",
+          "wall_s": 12.48,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 53,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12532
+          },
+          "cli_reported_cost_usd": 0.0537965
+        }
+      ],
+      "reported_call_cost_usd": 0.2132251,
+      "reported_call_cost_usd_per_video_minute": 0.17058008,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "app_frames": 4.91,
+        "server_sheets": 0.06,
+        "read_call": 21.15,
+        "recipe_call": 11.59,
+        "ko_call": 12.48,
+        "server_total": 50.19,
+        "app_judge": 2.72
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "a_sonnet",
+      "video_id": "M4Zj2nZvIYs",
+      "duration_s": 170,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "read",
+          "wall_s": 25.97,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 2871,
+            "cache_read_input_tokens": 79153,
+            "cache_creation_input_tokens": 25872
+          },
+          "cli_reported_cost_usd": 0.1401213
+        },
+        {
+          "stage": "recipe",
+          "wall_s": 10.29,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 300,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 16542
+          },
+          "cli_reported_cost_usd": 0.07230650000000001
+        },
+        {
+          "stage": "ko",
+          "wall_s": 10.64,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 178,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15181
+          },
+          "cli_reported_cost_usd": 0.0656425
+        }
+      ],
+      "reported_call_cost_usd": 0.2780703,
+      "reported_call_cost_usd_per_video_minute": 0.0981424588235294,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "app_frames": 12.61,
+        "server_sheets": 0.15,
+        "read_call": 25.97,
+        "recipe_call": 10.29,
+        "ko_call": 10.64,
+        "server_total": 59.67,
+        "app_judge": 1.91
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "a_sonnet",
+      "video_id": "M8AG2ZRCzfA",
+      "duration_s": 600,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "read",
+          "wall_s": 35.06,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 6,
+            "output_tokens": 4881,
+            "cache_read_input_tokens": 79600,
+            "cache_creation_input_tokens": 53685
+          },
+          "cli_reported_cost_usd": 0.271522
+        },
+        {
+          "stage": "recipe",
+          "wall_s": 11.56,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 516,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 16993
+          },
+          "cli_reported_cost_usd": 0.0762705
+        },
+        {
+          "stage": "ko",
+          "wall_s": 8.72,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 251,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15262
+          },
+          "cli_reported_cost_usd": 0.06669649999999999
+        }
+      ],
+      "reported_call_cost_usd": 0.414489,
+      "reported_call_cost_usd_per_video_minute": 0.0414489,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "app_frames": 14.86,
+        "server_sheets": 0.63,
+        "read_call": 35.06,
+        "recipe_call": 11.56,
+        "ko_call": 8.73,
+        "server_total": 70.85,
+        "app_judge": 1.43
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "a_sonnet",
+      "video_id": "NhaT4RQPyGI",
+      "duration_s": 96,
+      "control": false,
+      "outcome": "not_cooking",
+      "calls": [
+        {
+          "stage": "read",
+          "wall_s": 17.51,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 1700,
+            "cache_read_input_tokens": 78919,
+            "cache_creation_input_tokens": 22835
+          },
+          "cli_reported_cost_usd": 0.11623990000000001
+        },
+        {
+          "stage": "recipe",
+          "wall_s": 10.78,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 72,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15434
+          },
+          "cli_reported_cost_usd": 0.0655945
+        },
+        {
+          "stage": "ko",
+          "wall_s": 10.64,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 41,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15059
+          },
+          "cli_reported_cost_usd": 0.0637845
+        }
+      ],
+      "reported_call_cost_usd": 0.2456189,
+      "reported_call_cost_usd_per_video_minute": 0.15351181249999998,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "app_frames": 5.14,
+        "server_sheets": 0.08,
+        "read_call": 17.53,
+        "recipe_call": 10.79,
+        "ko_call": 10.64,
+        "server_total": 44.18,
+        "app_judge": 2.03
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "a_sonnet",
+      "video_id": "PqrEDe50BMo",
+      "duration_s": 300,
+      "control": true,
+      "outcome": "not_cooking",
+      "calls": [
+        {
+          "stage": "read",
+          "wall_s": 36.27,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 5020,
+            "cache_read_input_tokens": 79574,
+            "cache_creation_input_tokens": 33823
+          },
+          "cli_reported_cost_usd": 0.1934574
+        },
+        {
+          "stage": "recipe",
+          "wall_s": 10.78,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 311,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 17001
+          },
+          "cli_reported_cost_usd": 0.0742525
+        },
+        {
+          "stage": "ko",
+          "wall_s": 11.8,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 156,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15176
+          },
+          "cli_reported_cost_usd": 0.0654025
+        }
+      ],
+      "reported_call_cost_usd": 0.3331124,
+      "reported_call_cost_usd_per_video_minute": 0.06662248,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "app_frames": 25.12,
+        "server_sheets": 0.28,
+        "read_call": 36.27,
+        "recipe_call": 10.78,
+        "ko_call": 11.81,
+        "server_total": 84.26,
+        "app_judge": 2.04
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "a_sonnet",
+      "video_id": "q1Ndm1RwCk0",
+      "duration_s": 300,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "read",
+          "wall_s": 32.19,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 4766,
+            "cache_read_input_tokens": 79601,
+            "cache_creation_input_tokens": 33840
+          },
+          "cli_reported_cost_usd": 0.1909881
+        },
+        {
+          "stage": "recipe",
+          "wall_s": 10.5,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 209,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 16425
+          },
+          "cli_reported_cost_usd": 0.07092849999999999
+        },
+        {
+          "stage": "ko",
+          "wall_s": 11.23,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 111,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12587
+          },
+          "cli_reported_cost_usd": 0.0545965
+        }
+      ],
+      "reported_call_cost_usd": 0.3165131,
+      "reported_call_cost_usd_per_video_minute": 0.06330262,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "app_frames": 13.94,
+        "server_sheets": 0.2,
+        "read_call": 32.19,
+        "recipe_call": 10.5,
+        "ko_call": 11.23,
+        "server_total": 68.06,
+        "app_judge": 5.44
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "a_sonnet",
+      "video_id": "U7Ljc0QQI8k",
+      "duration_s": 212,
+      "control": true,
+      "outcome": "not_cooking",
+      "calls": [
+        {
+          "stage": "read",
+          "wall_s": 32.62,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 3766,
+            "cache_read_input_tokens": 79272,
+            "cache_creation_input_tokens": 27871
+          },
+          "cli_reported_cost_usd": 0.15707919999999997
+        },
+        {
+          "stage": "recipe",
+          "wall_s": 13.13,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 174,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 13842
+          },
+          "cli_reported_cost_usd": 0.0602465
+        },
+        {
+          "stage": "ko",
+          "wall_s": 11.97,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 95,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12570
+          },
+          "cli_reported_cost_usd": 0.0543685
+        }
+      ],
+      "reported_call_cost_usd": 0.2716942,
+      "reported_call_cost_usd_per_video_minute": 0.07689458490566038,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "app_frames": 19.71,
+        "server_sheets": 0.19,
+        "read_call": 32.62,
+        "recipe_call": 13.13,
+        "ko_call": 11.98,
+        "server_total": 77.63,
+        "app_judge": 2.64
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "a_sonnet",
+      "video_id": "VeDut2SIIlg",
+      "duration_s": 214,
+      "control": true,
+      "outcome": "not_cooking",
+      "calls": [
+        {
+          "stage": "read",
+          "wall_s": 30.56,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 3847,
+            "cache_read_input_tokens": 76727,
+            "cache_creation_input_tokens": 28121
+          },
+          "cli_reported_cost_usd": 0.15863470000000002
+        },
+        {
+          "stage": "recipe",
+          "wall_s": 12.73,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 241,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 14162
+          },
+          "cli_reported_cost_usd": 0.062196499999999995
+        },
+        {
+          "stage": "ko",
+          "wall_s": 10.79,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 111,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15142
+          },
+          "cli_reported_cost_usd": 0.0648165
+        }
+      ],
+      "reported_call_cost_usd": 0.2856477,
+      "reported_call_cost_usd_per_video_minute": 0.08008814018691589,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "app_frames": 16.5,
+        "server_sheets": 0.21,
+        "read_call": 30.56,
+        "recipe_call": 12.73,
+        "ko_call": 10.79,
+        "server_total": 70.79,
+        "app_judge": 2.17
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "a_sonnet",
+      "video_id": "XXBWpjlJXkw",
+      "duration_s": 578,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "read",
+          "wall_s": 36.27,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 4691,
+            "cache_read_input_tokens": 77043,
+            "cache_creation_input_tokens": 53912
+          },
+          "cli_reported_cost_usd": 0.27027029999999996
+        },
+        {
+          "stage": "recipe",
+          "wall_s": 11.55,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 332,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 14075
+          },
+          "cli_reported_cost_usd": 0.06275850000000001
+        },
+        {
+          "stage": "ko",
+          "wall_s": 10.79,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 162,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15185
+          },
+          "cli_reported_cost_usd": 0.0654985
+        }
+      ],
+      "reported_call_cost_usd": 0.3985273,
+      "reported_call_cost_usd_per_video_minute": 0.04136961591695502,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "app_frames": 16.68,
+        "server_sheets": 0.68,
+        "read_call": 36.27,
+        "recipe_call": 11.55,
+        "ko_call": 10.79,
+        "server_total": 75.97,
+        "app_judge": 1.97
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "a_sonnet",
+      "video_id": "yaBNLLGSdc4",
+      "duration_s": 223,
+      "control": true,
+      "outcome": "not_cooking",
+      "calls": [
+        {
+          "stage": "read",
+          "wall_s": 31.5,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 4,
+            "output_tokens": 3805,
+            "cache_read_input_tokens": 79360,
+            "cache_creation_input_tokens": 29832
+          },
+          "cli_reported_cost_usd": 0.165322
+        },
+        {
+          "stage": "recipe",
+          "wall_s": 10.95,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 265,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 16890
+          },
+          "cli_reported_cost_usd": 0.0733485
+        },
+        {
+          "stage": "ko",
+          "wall_s": 10.79,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 116,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15149
+          },
+          "cli_reported_cost_usd": 0.0648945
+        }
+      ],
+      "reported_call_cost_usd": 0.303565,
+      "reported_call_cost_usd_per_video_minute": 0.08167668161434977,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "app_frames": 17.29,
+        "server_sheets": 0.21,
+        "read_call": 31.5,
+        "recipe_call": 10.95,
+        "ko_call": 10.79,
+        "server_total": 70.75,
+        "app_judge": 2.36
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_mapped",
+      "video_id": "6cTxW9PzU80",
+      "duration_s": 234,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 12.48,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 142,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 13044
+          },
+          "cli_reported_cost_usd": 0.0567345
+        },
+        {
+          "stage": "ko",
+          "wall_s": 11.8,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 73,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12560
+          },
+          "cli_reported_cost_usd": 0.0541085
+        }
+      ],
+      "reported_call_cost_usd": 0.110843,
+      "reported_call_cost_usd_per_video_minute": 0.02842128205128205,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.39,
+        "recipe_call": 12.48,
+        "ko_call": 11.8,
+        "server_total_without_read": 24.28
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_mapped",
+      "video_id": "AvO8UPbIH30",
+      "duration_s": 72,
+      "control": false,
+      "outcome": "unread",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 11.85,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 99,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12859
+          },
+          "cli_reported_cost_usd": 0.0555645
+        },
+        {
+          "stage": "ko",
+          "wall_s": 11.78,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 29,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12506
+          },
+          "cli_reported_cost_usd": 0.0534525
+        }
+      ],
+      "reported_call_cost_usd": 0.109017,
+      "reported_call_cost_usd_per_video_minute": 0.09084750000000001,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.21,
+        "recipe_call": 11.85,
+        "ko_call": 11.78,
+        "server_total_without_read": 23.63
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_mapped",
+      "video_id": "cbeUddQ1LKs",
+      "duration_s": 257,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 9.97,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 231,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15872
+          },
+          "cli_reported_cost_usd": 0.0689365
+        },
+        {
+          "stage": "ko",
+          "wall_s": 8.75,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 110,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15135
+          },
+          "cli_reported_cost_usd": 0.0647785
+        }
+      ],
+      "reported_call_cost_usd": 0.133715,
+      "reported_call_cost_usd_per_video_minute": 0.03121750972762646,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.66,
+        "recipe_call": 9.98,
+        "ko_call": 8.76,
+        "server_total_without_read": 18.74
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_mapped",
+      "video_id": "HR8PD8B_8Dg",
+      "duration_s": 300,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 8.97,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 257,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 16039
+          },
+          "cli_reported_cost_usd": 0.06986450000000001
+        },
+        {
+          "stage": "ko",
+          "wall_s": 10.6,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 122,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15165
+          },
+          "cli_reported_cost_usd": 0.06501849999999999
+        }
+      ],
+      "reported_call_cost_usd": 0.134883,
+      "reported_call_cost_usd_per_video_minute": 0.0269766,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.63,
+        "recipe_call": 8.98,
+        "ko_call": 10.6,
+        "server_total_without_read": 19.58
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_mapped",
+      "video_id": "IypQMXPqhew",
+      "duration_s": 89,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 8.55,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 156,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15467
+          },
+          "cli_reported_cost_usd": 0.0665665
+        },
+        {
+          "stage": "ko",
+          "wall_s": 8.96,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 57,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15092
+          },
+          "cli_reported_cost_usd": 0.0640765
+        }
+      ],
+      "reported_call_cost_usd": 0.130643,
+      "reported_call_cost_usd_per_video_minute": 0.08807393258426967,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.22,
+        "recipe_call": 8.55,
+        "ko_call": 8.96,
+        "server_total_without_read": 17.51
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_mapped",
+      "video_id": "JCx3tnuEzFo",
+      "duration_s": 205,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 10.58,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 185,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 16003
+          },
+          "cli_reported_cost_usd": 0.06900049999999999
+        },
+        {
+          "stage": "ko",
+          "wall_s": 8.41,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 89,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15118
+          },
+          "cli_reported_cost_usd": 0.0645005
+        }
+      ],
+      "reported_call_cost_usd": 0.13350099999999998,
+      "reported_call_cost_usd_per_video_minute": 0.03907346341463414,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.45,
+        "recipe_call": 10.58,
+        "ko_call": 8.42,
+        "server_total_without_read": 19.0
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_mapped",
+      "video_id": "kqn-Zqt1wMw",
+      "duration_s": 75,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 12.83,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 130,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12924
+          },
+          "cli_reported_cost_usd": 0.0561345
+        },
+        {
+          "stage": "ko",
+          "wall_s": 11.93,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 57,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12543
+          },
+          "cli_reported_cost_usd": 0.0538805
+        }
+      ],
+      "reported_call_cost_usd": 0.110015,
+      "reported_call_cost_usd_per_video_minute": 0.088012,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.69,
+        "recipe_call": 12.83,
+        "ko_call": 11.93,
+        "server_total_without_read": 24.76
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_mapped",
+      "video_id": "M4Zj2nZvIYs",
+      "duration_s": 170,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 12.53,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 176,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15674
+          },
+          "cli_reported_cost_usd": 0.0675945
+        },
+        {
+          "stage": "ko",
+          "wall_s": 12.67,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 86,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15108
+          },
+          "cli_reported_cost_usd": 0.0644305
+        }
+      ],
+      "reported_call_cost_usd": 0.132025,
+      "reported_call_cost_usd_per_video_minute": 0.04659705882352941,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.36,
+        "recipe_call": 12.53,
+        "ko_call": 12.67,
+        "server_total_without_read": 25.2
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_mapped",
+      "video_id": "M8AG2ZRCzfA",
+      "duration_s": 600,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 11.11,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 409,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 16325
+          },
+          "cli_reported_cost_usd": 0.0725285
+        },
+        {
+          "stage": "ko",
+          "wall_s": 9.52,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 210,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15247
+          },
+          "cli_reported_cost_usd": 0.0662265
+        }
+      ],
+      "reported_call_cost_usd": 0.138755,
+      "reported_call_cost_usd_per_video_minute": 0.013875499999999999,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.71,
+        "recipe_call": 11.12,
+        "ko_call": 9.52,
+        "server_total_without_read": 20.64
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_mapped",
+      "video_id": "NhaT4RQPyGI",
+      "duration_s": 96,
+      "control": false,
+      "outcome": "not_cooking",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 10.31,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 36,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15391
+          },
+          "cli_reported_cost_usd": 0.0650625
+        },
+        {
+          "stage": "ko",
+          "wall_s": 10.61,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 19,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15040
+          },
+          "cli_reported_cost_usd": 0.0634885
+        }
+      ],
+      "reported_call_cost_usd": 0.128551,
+      "reported_call_cost_usd_per_video_minute": 0.080344375,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.61,
+        "recipe_call": 10.31,
+        "ko_call": 10.61,
+        "server_total_without_read": 20.92
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_mapped",
+      "video_id": "PqrEDe50BMo",
+      "duration_s": 300,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 10.56,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 210,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15956
+          },
+          "cli_reported_cost_usd": 0.0690625
+        },
+        {
+          "stage": "ko",
+          "wall_s": 8.76,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 93,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15126
+          },
+          "cli_reported_cost_usd": 0.0645725
+        }
+      ],
+      "reported_call_cost_usd": 0.133635,
+      "reported_call_cost_usd_per_video_minute": 0.026727,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 4.44,
+        "recipe_call": 10.56,
+        "ko_call": 8.76,
+        "server_total_without_read": 19.32
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_mapped",
+      "video_id": "q1Ndm1RwCk0",
+      "duration_s": 300,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 9.6,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 200,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15812
+          },
+          "cli_reported_cost_usd": 0.0683865
+        },
+        {
+          "stage": "ko",
+          "wall_s": 9.29,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 107,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15118
+          },
+          "cli_reported_cost_usd": 0.0646805
+        }
+      ],
+      "reported_call_cost_usd": 0.133067,
+      "reported_call_cost_usd_per_video_minute": 0.0266134,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.59,
+        "recipe_call": 9.6,
+        "ko_call": 9.29,
+        "server_total_without_read": 18.89
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_mapped",
+      "video_id": "U7Ljc0QQI8k",
+      "duration_s": 212,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 10.35,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 129,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15637
+          },
+          "cli_reported_cost_usd": 0.06697650000000001
+        },
+        {
+          "stage": "ko",
+          "wall_s": 9.51,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 78,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15091
+          },
+          "cli_reported_cost_usd": 0.0642825
+        }
+      ],
+      "reported_call_cost_usd": 0.13125900000000001,
+      "reported_call_cost_usd_per_video_minute": 0.03714877358490567,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.44,
+        "recipe_call": 10.35,
+        "ko_call": 9.51,
+        "server_total_without_read": 19.86
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_mapped",
+      "video_id": "VeDut2SIIlg",
+      "duration_s": 214,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 11.54,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 229,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15797
+          },
+          "cli_reported_cost_usd": 0.0686165
+        },
+        {
+          "stage": "ko",
+          "wall_s": 10.51,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 99,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15133
+          },
+          "cli_reported_cost_usd": 0.06466050000000001
+        }
+      ],
+      "reported_call_cost_usd": 0.133277,
+      "reported_call_cost_usd_per_video_minute": 0.037367383177570095,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.45,
+        "recipe_call": 11.54,
+        "ko_call": 10.51,
+        "server_total_without_read": 22.05
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_mapped",
+      "video_id": "XXBWpjlJXkw",
+      "duration_s": 578,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 15.33,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 281,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 13874
+          },
+          "cli_reported_cost_usd": 0.0614445
+        },
+        {
+          "stage": "ko",
+          "wall_s": 14.08,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 135,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12625
+          },
+          "cli_reported_cost_usd": 0.0549885
+        }
+      ],
+      "reported_call_cost_usd": 0.11643300000000001,
+      "reported_call_cost_usd_per_video_minute": 0.012086470588235296,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 3.36,
+        "recipe_call": 15.34,
+        "ko_call": 14.08,
+        "server_total_without_read": 29.42
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_mapped",
+      "video_id": "yaBNLLGSdc4",
+      "duration_s": 223,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 11.09,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 204,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15650
+          },
+          "cli_reported_cost_usd": 0.0677785
+        },
+        {
+          "stage": "ko",
+          "wall_s": 8.86,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 86,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15120
+          },
+          "cli_reported_cost_usd": 0.0644785
+        }
+      ],
+      "reported_call_cost_usd": 0.132257,
+      "reported_call_cost_usd_per_video_minute": 0.03558484304932736,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.48,
+        "recipe_call": 11.09,
+        "ko_call": 8.87,
+        "server_total_without_read": 19.96
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_raw",
+      "video_id": "6cTxW9PzU80",
+      "duration_s": 234,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 14.66,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 184,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 13075
+          },
+          "cli_reported_cost_usd": 0.057278499999999996
+        },
+        {
+          "stage": "ko",
+          "wall_s": 11.59,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 102,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12586
+          },
+          "cli_reported_cost_usd": 0.0545025
+        }
+      ],
+      "reported_call_cost_usd": 0.11178099999999999,
+      "reported_call_cost_usd_per_video_minute": 0.02866179487179487,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.39,
+        "recipe_call": 14.66,
+        "ko_call": 11.59,
+        "server_total_without_read": 26.25
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_raw",
+      "video_id": "AvO8UPbIH30",
+      "duration_s": 72,
+      "control": false,
+      "outcome": "unread",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 11.82,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 41,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15397
+          },
+          "cli_reported_cost_usd": 0.0651365
+        },
+        {
+          "stage": "ko",
+          "wall_s": 11.97,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 25,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12506
+          },
+          "cli_reported_cost_usd": 0.0534125
+        }
+      ],
+      "reported_call_cost_usd": 0.118549,
+      "reported_call_cost_usd_per_video_minute": 0.09879083333333334,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.21,
+        "recipe_call": 11.82,
+        "ko_call": 11.97,
+        "server_total_without_read": 23.79
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_raw",
+      "video_id": "cbeUddQ1LKs",
+      "duration_s": 257,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 8.86,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 182,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15848
+          },
+          "cli_reported_cost_usd": 0.06835050000000001
+        },
+        {
+          "stage": "ko",
+          "wall_s": 9.14,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 95,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15119
+          },
+          "cli_reported_cost_usd": 0.0645645
+        }
+      ],
+      "reported_call_cost_usd": 0.132915,
+      "reported_call_cost_usd_per_video_minute": 0.031030739299610897,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.66,
+        "recipe_call": 8.86,
+        "ko_call": 9.15,
+        "server_total_without_read": 18.01
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_raw",
+      "video_id": "HR8PD8B_8Dg",
+      "duration_s": 300,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 9.22,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 238,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 16042
+          },
+          "cli_reported_cost_usd": 0.0696865
+        },
+        {
+          "stage": "ko",
+          "wall_s": 9.93,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 114,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15135
+          },
+          "cli_reported_cost_usd": 0.0648185
+        }
+      ],
+      "reported_call_cost_usd": 0.13450499999999999,
+      "reported_call_cost_usd_per_video_minute": 0.026900999999999998,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.63,
+        "recipe_call": 9.22,
+        "ko_call": 9.93,
+        "server_total_without_read": 19.15
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_raw",
+      "video_id": "IypQMXPqhew",
+      "duration_s": 89,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 9.16,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 148,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15466
+          },
+          "cli_reported_cost_usd": 0.0664825
+        },
+        {
+          "stage": "ko",
+          "wall_s": 8.3,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 58,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15080
+          },
+          "cli_reported_cost_usd": 0.0640385
+        }
+      ],
+      "reported_call_cost_usd": 0.130521,
+      "reported_call_cost_usd_per_video_minute": 0.08799168539325843,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.22,
+        "recipe_call": 9.16,
+        "ko_call": 8.3,
+        "server_total_without_read": 17.46
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_raw",
+      "video_id": "JCx3tnuEzFo",
+      "duration_s": 205,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 9.27,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 171,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 16015
+          },
+          "cli_reported_cost_usd": 0.06890850000000001
+        },
+        {
+          "stage": "ko",
+          "wall_s": 9.73,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 70,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15107
+          },
+          "cli_reported_cost_usd": 0.0642665
+        }
+      ],
+      "reported_call_cost_usd": 0.13317500000000002,
+      "reported_call_cost_usd_per_video_minute": 0.038978048780487815,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.45,
+        "recipe_call": 9.27,
+        "ko_call": 9.73,
+        "server_total_without_read": 19.0
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_raw",
+      "video_id": "kqn-Zqt1wMw",
+      "duration_s": 75,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 11.43,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 151,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12929
+          },
+          "cli_reported_cost_usd": 0.0563645
+        },
+        {
+          "stage": "ko",
+          "wall_s": 11.3,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 52,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12552
+          },
+          "cli_reported_cost_usd": 0.053866500000000005
+        }
+      ],
+      "reported_call_cost_usd": 0.110231,
+      "reported_call_cost_usd_per_video_minute": 0.0881848,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.69,
+        "recipe_call": 11.43,
+        "ko_call": 11.3,
+        "server_total_without_read": 22.73
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_raw",
+      "video_id": "M4Zj2nZvIYs",
+      "duration_s": 170,
+      "control": false,
+      "outcome": "not_cooking",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 14.06,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 197,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15679
+          },
+          "cli_reported_cost_usd": 0.0678245
+        },
+        {
+          "stage": "ko",
+          "wall_s": 11.01,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 96,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12579
+          },
+          "cli_reported_cost_usd": 0.0544145
+        }
+      ],
+      "reported_call_cost_usd": 0.12223899999999999,
+      "reported_call_cost_usd_per_video_minute": 0.043143176470588226,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.36,
+        "recipe_call": 14.06,
+        "ko_call": 11.01,
+        "server_total_without_read": 25.07
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_raw",
+      "video_id": "M8AG2ZRCzfA",
+      "duration_s": 600,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 10.04,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 401,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 16354
+          },
+          "cli_reported_cost_usd": 0.0725645
+        },
+        {
+          "stage": "ko",
+          "wall_s": 9.52,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 204,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15238
+          },
+          "cli_reported_cost_usd": 0.0661305
+        }
+      ],
+      "reported_call_cost_usd": 0.138695,
+      "reported_call_cost_usd_per_video_minute": 0.013869500000000002,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.71,
+        "recipe_call": 10.04,
+        "ko_call": 9.52,
+        "server_total_without_read": 19.56
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_raw",
+      "video_id": "NhaT4RQPyGI",
+      "duration_s": 96,
+      "control": false,
+      "outcome": "not_cooking",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 10.28,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 69,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12857
+          },
+          "cli_reported_cost_usd": 0.0552565
+        },
+        {
+          "stage": "ko",
+          "wall_s": 11.18,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 22,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15041
+          },
+          "cli_reported_cost_usd": 0.0635225
+        }
+      ],
+      "reported_call_cost_usd": 0.118779,
+      "reported_call_cost_usd_per_video_minute": 0.074236875,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.61,
+        "recipe_call": 10.29,
+        "ko_call": 11.18,
+        "server_total_without_read": 21.47
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_raw",
+      "video_id": "PqrEDe50BMo",
+      "duration_s": 300,
+      "control": true,
+      "outcome": "not_cooking",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 10.77,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 252,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15963
+          },
+          "cli_reported_cost_usd": 0.0695105
+        },
+        {
+          "stage": "ko",
+          "wall_s": 15.33,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 118,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15159
+          },
+          "cli_reported_cost_usd": 0.0649545
+        }
+      ],
+      "reported_call_cost_usd": 0.134465,
+      "reported_call_cost_usd_per_video_minute": 0.026893,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 4.44,
+        "recipe_call": 10.77,
+        "ko_call": 15.34,
+        "server_total_without_read": 26.11
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_raw",
+      "video_id": "q1Ndm1RwCk0",
+      "duration_s": 300,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 11.16,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 221,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15881
+          },
+          "cli_reported_cost_usd": 0.0688725
+        },
+        {
+          "stage": "ko",
+          "wall_s": 11.67,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 108,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15122
+          },
+          "cli_reported_cost_usd": 0.0647065
+        }
+      ],
+      "reported_call_cost_usd": 0.133579,
+      "reported_call_cost_usd_per_video_minute": 0.0267158,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.59,
+        "recipe_call": 11.16,
+        "ko_call": 11.67,
+        "server_total_without_read": 22.83
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_raw",
+      "video_id": "U7Ljc0QQI8k",
+      "duration_s": 212,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 9.71,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 149,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15647
+          },
+          "cli_reported_cost_usd": 0.06721650000000001
+        },
+        {
+          "stage": "ko",
+          "wall_s": 9.17,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 82,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15101
+          },
+          "cli_reported_cost_usd": 0.0643625
+        }
+      ],
+      "reported_call_cost_usd": 0.131579,
+      "reported_call_cost_usd_per_video_minute": 0.03723933962264151,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.44,
+        "recipe_call": 9.71,
+        "ko_call": 9.17,
+        "server_total_without_read": 18.88
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_raw",
+      "video_id": "VeDut2SIIlg",
+      "duration_s": 214,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 12.33,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 235,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 13297
+          },
+          "cli_reported_cost_usd": 0.0586765
+        },
+        {
+          "stage": "ko",
+          "wall_s": 11.28,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 110,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15142
+          },
+          "cli_reported_cost_usd": 0.0648065
+        }
+      ],
+      "reported_call_cost_usd": 0.12348300000000001,
+      "reported_call_cost_usd_per_video_minute": 0.03462140186915888,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.45,
+        "recipe_call": 12.33,
+        "ko_call": 11.28,
+        "server_total_without_read": 23.61
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_raw",
+      "video_id": "XXBWpjlJXkw",
+      "duration_s": 578,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 15.66,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 339,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 13970
+          },
+          "cli_reported_cost_usd": 0.0624085
+        },
+        {
+          "stage": "ko",
+          "wall_s": 13.54,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 157,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12660
+          },
+          "cli_reported_cost_usd": 0.055348499999999995
+        }
+      ],
+      "reported_call_cost_usd": 0.117757,
+      "reported_call_cost_usd_per_video_minute": 0.012223910034602077,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 3.36,
+        "recipe_call": 15.67,
+        "ko_call": 13.54,
+        "server_total_without_read": 29.21
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_base_raw",
+      "video_id": "yaBNLLGSdc4",
+      "duration_s": 223,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 10.98,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 241,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15647
+          },
+          "cli_reported_cost_usd": 0.0681365
+        },
+        {
+          "stage": "ko",
+          "wall_s": 9.48,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 109,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15146
+          },
+          "cli_reported_cost_usd": 0.0648125
+        }
+      ],
+      "reported_call_cost_usd": 0.13294899999999998,
+      "reported_call_cost_usd_per_video_minute": 0.035771031390134524,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.48,
+        "recipe_call": 10.99,
+        "ko_call": 9.48,
+        "server_total_without_read": 20.47
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_mapped",
+      "video_id": "6cTxW9PzU80",
+      "duration_s": 234,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 11.36,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 162,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 13063
+          },
+          "cli_reported_cost_usd": 0.0570105
+        },
+        {
+          "stage": "ko",
+          "wall_s": 11.88,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 81,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12561
+          },
+          "cli_reported_cost_usd": 0.0541925
+        }
+      ],
+      "reported_call_cost_usd": 0.111203,
+      "reported_call_cost_usd_per_video_minute": 0.028513589743589744,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.72,
+        "recipe_call": 11.36,
+        "ko_call": 11.88,
+        "server_total_without_read": 23.24
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_mapped",
+      "video_id": "AvO8UPbIH30",
+      "duration_s": 72,
+      "control": false,
+      "outcome": "unread",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 14.1,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 42,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12994
+          },
+          "cli_reported_cost_usd": 0.0555345
+        },
+        {
+          "stage": "ko",
+          "wall_s": 12.74,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 24,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12511
+          },
+          "cli_reported_cost_usd": 0.0534225
+        }
+      ],
+      "reported_call_cost_usd": 0.108957,
+      "reported_call_cost_usd_per_video_minute": 0.0907975,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.63,
+        "recipe_call": 14.1,
+        "ko_call": 12.74,
+        "server_total_without_read": 26.84
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_mapped",
+      "video_id": "cbeUddQ1LKs",
+      "duration_s": 257,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 10.23,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 126,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 16040
+          },
+          "cli_reported_cost_usd": 0.0685585
+        },
+        {
+          "stage": "ko",
+          "wall_s": 8.16,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 63,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15092
+          },
+          "cli_reported_cost_usd": 0.0641365
+        }
+      ],
+      "reported_call_cost_usd": 0.132695,
+      "reported_call_cost_usd_per_video_minute": 0.030979377431906617,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.94,
+        "recipe_call": 10.23,
+        "ko_call": 8.16,
+        "server_total_without_read": 18.39
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_mapped",
+      "video_id": "HR8PD8B_8Dg",
+      "duration_s": 300,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 8.92,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 185,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15729
+          },
+          "cli_reported_cost_usd": 0.0679045
+        },
+        {
+          "stage": "ko",
+          "wall_s": 9.12,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 81,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15117
+          },
+          "cli_reported_cost_usd": 0.0644165
+        }
+      ],
+      "reported_call_cost_usd": 0.13232100000000002,
+      "reported_call_cost_usd_per_video_minute": 0.026464200000000004,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.78,
+        "recipe_call": 8.92,
+        "ko_call": 9.12,
+        "server_total_without_read": 18.04
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_mapped",
+      "video_id": "IypQMXPqhew",
+      "duration_s": 89,
+      "control": true,
+      "outcome": "not_cooking",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 9.66,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 141,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15599
+          },
+          "cli_reported_cost_usd": 0.0669445
+        },
+        {
+          "stage": "ko",
+          "wall_s": 8.85,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 65,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15093
+          },
+          "cli_reported_cost_usd": 0.06416050000000001
+        }
+      ],
+      "reported_call_cost_usd": 0.13110500000000003,
+      "reported_call_cost_usd_per_video_minute": 0.08838539325842698,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.59,
+        "recipe_call": 9.66,
+        "ko_call": 8.85,
+        "server_total_without_read": 18.51
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_mapped",
+      "video_id": "JCx3tnuEzFo",
+      "duration_s": 205,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 9.19,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 234,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 16184
+          },
+          "cli_reported_cost_usd": 0.0702145
+        },
+        {
+          "stage": "ko",
+          "wall_s": 9.45,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 108,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15132
+          },
+          "cli_reported_cost_usd": 0.0647465
+        }
+      ],
+      "reported_call_cost_usd": 0.134961,
+      "reported_call_cost_usd_per_video_minute": 0.03950078048780488,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.73,
+        "recipe_call": 9.19,
+        "ko_call": 9.45,
+        "server_total_without_read": 18.64
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_mapped",
+      "video_id": "kqn-Zqt1wMw",
+      "duration_s": 75,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 12.96,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 161,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 13020
+          },
+          "cli_reported_cost_usd": 0.056828500000000004
+        },
+        {
+          "stage": "ko",
+          "wall_s": 12.96,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 75,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12557
+          },
+          "cli_reported_cost_usd": 0.054116500000000005
+        }
+      ],
+      "reported_call_cost_usd": 0.11094500000000002,
+      "reported_call_cost_usd_per_video_minute": 0.08875600000000002,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.57,
+        "recipe_call": 12.97,
+        "ko_call": 12.96,
+        "server_total_without_read": 25.93
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_mapped",
+      "video_id": "M4Zj2nZvIYs",
+      "duration_s": 170,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 12.2,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 138,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15893
+          },
+          "cli_reported_cost_usd": 0.0680905
+        },
+        {
+          "stage": "ko",
+          "wall_s": 11.62,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 65,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12549
+          },
+          "cli_reported_cost_usd": 0.0539845
+        }
+      ],
+      "reported_call_cost_usd": 0.12207499999999999,
+      "reported_call_cost_usd_per_video_minute": 0.043085294117647055,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.76,
+        "recipe_call": 12.21,
+        "ko_call": 11.62,
+        "server_total_without_read": 23.83
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_mapped",
+      "video_id": "M8AG2ZRCzfA",
+      "duration_s": 600,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 9.51,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 215,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 16718
+          },
+          "cli_reported_cost_usd": 0.0721605
+        },
+        {
+          "stage": "ko",
+          "wall_s": 9.87,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 129,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15149
+          },
+          "cli_reported_cost_usd": 0.0650245
+        }
+      ],
+      "reported_call_cost_usd": 0.137185,
+      "reported_call_cost_usd_per_video_minute": 0.0137185,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.62,
+        "recipe_call": 9.51,
+        "ko_call": 9.87,
+        "server_total_without_read": 19.38
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_mapped",
+      "video_id": "NhaT4RQPyGI",
+      "duration_s": 96,
+      "control": false,
+      "outcome": "not_cooking",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 9.93,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 38,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15383
+          },
+          "cli_reported_cost_usd": 0.0650505
+        },
+        {
+          "stage": "ko",
+          "wall_s": 10.36,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 20,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15042
+          },
+          "cli_reported_cost_usd": 0.0635065
+        }
+      ],
+      "reported_call_cost_usd": 0.12855699999999998,
+      "reported_call_cost_usd_per_video_minute": 0.08034812499999998,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.44,
+        "recipe_call": 9.93,
+        "ko_call": 10.36,
+        "server_total_without_read": 20.29
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_mapped",
+      "video_id": "PqrEDe50BMo",
+      "duration_s": 300,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 11.28,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 215,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 13567
+          },
+          "cli_reported_cost_usd": 0.0595565
+        },
+        {
+          "stage": "ko",
+          "wall_s": 12.07,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 80,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15135
+          },
+          "cli_reported_cost_usd": 0.0644785
+        }
+      ],
+      "reported_call_cost_usd": 0.12403499999999999,
+      "reported_call_cost_usd_per_video_minute": 0.024807,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.83,
+        "recipe_call": 11.29,
+        "ko_call": 12.07,
+        "server_total_without_read": 23.36
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_mapped",
+      "video_id": "q1Ndm1RwCk0",
+      "duration_s": 300,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 9.76,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 207,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 16138
+          },
+          "cli_reported_cost_usd": 0.0697605
+        },
+        {
+          "stage": "ko",
+          "wall_s": 11.1,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 107,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15122
+          },
+          "cli_reported_cost_usd": 0.0646965
+        }
+      ],
+      "reported_call_cost_usd": 0.134457,
+      "reported_call_cost_usd_per_video_minute": 0.0268914,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.81,
+        "recipe_call": 9.76,
+        "ko_call": 11.1,
+        "server_total_without_read": 20.86
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_mapped",
+      "video_id": "U7Ljc0QQI8k",
+      "duration_s": 212,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 9.87,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 131,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15713
+          },
+          "cli_reported_cost_usd": 0.0673005
+        },
+        {
+          "stage": "ko",
+          "wall_s": 8.76,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 57,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15082
+          },
+          "cli_reported_cost_usd": 0.0640365
+        }
+      ],
+      "reported_call_cost_usd": 0.13133699999999998,
+      "reported_call_cost_usd_per_video_minute": 0.03717084905660377,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.73,
+        "recipe_call": 9.87,
+        "ko_call": 8.76,
+        "server_total_without_read": 18.63
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_mapped",
+      "video_id": "VeDut2SIIlg",
+      "duration_s": 214,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 11.35,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 158,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15842
+          },
+          "cli_reported_cost_usd": 0.0680865
+        },
+        {
+          "stage": "ko",
+          "wall_s": 11.76,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 74,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15104
+          },
+          "cli_reported_cost_usd": 0.0642945
+        }
+      ],
+      "reported_call_cost_usd": 0.132381,
+      "reported_call_cost_usd_per_video_minute": 0.03711616822429906,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.68,
+        "recipe_call": 11.35,
+        "ko_call": 11.76,
+        "server_total_without_read": 23.11
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_mapped",
+      "video_id": "XXBWpjlJXkw",
+      "duration_s": 578,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 16.59,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 369,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 14055
+          },
+          "cli_reported_cost_usd": 0.0630485
+        },
+        {
+          "stage": "ko",
+          "wall_s": 13.55,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 168,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12666
+          },
+          "cli_reported_cost_usd": 0.055482500000000004
+        }
+      ],
+      "reported_call_cost_usd": 0.118531,
+      "reported_call_cost_usd_per_video_minute": 0.012304256055363323,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.54,
+        "recipe_call": 16.59,
+        "ko_call": 13.55,
+        "server_total_without_read": 30.14
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_mapped",
+      "video_id": "yaBNLLGSdc4",
+      "duration_s": 223,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 8.99,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 173,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 16033
+          },
+          "cli_reported_cost_usd": 0.06900049999999999
+        },
+        {
+          "stage": "ko",
+          "wall_s": 8.95,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 75,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15108
+          },
+          "cli_reported_cost_usd": 0.0643205
+        }
+      ],
+      "reported_call_cost_usd": 0.133321,
+      "reported_call_cost_usd_per_video_minute": 0.03587112107623318,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.76,
+        "recipe_call": 8.99,
+        "ko_call": 8.95,
+        "server_total_without_read": 17.94
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_raw",
+      "video_id": "6cTxW9PzU80",
+      "duration_s": 234,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 13.87,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 244,
+            "cache_read_input_tokens": 32644,
+            "cache_creation_input_tokens": 11761
+          },
+          "cli_reported_cost_usd": 0.052752400000000005
+        },
+        {
+          "stage": "ko",
+          "wall_s": 12.88,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 101,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12590
+          },
+          "cli_reported_cost_usd": 0.0545085
+        }
+      ],
+      "reported_call_cost_usd": 0.1072609,
+      "reported_call_cost_usd_per_video_minute": 0.027502794871794873,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.72,
+        "recipe_call": 13.88,
+        "ko_call": 12.88,
+        "server_total_without_read": 26.76
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_raw",
+      "video_id": "AvO8UPbIH30",
+      "duration_s": 72,
+      "control": false,
+      "outcome": "unread",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 12.53,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 37,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15529
+          },
+          "cli_reported_cost_usd": 0.0656245
+        },
+        {
+          "stage": "ko",
+          "wall_s": 12.31,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 24,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15040
+          },
+          "cli_reported_cost_usd": 0.0635385
+        }
+      ],
+      "reported_call_cost_usd": 0.129163,
+      "reported_call_cost_usd_per_video_minute": 0.10763583333333333,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.63,
+        "recipe_call": 12.53,
+        "ko_call": 12.31,
+        "server_total_without_read": 24.84
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_raw",
+      "video_id": "cbeUddQ1LKs",
+      "duration_s": 257,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 11.02,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 163,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15986
+          },
+          "cli_reported_cost_usd": 0.0687125
+        },
+        {
+          "stage": "ko",
+          "wall_s": 9.31,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 216,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15098
+          },
+          "cli_reported_cost_usd": 0.0656905
+        }
+      ],
+      "reported_call_cost_usd": 0.134403,
+      "reported_call_cost_usd_per_video_minute": 0.03137813229571984,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.94,
+        "recipe_call": 11.02,
+        "ko_call": 9.31,
+        "server_total_without_read": 20.33
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_raw",
+      "video_id": "HR8PD8B_8Dg",
+      "duration_s": 300,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 10.48,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 235,
+            "cache_read_input_tokens": 32778,
+            "cache_creation_input_tokens": 14302
+          },
+          "cli_reported_cost_usd": 0.0628398
+        },
+        {
+          "stage": "ko",
+          "wall_s": 9.38,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 88,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15135
+          },
+          "cli_reported_cost_usd": 0.06455849999999999
+        }
+      ],
+      "reported_call_cost_usd": 0.1273983,
+      "reported_call_cost_usd_per_video_minute": 0.025479659999999998,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.78,
+        "recipe_call": 10.48,
+        "ko_call": 9.38,
+        "server_total_without_read": 19.86
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_raw",
+      "video_id": "IypQMXPqhew",
+      "duration_s": 89,
+      "control": true,
+      "outcome": "not_cooking",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 9.24,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 138,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15602
+          },
+          "cli_reported_cost_usd": 0.0669265
+        },
+        {
+          "stage": "ko",
+          "wall_s": 8.77,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 65,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15092
+          },
+          "cli_reported_cost_usd": 0.0641565
+        }
+      ],
+      "reported_call_cost_usd": 0.131083,
+      "reported_call_cost_usd_per_video_minute": 0.08837056179775281,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.59,
+        "recipe_call": 9.24,
+        "ko_call": 8.77,
+        "server_total_without_read": 18.01
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_raw",
+      "video_id": "JCx3tnuEzFo",
+      "duration_s": 205,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 9.06,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 144,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 16193
+          },
+          "cli_reported_cost_usd": 0.0693505
+        },
+        {
+          "stage": "ko",
+          "wall_s": 9.52,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 61,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15095
+          },
+          "cli_reported_cost_usd": 0.0641285
+        }
+      ],
+      "reported_call_cost_usd": 0.13347900000000001,
+      "reported_call_cost_usd_per_video_minute": 0.039067024390243905,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.73,
+        "recipe_call": 9.06,
+        "ko_call": 9.52,
+        "server_total_without_read": 18.58
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_raw",
+      "video_id": "kqn-Zqt1wMw",
+      "duration_s": 75,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 12.86,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 165,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15558
+          },
+          "cli_reported_cost_usd": 0.0670205
+        },
+        {
+          "stage": "ko",
+          "wall_s": 12.03,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 79,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15104
+          },
+          "cli_reported_cost_usd": 0.0643445
+        }
+      ],
+      "reported_call_cost_usd": 0.131365,
+      "reported_call_cost_usd_per_video_minute": 0.105092,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.57,
+        "recipe_call": 12.86,
+        "ko_call": 12.03,
+        "server_total_without_read": 24.89
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_raw",
+      "video_id": "M4Zj2nZvIYs",
+      "duration_s": 170,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 12.47,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 167,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15888
+          },
+          "cli_reported_cost_usd": 0.06836049999999999
+        },
+        {
+          "stage": "ko",
+          "wall_s": 12.03,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 72,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12562
+          },
+          "cli_reported_cost_usd": 0.0541065
+        }
+      ],
+      "reported_call_cost_usd": 0.12246699999999999,
+      "reported_call_cost_usd_per_video_minute": 0.043223647058823526,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.76,
+        "recipe_call": 12.47,
+        "ko_call": 12.04,
+        "server_total_without_read": 24.51
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_raw",
+      "video_id": "M8AG2ZRCzfA",
+      "duration_s": 600,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 10.09,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 331,
+            "cache_read_input_tokens": 33765,
+            "cache_creation_input_tokens": 14301
+          },
+          "cli_reported_cost_usd": 0.06389449999999999
+        },
+        {
+          "stage": "ko",
+          "wall_s": 9.84,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 185,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15209
+          },
+          "cli_reported_cost_usd": 0.06582450000000001
+        }
+      ],
+      "reported_call_cost_usd": 0.129719,
+      "reported_call_cost_usd_per_video_minute": 0.0129719,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.62,
+        "recipe_call": 10.09,
+        "ko_call": 9.84,
+        "server_total_without_read": 19.93
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_raw",
+      "video_id": "NhaT4RQPyGI",
+      "duration_s": 96,
+      "control": false,
+      "outcome": "not_cooking",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 11.01,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 37,
+            "cache_read_input_tokens": 32431,
+            "cache_creation_input_tokens": 14298
+          },
+          "cli_reported_cost_usd": 0.0608091
+        },
+        {
+          "stage": "ko",
+          "wall_s": 9.37,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 20,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15042
+          },
+          "cli_reported_cost_usd": 0.0635065
+        }
+      ],
+      "reported_call_cost_usd": 0.1243156,
+      "reported_call_cost_usd_per_video_minute": 0.07769725,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.44,
+        "recipe_call": 11.01,
+        "ko_call": 9.37,
+        "server_total_without_read": 20.38
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_raw",
+      "video_id": "PqrEDe50BMo",
+      "duration_s": 300,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 10.37,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 198,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 16112
+          },
+          "cli_reported_cost_usd": 0.0695665
+        },
+        {
+          "stage": "ko",
+          "wall_s": 8.96,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 89,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15131
+          },
+          "cli_reported_cost_usd": 0.0645525
+        }
+      ],
+      "reported_call_cost_usd": 0.134119,
+      "reported_call_cost_usd_per_video_minute": 0.0268238,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.83,
+        "recipe_call": 10.37,
+        "ko_call": 8.96,
+        "server_total_without_read": 19.33
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_raw",
+      "video_id": "q1Ndm1RwCk0",
+      "duration_s": 300,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 9.97,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 188,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 16143
+          },
+          "cli_reported_cost_usd": 0.0695905
+        },
+        {
+          "stage": "ko",
+          "wall_s": 9.64,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 107,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15122
+          },
+          "cli_reported_cost_usd": 0.0646965
+        }
+      ],
+      "reported_call_cost_usd": 0.134287,
+      "reported_call_cost_usd_per_video_minute": 0.026857399999999997,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.81,
+        "recipe_call": 9.97,
+        "ko_call": 9.64,
+        "server_total_without_read": 19.61
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_raw",
+      "video_id": "U7Ljc0QQI8k",
+      "duration_s": 212,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 11.33,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 133,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15716
+          },
+          "cli_reported_cost_usd": 0.0673325
+        },
+        {
+          "stage": "ko",
+          "wall_s": 9.92,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 61,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15083
+          },
+          "cli_reported_cost_usd": 0.0640805
+        }
+      ],
+      "reported_call_cost_usd": 0.131413,
+      "reported_call_cost_usd_per_video_minute": 0.03719235849056604,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.73,
+        "recipe_call": 11.33,
+        "ko_call": 9.92,
+        "server_total_without_read": 21.25
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_raw",
+      "video_id": "VeDut2SIIlg",
+      "duration_s": 214,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 11.42,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 126,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15846
+          },
+          "cli_reported_cost_usd": 0.0677825
+        },
+        {
+          "stage": "ko",
+          "wall_s": 10.87,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 70,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15084
+          },
+          "cli_reported_cost_usd": 0.0641745
+        }
+      ],
+      "reported_call_cost_usd": 0.131957,
+      "reported_call_cost_usd_per_video_minute": 0.03699728971962617,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.68,
+        "recipe_call": 11.42,
+        "ko_call": 10.87,
+        "server_total_without_read": 22.29
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_raw",
+      "video_id": "XXBWpjlJXkw",
+      "duration_s": 578,
+      "control": false,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 15.49,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 345,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 14062
+          },
+          "cli_reported_cost_usd": 0.0628365
+        },
+        {
+          "stage": "ko",
+          "wall_s": 14.33,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 169,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 12661
+          },
+          "cli_reported_cost_usd": 0.0554725
+        }
+      ],
+      "reported_call_cost_usd": 0.118309,
+      "reported_call_cost_usd_per_video_minute": 0.01228121107266436,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 2.54,
+        "recipe_call": 15.49,
+        "ko_call": 14.33,
+        "server_total_without_read": 29.82
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    },
+    {
+      "method": "b_lora_raw",
+      "video_id": "yaBNLLGSdc4",
+      "duration_s": 223,
+      "control": true,
+      "outcome": "steps",
+      "calls": [
+        {
+          "stage": "recipe",
+          "wall_s": 11.15,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 211,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 16033
+          },
+          "cli_reported_cost_usd": 0.0693805
+        },
+        {
+          "stage": "ko",
+          "wall_s": 9.52,
+          "status": "SUCCESS",
+          "actual_models": [
+            "claude-sonnet-5-5"
+          ],
+          "usage": {
+            "input_tokens": 2,
+            "output_tokens": 123,
+            "cache_read_input_tokens": 31345,
+            "cache_creation_input_tokens": 15129
+          },
+          "cli_reported_cost_usd": 0.0648845
+        }
+      ],
+      "reported_call_cost_usd": 0.134265,
+      "reported_call_cost_usd_per_video_minute": 0.036125112107623314,
+      "missing_call_cost_count": 0,
+      "timing_s": {
+        "pod_read_one_video": 1.76,
+        "recipe_call": 11.16,
+        "ko_call": 9.52,
+        "server_total_without_read": 20.68
+      },
+      "actual_all_in_video_cost_usd": null,
+      "excluded_or_unknown_costs": [
+        "GPU read for hybrid methods",
+        "warmup and idle",
+        "upload/download",
+        "storage",
+        "human review and correction",
+        "retries outside listed calls",
+        "reward allocation",
+        "tax and currency conversion"
+      ]
+    }
+  ]
+}

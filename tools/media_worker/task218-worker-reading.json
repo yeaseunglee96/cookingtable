@@ -1,0 +1,55 @@
+{
+  "task": "S15P31E109-218",
+  "role": "Worker supplement for service owner combined code-reader, not a separate MR",
+  "base": "8c3efdc40fb1afe3f7152367ecaed97f06dc925b",
+  "created_at": "2026-10-26T18:15:24.050129+00:00",
+  "sources": [
+    {
+      "path": "tools/media_worker/service_worker.py",
+      "sha256": "fcdae8e146156c3ce2577718245881cca91bb35055fe5e5f583018bc94be439a",
+      "function_or_class": "ServiceFailure",
+      "start_line": 28,
+      "end_line": 34,
+      "input_output_reason": "Closed service category/status/retry metadata; no raw response or secret values."
+    },
+    {
+      "path": "tools/media_worker/service_worker.py",
+      "sha256": "fcdae8e146156c3ce2577718245881cca91bb35055fe5e5f583018bc94be439a",
+      "function_or_class": "ServiceResponse",
+      "start_line": 44,
+      "end_line": 65,
+      "input_output_reason": "Normalize context entry/body/close transport errors; close must not hide an earlier error."
+    },
+    {
+      "path": "tools/media_worker/service_worker.py",
+      "sha256": "fcdae8e146156c3ce2577718245881cca91bb35055fe5e5f583018bc94be439a",
+      "function_or_class": "API",
+      "start_line": 89,
+      "end_line": 128,
+      "input_output_reason": "Loopback API HTTP/error/JSON handling; redirects and protocol errors remain service rejections."
+    },
+    {
+      "path": "tools/media_worker/service_worker.py",
+      "sha256": "fcdae8e146156c3ce2577718245881cca91bb35055fe5e5f583018bc94be439a",
+      "function_or_class": "fenced_failure",
+      "start_line": 68,
+      "end_line": 81,
+      "input_output_reason": "Map typed service versus genuine media/resource/integrity/local-worker failures."
+    },
+    {
+      "path": "tools/media_worker/service_worker.py",
+      "sha256": "fcdae8e146156c3ce2577718245881cca91bb35055fe5e5f583018bc94be439a",
+      "function_or_class": "run_one",
+      "start_line": 202,
+      "end_line": 281,
+      "input_output_reason": "Immutable source verification -> native media -> publication; fenced fail only, no automatic retry."
+    }
+  ],
+  "tests": {
+    "source": "tools/media_worker/test_service_failures.py",
+    "sha256": "dc12777e087bc7d5e040cef2ad97c4dd941ee822251890f3aef70b8be603b480",
+    "result": "14PASS total, including9existing safety cases; newHTTP503/409 actual loopback, afterclaim/publish fixture cases clearly separated from real media E2E"
+  },
+  "dependency_sha256": "abd9f19bfa6ed531209ac298f989c0a982957309dff02866ee5d952804fe44a8",
+  "limits": "No live source/pin update or service218 real-media success claimed. No provider/paid/model calls."
+}

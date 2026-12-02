@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-216",
+  "title": "영상 입력 만료·고객 인증 복구와 상태 접근성",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-216",
+  "snapshot": {
+    "head": "148c57aafe56bb094fa4a7f5973c1a9b66aa844c",
+    "dirty": true,
+    "digest": "b7280ef03076c4db7c09e9b51652f525d51503bfacaa8fd31edce51ac87d5ce7",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "scope": {
+      "path": "apps/b2c-mobile/src/mediaRecovery.ts",
+      "sha256": "6d4f6a6b8abea14f65a138baa47d706c010e652c5bfeefda2112248c437f027b",
+      "start_line": 4,
+      "end_line": 10
+    },
+    "identity": {
+      "path": "apps/b2c-mobile/src/MediaScreen.tsx",
+      "sha256": "3ee981f4de644db93e016e3f8677ceed544e1d9330f24506b56766c1c192e4f4",
+      "start_line": 219,
+      "end_line": 241
+    },
+    "reauth": {
+      "path": "apps/b2c-mobile/src/MediaScreen.tsx",
+      "sha256": "3ee981f4de644db93e016e3f8677ceed544e1d9330f24506b56766c1c192e4f4",
+      "start_line": 125,
+      "end_line": 141
+    },
+    "input": {
+      "path": "apps/b2c-mobile/src/MediaScreen.tsx",
+      "sha256": "3ee981f4de644db93e016e3f8677ceed544e1d9330f24506b56766c1c192e4f4",
+      "start_line": 142,
+      "end_line": 148
+    },
+    "status": {
+      "path": "apps/b2c-mobile/src/MediaScreen.tsx",
+      "sha256": "3ee981f4de644db93e016e3f8677ceed544e1d9330f24506b56766c1c192e4f4",
+      "start_line": 631,
+      "end_line": 654
+    },
+    "neutral": {
+      "path": "apps/b2c-mobile/src/MediaScreen.tsx",
+      "sha256": "3ee981f4de644db93e016e3f8677ceed544e1d9330f24506b56766c1c192e4f4",
+      "start_line": 675,
+      "end_line": 694
+    }
+  },
+  "steps": [
+    {
+      "id": "scope",
+      "title": "1. 오류 단계별 복구 범위",
+      "explanation": "401은 인증 재입력, 입력 단계410만 새 업로드 제안으로 분류합니다. 결과/요청410은 새 입력이나 새 작업을 자동 생성하지 않습니다.",
+      "source_ids": [
+        "scope"
+      ],
+      "input": "HTTP 오류와 요청 단계",
+      "output": "제한된 복구 종류",
+      "reason": "서버 상태와 인증/입력 복구를 구분합니다.",
+      "question": "결과가 없으면 자동 재업로드하나요?",
+      "answer": "아니요. 새 입력은 입력 만료와 사용자 명시 동작에서만 만듭니다.",
+      "next": [
+        "identity"
+      ]
+    },
+    {
+      "id": "identity",
+      "title": "2. 같은 계정과 다른 계정 재연결",
+      "explanation": "같은 계정 재인증은 마지막 요청을 유지합니다. 다른 계정으로 기능 확인에 성공하면 이전 원격 입력·요청·결과 표시를 지웁니다. 새 서버 요청을 자동 생성하지 않습니다.",
+      "source_ids": [
+        "identity"
+      ],
+      "input": "사용자가 다시 입력한 고객 인증",
+      "output": "허용된 이전 상태 복구 또는 이전 원격 참조 해제",
+      "reason": "서버 상태와 인증/입력 복구를 구분합니다.",
+      "question": "다른 계정도 이전 결과가 보이나요?",
+      "answer": "아니요. 이전 owner 참조를 명시적으로 지우며 서버 owner 권한은 그대로 적용됩니다.",
+      "next": [
+        "reauth"
+      ]
+    },
+    {
+      "id": "reauth",
+      "title": "3. 인증 재입력과 마지막 상태",
+      "explanation": "인증 실패를 job 실패로 바꾸지 않습니다. 비밀번호와 연결을 비우고 마지막 상태를 유지하며 상태 조회/취소 등은 재인증 전 비활성화합니다.",
+      "source_ids": [
+        "reauth"
+      ],
+      "input": "명시적 인증 다시 입력 동작",
+      "output": "비어 있는 인증 폼과 보존된 마지막 상태",
+      "reason": "서버 상태와 인증/입력 복구를 구분합니다.",
+      "question": "인증 재입력이 자동 재시도나 새 요청인가요?",
+      "answer": "아니요. 인증 연결 복구일 뿐입니다.",
+      "next": [
+        "input"
+      ]
+    },
+    {
+      "id": "input",
+      "title": "4. 만료 입력의 명시적 재업로드",
+      "explanation": "사용자가 선택하면 현재 파일을 새로 전송하고 이전 입력/생성 키를 해제합니다. 이후 새 finalize와 create는 다시 사용자 동작을 요구합니다. 서버 임시 파일 삭제를 약속하지 않습니다.",
+      "source_ids": [
+        "input"
+      ],
+      "input": "선택된 로컬 파일과 명시적 재업로드 클릭",
+      "output": "새 업로드 영수증과 새 생성 키",
+      "reason": "서버 상태와 인증/입력 복구를 구분합니다.",
+      "question": "네트워크 오류도 새 생성 키로 바꾸나요?",
+      "answer": "아니요. 일반적인 응답 손실 복구는 기존 키를 유지합니다. 새 입력을 업로드한 경우만 새 키입니다.",
+      "next": [
+        "status"
+      ]
+    },
+    {
+      "id": "status",
+      "title": "5. 상태 알림과 사용자 다음 행동",
+      "explanation": "서버 상태 텍스트는 polite live region입니다. 가짜 진행률이나 ETA를 만들지 않고 현재 상태/복구 행동을 키보드로 접근할 수 있게 둡니다.",
+      "source_ids": [
+        "status"
+      ],
+      "input": "서버 상태 또는 오류",
+      "output": "알림 텍스트와 제한된 다음 행동",
+      "reason": "서버 상태와 인증/입력 복구를 구분합니다.",
+      "question": "이 검증은 실제 보조공학 사용자 테스트인가요?",
+      "answer": "아니요. DOM semantic/키보드/반응형 브라우저 검증이며 실제 screen reader와 native 기기는 별도입니다.",
+      "next": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "neutral",
+      "title": "6. 원인을 단정하지 않는 실패 안내",
+      "explanation": "실패 응답만으로 파일 손상을 단정하지 않습니다. 서버 허용 재시도와 명시적 다른 파일 선택만 보여 주며 파일 선택은 기기 상태만 바꾸고 서버 업로드/생성을 시작하지 않습니다.",
+      "source_ids": [
+        "neutral"
+      ],
+      "input": "서버 실패 상태와 허용 동작",
+      "output": "중립적 안내와 로컬 선택 복구",
+      "reason": "서버 상태와 인증/입력 복구를 구분합니다.",
+      "question": "다른 영상 선택이 자동 서버 재시도인가요?",
+      "answer": "아니요. 사용자가 별도 업로드/확정/생성을 실행해야 합니다. 기존 서버 실패는 그대로 보존합니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "scope",
+      "to": "identity",
+      "kind": "reading_order",
+      "source_ids": [
+        "scope",
+        "identity"
+      ],
+      "explanation": "읽기 순서이며 직접 호출 그래프가 아닙니다."
+    },
+    {
+      "from": "identity",
+      "to": "reauth",
+      "kind": "reading_order",
+      "source_ids": [
+        "identity",
+        "reauth"
+      ],
+      "explanation": "읽기 순서이며 직접 호출 그래프가 아닙니다."
+    },
+    {
+      "from": "reauth",
+      "to": "input",
+      "kind": "reading_order",
+      "source_ids": [
+        "reauth",
+        "input"
+      ],
+      "explanation": "읽기 순서이며 직접 호출 그래프가 아닙니다."
+    },
+    {
+      "from": "input",
+      "to": "status",
+      "kind": "reading_order",
+      "source_ids": [
+        "input",
+        "status"
+      ],
+      "explanation": "읽기 순서이며 직접 호출 그래프가 아닙니다."
+    },
+    {
+      "from": "status",
+      "to": "neutral",
+      "kind": "reading_order",
+      "source_ids": [
+        "status",
+        "neutral"
+      ],
+      "explanation": "읽기 순서이며 직접 호출 그래프가 아닙니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-216",
+    "walkthrough_id": "S15P31E109-216",
+    "snapshot_digest": "b7280ef03076c4db7c09e9b51652f525d51503bfacaa8fd31edce51ac87d5ce7"
+  },
+  "limitations": [
+    "Task208 MR106의 미병합 소스에 의존한 별도 Task216입니다. merge/deploy 아님.",
+    "410/401 회귀는 명시적 intercepted HTTP입니다. 실제 자동 미디어 통합은 별도 증거로 기록합니다.",
+    "실제 screen reader/보조공학 사용자·native 실기기 검증은 미실행입니다.",
+    "서버 인증/한도/expiry/owner 정책·API 경로는 변경하지 않습니다."
+  ]
+}

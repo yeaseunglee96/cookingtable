@@ -1,0 +1,395 @@
+{
+  "format": "robotable.local-service-recovery.v1",
+  "created_at": "2026-10-26T23:51:38.576515+00:00",
+  "service_source": "7a7bc71bec43fa878410007411d852414da25734",
+  "scope": "Dedicated local service DB only; not label/research DB. No worker-private receipts,auth logs,credentials,PG datadir or model data.",
+  "tables": {
+    "public.flyway_schema_history": {
+      "rows": 6,
+      "copy_sha256": "d64f36baee81678725613cab681dc91c2de08c12e6630aaff9029d22227041ce",
+      "file": "database/public.flyway_schema_history.copy.gz"
+    },
+    "robotable_service.artifact": {
+      "rows": 18,
+      "copy_sha256": "0a8fe791fb44561d7b754d47090f9dbcfe573ba4de898c158f4854959557bfe9",
+      "file": "database/robotable_service.artifact.copy.gz"
+    },
+    "robotable_service.attempt": {
+      "rows": 33,
+      "copy_sha256": "e67caab4a78bd1a94bd33dfe653ed45c37adb1236a42872eb4d6c490bf65ec0d",
+      "file": "database/robotable_service.attempt.copy.gz"
+    },
+    "robotable_service.draft_authorization": {
+      "rows": 3,
+      "copy_sha256": "a6b95cc5fb286bac6850deee1e006a1911236d505ff1c95aff9a0258a3b8feec",
+      "file": "database/robotable_service.draft_authorization.copy.gz"
+    },
+    "robotable_service.draft_authorization_revocation": {
+      "rows": 2,
+      "copy_sha256": "c8ed151ea63a68c2879d43f4639491292f069e2e9e507c90dd15e63def28bac8",
+      "file": "database/robotable_service.draft_authorization_revocation.copy.gz"
+    },
+    "robotable_service.draft_publication": {
+      "rows": 1,
+      "copy_sha256": "efa634acf1deb8f48ae484862931ffc39f847302248d1e97c43070f65dfa1ba7",
+      "file": "database/robotable_service.draft_publication.copy.gz"
+    },
+    "robotable_service.draft_publication_head": {
+      "rows": 1,
+      "copy_sha256": "5e08beeea5bf4ac46a2c48e721c6f16743f33d4715ca2053f47cf8c844107cb8",
+      "file": "database/robotable_service.draft_publication_head.copy.gz"
+    },
+    "robotable_service.media_input": {
+      "rows": 29,
+      "copy_sha256": "9312cd60e99b9ddd617396dc881157ef6cf58a88cbd6091ad63662b411af2c72",
+      "file": "database/robotable_service.media_input.copy.gz"
+    },
+    "robotable_service.operation": {
+      "rows": 18,
+      "copy_sha256": "f3c90034cc1084a285d145148fc9fafee684066b2c07322c2035b67b8fa0e867",
+      "file": "database/robotable_service.operation.copy.gz"
+    },
+    "robotable_service.progress_observation": {
+      "rows": 88,
+      "copy_sha256": "e16b9088e42e73865a346bf7a3e647fdc5ae01e9b4417029ff36e37a87f2a0fa",
+      "file": "database/robotable_service.progress_observation.copy.gz"
+    },
+    "robotable_service.request": {
+      "rows": 42,
+      "copy_sha256": "7f38c40f310510c94a65e73304cb2c1ec5f1d6d36536328431bc53d00d5e8f3d",
+      "file": "database/robotable_service.request.copy.gz"
+    },
+    "robotable_service.research_campaign": {
+      "rows": 1,
+      "copy_sha256": "f0d33a84188e39b40bc9cbd03d4d4019a3aaf5fc7a46873ff64c6a0d8200ff84",
+      "file": "database/robotable_service.research_campaign.copy.gz"
+    },
+    "robotable_service.research_comparison_group": {
+      "rows": 13,
+      "copy_sha256": "db02489b260b276f4be046df92deabce54d1ac9c41f4e176bc71b0008c46b938",
+      "file": "database/robotable_service.research_comparison_group.copy.gz"
+    },
+    "robotable_service.research_draft": {
+      "rows": 4,
+      "copy_sha256": "5ebb312ec9b39ebb595d581dec9e17c16349cc6a3d9497a3327af6d3c84ab7d9",
+      "file": "database/robotable_service.research_draft.copy.gz"
+    },
+    "robotable_service.research_evidence": {
+      "rows": 416,
+      "copy_sha256": "f0ba63cf0d0582231c64a4fa8d331190a33144f854807a981dd92c5a9a0c1c6c",
+      "file": "database/robotable_service.research_evidence.copy.gz"
+    },
+    "robotable_service.research_feedback": {
+      "rows": 0,
+      "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "file": "database/robotable_service.research_feedback.copy.gz"
+    },
+    "robotable_service.research_hypothesis": {
+      "rows": 10,
+      "copy_sha256": "c710c82af934bceb897deea3235a8c9925a5ac6753527d402c174053fec555dd",
+      "file": "database/robotable_service.research_hypothesis.copy.gz"
+    },
+    "robotable_service.research_method": {
+      "rows": 20,
+      "copy_sha256": "5bc5da63eb6c9f8ffd9f56d51e82119696aee6b72b489e48f1489629194fce5a",
+      "file": "database/robotable_service.research_method.copy.gz"
+    },
+    "robotable_service.research_metric": {
+      "rows": 178,
+      "copy_sha256": "8327730fbeed371bd0546988b0a7386d6350d9fe61241bfacd9bef4914de1abd",
+      "file": "database/robotable_service.research_metric.copy.gz"
+    },
+    "robotable_service.research_metric_comparison": {
+      "rows": 6,
+      "copy_sha256": "0226b2698e7bd4f1ba2c7b36e158635de57bab2aa0acc977ef089311fbd34d11",
+      "file": "database/robotable_service.research_metric_comparison.copy.gz"
+    },
+    "robotable_service.research_observation": {
+      "rows": 12,
+      "copy_sha256": "1af2612ac72bd7ef089b36ae59acad92423a2888997da0075c0ecf62c06e3c30",
+      "file": "database/robotable_service.research_observation.copy.gz"
+    },
+    "robotable_service.research_run": {
+      "rows": 24,
+      "copy_sha256": "71d09ebb614e7928ae745120783ffe9ea29ff73221ec7e61cdc439314d03893d",
+      "file": "database/robotable_service.research_run.copy.gz"
+    },
+    "robotable_service.research_status_event": {
+      "rows": 149,
+      "copy_sha256": "2556616b3e341983d7f47789286801d03ca808d7312cfe91190cf1da15d2aa66",
+      "file": "database/robotable_service.research_status_event.copy.gz"
+    },
+    "robotable_service.research_usage": {
+      "rows": 149,
+      "copy_sha256": "1b821a6949150b65d6b1ac4f99bce7e35e99183f6940ffd9e1a4df0ca7051ddc",
+      "file": "database/robotable_service.research_usage.copy.gz"
+    },
+    "robotable_service.research_version": {
+      "rows": 0,
+      "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "file": "database/robotable_service.research_version.copy.gz"
+    },
+    "robotable_service.worker_presence": {
+      "rows": 2,
+      "copy_sha256": "5fa0ab85e691ab0e53125a85cf52353d7b1b1e83359f6e80650a9ae207b3ccc7",
+      "file": "database/robotable_service.worker_presence.copy.gz"
+    }
+  },
+  "files": {
+    "artifacts/inputs/005270fc-6211-407b-84a9-42f2147548a5.mp4": {
+      "bytes": 863172,
+      "sha256": "90ad35cb494251505a459e298817b9181123d9937959106043996b38c2171951"
+    },
+    "artifacts/inputs/033b24f1-acf0-4424-a88b-a8c8e3b6f562.mp4": {
+      "bytes": 65536,
+      "sha256": "b2cbf193bf2ebc0d78fdec30196dbcb25b17ea44bedfff0bba882406b3bab9f6"
+    },
+    "artifacts/inputs/0503d73e-c9e2-4ae3-8ba3-2476ea29ef46.mp4": {
+      "bytes": 12156716,
+      "sha256": "cc0b550e9a9dac56038754110a063da2a3d4fa1a4b18e28389ed979f4e4feb8d"
+    },
+    "artifacts/inputs/070864b5-5a02-43ca-9b94-97bdeb64fb50.mp4": {
+      "bytes": 863172,
+      "sha256": "90ad35cb494251505a459e298817b9181123d9937959106043996b38c2171951"
+    },
+    "artifacts/inputs/0b790439-dbea-4b25-9421-83188510d429.mp4": {
+      "bytes": 65536,
+      "sha256": "b2cbf193bf2ebc0d78fdec30196dbcb25b17ea44bedfff0bba882406b3bab9f6"
+    },
+    "artifacts/inputs/12315063-021a-4165-94c7-4e26a09b4e18.mp4": {
+      "bytes": 413336,
+      "sha256": "c633f19d673f232fdc29ed306e361e2467271bcac7aeb82af4b68f6db1de16e9"
+    },
+    "artifacts/inputs/1395cce3-2626-484b-a5d1-a9150f77589c.mp4": {
+      "bytes": 863172,
+      "sha256": "3e799de258e038022f9f65492eb6e74f6351aaa72fa8f0f081ba29908a46643e"
+    },
+    "artifacts/inputs/167b4094-0787-4ca3-bb72-102cf093111f.mp4": {
+      "bytes": 65536,
+      "sha256": "b2cbf193bf2ebc0d78fdec30196dbcb25b17ea44bedfff0bba882406b3bab9f6"
+    },
+    "artifacts/inputs/279e1da9-41d4-4159-ace4-3ca2a610799c.mp4": {
+      "bytes": 863172,
+      "sha256": "90ad35cb494251505a459e298817b9181123d9937959106043996b38c2171951"
+    },
+    "artifacts/inputs/32fa7880-692b-408d-ad9f-6ae8a65355b0.mp4": {
+      "bytes": 863172,
+      "sha256": "90ad35cb494251505a459e298817b9181123d9937959106043996b38c2171951"
+    },
+    "artifacts/inputs/3c82b202-9907-4c79-a63e-56714c13e604.mp4": {
+      "bytes": 863172,
+      "sha256": "3e799de258e038022f9f65492eb6e74f6351aaa72fa8f0f081ba29908a46643e"
+    },
+    "artifacts/inputs/4825eacc-785b-40cf-a65e-358525fe1cb1.mp4": {
+      "bytes": 863172,
+      "sha256": "90ad35cb494251505a459e298817b9181123d9937959106043996b38c2171951"
+    },
+    "artifacts/inputs/7312dfd7-b8a7-4af6-902c-393365646c09.mp4": {
+      "bytes": 863172,
+      "sha256": "90ad35cb494251505a459e298817b9181123d9937959106043996b38c2171951"
+    },
+    "artifacts/inputs/76cfe3a3-521e-418c-9aee-43d994a9e8c6.mp4": {
+      "bytes": 413336,
+      "sha256": "c633f19d673f232fdc29ed306e361e2467271bcac7aeb82af4b68f6db1de16e9"
+    },
+    "artifacts/inputs/78d44321-1cce-40fa-97d6-878ec2e1b32b.mp4": {
+      "bytes": 863172,
+      "sha256": "3e799de258e038022f9f65492eb6e74f6351aaa72fa8f0f081ba29908a46643e"
+    },
+    "artifacts/inputs/7e3963b1-b5e1-43c1-ad8d-5bcd1fbec61f.mp4": {
+      "bytes": 863172,
+      "sha256": "90ad35cb494251505a459e298817b9181123d9937959106043996b38c2171951"
+    },
+    "artifacts/inputs/83146085-ad83-406d-b0c2-2017069e97d9.mp4": {
+      "bytes": 863172,
+      "sha256": "90ad35cb494251505a459e298817b9181123d9937959106043996b38c2171951"
+    },
+    "artifacts/inputs/8bacd27d-d72c-4fb6-98bd-ebd2c2218aeb.mp4": {
+      "bytes": 863172,
+      "sha256": "90ad35cb494251505a459e298817b9181123d9937959106043996b38c2171951"
+    },
+    "artifacts/inputs/8ce4a280-40c7-400e-b3fa-6cfe1731deb8.mp4": {
+      "bytes": 65536,
+      "sha256": "b2cbf193bf2ebc0d78fdec30196dbcb25b17ea44bedfff0bba882406b3bab9f6"
+    },
+    "artifacts/inputs/981584a3-c136-4433-b096-fb3c96f0e7c9.mp4": {
+      "bytes": 863172,
+      "sha256": "3e799de258e038022f9f65492eb6e74f6351aaa72fa8f0f081ba29908a46643e"
+    },
+    "artifacts/inputs/983020b9-9fc5-4c68-90fb-d8c1f93d8435.mp4": {
+      "bytes": 413336,
+      "sha256": "c633f19d673f232fdc29ed306e361e2467271bcac7aeb82af4b68f6db1de16e9"
+    },
+    "artifacts/inputs/9ce255b6-1116-43fd-9dbb-c3342014f1c9.mp4": {
+      "bytes": 863172,
+      "sha256": "90ad35cb494251505a459e298817b9181123d9937959106043996b38c2171951"
+    },
+    "artifacts/inputs/9f771167-8bfb-4d91-8aa4-f8e953f7a41b.mp4": {
+      "bytes": 413336,
+      "sha256": "c633f19d673f232fdc29ed306e361e2467271bcac7aeb82af4b68f6db1de16e9"
+    },
+    "artifacts/inputs/b5954bfe-9436-4808-b48b-4d2b20ac7d00.mp4": {
+      "bytes": 413336,
+      "sha256": "c633f19d673f232fdc29ed306e361e2467271bcac7aeb82af4b68f6db1de16e9"
+    },
+    "artifacts/inputs/b90ee120-f6fd-4a2e-bcec-5a8029bc161e.mp4": {
+      "bytes": 413336,
+      "sha256": "c633f19d673f232fdc29ed306e361e2467271bcac7aeb82af4b68f6db1de16e9"
+    },
+    "artifacts/inputs/bb3adf1b-75af-4009-91c4-42eeaa718f02.mp4": {
+      "bytes": 863172,
+      "sha256": "3e799de258e038022f9f65492eb6e74f6351aaa72fa8f0f081ba29908a46643e"
+    },
+    "artifacts/inputs/dd22549f-91d8-4fc1-a42e-5bbbed9e01f8.mp4": {
+      "bytes": 863172,
+      "sha256": "90ad35cb494251505a459e298817b9181123d9937959106043996b38c2171951"
+    },
+    "artifacts/inputs/e482b449-2bd7-4dd6-ab44-2abdad22f0af.mp4": {
+      "bytes": 413336,
+      "sha256": "c633f19d673f232fdc29ed306e361e2467271bcac7aeb82af4b68f6db1de16e9"
+    },
+    "artifacts/inputs/f9b33794-654a-4e68-a98d-3180d9fa911d.mp4": {
+      "bytes": 65536,
+      "sha256": "b2cbf193bf2ebc0d78fdec30196dbcb25b17ea44bedfff0bba882406b3bab9f6"
+    },
+    "artifacts/published/14cb4f9a-7977-4ae8-baf3-abd25f25b579": {
+      "bytes": 905,
+      "sha256": "494776057369fc2d6f900cddeb634e8ad3dae6df578011e3a18addbbd55cfa16"
+    },
+    "artifacts/published/1c1fae07-6a57-44fc-b732-9af1bc4ebe12": {
+      "bytes": 905,
+      "sha256": "d900dcfaf4055cb8dedf2a8c51c4b18fad812045bc36fc1d910953dd00aeb5c5"
+    },
+    "artifacts/published/3557ec36-145a-4c7b-93e6-b3ee57f86e8b": {
+      "bytes": 49,
+      "sha256": "6010617c472bbc78f4cfa51af512fdfb85e59a3468a92ac48e96387314d93207"
+    },
+    "artifacts/published/3c227dbc-c8bd-4e75-9297-96aa25fc0e2b": {
+      "bytes": 49,
+      "sha256": "6010617c472bbc78f4cfa51af512fdfb85e59a3468a92ac48e96387314d93207"
+    },
+    "artifacts/published/4133570f-4b12-4a2e-b5ec-e2db5710080c": {
+      "bytes": 904,
+      "sha256": "3e7f6a6ed255a35ff7a02aa0bbd93bff86136f08e7ea0745e1d085507be54852"
+    },
+    "artifacts/published/446d5da5-1e9f-4403-abeb-62461123e34b": {
+      "bytes": 903,
+      "sha256": "2f5720081c92fc706cd82d9fc03d3a5adf127e8c049e8ff44b93ef00b045297f"
+    },
+    "artifacts/published/4595fd2e-5dd5-4ac2-aed3-0e5f8853c5ad": {
+      "bytes": 905,
+      "sha256": "6c9e04d32edd976c75f0a1a780f78b039f028d5f348acbdb584ceda2d498f3e2"
+    },
+    "artifacts/published/4cbb0fa7-c210-4747-b16d-b90000d98e9c": {
+      "bytes": 905,
+      "sha256": "c7705e0497eb2959bcce42fc68659f8831d1db7c5fd287bbd7047a674b78ff68"
+    },
+    "artifacts/published/6a8dd758-1be3-4bca-bdc7-ff11522c70cd": {
+      "bytes": 905,
+      "sha256": "961010f8ac2597d59d9008edf4dd49d45aec0257a5df87a2e2e9955bc961487d"
+    },
+    "artifacts/published/808d9da1-51e6-4c47-8a12-d9bfb942a3e0": {
+      "bytes": 914,
+      "sha256": "96e703f0e54a8c6d7b421d79834ee8e7ecf943bd43b70b1fcf22e28c4efb1fa0"
+    },
+    "artifacts/published/92fd67cb-cb63-46b5-a389-19daef6f325c": {
+      "bytes": 905,
+      "sha256": "6ef47e9de4f6fec10301b6758194de4ecf4fca21c726eb0d36458e5379b372d9"
+    },
+    "artifacts/published/9dc1a9e5-9040-450c-b3a3-12cf223ea825": {
+      "bytes": 905,
+      "sha256": "4cd550101ae3863df60888d5b1a0b8726f838bf26b3c8242caf676b7414a7ec7"
+    },
+    "artifacts/published/a90d7f02-0c97-4494-9d5f-490b873d11a0": {
+      "bytes": 904,
+      "sha256": "530c810d8dcc9a43f001ce74a44a29438203fa129d31124258e5ea73713a99e3"
+    },
+    "artifacts/published/ad5053a7-faf2-401d-9026-cf8990005755": {
+      "bytes": 905,
+      "sha256": "3a929af5371df517b2f7ccceb7ca36d6b142f4cbe7863e1fcc880d400b1f97a7"
+    },
+    "artifacts/published/b4ea41c6-021c-479f-af35-fd8966995e12": {
+      "bytes": 907,
+      "sha256": "542615f29f5bb6c948789fdadf101589285520e98247c743d8fe7361a63cfff3"
+    },
+    "artifacts/published/b78286fd-8911-4e0f-a352-02c820d5e735": {
+      "bytes": 904,
+      "sha256": "c8b6ce40034f93e9d916999c24c1a7210bd0188ad75a9de9817ce0f36db2601a"
+    },
+    "artifacts/published/c7b81453-b175-4bd9-a27f-4c4973ee8969": {
+      "bytes": 65,
+      "sha256": "c406172b90aca714d6a3242644432df34162d26c3f9aaa35b330cd5b5093f4c8"
+    },
+    "artifacts/published/e6fd0064-4e64-4fab-895b-6bbc2ea0676e": {
+      "bytes": 906,
+      "sha256": "2e693d2a3a5b780d49c12dda83e5fbf71387466b14a47f1c4e2c6ffac92bc047"
+    }
+  },
+  "sequences": {
+    "robotable_service.progress_observation_id_seq": {
+      "last_value": 88,
+      "is_called": true
+    },
+    "robotable_service.research_status_event_id_seq": {
+      "last_value": 162,
+      "is_called": true
+    }
+  },
+  "migrations": [
+    {
+      "file": "migrations/V1__request_lifecycle.sql",
+      "sha256": "cdf43643a6710ea132cf4885dc4c6fbe114d8f96dd23c7136f29d8ed528099af"
+    },
+    {
+      "file": "migrations/V2__local_media_inputs_and_runtime.sql",
+      "sha256": "b79c8b8cb0324c845e9bb6c647503220fb0b54b32e6a5430bdf178215fc4a8c5"
+    },
+    {
+      "file": "migrations/V3__research_registry.sql",
+      "sha256": "e86c5d5f72a0c341c25bd82b9485354d9d74c6f9df76e608f22abf1b757a1a5a"
+    },
+    {
+      "file": "migrations/V4__owner_contextual_draft_publication.sql",
+      "sha256": "a710796cb4a6ec4d7a7c7d81dde69f0b218773895d0f6ed7b41840ce2c64178c"
+    },
+    {
+      "file": "migrations/V5__draft_authorization_revocation_audit.sql",
+      "sha256": "38b3b3f93a08d4478b43557ee94e638a4aaa34b45dfe4dea6dd0ddb1eb82db03"
+    },
+    {
+      "file": "migrations/V6__saved_quality_metric_comparisons.sql",
+      "sha256": "143df3ce55676025522ab7bbe33be3a160a7cdbb4e0d34358e9023d3dbe4350e"
+    }
+  ],
+  "source_database": "task209_fixture",
+  "postgres_version": "16.13",
+  "source_pg_started_at": "2026-10-26T13:02:13.240508+00:00",
+  "copy_order": [
+    "public.flyway_schema_history",
+    "robotable_service.media_input",
+    "robotable_service.research_campaign",
+    "robotable_service.research_method",
+    "robotable_service.worker_presence",
+    "robotable_service.request",
+    "robotable_service.research_comparison_group",
+    "robotable_service.research_draft",
+    "robotable_service.research_feedback",
+    "robotable_service.research_observation",
+    "robotable_service.attempt",
+    "robotable_service.draft_authorization",
+    "robotable_service.draft_authorization_revocation",
+    "robotable_service.operation",
+    "robotable_service.research_hypothesis",
+    "robotable_service.research_run",
+    "robotable_service.artifact",
+    "robotable_service.draft_publication",
+    "robotable_service.progress_observation",
+    "robotable_service.research_evidence",
+    "robotable_service.research_metric",
+    "robotable_service.research_metric_comparison",
+    "robotable_service.research_status_event",
+    "robotable_service.research_usage",
+    "robotable_service.research_version",
+    "robotable_service.draft_publication_head"
+  ]
+}

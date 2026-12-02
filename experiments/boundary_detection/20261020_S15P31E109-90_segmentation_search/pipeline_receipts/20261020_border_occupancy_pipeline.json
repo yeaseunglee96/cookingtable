@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "created_utc": "2026-10-20T08:36:42.159316+00:00",
+  "source_sha256": "a44358fb521d6f9534b8b03f06b5c110ed506c46c4fc1360ce0722b773148903",
+  "execution_code_commit": "3d1572106a6c233deeb8dde8b1048856f015ccd3",
+  "cache_id": "20261020_border_occupancy_4fps_v1",
+  "steps": [
+    {
+      "role": "producer",
+      "script": "border_occupancy_features.py",
+      "source_sha256": "d1c222ca590dca9a409061e004c1f9c92ecf1babacf4b6fa4c22514fc08cd7b1",
+      "pid": 3280,
+      "create_time": 1792485402.18996,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\border_occupancy_features.py",
+        "--cache-id",
+        "20261020_border_occupancy_4fps_v1"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 2418.3021790000057,
+      "stdout_sha256": "47d732e0a5b63b64828162ccf551d710f3eeffa4c2223cbe6d4209b70cec5157",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "role": "audit",
+      "script": "verify_border_occupancy_features.py",
+      "source_sha256": "c9785faf19009cd3925e5afd1cf345a468f76661292def17de0f2774a230e4c3",
+      "pid": 2908,
+      "create_time": 1792487820.4974637,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_border_occupancy_features.py",
+        "--cache-id",
+        "20261020_border_occupancy_4fps_v1"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 2414.7693959000026,
+      "stdout_sha256": "918e82575b6259cba5ff7b5ad46d36b579bd23f4c6827dfe1a847c628b9ec599",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "paid_calls": 0,
+  "new_model_forwards": 0,
+  "detector_benchmark_complete": false,
+  "elapsed_seconds": 4833.105761400002,
+  "producer_validation_sha256": "b6fd90af385f9d5acd0b137ee1085efd9cf5695974d59e2cdc590e4451f7ae51",
+  "independent_validation_sha256": "36423d74b3d20731e349a6fe0373f67589f4e2e56525c407de5fa3e26f0b1d6e",
+  "producer_decoded_frames": 35524,
+  "audit_decoded_frames": 35524,
+  "independent_geometry_frames": 96
+}

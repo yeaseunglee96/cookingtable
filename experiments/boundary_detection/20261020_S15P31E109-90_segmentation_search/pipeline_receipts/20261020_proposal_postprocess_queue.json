@@ -1,0 +1,61 @@
+{
+  "status": "queued_on_verified_producer_processes",
+  "created_utc": "2026-10-19T21:54:18.697847+00:00",
+  "jobs": [
+    {
+      "run": "20261020_wave33_relative_context32",
+      "supervisor_session_id": 27286,
+      "producer_pid": 32772,
+      "producer_create_time": 1792445787.2243657,
+      "initial_status": "waiting_on_verified_producer",
+      "supervisor_source_sha256": "c4c53b0a3e9fce14d6bdc1545ea3a1fd2b1e19834b24248a616896e9e5221d3d",
+      "postprocess_source_hashes": {
+        "verify_proposal_context.py": "8178e4a61a5bbdafa65533277227c0220a77296098364f3e8f32babecf60137b",
+        "verify_global_context_controls.py": "4d06d773b314a92db6b231bcf1a2edc6e0054288fa26b432efe1ba5dd77bcaad",
+        "verify_interval_matching.py": "3c26d71ead35274bb0eae8ec9a8770c9e984ed3dba3464dfcb5007079ae6d7d4",
+        "analyze_run.py": "478ab7db37bac721b5bec261898beb42a0a439a31e57dd03af3947197f1fdfd0",
+        "make_viewer.py": "1be6d18b7d22297e518e8ca386eca29e7322ec3ad0a3b32f0e365579410ac6f8",
+        "verify_viewer.cjs": "97ec6240c914c1bc9ef0919664a211f578773a8adeb265c1c5240d166215a398",
+        "compare_runs.py": "ff3dbb9bfb431298caab0aea38d29236b768bc2851208c5931389b03b9f262e2",
+        "extract_unmatched_predictions.py": "6d7a8c64c8086e80a7a911895fb5f6166fb0c00985d02e2c1e2e326d61c0da83",
+        "search.py": "bd0f63510a7fb0adc0401e8c7e815d1a85e76e41dede28ee4167714b2b4a4eab"
+      }
+    },
+    {
+      "run": "20261020_wave34_motion_proposals32",
+      "supervisor_session_id": 52167,
+      "producer_pid": 25456,
+      "producer_create_time": 1792446491.370847,
+      "initial_status": "waiting_on_verified_producer",
+      "supervisor_source_sha256": "c4c53b0a3e9fce14d6bdc1545ea3a1fd2b1e19834b24248a616896e9e5221d3d",
+      "postprocess_source_hashes": {
+        "verify_proposal_context.py": "8178e4a61a5bbdafa65533277227c0220a77296098364f3e8f32babecf60137b",
+        "verify_global_context_controls.py": "4d06d773b314a92db6b231bcf1a2edc6e0054288fa26b432efe1ba5dd77bcaad",
+        "verify_interval_matching.py": "3c26d71ead35274bb0eae8ec9a8770c9e984ed3dba3464dfcb5007079ae6d7d4",
+        "analyze_run.py": "478ab7db37bac721b5bec261898beb42a0a439a31e57dd03af3947197f1fdfd0",
+        "make_viewer.py": "1be6d18b7d22297e518e8ca386eca29e7322ec3ad0a3b32f0e365579410ac6f8",
+        "verify_viewer.cjs": "97ec6240c914c1bc9ef0919664a211f578773a8adeb265c1c5240d166215a398",
+        "compare_runs.py": "ff3dbb9bfb431298caab0aea38d29236b768bc2851208c5931389b03b9f262e2",
+        "extract_unmatched_predictions.py": "6d7a8c64c8086e80a7a911895fb5f6166fb0c00985d02e2c1e2e326d61c0da83",
+        "search.py": "bd0f63510a7fb0adc0401e8c7e815d1a85e76e41dede28ee4167714b2b4a4eab"
+      }
+    }
+  ],
+  "automatic_steps": [
+    "full membership/bank/reference checks",
+    "all55296 W32 control arrays",
+    "main and conditional interval matching",
+    "independent main boundary matching and GT frame sheets",
+    "timeline controls",
+    "same-video comparison",
+    "unmatched-prediction frame sheets"
+  ],
+  "remaining_manual_steps": [
+    "original-frame agent inspection",
+    "conditional restriction interpretation/export as needed",
+    "summary update and result Git push"
+  ],
+  "scope": "Queue receipt,not proof of current liveness,numerical completion or semantic review. Supervisors observe specific PID creation times and process termination. No automatic numerical reruns or Git writes.",
+  "model_calls": 0,
+  "paid_calls": 0
+}

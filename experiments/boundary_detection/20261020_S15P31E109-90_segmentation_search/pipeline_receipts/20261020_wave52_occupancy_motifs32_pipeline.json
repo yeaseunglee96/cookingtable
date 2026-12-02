@@ -1,0 +1,131 @@
+{
+  "status": "numerical_checks_complete_analysis_and_original_frame_review_pending",
+  "run_id": "20261020_wave52_occupancy_motifs32",
+  "started_utc": "2026-10-20T11:13:20.573034+00:00",
+  "execution_code_commit": "1debcc2c60253bb3600cefa3801e0d35f9e436a8",
+  "controller_pid": 27924,
+  "controller_create_time": 1792494798.6654904,
+  "controller_command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "run_occupancy_motif_pipeline.py",
+    "--run-id",
+    "20261020_wave52_occupancy_motifs32"
+  ],
+  "source_hashes": {
+    "run_occupancy_motif_pipeline.py": "a5f5b6a0562293e280816df174abd0bf064d86d8b70354e20c7924ad1b6c8603",
+    "occupancy_motif_search.py": "036606a7abaa8c15733896026ba01130c03fb4238af97c7950800dd75e0296c7",
+    "occupancy_motif_model.py": "48094f51b742aa399598b14a177d81773a6a5d218bc05b116c2b349a4917497b",
+    "occupancy_motif_scores.py": "33e386f44974e49b34b1315c53df179f6df5663a196a5e426724d0ba796013db",
+    "occupancy_motifs.py": "a7297a277dc43ab1ee75bef4422aa4cec279c040ba6ad0726ff6ba8ed7def16a",
+    "config_occupancy_motif.json": "3d94f517316dca91e0cee29163a4b7a72caaed20d31c92fcca56f518b98e9575",
+    "OCCUPANCY_MOTIF_SEARCH_PROTOCOL.md": "53dc90d2780c0e6ed324ce187a00ea22f8da964efdc3296fc0c9acd8512c3ab2",
+    "verify_occupancy_motif_predictions.py": "5e24486ce32a454f483c9e4f97b17e4a24626390007c7f1dba4fd095b1c983e0",
+    "verify_occupancy_motif_selection.py": "ec76a84ebe8932a6972b428bac78c86058845878e8842072558bcf69e1674b6f",
+    "verify_interval_matching.py": "3c26d71ead35274bb0eae8ec9a8770c9e984ed3dba3464dfcb5007079ae6d7d4",
+    "verify_calibrated_selection.py": "8f641e23833e98095e1146990515f27d025ce251a6abde3ebab8b1aa494b8da5",
+    "query_score_archive.py": "6a6c76a01195f4d6d80fd827014373d280c6044e3eb32551d9467eb138f7c76c",
+    "border_change_model.py": "59fc85e1b17a8c0abae41bc5e285a234c74708100a9d5ff3b66072ab0921beb2",
+    "event_profile_model.py": "9fcc730313ec258b46b912dff40658768ebdc9ac1f615af586df2b438148d941",
+    "relative_context.py": "777342ad6de5be9c705b6322b59a957a223f621a62a9b17b7d3d764c07b76838",
+    "proposal_context.py": "5f15679c458ee04bc8eaaffd33c898b51fa18a0c1287a2942baa4f34758f623a",
+    "search.py": "bd0f63510a7fb0adc0401e8c7e815d1a85e76e41dede28ee4167714b2b4a4eab"
+  },
+  "preflight_sha256": "33172cec8b34b16a307926fb16991cb762f6d7cafa6c47233dc909f4b68b3260",
+  "completed_steps": [
+    {
+      "name": "01_search",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\occupancy_motif_search.py",
+        "--run-id",
+        "20261020_wave52_occupancy_motifs32"
+      ],
+      "pid": 29040,
+      "create_time": 1792494800.6116047,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\occupancy_motif_search.py",
+        "--run-id",
+        "20261020_wave52_occupancy_motifs32"
+      ],
+      "exit_code": 0,
+      "seconds": 212.1207271000021,
+      "stdout_sha256": "0c337c03912041d333e1e15aa1c3a5e3b5c44b8fb8dd909adfba16fe1a6c816c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "02_predictions",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_occupancy_motif_predictions.py",
+        "20261020_wave52_occupancy_motifs32"
+      ],
+      "pid": 13268,
+      "create_time": 1792495012.7754345,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_occupancy_motif_predictions.py",
+        "20261020_wave52_occupancy_motifs32"
+      ],
+      "exit_code": 0,
+      "seconds": 33.20586509999703,
+      "stdout_sha256": "df191345e42c1cf433c3763c482a925b1f6863d4c3e4fb1832a80bdf91128a5b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "03_selection",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_occupancy_motif_selection.py",
+        "20261020_wave52_occupancy_motifs32"
+      ],
+      "pid": 22612,
+      "create_time": 1792495046.0273252,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_occupancy_motif_selection.py",
+        "20261020_wave52_occupancy_motifs32"
+      ],
+      "exit_code": 0,
+      "seconds": 0.9939517000020714,
+      "stdout_sha256": "de1e0a4de40a3ac8ea0c0ccf1843a45776e74784ff79900826b0777f6932f1dd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "04_intervals",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_interval_matching.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave52_occupancy_motifs32",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave52_occupancy_motifs32\\family_conditions"
+      ],
+      "pid": 22984,
+      "create_time": 1792495047.0760524,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_interval_matching.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave52_occupancy_motifs32",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave52_occupancy_motifs32\\family_conditions"
+      ],
+      "exit_code": 0,
+      "seconds": 1.1214552000019467,
+      "stdout_sha256": "b7dd750836021e81d815bbf0df27cb44f7c505eaa4aa869381dd8af878dec4d8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "current_step": null,
+  "paid_calls": 0,
+  "new_model_forwards": 0,
+  "scope": "Four numerical steps only. Fixed-tolerance diagnostics, density/frequency analysis, original-frame review and publication remain required.",
+  "seconds": 247.62467589999142,
+  "completed_utc": "2026-10-20T11:17:28.225771+00:00"
+}

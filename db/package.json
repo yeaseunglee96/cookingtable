@@ -1,0 +1,19 @@
+{
+  "name": "recipe-schema-v1-validation",
+  "private": true,
+  "type": "module",
+  "dependencies": {"@electric-sql/pglite": "0.5.8"},
+  "scripts": {
+    "check": "node validate.mjs",
+    "test": "node tests/run-portable.mjs",
+    "export:example": "node export_example.mjs",
+    "db:init": "node scripts/local-db.mjs init",
+    "db:up": "node scripts/local-db.mjs up",
+    "db:down": "node scripts/local-db.mjs down",
+    "db:seed": "node scripts/local-db.mjs seed",
+    "db:check": "node scripts/local-db.mjs check",
+    "db:queries": "node scripts/local-db.mjs queries",
+    "db:backup": "node scripts/local-db.mjs backup",
+    "db:import": "node scripts/import-experiment.mjs"
+  }
+}

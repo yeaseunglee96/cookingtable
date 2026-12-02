@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-308",
+  "title": "PC 웹 결과 화면 영상 높이 상한",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-308",
+  "snapshot": {
+    "head": "074363480be28a7112f7fbda01019d59226dc168",
+    "dirty": true,
+    "digest": "dbdd93fd2819cb5a6f82bd51db06e0b1d8e8ba30307a91faf72a598ad8bdee25",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "cap": {
+      "path": "apps/cooking_app/src/components/Player.tsx",
+      "sha256": "e70074ce84cdc2746500247cf4e81e58637cc483faf32e077f202e9ccdbab790",
+      "start_line": 13,
+      "end_line": 13
+    }
+  },
+  "steps": [
+    {
+      "id": "cap",
+      "title": "영상 높이 상한",
+      "source_ids": [
+        "cap"
+      ],
+      "explanation": "화면 높이를 읽어 영상 칸 높이가 그 45%를 넘지 않게 합니다. 영상 칸은 너비 100%·16:9라 넓은 PC에서는 화면보다 높아져 아래 단계 목록과 버튼이 사라졌습니다. contain이라 세로 영상도 잘리지 않고 가운데에 작게 보입니다.",
+      "input": "창 높이",
+      "output": "영상 칸 maxHeight",
+      "reason": "PC 웹에서 결과 화면이 막히는 문제",
+      "question": "휴대폰은 달라지나요?",
+      "answer": "휴대폰은 16:9 높이가 화면의 45%보다 작아 그대로입니다. cook 화면의 작은 영상(PiP)은 자기 높이 128이 더 작아 영향이 없습니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-308",
+    "walkthrough_id": "S15P31E109-308",
+    "snapshot_digest": "dbdd93fd2819cb5a6f82bd51db06e0b1d8e8ba30307a91faf72a598ad8bdee25"
+  },
+  "limitations": [
+    "사이트 반영은 진미리 님 /app 재배포 뒤",
+    "저장 버튼 문제(CSP connect-src blob:)는 별도",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

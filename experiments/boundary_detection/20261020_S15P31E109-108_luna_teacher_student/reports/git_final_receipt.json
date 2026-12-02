@@ -1,0 +1,63 @@
+{
+  "verified_utc": "2026-10-20T08:52:19.642730+00:00",
+  "status": "final_assets_pushed_and_remote_recovery_passed",
+  "branch": "work/S15P31E109-108-20261020",
+  "asset_commit": "4845dbe7475cddb6577fb500808e13957501b59c",
+  "asset_commit_url": "https://lab.ssafy.com/s15-final/S15P31E109/-/commit/4845dbe7475cddb6577fb500808e13957501b59c",
+  "asset_push_lfs_report": "55objects101MB100percent",
+  "earlier_checkpoints": [
+    "4945243b4d8278521782b3c0eadf06ee8aea158c",
+    "eddb85f16ab8c688ce480a4031b17bcf4fd71f18",
+    "9ec7840169d5be48d8af6708b78c27b2dc613f04"
+  ],
+  "frozen_final_model_selection_sha256": "4a79dadd11f81de82f9a891a33890e849419fae6a14d19c20bd5a7ab512ccbf5",
+  "portable_manifest_sha256": "0aa5e356af6afe58c9209b68fbbe4c7bd0fe7e09d8e4ddbe31fd9781c4589878",
+  "remote_recovery_receipt": "validation/remote_portable_final_v1.json",
+  "remote_verifier_sha256": "11dab3a22d85808186b9db9c5becfaff3c3ee8b5480dca6d79d96046869ea6c2",
+  "remote_inputs_verified": 346,
+  "remote_recovery_training": {
+    "source_run": "stream_aux_v6",
+    "source_step": 400,
+    "actual_final_step": 401,
+    "test_not_evaluated": true,
+    "changed_weight_tensors": 8,
+    "optimizer_steps": [
+      401
+    ],
+    "recovered_checkpoint": {
+      "path": "checkpoints/step000401_home_1792486241884513700.pt",
+      "sha256": "546839771a5a61e8d1244d59d55eb2d46a8129e586a222c4bbfc632a470df287",
+      "step": 401
+    },
+    "command": [
+      "resume_home.py",
+      "--student-root",
+      "student",
+      "--context-root",
+      ".",
+      "--from-run",
+      "stream_aux_v6",
+      "--run",
+      "remote_recovery_smoke",
+      "--max-steps",
+      "401",
+      "--until",
+      "2026-10-21T02:00:00+09:00"
+    ]
+  },
+  "today_training_stopped": true,
+  "teacher_validated": 37,
+  "teacher_used_in_latest_training": 36,
+  "controlled_teacher_variants": 9,
+  "baseline_variants": 1,
+  "continued_weight_variants": 6,
+  "latest_main_step": 400,
+  "queue_remaining_unprocessed": {
+    "ready": 8,
+    "pending": 46
+  },
+  "validated_but_not_yet_in_latest_training": 1,
+  "jira_status": "In Progress; continued research queue preserved",
+  "home_guide": "reports/HOME_RESUME.md",
+  "scope_note": "Related105/108/role artifacts copied in isolated Git worktree; other sessions working changes preserved. Home machine environment itself not executed."
+}

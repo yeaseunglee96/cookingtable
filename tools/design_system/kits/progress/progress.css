@@ -1,0 +1,160 @@
+/* progress — 진행·단계 표시 키트 (S15P31E109-832)
+   QuixStudio 무료 컴포넌트 "Progress & Steppers"의 종류 구성을 참고해 우리 토큰으로 처음부터 다시 만들었다(원본 코드·파일 미포함).
+   - 값은 CSS 변수 --v(0~1)로 준다. style="--v:.47" 처럼 인라인 스타일이면 스크립트 없이도 그려진다(CSP style-src 'unsafe-inline' 허용 범위).
+   - progress.js는 선택: data-pk-value로 값 바꾸기·숫자 따라 올라가기·aria 갱신만 한다. 인라인 스크립트 없음.
+   - 색은 --pk-* 변수. 쓰는 화면의 토큰으로 덮어쓴다(예: 대시보드 --pk-fill: var(--primary)). .pk-dark 또는 [data-theme=dark] 안에서는 어두운 값. */
+/* 변수는 묶음(.pk-scope) 하나에 한 번만 둔다. 묶음 밖의 .pk만 스스로 기본값을 갖는다(안쪽에서 다시 밝은 값으로 덮지 않게) */
+.pk-scope, .pk:not(:where(.pk-scope *)) {
+  --pk-fill: #1f57e6;          /* 채움(파랑) */
+  --pk-fill-2: #cdf25f;        /* 두 번째 채움·완료(연두) */
+  --pk-hot: #f2644e;           /* 주목(산호) */
+  --pk-track: #e2e2dc;         /* 빈 칸 */
+  --pk-ink: #1b2236;
+  --pk-muted: #646a7d;         /* #f7f7f4 위 5.2:1 */
+  --pk-surface: #ffffff;
+  --pk-h: 10px;                /* 막대 두께 */
+  --pk-r: 999px;
+  --pk-gap: 6px;
+  --pk-speed: .6s;
+  --pk-ease: cubic-bezier(.2, 0, 0, 1);
+  font-variant-numeric: tabular-nums;
+  color: var(--pk-ink);
+}
+.pk-scope.pk-dark, .pk-dark .pk:not(:where(.pk-scope *)), .pk.pk-dark,
+[data-theme="dark"] .pk-scope, [data-theme="dark"] .pk:not(:where(.pk-scope *)) {
+  --pk-fill: #7da2ff; --pk-fill-2: #cdf25f; --pk-hot: #ff8a75;
+  --pk-track: #2f3443; --pk-ink: #eef0f6; --pk-muted: #a7adbf; --pk-surface: #1b1f2a;
+}
+
+/* 공통 머리줄: 이름 · 값 */
+.pk-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; font-size: 14px; }
+.pk-head .pk-label { color: var(--pk-muted); }
+.pk-head .pk-num { font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+.pk-head .pk-num small { font-size: 13px; font-weight: 400; color: var(--pk-muted); margin-left: 2px; }
+.pk-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 12.5px; color: var(--pk-muted); }
+
+/* 1. 막대 */
+.pk-bar { position: relative; height: var(--pk-h); border-radius: var(--pk-r); background: var(--pk-track); overflow: hidden; }
+.pk-bar > i { position: absolute; inset: 0 auto 0 0; width: calc(var(--v, 0) * 100%); border-radius: inherit; background: var(--pk-fill);
+  transition: width var(--pk-speed) var(--pk-ease); }
+/* 1-1. 줄무늬(진행 중) · 1-2. 모름(얼마나 남았는지 모를 때) */
+.pk-bar.is-running > i { background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,.28) 0 8px, transparent 8px 16px); background-size: 22.6px 22.6px;
+  animation: pk-stripe 1s linear infinite; }
+.pk-bar.is-unknown > i { width: 35%; animation: pk-slide 1.4s var(--pk-ease) infinite; }
+@keyframes pk-stripe { to { background-position: 22.6px 0; } }
+@keyframes pk-slide { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+
+/* 2. 눈금 막대: 아래 0·25·50·75·100 */
+.pk-scale .pk-bar { --pk-h: 6px; }
+.pk-ticks { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; color: var(--pk-muted); }
+.pk-ticks span { position: relative; width: 0; display: flex; justify-content: center; white-space: nowrap; }
+.pk-ticks span:first-child { justify-content: flex-start; } .pk-ticks span:last-child { justify-content: flex-end; }
+
+/* 3. 쌓은 막대(정원 안의 여러 몫): 자식 i마다 style="--v:.2" */
+.pk-stack { display: flex; height: var(--pk-h); border-radius: var(--pk-r); background: var(--pk-track); overflow: hidden; gap: 2px; }
+.pk-stack > i { width: calc(var(--v, 0) * 100%); background: var(--pk-fill); transition: width var(--pk-speed) var(--pk-ease); }
+.pk-stack > i:nth-child(2) { background: var(--pk-fill-2); } .pk-stack > i:nth-child(3) { background: var(--pk-hot); }
+.pk-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-size: 13px; color: var(--pk-muted); }
+.pk-legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; background: var(--pk-fill); }
+.pk-legend span:nth-child(2)::before { background: var(--pk-fill-2); } .pk-legend span:nth-child(3)::before { background: var(--pk-hot); }
+.pk-legend span.is-empty::before { background: var(--pk-track); }
+
+/* 4. 구간 막대: 칸 수 --n, 채운 칸은 progress.js가 아니어도 --v로 계산(칸마다 style="--i:0..") */
+.pk-segs { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: var(--pk-gap); }
+.pk-segs > i { height: var(--pk-h); border-radius: var(--pk-r); background: var(--pk-track); position: relative; overflow: hidden; }
+.pk-segs > i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--pk-fill);
+  transform-origin: left; transform: scaleX(clamp(0, calc(var(--v, 0) * var(--n, 5) - var(--i, 0)), 1)); transition: transform var(--pk-speed) var(--pk-ease); }
+.pk-segs.is-done > i::after { background: var(--pk-fill-2); }
+/* 4-1. 단계 구간: 칸 아래 단계 이름 */
+.pk-segs-labels { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: var(--pk-gap); margin-top: 6px; font-size: 12.5px; color: var(--pk-muted); }
+.pk-segs-labels .is-now { color: var(--pk-ink); font-weight: 700; }
+
+/* 5. 링(원형 백분율): <svg class="pk-ring" viewBox="0 0 44 44"><circle class="pk-ring-track"/><circle class="pk-ring-fill"/></svg> */
+.pk-ringbox { position: relative; display: inline-grid; place-items: center; width: var(--pk-size, 120px); aspect-ratio: 1; }
+.pk-ring { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.pk-ring circle { cx: 22px; cy: 22px; r: 18px; fill: none; stroke-width: var(--pk-ring-w, 5px); }
+.pk-ring-track { stroke: var(--pk-track); }
+.pk-ring-fill { stroke: var(--pk-fill); stroke-linecap: round; stroke-dasharray: 100 100; stroke-dashoffset: calc(100 - var(--v, 0) * 100);
+  transition: stroke-dashoffset var(--pk-speed) var(--pk-ease); }
+.pk-ringbox .pk-center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; line-height: 1.15; }
+.pk-center b { font-size: calc(var(--pk-size, 120px) * .22); letter-spacing: -.02em; }
+.pk-center span { font-size: 12px; color: var(--pk-muted); }
+/* 5-1. 조각 링: 같은 원을 --n 조각으로 끊는다(틈 2) */
+.pk-ring.is-segmented .pk-ring-track, .pk-ring.is-segmented .pk-ring-fill { stroke-linecap: butt;
+  stroke-dasharray: calc(100 / var(--n, 8) - 2) 2; stroke-dashoffset: -1; }
+/* 채운 만큼만 보이게 원뿔 마스크(svg가 -90° 돌아 있어 90°에서 시작) */
+.pk-ring.is-segmented .pk-ring-fill { -webkit-mask: conic-gradient(from 90deg, #000 calc(var(--v, 0) * 360deg), transparent 0);
+  mask: conic-gradient(from 90deg, #000 calc(var(--v, 0) * 360deg), transparent 0); transition: none; }
+
+/* 6. 반원 계기: 0이 왼쪽, 1이 오른쪽. viewBox 0 0 44 24, path pathLength=100 */
+.pk-gauge { position: relative; width: var(--pk-size, 180px); }
+.pk-gauge svg { width: 100%; display: block; overflow: visible; }
+.pk-gauge path { fill: none; stroke-width: var(--pk-ring-w, 4.5px); stroke-linecap: round; }
+.pk-gauge .pk-g-track { stroke: var(--pk-track); }
+.pk-gauge .pk-g-fill { stroke: var(--pk-fill); stroke-dasharray: 100 100; stroke-dashoffset: calc(100 - var(--v, 0) * 100); transition: stroke-dashoffset var(--pk-speed) var(--pk-ease); }
+.pk-gauge .pk-center { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; line-height: 1.1; }
+.pk-gauge .pk-center b { display: block; font-size: calc(var(--pk-size, 180px) * .17); letter-spacing: -.02em; }
+.pk-gauge .pk-center span { font-size: 12px; color: var(--pk-muted); }
+
+/* 7. 세로 타임라인: li에 is-done / is-now (나머지는 아직) */
+.pk-timeline { list-style: none; margin: 0; padding: 0; }
+.pk-timeline li { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 2px 14px; padding-bottom: 18px; }
+.pk-timeline li:last-child { padding-bottom: 0; }
+.pk-timeline li::before { content: ""; grid-row: 1 / span 2; width: 14px; height: 14px; margin: 3px 4px 0; border-radius: 50%;
+  background: var(--pk-surface); box-shadow: inset 0 0 0 2px var(--pk-track); position: relative; z-index: 1; }
+.pk-timeline li:not(:last-child)::after { content: ""; position: absolute; left: 10px; top: 20px; bottom: 0; width: 2px; background: var(--pk-track); }
+.pk-timeline li.is-done::before { background: var(--pk-fill); box-shadow: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7.2l2 2 4-4.4' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.pk-timeline li.is-done:not(:last-child)::after { background: var(--pk-fill); }
+.pk-timeline li.is-now::before { box-shadow: inset 0 0 0 2px var(--pk-fill), 0 0 0 5px color-mix(in srgb, var(--pk-fill) 22%, transparent); }
+.pk-timeline .pk-t { font-weight: 700; font-size: 15px; }
+.pk-timeline .pk-s { grid-column: 2; font-size: 13px; color: var(--pk-muted); }
+.pk-timeline .pk-when { grid-row: 1; grid-column: 3; font-size: 13px; color: var(--pk-muted); }
+.pk-timeline li:not(.is-done):not(.is-now) .pk-t { color: var(--pk-muted); font-weight: 400; }
+
+/* 8. 가로 단계(화살표 흐름): li에 is-done / is-now */
+.pk-steps { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; counter-reset: pk; }
+.pk-steps li { counter-increment: pk; flex: 1 1 0; min-width: 0; padding: 10px 14px 10px 22px; background: var(--pk-track); color: var(--pk-muted);
+  font-size: 14px; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pk-steps li:first-child { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%); border-radius: 10px 0 0 10px; padding-left: 14px; }
+.pk-steps li:last-child { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 10px 50%); border-radius: 0 10px 10px 0; }
+.pk-steps li::before { content: counter(pk) " "; font-weight: 700; margin-right: 4px; }
+.pk-steps li.is-done { background: color-mix(in srgb, var(--pk-fill) 16%, var(--pk-surface)); color: var(--pk-ink); }
+.pk-steps li.is-now { background: var(--pk-fill); color: #fff; font-weight: 700; }
+
+/* 9. 점 단계(쪽 넘김·짧은 단계): li에 is-done / is-now, 지금 칸은 길게 */
+.pk-dots { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 8px; }
+.pk-dots li { width: 8px; height: 8px; border-radius: 4px; background: var(--pk-track); transition: width var(--pk-speed) var(--pk-ease), background var(--pk-speed); }
+.pk-dots li.is-done { background: color-mix(in srgb, var(--pk-fill) 45%, var(--pk-track)); }
+.pk-dots li.is-now { width: 28px; background: var(--pk-fill); }
+
+/* 10. 번호 원 단계: 원과 잇는 선 */
+.pk-circles { list-style: none; margin: 0; padding: 0; display: flex; counter-reset: pk; }
+.pk-circles li { counter-increment: pk; flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; font-size: 12.5px; color: var(--pk-muted); text-align: center; }
+.pk-circles li::before { content: counter(pk); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px;
+  background: var(--pk-surface); box-shadow: inset 0 0 0 2px var(--pk-track); color: var(--pk-muted); position: relative; z-index: 1; }
+.pk-circles li:not(:last-child)::after { content: ""; position: absolute; top: 14px; left: calc(50% + 15px); right: calc(-50% + 15px); height: 2px; background: var(--pk-track); }
+.pk-circles li.is-done::before { content: "✓"; background: var(--pk-fill); color: #fff; box-shadow: none; }
+.pk-circles li.is-done:not(:last-child)::after { background: var(--pk-fill); }
+.pk-circles li.is-now::before { box-shadow: inset 0 0 0 2px var(--pk-fill); color: var(--pk-fill); }
+.pk-circles li.is-now { color: var(--pk-ink); font-weight: 700; }
+
+/* 11. 숫자 카운터: <b class="pk-count" data-pk-count="1417">0</b> — progress.js가 따라 올린다 */
+.pk-count { font-variant-numeric: tabular-nums; }
+
+/* 12. 목표 막대: 막대 끝에 목표 표시(--goal 0~1) */
+.pk-goal { position: relative; }
+.pk-goal::after { content: ""; position: absolute; top: -4px; bottom: -4px; left: calc(var(--goal, 1) * 100%); width: 2px; margin-left: -1px; border-radius: 1px; background: var(--pk-hot); }
+
+/* 13. 링 목록: 작은 링 + 이름 + 값 줄 */
+.pk-ringlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pk-ringlist li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; background: var(--pk-surface); }
+.pk-ringlist .pk-ringbox { --pk-size: 34px; --pk-ring-w: 6px; }
+.pk-ringlist .pk-t { font-weight: 700; font-size: 14.5px; } .pk-ringlist .pk-s { display: block; font-size: 12.5px; color: var(--pk-muted); font-weight: 400; }
+.pk-ringlist .pk-val { font-size: 14px; font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pk *, .pk-scope * { transition: none !important; }
+  .pk-bar.is-running > i, .pk-bar.is-unknown > i { animation: none; }
+  .pk-bar.is-unknown > i { width: 100%; opacity: .35; }
+}

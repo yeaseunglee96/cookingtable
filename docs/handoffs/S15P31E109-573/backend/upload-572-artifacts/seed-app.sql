@@ -1,0 +1,18 @@
+BEGIN;
+INSERT INTO app_service.app_user(id,owner_id,nickname) VALUES ('00000000-0000-4000-8000-000000000101','synthetic-owner','합성시험');
+INSERT INTO app_service.record(id,user_id,client_id,dish,recorded_on,duration_s) VALUES ('00000000-0000-4000-8000-000000000202','00000000-0000-4000-8000-000000000101','fixture-record-2','합성요리2','2026-11-11',10);
+INSERT INTO app_service.consent_event(record_id,seq,train) VALUES ('00000000-0000-4000-8000-000000000202',1,true);
+INSERT INTO app_service.record_video(upload_id,record_id,size_bytes,sha256,finalized_at,purged_at,purge_reason) VALUES ('00000000-0000-4000-8000-000000000002','00000000-0000-4000-8000-000000000202',100,'2222222222222222222222222222222222222222222222222222222222222222',now(),NULL,NULL);
+INSERT INTO app_service.record(id,user_id,client_id,dish,recorded_on,duration_s) VALUES ('00000000-0000-4000-8000-000000000203','00000000-0000-4000-8000-000000000101','fixture-record-3','합성요리3','2026-11-11',10);
+INSERT INTO app_service.consent_event(record_id,seq,train) VALUES ('00000000-0000-4000-8000-000000000203',1,true);
+INSERT INTO app_service.record_video(upload_id,record_id,size_bytes,sha256,finalized_at,purged_at,purge_reason) VALUES ('00000000-0000-4000-8000-000000000003','00000000-0000-4000-8000-000000000203',100,'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff',now(),NULL,NULL);
+INSERT INTO app_service.record(id,user_id,client_id,dish,recorded_on,duration_s) VALUES ('00000000-0000-4000-8000-000000000204','00000000-0000-4000-8000-000000000101','fixture-record-4','합성요리4','2026-11-11',10);
+INSERT INTO app_service.consent_event(record_id,seq,train) VALUES ('00000000-0000-4000-8000-000000000204',1,false);
+INSERT INTO app_service.record_video(upload_id,record_id,size_bytes,sha256,finalized_at,purged_at,purge_reason) VALUES ('00000000-0000-4000-8000-000000000004','00000000-0000-4000-8000-000000000204',100,'4444444444444444444444444444444444444444444444444444444444444444',now(),NULL,NULL);
+INSERT INTO app_service.record(id,user_id,client_id,dish,recorded_on,duration_s) VALUES ('00000000-0000-4000-8000-000000000205','00000000-0000-4000-8000-000000000101','fixture-record-5','합성요리5','2026-11-11',10);
+INSERT INTO app_service.consent_event(record_id,seq,train) VALUES ('00000000-0000-4000-8000-000000000205',1,true);
+INSERT INTO app_service.record_video(upload_id,record_id,size_bytes,sha256,finalized_at,purged_at,purge_reason) VALUES ('00000000-0000-4000-8000-000000000005','00000000-0000-4000-8000-000000000205',100,'5555555555555555555555555555555555555555555555555555555555555555',now(),now(),'consent_off');
+INSERT INTO app_service.record(id,user_id,client_id,dish,recorded_on,duration_s) VALUES ('00000000-0000-4000-8000-000000000206','00000000-0000-4000-8000-000000000101','fixture-record-6','합성요리6','2026-11-11',10);
+INSERT INTO app_service.consent_event(record_id,seq,train) VALUES ('00000000-0000-4000-8000-000000000206',1,true);
+INSERT INTO app_service.record_video(upload_id,record_id,size_bytes,sha256,finalized_at,purged_at,purge_reason) VALUES ('00000000-0000-4000-8000-000000000006','00000000-0000-4000-8000-000000000206',100,'6666666666666666666666666666666666666666666666666666666666666666',now(),NULL,NULL);
+COMMIT;

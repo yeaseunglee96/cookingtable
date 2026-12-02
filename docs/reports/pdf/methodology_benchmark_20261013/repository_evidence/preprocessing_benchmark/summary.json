@@ -1,0 +1,2046 @@
+{
+  "environment": {
+    "date": "2026-10-11",
+    "python": "3.12.10",
+    "opencv": "4.11.0",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "opencv_threads": 2,
+    "ffmpeg_decoder_threads": 16,
+    "opencv_cuda_devices": 0,
+    "opencl_device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "opencl_vendor": "NVIDIA Corporation",
+    "opencl_version": "OpenCL 3.0 CUDA",
+    "opencl_init_and_warmup_s": 2.631565999999964,
+    "nvidia_smi": "name, driver_version, memory.total [MiB]\nNVIDIA GeForce RTX 5060 Laptop GPU, 577.05, 8151 MiB\n",
+    "ffmpeg_version": "ffmpeg version 8.1.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "protocol": {
+    "date": "2026-10-11",
+    "repeats": 3,
+    "scan_fps": 2,
+    "signal_size": [
+      320,
+      180
+    ],
+    "gray_blur": [
+      5,
+      5
+    ],
+    "hsv_bins": [
+      24,
+      16
+    ],
+    "roi_normalized": [
+      0.15,
+      0.2,
+      0.85,
+      0.9
+    ],
+    "cpu_decoder_threads": 16,
+    "opencv_image_processing_threads": 2,
+    "variants": [
+      "opencv_cpu_original",
+      "opencv_cpu_shared_hsv",
+      "opencv_opencl",
+      "ffmpeg_cpu",
+      "nvdec_cpu_resize",
+      "nvdec_gpu_resize"
+    ],
+    "run_order": "Rotate backend order per repeat; process clips serially",
+    "timing": "Wall clock; includes open/decoder startup, transfers and synchronization; excludes JSON output and report rendering",
+    "warmup": "One unscored whole-clip run per variant, plus OpenCL initialization; repeated OS file-cache runs, not cold disk measurements",
+    "gpu_path": "OpenCL UMat transforms + CPU 2D HS histograms; NVDEC and CUDA scaling via FFmpeg, no OpenCV CUDA build",
+    "correctness": "Same sample indices and signal dimensions; report numerical delta and top-K candidate overlap",
+    "caveats": [
+      "FFmpeg pipe wait includes decoder startup and CPU/GPU transfer; it is not isolated GPU kernel time",
+      "GPU NV12 scaling differs from CPU BGR scaling; fastest path is not assumed equivalent",
+      "Kernel-level OpenCL traces were not captured; path is mixed GPU/CPU, not all-GPU",
+      "Laptop power, thermals, other applications and OS caching can affect timing",
+      "No VLM calls or semantic labeling accuracy measured"
+    ]
+  },
+  "clips": [
+    {
+      "clip_id": "FC01",
+      "input_sha256": "d810f83f15388d6eea7925953917027f6ea5ced165938b9a5de59bb23fcb1f6b",
+      "duration_s": 360.0,
+      "fps": 30.0
+    },
+    {
+      "clip_id": "FC02",
+      "input_sha256": "add5e7e923a277afbd60ea4b5789f29fab15f1d7801626d33276295ca5c1cea7",
+      "duration_s": 243.0,
+      "fps": 24.0
+    },
+    {
+      "clip_id": "FC03",
+      "input_sha256": "1c266be979b685e8c88a2ece4414cc929453b418c44cb9e6d309e912330704e5",
+      "duration_s": 204.0,
+      "fps": 24.0
+    },
+    {
+      "clip_id": "FC04",
+      "input_sha256": "eb102f61c1ad81162b888b41568c8779040ab370f29f9c1c5098a3a59b067ab1",
+      "duration_s": 127.0,
+      "fps": 24.0
+    },
+    {
+      "clip_id": "FC05",
+      "input_sha256": "ba1d4824ae50f35541097e7fe38edb90fe655827e9cbce478a9b08694aff9e23",
+      "duration_s": 129.0,
+      "fps": 24.0
+    },
+    {
+      "clip_id": "FC06",
+      "input_sha256": "03c4a9ca683fe81a4134a6f30a52eacab1e8b9c3b0543f8ee93acfcf7b6db86a",
+      "duration_s": 216.0,
+      "fps": 30.0
+    },
+    {
+      "clip_id": "FC07",
+      "input_sha256": "6fe8240e95cce2eb64c03c766e691ea23abb5f50b69bf576e7066692b3e9f484",
+      "duration_s": 192.0,
+      "fps": 24.0
+    },
+    {
+      "clip_id": "FC08",
+      "input_sha256": "8e1aef58601d7cedb433149c1eb5d339b849d30bfa049f5d18e5a0d0d5baae58",
+      "duration_s": 72.9729,
+      "fps": 29.97002997002997
+    },
+    {
+      "clip_id": "FC09",
+      "input_sha256": "50fc738873484a42fc4581cedf76d88bc9370cf25f01d676c51400df177eb2d8",
+      "duration_s": 246.0,
+      "fps": 25.0
+    },
+    {
+      "clip_id": "FC10",
+      "input_sha256": "565a3540204942839890bac254a01fbe360244c86520388ef2ecfdae7a45984a",
+      "duration_s": 145.0,
+      "fps": 30.0
+    }
+  ],
+  "video_duration_s": 1934.9729,
+  "sampled_frames": 3870,
+  "aggregate": [
+    {
+      "variant": "opencv_cpu_original",
+      "median_elapsed_s": 20.111824300000023,
+      "min_elapsed_s": 19.78044710000006,
+      "max_elapsed_s": 20.70912869999995,
+      "repeats_elapsed_s": [
+        20.111824300000023,
+        20.70912869999995,
+        19.78044710000006
+      ],
+      "median_features_s": 2.4516790000018887,
+      "median_read_wait_s": 17.38192449999144,
+      "speedup_vs_original": 1.0,
+      "video_seconds_per_wall_s": 96.21071023378012,
+      "minutes_of_video_per_wall_minute": 96.21071023378012
+    },
+    {
+      "variant": "opencv_cpu_shared_hsv",
+      "median_elapsed_s": 19.694103300000165,
+      "min_elapsed_s": 19.63841619999971,
+      "max_elapsed_s": 20.41485510000018,
+      "repeats_elapsed_s": [
+        19.63841619999971,
+        20.41485510000018,
+        19.694103300000165
+      ],
+      "median_features_s": 2.311745900003757,
+      "median_read_wait_s": 17.152111900005366,
+      "speedup_vs_original": 1.021210460493515,
+      "video_seconds_per_wall_s": 98.25138370224674,
+      "minutes_of_video_per_wall_minute": 98.25138370224674
+    },
+    {
+      "variant": "opencv_opencl",
+      "median_elapsed_s": 25.520482799999797,
+      "min_elapsed_s": 24.799842099999864,
+      "max_elapsed_s": 26.601483299999927,
+      "repeats_elapsed_s": [
+        25.520482799999797,
+        26.601483299999927,
+        24.799842099999864
+      ],
+      "median_features_s": 11.49642029999984,
+      "median_read_wait_s": 13.820115700009296,
+      "speedup_vs_original": 0.7880659804758938,
+      "video_seconds_per_wall_s": 75.82038769266605,
+      "minutes_of_video_per_wall_minute": 75.82038769266605
+    },
+    {
+      "variant": "ffmpeg_cpu",
+      "median_elapsed_s": 18.170961399999896,
+      "min_elapsed_s": 18.08562870000003,
+      "max_elapsed_s": 19.241617200000178,
+      "repeats_elapsed_s": [
+        18.170961399999896,
+        19.241617200000178,
+        18.08562870000003
+      ],
+      "median_features_s": 2.5294685999979265,
+      "median_read_wait_s": 14.813156099996945,
+      "speedup_vs_original": 1.1068112389474416,
+      "video_seconds_per_wall_s": 106.48709539386347,
+      "minutes_of_video_per_wall_minute": 106.48709539386347
+    },
+    {
+      "variant": "nvdec_cpu_resize",
+      "median_elapsed_s": 14.717263100000423,
+      "min_elapsed_s": 14.148193099999958,
+      "max_elapsed_s": 15.01659589999997,
+      "repeats_elapsed_s": [
+        14.717263100000423,
+        15.01659589999997,
+        14.148193099999958
+      ],
+      "median_features_s": 1.8153959999987137,
+      "median_read_wait_s": 12.265970000004813,
+      "speedup_vs_original": 1.3665464946399881,
+      "video_seconds_per_wall_s": 131.47640881679587,
+      "minutes_of_video_per_wall_minute": 131.47640881679587
+    },
+    {
+      "variant": "nvdec_gpu_resize",
+      "median_elapsed_s": 12.965911600000254,
+      "min_elapsed_s": 12.666023399999972,
+      "max_elapsed_s": 12.998433999999747,
+      "repeats_elapsed_s": [
+        12.998433999999747,
+        12.965911600000254,
+        12.666023399999972
+      ],
+      "median_features_s": 1.0571305999993683,
+      "median_read_wait_s": 11.699112899996635,
+      "speedup_vs_original": 1.551130758904729,
+      "video_seconds_per_wall_s": 149.23539197968634,
+      "minutes_of_video_per_wall_minute": 149.23539197968634
+    }
+  ],
+  "signal_comparisons": [
+    {
+      "clip_id": "FC01",
+      "variant": "opencv_cpu_original",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999999,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 18
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 18
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999999,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 18
+        }
+      }
+    },
+    {
+      "clip_id": "FC01",
+      "variant": "opencv_cpu_shared_hsv",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999999,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 18
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 18
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999999,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 18
+        }
+      }
+    },
+    {
+      "clip_id": "FC01",
+      "variant": "opencv_opencl",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 8.073349877733966e-07,
+          "max_abs_delta": 3.608387799558521e-06,
+          "pearson": 0.9999999993891023,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 18
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 18
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999999,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 18
+        }
+      }
+    },
+    {
+      "clip_id": "FC01",
+      "variant": "ffmpeg_cpu",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0005398179206777748,
+          "max_abs_delta": 0.0039020288671023917,
+          "pearson": 0.999832177305227,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 18
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.004535363890929908,
+          "max_abs_delta": 0.032906246692487345,
+          "pearson": 0.9929435853394571,
+          "topk_exact_overlap": 0.8888888888888888,
+          "topk_reference_count": 18
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.005358709637871879,
+          "max_abs_delta": 0.04763657234413171,
+          "pearson": 0.993219848097825,
+          "topk_exact_overlap": 0.8888888888888888,
+          "topk_reference_count": 18
+        }
+      }
+    },
+    {
+      "clip_id": "FC01",
+      "variant": "nvdec_cpu_resize",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.00047496399850312525,
+          "max_abs_delta": 0.004274441721132866,
+          "pearson": 0.9998312133838534,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 18
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.005823267939792769,
+          "max_abs_delta": 0.037152766050451674,
+          "pearson": 0.9906574102027985,
+          "topk_exact_overlap": 0.8333333333333334,
+          "topk_reference_count": 18
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.007061944012550759,
+          "max_abs_delta": 0.04442369268422727,
+          "pearson": 0.9911096154093184,
+          "topk_exact_overlap": 0.9444444444444444,
+          "topk_reference_count": 18
+        }
+      }
+    },
+    {
+      "clip_id": "FC01",
+      "variant": "nvdec_gpu_resize",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.00044590827174634305,
+          "max_abs_delta": 0.0042148692810457244,
+          "pearson": 0.9998288565920895,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 18
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.005725141237449589,
+          "max_abs_delta": 0.0378713869170776,
+          "pearson": 0.9902723777398441,
+          "topk_exact_overlap": 0.8333333333333334,
+          "topk_reference_count": 18
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0068714225231550664,
+          "max_abs_delta": 0.04286884118999186,
+          "pearson": 0.9906946218488163,
+          "topk_exact_overlap": 0.8888888888888888,
+          "topk_reference_count": 18
+        }
+      }
+    },
+    {
+      "clip_id": "FC02",
+      "variant": "opencv_cpu_original",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999998,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999999,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        }
+      }
+    },
+    {
+      "clip_id": "FC02",
+      "variant": "opencv_cpu_shared_hsv",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999998,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999999,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        }
+      }
+    },
+    {
+      "clip_id": "FC02",
+      "variant": "opencv_opencl",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 7.855490420680226e-07,
+          "max_abs_delta": 3.1998910675345993e-06,
+          "pearson": 0.9999999980374177,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999999,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        }
+      }
+    },
+    {
+      "clip_id": "FC02",
+      "variant": "ffmpeg_cpu",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0003618702692990141,
+          "max_abs_delta": 0.0010569172113289796,
+          "pearson": 0.9999262728806899,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.002978288817844256,
+          "max_abs_delta": 0.0164155461507519,
+          "pearson": 0.9889367239814022,
+          "topk_exact_overlap": 0.5384615384615384,
+          "topk_reference_count": 13
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.004098037334502144,
+          "max_abs_delta": 0.034946661111364005,
+          "pearson": 0.988465780039956,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        }
+      }
+    },
+    {
+      "clip_id": "FC02",
+      "variant": "nvdec_cpu_resize",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0003380878983895966,
+          "max_abs_delta": 0.0011322848583878026,
+          "pearson": 0.9999220101930272,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0035113279517120627,
+          "max_abs_delta": 0.03164547155746973,
+          "pearson": 0.9835156648833016,
+          "topk_exact_overlap": 0.6153846153846154,
+          "topk_reference_count": 13
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.004811469259315928,
+          "max_abs_delta": 0.04141696733726569,
+          "pearson": 0.9820967515181349,
+          "topk_exact_overlap": 0.6153846153846154,
+          "topk_reference_count": 13
+        }
+      }
+    },
+    {
+      "clip_id": "FC02",
+      "variant": "nvdec_gpu_resize",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0003037170395076703,
+          "max_abs_delta": 0.0010955201525054484,
+          "pearson": 0.9999228262577918,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0038815306518165146,
+          "max_abs_delta": 0.029656160333794854,
+          "pearson": 0.9803455378450971,
+          "topk_exact_overlap": 0.46153846153846156,
+          "topk_reference_count": 13
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.005401914602893181,
+          "max_abs_delta": 0.040231059007841075,
+          "pearson": 0.979346269477439,
+          "topk_exact_overlap": 0.6923076923076923,
+          "topk_reference_count": 13
+        }
+      }
+    },
+    {
+      "clip_id": "FC03",
+      "variant": "opencv_cpu_original",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 11
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999999,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 11
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999999,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 11
+        }
+      }
+    },
+    {
+      "clip_id": "FC03",
+      "variant": "opencv_cpu_shared_hsv",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 11
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999999,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 11
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999999,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 11
+        }
+      }
+    },
+    {
+      "clip_id": "FC03",
+      "variant": "opencv_opencl",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 7.795228383467011e-07,
+          "max_abs_delta": 3.063725490193292e-06,
+          "pearson": 0.9999999994058675,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 11
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999999,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 11
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999999,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 11
+        }
+      }
+    },
+    {
+      "clip_id": "FC03",
+      "variant": "ffmpeg_cpu",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0004636021382344913,
+          "max_abs_delta": 0.004624863834422649,
+          "pearson": 0.9998209789270959,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 11
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.003946531558742325,
+          "max_abs_delta": 0.016184707962221045,
+          "pearson": 0.9947863716700202,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 11
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.005619258286147348,
+          "max_abs_delta": 0.029390697197681878,
+          "pearson": 0.9924571852426048,
+          "topk_exact_overlap": 0.9090909090909091,
+          "topk_reference_count": 11
+        }
+      }
+    },
+    {
+      "clip_id": "FC03",
+      "variant": "nvdec_cpu_resize",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.00037369806303629894,
+          "max_abs_delta": 0.004761165577342047,
+          "pearson": 0.9998308746312444,
+          "topk_exact_overlap": 0.9090909090909091,
+          "topk_reference_count": 11
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.004585278449130789,
+          "max_abs_delta": 0.03749166555228549,
+          "pearson": 0.9918311927391935,
+          "topk_exact_overlap": 0.9090909090909091,
+          "topk_reference_count": 11
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.005302314544122238,
+          "max_abs_delta": 0.03694147226238695,
+          "pearson": 0.993698533998675,
+          "topk_exact_overlap": 0.9090909090909091,
+          "topk_reference_count": 11
+        }
+      }
+    },
+    {
+      "clip_id": "FC03",
+      "variant": "nvdec_gpu_resize",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.00035381839058309673,
+          "max_abs_delta": 0.004752655228758146,
+          "pearson": 0.9998288576030588,
+          "topk_exact_overlap": 0.9090909090909091,
+          "topk_reference_count": 11
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.004820443960769076,
+          "max_abs_delta": 0.036384083365685535,
+          "pearson": 0.9914488943918752,
+          "topk_exact_overlap": 0.9090909090909091,
+          "topk_reference_count": 11
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.005787085238011004,
+          "max_abs_delta": 0.03180046876504822,
+          "pearson": 0.9933271066062384,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 11
+        }
+      }
+    },
+    {
+      "clip_id": "FC04",
+      "variant": "opencv_cpu_original",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999999,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999999,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        }
+      }
+    },
+    {
+      "clip_id": "FC04",
+      "variant": "opencv_cpu_shared_hsv",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999999,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999999,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        }
+      }
+    },
+    {
+      "clip_id": "FC04",
+      "variant": "opencv_opencl",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 7.666714028611056e-07,
+          "max_abs_delta": 2.7233115468400237e-06,
+          "pearson": 0.9999999994121458,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999999,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999999,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        }
+      }
+    },
+    {
+      "clip_id": "FC04",
+      "variant": "ffmpeg_cpu",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0004034467651795016,
+          "max_abs_delta": 0.002523284313725477,
+          "pearson": 0.9998033351355334,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.004486994274353714,
+          "max_abs_delta": 0.02484752127434546,
+          "pearson": 0.9950614359351923,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.004794915888699468,
+          "max_abs_delta": 0.02001214427131376,
+          "pearson": 0.9963040015749989,
+          "topk_exact_overlap": 0.8571428571428571,
+          "topk_reference_count": 7
+        }
+      }
+    },
+    {
+      "clip_id": "FC04",
+      "variant": "nvdec_cpu_resize",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0003968002165732344,
+          "max_abs_delta": 0.0025445261437908595,
+          "pearson": 0.9998065408053483,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.005150892679062996,
+          "max_abs_delta": 0.03438574072383388,
+          "pearson": 0.9936941593560124,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.005693698613175114,
+          "max_abs_delta": 0.02184923736049406,
+          "pearson": 0.9954647148176581,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        }
+      }
+    },
+    {
+      "clip_id": "FC04",
+      "variant": "nvdec_gpu_resize",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.00039811639412023076,
+          "max_abs_delta": 0.0026304466230936685,
+          "pearson": 0.9997987210149786,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.005419312061393859,
+          "max_abs_delta": 0.03473771913763252,
+          "pearson": 0.9928834280540207,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.005440659729515729,
+          "max_abs_delta": 0.018541815720392235,
+          "pearson": 0.9947058942981423,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        }
+      }
+    },
+    {
+      "clip_id": "FC05",
+      "variant": "opencv_cpu_original",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999999,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999998,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        }
+      }
+    },
+    {
+      "clip_id": "FC05",
+      "variant": "opencv_cpu_shared_hsv",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999999,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999998,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        }
+      }
+    },
+    {
+      "clip_id": "FC05",
+      "variant": "opencv_opencl",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 7.889126251447291e-07,
+          "max_abs_delta": 3.3360566448897844e-06,
+          "pearson": 0.9999999992144332,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999999,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999998,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        }
+      }
+    },
+    {
+      "clip_id": "FC05",
+      "variant": "ffmpeg_cpu",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.000223636065969838,
+          "max_abs_delta": 0.0011301742919390123,
+          "pearson": 0.9999374356048426,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0034956007513428683,
+          "max_abs_delta": 0.0371715507894777,
+          "pearson": 0.9961656598810306,
+          "topk_exact_overlap": 0.7142857142857143,
+          "topk_reference_count": 7
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0039831724876096845,
+          "max_abs_delta": 0.036841781975782306,
+          "pearson": 0.9967673067625812,
+          "topk_exact_overlap": 0.8571428571428571,
+          "topk_reference_count": 7
+        }
+      }
+    },
+    {
+      "clip_id": "FC05",
+      "variant": "nvdec_cpu_resize",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0002446704687062894,
+          "max_abs_delta": 0.0010147739651416021,
+          "pearson": 0.9999272174839691,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.006658552098518869,
+          "max_abs_delta": 0.04933748152803638,
+          "pearson": 0.9899654939383637,
+          "topk_exact_overlap": 0.7142857142857143,
+          "topk_reference_count": 7
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0074213727012200255,
+          "max_abs_delta": 0.04069811871876797,
+          "pearson": 0.9910278200986976,
+          "topk_exact_overlap": 0.8571428571428571,
+          "topk_reference_count": 7
+        }
+      }
+    },
+    {
+      "clip_id": "FC05",
+      "variant": "nvdec_gpu_resize",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0002855421297355947,
+          "max_abs_delta": 0.0011412717864923705,
+          "pearson": 0.9999250637894617,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 7
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.00684242493973354,
+          "max_abs_delta": 0.04971181066048433,
+          "pearson": 0.9899240626534306,
+          "topk_exact_overlap": 0.7142857142857143,
+          "topk_reference_count": 7
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0077519116609653434,
+          "max_abs_delta": 0.03673941181573992,
+          "pearson": 0.990719319980997,
+          "topk_exact_overlap": 0.8571428571428571,
+          "topk_reference_count": 7
+        }
+      }
+    },
+    {
+      "clip_id": "FC06",
+      "variant": "opencv_cpu_original",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999998,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 11
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999998,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 11
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 11
+        }
+      }
+    },
+    {
+      "clip_id": "FC06",
+      "variant": "opencv_cpu_shared_hsv",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999998,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 11
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999998,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 11
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 11
+        }
+      }
+    },
+    {
+      "clip_id": "FC06",
+      "variant": "opencv_opencl",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 7.724474167085097e-07,
+          "max_abs_delta": 2.9275599128658625e-06,
+          "pearson": 0.999999999622793,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 11
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999998,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 11
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 11
+        }
+      }
+    },
+    {
+      "clip_id": "FC06",
+      "variant": "ffmpeg_cpu",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.00029005289922104426,
+          "max_abs_delta": 0.0021546840958605873,
+          "pearson": 0.9999575204264447,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 11
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.004674982945672855,
+          "max_abs_delta": 0.027685924606485474,
+          "pearson": 0.9916442644639183,
+          "topk_exact_overlap": 0.8181818181818182,
+          "topk_reference_count": 11
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.005739460719978417,
+          "max_abs_delta": 0.03284708365346514,
+          "pearson": 0.9920610818715672,
+          "topk_exact_overlap": 0.9090909090909091,
+          "topk_reference_count": 11
+        }
+      }
+    },
+    {
+      "clip_id": "FC06",
+      "variant": "nvdec_cpu_resize",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0003151113145696536,
+          "max_abs_delta": 0.002187091503267957,
+          "pearson": 0.999960987114137,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 11
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.004696927044921717,
+          "max_abs_delta": 0.023232096018571527,
+          "pearson": 0.992066496758458,
+          "topk_exact_overlap": 0.8181818181818182,
+          "topk_reference_count": 11
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0055873581712013115,
+          "max_abs_delta": 0.02819328474419952,
+          "pearson": 0.9920724779056057,
+          "topk_exact_overlap": 0.8181818181818182,
+          "topk_reference_count": 11
+        }
+      }
+    },
+    {
+      "clip_id": "FC06",
+      "variant": "nvdec_gpu_resize",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0003583776898230284,
+          "max_abs_delta": 0.002274169389978209,
+          "pearson": 0.999960375466822,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 11
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.004762558761158168,
+          "max_abs_delta": 0.025849181453503317,
+          "pearson": 0.9908375571212037,
+          "topk_exact_overlap": 0.8181818181818182,
+          "topk_reference_count": 11
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.005505193753994254,
+          "max_abs_delta": 0.03287309199400462,
+          "pearson": 0.9911482004132428,
+          "topk_exact_overlap": 0.9090909090909091,
+          "topk_reference_count": 11
+        }
+      }
+    },
+    {
+      "clip_id": "FC07",
+      "variant": "opencv_cpu_original",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 10
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 10
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 10
+        }
+      }
+    },
+    {
+      "clip_id": "FC07",
+      "variant": "opencv_cpu_shared_hsv",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 10
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 10
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 10
+        }
+      }
+    },
+    {
+      "clip_id": "FC07",
+      "variant": "opencv_opencl",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 7.928178524091428e-07,
+          "max_abs_delta": 2.9275599128519847e-06,
+          "pearson": 0.999999999299252,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 10
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 10
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 10
+        }
+      }
+    },
+    {
+      "clip_id": "FC07",
+      "variant": "ffmpeg_cpu",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.00022508081053715376,
+          "max_abs_delta": 0.0012418981481481517,
+          "pearson": 0.9999354487505758,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 10
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0026792701168727034,
+          "max_abs_delta": 0.015207892447637372,
+          "pearson": 0.9971301654641728,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 10
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0041523783541716815,
+          "max_abs_delta": 0.017544866021746014,
+          "pearson": 0.9966818809965539,
+          "topk_exact_overlap": 0.9,
+          "topk_reference_count": 10
+        }
+      }
+    },
+    {
+      "clip_id": "FC07",
+      "variant": "nvdec_cpu_resize",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.00022753765707037108,
+          "max_abs_delta": 0.0012707652505446615,
+          "pearson": 0.9999329449046404,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 10
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.004359030768730001,
+          "max_abs_delta": 0.03252401781847941,
+          "pearson": 0.9933537654005492,
+          "topk_exact_overlap": 0.9,
+          "topk_reference_count": 10
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.004692889176110009,
+          "max_abs_delta": 0.02152342778800234,
+          "pearson": 0.9957480365305352,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 10
+        }
+      }
+    },
+    {
+      "clip_id": "FC07",
+      "variant": "nvdec_gpu_resize",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.00023915634936887451,
+          "max_abs_delta": 0.0013368055555555564,
+          "pearson": 0.9999319038872487,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 10
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.004819094075839546,
+          "max_abs_delta": 0.037658358258343905,
+          "pearson": 0.992348796341808,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 10
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.004733482248040941,
+          "max_abs_delta": 0.024062545272300978,
+          "pearson": 0.9953872760574435,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 10
+        }
+      }
+    },
+    {
+      "clip_id": "FC08",
+      "variant": "opencv_cpu_original",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 4
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 4
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 4
+        }
+      }
+    },
+    {
+      "clip_id": "FC08",
+      "variant": "opencv_cpu_shared_hsv",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 4
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 4
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 4
+        }
+      }
+    },
+    {
+      "clip_id": "FC08",
+      "variant": "opencv_opencl",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 7.827173014798042e-07,
+          "max_abs_delta": 2.859477124181331e-06,
+          "pearson": 0.9999999989953323,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 4
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 4
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 4
+        }
+      }
+    },
+    {
+      "clip_id": "FC08",
+      "variant": "ffmpeg_cpu",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0002489754714146198,
+          "max_abs_delta": 0.000991013071895433,
+          "pearson": 0.9999377057607707,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 4
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.00392463726195096,
+          "max_abs_delta": 0.016351417459282508,
+          "pearson": 0.9911345071884546,
+          "topk_exact_overlap": 0.75,
+          "topk_reference_count": 4
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.004866138372530839,
+          "max_abs_delta": 0.024489363121790703,
+          "pearson": 0.9907938282662849,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 4
+        }
+      }
+    },
+    {
+      "clip_id": "FC08",
+      "variant": "nvdec_cpu_resize",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.00023322487040793394,
+          "max_abs_delta": 0.0009288534858387792,
+          "pearson": 0.9999409219450524,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 4
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.003748067086696525,
+          "max_abs_delta": 0.017468798166047822,
+          "pearson": 0.9897253038930512,
+          "topk_exact_overlap": 0.75,
+          "topk_reference_count": 4
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.004960430496540583,
+          "max_abs_delta": 0.029228252834348684,
+          "pearson": 0.9867675096238044,
+          "topk_exact_overlap": 0.75,
+          "topk_reference_count": 4
+        }
+      }
+    },
+    {
+      "clip_id": "FC08",
+      "variant": "nvdec_gpu_resize",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.00021396589287055848,
+          "max_abs_delta": 0.000869893790849674,
+          "pearson": 0.9999419170626824,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 4
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.003651768379846619,
+          "max_abs_delta": 0.01566080460120481,
+          "pearson": 0.9896979675637635,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 4
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.004809432677108381,
+          "max_abs_delta": 0.02839132683328957,
+          "pearson": 0.9871458337914323,
+          "topk_exact_overlap": 0.75,
+          "topk_reference_count": 4
+        }
+      }
+    },
+    {
+      "clip_id": "FC09",
+      "variant": "opencv_cpu_original",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        }
+      }
+    },
+    {
+      "clip_id": "FC09",
+      "variant": "opencv_cpu_shared_hsv",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        }
+      }
+    },
+    {
+      "clip_id": "FC09",
+      "variant": "opencv_opencl",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 7.429482315667413e-07,
+          "max_abs_delta": 2.9956427015295772e-06,
+          "pearson": 0.999999999654098,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        }
+      }
+    },
+    {
+      "clip_id": "FC09",
+      "variant": "ffmpeg_cpu",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0003383248694363467,
+          "max_abs_delta": 0.0010141612200435662,
+          "pearson": 0.9999770836498697,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0020665103048286126,
+          "max_abs_delta": 0.012111549282264863,
+          "pearson": 0.9974204182236691,
+          "topk_exact_overlap": 0.9230769230769231,
+          "topk_reference_count": 13
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0026998701765245004,
+          "max_abs_delta": 0.018405732691355897,
+          "pearson": 0.9974962259345722,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        }
+      }
+    },
+    {
+      "clip_id": "FC09",
+      "variant": "nvdec_cpu_resize",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.00045564940164796394,
+          "max_abs_delta": 0.001296364379084966,
+          "pearson": 0.9999766079456184,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0034478653911834117,
+          "max_abs_delta": 0.017313846111682407,
+          "pearson": 0.9937846909613239,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.004451978941773421,
+          "max_abs_delta": 0.026805631450058348,
+          "pearson": 0.9942754694625707,
+          "topk_exact_overlap": 0.9230769230769231,
+          "topk_reference_count": 13
+        }
+      }
+    },
+    {
+      "clip_id": "FC09",
+      "variant": "nvdec_gpu_resize",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0005264596617103507,
+          "max_abs_delta": 0.0013131808278867008,
+          "pearson": 0.9999751971834088,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.003726240423905029,
+          "max_abs_delta": 0.021262832040019802,
+          "pearson": 0.9931599970290312,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.004954591340846006,
+          "max_abs_delta": 0.03805805117292567,
+          "pearson": 0.9931756914751997,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 13
+        }
+      }
+    },
+    {
+      "clip_id": "FC10",
+      "variant": "opencv_cpu_original",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 8
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999998,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 8
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999998,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 8
+        }
+      }
+    },
+    {
+      "clip_id": "FC10",
+      "variant": "opencv_cpu_shared_hsv",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 1.0,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 8
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999998,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 8
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999998,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 8
+        }
+      }
+    },
+    {
+      "clip_id": "FC10",
+      "variant": "opencv_opencl",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 7.675215414887606e-07,
+          "max_abs_delta": 3.131808278867415e-06,
+          "pearson": 0.9999999984604161,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 8
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999998,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 8
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0,
+          "max_abs_delta": 0.0,
+          "pearson": 0.9999999999999998,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 8
+        }
+      }
+    },
+    {
+      "clip_id": "FC10",
+      "variant": "ffmpeg_cpu",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 6.752257804313575e-05,
+          "max_abs_delta": 0.0016638071895424683,
+          "pearson": 0.999976628140413,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 8
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0027781609889848415,
+          "max_abs_delta": 0.016581316788389647,
+          "pearson": 0.9983516259454035,
+          "topk_exact_overlap": 0.875,
+          "topk_reference_count": 8
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0033758104584034622,
+          "max_abs_delta": 0.014435113424870437,
+          "pearson": 0.9987252012670784,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 8
+        }
+      }
+    },
+    {
+      "clip_id": "FC10",
+      "variant": "nvdec_cpu_resize",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 6.628342417320631e-05,
+          "max_abs_delta": 0.0017237881263616611,
+          "pearson": 0.9999744634188406,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 8
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0036683293553050134,
+          "max_abs_delta": 0.02138984924334686,
+          "pearson": 0.9972118846894051,
+          "topk_exact_overlap": 0.75,
+          "topk_reference_count": 8
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0038147828695515155,
+          "max_abs_delta": 0.023337716391846106,
+          "pearson": 0.9981476405632704,
+          "topk_exact_overlap": 0.875,
+          "topk_reference_count": 8
+        }
+      }
+    },
+    {
+      "clip_id": "FC10",
+      "variant": "nvdec_gpu_resize",
+      "deltas": {
+        "gray_diff": {
+          "mean_abs_delta": 7.070668521157049e-05,
+          "max_abs_delta": 0.0018030364923747322,
+          "pearson": 0.9999717316746839,
+          "topk_exact_overlap": 1.0,
+          "topk_reference_count": 8
+        },
+        "hsv_hist": {
+          "mean_abs_delta": 0.0036531835831276295,
+          "max_abs_delta": 0.02015437839664791,
+          "pearson": 0.9974410981815955,
+          "topk_exact_overlap": 0.75,
+          "topk_reference_count": 8
+        },
+        "center_roi_hist": {
+          "mean_abs_delta": 0.0036337558637884407,
+          "max_abs_delta": 0.022147557412741936,
+          "pearson": 0.9982070184958761,
+          "topk_exact_overlap": 0.875,
+          "topk_reference_count": 8
+        }
+      }
+    }
+  ],
+  "micro_runs": [
+    {
+      "output_size": [
+        320,
+        180
+      ],
+      "backend": "shared",
+      "run": 1,
+      "frames": 64,
+      "elapsed_s": 0.021571300000005067,
+      "ms_per_frame": 0.33705156250007917
+    },
+    {
+      "output_size": [
+        320,
+        180
+      ],
+      "backend": "shared",
+      "run": 2,
+      "frames": 64,
+      "elapsed_s": 0.022191099999986363,
+      "ms_per_frame": 0.34673593749978693
+    },
+    {
+      "output_size": [
+        320,
+        180
+      ],
+      "backend": "shared",
+      "run": 3,
+      "frames": 64,
+      "elapsed_s": 0.02338889999998628,
+      "ms_per_frame": 0.3654515624997856
+    },
+    {
+      "output_size": [
+        320,
+        180
+      ],
+      "backend": "opencl",
+      "run": 1,
+      "frames": 64,
+      "elapsed_s": 0.08356340000000273,
+      "ms_per_frame": 1.3056781250000427
+    },
+    {
+      "output_size": [
+        320,
+        180
+      ],
+      "backend": "opencl",
+      "run": 2,
+      "frames": 64,
+      "elapsed_s": 0.08776979999993273,
+      "ms_per_frame": 1.371403124998949
+    },
+    {
+      "output_size": [
+        320,
+        180
+      ],
+      "backend": "opencl",
+      "run": 3,
+      "frames": 64,
+      "elapsed_s": 0.0802181000000246,
+      "ms_per_frame": 1.2534078125003845
+    },
+    {
+      "output_size": [
+        640,
+        360
+      ],
+      "backend": "shared",
+      "run": 1,
+      "frames": 64,
+      "elapsed_s": 0.05426560000000791,
+      "ms_per_frame": 0.8479000000001236
+    },
+    {
+      "output_size": [
+        640,
+        360
+      ],
+      "backend": "shared",
+      "run": 2,
+      "frames": 64,
+      "elapsed_s": 0.05682579999995596,
+      "ms_per_frame": 0.8879031249993119
+    },
+    {
+      "output_size": [
+        640,
+        360
+      ],
+      "backend": "shared",
+      "run": 3,
+      "frames": 64,
+      "elapsed_s": 0.0567742000000635,
+      "ms_per_frame": 0.8870968750009922
+    },
+    {
+      "output_size": [
+        640,
+        360
+      ],
+      "backend": "opencl",
+      "run": 1,
+      "frames": 64,
+      "elapsed_s": 0.13235080000004018,
+      "ms_per_frame": 2.067981250000628
+    },
+    {
+      "output_size": [
+        640,
+        360
+      ],
+      "backend": "opencl",
+      "run": 2,
+      "frames": 64,
+      "elapsed_s": 0.11718419999999696,
+      "ms_per_frame": 1.8310031249999525
+    },
+    {
+      "output_size": [
+        640,
+        360
+      ],
+      "backend": "opencl",
+      "run": 3,
+      "frames": 64,
+      "elapsed_s": 0.11970320000000356,
+      "ms_per_frame": 1.8703625000000557
+    },
+    {
+      "output_size": [
+        1280,
+        720
+      ],
+      "backend": "shared",
+      "run": 1,
+      "frames": 64,
+      "elapsed_s": 0.29561840000008033,
+      "ms_per_frame": 4.619037500001255
+    },
+    {
+      "output_size": [
+        1280,
+        720
+      ],
+      "backend": "shared",
+      "run": 2,
+      "frames": 64,
+      "elapsed_s": 0.28420470000003206,
+      "ms_per_frame": 4.440698437500501
+    },
+    {
+      "output_size": [
+        1280,
+        720
+      ],
+      "backend": "shared",
+      "run": 3,
+      "frames": 64,
+      "elapsed_s": 0.2865413999999191,
+      "ms_per_frame": 4.477209374998736
+    },
+    {
+      "output_size": [
+        1280,
+        720
+      ],
+      "backend": "opencl",
+      "run": 1,
+      "frames": 64,
+      "elapsed_s": 0.3651801000000887,
+      "ms_per_frame": 5.705939062501386
+    },
+    {
+      "output_size": [
+        1280,
+        720
+      ],
+      "backend": "opencl",
+      "run": 2,
+      "frames": 64,
+      "elapsed_s": 0.33915079999997033,
+      "ms_per_frame": 5.299231249999536
+    },
+    {
+      "output_size": [
+        1280,
+        720
+      ],
+      "backend": "opencl",
+      "run": 3,
+      "frames": 64,
+      "elapsed_s": 0.3398983000000726,
+      "ms_per_frame": 5.310910937501134
+    }
+  ]
+}

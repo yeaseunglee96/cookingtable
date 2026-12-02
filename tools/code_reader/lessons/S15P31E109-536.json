@@ -1,0 +1,304 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-536",
+  "title": "유저 피드백은 어떤 코드를 거쳐 관리자 화면에 보이는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-536",
+  "snapshot": {
+    "head": "bf3d430498dd5633384ebe2629a51e89904e5167",
+    "dirty": false,
+    "digest": "b484e3af5a8c1352f0d842a75c1f5485461df667c59fd5536005d5da5e0ef3a4",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "run": {
+      "path": "services/app-service/src/main/java/com/robotable/app/FeedbackExport.java",
+      "sha256": "117cda453a704d5f52bba21e9295bb0d0dc9eadc062fa143cae1d65a3ff60396",
+      "start_line": 55,
+      "end_line": 74
+    },
+    "absent": {
+      "path": "services/app-service/src/main/java/com/robotable/app/FeedbackExport.java",
+      "sha256": "117cda453a704d5f52bba21e9295bb0d0dc9eadc062fa143cae1d65a3ff60396",
+      "start_line": 74,
+      "end_line": 85
+    },
+    "edits": {
+      "path": "services/app-service/src/main/java/com/robotable/app/FeedbackExport.java",
+      "sha256": "117cda453a704d5f52bba21e9295bb0d0dc9eadc062fa143cae1d65a3ff60396",
+      "start_line": 107,
+      "end_line": 150
+    },
+    "ratings": {
+      "path": "services/app-service/src/main/java/com/robotable/app/FeedbackExport.java",
+      "sha256": "117cda453a704d5f52bba21e9295bb0d0dc9eadc062fa143cae1d65a3ff60396",
+      "start_line": 146,
+      "end_line": 179
+    },
+    "problems": {
+      "path": "services/app-service/src/main/java/com/robotable/app/FeedbackExport.java",
+      "sha256": "117cda453a704d5f52bba21e9295bb0d0dc9eadc062fa143cae1d65a3ff60396",
+      "start_line": 276,
+      "end_line": 295
+    },
+    "hitl": {
+      "path": "services/app-service/src/main/java/com/robotable/app/FeedbackExport.java",
+      "sha256": "117cda453a704d5f52bba21e9295bb0d0dc9eadc062fa143cae1d65a3ff60396",
+      "start_line": 208,
+      "end_line": 235
+    },
+    "test": {
+      "path": "services/app-service/src/test/java/com/robotable/app/FeedbackExportTest.java",
+      "sha256": "9acc3b6747ec764ca70707061462f3d207fa38df051f49287d6b981488687333",
+      "start_line": 76,
+      "end_line": 115
+    },
+    "view": {
+      "path": "tools/admin_dashboard/feedback_view.js",
+      "sha256": "00e2a77bb49a1250ace6afddf5ff22c0c5312db13c299dc8b8dc3ee1bc69646b",
+      "start_line": 204,
+      "end_line": 217
+    },
+    "flow": {
+      "path": "tools/admin_dashboard/feedback_view.js",
+      "sha256": "00e2a77bb49a1250ace6afddf5ff22c0c5312db13c299dc8b8dc3ee1bc69646b",
+      "start_line": 51,
+      "end_line": 62
+    },
+    "menu": {
+      "path": "tools/admin_dashboard/app.js",
+      "sha256": "a64f41cb6a315d837944d5a959e7ae5f7687f90c69defcbaf0c5786c0ddc5a50",
+      "start_line": 124,
+      "end_line": 129
+    }
+  },
+  "steps": [
+    {
+      "id": "run",
+      "title": "1. 시작점: 요약 파일을 쓰라는 실행 옵션",
+      "source_ids": [
+        "run"
+      ],
+      "explanation": "앱 서버 jar를 --app.feedback-to=<파일>로 실행하면 서버를 띄우는 대신 요약 파일 하나를 쓰고 끝납니다. 기존 지표 내보내기(MetricsExport)와 같은 방식입니다. write는 임시 파일에 쓴 뒤 이름을 바꿔서, 화면이 반쯤 쓰인 파일을 읽지 않게 합니다.",
+      "input": "실행 옵션 app.feedback-to (파일 경로)",
+      "output": "feedback.json 한 개와 담은 피드백 건수",
+      "reason": "대시보드는 정적 파일이라 DB를 직접 읽지 못합니다. 서버에서 주기적으로 파일로 써 주면 새 포트나 로그인을 만들지 않아도 됩니다.",
+      "question": "이 실행이 DB를 바꾸나요?",
+      "answer": "아니요. SELECT만 합니다. 평가 창처럼 저장하는 코드는 여기 없습니다.",
+      "next": [
+        "absent"
+      ]
+    },
+    {
+      "id": "absent",
+      "title": "2. 없는 기능을 0건으로 보이지 않기",
+      "source_ids": [
+        "absent"
+      ],
+      "explanation": "평가 저장(V11), 판독 번호(V12), 내보내기 기록(V13) 테이블은 아직 Draft MR에만 있어 서버에 없을 수 있습니다. has와 hasColumn으로 테이블과 칸이 있는지 먼저 묻고, 없으면 그 구역을 state: absent로 적습니다.",
+      "input": "테이블 이름",
+      "output": "있음/없음",
+      "reason": "「평가 0건」과 「평가 기능이 아직 없음」은 다른 사실이라 화면에서 구분해야 합니다.",
+      "question": "평가 테이블이 없는 서버에서 ratings 값은 무엇인가요?",
+      "answer": "0이 아니라 null이고, hitl.ratings.state가 absent입니다. 시험이 이 값을 확인합니다.",
+      "next": [
+        "edits"
+      ]
+    },
+    {
+      "id": "edits",
+      "title": "3. 사용자가 고친 기록을 피드백으로 세기",
+      "source_ids": [
+        "edits"
+      ],
+      "explanation": "기록마다 가장 최근 단계 버전을 읽습니다. 사용자가 한 단계라도 고치거나 「틀렸어요」로 표시했으면(fixed_count > 0) 피드백 한 건으로 셉니다. 단계를 만든 방식(analyzer)별로 기록 수와 고친 기록 수도 같이 셉니다.",
+      "input": "record, step_revision, 동의 이력, (있으면) AI 초안",
+      "output": "피드백 항목과 합계(고친 기록, 틀렸어요 단계 수)",
+      "reason": "평가 창이 없어도 지금 쌓이고 있는 자료가 이것뿐입니다.",
+      "question": "고치지 않고 그대로 저장한 기록은 어디에 들어가나요?",
+      "answer": "기록 수에는 들어가지만 피드백 항목과 고친 기록 수에는 들어가지 않습니다.",
+      "next": [
+        "ratings"
+      ]
+    },
+    {
+      "id": "ratings",
+      "title": "4. 평가 창 응답 읽기 (테이블이 있을 때만)",
+      "source_ids": [
+        "ratings"
+      ],
+      "explanation": "평가 한 줄마다 좋음/아쉬움을 정하고(verdict), 사용자가 고른 이유 코드를 문제 유형으로 셉니다. 평가가 가리키는 단계 버전을 붙여 「AI 초안」과 「사용자가 확정한 단계」를 나란히 볼 수 있게 합니다.",
+      "input": "result_rating, 그 평가가 가리키는 step_revision",
+      "output": "평가 항목과 이유별 건수",
+      "reason": "어디가 잘못됐는지를 사용자가 직접 말한 유일한 자료입니다.",
+      "question": "척도가 2점일 때 아쉬워요는 몇 점인가요?",
+      "answer": "1점입니다. verdict 함수가 2점 척도는 2=좋음, 1=아쉬움으로 읽습니다.",
+      "next": [
+        "problems"
+      ]
+    },
+    {
+      "id": "problems",
+      "title": "5. 고친 내용에서 문제 유형 읽기",
+      "source_ids": [
+        "problems"
+      ],
+      "explanation": "AI 초안을 알면 사용자가 확정한 단계와 비교합니다. 단계 수가 늘었으면 more_steps, 줄었으면 fewer_steps, 나눈 위치가 초안의 어느 위치와도 2초 넘게 다르면 boundary_moved, 수가 같은데 이름이 다르면 label_changed입니다. 초안을 모르면 edited 하나만 말할 수 있습니다.",
+      "input": "AI 초안 단계 목록(없을 수 있음), 확정한 단계 목록, 틀렸어요 수",
+      "output": "문제 유형 코드 목록",
+      "reason": "사용자가 이유를 고르지 않아도 고친 모양에서 무엇이 틀렸는지 읽을 수 있습니다.",
+      "question": "초안이 저장되지 않은 기록은 왜 edited뿐인가요?",
+      "answer": "고치기 전 모습을 모르면 무엇을 바꿨는지 비교할 수 없기 때문입니다. 그래서 판독 번호(read_id)로 초안을 잇는 MR이 필요합니다.",
+      "next": [
+        "hitl"
+      ]
+    },
+    {
+      "id": "hitl",
+      "title": "6. 개선 흐름이 어디까지 갔는지 세기",
+      "source_ids": [
+        "hitl"
+      ],
+      "explanation": "저장된 수정, 평가, AI 판독과 초안, 지금 동의가 켜진 기록, 꺼낸 묶음, 학습 직전 확인, 철회 뒤 남은 사본을 각각 건수와 마지막 시각으로 적습니다. 테이블이 없으면 absent입니다.",
+      "input": "V11~V13 테이블(있을 때)",
+      "output": "hitl 구역",
+      "reason": "피드백이 쌓이기만 하는지, 실제로 꺼내 쓰였는지를 화면에서 보려는 것입니다.",
+      "question": "마지막 자동 개선 시각은 어디에 있나요?",
+      "answer": "없습니다. 자동으로 모델이나 규칙을 바꾸는 작업이 아직 없어서, 지금 볼 수 있는 가장 먼 지점은 「꺼낸 묶음」과 「학습 직전 확인」의 마지막 시각입니다.",
+      "next": [
+        "test"
+      ]
+    },
+    {
+      "id": "test",
+      "title": "7. 시험: 자료 1건이 끝까지 가는지",
+      "source_ids": [
+        "test"
+      ],
+      "explanation": "임시 PostgreSQL에 실제 HTTP로 기록·수정·동의를 넣고, 평가 테이블이 있는 브랜치에서는 평가와 내보내기까지 한 뒤 요약 파일을 만들어 값을 확인합니다. 닉네임이 파일에 없다는 것도 확인합니다.",
+      "input": "HTTP 요청(사용자 2명, 기록 2건)",
+      "output": "feedback.json과 단언 결과",
+      "reason": "평가 테이블이 있는 판과 없는 판에서 같은 시험이 돌게 해, 어느 쪽에 합쳐져도 깨지지 않게 했습니다.",
+      "question": "이 시험이 서버의 실제 사용자 자료를 쓰나요?",
+      "answer": "아니요. 시험이 만든 가짜 자료만 쓰고, 끝나면 임시 DB가 사라집니다.",
+      "next": [
+        "view"
+      ]
+    },
+    {
+      "id": "view",
+      "title": "8. 화면: 요약 파일을 읽어 그리기",
+      "source_ids": [
+        "view"
+      ],
+      "explanation": "화면은 live/feedback.json만 읽습니다. 파일이 없으면 0건이 아니라 「읽지 못했습니다」를 보이고, 한 시간 넘게 안 바뀌면 오래된 값이라고 알립니다. 구역은 한눈에, 결과물 종류별, 문제 유형별, 만든 방식별, 개별 피드백, 개선 흐름 순서입니다.",
+      "input": "live/feedback.json",
+      "output": "화면 HTML",
+      "reason": "다른 대시보드 화면(선점 현황)과 같은 읽기 방식이라 서버 설정을 바꾸지 않아도 됩니다.",
+      "question": "쇼츠 피드백이 0건으로 보이나요?",
+      "answer": "아니요. 「아직 받지 않음」으로 보입니다. 앱에 쇼츠를 평가하는 입력이 없기 때문입니다.",
+      "next": [
+        "flow"
+      ]
+    },
+    {
+      "id": "flow",
+      "title": "9. 화면: 흐름 점검표",
+      "source_ids": [
+        "flow"
+      ],
+      "explanation": "사람의 수정·평가가 개선까지 이어지는 열 단계를 2026-11-10에 점검한 결과입니다. 판정(동작 확인함, 코드는 있으나 실행 안 됨, 없음)과 근거는 손으로 적었고, 옆의 건수와 시각만 요약 파일에서 읽습니다.",
+      "input": "점검 결과(손으로 적음)와 hitl 구역",
+      "output": "점검표",
+      "reason": "판정은 코드와 배포 상태를 사람이 확인해야 알 수 있어 자동으로 계산하지 않았습니다.",
+      "question": "MR이 병합되면 판정이 저절로 바뀌나요?",
+      "answer": "아니요. 이 표를 손으로 고쳐야 합니다. 건수는 저절로 바뀝니다.",
+      "next": [
+        "menu"
+      ]
+    },
+    {
+      "id": "menu",
+      "title": "10. 메뉴에 화면 등록",
+      "source_ids": [
+        "menu"
+      ],
+      "explanation": "공통 파일 app.js에는 메뉴 한 줄, 화면 함수 두 개, 화면 표 두 칸, 세부 메뉴 한 줄만 더했습니다. 나머지는 새 파일입니다.",
+      "input": "주소 #/feedback",
+      "output": "유저 피드백 화면",
+      "reason": "다른 세션이 같은 파일을 고치고 있어 겹치는 줄을 줄였습니다.",
+      "question": "화면이 열려 있을 때 값은 언제 다시 읽나요?",
+      "answer": "1분마다 읽습니다. 펼쳐 보고 있는 항목이 있으면 그리기를 미룹니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "run",
+      "to": "absent",
+      "kind": "calls",
+      "source_ids": [
+        "run",
+        "absent"
+      ],
+      "explanation": "run이 write를 부르고, write가 부르는 build가 먼저 has와 hasColumn으로 테이블이 있는지 묻습니다."
+    },
+    {
+      "from": "edits",
+      "to": "problems",
+      "kind": "calls",
+      "source_ids": [
+        "edits"
+      ],
+      "explanation": "고친 기록마다 editProblems를 불러 문제 유형을 정합니다."
+    },
+    {
+      "from": "test",
+      "to": "run",
+      "kind": "calls",
+      "source_ids": [
+        "test"
+      ],
+      "explanation": "시험이 FeedbackExport.write를 직접 불러 파일을 만듭니다."
+    },
+    {
+      "from": "run",
+      "to": "view",
+      "kind": "data_flow",
+      "source_ids": [
+        "run",
+        "view"
+      ],
+      "explanation": "서버가 쓴 feedback.json을 화면이 fetch로 읽습니다. 둘 사이에 함수 호출은 없습니다."
+    },
+    {
+      "from": "hitl",
+      "to": "flow",
+      "kind": "data_flow",
+      "source_ids": [
+        "hitl",
+        "flow"
+      ],
+      "explanation": "hitl 구역의 건수와 마지막 시각이 점검표의 「지금 값」에 붙습니다."
+    },
+    {
+      "from": "menu",
+      "to": "view",
+      "kind": "calls",
+      "source_ids": [
+        "menu"
+      ],
+      "explanation": "pageFeedback이 FeedbackView.headline과 html을 부릅니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-536",
+    "walkthrough_id": "S15P31E109-536",
+    "snapshot_digest": "b484e3af5a8c1352f0d842a75c1f5485461df667c59fd5536005d5da5e0ef3a4"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

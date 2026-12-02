@@ -1,0 +1,13 @@
+# W59 score-support bottleneck
+
+The automatic policy selects395cuts and matches214/419human references. Its entire positive-utility candidate pool contains1221anchors yet can match only237references. Even perfect GT-assisted removal of all false positives,without spacing/cap constraints,gives an optimistic F1 ceiling **72.2561%**. At least310matchable references are needed for85% even at zeroFP. Thus changing spacing alone while keeping these scores and selected floors cannot solve the target. This is a scope-specific impossibility statement,not a bound on new cues,score calibration or lower thresholds.
+
+The predeclared p/s positive pools support225/229references,with optimistic ceilings69.8758%/70.6790%;posthoc r supports226,ceiling70.0775%. All6807original anchors support404/419(98.1774% optimistic subset ceiling),so the dominant bottleneck in these selected policies is not simply the total candidate count.
+
+For the automatic policy,168references have no within1s anchor above the selected floor,16have a positive nearby candidate but no selected neighbor,14have no within1s anchor,207are hit in every maximum-TP matching,and14have assignment-sensitive hit status. Individual neighbor coverage differs from maximum-cardinality TP:14no-neighbor references but15unmatchable from all anchors reflects competition. Structural categories describe support;they are not causal estimates of the gain from any proposed change.
+
+These results motivate evaluating new score evidence/calibration that can elevate missed human boundaries while suppressing subactions inside broad labels. Merely pruning already selected cuts is insufficient (automatic selected-pool ceiling67.6145%). Lowering a threshold is not demonstrated to improve precision/F1 here. W60multiscale fusion is currently running and is not assessed by this diagnostic.
+
+All4published F1-selected policies replay exactly;ordered-greedy and independent graph matching agree at every candidate stage.1676per-reference assignment-bound records and384per-video/stage rows are retained. No new detector metrics,frames,feature extraction,encoder/head/API calls or relabeling. Existing highest observed1sF154.2714% and59completed detector count remain unchanged. Development exposure and explicitly posthoc r status remain limitations.
+
+The first attempt failed on Windows cp949 while reading a UTF-8 source protocol,before writing diagnostic output. Its closed logs/receipt remain in Git. This separate v2 invocation explicitly used-Xutf8 and PYTHONUTF8=1;published inputs and dependencies were unchanged. The live W60 detector was neither stopped nor restarted.

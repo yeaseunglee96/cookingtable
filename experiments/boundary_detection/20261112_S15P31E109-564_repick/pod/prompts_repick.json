@@ -1,0 +1,5 @@
+{
+ "note": "마디 1-자 지시문. YESNO는 가지 (가)의 2B 지시문, PICK5는 가지 (나)의 Opus 지시문. 둘 다 1-아의 PICK_ING 첫 문장(\"This is one frame from a first-person cooking video.\")으로 시작하고, 이름 \"none\"은 교차 확인과 같은 글자 \"nothing (the hands are not handling anything)\"으로 보여 준다. 실행 전에 고정했고 결과를 본 뒤 고치지 않는다.",
+ "YESNO": "This is one frame from a first-person cooking video. Is the main thing the person's hands are working on right now this: \"{name}\"?\n- Answer \"yes\" if the main thing the hands are working on is this.\n- Answer \"no\" if the hands are working on something else.\nReturn JSON only, no other text: {{\"answer\": \"yes\" or \"no\"}}",
+ "PICK5": "This is one frame from a first-person cooking video. Which one of these options is the main thing the person's hands are working on right now?\n{options}\nChoose exactly one option and copy its text exactly.\nReturn JSON only, no other text: {{\"choice\": \"<the text of one option>\"}}"
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-250",
+  "title": "요리 기록 앱 nginx 예시는 왜 location마다 보안 헤더를 다시 넣는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-250",
+  "snapshot": {
+    "head": "208335aba9fd2037d3fb8fed2fae25ca87184afc",
+    "dirty": true,
+    "digest": "3541df030b00d19ed5e0bbe1ba5b2f7ea9859225feae85ecd1498ca986e0bfb6",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "conf": {
+      "path": "apps/cooking_app/deploy/nginx-cooking-app.conf",
+      "sha256": "2cfba224f65061d1120a04142afdaddd88acb0af2ae86b21036b67181d0e836b",
+      "start_line": 6,
+      "end_line": 15
+    }
+  },
+  "steps": [
+    {
+      "id": "conf",
+      "title": "/app/ 안쪽 location 세 곳의 헤더",
+      "source_ids": [
+        "conf"
+      ],
+      "explanation": "nginx는 안쪽 location에 add_header가 하나라도 있으면 바깥(server) 블록의 add_header를 물려받지 않습니다. index.html(no-cache), _expo/(1년 캐시), assets/(1주 캐시)는 캐시 헤더를 따로 넣으므로, 서버 공통 보안 헤더(HSTS·nosniff·X-Frame-Options)를 담은 snippets/k15e109-security-headers.conf를 세 곳에 include 합니다.",
+      "input": "브라우저 요청 /app/...",
+      "output": "정적 파일 + 캐시 헤더 + 보안 헤더",
+      "reason": "진미리 검토(2026-10-27)에서 찾은 누락을 고칩니다.",
+      "question": "서버에 바로 적용되나요?",
+      "answer": "아니요. 이 파일은 예시이고, 서버 반영은 진미리가 nginx -t 후 직접 합니다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-250",
+    "walkthrough_id": "S15P31E109-250",
+    "snapshot_digest": "3541df030b00d19ed5e0bbe1ba5b2f7ea9859225feae85ecd1498ca986e0bfb6"
+  },
+  "limitations": [
+    "설정 예시 파일 한 개 변경입니다. 서버 nginx에는 적용하지 않았고 nginx -t도 서버에서 실행하지 않았습니다(서버 접속 권한 없음).",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

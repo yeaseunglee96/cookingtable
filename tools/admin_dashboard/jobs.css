@@ -1,0 +1,58 @@
+/* '작업' 화면(jobs_view.js). M3 색 역할(app.css)만 쓴다. 글자 13px 이상, 굵기 400·600·700. */
+.jb-board { padding: 24px; }
+.jb-label { margin: 18px 0 6px; font-size: 13px; font-weight: 600; color: var(--on-surface-variant); }
+.jb-label:first-child { margin-top: 0; }
+.jb-goalline { margin: 0; font-size: 22px; line-height: 1.45; font-weight: 600; }
+.jb-q { margin: 0; font-size: 17px; line-height: 1.5; }
+.jb-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 8px; }
+.jb-cols .jb-label:first-child { margin-top: 18px; }
+.jb-list { margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.6; }
+.jb-list li { margin-bottom: 4px; }
+.jb-list .badge { height: 20px; font-size: 13px; vertical-align: 1px; }
+.jb-sub { margin: 12px 0 0; font-size: 14px; color: var(--on-surface-variant); line-height: 1.5; }
+.jb-items { margin-top: 16px; }
+.jb-item { grid-template-columns: 140px minmax(0, 1fr) auto; align-items: start; }
+.jb-item .s b, .jb-why b { font-weight: 600; color: var(--on-surface); margin-right: 4px; }
+.jb-who { display: flex; flex-direction: column; gap: 2px; font-size: 15px; }
+.jb-who span { font-size: 13px; color: var(--on-surface-variant); }
+.jb-item .meta { flex-direction: column; align-items: flex-end; gap: 6px; }
+
+.jb-hosts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.jb-host { padding: 20px; min-width: 0; }
+.jb-host h3 { margin: 0; font-size: 20px; font-weight: 600; }
+.jb-host h4 { margin: 24px 0 8px; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.jb-host-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.jb-count { font-size: 13px; font-weight: 600; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--sc-high); display: inline-grid; place-items: center; }
+.jb-meters { display: grid; gap: 12px; margin-top: 16px; }
+.jb-meter-top { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; margin-bottom: 6px; }
+.jb-meter-top .mono { color: var(--on-surface-variant); }
+.jb-bar { height: 8px; border-radius: 4px; background: var(--sc-high); overflow: hidden; }
+.jb-bar i { display: block; height: 100%; background: var(--primary); border-radius: 4px; transition: width .6s var(--ease); }
+.jb-bar i.hot { background: var(--error); }
+.jb-empty { margin: 0; font-size: 14px; color: var(--on-surface-variant); }
+.jb-jobs { display: grid; gap: 10px; }
+.jb-job { border: 1px solid var(--outline-variant); border-radius: var(--r-m); padding: 14px 16px; }
+.jb-job-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.jb-job-name { font-size: 16px; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.jb-why { margin: 6px 0 10px; font-size: 14px; line-height: 1.5; color: var(--on-surface-variant); }
+.jb-goal { color: var(--on-surface-variant); }
+.jb-kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 0; font-size: 14px; }
+.jb-kv dt { color: var(--on-surface-variant); }
+.jb-kv dd { margin: 0; overflow-wrap: anywhere; }
+.jb-job details { margin-top: 8px; font-size: 14px; }
+.jb-job summary { cursor: pointer; color: var(--primary); min-height: 32px; display: flex; align-items: center; }
+.jb-cmd { display: block; font: 13px/1.5 var(--mono); background: var(--sc); border-radius: var(--r-s); padding: 8px 10px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.jb-table { display: grid; font-size: 14px; }
+.jb-tr { display: grid; grid-template-columns: minmax(90px, 140px) 64px 64px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-top: 1px solid var(--outline-variant); align-items: baseline; }
+.jb-pname { font-weight: 600; overflow-wrap: anywhere; }
+.jb-pcmd { font: 13px var(--mono); color: var(--on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+@media (max-width: 900px) {
+  .jb-hosts, .jb-cols { grid-template-columns: minmax(0, 1fr); }
+  .rows .jb-item { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .rows .jb-item .meta { grid-column: auto; flex-direction: row; align-items: center; justify-content: flex-start; }
+  .jb-who { flex-direction: row; gap: 8px; align-items: baseline; }
+  .jb-tr { grid-template-columns: minmax(0, 1fr) 56px 56px; }
+  .jb-pcmd { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .jb-bar i { transition: none; } }

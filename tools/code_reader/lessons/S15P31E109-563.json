@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-563",
+  "title": "실험 나무 장부의 새 마디가 대시보드에 어떻게 반영되는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-563",
+  "snapshot": {
+    "head": "401ea6126c814f22e03669fb92f80d9eb3db581d",
+    "dirty": false,
+    "digest": "b4c71dd9f64c840fd1cd40e41e3d07883edbedbabdabf48d6390096954d6e0f8",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "entry": {
+      "path": "tools/admin_dashboard/build_tree.py",
+      "sha256": "94df3ab110a1884435e367d880797871101bfb0b4c464fbafeb7b4d627c9b8c3",
+      "start_line": 314,
+      "end_line": 330
+    },
+    "source": {
+      "path": "tools/admin_dashboard/build_tree.py",
+      "sha256": "94df3ab110a1884435e367d880797871101bfb0b4c464fbafeb7b4d627c9b8c3",
+      "start_line": 42,
+      "end_line": 68
+    },
+    "parse": {
+      "path": "tools/admin_dashboard/build_tree.py",
+      "sha256": "94df3ab110a1884435e367d880797871101bfb0b4c464fbafeb7b4d627c9b8c3",
+      "start_line": 60,
+      "end_line": 95
+    },
+    "join": {
+      "path": "tools/admin_dashboard/build_tree.py",
+      "sha256": "94df3ab110a1884435e367d880797871101bfb0b4c464fbafeb7b4d627c9b8c3",
+      "start_line": 218,
+      "end_line": 318
+    }
+  },
+  "steps": [
+    {
+      "id": "entry",
+      "title": "1. 생성 명령과 파일 쓰기",
+      "source_ids": [
+        "entry"
+      ],
+      "explanation": "build_tree.py의 main이 장부 세 파일을 읽고 변환 결과를 tree_data.js에 씁니다. 이번 갱신은 저장된 장부 커밋 94d72477f5를 기준으로 생성했습니다.",
+      "input": "장부 브랜치와 --out 경로",
+      "output": "window.TREE_DATA가 담긴 tree_data.js",
+      "reason": "화면이 읽는 자료를 같은 입력에서 재생성하기 위해서입니다.",
+      "question": "대시보드 HTML을 직접 고쳤나요?",
+      "answer": "아니요. 장부를 읽는 생성 코드와 생성된 자료를 바꿨습니다.",
+      "next": [
+        "source"
+      ]
+    },
+    {
+      "id": "source",
+      "title": "2. 장부 원본 고정",
+      "source_ids": [
+        "source"
+      ],
+      "explanation": "read_sources가 원격 장부 브랜치의 TREE.md, JIRA_MAP.md, tree.json을 가져오고 사용한 커밋을 source 필드에 기록합니다.",
+      "input": "원격 장부 브랜치",
+      "output": "세 원문과 장부 커밋 문자열",
+      "reason": "화면 수치가 어느 장부 판에서 왔는지 확인할 수 있습니다.",
+      "question": "화면의 자료 기준은 어디서 오나요?",
+      "answer": "장부 브랜치 마지막 커밋과 시각에서 옵니다.",
+      "next": [
+        "parse"
+      ]
+    },
+    {
+      "id": "parse",
+      "title": "3. 마디 칸 읽기",
+      "source_ids": [
+        "parse"
+      ],
+      "explanation": "parse_tree가 TREE.md의 각 ### 마디를 읽고 표준 칸을 분리합니다. 새 마디의 짧은 형식에는 표준 칸이 비어 있을 수 있어 다음 단계에서 tree.json의 같은 ID를 보충합니다.",
+      "input": "TREE.md 마디 칸",
+      "output": "ID별 상태·결과 등 기본 필드",
+      "reason": "원본 장부를 우선하면서 새 형식의 빈 필드를 구분합니다.",
+      "question": "표준 칸이 없는 4-27의 결과는 사라지나요?",
+      "answer": "아니요. 다음 단계에서 tree.json의 4-27 결과를 보충합니다.",
+      "next": [
+        "join"
+      ]
+    },
+    {
+      "id": "join",
+      "title": "4. 새 마디 결과와 링크 결합",
+      "source_ids": [
+        "join"
+      ],
+      "explanation": "build는 TREE.md를 우선하고, 비어 있는 결과·비용과 브랜치·MR·커밋을 tree.json의 같은 마디 ID로 보충합니다. 4-26~4-28의 상태도 검수 대기·기준 미달·측정 완료로 보여 줍니다.",
+      "input": "세 장부 원문과 마디 ID",
+      "output": "화면용 nodes, 상태, 결과, 근거 링크",
+      "reason": "새 연구 결과가 빈 카드나 끊긴 MR 링크로 보이지 않게 합니다.",
+      "question": "tree.json이 TREE.md의 기존 결과를 덮어쓰나요?",
+      "answer": "아니요. 원본 장부의 표준 결과 칸이 비었을 때만 보충합니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "entry",
+      "to": "source",
+      "kind": "calls",
+      "source_ids": [
+        "entry"
+      ],
+      "explanation": "main이 read_sources를 호출합니다."
+    },
+    {
+      "from": "entry",
+      "to": "join",
+      "kind": "calls",
+      "source_ids": [
+        "entry"
+      ],
+      "explanation": "main이 build를 호출합니다."
+    },
+    {
+      "from": "join",
+      "to": "parse",
+      "kind": "calls",
+      "source_ids": [
+        "join"
+      ],
+      "explanation": "build가 parse_tree로 마디 칸을 읽습니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-563",
+    "walkthrough_id": "S15P31E109-563",
+    "snapshot_digest": "b4c71dd9f64c840fd1cd40e41e3d07883edbedbabdabf48d6390096954d6e0f8"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

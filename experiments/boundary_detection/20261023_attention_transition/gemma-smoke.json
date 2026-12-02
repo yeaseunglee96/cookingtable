@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "capture_output_max_error": 0.0,
+  "sampled_attention_validation": [
+    {
+      "layer": 3,
+      "tokens": 2520,
+      "heads": 12,
+      "query_count": 16,
+      "relative_l2_error": 0.0017067276639863849,
+      "max_abs_error": 0.015781879425048828,
+      "row_sum_max_error": 1.7881393432617188e-07
+    },
+    {
+      "layer": 7,
+      "tokens": 2520,
+      "heads": 12,
+      "query_count": 16,
+      "relative_l2_error": 0.0016756789991632104,
+      "max_abs_error": 0.015428543090820312,
+      "row_sum_max_error": 2.384185791015625e-07
+    },
+    {
+      "layer": 15,
+      "tokens": 2520,
+      "heads": 12,
+      "query_count": 16,
+      "relative_l2_error": 0.0016684007132425904,
+      "max_abs_error": 0.008503198623657227,
+      "row_sum_max_error": 2.384185791015625e-07
+    }
+  ],
+  "layout": {
+    "layers": [
+      3,
+      7,
+      15
+    ],
+    "query_grid": [
+      4,
+      4
+    ],
+    "key_grid": [
+      4,
+      4
+    ],
+    "key_time_bins": 1,
+    "extra_key_bin": "CLS mass for IVN, padding mass (zero) for Gemma",
+    "heads": 12,
+    "graph_dim_per_layer": 272,
+    "structure_dim_per_layer": 24
+  },
+  "embedding_dim": 768,
+  "graph_dim": 816,
+  "structure_dim": 72,
+  "batch_size": 8,
+  "batch_single_cosine": 0.9999804496765137,
+  "batch_single_graph_max_error": 1.1920928955078125e-07,
+  "elapsed_s": 3.365276999999878,
+  "gpu_peak_bytes": 1517833728
+}

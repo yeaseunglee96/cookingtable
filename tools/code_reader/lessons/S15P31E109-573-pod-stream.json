@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-573-pod-stream",
+  "title": "자체 모델의 긴 응답을 안전하게 수신한다",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-573",
+  "snapshot": {
+    "head": "c64bba2e177c2ab4699c28e4774cab29ea37e2f3",
+    "dirty": false,
+    "digest": "05045b55cbb64b8ccea32b4e06e260fbedd6b58946f2fc4684fdec457d80942a",
+    "mode": "commit-blob-hashes"
+  },
+  "sources": {
+    "model": {
+      "path": "services/app-service/src/main/java/com/robotable/app/OpenAiCompatModel.java",
+      "commit": "c64bba2e177c2ab4699c28e4774cab29ea37e2f3",
+      "sha256": "2ab24e8452e02a61fa84acff3bd4b171e34bba48b5ebbdbed4c7267b8f2ca0e1",
+      "start_line": 1,
+      "end_line": 166
+    },
+    "reader": {
+      "path": "services/app-service/src/main/java/com/robotable/app/StepReader.java",
+      "commit": "c64bba2e177c2ab4699c28e4774cab29ea37e2f3",
+      "sha256": "f2840f51d393f9580317c768294d6879ad2be86c96d0fe4fe0aa1aff62cc47b5",
+      "start_line": 1,
+      "end_line": 508
+    },
+    "migration": {
+      "path": "services/app-service/src/main/resources/db/migration/V48__read_one_second_sampling.sql",
+      "commit": "c64bba2e177c2ab4699c28e4774cab29ea37e2f3",
+      "sha256": "6a839b6cec9807a24b312d0b5166aabf85e9765a3b2f907236c20058b04d53f7",
+      "start_line": 1,
+      "end_line": 4
+    }
+  },
+  "steps": [
+    {
+      "id": "stream",
+      "title": "긴 포드 응답을 끝까지 받은 뒤 검증한다",
+      "source_ids": [
+        "reader",
+        "model",
+        "migration"
+      ],
+      "explanation": "StepReader가 실행 설정으로 자체 포드 통신 도우미를 선택한다. HTTPS 이벤트 조각의 정상 종료·모델·사용량을 검증하고, V48이 1초 간격 판독을 DB에 저장할 수 있게 한다. 기존 외부 모델 기본 경로는 설정 전환 전까지 유지한다.",
+      "input": "자체 포드 주소·인증 키·이미지·지시문",
+      "output": "검증된 본문과 실제 모델·사용량 또는 오류",
+      "reason": "긴 응답이 HTTPS 프록시의 무응답 제한에 걸리지 않도록 스트리밍으로 수신한다.",
+      "question": "이 코드의 시험 통과가 실제 영상 분석과 휴대폰 알림 완료인가요?",
+      "answer": "아닙니다. 합성 HTTP 시험과 실제 모델·DB·휴대폰 검증은 별개입니다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "limitations": [
+    "전체 서버 시험309건 중 ffmpeg PATH누락1오류·조건부23건건너뜀. 경로수정과 최신master통합 후 영향범위103건 재시험은 실패·오류·건너뜀0. V47→48 업그레이드 및1초·3초판독저장 포함.",
+    "실제 GPU·영상 결과 저장·기기 알림은 아직 미검증이며 상위 원본 처리 경로는 별도 MR이다.",
+    "실행 중 설정 교체·canary·자동 재개·통합 모집 내보내기는 이 변경에 없다."
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-573-pod-stream",
+    "walkthrough_id": "S15P31E109-573-pod-stream",
+    "snapshot_digest": "05045b55cbb64b8ccea32b4e06e260fbedd6b58946f2fc4684fdec457d80942a"
+  }
+}

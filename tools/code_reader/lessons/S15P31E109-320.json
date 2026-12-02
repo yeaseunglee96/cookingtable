@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-320",
+  "title": "랭킹 시상대와 둘러보기 검색",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-320",
+  "snapshot": {
+    "head": "c87d779845d8ffb12c807207e36d4f4a199f6b9d",
+    "dirty": true,
+    "digest": "40e2ed14df08fd44cb5f8d077d48f1833cf6099632d8385b05df871b67e99a4c",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "left": {
+      "path": "apps/cooking_app/src/lib/ranking.ts",
+      "sha256": "acabd29f7e283119ad697351c2338dddaf85ac644ac1908a279865e78a005f70",
+      "start_line": 37,
+      "end_line": 37
+    },
+    "podium": {
+      "path": "apps/cooking_app/src/app/ranking.tsx",
+      "sha256": "3a5fa41c60e32ecca044d031b6adf11d3e74e9f3ec703bbaaf63da551edeb3d9",
+      "start_line": 46,
+      "end_line": 46
+    },
+    "search": {
+      "path": "apps/cooking_app/src/app/(tabs)/explore.tsx",
+      "sha256": "048aa15a03695c50e5539c0eba02cea3918e0d9859a7c28e3ef5e91bf2934d9c",
+      "start_line": 24,
+      "end_line": 24
+    }
+  },
+  "steps": [
+    {
+      "id": "left",
+      "title": "랭킹 마감까지 남은 시간",
+      "source_ids": [
+        "left"
+      ],
+      "explanation": "이번 주 랭킹이 끝나는 다음 월요일 0시까지 남은 시간을 'N일 N시간 남음'으로 돌려줍니다.",
+      "input": "지금 시각",
+      "output": "문구",
+      "reason": "와이어프레임 11의 '2일 5시간 남음'",
+      "question": "테스트는요?",
+      "answer": "수요일 19시 → 4일 5시간, 일요일 21:30 → 2시간을 확인합니다.",
+      "next": [
+        "podium"
+      ]
+    },
+    {
+      "id": "podium",
+      "title": "1~3위 시상대",
+      "source_ids": [
+        "podium"
+      ],
+      "explanation": "2위·1위·3위 순서로 가운데가 가장 높은 시상대를 그리고, 아래 목록은 4위부터(내 순위는 항상) 보여 줍니다. 내가 시상대에 있으면 받침이 주황색입니다.",
+      "input": "순위 목록",
+      "output": "시상대+목록",
+      "reason": "순위 경쟁을 한눈에",
+      "question": "보상 표시는요?",
+      "answer": "팀 서버에 주간 보상이 없어 와이어프레임의 '황금 국자 +500P'는 넣지 않았습니다.",
+      "next": [
+        "search"
+      ]
+    },
+    {
+      "id": "search",
+      "title": "요리 이름 찾기",
+      "source_ids": [
+        "search"
+      ],
+      "explanation": "분류 칩과 검색어를 함께 적용하고, 띄어쓰기를 무시해 '김치 우동'과 '김치우동'을 같게 봅니다.",
+      "input": "검색어",
+      "output": "걸러진 영상·예시",
+      "reason": "와이어프레임 07 검색창",
+      "question": "'N명이 따라 했어요'는요?",
+      "answer": "서버에 따라 하기 수가 없어 지어내지 않고 뺐습니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-320",
+    "walkthrough_id": "S15P31E109-320",
+    "snapshot_digest": "40e2ed14df08fd44cb5f8d077d48f1833cf6099632d8385b05df871b67e99a4c"
+  },
+  "limitations": [
+    "주간 보상·친구 탭·따라 한 사람 수는 서버 기능이 필요",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

@@ -1,0 +1,37 @@
+# ASOT 분할기 추가 실험 — 사전 고정 설정(2026-10-28, 채점 전 작성)
+# 질문: ASOT(Xu & Gould, CVPR 2024)를 학습 없이 각 인코더 특징에 적용하면 Gemma · KTS보다 경계를 잘 찾는가.
+# config.yaml의 decoders.not_run.asot 후속 run. 벤치마크·예산·허용 오차·채점·부트스트랩은 config.yaml과 같다. 모델 API 호출 없음.
+
+run: asot_v2
+amendment_before_scoring: >-
+  asot_v1(아래 원래 설정)은 후보만 만들고 채점하지 않았다. 원시 특징의 비용(1 - cos)이 매우 작아(중앙값 IVN 0.026, Gemma 0.088)
+  정규화 항이 배정을 좌우했고, IVN · K16 두 영상에서 걸음 크기가 커져 수치가 터졌다(NaN). 라벨을 읽기 전에 두 가지를 고쳤다.
+  (1) 비용을 영상마다 0~1로 최소-최대 재조정(인코더 간 비용 크기 차이 제거), (2) 걸음 크기 = 4 / 첫 기울기 절댓값 최댓값.
+  채점은 asot_v2만 한다.
+implementation:
+  file: asot_own.py
+  note: >-
+    공식 저장소(github.com/mingu6/action_seg_ot, MIT) 코드는 외부 코드 실행 권한 검사에서 막혀 실행하지 않았다.
+    논문 식(융합 Gromov-Wasserstein + 동작 쪽 불균형 KL + 엔트로피, 거울 하강)을 numpy로 다시 구현했다.
+    기본값은 공식 코드의 segment_asot 기본값을 따른다.
+  solver: {eps: 0.07, alpha: 0.3, radius: 0.04, ub_frames: false, ub_actions: true, lambda_actions: 0.05, iters: 25, step: "4 / 첫 기울기 절댓값 최댓값(asot_v2, v1은 최댓값)"}
+  sanity_check: "합성 계단 특징에서 경계 복원 확인 후 실제 영상에 적용"
+
+prototypes:                                # 학습 없는 적용: 영상마다 k-평균 중심을 동작 원형으로 사용
+  features: "config.yaml의 인코더 특징, L2 정규화"
+  kmeans: {impl: sklearn KMeans, n_init: 10, random_state: 20261028}
+  cost: "1 - cos(프레임, 정규화한 중심), 영상마다 0~1 최소-최대 재조정(asot_v2)"
+  temporal_prior: "rho > 0일 때 중심을 소속 프레임 평균 시각 순으로 정렬하고 rho * |i/N - k/K|를 비용에 더함"
+
+score_to_candidates:                       # 예산(분당 2·4·8개)에 맞춘 순위 후보
+  score: "앞 2초와 뒤 2초의 평균 소속 확률(행 정규화한 수송 계획) 사이 전체 변동 거리 0.5 * L1"
+  peaks: "s1bench ranked_peaks gap 3초, 상위 k개"
+
+variants:
+  primary:   {name: asotk8,     K: 8,  rho: 0.0}    # 요리는 같은 동작(젓기·투입)이 되풀이되어 순서 사전을 끈 쪽을 주 설정으로 둔다
+  secondary:
+    - {name: asotk16,   K: 16, rho: 0.0}
+    - {name: asotk8p15, K: 8,  rho: 0.15}           # 공식 기본에 가까운 순서 사전
+
+encoders: [gemma, ivn, siglip2, pecore, vjepa2]
+claim_rule: "주 판정은 각 인코더의 asotk8을 Gemma · KTS와 비교(분당 4개 ±3초 F1, 쌍 부트스트랩 95%). 보조 설정은 탐색 결과로만 보고"

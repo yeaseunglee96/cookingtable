@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>시간 비례 포인트 시안</title>
+<!-- S15P31E109-839 디자인 시안. 실제 앱(apps/cooking_app)의 색(src/lib/theme.ts C), 글꼴(Pretendard), 글자 크기·굵기를 그대로 옮긴 HTML 목업이다.
+     주소 뒤 ?summary=A&row=A&note=B&apply=C&focus=summary 로 안을 고르고, focus 요소가 화면 위쪽에 오게 잘라 보여 준다.
+     숫자는 설명용 예시다(된장찌개 21분 = 350p 확정, 김치볶음밥 12분 30초 = 208p 확정 대기, 계란말이 6분 심사 중). -->
+<style>
+@font-face { font-family: "Pretendard"; src: url("../../../../apps/cooking_app/assets/fonts/Pretendard-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Pretendard"; src: url("../../../../apps/cooking_app/assets/fonts/Pretendard-Bold.ttf"); font-weight: 700; }
+:root {
+  --bg: #fbf7f3; --card: #ffffff; --sunk: #f4eee8; --ink: #2b1d14; --ink2: #5e4a3f; --ink3: #776458; --line: #ede3da;
+  --brand: #c9440d; --brandInk: #a63408; --brandSoft: #fdece2; --green: #1f7a52; --greenSoft: #e6f4ec;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 390px; height: 844px; overflow: hidden; background: var(--bg); }
+body { position: relative; font-family: "Pretendard", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; word-break: keep-all; }
+.status { height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-size: 15px; font-weight: 700; background: var(--bg); position: relative; z-index: 2; }
+.viewport { position: absolute; top: 44px; left: 0; width: 390px; height: 800px; overflow: hidden; }
+.page { padding: 8px 20px 40px; display: flex; flex-direction: column; gap: 14px; }
+.back { display: flex; align-items: center; gap: 2px; min-height: 48px; font-size: 18px; font-weight: 700; }
+.back svg { width: 22px; height: 22px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.label { font-size: 16px; font-weight: 700; color: var(--ink2); }
+.sub { font-size: 16px; color: var(--ink2); line-height: 23px; }
+.h2 { font-size: 20px; font-weight: 700; margin-top: 6px; }
+.num { font-weight: 700; letter-spacing: -0.8px; }
+.unit { font-weight: 700; color: var(--ink2); margin-left: 2px; }
+.strong { font-weight: 700; color: var(--ink); }
+.focus { outline: 2px dashed var(--brand); outline-offset: 6px; border-radius: 8px; }
+/* 내역 줄 (points.tsx st.row 와 같은 값) */
+.row { display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.row .body { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.row .top { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.rowTitle { font-size: 18px; font-weight: 700; }
+.tag { font-size: 14px; font-weight: 700; color: var(--ink2); background: var(--sunk); border-radius: 99px; padding: 2px 9px; }
+.rowV { font-size: 19px; font-weight: 700; color: var(--green); white-space: nowrap; }
+.rowV.none { color: var(--ink3); }
+.track { height: 8px; border-radius: 4px; background: var(--sunk); overflow: hidden; margin-top: 4px; }
+.track > i { display: block; height: 8px; border-radius: 4px; background: var(--brand); }
+.bar { height: 14px; border-radius: 7px; background: var(--sunk); overflow: hidden; }
+.bar > i { display: block; height: 14px; border-radius: 7px; background: var(--brand); }
+/* 신청 목록 (RewardApply st.item) */
+.item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.dish { font-size: 18px; font-weight: 700; line-height: 24px; }
+.itemSub { font-size: 15px; color: var(--ink2); }
+.btn { height: 52px; border-radius: 14px; background: var(--brand); color: #fff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.note { font-size: 16px; line-height: 23px; color: var(--ink2); }
+.info { background: var(--sunk); border-radius: 14px; padding: 14px 16px; display: flex; gap: 10px; }
+.info svg { flex: none; width: 22px; height: 22px; margin-top: 1px; }
+.link { font-size: 16px; font-weight: 700; color: var(--brandInk); }
+.table { display: grid; grid-template-columns: 1fr auto; row-gap: 0; border-top: 1px solid var(--line); }
+.table > div { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+.table > div:nth-child(even) { text-align: right; font-weight: 700; }
+.faq { border-top: 1px solid var(--line); }
+.faq .q { display: flex; justify-content: space-between; align-items: center; min-height: 56px; font-size: 17px; font-weight: 700; border-bottom: 1px solid var(--line); }
+.faq .a { padding: 4px 0 14px; border-bottom: 1px solid var(--line); }
+.two { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); margin-top: 6px; padding-top: 12px; }
+.two > div { display: flex; flex-direction: column; gap: 2px; }
+.two > div + div { border-left: 1px solid var(--line); padding-left: 14px; }
+.k { font-size: 15px; font-weight: 700; color: var(--ink2); }
+.v { font-size: 22px; font-weight: 700; }
+.tiny { font-size: 14px; color: var(--ink2); }
+</style>
+</head>
+<body>
+<div class="status"><span>9:41</span><span>LTE 100%</span></div>
+<div class="viewport"><div class="page" id="page"></div></div>
+<script>
+const q = new URLSearchParams(location.search);
+const pick = (k, d) => (q.get(k) || d).toUpperCase();
+const V = { summary: pick("summary", "A"), row: pick("row", "A"), note: pick("note", "B"), apply: pick("apply", "C") };
+const focus = q.get("focus") || "";
+const back = '<svg viewBox="0 0 24 24" fill="none" stroke="#2b1d14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+const infoIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="#5e4a3f" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.2" fill="#5e4a3f" stroke="none"/></svg>';
+const chevron = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5e4a3f" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>';
+const chevronUp = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5e4a3f" stroke-width="2.2" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg>';
+
+// 설명용 예시 자료
+const videos = [
+  { dish: "된장찌개", date: "11월 16일", sec: 1260, state: "확정", pts: 350 },
+  { dish: "김치볶음밥", date: "11월 15일", sec: 750, state: "확정 대기", pts: 208.333333, until: "11월 22일" },
+  { dish: "계란말이", date: "11월 15일", sec: 360, state: "심사 중", pts: null },
+];
+const P = (n) => Math.round(n).toLocaleString("ko-KR");
+const len = (s) => { const m = Math.floor(s / 60), r = Math.round(s % 60); return m && r ? `${m}분 ${r}초` : m ? `${m}분` : `${r}초`; };
+const confirmed = 350, pending = 208.333333, total = confirmed + pending, seconds = 1260 + 750;
+
+const summary = {
+  A: `<section id="summary" style="display:flex;flex-direction:column;gap:6px;padding:6px 0 4px">
+        <div class="label">모은 포인트</div>
+        <div><span class="num" style="font-size:44px">${P(total)}</span><span class="unit" style="font-size:24px">p</span></div>
+        <div class="sub">확정 <span class="strong">${P(confirmed)}p</span> · 확정 대기 <span class="strong">${P(pending)}p</span></div>
+        <div class="sub">인정된 영상 ${len(seconds)} · 1시간에 1,000p</div>
+      </section>`,
+  B: `<section id="summary" class="card">
+        <div class="label">모은 포인트</div>
+        <div><span class="num" style="font-size:40px">${P(total)}</span><span class="unit" style="font-size:22px">p</span></div>
+        <div class="two">
+          <div><span class="k">확정</span><span class="v">${P(confirmed)}p</span><span class="tiny">바뀌지 않아요</span></div>
+          <div><span class="k">확정 대기</span><span class="v">${P(pending)}p</span><span class="tiny">11월 22일 확정</span></div>
+        </div>
+        <div class="sub" style="border-top:1px solid var(--line);padding-top:10px;margin-top:4px">인정된 영상 <span class="strong">${len(seconds)}</span> · 1시간에 1,000p</div>
+      </section>`,
+  C: `<section id="summary" class="card">
+        <div class="label">인정된 영상 시간</div>
+        <div><span class="num" style="font-size:40px">33</span><span class="unit" style="font-size:22px">분</span> <span class="num" style="font-size:40px">30</span><span class="unit" style="font-size:22px">초</span></div>
+        <div style="font-size:22px;font-weight:700;color:var(--brandInk)">= ${P(total)}p</div>
+        <div class="bar"><i style="width:${(100 * seconds / 3600).toFixed(1)}%"></i></div>
+        <div class="sub">1시간(1,000p)까지 <span class="strong">${len(3600 - seconds)}</span> 남았어요</div>
+        <div class="sub">확정 ${P(confirmed)}p · 확정 대기 ${P(pending)}p</div>
+      </section>`,
+};
+
+const note = {
+  A: `<section id="note" style="display:flex;flex-direction:column;gap:6px">
+        <div class="sub">포인트를 원으로 바꾸는 비율은 아직 정해지지 않았어요. <span class="link">자세히 ›</span></div>
+      </section>`,
+  B: `<section id="note" class="info">${infoIcon}
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div style="font-size:16px;font-weight:700">포인트 가치는 아직 정해지지 않았어요</div>
+          <div class="sub">포인트를 원으로 바꾸는 비율은 영상 데이터 판매가 시작되면 정해져요. 지금은 정해져 있지 않고, 포인트를 꺼내거나 다른 사람에게 줄 수 없어요.</div>
+        </div>
+      </section>`,
+  C: `<section id="note" style="display:flex;flex-direction:column;gap:0">
+        <div class="h2" style="margin-bottom:6px">자주 묻는 질문</div>
+        <div class="faq">
+          <div class="q">포인트는 얼마의 가치인가요? ${chevronUp}</div>
+          <div class="a sub">원으로 바꾸는 비율은 영상 데이터 판매가 시작되면 정해져요. 지금은 정해져 있지 않아요.</div>
+          <div class="q">포인트는 어떻게 쌓이나요? ${chevron}</div>
+          <div class="q">포인트를 꺼내 쓸 수 있나요? ${chevron}</div>
+        </div>
+      </section>`,
+};
+
+function row(v, x) {
+  const tag = `<span class="tag">${x.state}</span>`;
+  const right = x.pts == null ? `<span class="rowV none">-</span>` : `<span class="rowV">+${P(x.pts)}p</span>`;
+  if (V.row === "A") return `<div class="row"><div class="body"><div class="top"><span class="rowTitle">${x.dish} 영상</span>${tag}</div>
+      <div class="sub">${x.date} · ${len(x.sec)} 영상${x.until ? ` · ${x.until} 확정` : ""}</div></div>${right}</div>`;
+  if (V.row === "B") return `<div class="row"><div class="body"><div class="top"><span class="rowTitle">${x.dish} 영상</span>${tag}</div>
+      <div class="sub">${x.date}${x.until ? ` · ${x.until} 확정` : ""}</div>
+      <div style="font-size:16px;color:var(--ink)">${len(x.sec)} 영상 → ${x.pts == null ? "심사 뒤 정해져요" : `<b style="color:var(--green)">${P(x.pts)}p</b>`}</div></div></div>`;
+  return `<div class="row"><div class="body"><div class="top"><span class="rowTitle">${x.dish} 영상</span>${tag}</div>
+      <div class="track"><i style="width:${(100 * x.sec / 3600).toFixed(1)}%"></i></div>
+      <div class="sub">${len(x.sec)} / 1시간 · ${x.date}</div></div>${right}</div>`;
+}
+
+const records = [{ dish: "닭볶음탕", sec: 1500, date: "11월 16일", steps: 6 }, { dish: "잡채", sec: 540, date: "11월 14일", steps: 4 }];
+const applyIntro = {
+  A: `<div class="note" id="apply">심사를 통과한 영상은 길이만큼 포인트가 쌓여요. 영상 1시간에 1,000p, 1분에 약 17p예요.<br>하루 2편, 한 달 20편까지 낼 수 있어요.<br>승인 뒤 7일이 지나면 확정돼요.</div>`,
+  B: `<div id="apply" style="display:flex;flex-direction:column;gap:8px"><div class="note">심사를 통과한 영상은 길이만큼 포인트가 쌓여요.</div>
+        <div class="table"><div>10분 영상</div><div>167p</div><div>30분 영상</div><div>500p</div><div>1시간 영상</div><div>1,000p</div></div>
+        <div class="note">하루 2편, 한 달 20편까지 · 승인 7일 뒤 확정</div></div>`,
+  C: `<div class="note" id="apply">심사를 통과한 영상은 길이만큼 포인트가 쌓여요(1시간에 1,000p).<br>하루 2편, 한 달 20편까지 · 승인 7일 뒤 확정</div>`,
+};
+function applyItem(r) {
+  const est = V.apply === "C" ? `<div style="font-size:17px;font-weight:700;color:var(--brandInk)">${len(r.sec)} 영상 · 약 ${P(r.sec / 3.6)}p</div>` : "";
+  return `<div class="item"><div style="display:flex;flex-direction:column;gap:2px"><div class="dish">${r.dish}</div>
+    <div class="itemSub">${r.date} · ${r.steps}단계 · 낼 수 있어요</div></div>${est}<div class="btn">리워드 신청</div></div>`;
+}
+
+const html = `
+  <div class="back">${back}<span>내 포인트</span></div>
+  ${summary[V.summary]}
+  ${V.note === "C" ? "" : note[V.note]}
+  <div class="h2" id="applyH">리워드 신청</div>
+  ${applyIntro[V.apply]}
+  ${records.map(applyItem).join("")}
+  <div class="h2" id="history">내역</div>
+  <section id="rows">${videos.map((x) => row(V.row, x)).join("")}</section>
+  ${V.note === "C" ? note.C : ""}`;
+document.getElementById("page").innerHTML = html;
+const target = { summary: "summary", note: "note", row: "history", apply: "applyH" }[focus];
+if (target) {
+  const el = document.getElementById(target);
+  const mark = focus === "row" ? document.getElementById("rows") : focus === "apply" ? null : el;
+  if (mark) mark.classList.add("focus");
+  if (focus === "apply") { document.getElementById("apply").classList.add("focus"); }
+  const top = el.getBoundingClientRect().top - document.getElementById("page").getBoundingClientRect().top;
+  if (focus !== "summary") document.getElementById("page").style.marginTop = `-${Math.max(0, top - 96)}px`;
+}
+</script>
+</body>
+</html>

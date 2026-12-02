@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "environment": "isolated persistent PGlite PostgreSQL engine; not production server",
+  "database_path": "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\experiments\\single_video_review_loop_fc06\\database",
+  "schema_sha256": "6113e218e73615c391ac4b56344a2134984d47620e9b43d0c3598da1d22b0b47",
+  "source_sha256": "03c4a9ca683fe81a4134a6f30a52eacab1e8b9c3b0543f8ee93acfcf7b6db86a",
+  "counts": {
+    "video": 1,
+    "pipeline_run": 3,
+    "frame_sample": 546,
+    "scan_signal": 862,
+    "transition_candidate": 12,
+    "selected_sample": 114,
+    "model_response": 0,
+    "observation": 0,
+    "annotation_set": 0,
+    "annotation": 0,
+    "review_decision": 0,
+    "training_export": 0
+  },
+  "checks": [
+    {
+      "id": "real_video_not_fixture",
+      "passed": true
+    },
+    {
+      "id": "all_s1_comparison_signals_stored",
+      "passed": true,
+      "details": 862
+    },
+    {
+      "id": "all_initial_frames_selected",
+      "passed": true
+    },
+    {
+      "id": "human_review_skipped",
+      "passed": true
+    },
+    {
+      "id": "no_training_adoption",
+      "passed": true
+    },
+    {
+      "id": "no_open_run_snapshots",
+      "passed": true
+    }
+  ],
+  "model_pipeline_completed": false,
+  "human_review_skipped": true,
+  "unresolved_storage_gap": "LLM findings and requests remain response/config snapshots rather than dedicated relational records.",
+  "checked_at_utc": "2026-10-11T22:18:57.519Z"
+}

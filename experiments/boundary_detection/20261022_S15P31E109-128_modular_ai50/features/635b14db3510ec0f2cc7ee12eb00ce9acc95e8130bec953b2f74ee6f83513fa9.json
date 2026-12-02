@@ -1,0 +1,67 @@
+{
+  "id": "635b14db3510ec0f2cc7ee12eb00ce9acc95e8130bec953b2f74ee6f83513fa9",
+  "fingerprint": "7e7db5c3c3c29842eb1a5ed8991a0b46816ccbd0d886ab7869b76fafd10c8855",
+  "fingerprint_inputs": {
+    "media_sha256": "635b14db3510ec0f2cc7ee12eb00ce9acc95e8130bec953b2f74ee6f83513fa9",
+    "extractor": {
+      "schema": "modular-ai50-extractor-v1",
+      "code_sha256": "43e2ce8b23ef8393dcaa99132e319e30ddd4e6a2856ce32a6ddae2e8e2faa54e",
+      "weights_sha256": "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f",
+      "encoder": "mobilenet_v3_small.features + adaptive average pool, 576D",
+      "sampling": "First decoded frame in each integer-second bucket; no frame synthesis or padding",
+      "timestamps": "Actual FFmpeg decoded PTS relative to first frame; showinfo precision",
+      "ffmpeg_filter": "setpts=PTS-STARTPTS,select='isnan(prev_selected_t)+gte(t,floor(prev_selected_t)+1)',scale=224:224:force_original_aspect_ratio=decrease,pad=224:224:(ow-iw)/2:(oh-ih)/2,showinfo",
+      "ffmpeg_sha256": "2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3",
+      "torch_version": "2.7.1+cu128",
+      "cv2_version": "4.11.0",
+      "embedding": "RGB aspect-preserving black letterbox 224x224, float32 /255, ImageNet mean/std; no embedding L2 normalization",
+      "difference": "Resize letterboxed RGB to 96x96 INTER_AREA; 3x3 tiles, each 32x32; per tile RGB absolute mean and grayscale absolute mean/std; row-major 45D",
+      "comparisons": "Current versus immediately previous sampled frame in same clip; first zero and invalid",
+      "support": "[previous_sample_time,current_sample_time]; first [current,current]. Endpoint union hull for two discrete observations, not dense observations.",
+      "embedding_dim": 576,
+      "difference_dim": 45,
+      "precision": "float32",
+      "prepare_code_sha256": "6b1c420698b1a7c1434be33cb0f94257709f25c92bf340c7ae290cb7b61c9d94"
+    },
+    "sampling_hz": 1,
+    "resolution": [
+      224,
+      224
+    ],
+    "recorded_crop_xywh": [
+      0,
+      0,
+      1280,
+      720
+    ],
+    "crop_application": "already applied in verified clip; no second crop"
+  },
+  "npz_sha256": "5af5d547cac7d5958a55d9bbede1c5f123212fe2ee0af49d058eb10a8ac97f5c",
+  "samples": 771,
+  "first_timestamp_s": 0.0,
+  "last_timestamp_s": 770.0,
+  "max_bucket_offset_s": 0.0,
+  "decode_s": 39.44107930000064,
+  "embedding_s": 0.7955714999989141,
+  "total_s": 42.27097929999945,
+  "device": "cuda",
+  "decode_command": [
+    "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\tmp\\cooking_temporal_pilot_20261020\\.venv-cuda\\lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe",
+    "-hide_banner",
+    "-nostdin",
+    "-threads",
+    "2",
+    "-i",
+    "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261022_S15P31E109-128_modular_ai50\\data\\media\\635b14db3510ec0f2cc7ee12eb00ce9acc95e8130bec953b2f74ee6f83513fa9.mp4",
+    "-an",
+    "-vf",
+    "setpts=PTS-STARTPTS,select='isnan(prev_selected_t)+gte(t,floor(prev_selected_t)+1)',scale=224:224:force_original_aspect_ratio=decrease,pad=224:224:(ow-iw)/2:(oh-ih)/2,showinfo",
+    "-vsync",
+    "0",
+    "-f",
+    "rawvideo",
+    "-pix_fmt",
+    "rgb24",
+    "pipe:1"
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-238",
+  "title": "전수 묶음 판독 기록 하나로 다른 조건의 판독 결과를 어떻게 흉내 내는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-238",
+  "snapshot": {
+    "head": "8ea473998ca1a6c484f7f160665b50480a0e3a18",
+    "dirty": false,
+    "digest": "81bc46a53408e1a63c24af924cb341f3868bb7307a2bd889cd84933a24e75e54",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "entry": {
+      "path": "experiments/frame_sampling/20261027_S15P31E109-238_s2_replay_check/run.py",
+      "sha256": "0a956ebe5f0a56321bc8d2d3358f76a9939adffeec07bfb7caf39f3465e6ffad",
+      "start_line": 94,
+      "end_line": 104
+    },
+    "reads": {
+      "path": "experiments/frame_sampling/20261027_S15P31E109-238_s2_replay_check/run.py",
+      "sha256": "0a956ebe5f0a56321bc8d2d3358f76a9939adffeec07bfb7caf39f3465e6ffad",
+      "start_line": 41,
+      "end_line": 52
+    },
+    "replay": {
+      "path": "experiments/frame_sampling/20261027_S15P31E109-238_s2_replay_check/run.py",
+      "sha256": "0a956ebe5f0a56321bc8d2d3358f76a9939adffeec07bfb7caf39f3465e6ffad",
+      "start_line": 106,
+      "end_line": 114
+    },
+    "bisect": {
+      "path": "experiments/frame_sampling/20261027_S15P31E109-238_s2_replay_check/run.py",
+      "sha256": "0a956ebe5f0a56321bc8d2d3358f76a9939adffeec07bfb7caf39f3465e6ffad",
+      "start_line": 53,
+      "end_line": 64
+    },
+    "validate": {
+      "path": "experiments/frame_sampling/20261027_S15P31E109-238_s2_replay_check/run.py",
+      "sha256": "0a956ebe5f0a56321bc8d2d3358f76a9939adffeec07bfb7caf39f3465e6ffad",
+      "start_line": 117,
+      "end_line": 130
+    },
+    "token": {
+      "path": "experiments/frame_sampling/20261027_S15P31E109-238_s2_replay_check/run.py",
+      "sha256": "0a956ebe5f0a56321bc8d2d3358f76a9939adffeec07bfb7caf39f3465e6ffad",
+      "start_line": 79,
+      "end_line": 89
+    },
+    "explore": {
+      "path": "experiments/frame_sampling/20261027_S15P31E109-238_s2_replay_check/run.py",
+      "sha256": "0a956ebe5f0a56321bc8d2d3358f76a9939adffeec07bfb7caf39f3465e6ffad",
+      "start_line": 132,
+      "end_line": 154
+    }
+  },
+  "steps": [
+    {
+      "id": "entry",
+      "title": "1. 입력 준비: 16편의 전수 기록과 정답",
+      "source_ids": [
+        "entry"
+      ],
+      "explanation": "python run.py --run 20261027_v1로 시작합니다. 원 실험(-180 폴더) 설정의 owners에서 16편을 모으고, 영상마다 full_s1batch 판독 기록과 정답 경계를 메모리에 올립니다. 이후 모든 조건은 이 두 가지만으로 채점하므로 모델을 다시 부르지 않습니다.",
+      "input": "config.yaml, 원 실험의 inputs/videos.csv·reads/20261027_v1/full_s1batch/*.csv·정답 라벨",
+      "output": "full(영상별 {초: 라벨}), gt(영상별 정답 경계), minutes",
+      "reason": "이미 돈을 내고 받은 1초 전수 판독을 다시 쓰기 위해서입니다.",
+      "question": "여기서 Gemini API 키가 필요한가요?",
+      "answer": "아니요. 판독 기록 CSV만 읽습니다. API 키를 읽는 코드가 없습니다.",
+      "next": [
+        "reads"
+      ]
+    },
+    {
+      "id": "reads",
+      "title": "2. 판독 기록을 {초: 라벨}로 읽고 채점하기",
+      "source_ids": [
+        "reads"
+      ],
+      "explanation": "reads_of는 판독 CSV에서 status가 ok인 행만 라벨(label_norm)로 남기고 실패는 None으로 둡니다. counts는 원 실험의 boundaries로 \"이웃한 판독의 라벨이 다르면 가운데에 경계\"를 만들고, match로 정답과 ±5초 안에서 일대일로 짝지어 맞힘·헛경계·놓침 수를 셉니다.",
+      "input": "판독 CSV, 정답 경계 목록",
+      "output": "tp_5·fp_5·fn_5 세 숫자",
+      "reason": "원 실험 evaluate.py와 같은 함수를 써야 실제 판독 점수와 바로 비교할 수 있습니다.",
+      "question": "왜 경계 규칙을 새로 만들지 않고 원 실험 것을 가져오나요?",
+      "answer": "규칙이 다르면 재생과 실제의 차이가 재생 때문인지 규칙 때문인지 구분할 수 없기 때문입니다.",
+      "next": [
+        "replay"
+      ]
+    },
+    {
+      "id": "replay",
+      "title": "3. 재생: 고른 초의 라벨만 꺼내기",
+      "source_ids": [
+        "replay"
+      ],
+      "explanation": "조건 ID(예: m1_n10_b0)를 원 실험 select_frames.select에 넣으면 그 조건이 읽을 초 목록이 나옵니다. 그 초들의 라벨을 전수 기록 full에서 꺼내면, 그 조건으로 판독했을 때의 기록을 흉내 낸 것이 됩니다. stop이 있으면 이분 탐색을 더합니다(4단계).",
+      "input": "조건 ID, 이분 정지 간격(없으면 None)",
+      "output": "영상별 tp_5·fp_5·fn_5와 판독 장수(frames)",
+      "reason": "조합마다 실제로 판독하면 조건 하나에 16편 약 100만~230만 토큰이 들지만, 재생은 0입니다.",
+      "question": "재생이 실제 판독과 다를 수 있는 이유는 무엇인가요?",
+      "answer": "실제 묶음 판독은 함께 보낸 프레임과 이어주기 라벨에 따라 같은 초를 다른 말로 읽을 수 있습니다. 재생은 같은 초를 늘 전수 묶음의 라벨로 읽는다고 가정합니다. 5단계가 이 차이를 잽니다.",
+      "next": [
+        "bisect"
+      ]
+    },
+    {
+      "id": "bisect",
+      "title": "4. 이분 탐색 흉내 내기",
+      "source_ids": [
+        "bisect"
+      ],
+      "explanation": "이웃한 두 판독의 라벨이 다르고 간격이 stop초보다 크면 가운데 초를 전수 기록에서 하나 더 꺼냅니다. 새로 꺼낼 곳이 없을 때까지 반복합니다.",
+      "input": "전수 기록, 재생한 판독 {초: 라벨}, 정지 간격",
+      "output": "가운데 초가 더해진 판독 {초: 라벨}",
+      "reason": "이예승님 -184가 제안한 \"바닥 간격 + 이분 탐색\"을 실제 판독 기록 위에서 비용 없이 확인하려고 넣었습니다.",
+      "question": "여기서 더한 판독 장수만큼 토큰이 드나요?",
+      "answer": "실제로는 더 듭니다. 이분 탐색은 앞 판독 결과를 보고 다음 프레임을 정하는 순차 호출이라 호출 수가 늘어납니다. 그래서 보고서에서 이분 탐색 행의 토큰은 하한으로 적었습니다.",
+      "next": [
+        "validate"
+      ]
+    },
+    {
+      "id": "validate",
+      "title": "5. 검증: 재생 대 실제 (5개 조건)",
+      "source_ids": [
+        "validate"
+      ],
+      "explanation": "실제로 판독한 5개 조건을 재생해 16편 합산 F1과 영상별 F1 차이를 계산합니다. 실제 값은 원 실험 metrics/per_video의 evaluate.py 결과를 그대로 읽습니다(actual_rows).",
+      "input": "조건 ID 5개, 재생 결과, 원 실험의 영상별 지표",
+      "output": "replay_vs_actual.csv(조건별 재생 F1·실제 F1·차이·영상별 표준편차)",
+      "reason": "재생을 믿어도 되는지 먼저 확인해야 6단계의 추정값에 의미가 생깁니다.",
+      "question": "16편 합산 차이는 0.021 이내였는데, 영상 한 편 차이는 왜 더 큰가요?",
+      "answer": "영상 하나는 경계가 수십 개뿐이라 라벨 한두 개가 달라도 F1이 크게 움직입니다. 16편을 합치면 그런 차이가 서로 상쇄되어 작아집니다. 그래서 재생은 합산 비교에 씁니다.",
+      "next": [
+        "token"
+      ]
+    },
+    {
+      "id": "token",
+      "title": "6. 토큰 추정: 판독 장수 → 대조군 대비 비율",
+      "source_ids": [
+        "token"
+      ],
+      "explanation": "원 실험 summary.csv에서 실제 5개 조건의 판독 장수와 토큰 비(대조군=1)를 읽어 직선(최소제곱)을 맞춥니다. 결과는 0.171 + 0.000213 × 판독 장수이고, 5개 점의 최대 오차는 0.022입니다.",
+      "input": "원 실험 summary.csv",
+      "output": "절편 a, 기울기 b, 최대 오차, 맞춘 점 5개",
+      "reason": "재생은 토큰을 쓰지 않으므로 \"실제로 돌렸다면 얼마나 들까\"를 따로 추정해야 비용 비교가 됩니다.",
+      "question": "판독 장수만으로 토큰을 추정해도 되나요?",
+      "answer": "이 5개 조건은 묶음 수(호출 수)가 310~311회로 같아서 장수만 바뀌기 때문에 됩니다. 호출 수가 달라지는 이분 탐색이나 다른 묶음 방식에는 그대로 쓰면 안 됩니다.",
+      "next": [
+        "explore"
+      ]
+    },
+    {
+      "id": "explore",
+      "title": "7. 탐색: 44개 조합과 짝지은 신뢰구간",
+      "source_ids": [
+        "explore"
+      ],
+      "explanation": "마진 5개 × 안전망 8개(40개)와 이분 탐색 변형 4개를 재생합니다. 조합마다 F1, 토큰 추정, 상한(full_s1batch)·대조군 대비 짝지은 부트스트랩 ΔF1 95% 구간(원 실험 evaluate.paired_delta)을 계산합니다. 마지막으로 판독 장수 순으로 훑어 \"더 싼 조합보다 F1이 높은\" 조합에 on_frontier=1을 붙입니다.",
+      "input": "조합 목록(config.yaml grid·bisect), 재생 결과, 대조군·상한 영상별 지표",
+      "output": "grid.csv(44행)",
+      "reason": "설계의 선택 규칙(상한 대비 ΔF1 하한 −0.05 이상 중 가장 싼 조합)을 재생 결과에 그대로 적용하기 위해서입니다.",
+      "question": "여기서 고른 m1_n10_b0를 바로 팀 권고로 써도 되나요?",
+      "answer": "아니요. 고른 자료와 채점한 자료가 같아 낙관적이고, 재생 오차(±0.02)도 있습니다. 실제 판독으로 한 번 확인한 뒤 박재현님 -212에서 판단합니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "entry",
+      "to": "reads",
+      "kind": "calls",
+      "source_ids": [
+        "entry"
+      ],
+      "explanation": "main이 영상마다 reads_of(FULL, vid)를 호출해 전수 기록을 읽습니다."
+    },
+    {
+      "from": "replay",
+      "to": "reads",
+      "kind": "calls",
+      "source_ids": [
+        "replay"
+      ],
+      "explanation": "replay가 counts(got, gt[vid])를 호출해 채점합니다."
+    },
+    {
+      "from": "replay",
+      "to": "bisect",
+      "kind": "calls",
+      "source_ids": [
+        "replay"
+      ],
+      "explanation": "stop이 있으면 replay가 bisect(full[vid], got, stop)를 호출합니다."
+    },
+    {
+      "from": "validate",
+      "to": "replay",
+      "kind": "calls",
+      "source_ids": [
+        "validate"
+      ],
+      "explanation": "검증 단계가 실제 5개 조건마다 replay(cid)를 호출합니다."
+    },
+    {
+      "from": "explore",
+      "to": "token",
+      "kind": "calls",
+      "source_ids": [
+        "explore"
+      ],
+      "explanation": "탐색 단계가 token_model()을 한 번 호출해 직선을 얻습니다."
+    },
+    {
+      "from": "explore",
+      "to": "replay",
+      "kind": "calls",
+      "source_ids": [
+        "explore"
+      ],
+      "explanation": "탐색 단계가 44개 조합마다 replay(cid, stop)를 호출합니다."
+    },
+    {
+      "from": "entry",
+      "to": "replay",
+      "kind": "data_flow",
+      "source_ids": [
+        "entry",
+        "replay"
+      ],
+      "explanation": "main에서 만든 full·gt·videos를 replay가 닫힌 변수로 씁니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-238",
+    "walkthrough_id": "S15P31E109-238",
+    "snapshot_digest": "81bc46a53408e1a63c24af924cb341f3868bb7307a2bd889cd84933a24e75e54"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

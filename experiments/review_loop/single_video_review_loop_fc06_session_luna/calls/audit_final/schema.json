@@ -1,0 +1,166 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "event_id": {
+            "type": "string"
+          },
+          "term_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ingredient_addition",
+                  "stir_mix",
+                  "transfer_out",
+                  "idle_observe",
+                  "visible_bubbling"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mapping_status": {
+            "type": "string",
+            "enum": [
+              "matched",
+              "ambiguous",
+              "out_of_vocabulary"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "event_id",
+          "term_code",
+          "mapping_status",
+          "reason"
+        ]
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "missing_action",
+              "state_conflict",
+              "uncertain_boundary",
+              "unsupported_claim",
+              "duplicate_event",
+              "coverage_gap"
+            ]
+          },
+          "from_s": {
+            "type": "number"
+          },
+          "to_s": {
+            "type": "number"
+          },
+          "prior_frame_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_frame_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "event_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "question": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "need_reobserve": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "from_s",
+          "to_s",
+          "prior_frame_ids",
+          "next_frame_ids",
+          "event_ids",
+          "question",
+          "reason",
+          "priority",
+          "need_reobserve"
+        ]
+      }
+    },
+    "resolutions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "issue_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "supported_by_new_observations",
+              "refuted",
+              "unresolved"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "issue_id",
+          "status",
+          "reason"
+        ]
+      }
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "mappings",
+    "issues",
+    "resolutions",
+    "note"
+  ]
+}

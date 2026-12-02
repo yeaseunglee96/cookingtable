@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>진행 표시 키트</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../../../app.css">
+<link rel="stylesheet" href="../progress.css">
+<link rel="stylesheet" href="example.css">
+<script src="../progress.js" defer></script>
+<script src="example.js" defer></script>
+</head>
+<body>
+<div class="sheet">
+  <header class="nav">
+    <a class="logo" href="../../../" aria-label="UI 판단 기준 처음으로"><span class="logo-dot" aria-hidden="true"></span>판단 기준</a>
+    <nav class="nav-links" aria-label="구역"><a href="#bars">막대</a><a href="#rings">원형</a><a href="#steps">단계</a><a href="#use">쓰는 법</a></nav>
+    <label class="ex-ctl">값 <input id="ex-v" type="range" min="0" max="100" value="47"> <output id="ex-out">47%</output></label>
+    <button class="ex-theme" id="ex-theme" type="button" aria-pressed="false">어둡게</button>
+  </header>
+  <main id="main" class="in pk-scope">
+    <section class="ex-hero">
+      <p class="ex-kicker">kits/progress</p>
+      <h1>진행 표시 키트</h1>
+      <p>얼마나 왔는지, 지금 어느 단계인지를 숫자와 함께 보여 주는 조각 16가지입니다. 위 값 막대를 움직이면 모든 예시가 함께 바뀝니다.
+        QuixStudio 무료 컴포넌트의 종류 구성을 참고해 이 페이지의 색·글꼴로 새로 만들었고, 원본 코드는 들어 있지 않습니다.</p>
+    </section>
+    <section id="bars" class="ex-sec"><h2>막대</h2><div class="ex-grid" data-group="bars"></div></section>
+    <section id="rings" class="ex-sec"><h2>원형</h2><div class="ex-grid" data-group="rings"></div></section>
+    <section id="steps" class="ex-sec"><h2>단계</h2><div class="ex-grid" data-group="steps"></div></section>
+    <section id="use" class="ex-sec ex-use"><h2>쓰는 법</h2>
+      <ol>
+        <li><code>progress.css</code>를 읽고 예시의 마크업을 복사합니다. 값은 <code>style="--v:.47"</code>(0~1)로 넣으면 스크립트 없이 그려집니다.</li>
+        <li>값을 바꾸거나 숫자를 따라 올리려면 <code>progress.js</code>를 읽고 <code>PK.set(요소, 0.47)</code>, <code>PK.count(요소, 1417)</code>을 부릅니다.</li>
+        <li>색은 <code>--pk-fill</code>·<code>--pk-fill-2</code>·<code>--pk-hot</code>·<code>--pk-track</code>을 쓰는 화면의 토큰으로 덮어씁니다. 어두운 화면은 <code>.pk-dark</code>나 <code>[data-theme=dark]</code>.</li>
+        <li>막대에는 <code>role="progressbar"</code>와 이름(<code>aria-label</code>)을 붙이고, 숫자를 글자로도 함께 적습니다. 색만으로 상태를 전하지 않습니다.</li>
+      </ol>
+      <p>자세한 설명은 <a href="../README.md">README</a>.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

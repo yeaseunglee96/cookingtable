@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "synthetic_only": true,
+  "generation_command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe",
+    "-v",
+    "error",
+    "-n",
+    "-f",
+    "lavfi",
+    "-i",
+    "color=c=red:s=96x64:r=4:d=1",
+    "-c:v",
+    "mpeg4",
+    "-q:v",
+    "3",
+    "-threads",
+    "1",
+    "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\diagnostics\\20261020_border_decode_synthetic_v1\\color_fixture.mp4"
+  ],
+  "generation_exit_code": 0,
+  "source_video_sha256": "b0d2d3273352e4b9f5bb493128bf2a8a7c91d733c3764e25595ee7cde21a5bcf",
+  "ffmpeg_sha256": "2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3",
+  "decoded_frames_per_replay": 4,
+  "replays": 2,
+  "decoded_frame_shape": [
+    128,
+    192,
+    3
+  ],
+  "frame_hashes": [
+    "9d69c08263a261c78c588ef987bd8fc595e1614ed6cbcf64ad9126708b73c9ca",
+    "9d69c08263a261c78c588ef987bd8fc595e1614ed6cbcf64ad9126708b73c9ca",
+    "9d69c08263a261c78c588ef987bd8fc595e1614ed6cbcf64ad9126708b73c9ca",
+    "9d69c08263a261c78c588ef987bd8fc595e1614ed6cbcf64ad9126708b73c9ca"
+  ],
+  "original_cohort_frames_decoded": 0,
+  "scope": "Test decoder options/dimensions/full pipe reads/hash replay on a generated1s color fixture;not original cohort or cue usefulness. Fixture MP4 stays local,not forced into Git.",
+  "paid_calls": 0,
+  "new_model_forwards": 0
+}

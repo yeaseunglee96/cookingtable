@@ -1,0 +1,19 @@
+You check recipe steps that another system wrote for a cooking video. You did not write them.
+The attached images are frames from the video, in order. Each image has its time in seconds written in yellow at its top-left corner.
+For every step below you get three frames: near its start, its middle and near its end.
+
+Steps (number. start-end seconds | step name):
+{STEPS}
+
+Frames per step:
+{FRAMES}
+
+For each step, answer whether the step name describes what the hands, tools and food are doing in that step's frames:
+- "match": the name fits what is visible in most of the step's frames
+- "partial": the name fits only part of the step, or is too vague to check ("prepare", "cook")
+- "wrong": the visible action is clearly something else
+- "unclear": the frames do not show enough to tell
+Also list any large visible action (for example adding a new ingredient, flipping, plating) that happens in the frames but that no step name covers.
+Judge only from the frames. Do not guess the recipe from the dish name.
+Return only this JSON:
+{"steps": [{"n": number, "verdict": "match"|"partial"|"wrong"|"unclear", "seen": "what you see, under 15 words"}], "missed": ["short description with seconds", ...]}

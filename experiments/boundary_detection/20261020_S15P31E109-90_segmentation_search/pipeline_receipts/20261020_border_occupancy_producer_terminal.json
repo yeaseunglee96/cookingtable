@@ -1,0 +1,57 @@
+{
+  "status": "producer_passed_independent_audit_running",
+  "observed_utc": "2026-10-20T09:18:37.071884+00:00",
+  "producer": {
+    "role": "producer",
+    "script": "border_occupancy_features.py",
+    "source_sha256": "d1c222ca590dca9a409061e004c1f9c92ecf1babacf4b6fa4c22514fc08cd7b1",
+    "pid": 3280,
+    "create_time": 1792485402.18996,
+    "command": [
+      "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-u",
+      "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\border_occupancy_features.py",
+      "--cache-id",
+      "20261020_border_occupancy_4fps_v1"
+    ],
+    "status": "passed",
+    "exit_code": 0,
+    "elapsed_seconds": 2418.3021790000057,
+    "stdout_sha256": "47d732e0a5b63b64828162ccf551d710f3eeffa4c2223cbe6d4209b70cec5157",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "audit_process_at_observation": {
+    "role": "audit",
+    "script": "verify_border_occupancy_features.py",
+    "source_sha256": "c9785faf19009cd3925e5afd1cf345a468f76661292def17de0f2774a230e4c3",
+    "pid": 2908,
+    "create_time": 1792487820.4974637,
+    "command": [
+      "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-u",
+      "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_border_occupancy_features.py",
+      "--cache-id",
+      "20261020_border_occupancy_4fps_v1"
+    ],
+    "status": "running"
+  },
+  "producer_execution_code_commit": "3d1572106a6c233deeb8dde8b1048856f015ccd3",
+  "metadata_hashes": {
+    "protocol.json": "33edf4fc58d59d85f8fc0099afd568005a1a456dbbfe875db47258aa838b5d67",
+    "receipts.json": "989949b187e95412a3e775300f96c9be5d48af3c2d4935e64663fb83a0ad1774",
+    "validation.json": "b6fd90af385f9d5acd0b137ee1085efd9cf5695974d59e2cdc590e4451f7ae51",
+    "progress.json": "1ea5add3ab8ce181d1e8a75617d6fff9da070932605c0ca1487cbcfa975d38f4"
+  },
+  "videos": 32,
+  "decoded_frames": 35524,
+  "channels": 12,
+  "numeric_values": 426288,
+  "local_npz_bytes": 3065924,
+  "archive_hash_shape_time_bounds_intake_passed": true,
+  "independent_geometry_audit_complete": false,
+  "semantic_mask_review_complete": false,
+  "detector_benchmark_complete": false,
+  "scope": "Producer terminal snapshot and all NPZ archive/array hashes,shape,time grid and finite0..1 values checked. Not independent pixel geometry or semantic review. NPZ files remain local reproducible cache.",
+  "new_model_forwards": 0,
+  "paid_calls": 0
+}

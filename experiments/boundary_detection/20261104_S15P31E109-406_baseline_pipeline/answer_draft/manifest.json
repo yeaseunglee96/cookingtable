@@ -1,0 +1,90 @@
+{
+ "note": "Claude(claude-opus-5-5, Claude Code)가 1fps 프레임을 보고 만든 AI 정답 초안. 사람 검수 전. labels_<작성자>.csv·labels.csv가 아니다.",
+ "rules": [
+  "start_s,end_s,label, 정수 초",
+  "보통 3초 이상 단위, 더 짧은 동작은 이웃 구간에 합침",
+  "Gemini 라벨 문체(동명사 + 대상)"
+ ],
+ "clips": {
+  "ai100-4faa3228af34": {
+   "split": "test",
+   "blind": false,
+   "blind_note": "라벨 전에 이 클립의 Gemini·Luna 라벨을 이미 봄. 사용자가 93~112초 descaling 확인",
+   "frames": "1fps 384px 4x4 시트 11장 + 1280x720 싱크 영역 확대 시트 2장(62~81초, 94~138초)",
+   "wall_s": 190.7,
+   "est_image_tokens": 23500,
+   "low_confidence": [
+    "65-79 descaling(칼 작업, 긁기 동작 일부만 보임)",
+    "112-138 washing(128~130초 칼을 쥐고 있을 수 있음)"
+   ],
+   "csv_sha256": "0008eb408326e13c82b36ecbbad8cb592c7a50342402a0e7136fd42325179a1e",
+   "human_reviewed": false
+  },
+  "ai100-13549f42da9d": {
+   "split": "dev",
+   "blind": true,
+   "blind_note": "저장 전까지 이 클립의 Gemini·Luna·f5 라벨을 열지 않음",
+   "frames": "1fps 384px 4x4 시트 + 전체 해상도 프레임 1장(30초)로 재료 확인",
+   "images_read": 7,
+   "wall_s": 32.6,
+   "est_image_tokens": 10551,
+   "low_confidence": [
+    "재료 이름: 말린 생선(황태로 보임)"
+   ],
+   "csv_sha256": "c1cc51be0a0cfb19d76cb6025989ce71ec1cc1a371b14d1d98670c2c34aa6894",
+   "human_reviewed": false
+  },
+  "ai100-3958c6b18a9e": {
+   "split": "dev",
+   "blind": true,
+   "blind_note": "저장 전까지 이 클립의 Gemini·Luna·f5 라벨을 열지 않음",
+   "frames": "1fps 384px 4x4 시트 + 없음",
+   "images_read": 11,
+   "wall_s": 48.6,
+   "est_image_tokens": 19464,
+   "low_confidence": [
+    "111-115 불 끄기(111초 손만 보임)",
+    "139-144 그릇 정리"
+   ],
+   "csv_sha256": "5f3b9d96219b6d9add462fc5895895e129d441d0665239565a049e808aefacb0",
+   "human_reviewed": false
+  },
+  "ai100-3ce9bf3cac1d": {
+   "split": "dev",
+   "blind": true,
+   "blind_note": "저장 전까지 이 클립의 Gemini·Luna·f5 라벨을 열지 않음",
+   "frames": "1fps 384px 4x4 시트 + 조리대 영역 확대 시트 2장(전체 해상도)",
+   "images_read": 13,
+   "wall_s": 96.7,
+   "est_image_tokens": 23842,
+   "low_confidence": [
+    "0-10 시작 정리",
+    "130-142 간 맞추기(손 동작이 작음)",
+    "152-163 이름(된장 거르기로 보임)"
+   ],
+   "csv_sha256": "e34cf5e9936d01817b918e5cc6ccef8e24534983b409bbe5761b7e7778e18e80",
+   "human_reviewed": false
+  },
+  "ai100-4173b74a6c02": {
+   "split": "dev",
+   "blind": true,
+   "blind_note": "저장 전까지 이 클립의 Gemini·Luna·f5 라벨을 열지 않음",
+   "frames": "1fps 384px 4x4 시트 + 없음",
+   "images_read": 7,
+   "wall_s": 40.4,
+   "est_image_tokens": 12386,
+   "low_confidence": [
+    "29-32 콩나물로 보임(재료 확인 안 됨)"
+   ],
+   "csv_sha256": "605beac0ba3deb62b8a1cc23ba1f25fd0ed2aa3ab3a31fa8df7bd330103882e1",
+   "human_reviewed": false
+  }
+ },
+ "dev_selection_rule": "f5 split dev 중 길이 90~200초, 클립 id 정렬 앞 4개(라벨을 보지 않고 길이만으로 고름)",
+ "dev_selected": [
+  "ai100-13549f42da9d",
+  "ai100-3958c6b18a9e",
+  "ai100-3ce9bf3cac1d",
+  "ai100-4173b74a6c02"
+ ]
+}

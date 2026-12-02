@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "jira_key": "S15P31E109-198",
+  "status": "proposal_not_an_executed_release",
+  "product_decisions": {
+    "first_surface": null,
+    "audience": null,
+    "authentication_provider": null,
+    "target_release_at": null,
+    "unknown_reason": "First surface/audience asked asynchronously; date/version/authentication not agreed. Sprint end is not an agreed release date."
+  },
+  "release_identity": {
+    "release_id": null,
+    "version": null,
+    "source_commit": null,
+    "build_artifacts": [],
+    "api_contract_version": null,
+    "model_artifact_sha256": null,
+    "preprocessing_policy_version": null,
+    "db_schema_from": null,
+    "db_schema_to": null,
+    "migration_artifact": null,
+    "unknown_reason": "No release candidate selected, no deployment performed. Research outputs are not automatically promoted."
+  },
+  "proposed_minimum_journey": [
+    "identity and ownership if required",
+    "video select or register",
+    "analysis request",
+    "job state and meaningful failure",
+    "validated segment result",
+    "result export"
+  ],
+  "proposed_evidence": [
+    "one-user end-to-end journey",
+    "cross-owner access rejected",
+    "duplicate request and response-loss retry",
+    "worker stop and partial artifact handling",
+    "build/API/model/schema compatibility",
+    "health/readiness at selected version",
+    "app rollback compatibility and separate DB restore scope"
+  ],
+  "evidence_execution_state": "not_executed",
+  "scope_boundaries": {
+    "existing_19_contracts": "research execution integrity preparation; not complete product acceptance",
+    "schema_gaps": "identity/ownership and job/attempt control absent from current draft research schema; product design required before DDL",
+    "git_policy": "master central; direct push allowed and MR optional; no new forced review or permanent branches",
+    "migration_and_production": "No DDL, migration, server changes, push, merge or release performed by this proposal."
+  },
+  "planning_context": {
+    "sprint_id": 59167,
+    "sprint_end": "2026-10-30T18:00:00+09:00",
+    "sprint_end_is_release_date": false,
+    "related_issues": [
+      "S15P31E109-194",
+      "S15P31E109-198",
+      "S15P31E109-199",
+      "S15P31E109-200",
+      "S15P31E109-201"
+    ]
+  },
+  "pipeline_composition": {
+    "manifest_id": null,
+    "manifest_hash": null,
+    "S1": null,
+    "S2": null,
+    "S3_reader": null,
+    "S4": null,
+    "reason": "No runtime adapter or adopted pipeline manifest yet; see pipeline_contract.json"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "task": "S15P31E109-211",
+  "generated_at": "2026-10-26T15:06:22.040105+00:00",
+  "branch": "work/operations-dashboard-redesign",
+  "base_head": "46e386e23121a90e3eb46debb5f66ce586a504b6",
+  "git_state": "uncommitted local changes; no push/MR/deploy",
+  "files": [
+    {
+      "path": "tools/admin_dashboard/index.html",
+      "bytes": 4341,
+      "sha256": "d462fcd585ec6fbe793f694ee8f7a746a4b475ee1e9e711a19ec086c03349377",
+      "entrypoints": []
+    },
+    {
+      "path": "tools/admin_dashboard/dashboard.css",
+      "bytes": 30807,
+      "sha256": "3282c8eb173c36172574001f504fa5ad361a39a6be7fb63d8efbb35d7fd933bc",
+      "entrypoints": []
+    },
+    {
+      "path": "tools/admin_dashboard/dashboard.js",
+      "bytes": 27200,
+      "sha256": "058a21ecd0be72249b7d0147db910d978460323a62a376e530d7d77e7d7186e2",
+      "entrypoints": [
+        {
+          "line": 20,
+          "signature": "function render(){"
+        },
+        {
+          "line": 62,
+          "signature": "function renderVideos(){const vs=matchingVideos();$('video-results').innerHTML=vs.length?(layout==='board'?board(vs):`<div class=\"card table-wrap\"><table><thead><tr><th>\uc601"
+        }
+      ]
+    },
+    {
+      "path": "tools/admin_dashboard/runtime.js",
+      "bytes": 22111,
+      "sha256": "41df62319c9438af1037b25ed1396250e5973e42607489aa51ea96fb8d9da992",
+      "entrypoints": [
+        {
+          "line": 18,
+          "signature": "async function refresh(){"
+        },
+        {
+          "line": 39,
+          "signature": "function mount(id){view=document.getElementById(id);paint();if(auth)refresh();}"
+        },
+        {
+          "line": 42,
+          "signature": "function paint(){"
+        },
+        {
+          "line": 72,
+          "signature": "function flow(r){"
+        },
+        {
+          "line": 78,
+          "signature": "function selectedPipeline(s){"
+        },
+        {
+          "line": 83,
+          "signature": "function orchestrator(s){"
+        },
+        {
+          "line": 88,
+          "signature": "function measured(r){"
+        }
+      ]
+    },
+    {
+      "path": "tools/admin_dashboard/runtime_contract.js",
+      "bytes": 9699,
+      "sha256": "f98efe0e0d2151923ba052e0827e463ec20f163b728723e60b39dbdd88fef6ce",
+      "entrypoints": [
+        {
+          "line": 19,
+          "signature": "function normalize(raw) {"
+        },
+        {
+          "line": 63,
+          "signature": "function flowNodes(r){"
+        }
+      ]
+    },
+    {
+      "path": "tools/admin_dashboard/serve_runtime.py",
+      "bytes": 6374,
+      "sha256": "409855e394f5c24c47d6708142722c4c1879078898a1bc884157034afc057b31",
+      "entrypoints": [
+        {
+          "line": 20,
+          "signature": "def target_path(path):"
+        },
+        {
+          "line": 59,
+          "signature": "def do_GET(self):"
+        }
+      ]
+    },
+    {
+      "path": "tools/admin_dashboard/capture_runtime.py",
+      "bytes": 2901,
+      "sha256": "88540580b0437093f4d5a62ef45f52974e918009a3cd093f66aacea6c31881a9",
+      "entrypoints": [
+        {
+          "line": 16,
+          "signature": "def read_json(path, authorization=None):"
+        }
+      ]
+    },
+    {
+      "path": "tools/admin_dashboard/test_runtime_contract.cjs",
+      "bytes": 7727,
+      "sha256": "50b3d23ad59096f79f8bacf66c46777dc34f6d90555a0229b048c945465f631c",
+      "entrypoints": []
+    },
+    {
+      "path": "tools/admin_dashboard/test_runtime_proxy.py",
+      "bytes": 3819,
+      "sha256": "d909f0e9e78a470bfbd4ec384dce15cc1fa994fd4757a1d91ff953c18b3826ee",
+      "entrypoints": []
+    },
+    {
+      "path": "tools/admin_dashboard/README.md",
+      "bytes": 10566,
+      "sha256": "18f3debcd14d7ebfe99f15170cbef9f2f654e9c4ed5e7e18cd7922c25598cb19",
+      "entrypoints": []
+    }
+  ],
+  "preserved": {
+    "historical_snapshot_unchanged": true,
+    "build_script_unchanged": true,
+    "watch_server_unchanged": true
+  },
+  "routes": {
+    "preview": "http://127.0.0.1:8875/#runtime",
+    "upstream": "http://127.0.0.1:8000",
+    "allowlisted_GET": [
+      "/api/healthz",
+      "/ops/v1/runtime?limit=50",
+      "/ops/v1/reconciliation"
+    ],
+    "worker_commands": false
+  },
+  "review_notes": [
+    "Read runtime.mount->refresh->GET proxy->normalize->paint/selectedPipeline/flow/measured.",
+    "OPS Authorization in runtime memory only, cleared on disconnect/pagehide; no shipped fixture password/worker authority.",
+    "Read raw authenticated GET captures under verification; actual-measurement checks distinguish SQL-origin/worker stage/process clocks and manual dispatch wait.",
+    "Logical pipeline nodes do not infer completed stages or latency from receipts. Failed/unpublished result cannot populate validated measurements.",
+    "Final shared E2E remains OPEN; local SQL INSERT/UPDATE clocks visible after commit, not physical commit timestamps."
+  ]
+}

@@ -1,0 +1,1924 @@
+{
+ "definition": "PREREG.md 4절",
+ "videos": 23,
+ "pod": {
+  "id": "45nv1fra9wcy8e",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "cost_per_hr": 1.79,
+  "adjusted_cost_per_hr": null,
+  "created": "23:43:50",
+  "name": "s15p31e109-710-27b",
+  "tried": [
+   "NVIDIA A100 80GB PCIe",
+   "NVIDIA A100-SXM4-80GB"
+  ]
+ },
+ "c_choice": {
+  "base": "b",
+  "medians": {
+   "a": 43.25,
+   "b": 23.31
+  },
+  "rule": "seq 가운데 값이 작은 쪽, 같으면 b, 23편 끝낸 쪽만"
+ },
+ "b47": {
+  "team16": 0.5500910746812386,
+  "ek7": 0.5490968801313629,
+  "time_s": {
+   "median": 116.93,
+   "max": 245.04,
+   "over_120": 11
+  }
+ },
+ "c47": {
+  "team16": 0.7114754098360656,
+  "ek7": 0.7129720853858785,
+  "time_s": {
+   "median": 30.11,
+   "max": 38.69,
+   "over_120": 0
+  }
+ },
+ "a": {
+  "measured": true,
+  "results": 23,
+  "complete": 23,
+  "not_complete": [],
+  "states": {
+   "ok": 23
+  },
+  "external_api_calls": 0,
+  "model_calls": 138,
+  "failed_calls": 0,
+  "failed_read_calls": 0,
+  "length_cut_calls": 0,
+  "cfg": {
+   "path": "a",
+   "short": false,
+   "think": false
+  },
+  "team16": {
+   "hit": 1240,
+   "den": 2745,
+   "value": 0.4517304189435337,
+   "steps": 125,
+   "human_steps": 302.0,
+   "steps_ratio": 0.4139072847682119,
+   "minus_b47": {
+    "diff": -0.09836065573770492,
+    "ci95": [
+     -0.22969432314410482,
+     0.03196022727272727
+    ]
+   },
+   "minus_c47": {
+    "diff": -0.2597449908925319,
+    "ci95": [
+     -0.3872012960712839,
+     -0.13275613275613277
+    ]
+   }
+  },
+  "ek7": {
+   "hit": 1451,
+   "den": 3045,
+   "value": 0.47651888341543513,
+   "steps": 27,
+   "human_steps": 72.0,
+   "steps_ratio": 0.375,
+   "minus_b47": {
+    "diff": -0.0725779967159278,
+    "ci95": [
+     -0.29484113426716774,
+     0.172289156626506
+    ]
+   },
+   "minus_c47": {
+    "diff": -0.2364532019704434,
+    "ci95": [
+     -0.4514820592823713,
+     -0.018893850910340088
+    ]
+   }
+  },
+  "time_s": {
+   "median": 43.25,
+   "max": 91.33,
+   "min": 20.65,
+   "over_120": [],
+   "read_median": 37.63
+  },
+  "tokens": {
+   "input": 416989,
+   "output": 81222,
+   "read_output_per_video_median": 2832
+  },
+  "conc_wall_s": 313.0,
+  "videos_per_hour": 264.5367412140575,
+  "conc_results": 23,
+  "conc_complete": 23,
+  "usd_per_video_seq": {
+   "median": 0.021504861111111113,
+   "mean": 0.02377305917874396
+  },
+  "usd_per_video_conc": 0.006766545893719807,
+  "criteria": {
+   "c1_all_complete_no_external": true,
+   "c2_all_seq_le_120s": true,
+   "c3_team16_ge_0_661": false,
+   "all": false,
+   "verdict": "속도는 됨, 정확도 모자람",
+   "team16_short_of_0_661": 0.2092695810564662
+  },
+  "per_video": {
+   "sha256-03c4a9ca683f": {
+    "set": "team16",
+    "hit": 179,
+    "den": 193,
+    "value": 0.927461139896373,
+    "b47_value": 0.9689119170984456,
+    "steps": 8,
+    "human_steps": 13.0,
+    "time_s": 42.38,
+    "b47_time_s": 143.67,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-07562391322b": {
+    "set": "team16",
+    "hit": 19,
+    "den": 167,
+    "value": 0.11377245508982035,
+    "b47_value": 0.4491017964071856,
+    "steps": 4,
+    "human_steps": 19.0,
+    "time_s": 43.57,
+    "b47_time_s": 128.09,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-237df28acd31": {
+    "set": "team16",
+    "hit": 97,
+    "den": 291,
+    "value": 0.3333333333333333,
+    "b47_value": 0.7697594501718213,
+    "steps": 6,
+    "human_steps": 29.0,
+    "time_s": 60.64,
+    "b47_time_s": 175.48,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-42eb79bb7b8d": {
+    "set": "team16",
+    "hit": 21,
+    "den": 133,
+    "value": 0.15789473684210525,
+    "b47_value": 0.6240601503759399,
+    "steps": 4,
+    "human_steps": 18.0,
+    "time_s": 40.3,
+    "b47_time_s": 160.35,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-4dfe8fdaf17a": {
+    "set": "team16",
+    "hit": 77,
+    "den": 247,
+    "value": 0.3117408906882591,
+    "b47_value": 0.3562753036437247,
+    "steps": 5,
+    "human_steps": 20.0,
+    "time_s": 52.35,
+    "b47_time_s": 169.09,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-6ab41cfcdba4": {
+    "set": "team16",
+    "hit": 151,
+    "den": 195,
+    "value": 0.7743589743589744,
+    "b47_value": 0.8307692307692308,
+    "steps": 12,
+    "human_steps": 12.0,
+    "time_s": 57.54,
+    "b47_time_s": 116.93,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-714664eea0a8": {
+    "set": "team16",
+    "hit": 110,
+    "den": 120,
+    "value": 0.9166666666666666,
+    "b47_value": 0.8666666666666667,
+    "steps": 3,
+    "human_steps": 5.0,
+    "time_s": 21.36,
+    "b47_time_s": 79.75,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-a4662d08597e": {
+    "set": "team16",
+    "hit": 0,
+    "den": 135,
+    "value": 0.0,
+    "b47_value": 0.037037037037037035,
+    "steps": 5,
+    "human_steps": 25.0,
+    "time_s": 76.85,
+    "b47_time_s": 202.73,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-aa528944a4a3": {
+    "set": "team16",
+    "hit": 16,
+    "den": 109,
+    "value": 0.14678899082568808,
+    "b47_value": 0.5688073394495413,
+    "steps": 17,
+    "human_steps": 33.0,
+    "time_s": 91.33,
+    "b47_time_s": 245.04,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-ae125f5dd5b3": {
+    "set": "team16",
+    "hit": 84,
+    "den": 109,
+    "value": 0.7706422018348624,
+    "b47_value": 0.7798165137614679,
+    "steps": 7,
+    "human_steps": 28.0,
+    "time_s": 62.39,
+    "b47_time_s": 160.49,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-ca2f567d41c9": {
+    "set": "team16",
+    "hit": 20,
+    "den": 117,
+    "value": 0.17094017094017094,
+    "b47_value": 0.6068376068376068,
+    "steps": 8,
+    "human_steps": 24.0,
+    "time_s": 83.47,
+    "b47_time_s": 186.73,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-cb17d5707819": {
+    "set": "team16",
+    "hit": 106,
+    "den": 144,
+    "value": 0.7361111111111112,
+    "b47_value": 0.7361111111111112,
+    "steps": 13,
+    "human_steps": 10.0,
+    "time_s": 62.08,
+    "b47_time_s": 115.84,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-d9d173a08b13": {
+    "set": "team16",
+    "hit": 154,
+    "den": 257,
+    "value": 0.5992217898832685,
+    "b47_value": 0.2140077821011673,
+    "steps": 19,
+    "human_steps": 19.0,
+    "time_s": 81.35,
+    "b47_time_s": 234.35,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-dccab305e722": {
+    "set": "team16",
+    "hit": 71,
+    "den": 99,
+    "value": 0.7171717171717171,
+    "b47_value": 0.5959595959595959,
+    "steps": 4,
+    "human_steps": 20.0,
+    "time_s": 20.65,
+    "b47_time_s": 52.41,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-e278c5b57242": {
+    "set": "team16",
+    "hit": 10,
+    "den": 211,
+    "value": 0.04739336492890995,
+    "b47_value": 0.13270142180094788,
+    "steps": 4,
+    "human_steps": 16.0,
+    "time_s": 43.25,
+    "b47_time_s": 160.77,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-e65db103d9c6": {
+    "set": "team16",
+    "hit": 125,
+    "den": 218,
+    "value": 0.573394495412844,
+    "b47_value": 0.5321100917431193,
+    "steps": 6,
+    "human_steps": 11.0,
+    "time_s": 48.16,
+    "b47_time_s": 113.19,
+    "complete": true,
+    "state": "ok"
+   },
+   "P04_05_s450": {
+    "set": "ek7",
+    "hit": 65,
+    "den": 518,
+    "value": 0.12548262548262548,
+    "b47_value": 0.6254826254826255,
+    "steps": 6,
+    "human_steps": 12.67,
+    "time_s": 32.16,
+    "b47_time_s": 88.33,
+    "complete": true,
+    "state": "ok"
+   },
+   "P05_08_s705": {
+    "set": "ek7",
+    "hit": 105,
+    "den": 440,
+    "value": 0.23863636363636365,
+    "b47_value": 0.4431818181818182,
+    "steps": 6,
+    "human_steps": 12.0,
+    "time_s": 32.16,
+    "b47_time_s": 80.16,
+    "complete": true,
+    "state": "ok"
+   },
+   "P12_02_s465": {
+    "set": "ek7",
+    "hit": 78,
+    "den": 390,
+    "value": 0.2,
+    "b47_value": 0.4076923076923077,
+    "steps": 3,
+    "human_steps": 9.33,
+    "time_s": 27.51,
+    "b47_time_s": 74.29,
+    "complete": true,
+    "state": "ok"
+   },
+   "P20_01_s465": {
+    "set": "ek7",
+    "hit": 291,
+    "den": 478,
+    "value": 0.608786610878661,
+    "b47_value": 0.38702928870292885,
+    "steps": 1,
+    "human_steps": 11.67,
+    "time_s": 28.13,
+    "b47_time_s": 83.06,
+    "complete": true,
+    "state": "ok"
+   },
+   "P24_09_s495": {
+    "set": "ek7",
+    "hit": 316,
+    "den": 402,
+    "value": 0.7860696517412935,
+    "b47_value": 0.9800995024875622,
+    "steps": 3,
+    "human_steps": 7.33,
+    "time_s": 30.75,
+    "b47_time_s": 90.45,
+    "complete": true,
+    "state": "ok"
+   },
+   "P26_117_s240": {
+    "set": "ek7",
+    "hit": 413,
+    "den": 522,
+    "value": 0.7911877394636015,
+    "b47_value": 0.38697318007662834,
+    "steps": 1,
+    "human_steps": 9.33,
+    "time_s": 26.8,
+    "b47_time_s": 88.92,
+    "complete": true,
+    "state": "ok"
+   },
+   "P35_103_s30": {
+    "set": "ek7",
+    "hit": 183,
+    "den": 295,
+    "value": 0.6203389830508474,
+    "b47_value": 0.7220338983050848,
+    "steps": 7,
+    "human_steps": 9.67,
+    "time_s": 34.49,
+    "b47_time_s": 79.58,
+    "complete": true,
+    "state": "ok"
+   }
+  }
+ },
+ "b": {
+  "measured": true,
+  "results": 23,
+  "complete": 23,
+  "not_complete": [],
+  "states": {
+   "ok": 23
+  },
+  "external_api_calls": 0,
+  "model_calls": 138,
+  "failed_calls": 0,
+  "failed_read_calls": 0,
+  "length_cut_calls": 0,
+  "cfg": {
+   "path": "b",
+   "short": true,
+   "think": false
+  },
+  "team16": {
+   "hit": 1181,
+   "den": 2745,
+   "value": 0.4302367941712204,
+   "steps": 108,
+   "human_steps": 302.0,
+   "steps_ratio": 0.3576158940397351,
+   "minus_b47": {
+    "diff": -0.11985428051001823,
+    "ci95": [
+     -0.19050802139037434,
+     -0.056551174830744726
+    ]
+   },
+   "minus_c47": {
+    "diff": -0.2812386156648452,
+    "ci95": [
+     -0.4300634091756807,
+     -0.13713539399216368
+    ]
+   }
+  },
+  "ek7": {
+   "hit": 1368,
+   "den": 3045,
+   "value": 0.4492610837438424,
+   "steps": 32,
+   "human_steps": 72.0,
+   "steps_ratio": 0.4444444444444444,
+   "minus_b47": {
+    "diff": -0.09983579638752055,
+    "ci95": [
+     -0.27505827505827507,
+     0.09347553324968633
+    ]
+   },
+   "minus_c47": {
+    "diff": -0.26371100164203615,
+    "ci95": [
+     -0.3822930800542741,
+     -0.1437145715238413
+    ]
+   }
+  },
+  "time_s": {
+   "median": 23.31,
+   "max": 41.22,
+   "min": 12.73,
+   "over_120": [],
+   "read_median": 17.14
+  },
+  "tokens": {
+   "input": 416453,
+   "output": 32385,
+   "read_output_per_video_median": 1152
+  },
+  "conc_wall_s": 198.3,
+  "videos_per_hour": 417.5491679273827,
+  "conc_results": 23,
+  "conc_complete": 23,
+  "usd_per_video_seq": {
+   "median": 0.01159025,
+   "mean": 0.01247962922705314
+  },
+  "usd_per_video_conc": 0.004286920289855073,
+  "criteria": {
+   "c1_all_complete_no_external": true,
+   "c2_all_seq_le_120s": true,
+   "c3_team16_ge_0_661": false,
+   "all": false,
+   "verdict": "속도는 됨, 정확도 모자람",
+   "team16_short_of_0_661": 0.23076320582877952
+  },
+  "per_video": {
+   "sha256-03c4a9ca683f": {
+    "set": "team16",
+    "hit": 180,
+    "den": 193,
+    "value": 0.9326424870466321,
+    "b47_value": 0.9689119170984456,
+    "steps": 4,
+    "human_steps": 13.0,
+    "time_s": 22.78,
+    "b47_time_s": 143.67,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-07562391322b": {
+    "set": "team16",
+    "hit": 25,
+    "den": 167,
+    "value": 0.1497005988023952,
+    "b47_value": 0.4491017964071856,
+    "steps": 5,
+    "human_steps": 19.0,
+    "time_s": 23.31,
+    "b47_time_s": 128.09,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-237df28acd31": {
+    "set": "team16",
+    "hit": 116,
+    "den": 291,
+    "value": 0.39862542955326463,
+    "b47_value": 0.7697594501718213,
+    "steps": 6,
+    "human_steps": 29.0,
+    "time_s": 30.63,
+    "b47_time_s": 175.48,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-42eb79bb7b8d": {
+    "set": "team16",
+    "hit": 51,
+    "den": 133,
+    "value": 0.38345864661654133,
+    "b47_value": 0.6240601503759399,
+    "steps": 4,
+    "human_steps": 18.0,
+    "time_s": 21.36,
+    "b47_time_s": 160.35,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-4dfe8fdaf17a": {
+    "set": "team16",
+    "hit": 79,
+    "den": 247,
+    "value": 0.31983805668016196,
+    "b47_value": 0.3562753036437247,
+    "steps": 6,
+    "human_steps": 20.0,
+    "time_s": 24.73,
+    "b47_time_s": 169.09,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-6ab41cfcdba4": {
+    "set": "team16",
+    "hit": 153,
+    "den": 195,
+    "value": 0.7846153846153846,
+    "b47_value": 0.8307692307692308,
+    "steps": 14,
+    "human_steps": 12.0,
+    "time_s": 41.22,
+    "b47_time_s": 116.93,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-714664eea0a8": {
+    "set": "team16",
+    "hit": 104,
+    "den": 120,
+    "value": 0.8666666666666667,
+    "b47_value": 0.8666666666666667,
+    "steps": 3,
+    "human_steps": 5.0,
+    "time_s": 12.99,
+    "b47_time_s": 79.75,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-a4662d08597e": {
+    "set": "team16",
+    "hit": 0,
+    "den": 135,
+    "value": 0.0,
+    "b47_value": 0.037037037037037035,
+    "steps": 7,
+    "human_steps": 25.0,
+    "time_s": 36.04,
+    "b47_time_s": 202.73,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-aa528944a4a3": {
+    "set": "team16",
+    "hit": 50,
+    "den": 109,
+    "value": 0.45871559633027525,
+    "b47_value": 0.5688073394495413,
+    "steps": 8,
+    "human_steps": 33.0,
+    "time_s": 35.21,
+    "b47_time_s": 245.04,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-ae125f5dd5b3": {
+    "set": "team16",
+    "hit": 70,
+    "den": 109,
+    "value": 0.6422018348623854,
+    "b47_value": 0.7798165137614679,
+    "steps": 8,
+    "human_steps": 28.0,
+    "time_s": 30.87,
+    "b47_time_s": 160.49,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-ca2f567d41c9": {
+    "set": "team16",
+    "hit": 36,
+    "den": 117,
+    "value": 0.3076923076923077,
+    "b47_value": 0.6068376068376068,
+    "steps": 8,
+    "human_steps": 24.0,
+    "time_s": 36.84,
+    "b47_time_s": 186.73,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-cb17d5707819": {
+    "set": "team16",
+    "hit": 109,
+    "den": 144,
+    "value": 0.7569444444444444,
+    "b47_value": 0.7361111111111112,
+    "steps": 13,
+    "human_steps": 10.0,
+    "time_s": 39.54,
+    "b47_time_s": 115.84,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-d9d173a08b13": {
+    "set": "team16",
+    "hit": 46,
+    "den": 257,
+    "value": 0.17898832684824903,
+    "b47_value": 0.2140077821011673,
+    "steps": 9,
+    "human_steps": 19.0,
+    "time_s": 34.05,
+    "b47_time_s": 234.35,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-dccab305e722": {
+    "set": "team16",
+    "hit": 59,
+    "den": 99,
+    "value": 0.5959595959595959,
+    "b47_value": 0.5959595959595959,
+    "steps": 4,
+    "human_steps": 20.0,
+    "time_s": 12.73,
+    "b47_time_s": 52.41,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-e278c5b57242": {
+    "set": "team16",
+    "hit": 9,
+    "den": 211,
+    "value": 0.04265402843601896,
+    "b47_value": 0.13270142180094788,
+    "steps": 4,
+    "human_steps": 16.0,
+    "time_s": 22.87,
+    "b47_time_s": 160.77,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-e65db103d9c6": {
+    "set": "team16",
+    "hit": 94,
+    "den": 218,
+    "value": 0.43119266055045874,
+    "b47_value": 0.5321100917431193,
+    "steps": 5,
+    "human_steps": 11.0,
+    "time_s": 22.17,
+    "b47_time_s": 113.19,
+    "complete": true,
+    "state": "ok"
+   },
+   "P04_05_s450": {
+    "set": "ek7",
+    "hit": 167,
+    "den": 518,
+    "value": 0.3223938223938224,
+    "b47_value": 0.6254826254826255,
+    "steps": 15,
+    "human_steps": 12.67,
+    "time_s": 30.08,
+    "b47_time_s": 88.33,
+    "complete": true,
+    "state": "ok"
+   },
+   "P05_08_s705": {
+    "set": "ek7",
+    "hit": 38,
+    "den": 440,
+    "value": 0.08636363636363636,
+    "b47_value": 0.4431818181818182,
+    "steps": 9,
+    "human_steps": 12.0,
+    "time_s": 23.46,
+    "b47_time_s": 80.16,
+    "complete": true,
+    "state": "ok"
+   },
+   "P12_02_s465": {
+    "set": "ek7",
+    "hit": 131,
+    "den": 390,
+    "value": 0.33589743589743587,
+    "b47_value": 0.4076923076923077,
+    "steps": 3,
+    "human_steps": 9.33,
+    "time_s": 16.28,
+    "b47_time_s": 74.29,
+    "complete": true,
+    "state": "ok"
+   },
+   "P20_01_s465": {
+    "set": "ek7",
+    "hit": 363,
+    "den": 478,
+    "value": 0.7594142259414226,
+    "b47_value": 0.38702928870292885,
+    "steps": 1,
+    "human_steps": 11.67,
+    "time_s": 14.83,
+    "b47_time_s": 83.06,
+    "complete": true,
+    "state": "ok"
+   },
+   "P24_09_s495": {
+    "set": "ek7",
+    "hit": 313,
+    "den": 402,
+    "value": 0.7786069651741293,
+    "b47_value": 0.9800995024875622,
+    "steps": 2,
+    "human_steps": 7.33,
+    "time_s": 15.42,
+    "b47_time_s": 90.45,
+    "complete": true,
+    "state": "ok"
+   },
+   "P26_117_s240": {
+    "set": "ek7",
+    "hit": 232,
+    "den": 522,
+    "value": 0.4444444444444444,
+    "b47_value": 0.38697318007662834,
+    "steps": 1,
+    "human_steps": 9.33,
+    "time_s": 14.86,
+    "b47_time_s": 88.92,
+    "complete": true,
+    "state": "ok"
+   },
+   "P35_103_s30": {
+    "set": "ek7",
+    "hit": 124,
+    "den": 295,
+    "value": 0.42033898305084744,
+    "b47_value": 0.7220338983050848,
+    "steps": 1,
+    "human_steps": 9.67,
+    "time_s": 15.0,
+    "b47_time_s": 79.58,
+    "complete": true,
+    "state": "ok"
+   }
+  }
+ },
+ "c": {
+  "measured": true,
+  "results": 14,
+  "complete": 13,
+  "not_complete": [
+   "sha256-dccab305e722",
+   "sha256-e278c5b57242",
+   "sha256-e65db103d9c6",
+   "P04_05_s450",
+   "P05_08_s705",
+   "P12_02_s465",
+   "P20_01_s465",
+   "P24_09_s495",
+   "P26_117_s240",
+   "P35_103_s30"
+  ],
+  "states": {
+   "ok": 13,
+   "empty": 1
+  },
+  "external_api_calls": 0,
+  "model_calls": 83,
+  "failed_calls": 3,
+  "failed_read_calls": 2,
+  "length_cut_calls": 5,
+  "cfg": {
+   "path": "c",
+   "short": true,
+   "think": true,
+   "base": "b"
+  },
+  "team16": {
+   "hit": 917,
+   "den": 2745,
+   "value": 0.33406193078324226,
+   "steps": 65,
+   "human_steps": 302.0,
+   "steps_ratio": 0.2152317880794702,
+   "minus_b47": {
+    "diff": -0.21602914389799638,
+    "ci95": [
+     -0.33184190902311705,
+     -0.0952029520295203
+    ]
+   },
+   "minus_c47": {
+    "diff": -0.37741347905282335,
+    "ci95": [
+     -0.5278204734091608,
+     -0.21333333333333335
+    ]
+   }
+  },
+  "ek7": {
+   "hit": 0,
+   "den": 3045,
+   "value": 0.0,
+   "steps": 0,
+   "human_steps": 72.0,
+   "steps_ratio": 0.0,
+   "minus_b47": {
+    "diff": -0.5490968801313629,
+    "ci95": [
+     -0.7243771680857773,
+     -0.4244168433807937
+    ]
+   },
+   "minus_c47": {
+    "diff": -0.7129720853858785,
+    "ci95": [
+     -0.8746397694524496,
+     -0.5487064835515809
+    ]
+   }
+  },
+  "time_s": {
+   "median": 661.565,
+   "max": 1137.11,
+   "min": 476.75,
+   "over_120": [
+    "sha256-03c4a9ca683f",
+    "sha256-07562391322b",
+    "sha256-237df28acd31",
+    "sha256-42eb79bb7b8d",
+    "sha256-4dfe8fdaf17a",
+    "sha256-6ab41cfcdba4",
+    "sha256-714664eea0a8",
+    "sha256-a4662d08597e",
+    "sha256-aa528944a4a3",
+    "sha256-ae125f5dd5b3",
+    "sha256-ca2f567d41c9",
+    "sha256-cb17d5707819",
+    "sha256-d9d173a08b13",
+    "sha256-dccab305e722"
+   ],
+   "read_median": 301.66
+  },
+  "tokens": {
+   "input": 280839,
+   "output": 478355,
+   "read_output_per_video_median": 21713.5
+  },
+  "usd_per_video_seq": {
+   "median": 0.3289448194444445,
+   "mean": 0.3555291607142857
+  },
+  "criteria": {
+   "c1_all_complete_no_external": false,
+   "c2_all_seq_le_120s": false,
+   "c3_team16_ge_0_661": false,
+   "all": false,
+   "verdict": "못 씀",
+   "team16_short_of_0_661": 0.32693806921675767
+  },
+  "per_video": {
+   "sha256-03c4a9ca683f": {
+    "set": "team16",
+    "hit": 83,
+    "den": 193,
+    "value": 0.43005181347150256,
+    "b47_value": 0.9689119170984456,
+    "steps": 4,
+    "human_steps": 13.0,
+    "time_s": 661.16,
+    "b47_time_s": 143.67,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-07562391322b": {
+    "set": "team16",
+    "hit": 15,
+    "den": 167,
+    "value": 0.08982035928143713,
+    "b47_value": 0.4491017964071856,
+    "steps": 5,
+    "human_steps": 19.0,
+    "time_s": 488.67,
+    "b47_time_s": 128.09,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-237df28acd31": {
+    "set": "team16",
+    "hit": 81,
+    "den": 291,
+    "value": 0.27835051546391754,
+    "b47_value": 0.7697594501718213,
+    "steps": 5,
+    "human_steps": 29.0,
+    "time_s": 974.75,
+    "b47_time_s": 175.48,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-42eb79bb7b8d": {
+    "set": "team16",
+    "hit": 48,
+    "den": 133,
+    "value": 0.3609022556390977,
+    "b47_value": 0.6240601503759399,
+    "steps": 4,
+    "human_steps": 18.0,
+    "time_s": 476.75,
+    "b47_time_s": 160.35,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-4dfe8fdaf17a": {
+    "set": "team16",
+    "hit": 109,
+    "den": 247,
+    "value": 0.44129554655870445,
+    "b47_value": 0.3562753036437247,
+    "steps": 6,
+    "human_steps": 20.0,
+    "time_s": 576.16,
+    "b47_time_s": 169.09,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-6ab41cfcdba4": {
+    "set": "team16",
+    "hit": 141,
+    "den": 195,
+    "value": 0.7230769230769231,
+    "b47_value": 0.8307692307692308,
+    "steps": 7,
+    "human_steps": 12.0,
+    "time_s": 1137.11,
+    "b47_time_s": 116.93,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-714664eea0a8": {
+    "set": "team16",
+    "hit": 107,
+    "den": 120,
+    "value": 0.8916666666666667,
+    "b47_value": 0.8666666666666667,
+    "steps": 3,
+    "human_steps": 5.0,
+    "time_s": 600.13,
+    "b47_time_s": 79.75,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-a4662d08597e": {
+    "set": "team16",
+    "hit": 3,
+    "den": 135,
+    "value": 0.022222222222222223,
+    "b47_value": 0.037037037037037035,
+    "steps": 3,
+    "human_steps": 25.0,
+    "time_s": 670.71,
+    "b47_time_s": 202.73,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-aa528944a4a3": {
+    "set": "team16",
+    "hit": 47,
+    "den": 109,
+    "value": 0.43119266055045874,
+    "b47_value": 0.5688073394495413,
+    "steps": 8,
+    "human_steps": 33.0,
+    "time_s": 760.72,
+    "b47_time_s": 245.04,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-ae125f5dd5b3": {
+    "set": "team16",
+    "hit": 67,
+    "den": 109,
+    "value": 0.6146788990825688,
+    "b47_value": 0.7798165137614679,
+    "steps": 6,
+    "human_steps": 28.0,
+    "time_s": 543.4,
+    "b47_time_s": 160.49,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-ca2f567d41c9": {
+    "set": "team16",
+    "hit": 22,
+    "den": 117,
+    "value": 0.18803418803418803,
+    "b47_value": 0.6068376068376068,
+    "steps": 5,
+    "human_steps": 24.0,
+    "time_s": 661.97,
+    "b47_time_s": 186.73,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-cb17d5707819": {
+    "set": "team16",
+    "hit": 72,
+    "den": 144,
+    "value": 0.5,
+    "b47_value": 0.7361111111111112,
+    "steps": 5,
+    "human_steps": 10.0,
+    "time_s": 584.15,
+    "b47_time_s": 115.84,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-d9d173a08b13": {
+    "set": "team16",
+    "hit": 63,
+    "den": 257,
+    "value": 0.245136186770428,
+    "b47_value": 0.2140077821011673,
+    "steps": 4,
+    "human_steps": 19.0,
+    "time_s": 1005.08,
+    "b47_time_s": 234.35,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-dccab305e722": {
+    "set": "team16",
+    "hit": 59,
+    "den": 99,
+    "value": 0.5959595959595959,
+    "b47_value": 0.5959595959595959,
+    "steps": 0,
+    "human_steps": 20.0,
+    "time_s": 869.67,
+    "b47_time_s": 52.41,
+    "complete": false,
+    "state": "empty"
+   },
+   "sha256-e278c5b57242": {
+    "set": "team16",
+    "hit": 0,
+    "den": 211,
+    "value": 0.0,
+    "b47_value": 0.13270142180094788,
+    "steps": 0,
+    "human_steps": 16.0,
+    "time_s": null,
+    "b47_time_s": 160.77,
+    "complete": false,
+    "state": null
+   },
+   "sha256-e65db103d9c6": {
+    "set": "team16",
+    "hit": 0,
+    "den": 218,
+    "value": 0.0,
+    "b47_value": 0.5321100917431193,
+    "steps": 0,
+    "human_steps": 11.0,
+    "time_s": null,
+    "b47_time_s": 113.19,
+    "complete": false,
+    "state": null
+   },
+   "P04_05_s450": {
+    "set": "ek7",
+    "hit": 0,
+    "den": 518,
+    "value": 0.0,
+    "b47_value": 0.6254826254826255,
+    "steps": 0,
+    "human_steps": 12.67,
+    "time_s": null,
+    "b47_time_s": 88.33,
+    "complete": false,
+    "state": null
+   },
+   "P05_08_s705": {
+    "set": "ek7",
+    "hit": 0,
+    "den": 440,
+    "value": 0.0,
+    "b47_value": 0.4431818181818182,
+    "steps": 0,
+    "human_steps": 12.0,
+    "time_s": null,
+    "b47_time_s": 80.16,
+    "complete": false,
+    "state": null
+   },
+   "P12_02_s465": {
+    "set": "ek7",
+    "hit": 0,
+    "den": 390,
+    "value": 0.0,
+    "b47_value": 0.4076923076923077,
+    "steps": 0,
+    "human_steps": 9.33,
+    "time_s": null,
+    "b47_time_s": 74.29,
+    "complete": false,
+    "state": null
+   },
+   "P20_01_s465": {
+    "set": "ek7",
+    "hit": 0,
+    "den": 478,
+    "value": 0.0,
+    "b47_value": 0.38702928870292885,
+    "steps": 0,
+    "human_steps": 11.67,
+    "time_s": null,
+    "b47_time_s": 83.06,
+    "complete": false,
+    "state": null
+   },
+   "P24_09_s495": {
+    "set": "ek7",
+    "hit": 0,
+    "den": 402,
+    "value": 0.0,
+    "b47_value": 0.9800995024875622,
+    "steps": 0,
+    "human_steps": 7.33,
+    "time_s": null,
+    "b47_time_s": 90.45,
+    "complete": false,
+    "state": null
+   },
+   "P26_117_s240": {
+    "set": "ek7",
+    "hit": 0,
+    "den": 522,
+    "value": 0.0,
+    "b47_value": 0.38697318007662834,
+    "steps": 0,
+    "human_steps": 9.33,
+    "time_s": null,
+    "b47_time_s": 88.92,
+    "complete": false,
+    "state": null
+   },
+   "P35_103_s30": {
+    "set": "ek7",
+    "hit": 0,
+    "den": 295,
+    "value": 0.0,
+    "b47_value": 0.7220338983050848,
+    "steps": 0,
+    "human_steps": 9.67,
+    "time_s": null,
+    "b47_time_s": 79.58,
+    "complete": false,
+    "state": null
+   }
+  }
+ },
+ "examples": {
+  "sha256-dccab305e722": {
+   "a": {
+    "state": "ok",
+    "recipe": [
+     [
+      0,
+      42,
+      "Fry three eggs in the wok"
+     ],
+     [
+      42,
+      66,
+      "Stir the eggs"
+     ],
+     [
+      66,
+      84,
+      "Add vegetables and stir"
+     ],
+     [
+      84,
+      107,
+      "Add noodles and mix"
+     ]
+    ],
+    "ko": [
+     "계란 부치기",
+     "계란 저어주기",
+     "야채 넣고 볶기",
+     "면 넣고 섞기"
+    ]
+   },
+   "b": {
+    "state": "ok",
+    "recipe": [
+     [
+      0,
+      42,
+      "crack and cook eggs in wok"
+     ],
+     [
+      42,
+      66,
+      "stir the eggs"
+     ],
+     [
+      66,
+      84,
+      "add vegetables and stir"
+     ],
+     [
+      84,
+      107,
+      "add noodles and mix"
+     ]
+    ],
+    "ko": [
+     "달걀 풀어 익히기",
+     "달걀 볶기",
+     "야채 넣고 볶기",
+     "면 넣고 섞기"
+    ]
+   },
+   "c": {
+    "state": "empty",
+    "recipe": [],
+    "ko": []
+   },
+   "b47": {
+    "recipe": [
+     [
+      0,
+      42,
+      "Fry four eggs in the wok"
+     ],
+     [
+      42,
+      66,
+      "Scramble the eggs"
+     ],
+     [
+      66,
+      84,
+      "Add vegetables and stir"
+     ],
+     [
+      84,
+      107,
+      "Add noodles and mix"
+     ]
+    ],
+    "ko": [
+     "계란 네 개 볶기",
+     "계란 풀어 익히기",
+     "야채 넣고 볶기",
+     "면 넣고 섞기"
+    ]
+   },
+   "human": {
+    "진미리": [
+     [
+      0.0,
+      5.0,
+      "Preheating pan"
+     ],
+     [
+      5.0,
+      6.0,
+      "Adding egg"
+     ],
+     [
+      6.0,
+      7.0,
+      "Cooking eggs"
+     ],
+     [
+      7.0,
+      10.0,
+      "Cooking egg"
+     ],
+     [
+      10.0,
+      12.0,
+      "Adding egg"
+     ],
+     [
+      12.0,
+      18.0,
+      "Cooking eggs"
+     ],
+     [
+      18.0,
+      19.0,
+      "Adding egg"
+     ],
+     [
+      19.0,
+      20.0,
+      "Cooking eggs"
+     ],
+     [
+      20.0,
+      23.0,
+      "Cooking eggs"
+     ],
+     [
+      23.0,
+      25.0,
+      "Adding eggs"
+     ],
+     [
+      25.0,
+      31.0,
+      "Cooking eggs"
+     ],
+     [
+      31.0,
+      32.0,
+      "Adding eggs"
+     ],
+     [
+      32.0,
+      65.0,
+      "Cooking eggs"
+     ],
+     [
+      65.0,
+      67.0,
+      "Adding vegetables"
+     ],
+     [
+      67.0,
+      68.0,
+      "Cooking eggs and vegetables"
+     ],
+     [
+      68.0,
+      69.0,
+      "Adding vegetables"
+     ],
+     [
+      69.0,
+      84.0,
+      "Cooking vegetables and eggs"
+     ],
+     [
+      84.0,
+      87.0,
+      "Adding cheese"
+     ],
+     [
+      87.0,
+      88.0,
+      "Cooking vegetables and eggs"
+     ],
+     [
+      88.0,
+      107.0,
+      "Cooking vegetables, eggs, and cheese"
+     ]
+    ]
+   }
+  },
+  "sha256-e278c5b57242": {
+   "a": {
+    "state": "ok",
+    "recipe": [
+     [
+      0,
+      42,
+      "Heat the empty frying pan."
+     ],
+     [
+      42,
+      117,
+      "Add and stir onions, garlic, and chilies."
+     ],
+     [
+      117,
+      174,
+      "Add meat and stir with onions."
+     ],
+     [
+      174,
+      252,
+      "Add enoki mushrooms and stir."
+     ]
+    ],
+    "ko": [
+     "팬 달구기",
+     "양파 볶기",
+     "고기 볶기",
+     "팽이버섯 볶기"
+    ]
+   },
+   "b": {
+    "state": "ok",
+    "recipe": [
+     [
+      0,
+      42,
+      "Heat empty pan on stove"
+     ],
+     [
+      42,
+      117,
+      "Sauté onions and garlic"
+     ],
+     [
+      117,
+      174,
+      "Add meat and stir"
+     ],
+     [
+      174,
+      252,
+      "Add mushrooms and stir"
+     ]
+    ],
+    "ko": [
+     "팬 예열하기",
+     "양파 마늘 볶기",
+     "고기 넣고 볶기",
+     "버섯 넣고 볶기"
+    ]
+   },
+   "b47": {
+    "recipe": [
+     [
+      0,
+      117,
+      "Sauté onions and garlic in pan"
+     ],
+     [
+      117,
+      174,
+      "Add meat and stir until cooked"
+     ],
+     [
+      174,
+      252,
+      "Add mushrooms and stir to combine"
+     ]
+    ],
+    "ko": [
+     "양파 마늘 볶기",
+     "고기 넣고 볶기",
+     "버섯 넣고 섞기"
+    ]
+   },
+   "human": {
+    "진미리": [
+     [
+      0.0,
+      1.0,
+      "Empty pan on stovetop"
+     ],
+     [
+      1.0,
+      4.0,
+      "Heating pan"
+     ],
+     [
+      4.0,
+      6.0,
+      "Adding oil"
+     ],
+     [
+      6.0,
+      41.0,
+      "Heating oil"
+     ],
+     [
+      41.0,
+      42.0,
+      "Adding vegetables"
+     ],
+     [
+      42.0,
+      48.0,
+      "Leaving to cook"
+     ],
+     [
+      48.0,
+      49.0,
+      "Adding onions"
+     ],
+     [
+      49.0,
+      116.0,
+      "Cooking beef and vegetables"
+     ],
+     [
+      116.0,
+      118.0,
+      "Adding marinated beef"
+     ],
+     [
+      118.0,
+      145.378,
+      "Cooking meat and vegetables"
+     ],
+     [
+      145.378,
+      172.0,
+      "Leaving to cook"
+     ],
+     [
+      172.0,
+      173.0,
+      "Adding enoki mushrooms"
+     ],
+     [
+      173.0,
+      246.0,
+      "Cooking beef and vegetables"
+     ],
+     [
+      246.0,
+      248.0,
+      "Turning off stove"
+     ],
+     [
+      248.0,
+      251.0,
+      "Adding sesame seeds"
+     ],
+     [
+      251.0,
+      252.385,
+      "Leaving to cook"
+     ]
+    ]
+   }
+  },
+  "sha256-ca2f567d41c9": {
+   "a": {
+    "state": "ok",
+    "recipe": [
+     [
+      0,
+      12,
+      "Heat oil in the pan"
+     ],
+     [
+      12,
+      78,
+      "Fry the onions"
+     ],
+     [
+      78,
+      111,
+      "Add and stir shrimp and meat"
+     ],
+     [
+      111,
+      126,
+      "Season the mixture"
+     ],
+     [
+      126,
+      135,
+      "Pour in white liquid"
+     ],
+     [
+      135,
+      138,
+      "Add yellow substance"
+     ],
+     [
+      138,
+      426,
+      "Stir and simmer the mixture"
+     ],
+     [
+      426,
+      430,
+      "Season with spices"
+     ]
+    ],
+    "ko": [
+     "기름 달구기",
+     "양파 볶기",
+     "새우와 고기 볶기",
+     "간 하기",
+     "흰 액체 붓기",
+     "노란 것 넣기",
+     "볶아 끓이기",
+     "양념 하기"
+    ]
+   },
+   "b": {
+    "state": "ok",
+    "recipe": [
+     [
+      0,
+      12,
+      "Heat oil in the pan"
+     ],
+     [
+      12,
+      78,
+      "Fry the onion"
+     ],
+     [
+      78,
+      111,
+      "Add and cook shrimp and meat"
+     ],
+     [
+      111,
+      126,
+      "Season the food"
+     ],
+     [
+      126,
+      135,
+      "Pour cream into the pan"
+     ],
+     [
+      135,
+      144,
+      "Add egg yolk to the pan"
+     ],
+     [
+      144,
+      426,
+      "Stir and simmer the mixture"
+     ],
+     [
+      426,
+      430,
+      "Add final seasoning"
+     ]
+    ],
+    "ko": [
+     "기름 달궈기",
+     "양파 볶기",
+     "새우 고기 볶기",
+     "간 맞추기",
+     "크림 붓기",
+     "노른자 넣기",
+     "섞어 끓이기",
+     "마무리 간"
+    ]
+   },
+   "c": {
+    "state": "ok",
+    "recipe": [
+     [
+      0,
+      45,
+      "Heat oil in the pan"
+     ],
+     [
+      45,
+      78,
+      "Add and fry the onion"
+     ],
+     [
+      78,
+      126,
+      "Add shrimp and ham and cook"
+     ],
+     [
+      126,
+      426,
+      "Add cream and simmer the mixture"
+     ],
+     [
+      426,
+      430,
+      "Season the mixture"
+     ]
+    ],
+    "ko": [
+     "팬에 기름 두르기",
+     "양파 넣고 볶기",
+     "새우 햄 넣고 볶기",
+     "크림 넣고 졸이기",
+     "간 맞추기"
+    ]
+   },
+   "b47": {
+    "recipe": [
+     [
+      0,
+      12,
+      "heat oil in the pan"
+     ],
+     [
+      12,
+      78,
+      "fry the onions"
+     ],
+     [
+      78,
+      126,
+      "add shrimp and ham and cook"
+     ],
+     [
+      126,
+      430,
+      "add cream and simmer"
+     ]
+    ],
+    "ko": [
+     "기름 달궈기",
+     "양파 볶기",
+     "새우 햄 볶기",
+     "크림 넣고 끓이기"
+    ]
+   },
+   "human": {
+    "진미리": [
+     [
+      0.0,
+      4.279,
+      "Turning on stove"
+     ],
+     [
+      4.279,
+      13.069,
+      "Adding oil"
+     ],
+     [
+      13.069,
+      44.727,
+      "Heating oil"
+     ],
+     [
+      44.727,
+      53.934,
+      "Adding onions"
+     ],
+     [
+      53.934,
+      75.697,
+      "Cooking onions"
+     ],
+     [
+      75.697,
+      79.552,
+      "Adding garlic, shrimp, and bacon"
+     ],
+     [
+      79.552,
+      110.474,
+      "Mixing ingredients"
+     ],
+     [
+      110.474,
+      113.652,
+      "Adding red pepper flakes"
+     ],
+     [
+      113.652,
+      123.157,
+      "Cooking ingredients"
+     ],
+     [
+      123.157,
+      127.683,
+      "Adding milk"
+     ],
+     [
+      127.683,
+      134.067,
+      "Leaving to cook"
+     ],
+     [
+      134.067,
+      136.938,
+      "Leaving to cook"
+     ],
+     [
+      136.938,
+      142.266,
+      "Leaving to cook"
+     ],
+     [
+      142.266,
+      145.926,
+      "Adding rice"
+     ],
+     [
+      145.926,
+      168.384,
+      "Pressing rice"
+     ],
+     [
+      168.384,
+      202.008,
+      "Leaving to cook"
+     ],
+     [
+      202.008,
+      231.551,
+      "Mixing ingredients"
+     ],
+     [
+      231.551,
+      259.076,
+      "Leaving to cook"
+     ],
+     [
+      259.076,
+      272.338,
+      "Mixing ingredients"
+     ],
+     [
+      272.338,
+      327.669,
+      "Leaving to cook"
+     ],
+     [
+      327.669,
+      344.644,
+      "Mixing ingredients"
+     ],
+     [
+      344.644,
+      395.581,
+      "Leaving to cook"
+     ],
+     [
+      395.581,
+      423.594,
+      "Mixing ingredients"
+     ],
+     [
+      423.594,
+      430.897,
+      "Adding parmesan cheese"
+     ]
+    ]
+   }
+  }
+ }
+}

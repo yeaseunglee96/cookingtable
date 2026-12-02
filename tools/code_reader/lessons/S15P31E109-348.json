@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-348",
+  "title": "설정 확인 시트와 움직임",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-348",
+  "snapshot": {
+    "head": "0cb72dda0057fb3ad4449ff0da7812f351128513",
+    "dirty": false,
+    "digest": "e20b082d371a8ecbd7fcf92e5f0c9b4387fbbf8b502e704b482fe208f4d37fb6",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "hook": {
+      "path": "apps/cooking_app/src/components/ConfirmSheet.tsx",
+      "sha256": "91a49ed6f3cfc5510248a701f426f807b83efabe32e9615c37fbfa69d6189ede",
+      "start_line": 30,
+      "end_line": 40,
+      "commit": "0cb72dda0057fb3ad4449ff0da7812f351128513"
+    },
+    "open": {
+      "path": "apps/cooking_app/src/components/ConfirmSheet.tsx",
+      "sha256": "91a49ed6f3cfc5510248a701f426f807b83efabe32e9615c37fbfa69d6189ede",
+      "start_line": 51,
+      "end_line": 66,
+      "commit": "0cb72dda0057fb3ad4449ff0da7812f351128513"
+    },
+    "close": {
+      "path": "apps/cooking_app/src/components/ConfirmSheet.tsx",
+      "sha256": "91a49ed6f3cfc5510248a701f426f807b83efabe32e9615c37fbfa69d6189ede",
+      "start_line": 68,
+      "end_line": 88,
+      "commit": "0cb72dda0057fb3ad4449ff0da7812f351128513"
+    },
+    "call": {
+      "path": "apps/cooking_app/src/app/(tabs)/settings.tsx",
+      "sha256": "61835a2ad4a825a70f3e267464d28fa9ace0ae04344954518847c85726ba7fed",
+      "start_line": 32,
+      "end_line": 59,
+      "commit": "0cb72dda0057fb3ad4449ff0da7812f351128513"
+    }
+  },
+  "steps": [
+    {
+      "id": "call",
+      "title": "설정에서 묻기",
+      "source_ids": [
+        "call"
+      ],
+      "explanation": "설정 화면은 useConfirmSheet로 [sheet, ask]를 받고, 지우기·로그아웃 전에 await ask(...)로 물어봅니다. 브라우저 confirm과 시스템 Alert를 더는 쓰지 않습니다.",
+      "input": "제목·설명·버튼 이름·색",
+      "output": "true(진행) / false(닫기)",
+      "reason": "웹은 브라우저 기본 창, 휴대폰은 시스템 창으로 갑자기 떠서 화면과 이어지지 않았음",
+      "question": "로그아웃에도 왜 묻나요?",
+      "answer": "실수로 누르는 일을 막고, 기록은 기기에 남는다고 안심시키려고요. 지우기와 달리 되돌릴 수 있어서 빨강이 아닌 주황(brand)으로 칠합니다.",
+      "next": [
+        "hook"
+      ]
+    },
+    {
+      "id": "hook",
+      "title": "질문 하나를 Promise로",
+      "source_ids": [
+        "hook"
+      ],
+      "explanation": "ask가 Promise를 돌려주고, 시트가 닫힐 때 그 답으로 끝납니다. 답하지 않은 질문이 있는데 새 질문이 오면 앞의 것은 false로 끝냅니다.",
+      "input": "ConfirmAsk",
+      "output": "Promise<boolean>",
+      "reason": "호출하는 쪽 코드를 if (await ask(...)) 한 줄로 두려고",
+      "question": "시트는 어디에 그려지나요?",
+      "answer": "훅이 돌려준 sheet 요소를 화면 맨 끝({sheet})에 둡니다. Modal이라 화면 위에 뜹니다.",
+      "next": [
+        "open"
+      ]
+    },
+    {
+      "id": "open",
+      "title": "올라오는 움직임",
+      "source_ids": [
+        "open"
+      ],
+      "explanation": "시트는 스프링으로 올라오고(살짝 넘쳤다 자리잡음), 70ms 뒤 아이콘·제목·설명·버튼이 55ms 간격으로 10px 올라오며 나타납니다. 웹 실측: 약 0.5초에 모두 자리잡음, 최대 넘침 14px. 움직임 줄이기 설정이면 바로 보입니다.",
+      "input": "열림",
+      "output": "뒤 화면 어두워짐 + 차례로 나타나는 내용",
+      "reason": "어디서 왔는지 눈이 따라가게",
+      "question": "왜 내용이 시트보다 늦게 나오나요?",
+      "answer": "이미 자리 잡은 시트 위에 글이 놓여야 흔들려 보이지 않아서요.",
+      "next": [
+        "close"
+      ]
+    },
+    {
+      "id": "close",
+      "title": "닫는 길과 쓸어내리기",
+      "source_ids": [
+        "close"
+      ],
+      "explanation": "닫을 때는 같은 길로 더 빠르게(190ms) 내려갑니다. 바깥 누르기, 뒤로·Esc, 닫기, 아래로 90px 넘게 또는 빠르게 쓸어내리기로 닫히고, 덜 내리면 제자리로 돌아옵니다.",
+      "input": "닫기 동작",
+      "output": "false로 끝남",
+      "reason": "빠져나가는 길이 많고 쉬워야 안심하고 누름",
+      "question": "웹에서 마우스로 끌어도 닫히나요?",
+      "answer": "휴대폰 터치 끌기는 확인했지만 데스크톱 마우스 끌기는 닫히지 않습니다. 데스크톱은 바깥 누르기·Esc·닫기로 닫습니다."
+    }
+  ],
+  "edges": [
+    {
+      "from": "call",
+      "to": "hook",
+      "kind": "calls",
+      "source_ids": [
+        "call",
+        "hook"
+      ]
+    },
+    {
+      "from": "hook",
+      "to": "open",
+      "kind": "reading_order",
+      "source_ids": [
+        "hook",
+        "open"
+      ]
+    },
+    {
+      "from": "open",
+      "to": "close",
+      "kind": "reading_order",
+      "source_ids": [
+        "open",
+        "close"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-348",
+    "walkthrough_id": "S15P31E109-348",
+    "snapshot_digest": "e20b082d371a8ecbd7fcf92e5f0c9b4387fbbf8b502e704b482fe208f4d37fb6"
+  },
+  "limitations": [
+    "실제 휴대폰(안드로이드)에서는 아직 확인하지 않았음, 웹 모바일 화면 375×812에서 확인",
+    "움직임 줄이기 설정 동작은 코드만, 실제 설정으로 확인 안 함",
+    "데스크톱 웹 마우스 끌기로는 닫히지 않음",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

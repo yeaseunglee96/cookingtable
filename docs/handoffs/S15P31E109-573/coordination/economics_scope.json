@@ -1,0 +1,74 @@
+{
+  "as_of": "2026-11-11T20:24:44+09:00",
+  "purpose": "IR에서 외부 라벨 구매비, 우리 영상 처리 원가, 판매가를 동일 조건으로 비교하기 위한 근거 경계",
+  "comparison_contract": {
+    "video_duration_s": null,
+    "domain": "사용자가 직접 촬영한 요리 영상",
+    "deliverable": "요리 단계명과 시간 구간, 검수 및 수정 이력",
+    "boundary_tolerance_s": null,
+    "label_guideline_version": null,
+    "human_review_passes": null,
+    "relabel_included_count": null,
+    "accepted_video_count": null,
+    "currency": "USD",
+    "fx_rate": null,
+    "tax_included": null,
+    "conditions_status": "고객 견적과 실제 파일럿 기준 합의 전"
+  },
+  "external_cost_evidence": [
+    {
+      "vendor": "VisionLibra",
+      "source": "https://visionlibra.com/data?intake=collection",
+      "kind": "공개 요금표; 로보터블에 발급한 견적 아님",
+      "unit": "라벨링한 원본 영상 1시간",
+      "usd_low": 10,
+      "usd_high": 25,
+      "scope": "수집 서비스에 붙이는 annotation add-on. action segments부터 hand keypoints/dense labels까지 깊이에 따라 달라짐",
+      "constraints": "단독 외주 적용·한국어 요리·검수 기준·권리 조건 미확인; 서면 견적으로 확정 필요",
+      "comparable_quote": false
+    },
+    {
+      "vendor": "PixlData",
+      "source": "https://pixldata.com/pricing",
+      "kind": "공개 시작가격; 실제 구매 견적 아님",
+      "unit": "영상 1분",
+      "usd_start": 15,
+      "scope": "object tracking and temporal analysis",
+      "constraints": "요리 단계 구간만의 가격인지, 프레임 밀도·QA·수정 범위 미확인. 낮은 가격표와 평균내지 않음",
+      "comparable_quote": false
+    }
+  ],
+  "internal_cost": {
+    "actual_all_in_cost_per_video": null,
+    "invoice_matched": false,
+    "available": "historical_cost_evidence.json의 과거 CLI가 보고한 호출별 비용 및 실측 처리시간",
+    "unmeasured": [
+      "현재 운영 모델 사용량의 과금 영수증 대조",
+      "GPU 워밍업·유휴·실패·재시도 배분",
+      "저장·전송",
+      "사람 검수·수정",
+      "약속한 참여 리워드의 영상별 배분",
+      "원가의 세금/통화 기준"
+    ],
+    "gpu_throughput_estimates": "기존 D26 가격/처리량 환산은 가동률 100% 조건부 GPU 구성요소 추정이며 총원가나 청구액이 아님",
+    "current_production_components": "production_cost_components.json: 오늘 운영 판독 1건(248초)의 기록된 input/output 토큰에 공식 기본 API 단가를 적용한 구성요소 추정. 청구서 대조/완전원가 아님."
+  },
+  "sales_price": {
+    "validated_price": null,
+    "customer_quote": null,
+    "willingness_to_pay_observation": null,
+    "hypothesis_formula": "완전원가 / (1 - 목표 매출총이익률), 단 목표 이익률과 원가가 주어져야 계산",
+    "claim_boundary": "100명의 보상받는 앱 이용자 만족은 라벨 구매 고객의 지불의사 증거와 다르며 판매가 검증을 대체하지 않음"
+  },
+  "ir_claims": {
+    "supported_now": "기존 처리기록과 새 검수 수집체계를 구분해 설명 가능",
+    "not_supported_yet": [
+      "100명이 사용하고 만족했다",
+      "외주 대비 확정 비용 절감률",
+      "영상 한 편의 완전원가",
+      "확정 판매가·매출·수익성",
+      "논문 적용 수와 제품 성능 향상의 인과관계"
+    ],
+    "story_after_collection": "검증된 기술 변경 → 동일 조건 처리비용/품질 → 실제 참여·응답·무수정수락·문제구간·수정후 결과 → 동의한 사용자 후기 순서로 연결"
+  }
+}

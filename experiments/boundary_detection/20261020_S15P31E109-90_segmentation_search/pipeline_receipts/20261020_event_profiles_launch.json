@@ -1,0 +1,39 @@
+{
+  "status": "started_not_complete",
+  "created_utc": "2026-10-20T06:50:24.169814+00:00",
+  "run_id": "20261020_wave49_event_candidates32",
+  "processes": {
+    "producer": {
+      "pid": 33688,
+      "create_time": 1792479021.812843,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "event_profile_search.py",
+        "--run-id",
+        "20261020_wave49_event_candidates32"
+      ]
+    },
+    "postprocess": {
+      "pid": 31540,
+      "create_time": 1792479024.1582642,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "postprocess_event_job.py",
+        "20261020_wave49_event_candidates32",
+        "--producer-pid",
+        "33688"
+      ]
+    }
+  },
+  "immutable_protocol_sha256": "62e92d2c1f01d8d3ceb838477a1a4ac0f158ea7d9469c79b6734b2d6033e2541",
+  "execution_code_commit": "a6fac30ba8d3f5712a20534e65b33292d2259ebf",
+  "unit_tests_passed": 184,
+  "actual_loader_validation_sha256": "8f1cbc1ab8561f055af628a3bc537bff1b522e6894e535857db2f848a5192701",
+  "expected_configurations": 4036,
+  "expected_saved_predictions": 129152,
+  "expected_replayed_curves": 512,
+  "expected_pruning_count_rows": 21504,
+  "new_model_forwards": 0,
+  "paid_calls": 0,
+  "scope": "W49 cached-score candidate-rule benchmark launch only. W47 original process retained;no performance result yet."
+}

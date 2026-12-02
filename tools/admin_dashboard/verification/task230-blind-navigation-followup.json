@@ -1,0 +1,156 @@
+﻿{
+  "task": "Blind navigation usability observations",
+  "observer_perspective": "First-time user; observations based only on visible browser UI and menu navigation.",
+  "entry_url": "http://127.0.0.1:8875/",
+  "screens_visited": [
+    {
+      "name": "로컬 관측 / Local observer",
+      "url": "http://127.0.0.1:8875/#runtime",
+      "navigation": "Left menu link: 로컬 관측 OPS",
+      "visible_original_observations": [
+        "로컬 요청 관측 Local observer",
+        "실행을 시작하는 곳이 아닙니다. OPS 계정 연결 후 실제 요청 상태와 측정값을 읽습니다.",
+        "현재 로컬 요청 관측 · 역사 기록과 별도",
+        "SQL-origin 관측 · 공통 E2E 미합의",
+        "로컬 요청 관측 미연결",
+        "127.0.0.1:8000 · 승인된 로컬 profile · GET 전용 · 워커 명령 없음",
+        "OPS 자격증명을 입력해 연결하세요",
+        "연결 전 · 아직 요청을 조회하지 않았습니다",
+        "값이 비어 있는 것은 대기 요청 0건이나 서비스 중단을 뜻하지 않습니다. 이 화면은 실제 요청을 읽는 관측 도구이며 처리를 시작하지 않습니다.",
+        "OPS 읽기 전용 계정이 있으면 아래에서 연결하세요. 조회 후 요청을 골라 상태와 실제 측정 범위를 확인할 수 있습니다.",
+        "계정이 없으면 과거 기록이나 현재 연구의 고정 기록을 먼저 살펴보세요. 실제 요청 상태는 연결 전까지 알 수 없습니다.",
+        "OPS 사용자",
+        "OPS 비밀번호",
+        "로컬 서비스 연결",
+        "기본 계정·비밀번호는 포함하지 않습니다. 새로고침·연결 해제 시 인증 정보가 삭제됩니다. 외부 origin 연결은 지원하지 않습니다.",
+        "연결 후 볼 항목과 측정 범위",
+        "최근 5분",
+        "local media 파일 처리",
+        "합성 fixture",
+        "전체 로컬 목록"
+      ],
+      "what_it_does_as_understood": "A read-only observer for the local service at 127.0.0.1:8000. It can list real processing requests and measured status after connecting with OPS credentials; it does not start processing.",
+      "what_it_compares": "Current local requests/measurements, explicitly separated from historical records. It offers scope choices for recent five minutes, local media processing, synthetic fixtures, or all local records.",
+      "current_state_as_understood": "Disconnected; no request has yet been queried. The blank state explicitly cannot be interpreted as zero queued jobs or a service outage. No credentials were entered and no connection was attempted.",
+      "possible_next_actions_visible": [
+        "Enter OPS read-only credentials and connect to the local service",
+        "Choose a scope after connecting",
+        "Open historical records or the fixed current-research records"
+      ],
+      "confusions_or_surprises": [
+        "The word OPS and '승인된 로컬 profile' assume prior operational knowledge; as a first-time viewer I do not know what account is expected or how one is obtained.",
+        "There are three scope options after connection, but the screen does not explain how '합성 fixture' differs from 'local media 파일 처리' in the initial view.",
+        "The reassuring blank-state note is clear and useful: empty fields are not a service-health signal."
+      ],
+      "unobserved": "Post-authentication request list, request detail, actual measured values, and any scope-specific behavior."
+    },
+    {
+      "name": "과거 영상 카탈로그 / History catalog",
+      "url": "http://127.0.0.1:8875/#pipeline",
+      "navigation": "Left menu link: 과거 카탈로그 43",
+      "visible_original_observations": [
+        "과거 영상 카탈로그 History catalog",
+        "2026-10-19에 저장된 라벨 파일 상태입니다. 현재 작업 대기열은 로컬 관측에서 확인하세요.",
+        "과거 기록 스냅샷",
+        "2026. 10. 19. 오후 3:59:47 KST",
+        "과거 라벨 파일 분포 · 전체 43편",
+        "필터와 무관한 전체 카탈로그 · 현재 요청 대기열과 별도",
+        "구간 기록 없음 2",
+        "AI 초안 3",
+        "앱 저장 구간 6",
+        "Dataset 참조 CSV 32",
+        "영상 검색",
+        "영상 상태 필터: 전체 상태; F1 0.2 미만; 구간 기록 없음; AI 초안; 앱 저장 구간; Dataset 참조 CSV",
+        "영상 정렬: 경계 F1 낮은 순; 이름순; 실행 시간 긴 순",
+        "목록 / 보드",
+        "현재 표시 43 / 전체 43편",
+        "기본은 전체입니다. 이 탭의 선택은 메뉴를 옮겨도 유지됩니다. 위 상태 분포는 전체, 아래 보드·목록은 현재 선택 결과입니다.",
+        "AI 초안은 모델이 만든 구간입니다. 역사 43편의 설정 기록은 gpt-6-luna·2fps 25편, Gemini·1fps 17편, 미기록 1편입니다. 모든 영상이 Gemini 1fps로 처리된 것은 아닙니다. 현재 새 연구의 설정과도 별개입니다.",
+        "AI 초안과 앱 저장은 무엇이 다른가요?",
+        "앱 저장과 사람 검수 구분",
+        "구간 기록 없음 · 표시 2 / 전체 2",
+        "AI 초안 · 표시 3 / 전체 3",
+        "앱 저장 구간 · 표시 6 / 전체 6",
+        "Dataset 참조 CSV · 표시 32 / 전체 32",
+        "Representative cards shown: 볶음밥 6d5024125036 · 3분 2초 · F1 0.034; 닭고기채소볶음 1e2f5314482b · 8분 7초 · F1 0.152; 계란채소치즈볶음 dccab305e722 · 1분 47초 · F1 1.000."
+      ],
+      "what_it_does_as_understood": "A browsable snapshot of 43 historical videos, grouped by the state/type of saved label file. It is not a live queue.",
+      "what_it_compares": "The screen groups videos into no segment records (2), AI drafts (3), app-saved segments (6), and Dataset reference CSV (32). Search/status filters and sort options include low boundary F1, name, and execution duration. F1 is visible on many cards, but the page warns AI drafts and app-saved status are different concepts from human review.",
+      "current_state_as_understood": "A fixed snapshot timestamped 2026-10-19 15:59:47 KST; all 43 are displayed, default status is all, board view selected, default sort is low boundary F1 first. It is not current queue state.",
+      "possible_next_actions_visible": [
+        "Search videos",
+        "Filter by F1 under 0.2 or by label-file state",
+        "Sort by F1/name/duration",
+        "Switch board/list view",
+        "Open a video detail card",
+        "Export data",
+        "Use the local observer for actual request state"
+      ],
+      "confusions_or_surprises": [
+        "The sidebar says '과거 카탈로그 43' and the page confirms 43 videos, but the four group counts (2+3+6+32) take a moment to connect to those 43.",
+        "The card-level F1 encourages a quick ranking interpretation, while this screen is primarily a label-file catalog; the caveats about the historical snapshot and human-review status are important to avoid overreading it.",
+        "The page helpfully discloses that 25 historic items used gpt-6-luna at 2fps, 17 Gemini at 1fps, and 1 is unrecorded; this means the catalog mixes settings."
+      ],
+      "unobserved": "I did not open individual video detail cards, change filters, change layout, or export data."
+    },
+    {
+      "name": "과거 방법 순위 / Historical ranking",
+      "url": "http://127.0.0.1:8875/#methods",
+      "navigation": "Left menu link: 과거 방법 순위",
+      "visible_original_observations": [
+        "과거 방법 순위 Historical ranking",
+        "저장된 순위 파일의 상위 기록입니다. 현재 연구의 조건별 관측과 구분하세요.",
+        "과거 기록 스냅샷 · 2026. 10. 19. 오후 3:59:47 KST",
+        "원본 순위 파일의 행 · 77행 · 과거 파일 · alias 포함 · 동일 조건 실행 수 아님",
+        "최고 종합 점수 0.941 · 과거 평가 · Codex 시각 참조",
+        "기준 대비 입력 토큰 차이 31.2% · 과거 비교 · 파일 내 선택 규칙 · 청구액 아님",
+        "실시간 GPU 사용률 — · 미측정 · 사용률 수집기 미연동",
+        "이 표는 무엇을 비교하나요?",
+        "원본 CSV 77행 중 alias를 제외한 저장 순위의 상위 10개를 표시합니다. 영상 수나 독립 실험 횟수가 아닙니다. 참조 경계는 Codex 시각 검토 결과이며 사람 정답이 아님. 이 화면은 원본 순위를 보존하며, 모든 행의 모델·입력·참조·해상도·예산이 동일하다고 검증한 표는 아닙니다.",
+        "이 표 안의 수치는 당시 파일 기록입니다. 영상 카탈로그의 F1, 아래 전처리 표, 현재 연구 run과 합쳐 증감을 계산하지 않습니다.",
+        "실험 수행이나 모델 채택은 하지 않습니다.",
+        "표 열: 방법, 계열, 경계 F1, IoU, 종합 점수, 입력 토큰",
+        "상위 첫 행: tw_finch_level0 | temporal_structure | 0.857 | 0.965 | 0.9408 | 204,680",
+        "기준 방법: uniform_frames · 기준 입력 230,844토큰. 절약률은 과거 비교표의 값이며 현재 모델 비용을 의미하지 않습니다.",
+        "별도 자료 · 전처리 시간 · 과거 실측 · 위 순위표와 별도",
+        "10분 영상 환산 전처리 시간 · 단위: 초 · 짧을수록 좋음 · VLM 판독·대기·게시 제외",
+        "opencv_cpu_original 6.24s; opencv_cpu_shared_hsv 6.11s; opencv_opencl 7.91s; ffmpeg_cpu 5.63s; nvdec_cpu_resize 4.56s; nvdec_gpu_resize 4.02s",
+        "전처리 벤치마크 값입니다. 실제 처리 중 CPU·GPU 사용량 기록은 아직 없습니다.",
+        "기록 일자: 2026-10-11 · GPU: NVIDIA GeForce RTX 5060 Laptop GPU · GPU 메모리: 8151 MiB · 과거 최대 할당: 32.1 MiB · CPU 디코더 / OpenCV 스레드: 16 / 2"
+      ],
+      "what_it_does_as_understood": "Shows a preserved top 10 from a historical 77-row ranking file, alongside separate past preprocessing timings. It does not run an evaluation or recommend/adopt a model.",
+      "what_it_compares": "Historical ranking rows by method family, boundary F1, IoU, composite score, and input tokens; reference method uniform_frames has 230,844 input tokens. A separate table compares preprocessing time for a 10-minute-video equivalent, from 6.24 seconds (opencv_cpu_original) to 4.02 seconds (nvdec_gpu_resize). The page explicitly says the preprocessing timings are separate from the ranking and exclude VLM inference/wait/publishing.",
+      "current_state_as_understood": "Static snapshot from 2026-10-19 15:59:47 KST. It has 77 source rows, showing top 10 after alias exclusion. GPU utilization is unmeasured. The best visible composite score is reported as 0.941 (the first listed row has 0.9408).",
+      "possible_next_actions_visible": [
+        "Export the data",
+        "Open source/measurement scope details",
+        "Return to current research condition-based comparisons"
+      ],
+      "confusions_or_surprises": [
+        "The summary card rounds maximum composite score to 0.941, while the first row displays 0.9408; likely rounding, but it is not explained.",
+        "The label '과거 방법 순위' sounds like a straightforward winner ranking, but the page says rows are not proven to share the same model/input/reference/resolution/budget, and the reference is Codex visual review rather than human ground truth.",
+        "The input-token difference is explicitly a file selection rule, not a bill, and the page clearly separates preprocessing runtime from ranking and from live GPU utilization.",
+        "I could not see all ten method rows in the captured text excerpt? The rendered page exposed them; they are all described as top 10, but I only recorded the first row to keep this observation focused."
+      ],
+      "unobserved": "I did not export data or open the source/measurement scope details."
+    }
+  ],
+  "cross_screen_impression": {
+    "navigation_and_information_architecture": "The left menu cleanly separates current research, live/local request observation, historical video catalog, historical method ranking, and data sources. This separation is repeated in page copy.",
+    "state_and_freshness": "Historical pages show a fixed 2026-10-19 snapshot. Local observation is disconnected and requires read-only OPS credentials; the screen warns the blank state is not a zero count or outage.",
+    "beginner_next_step": "To learn the data without credentials, start with the catalog and historical ranking, keeping their dated/provenance caveats in mind. To inspect actual live work, obtain authorized OPS read-only credentials and use Local observer; do not infer live status from the historical pages."
+  },
+  "safety_and_scope": {
+    "credentials_entered": false,
+    "processing_started": false,
+    "upload_consent_or_publish_actions": false,
+    "filters_or_exports_changed": false,
+    "code_read": false,
+    "readme_or_existing_evaluation_or_task_description_read": false,
+    "navigation_used": "Only the visible menu links were followed after opening the supplied URL."
+  },
+  "screenshots": {
+    "saved": [],
+    "note": "The browser UI tool displayed no screenshot export-to-file capability in this session. Page content was captured as visible accessibility/DOM text instead; screenshots were not saved."
+  }
+}

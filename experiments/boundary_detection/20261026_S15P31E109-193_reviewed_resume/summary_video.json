@@ -1,0 +1,71 @@
+{
+  "at": "2026-10-26T01:49:25.507964+00:00",
+  "jira": "S15P31E109-193",
+  "round_status": "COMPLETE",
+  "research_complete": false,
+  "promotion_allowed": false,
+  "subset_videos": 8,
+  "reference_count": 163,
+  "source_groups": 3,
+  "metrics": {
+    "fixed_mobile": {
+      "tp": 97,
+      "fp": 132,
+      "fn": 66,
+      "precision": 0.42358078602620086,
+      "recall": 0.5950920245398773,
+      "f1": 0.49489795918367346
+    },
+    "ungated_rescue": {
+      "tp": 111,
+      "fp": 147,
+      "fn": 52,
+      "precision": 0.43023255813953487,
+      "recall": 0.6809815950920245,
+      "f1": 0.5273159144893111
+    },
+    "matched112_mobile": {
+      "tp": 98,
+      "fp": 113,
+      "fn": 65,
+      "precision": 0.46445497630331756,
+      "recall": 0.6012269938650306,
+      "f1": 0.5240641711229946
+    },
+    "r3d": {
+      "tp": 111,
+      "fp": 147,
+      "fn": 52,
+      "precision": 0.43023255813953487,
+      "recall": 0.6809815950920245,
+      "f1": 0.5273159144893111
+    }
+  },
+  "conclusion": "R3Dallfold parentfallback; matched2D precision/recall tradeoff, no improvement over current rescue pipeline established",
+  "timing_s": {
+    "decode_s": 90.85776430000169,
+    "r3d_forward_and_input_output_s": 47.03882420000173,
+    "matched2d_forward_and_input_output_s": 4.611782799998764,
+    "wall_decode_both_encoders_cache_s": 143.86108869999862
+  },
+  "decoded_frame_count": 34256,
+  "clip_count": 1020,
+  "encoder_frame_visits_each": 16320,
+  "torch_peak_allocated_bytes": 283339776,
+  "verification": [
+    "verification_video_features.json",
+    "verification_video_sampling.json",
+    "runs/input_pairing_verification_v1/verification.json"
+  ],
+  "raw_rgb_scope": "1020benchmark clip PTS/cache/source identity checked; actual rawRGBhash not recorded then. Separate8prefixclip prehook inversion+uint8quantization hash equality only.",
+  "next_scope": {
+    "task": "S15P31E109-200",
+    "root": "experiments/boundary_detection/20261026_S15P31E109-200_ai100",
+    "reason": "new user requested AI100 tests; stop new human16/8 model experiments at safe completed boundary"
+  },
+  "unexecuted_hypothesis": "RFS-motivated lowcapacity regularized verifier on16cached clips; paper read/plan only, no fitting or policy selection occurred",
+  "remote_shared": false,
+  "local_uncommitted": true,
+  "paid_model_api_calls": 0,
+  "runpod_calls": 0
+}

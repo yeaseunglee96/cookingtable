@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-298",
+  "title": "요리 기록 앱 설치 파일은 어떻게 만들어지는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-298",
+  "snapshot": {
+    "head": "31e3f9e1eab21e6c60f32ccc104d26bdd044587d",
+    "dirty": false,
+    "digest": "e9a224079384c67d048e7d14b2592a224b0d340cd0f119afe3efad25abe87ddc",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "sdk": {
+      "path": "apps/cooking_app/tools/build-apk.sh",
+      "sha256": "ac6ae45b3fd91bf38b6d7bf22a4546d823ad8ca6cd94d590e0e4fba91dc1281d",
+      "start_line": 7,
+      "end_line": 11
+    },
+    "build": {
+      "path": "apps/cooking_app/tools/build-apk.sh",
+      "sha256": "ac6ae45b3fd91bf38b6d7bf22a4546d823ad8ca6cd94d590e0e4fba91dc1281d",
+      "start_line": 12,
+      "end_line": 16
+    },
+    "pkg": {
+      "path": "apps/cooking_app/app.json",
+      "sha256": "56479e5f4fb9e25a277e50f04c251a9eba958ff4c7df67280b646a8659652c6b",
+      "start_line": 33,
+      "end_line": 33
+    }
+  },
+  "steps": [
+    {
+      "id": "sdk",
+      "title": "리눅스 컨테이너에 빌드 도구 깔기",
+      "source_ids": [
+        "sdk"
+      ],
+      "explanation": "Node 24와 Android SDK(플랫폼 37·36, build-tools 37, NDK 27.1, CMake)를 컨테이너 안에 설치합니다. 이 PC에는 관리자 권한이 없어 Windows 긴 경로를 켤 수 없었고, 경로가 288자라 C++ 빌드가 실패했습니다.",
+      "input": "인터넷",
+      "output": "/sdk",
+      "reason": "Windows 경로 제한을 피하려고",
+      "question": "왜 Docker인가요?",
+      "answer": "리눅스에는 260자 제한이 없고 계정 로그인도 필요 없습니다.",
+      "next": [
+        "build"
+      ]
+    },
+    {
+      "id": "build",
+      "title": "소스 복사 → 설치 → 네이티브 프로젝트 생성 → APK",
+      "source_ids": [
+        "build"
+      ],
+      "explanation": "읽기 전용으로 붙인 소스를 node_modules·android 없이 복사하고 npm ci, expo prebuild, gradle assembleRelease(arm64)를 거쳐 /out에 APK를 둡니다.",
+      "input": "소스(/src)",
+      "output": "/out/cooking-release.apk",
+      "reason": "Windows용 node_modules를 섞지 않으려고",
+      "question": "서명은요?",
+      "answer": "디버그 키 서명입니다. 스토어 배포용은 아닙니다.",
+      "next": [
+        "pkg"
+      ]
+    },
+    {
+      "id": "pkg",
+      "title": "팀 패키지 이름",
+      "source_ids": [
+        "pkg"
+      ],
+      "explanation": "prebuild가 개인 이름(com.yeaseunglee...)을 고르지 않도록 com.robotable.cooking으로 고정합니다.",
+      "input": "app.json",
+      "output": "applicationId",
+      "reason": "설치·업데이트 때 같은 앱으로 인식되게",
+      "question": "바꾸면요?",
+      "answer": "다른 앱으로 설치됩니다. 앞으로 유지해야 합니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-298",
+    "walkthrough_id": "S15P31E109-298",
+    "snapshot_digest": "e9a224079384c67d048e7d14b2592a224b0d340cd0f119afe3efad25abe87ddc"
+  },
+  "limitations": [
+    "검증: Docker 빌드 성공(APK 96MB). Galaxy S22에 adb install 후 adb reverse 없이(개발 서버 없이) 앱이 열리고, 설정에서 알림 권한 허용 → 매일 18시 알람 등록(dumpsys alarm) 확인. 녹화·갤러리는 이 APK로 아직 미확인.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "jira_key": "S15P31E109-194",
+  "observed_at": "2026-10-26T03:16:38.330294+00:00",
+  "scope": "read-only primary checkout snapshot; active S2 author paths untouched",
+  "sources": [
+    {
+      "path": "experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net/README.md",
+      "sha256": "ca9cf4c1b6dbcacc75129fecd3628ef1db12ab6c2474c62ad6245ff422c39dfc",
+      "bytes": 2353,
+      "lines": 33,
+      "stable_across_two_reads": true
+    },
+    {
+      "path": "experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net/common.py",
+      "sha256": "9e7b9f77d7f1e93cc32b0ae8f959be670d7ddd7068eb7a3cc9fb5acc4cd6b338",
+      "bytes": 7834,
+      "lines": 211,
+      "stable_across_two_reads": true
+    },
+    {
+      "path": "experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net/config.yaml",
+      "sha256": "1f4f503c4cb676edc1a5b66d764b6e95795e4d1cad0fb27b60d200d4a8eeff46",
+      "bytes": 1440,
+      "lines": 37,
+      "stable_across_two_reads": true
+    },
+    {
+      "path": "experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net/evaluate.py",
+      "sha256": "1d3e3309858dbb1b020e2e1358006b5b58400f4a9895d7bee814a8bb41d16e8e",
+      "bytes": 8746,
+      "lines": 167,
+      "stable_across_two_reads": true
+    },
+    {
+      "path": "experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net/replay.py",
+      "sha256": "df99058a8eac716d28cdf3ce898ea622aa540cecdce1b06c8eda7a260940a631",
+      "bytes": 1536,
+      "lines": 46,
+      "stable_across_two_reads": true
+    },
+    {
+      "path": "experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net/runs/20261023_smoke/smoke_tools/smoke_select.py",
+      "sha256": "e07686a7330b2d87025c1413248f9b7eed3f38be0ed7acd4ff7119dd8e9450c5",
+      "bytes": 3613,
+      "lines": 88,
+      "stable_across_two_reads": true
+    },
+    {
+      "path": "research/decisions/20261023_S2_샘플링방식_종합.md",
+      "sha256": "2267f6ad3260f976f640e2cb6862bd3cf66ae92090aa1fd88b3fe33bb765c293",
+      "bytes": 12036,
+      "lines": 164,
+      "stable_across_two_reads": true
+    }
+  ],
+  "availability": [
+    {
+      "path": "experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net/select.py",
+      "exists": false
+    },
+    {
+      "path": "experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net/select_frames.py",
+      "exists": false
+    },
+    {
+      "path": "experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net/read.py",
+      "exists": false
+    },
+    {
+      "path": "experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net/read.mjs",
+      "exists": false
+    }
+  ],
+  "runtime_executed": false,
+  "model_calls": 0,
+  "limitations": [
+    "Two reads detect changes within each source capture, not a transaction across all concurrently edited files.",
+    "Historical fixture and design are not proof of a production adapter."
+  ]
+}

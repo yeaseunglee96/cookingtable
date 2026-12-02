@@ -1,0 +1,263 @@
+{
+  "source_url": "https://www.youtube.com/watch?v=uxaviluHHm4",
+  "video": "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\data\\youtube\\uxaviluHHm4_1560-2546.mp4",
+  "duration_s": 986.0,
+  "title": "다진 소고기 불고기 팬 조리 구간",
+  "source_offset_s": 1560.0,
+  "source_end_s": 2546.0,
+  "overview_step_s": 30.0,
+  "native_fps": 30.0,
+  "scan_fps": 2,
+  "scanned_frames": 1972,
+  "k": 12,
+  "min_candidate_gap_s": 6,
+  "dense_step_s": 0.5,
+  "dense_radius_s": 2,
+  "sparse_step_s": 10,
+  "methods": [
+    {
+      "method": "gray_diff",
+      "candidate_count": 12,
+      "selected_frame_count": 207,
+      "uniform_dense_frame_count": 1972,
+      "frame_reduction_pct": 89.5,
+      "candidate_times_s": [
+        22.25,
+        271.75,
+        465.75,
+        477.25,
+        490.75,
+        515.25,
+        527.75,
+        550.75,
+        617.25,
+        625.75,
+        648.75,
+        940.25
+      ],
+      "candidate_source_times_s": [
+        1582.25,
+        1831.75,
+        2025.75,
+        2037.25,
+        2050.75,
+        2075.25,
+        2087.75,
+        2110.75,
+        2177.25,
+        2185.75,
+        2208.75,
+        2500.25
+      ]
+    },
+    {
+      "method": "hsv_hist",
+      "candidate_count": 12,
+      "selected_frame_count": 207,
+      "uniform_dense_frame_count": 1972,
+      "frame_reduction_pct": 89.5,
+      "candidate_times_s": [
+        22.25,
+        111.25,
+        188.75,
+        343.75,
+        351.25,
+        360.25,
+        377.25,
+        386.75,
+        406.75,
+        436.75,
+        788.75,
+        849.75
+      ],
+      "candidate_source_times_s": [
+        1582.25,
+        1671.25,
+        1748.75,
+        1903.75,
+        1911.25,
+        1920.25,
+        1937.25,
+        1946.75,
+        1966.75,
+        1996.75,
+        2348.75,
+        2409.75
+      ]
+    },
+    {
+      "method": "center_roi_hist",
+      "candidate_count": 12,
+      "selected_frame_count": 207,
+      "uniform_dense_frame_count": 1972,
+      "frame_reduction_pct": 89.5,
+      "candidate_times_s": [
+        22.25,
+        111.25,
+        343.75,
+        351.25,
+        371.25,
+        377.25,
+        386.75,
+        397.25,
+        403.75,
+        465.75,
+        515.25,
+        550.75
+      ],
+      "candidate_source_times_s": [
+        1582.25,
+        1671.25,
+        1903.75,
+        1911.25,
+        1931.25,
+        1937.25,
+        1946.75,
+        1957.25,
+        1963.75,
+        2025.75,
+        2075.25,
+        2110.75
+      ]
+    }
+  ],
+  "vlm_calls": 0,
+  "ground_truth_available": false,
+  "recall": null,
+  "mean_boundary_error_s": null,
+  "elapsed_s": 38.68,
+  "limitations": [
+    "Source continuity is not guaranteed by its title or description.",
+    "No company dish list or labeling guideline available.",
+    "Scene cuts and camera motion can produce false candidates.",
+    "S3 VLM and S4 semantic segmentation were not run.",
+    "Frame reduction is a sampling count, not measured API spend.",
+    "Scan bracket is not S4 semantic uncertainty."
+  ],
+  "visual_review": {
+    "reviewer": "Codex",
+    "review_source": "Overview, all three candidate contact sheets, and separate marinade checks",
+    "is_ground_truth": false,
+    "notes": [
+      "최초로 선택한 25:50~42:26 구간의 시작에 도마에서 팬으로 넘어가는 디졸브 편집이 보였습니다. 최종 실험은 해당 전환을 제외한 26:00~42:26, 16분 26초 구간입니다.",
+      "gray_diff 후보는 33:45~35:10의 채소 볶기, 36:17~36:48의 고기 혼합 등 반복 동작에 몰렸습니다. 높은 움직임 점수만으로 새로운 조리 단계의 경계를 판단하기 어렵습니다.",
+      "전체 및 중앙 색상 히스토그램 후보는 31:43~32:47의 고기를 덜어내는 구간과 손·주걱의 변화에 많이 반응했습니다. 중앙 ROI 후보 12개 중 7개가 31:43~32:43의 약 1분 구간에 모였습니다.",
+      "직접 확인한 37:24~37:28의 소스 투입과 38:20 부근의 추가 소스 투입은 세 방식 모두 상위 12개 후보의 ±2초 조밀 판독 구간에 포함되지 않았습니다. 다만 37:20·37:30·38:20의 10초 간격 보조 프레임은 남아 있으므로, S1 후보에서 빠졌다고 최종 경계가 반드시 사라지는 것은 아닙니다.",
+      "판독 대상 1,972→207프레임, 89.5% 감소는 프레임 수 비교입니다. 세 방식의 프레임 수가 같은 것은 후보 수와 샘플링 설정을 동일하게 고정했기 때문입니다. 정확도나 API 비용 절감을 검증한 수치는 아닙니다.",
+      "최종 구간 29,580개 원본 프레임의 FFmpeg scene 점수에서 0.1을 넘는 급격한 변화는 없었습니다. 이 휴리스틱은 느린 디졸브 등의 모든 편집을 검출하지 못하므로, 완전한 무편집 보증으로 사용할 수 없습니다.",
+      "직접 확인한 관찰 메모이며 회사 정답 라벨이나 독립적인 사람 라벨은 아닙니다. VLM 호출과 S4 구간 변환은 실행하지 않았습니다."
+    ],
+    "images": [
+      {
+        "file": "marinade_start.jpg",
+        "caption": "소스 투입 확인: 원본 37:10~37:32. 37:24~37:28에는 소스를 붓는 화면이 보입니다."
+      },
+      {
+        "file": "marinade_check.jpg",
+        "caption": "추가 투입 확인: 원본 37:30~38:40. 38:20 부근에도 소스를 붓습니다."
+      }
+    ]
+  },
+  "source_chapters": [
+    {
+      "title": "Seasoning — salt, peppercorn blend, red pepper flakes",
+      "source_time_s": 1678,
+      "clip_time_s": 118.0
+    },
+    {
+      "title": "Straining the beef (and keeping the fat)",
+      "source_time_s": 1896,
+      "clip_time_s": 336.0
+    },
+    {
+      "title": "Frying the veg — shallot and sweet peppers",
+      "source_time_s": 1966,
+      "clip_time_s": 406.0
+    },
+    {
+      "title": "Garlic in",
+      "source_time_s": 2090,
+      "clip_time_s": 530.0
+    },
+    {
+      "title": "Beef back in, fat back in",
+      "source_time_s": 2156,
+      "clip_time_s": 596.0
+    },
+    {
+      "title": "The marinade goes in — reduce it down",
+      "source_time_s": 2242,
+      "clip_time_s": 682.0
+    },
+    {
+      "title": "Heat off, butter finish",
+      "source_time_s": 2474,
+      "clip_time_s": 914.0
+    }
+  ],
+  "source_chapters_are_ground_truth": false,
+  "scene_audit": {
+    "source_offset_s": 1560,
+    "frames_checked": 29580,
+    "threshold_counts": {
+      "0.05": 131,
+      "0.1": 0,
+      "0.2": 0,
+      "0.3": 0
+    },
+    "max_score": 0.092258,
+    "top_changes": [
+      {
+        "clip_time_s": 466.033333,
+        "source_time_s": 2026.033333,
+        "score": 0.092258
+      },
+      {
+        "clip_time_s": 558.066667,
+        "source_time_s": 2118.066667,
+        "score": 0.077345
+      },
+      {
+        "clip_time_s": 470.966667,
+        "source_time_s": 2030.966667,
+        "score": 0.076401
+      },
+      {
+        "clip_time_s": 576.533333,
+        "source_time_s": 2136.533333,
+        "score": 0.075961
+      },
+      {
+        "clip_time_s": 470.8,
+        "source_time_s": 2030.8,
+        "score": 0.07506
+      },
+      {
+        "clip_time_s": 477.266667,
+        "source_time_s": 2037.266667,
+        "score": 0.075059
+      },
+      {
+        "clip_time_s": 553.166667,
+        "source_time_s": 2113.166667,
+        "score": 0.074038
+      },
+      {
+        "clip_time_s": 116.633333,
+        "source_time_s": 1676.633333,
+        "score": 0.073585
+      },
+      {
+        "clip_time_s": 648.4,
+        "source_time_s": 2208.4,
+        "score": 0.073481
+      },
+      {
+        "clip_time_s": 497.1,
+        "source_time_s": 2057.1,
+        "score": 0.073018
+      }
+    ],
+    "note": "No detected abrupt change at the stated thresholds does not prove that no edit occurred. Initial dissolve at approximately 25:51 was observed and excluded."
+  }
+}

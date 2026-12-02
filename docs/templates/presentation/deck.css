@@ -1,0 +1,151 @@
+/* 발표 레이아웃과 부품. 값은 tokens.css의 변수만 씁니다. 새 색·크기가 필요하면 토큰을 먼저 늘립니다. */
+*{box-sizing:border-box;font-family:var(--ds-font);margin:0;word-break:keep-all}
+html,body{height:100%;background:var(--ds-stage-bg)}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#deck{width:var(--ds-w);height:var(--ds-h);position:relative;flex:none;transform-origin:center}
+.slide{position:absolute;inset:0;display:none;overflow:hidden;border-radius:6px;background:var(--ds-bg);color:var(--ds-ink)}
+.slide.on{display:block}
+
+/* ── 공통 글자 ── */
+.ds-pill{align-self:flex-start;display:inline-block;font-size:var(--ds-text-small);font-weight:600;color:var(--ds-pill-ink);background:var(--ds-pill-bg);border-radius:var(--ds-radius-pill);padding:6px 14px}
+.ds-title{display:flex;flex-direction:column;font-weight:600;letter-spacing:var(--ds-tracking-title);line-height:var(--ds-leading-title);font-size:var(--ds-text-title);margin-top:var(--ds-space-5)}
+.ds-hero{font-size:var(--ds-text-hero);margin-top:26px}
+.ds-title .sub{color:var(--ds-faint)}
+.ds-lead{font-size:var(--ds-text-lead);line-height:var(--ds-leading-body);color:var(--ds-muted);margin-top:var(--ds-space-5);max-width:480px}
+.ds-foot{position:absolute;left:var(--ds-pad-x);right:var(--ds-pad-right);bottom:22px;font-size:var(--ds-text-caption);color:var(--ds-faint)}
+
+/* ── 레이아웃 ── */
+/* 표지(어두운 장): 왼쪽 제목, 오른쪽 사진 */
+.l-cover .left{position:absolute;left:var(--ds-pad-x);top:var(--ds-pad-top);width:560px;bottom:var(--ds-pad-top);display:flex;flex-direction:column}
+.l-cover .meta{margin-top:auto;display:flex;gap:var(--ds-space-6);font-size:var(--ds-text-small);color:var(--ds-muted)}
+.l-cover .meta b{display:block;color:var(--ds-ink);font-size:15px;font-weight:600;margin-bottom:2px}
+.l-cover .right{position:absolute;left:660px;right:var(--ds-pad-right);top:var(--ds-pad-top);bottom:var(--ds-pad-top)}
+/* 장 구분(어두운 장): 큰 장 번호와 제목만 */
+.l-section .wrap{position:absolute;left:var(--ds-pad-x);right:var(--ds-pad-right);top:50%;transform:translateY(-50%)}
+.l-section .no{font-size:120px;font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--ds-line)}
+.l-section .ds-title{font-size:var(--ds-text-hero)}
+/* 본문 A(밝은 장): 왼쪽 제목·설명 두 칸, 오른쪽 부품 */
+.l-body-a .left{position:absolute;left:var(--ds-pad-x);top:var(--ds-pad-top);width:528px;bottom:var(--ds-pad-bottom);display:flex;flex-direction:column}
+.l-body-a .right{position:absolute;left:640px;right:var(--ds-pad-right);top:var(--ds-pad-top);bottom:var(--ds-pad-bottom);display:flex;flex-direction:column;gap:14px}
+.ds-blocks{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:var(--ds-space-6)}
+.ds-blocks h3{font-size:17px;font-weight:700;margin-bottom:var(--ds-space-2);letter-spacing:-.01em}
+.ds-blocks p{font-size:var(--ds-text-body);line-height:var(--ds-leading-body);color:var(--ds-muted)}
+/* 본문 B(어두운 장): 왼쪽 제목·설명·목록, 오른쪽 부품 */
+.l-body-b .left{position:absolute;left:var(--ds-pad-x);top:var(--ds-pad-top);width:520px;bottom:var(--ds-pad-top);display:flex;flex-direction:column}
+.l-body-b .right{position:absolute;left:628px;right:var(--ds-pad-right);top:var(--ds-pad-top);bottom:var(--ds-pad-top)}
+.ds-list{list-style:none;padding:16px 0 0;margin-top:auto}
+.ds-list li{display:flex;align-items:center;justify-content:space-between;gap:var(--ds-space-4);border-top:1px solid var(--ds-line);padding:15px 0}
+.ds-list li:last-child{border-bottom:1px solid var(--ds-line)}
+.ds-list b{display:block;font-size:17px;font-weight:600;margin-bottom:3px}
+.ds-list span{font-size:14px;color:var(--ds-muted);display:block}
+.ds-list i{font-style:normal;color:var(--ds-pill-ink);font-size:16px}
+/* 넓은 본문(밝은 장): 위 제목, 아래 넓은 부품(그래프·표·흐름) */
+.l-wide .head{position:absolute;left:var(--ds-pad-x);right:var(--ds-pad-right);top:var(--ds-pad-top)}
+.l-wide .body{position:absolute;left:var(--ds-pad-x);right:var(--ds-pad-right);top:226px;bottom:var(--ds-pad-bottom);display:grid;gap:var(--ds-space-6);align-content:start}
+.l-wide .body.cols-2{grid-template-columns:2fr 1fr}
+/* 마무리(어두운 장) */
+.l-closing .wrap{position:absolute;left:var(--ds-pad-x);right:var(--ds-pad-right);top:var(--ds-pad-top);bottom:var(--ds-pad-top);display:flex;flex-direction:column}
+.l-closing .ds-list{max-width:760px}
+.ds-buttons{display:flex;gap:10px;margin-top:26px}
+.ds-button{font-size:14px;font-weight:600;border-radius:var(--ds-radius-pill);padding:10px 20px;background:var(--ds-accent);color:var(--ds-accent-ink)}
+.ds-button.sec{background:var(--ds-pill-bg);color:var(--ds-pill-ink)}
+
+/* ── 부품: 큰 숫자 ── */
+.c-stats{display:grid;grid-template-columns:1fr 1fr;gap:var(--ds-space-3);flex:1;min-height:0}
+.c-stats.n3 .c-stat:last-child{grid-column:span 2}
+.c-stats.row{grid-template-columns:repeat(var(--n),1fr)}.c-stats.row .c-stat:last-child{grid-column:auto}
+.c-stat{background:var(--ds-surface);border-radius:var(--ds-radius-card);padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:0}
+.c-stat .lab{font-size:var(--ds-text-small);color:var(--ds-muted);font-weight:500}
+.c-stat .val{font-size:var(--ds-text-number);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.c-stat .val small{font-size:16px;font-weight:600;margin-left:2px}
+.c-stat .delta{font-style:normal;font-size:15px;font-weight:700;letter-spacing:0;margin-left:6px;color:var(--ds-muted)}
+.c-stat .delta.up{color:var(--ds-good)}
+.c-stat .bas{font-size:var(--ds-text-caption);color:var(--ds-faint);line-height:1.35}
+
+/* ── 부품: 사진+설명 ── */
+.c-photo{position:relative;border-radius:var(--ds-radius-photo);overflow:hidden;background:#222;flex:none;height:300px}
+.c-photo.fill{height:100%}
+.c-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.c-photo figcaption{position:absolute;left:12px;bottom:10px;max-width:calc(100% - 24px);font-size:11px;color:#fff;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:var(--ds-radius-pill)}
+
+/* ── 부품: 비교 표 ── */
+.c-table{width:100%;border-collapse:collapse;font-size:15px}
+.c-table caption{text-align:left;font-size:14px;font-weight:700;color:var(--ds-muted);margin-bottom:var(--ds-space-2)}
+.c-table th,.c-table td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--ds-line);vertical-align:top}
+.c-table thead th{font-size:var(--ds-text-small);color:var(--ds-muted);font-weight:600}
+.c-table tbody th{font-weight:600}
+.c-table td.num{text-align:right;font-variant-numeric:tabular-nums}
+.c-table .pick{background:var(--ds-surface)}
+.c-table thead .pick{border-radius:10px 10px 0 0}
+.c-table .mark-yes::before{content:'✓ ';color:var(--ds-good);font-weight:700}
+.c-table .mark-no::before{content:'✕ ';color:var(--ds-bad);font-weight:700}
+
+/* ── 부품: 그래프(막대·점). 색은 --ds-data-*, 글자는 글자 색만 ── */
+.c-chart{margin:0}
+.c-chart figcaption{font-size:14px;font-weight:700;color:var(--ds-muted);margin-bottom:var(--ds-space-2)}
+.c-chart svg{width:100%;height:auto;display:block;overflow:visible}
+.c-chart text{font-family:var(--ds-font);fill:var(--ds-ink)}
+.c-chart .t-muted{fill:var(--ds-muted)}
+.c-chart .axis{stroke:var(--ds-line)}
+.c-chart .hit:hover+.mark,.c-chart .mark:hover{opacity:.8}
+.c-legend{display:flex;gap:22px;font-size:var(--ds-text-small);color:var(--ds-muted);margin-top:var(--ds-space-3)}
+.c-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* ── 부품: 단계 흐름 ── */
+.c-flow{display:flex;align-items:stretch;gap:10px}
+.c-step{flex:1;border-radius:var(--ds-radius-card);padding:18px 18px 16px;background:var(--ds-surface)}
+.c-step.ok{background:var(--ds-good-bg)}
+.c-step .sn{font-size:var(--ds-text-caption);font-weight:700;color:var(--ds-accent-ink);background:var(--ds-accent);border-radius:var(--ds-radius-pill);padding:2px 9px}
+.c-step h3{font-size:17px;margin:6px 0 8px}
+.c-step p{font-size:13.5px;line-height:1.55;color:var(--ds-muted)}
+.c-step .note{margin-top:var(--ds-space-2);font-weight:600;color:var(--ds-ink)}
+.c-step.ok .note{color:var(--ds-good-ink)}.c-step.bad .note{color:var(--ds-bad)}
+.c-arrow{align-self:center;font-size:22px;color:var(--ds-faint)}
+.ds-dark .c-step.ok{background:#16352A}.ds-dark .c-step.ok .note{color:#7FD6AC}.ds-dark .c-step.bad .note{color:#FF9C9C}
+
+/* ── 부품: 카메라 셔터 전환 ──
+   data-transition="shutter"인 장에 사용자가 넘어올 때만: 위아래 셔터 날이 닫혔다 열리고 흰 섬광이 한 번 지나갑니다. */
+.c-shutter{position:absolute;inset:0;pointer-events:none;z-index:6}
+.c-shutter .blade{position:absolute;left:0;right:0;height:50%;background:#000;transform:scaleY(0)}
+.c-shutter .blade.top{top:0;transform-origin:top}.c-shutter .blade.bottom{bottom:0;transform-origin:bottom}
+.c-shutter .flash{position:absolute;inset:0;background:#fff;opacity:0}
+.c-shutter.go .blade{animation:ds-blade .42s var(--ds-ease)}
+.c-shutter.go .flash{animation:ds-flash .5s ease-out .18s}
+@keyframes ds-blade{0%{transform:scaleY(0)}45%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@keyframes ds-flash{0%{opacity:.9}100%{opacity:0}}
+/* 사진이 한 장씩 "찍혀" 나오는 띠. 셔터 장과 함께 쓰면 장면 전환과 촬영이 같은 말을 합니다. */
+.c-strip{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:10px;align-items:start}
+.c-strip figure{background:#fff;border-radius:var(--ds-radius-chip);padding:6px 6px 8px;display:flex;flex-direction:column;gap:6px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.c-strip img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:7px;display:block}
+.c-strip figcaption{text-align:center;font-size:var(--ds-text-caption);color:#4B4F57;border:1px solid #E1E3E7;border-radius:var(--ds-radius-pill);padding:3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-strip.ready figure{opacity:0;transform:translateY(-120px) scale(1.3) rotate(-4deg)}
+.c-strip figure.out{opacity:1;transform:none;transition:transform var(--ds-dur-slow) var(--ds-ease),opacity .3s}
+
+/* ── 부품: 진행 표시 ── */
+#progress{position:absolute;left:0;right:0;bottom:0;height:4px;background:transparent;z-index:7}
+#progress i{display:block;width:0;height:100%;background:var(--ds-data-neutral);transition:width var(--ds-dur) var(--ds-ease)}
+#where{position:absolute;right:24px;top:22px;font-size:var(--ds-text-caption);color:var(--ds-data-neutral);z-index:7}
+
+/* ── 발표자 노트와 조작 막대 ── */
+.notes{display:none}
+body.shownotes .slide.on .notes{display:block;position:absolute;left:0;right:0;bottom:0;background:#FFFBEA;color:#111;border-top:1px solid #E8D98A;padding:12px 16px;font-size:13px;line-height:1.5;max-height:45%;overflow:auto;z-index:8}
+.notes p{margin:3px 0}
+#bar{position:fixed;left:50%;top:6px;transform:translateX(-50%);display:flex;gap:6px;z-index:9;opacity:.25;transition:opacity var(--ds-dur-fast)}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{font:600 13px var(--ds-font);border:1px solid #CFD2D7;background:#fff;color:#111;border-radius:var(--ds-radius-pill);padding:6px 12px;cursor:pointer}
+#bar button[aria-pressed="false"]{opacity:.6}
+:focus-visible{outline:2px solid var(--ds-data-2);outline-offset:2px}
+
+/* ── 움직임 줄이기: 셔터·사진 띠·진행 막대 모두 정적으로 ── */
+@media (prefers-reduced-motion:reduce){
+  .c-shutter{display:none}
+  .c-strip.ready figure{opacity:1;transform:none}
+  *{transition:none!important;animation:none!important}
+}
+/* 인쇄: 한 장이 한 쪽 */
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:#fff;height:auto}#stage{position:static;display:block}#deck{transform:none!important}
+  .slide{position:relative;display:block!important;width:1280px;height:720px;break-after:page;border-radius:0}
+  #bar,#progress,.c-shutter{display:none}.c-strip.ready figure{opacity:1;transform:none}
+}

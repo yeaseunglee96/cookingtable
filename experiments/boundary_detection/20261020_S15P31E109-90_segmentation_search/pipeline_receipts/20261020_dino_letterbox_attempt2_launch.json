@@ -1,0 +1,40 @@
+{
+  "status": "launched_verified_alive_not_completed",
+  "created_utc": "2026-10-20T02:15:07.005500+00:00",
+  "cache_id": "20261020_dino_letterbox_2fps_attempt2",
+  "processes": {
+    "producer": {
+      "pid": 33272,
+      "create_time": 1792462494.140669,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "dino_letterbox_features.py",
+        "--cache-id",
+        "20261020_dino_letterbox_2fps_attempt2",
+        "--retry-of",
+        "20261020_dino_letterbox_2fps_v1"
+      ]
+    },
+    "postprocess": {
+      "pid": 17644,
+      "create_time": 1792462506.9928434,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "postprocess_letterbox_job.py",
+        "20261020_dino_letterbox_2fps_attempt2",
+        "--producer-pid",
+        "33272"
+      ]
+    }
+  },
+  "immutable_protocol_sha256": "908c3e923304014b8a21cfc78cc5ef09bebfe375af332ae1a53230ea4da25f45",
+  "previous_failed_cache_id": "20261020_dino_letterbox_2fps_v1",
+  "expected_videos": 32,
+  "expected_new_letterbox_image_forwards": 17762,
+  "expected_additional_original_crop_control_forwards": 16,
+  "expected_total_image_forwards": 17778,
+  "expected_batch_calls": 1125,
+  "unit_tests_passed": 143,
+  "paid_api_calls": 0,
+  "scope": "Startup only,not complete cache or detector performance. Same approved frozen DINO;CPU float32,full-frame letterbox preprocessing."
+}

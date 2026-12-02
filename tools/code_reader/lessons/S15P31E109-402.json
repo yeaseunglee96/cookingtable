@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-402",
+  "title": "레시피 맥락 분석 되먹임 루프와 단계 묶기 실험",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-402",
+  "snapshot": {
+    "head": "3a0f5ae1d527a5282d5eaec23f6855885b2f72c6",
+    "dirty": false,
+    "digest": "d2b949994132bc6126b6eadb8514e7d13d3107a46c0ce08fdab54d3a497db4ae",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "kts": {
+      "path": "experiments/boundary_detection/20261103_S15P31E109-402_feedback_loop/loop.py",
+      "sha256": "ff0ea4ba08a60dbbc495a5711f7452ffed2101b793699b90688d5733c9160b94",
+      "start_line": 49,
+      "end_line": 77,
+      "commit": "3a0f5ae1d527a5282d5eaec23f6855885b2f72c6"
+    },
+    "loop": {
+      "path": "experiments/boundary_detection/20261103_S15P31E109-402_feedback_loop/loop.py",
+      "sha256": "ff0ea4ba08a60dbbc495a5711f7452ffed2101b793699b90688d5733c9160b94",
+      "start_line": 212,
+      "end_line": 312,
+      "commit": "3a0f5ae1d527a5282d5eaec23f6855885b2f72c6"
+    },
+    "group": {
+      "path": "experiments/boundary_detection/20261103_S15P31E109-402_feedback_loop/loop2.py",
+      "sha256": "96dcb2e327459a5230c746b684bd64f03841e9e282ce54bb59c18627698f259a",
+      "start_line": 144,
+      "end_line": 160,
+      "commit": "3a0f5ae1d527a5282d5eaec23f6855885b2f72c6"
+    },
+    "bu": {
+      "path": "experiments/boundary_detection/20261103_S15P31E109-402_feedback_loop/loop2.py",
+      "sha256": "96dcb2e327459a5230c746b684bd64f03841e9e282ce54bb59c18627698f259a",
+      "start_line": 168,
+      "end_line": 214,
+      "commit": "3a0f5ae1d527a5282d5eaec23f6855885b2f72c6"
+    },
+    "dense": {
+      "path": "experiments/boundary_detection/20261103_S15P31E109-402_feedback_loop/dense.py",
+      "sha256": "f9154186d598c99ccbde7649fc4dfc1ad1c44946e072f5807ef48ab41bf4253f",
+      "start_line": 55,
+      "end_line": 87,
+      "commit": "3a0f5ae1d527a5282d5eaec23f6855885b2f72c6"
+    }
+  },
+  "steps": [
+    {
+      "id": "kts",
+      "title": "KTS로 영상을 k개 경계로 나누기",
+      "source_ids": [
+        "kts"
+      ],
+      "explanation": "1초 1장 Gemma 임베딩(feats)의 내적 행렬로 구간마다 '얼마나 한 덩어리인지'(coh)를 계산하고, 동적 계획법으로 그 합이 가장 큰 k개 경계를 고릅니다. 결과는 새 구간이 시작되는 초 번호 목록입니다.",
+      "input": "feats(초 수 × 임베딩 차원), 경계 수 k, 최소 구간 길이 min_len",
+      "output": "경계 초 번호 목록(오름차순)",
+      "reason": "이 실험의 모든 판(1~7판)이 기본 분할과 대조군으로 같은 KTS를 씁니다. 듬성 층 결론 'KTS 분당 2개를 못 넘는다'의 기준선이 이 함수입니다.",
+      "question": "k를 영상이 감당 못 할 만큼 크게 주면 어떻게 되나요?",
+      "answer": "첫 줄에서 k를 n // min_len - 1로 줄입니다. 그래도 0 이하면 빈 목록을 돌려줘, 짧은 구간은 더 나누지 않습니다.",
+      "next": [
+        "loop"
+      ]
+    },
+    {
+      "id": "loop",
+      "title": "1판 되먹임 루프: 문제 구간만 다시 나누기",
+      "source_ids": [
+        "loop"
+      ],
+      "explanation": "KTS 기본 분할(분당 base_d개) → Luna 구간 라벨 → Luna 맥락 분석이 문제(빠진 단계·섞인 구간·과잉 분할·순서 모순)를 짚으면, 빠진 단계·섞인 구간만 KTS 경계 수를 하나씩 늘려 다시 나누고 새 작은 구간만 재라벨합니다. 이웃 라벨이 달라지면 '걸렸다'로 보고 채택합니다. 순서 모순은 나누지 않고 사람 확인 목록(no_signal)에 올립니다.",
+      "input": "클립 ID(임베딩·프레임은 Clip이 읽음), CFG(base_d·relabel_frac·max_rounds·max_steps)",
+      "output": "runs/<RUN>/<클립>/result.json: base·final 경계, 회차 기록, Luna 호출 영수증",
+      "reason": "레시피가 안 나오는 구간만 역치를 낮춰 다시 보면, 전체를 고르게 늘리는 것보다 경계가 나은지 확인하려는 1판입니다.",
+      "question": "1판에서 레시피 문제가 거의 안 줄어든 원인은 이 코드의 어디에 있나요?",
+      "answer": "budget(기본 구간의 30%)이 9/10 클립에서 먼저 바닥났고, caught 조건(이웃 라벨이 하나라도 다름)이 느슨해 45번 중 40번이 채택됐습니다. 2판(loop2.py)이 둘 다 고쳤습니다.",
+      "next": [
+        "group"
+      ]
+    },
+    {
+      "id": "group",
+      "title": "작은 구간을 레시피 단계로 묶기",
+      "source_ids": [
+        "group"
+      ],
+      "explanation": "작은 구간 목록을 group_batch개씩 잘라 '번호 | 시작-끝 | 동사 대상 | 설명' 줄로 Luna에 보내고, 각 단계의 첫 번호(first)만 믿어 빈틈없이 단계로 나눕니다. 앞 묶음의 마지막 단계 이름을 다음 묶음에 넘겨 이어지게 합니다.",
+      "input": "작은 구간 dict 목록(s, e, verb, object, desc)",
+      "output": "단계 목록: 단계 이름과 그 단계에 속한 작은 구간들",
+      "reason": "아래에서 위로 방식의 핵심입니다. 자세한 경계를 먼저 만들고 그것을 묶어 듬성 층(레시피 단계)을 얻습니다.",
+      "question": "Luna가 단계 번호를 빠뜨리거나 범위 밖 번호를 주면요?",
+      "answer": "1은 항상 넣고, 1..len(part) 밖 번호는 버립니다. 그래서 어떤 답이 와도 모든 작은 구간이 정확히 한 단계에 들어갑니다.",
+      "next": [
+        "bu"
+      ]
+    },
+    {
+      "id": "bu",
+      "title": "2판 아래에서 위로(bu): 묶고 나서 맥락 분석으로 고치기",
+      "source_ids": [
+        "bu"
+      ],
+      "explanation": "분당 fine_d개 KTS로 작은 구간을 만들고 group으로 단계를 묶은 뒤, 맥락 분석을 두 번 불러 둘 다 짚은 문제만 고칩니다(stable_ctx). 빠진 단계는 그 단계 안 가장 긴 작은 구간을 다시 나눠 재묶기, 섞인 단계는 '2단계 이상으로 나눠라'는 지시로 재묶기, 같은 단계라고 짚은 이웃은 합칩니다.",
+      "input": "Clip",
+      "output": "coarse(단계 경계), fine(작은 경계), coarse_noloop(고치기 전), 사람 확인 목록",
+      "reason": "2판에서 위에서 아래로(td2)와 비교해 이 방식이 서비스 제안이 됐습니다(자세히 F1 0.677, 10분 영상 86초).",
+      "question": "고친 게 하나도 없으면 루프는 어떻게 끝나나요?",
+      "answer": "changed가 0이면 바로 break합니다. 바뀐 것이 없는데 맥락 분석을 다시 부르면 호출만 늘기 때문입니다.",
+      "next": [
+        "dense"
+      ]
+    },
+    {
+      "id": "dense",
+      "title": "4~6판: 3초 판독 기록을 통째로 단계로 묶기",
+      "source_ids": [
+        "dense"
+      ],
+      "explanation": "run_one은 3초 판독(r3) 또는 1초 라벨을 3초로 솎은 기록(s3)을 글로 만들어 404 레시피 묶기 지시문으로 한 번(실패 시 한 번 더) 부르고, clean이 시작점만 믿어 0..n초를 빈틈없이 덮는 단계 목록으로 정리합니다. 404 make_ref.clean과 같은 규칙입니다.",
+      "input": "판독 출처(r3|s3), 클립 ID, 영상 길이 n초",
+      "output": "runs/<RUN>/<r3|s3>/<클립>/steps.json",
+      "reason": "6판 결론 '단계 덩어리는 Luna 3초 판독 묶기가 KTS보다 낫다'(새 20클립 +0.047, 50클립 +0.058)가 이 경로의 결과입니다. 듬성 ±2초 경계로는 KTS를 넘지 못했습니다.",
+      "question": "clean이 같은 시작 초가 두 번 오면 어떻게 하나요?",
+      "answer": "앞 단계 시작보다 크지 않은 시작은 건너뜁니다. 그래서 단계 시작은 항상 엄격히 늘어나고, 0초에서 시작하지 않으면 0초 단계를 앞에 넣습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "kts",
+      "to": "loop",
+      "kind": "calls",
+      "source_ids": [
+        "kts",
+        "loop"
+      ]
+    },
+    {
+      "from": "loop",
+      "to": "group",
+      "kind": "reading_order",
+      "source_ids": [
+        "loop",
+        "group"
+      ]
+    },
+    {
+      "from": "bu",
+      "to": "group",
+      "kind": "calls",
+      "source_ids": [
+        "bu",
+        "group"
+      ]
+    },
+    {
+      "from": "bu",
+      "to": "dense",
+      "kind": "reading_order",
+      "source_ids": [
+        "bu",
+        "dense"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-402",
+    "walkthrough_id": "S15P31E109-402",
+    "snapshot_digest": "d2b949994132bc6126b6eadb8514e7d13d3107a46c0ce08fdab54d3a497db4ae"
+  },
+  "limitations": [
+    "정답은 Luna 판독(f5·404 레시피 단계)이고 사람 검수가 아닙니다. 루프 라벨도 같은 Luna라 수치가 부풀었을 수 있습니다.",
+    "5판 hybrid.py, 6판 fill.py, 7판 refine.py, 사후 분석 meaningful.py는 이 자료에서 따라 읽지 않습니다. 각 파일 맨 위 설명과 README 해당 절을 보세요.",
+    "Luna 호출(run_luna.py·loop.ask)은 Codex 헤드리스 실행이라 이 자료로 다시 돌릴 수 없습니다. 판독 기록은 runs/에 커밋돼 있습니다."
+  ]
+}

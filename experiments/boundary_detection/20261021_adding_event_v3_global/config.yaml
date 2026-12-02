@@ -1,0 +1,85 @@
+gemini:            # toward90과 같아야 한다 (run.py가 확인)
+  model: gemini-3.8-flash
+  thinking_level: medium
+  temperature: 0
+  max_output_tokens: 16384
+
+prompts:
+  frames_events: |   # toward90 a05_low·b1_default와 같은 프롬프트
+    These are consecutive frames sampled at 1 fps from a silent cooking video. Each image is preceded by its video_time_s.
+    List every moment where an ingredient (including oil, sauce or seasoning) is being added into the pan, pot or wok.
+    Return JSON only: {"events": [{"time_s": <number>, "ingredient": "<one or two English words>"}]}. Return {"events": []} if none.
+  global_events: |
+    These are frames sampled every {step} seconds from an entire silent cooking video ({duration} seconds long). Each image is preceded by its video_time_s.
+    First follow the whole recipe from start to end. Then list every moment where an ingredient, oil, sauce, seasoning or water is put into the pan, pot or wok.
+    Report each separate addition separately, even when additions happen only a few seconds apart or the same ingredient is added again.
+    Do not report stirring, flipping, tasting, or food that is already in the pan.
+    Use the video_time_s of the first frame where the item is being added.
+    Return JSON only: {"events": [{"time_s": <number>, "ingredient": "<one or two English words>"}]}
+  verify_added: |
+    This short clip comes from a silent cooking video and covers t={a}s to t={b}s; every frame shows its original time as "t=...s" in the top-left corner.
+    Is any new ingredient, oil, sauce, seasoning or water put into the pan, pot or wok during this clip? Stirring, flipping, tasting or food already in the pan does not count.
+    Return JSON only: {"added": true} or {"added": false}.
+
+methods:
+  b1_default:        # VLM 단독 기준선 (dev는 toward90 응답 재사용)
+    kind: chunks
+    fps: 1
+    long_side: 640
+    frames_per_call: 12
+    media_resolution: null
+    prompt: frames_events
+  a05_low:           # 0.5fps 12장 묶음 LOW (dev는 toward90 응답 재사용)
+    kind: chunks
+    fps: 0.5
+    long_side: 640
+    frames_per_call: 12
+    media_resolution: MEDIA_RESOLUTION_LOW
+    prompt: frames_events
+  g05:               # 전역: 영상 전체 0.5fps 프레임을 한 호출에 (LOW는 픽셀과 무관하게 264토큰/장, 요청 크기 때문에 384px)
+    kind: global
+    fps: 0.5
+    long_side: 384
+    media_resolution: MEDIA_RESOLUTION_LOW
+    prompt: global_events
+  g025:              # 전역 0.25fps
+    kind: global
+    fps: 0.25
+    long_side: 384
+    media_resolution: MEDIA_RESOLUTION_LOW
+    prompt: global_events
+  a05o_low:          # a05_low와 같고 프레임 시각만 1초 어긋남 (1, 3, 5초 …)
+    kind: chunks
+    fps: 0.5
+    offset_s: 1.0
+    long_side: 640
+    frames_per_call: 12
+    media_resolution: MEDIA_RESOLUTION_LOW
+    prompt: frames_events
+  ens_a05_a05o:      # 두 격자 ±2s 일치 → 확정(a05 이름), 한쪽만 → ±4s 클립 '있음/없음' 확인, 이름은 원래 관점
+    kind: ensemble
+    views: [a05_low, a05o_low]
+    agree_tol_s: 2.0
+    half_window_s: 4.0
+    fps: 4
+    long_side: 640
+    media_resolution: null
+    prompt: verify_added
+  ens_a05_g05:       # a05 묶음 + g05 전역 ±3s 일치 → 확정(a05 이름), 한쪽만 → ±4s 클립 '있음/없음' 확인, 이름은 원래 관점
+    kind: ensemble
+    views: [a05_low, g05]
+    agree_tol_s: 3.0
+    half_window_s: 4.0
+    fps: 4
+    long_side: 640
+    media_resolution: null
+    prompt: verify_added
+  ens_a05_g025:      # ens_a05_g05와 같고 두 번째 관점만 g025 (더 저렴)
+    kind: ensemble
+    views: [a05_low, g025]
+    agree_tol_s: 3.0
+    half_window_s: 4.0
+    fps: 4
+    long_side: 640
+    media_resolution: null
+    prompt: verify_added

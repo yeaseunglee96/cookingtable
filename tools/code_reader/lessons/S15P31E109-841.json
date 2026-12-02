@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-841",
+  "title": "판독 단계 끝이 영상 길이를 넘을 때 확인·별점이 거절되던 경로",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-841",
+  "snapshot": {
+    "head": "2fd66a9e2af467b5bd6322289fc18cd20e7746c0",
+    "dirty": true,
+    "digest": "411ba297215bc8280383e81e57419bd63e84bf3d274c1a02b59a3c6e3b0190a0",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "bound": {
+      "path": "services/app-service/src/main/java/com/robotable/app/StepBounds.java",
+      "sha256": "14cf71bb89420f52b471398d963d8d2c077aa00cb6a2df0a724cd85ed35c5174",
+      "start_line": 14,
+      "end_line": 28
+    },
+    "clip": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AnalysisOriginalProcessor.java",
+      "sha256": "8849433eb3d4578ae8188cddcaf266bef955d37aa3813ae6dc7addec2b7049d1",
+      "start_line": 324,
+      "end_line": 348
+    },
+    "rating": {
+      "path": "services/app-service/src/main/java/com/robotable/app/RatingApi.java",
+      "sha256": "3c4aa7ad0c91eb3f1674c906af6ba0370b53f3d942a90ad199bdc98a695cc687",
+      "start_line": 118,
+      "end_line": 142
+    },
+    "review": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ReviewApi.java",
+      "sha256": "409612a18ee87f3f2a9fb1959a0f7f03d021a3bd17cdc1edccf80e06f4cb97da",
+      "start_line": 314,
+      "end_line": 338
+    },
+    "test": {
+      "path": "services/app-service/src/test/java/com/robotable/app/DraftEndToleranceIntegrationTest.java",
+      "sha256": "ea52dcb4ecafb90c9949f5dbd9ba62719534e287ffbaa6a3103735cf8ab7f868",
+      "start_line": 47,
+      "end_line": 71
+    }
+  },
+  "steps": [
+    {
+      "id": "bound",
+      "title": "1. 영상 끝 여유를 한곳에서 정한다",
+      "source_ids": [
+        "bound"
+      ],
+      "explanation": "END_TOLERANCE_S = 1초. 1초 1장 판독의 사진 한 장은 [t, t+1) 구간이라 마지막 사진까지 가는 단계는 '마지막 초 + 1'에서 끝난다. endLimit(duration)이 '영상 길이 + 1초'를 돌려준다.",
+      "input": "영상 길이(초)",
+      "output": "단계 끝이 넘으면 안 되는 시각",
+      "reason": "기록장은 +1초, 별점·확인 완료는 +0.5초로 따로 적혀 있어 같은 초안이 저장은 되고 평가만 거절됐다.",
+      "question": "이 단계에서 단계 끝(end_s)은 어떤 기준과 비교되나요?",
+      "answer": "END_TOLERANCE_S = 1초. 1초 1장 판독의 사진 한 장은 [t, t+1) 구간이라 마지막 사진까지 가는 단계는 '마지막 초 + 1'에서 끝난다. endLimit(duration)이 '영상 길이 + 1초'를 돌려준다.",
+      "next": [
+        "clip"
+      ]
+    },
+    {
+      "id": "clip",
+      "title": "2. 새 판독은 등록 때 영상 길이로 자른다",
+      "source_ids": [
+        "clip"
+      ],
+      "explanation": "판독 결과(recipe)의 각 단계 끝을 기록의 영상 길이(record.duration_s)로 자른다. 잘린 뒤 길이가 0 이하인 단계는 빼고, 남는 단계가 없으면 invalid_recipe로 거절한다.",
+      "input": "판독 결과, 올림한 초 수, 기록의 영상 길이",
+      "output": "step_read_draft에 저장할 단계 목록",
+      "reason": "별점·확인 완료가 쓰는 길이와 같은 기준으로 저장해 새 판독은 여유 없이도 통과하게 한다.",
+      "question": "이 단계에서 단계 끝(end_s)은 어떤 기준과 비교되나요?",
+      "answer": "판독 결과(recipe)의 각 단계 끝을 기록의 영상 길이(record.duration_s)로 자른다. 잘린 뒤 길이가 0 이하인 단계는 빼고, 남는 단계가 없으면 invalid_recipe로 거절한다.",
+      "next": [
+        "rating"
+      ]
+    },
+    {
+      "id": "rating",
+      "title": "3. 별점 검사",
+      "source_ids": [
+        "rating"
+      ],
+      "explanation": "read_id로 가져온 초안과 problem_steps의 끝을 StepBounds.endLimit(duration)과 비교한다. 이미 저장된 121초 초안(120.0초 영상)도 이제 통과한다.",
+      "input": "초안 단계, 기록의 영상 길이",
+      "output": "통과 또는 422",
+      "reason": "판독 초안 등록(ReadTrailApi)도 같은 함수를 쓴다.",
+      "question": "이 단계에서 단계 끝(end_s)은 어떤 기준과 비교되나요?",
+      "answer": "read_id로 가져온 초안과 problem_steps의 끝을 StepBounds.endLimit(duration)과 비교한다. 이미 저장된 121초 초안(120.0초 영상)도 이제 통과한다.",
+      "next": [
+        "review"
+      ]
+    },
+    {
+      "id": "review",
+      "title": "4. 확인 완료 검사와 DB 거절 처리",
+      "source_ids": [
+        "review"
+      ],
+      "explanation": "여유 인자를 없애고 StepBounds 하나를 쓴다. 이벤트 저장 때 DB 보호 함수(review_event_owner_guard)가 check_violation으로 거절하면 500 대신 422로 답한다.",
+      "input": "확인 단계, 확인 세션의 영상 길이",
+      "output": "통과 또는 422",
+      "reason": "기록 없는 확인의 DB 함수는 아직 0.5초라 이미 저장된 121초 초안은 V52(별도 MR) 전까지 422다.",
+      "question": "이 단계에서 단계 끝(end_s)은 어떤 기준과 비교되나요?",
+      "answer": "여유 인자를 없애고 StepBounds 하나를 쓴다. 이벤트 저장 때 DB 보호 함수(review_event_owner_guard)가 check_violation으로 거절하면 500 대신 422로 답한다.",
+      "next": [
+        "test"
+      ]
+    },
+    {
+      "id": "test",
+      "title": "5. 실제 PostgreSQL·HTTP 재현 시험",
+      "source_ids": [
+        "test"
+      ],
+      "explanation": "120.0초 기록 + 마지막 end 121 초안으로 기록장 저장 201, 별점 201(수정 전 422), 잘린 초안의 확인 완료 201, 121초 초안의 확인 완료 422(500 아님), 121.5초 초안 별점 422를 확인한다.",
+      "input": "합성 기록·판독·초안",
+      "output": "HTTP 상태 코드",
+      "reason": "원본 영상과 운영 데이터 없이 결함 조건만 만든다.",
+      "question": "이 단계에서 단계 끝(end_s)은 어떤 기준과 비교되나요?",
+      "answer": "120.0초 기록 + 마지막 end 121 초안으로 기록장 저장 201, 별점 201(수정 전 422), 잘린 초안의 확인 완료 201, 121초 초안의 확인 완료 422(500 아님), 121.5초 초안 별점 422를 확인한다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "bound",
+      "to": "clip",
+      "kind": "reading_order",
+      "source_ids": [
+        "bound"
+      ],
+      "explanation": "영상 끝 여유를 한곳에서 정한다 다음에 새 판독은 등록 때 영상 길이로 자른다를 읽는다."
+    },
+    {
+      "from": "clip",
+      "to": "rating",
+      "kind": "reading_order",
+      "source_ids": [
+        "clip"
+      ],
+      "explanation": "새 판독은 등록 때 영상 길이로 자른다 다음에 별점 검사를 읽는다."
+    },
+    {
+      "from": "rating",
+      "to": "review",
+      "kind": "reading_order",
+      "source_ids": [
+        "rating"
+      ],
+      "explanation": "별점 검사 다음에 확인 완료 검사와 DB 거절 처리를 읽는다."
+    },
+    {
+      "from": "review",
+      "to": "test",
+      "kind": "reading_order",
+      "source_ids": [
+        "review"
+      ],
+      "explanation": "확인 완료 검사와 DB 거절 처리 다음에 실제 PostgreSQL·HTTP 재현 시험를 읽는다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-841",
+    "walkthrough_id": "S15P31E109-841",
+    "snapshot_digest": "411ba297215bc8280383e81e57419bd63e84bf3d274c1a02b59a3c6e3b0190a0"
+  },
+  "limitations": [
+    "코드 경로와 내장 PostgreSQL 통합 시험에 근거한 설명이다. 실기기·운영 서버 재현은 배포 뒤 이예승이 같은 기록으로 다시 확인한다.",
+    "head는 커밋 전 기준 커밋이고 파일 해시는 이 작업의 수정본이다. 읽음 표시는 승인이나 완료를 뜻하지 않는다."
+  ]
+}

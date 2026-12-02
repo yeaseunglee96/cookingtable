@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18장 다섯 안 (색 히스토그램)</title>
+<link rel="stylesheet" href="kit/sian.css">
+<style>
+.o18no{font-size:88px;color:var(--muted)}
+.o18nm{font-size:120px;font-weight:900;letter-spacing:-.04em;line-height:1.05}
+.o18say{font-size:62px;font-weight:800;color:var(--muted)}
+.mhead .say{font-size:48px;font-weight:800;color:var(--muted);margin-left:12px}
+.vbox{position:absolute;overflow:hidden;border-radius:18px;background:#1a1410}
+.vbox video{width:100%;height:100%;object-fit:cover}
+svg text{font-family:P,sans-serif}
+svg.ch{overflow:visible}
+svg .mt{font-family:M,P,sans-serif;font-weight:800}
+.cap{position:absolute;font-size:48px;font-weight:800;line-height:1.25}
+.cap b{color:var(--accent)}
+.pk{opacity:0;transition:opacity .35s}
+.pk.on{opacity:1}
+.pk circle{transform-box:fill-box;transform-origin:center;transform:scale(.2);transition:transform .45s cubic-bezier(.3,1.8,.5,1)}
+.pk.on circle{transform:none}
+
+/* 안1 */
+.c1 .v{transition:left .8s cubic-bezier(.3,.1,.2,1),top .8s cubic-bezier(.3,.1,.2,1),width .8s cubic-bezier(.3,.1,.2,1),height .8s cubic-bezier(.3,.1,.2,1)}
+.c1 .v{left:120px;top:250px;width:400px;height:225px}
+.c1.big .v{left:400px;top:250px;width:1120px;height:630px}
+.c1 .row{opacity:0;transition:opacity .4s}
+.c1 .row.on{opacity:1}
+.c1 .row path{transition:stroke-dashoffset .9s cubic-bezier(.4,0,.2,1)}
+.c1 .row.gone{opacity:0}
+.c1 .stack{opacity:0;transition:opacity .8s}
+.c1 .stack.on{opacity:1}.c1 .stack.mid{opacity:.32}.c1 .stack.faint{opacity:.16}
+.c1 .vf{opacity:0}
+
+/* 안2 */
+.c2 .card{position:absolute;width:300px;height:169px;border-radius:12px;overflow:hidden;background-image:url(media/s18_peaks6.jpg);background-size:600% 100%;opacity:0;transform:scale(.6) translateY(40px);transition:opacity .3s,transform .5s cubic-bezier(.3,1.6,.5,1);box-shadow:0 0 0 5px var(--accent)}
+.c2 .card.on{opacity:1;transform:none}
+.c2 .card p{position:absolute;left:10px;bottom:8px;font-family:M,P,sans-serif;font-size:32px;color:#FBF6EC;background:var(--accent);padding:0 12px;border-radius:8px}
+.c2 .card i{position:absolute;inset:0;background:#fff;opacity:0}
+
+/* 안3 */
+.c3 .film{position:absolute;left:0;right:0;top:250px;height:190px;background:#1b1410;overflow:hidden}
+.c3 .film::before,.c3 .film::after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,transparent 0 18px,#FBF6EC 18px 34px);opacity:.55}
+.c3 .film::before{top:8px}.c3 .film::after{bottom:8px}
+.c3 .reel{position:absolute;top:28px;left:0;height:135px;will-change:transform}
+.c3 .reel i{position:absolute;top:0;width:240px;height:135px;background-image:url(media/s20_pasta_sprite90.jpg);background-size:3600px 810px;border-radius:4px;opacity:.55}
+.c3 .reel i.g{opacity:1}
+.c3 .gate{position:absolute;left:832px;top:240px;width:256px;height:210px;border:6px solid var(--accent);border-radius:12px;box-shadow:0 0 0 9999px rgba(251,246,236,0)}
+.c3 .gtime{position:absolute;left:832px;width:256px;top:456px;text-align:center;font-family:M,P,sans-serif;font-size:36px;color:var(--accent)}
+.c3 .mix{position:absolute;left:600px;width:720px;top:510px;height:44px;display:flex;border-radius:8px;overflow:hidden}
+.c3 .mix i{height:100%;transition:width .1s linear}
+
+/* 안4 */
+.c4 .fr{position:absolute;top:300px;width:600px;height:338px;border-radius:14px;background-image:url(media/s18_big90.jpg);background-size:6000px 3038px;box-shadow:0 0 0 3px var(--line)}
+.c4 .fl{position:absolute;top:244px;font-size:44px;font-weight:800}
+.c4 .fl .m{color:var(--accent);margin-left:12px}
+.c4 .sb{position:absolute;top:660px;width:600px;height:56px;display:flex;border-radius:8px;overflow:hidden}
+.c4 .sb i{height:100%;transition:width .12s linear}
+.c4 .sbl{position:absolute;top:724px;width:600px;font-size:32px;font-weight:700;color:var(--muted)}
+.c4 .gauge{position:absolute;left:1500px;top:300px;width:120px;height:416px;border-radius:14px;background:rgba(46,31,20,.08);overflow:hidden}
+.c4 .gauge i{position:absolute;left:0;right:0;bottom:0;background:var(--ink);transition:height .1s linear,background .2s}
+.c4 .gauge.over i{background:var(--accent)}
+.c4 .thr{position:absolute;left:1480px;width:160px;height:6px;background:var(--accent);border-radius:3px}
+.c4 .thrl{position:absolute;left:1656px;font-size:36px;font-weight:800;color:var(--accent)}
+.c4 .gl{position:absolute;left:1470px;top:728px;width:180px;text-align:center;font-size:36px;font-weight:800}
+.c4 .over-msg{position:absolute;left:1360px;top:244px;font-size:44px;font-weight:900;color:var(--accent);opacity:0;transition:opacity .3s}
+.c4 .over-msg.on{opacity:1}
+
+/* 안5 */
+.c5 .top{position:absolute;left:120px;width:1680px;transition:top .8s cubic-bezier(.3,.1,.2,1),height .8s cubic-bezier(.3,.1,.2,1);top:300px;height:600px}
+.c5.zoomed .top{top:250px;height:200px}
+.c5 .top svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.c5 .lens{position:absolute;border:6px solid var(--accent);border-radius:14px;opacity:0;transition:opacity .4s}
+.c5 .lens.on{opacity:1}
+.c5 .ph{position:absolute;top:500px;width:560px;height:315px;border-radius:14px;background-size:cover;background-position:center}
+.c5 .phl{position:absolute;top:500px;font-family:M,P,sans-serif;font-size:40px;color:#FBF6EC;background:rgba(22,17,13,.7);padding:2px 14px;border-radius:0 0 12px 0}
+.c5 .hg{position:absolute;top:834px;width:560px;height:170px;display:flex;align-items:flex-end;gap:14px}
+.c5 .hg div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.c5 .hg b{font-family:M,P,sans-serif;font-size:32px}
+.c5 .hg i{width:100%;border-radius:6px 6px 0 0;transform-origin:bottom;transform:scaleY(0);transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.c5 .hg.on i{transform:none}
+.c5 .hg span{font-size:32px;font-weight:700;color:var(--muted);margin-top:4px}
+.c5 .mid{position:absolute;left:700px;width:520px;top:560px;text-align:center}
+.c5 .mid p{font-size:56px;font-weight:900;line-height:1.35}
+.c5 .mid .ar{font-family:M,P,sans-serif;font-size:96px;color:var(--accent);line-height:1}
+</style>
+</head>
+<body>
+<div id="deck">
+
+<!-- 지금 18장 (index_merged_v2.html 18장과 같은 곡선) -->
+<section class="slide" data-scene="c0" data-keys="0">
+  <div class="chip"><span><b>03</b>기술</span></div>
+  <p class="abs m o18no" style="left:120px;top:120px">01</p>
+  <h2 class="abs o18nm" style="left:120px;top:250px">색 히스토그램</h2>
+  <p class="abs o18say" style="left:120px;top:400px">색이 바뀌는 순간</p>
+  <div class="abs" style="left:120px;right:120px;top:560px;height:330px"><svg class="c0svg" viewBox="0 0 440 172" width="100%" height="100%" preserveAspectRatio="none"></svg></div>
+  <p class="pageno">18 / 37</p>
+  <div class="anchip"><b>지금</b>v2 18장: 곡선이 처음부터 다 그려져 있고, 주황 = 사람이 나눈 경계</div>
+</section>
+
+<!-- 안1: 영상 → 색별 곡선 → 섞기 → 찰칵찰칵 → 그래프 -->
+<section class="slide c1 big" data-scene="c1" data-keys="0,2200,6000,7600,12000,13200,14600">
+  <div class="chip"><span><b>03</b>기술</span></div>
+  <div class="mhead"><span class="no">01</span><span class="nm">색 히스토그램</span><span class="say">색이 바뀌는 순간</span></div>
+  <div class="vbox v"><video src="../assets/video/pasta_fast.mp4" muted playsinline loop preload="auto" data-sync="1" data-from="0"></video></div>
+  <p class="cap" style="left:580px;top:330px;width:1220px"></p>
+  <svg class="abs ch" style="left:120px;top:510px" width="1680" height="490"></svg>
+  <p class="pageno">18 / 37</p>
+  <div class="anchip"><b>①</b>영상 → 색별 곡선 다섯 → 한데 섞기 → 찰칵찰칵 옆 장면과 비교 → 그래프</div>
+  <aside class="notes">장효준이 말한 흐름 그대로. 색별 곡선 = 파스타 영상(로보터블 제공 4:30)을 1.35초 간격으로 재서 팬 둘레 타원 안 픽셀이 다섯 색(검정·흰색·빨강·주황·노랑)에 드는 비율(덱 19장 막대와 같은 규칙, assets/video/pasta_fast.mp4로 측정). 마지막 곡선 = 지금 18장의 실제 색 분포 차이 곡선(색을 더 잘게 나눠 이웃 장면과 비교, 5칸 평균) 그대로. 주황 점 = 그 곡선의 봉우리 여섯(2:04·2:19·2:29·3:03·3:22·4:05, 덱 메모의 125·138·151·185·204·247초와 같은 봉우리). 지금 18장의 주황 눈금(사람이 나눈 경계)과 뜻이 다름에 주의.</aside>
+</section>
+
+<!-- 안2: 재생 헤드가 지나가며 곡선이 그려지고, 봉우리에서 그 장면이 튀어나옴 -->
+<section class="slide c2" data-scene="c2" data-keys="0,600,10600,11400">
+  <div class="chip"><span><b>03</b>기술</span></div>
+  <div class="mhead"><span class="no">01</span><span class="nm">색 히스토그램</span><span class="say">색이 바뀌는 순간</span></div>
+  <div class="vbox" style="left:120px;top:250px;width:640px;height:360px"><video src="../assets/video/pasta_fast.mp4" muted playsinline preload="auto" data-sync="2" data-from="600" data-until="10600"></video></div>
+  <div class="cards"></div>
+  <svg class="abs ch" style="left:120px;top:640px" width="1680" height="380"></svg>
+  <div class="anchip"><b>②</b>영상이 흐르는 대로 곡선이 그려지고, 봉우리마다 그 장면이 찰칵 튀어나옴</div>
+  <aside class="notes">곡선 = 지금 18장과 같은 실제 색 분포 차이 곡선. 영상은 파스타 4:30을 빠르게 감은 것(assets/video/pasta_fast.mp4, 2배속으로 10초). 튀어나오는 사진 = 봉우리 시각(2:04·2:19·2:29·3:03·3:22·4:05)의 실제 장면. 2:19(소스 붓기)·2:29(면 넣기)는 재료가 들어간 순간, 3:03·4:05는 치즈 그릇·주걱이 들어온 순간.</aside>
+</section>
+
+<!-- 안3: 필름 띠가 지나가며 아래에 차이 막대가 쌓임 -->
+<section class="slide c3" data-scene="c3" data-keys="0,500,10400,11000">
+  <div class="chip"><span><b>03</b>기술</span></div>
+  <div class="mhead"><span class="no">01</span><span class="nm">색 히스토그램</span><span class="say">색이 바뀌는 순간</span></div>
+  <div class="film"><div class="reel"></div></div>
+  <div class="gate"></div><p class="gtime">0:00</p>
+  <div class="mix"></div>
+  <svg class="abs ch" style="left:120px;top:590px" width="1680" height="420"></svg>
+  <p class="pageno" style="display:none">18 / 37</p>
+  <div class="anchip"><b>③</b>필름 띠가 한 칸씩 지나갈 때마다, 앞 칸과의 색 차이가 막대로 쌓임</div>
+  <aside class="notes">필름 = 파스타 영상 3초 간격 90장. 가운데 칸 아래 띠 = 그 장면의 다섯 색 비율(실측). 아래 막대 = 지금 18장의 실제 색 차이 곡선을 3초마다 읽은 값. 문턱을 넘는 막대만 주황(문턱은 곡선의 봉우리 여섯이 나오도록 잡은 설명용 선이고, 실험의 후보 선택 규칙(분당 후보 수)과는 다름).</aside>
+</section>
+
+<!-- 안4: 이웃한 두 장면을 나란히, 차이가 문턱을 넘는 순간 -->
+<section class="slide c4" data-scene="c4" data-keys="0,500,7600,9200,10400">
+  <div class="chip"><span><b>03</b>기술</span></div>
+  <div class="mhead"><span class="no">01</span><span class="nm">색 히스토그램</span></div>
+  <p class="fl" style="left:120px">앞 장면<span class="m t1">0:00</span></p>
+  <p class="fl" style="left:780px">3초 뒤<span class="m t2">0:03</span></p>
+  <div class="fr f1" style="left:120px"></div><div class="fr f2" style="left:780px"></div>
+  <div class="sb s1" style="left:120px"></div><div class="sb s2" style="left:780px"></div>
+  <p class="sbl l1" style="left:120px"></p><p class="sbl l2" style="left:780px"></p>
+  <p class="over-msg">문턱을 넘음</p>
+  <div class="gauge"><i></i></div>
+  <div class="thr"></div><p class="thrl">문턱</p>
+  <p class="gl">색 차이</p>
+  <svg class="abs ch" style="left:120px;top:800px" width="1680" height="230"></svg>
+  <div class="anchip"><b>④</b>이웃한 두 장면의 색을 비교하다, 차이가 문턱을 넘는 순간 주황</div>
+  <aside class="notes">두 사진 = 파스타 영상 3초 간격 장면. 아래 띠 = 각 장면의 다섯 색 비율(실측, 팬 둘레 타원). 오른쪽 막대 = 지금 18장 실제 색 차이 곡선 값. 2:15 → 2:18에서 소스가 들어가 빨강 6→30%, 주황 7→34%(실측)로 바뀌며 문턱을 넘음. 그 전에 2:04(주걱으로 젓는 장면)에서도 한 번 넘음. 문턱은 설명용 선(봉우리 여섯이 나오는 높이).</aside>
+</section>
+
+<!-- 안5: 곡선 전체 → 한 봉우리만 확대해 왜 여기인지 -->
+<section class="slide c5" data-scene="c5" data-keys="0,300,1900,3000,3900,5000">
+  <div class="chip"><span><b>03</b>기술</span></div>
+  <div class="mhead"><span class="no">01</span><span class="nm">색 히스토그램</span><span class="say">색이 바뀌는 순간</span></div>
+  <div class="top"><svg class="tsvg" viewBox="0 0 1680 600" preserveAspectRatio="none"></svg><svg class="tlab" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible"></svg></div>
+  <div class="lens"></div>
+  <svg class="abs zl" style="left:0;top:0;pointer-events:none" width="1920" height="1080"></svg>
+  <div class="zp" data-at="3900">
+    <div class="ph" style="left:120px;background-image:url(media/s18_before_215.jpg)"></div><p class="phl" style="left:120px">2:15</p>
+    <div class="ph" style="left:1240px;background-image:url(media/s18_after_218.jpg)"></div><p class="phl" style="left:1240px">2:18</p>
+    <div class="hg h1" style="left:120px"></div><div class="hg h2" style="left:1240px"></div>
+  </div>
+  <div class="mid" data-at="5000"><p class="ar">→</p><p>소스가 들어가<br><span class="hl">빨강·주황</span>이<br>확 늘어남</p></div>
+  <div class="anchip"><b>⑤</b>곡선 전체에서 봉우리 하나만 확대해, 왜 거기가 주황인지</div>
+  <aside class="notes">위 곡선 = 지금 18장의 실제 색 차이 곡선, 주황 점 = 봉우리 여섯. 확대한 곳 = 2:19 봉우리. 사진 = 그 직전 2:15와 2:18 실제 장면, 막대 = 팬 둘레 타원 안 다섯 색 비율 실측(2:15 검정 56·흰색 22·빨강 6·주황 7·노랑 9 → 2:18 검정 20·흰색 10·빨강 30·주황 34·노랑 6, 1.35초 간격 측정값의 2:15·2:17.7 지점). 사람이 나눈 경계(2:16 소스 붓기)와 3초 안.</aside>
+</section>
+
+</div>
+<script>
+const D = {"curve":[0.0,0.219,0.482,0.692,0.569,0.594,0.556,0.436,0.44,0.525,0.473,0.406,0.341,0.227,0.178,0.203,0.186,0.21,0.255,0.193,0.173,0.188,0.203,0.168,0.159,0.192,0.179,0.141,0.12,0.238,0.232,0.274,0.368,0.489,0.484,0.456,0.446,0.591,0.598,0.595,0.602,0.604,0.378,0.321,0.268,0.39,0.444,0.422,0.509,0.564,0.449,0.522,0.547,0.493,0.422,0.444,0.299,0.287,0.214,0.2,0.232,0.361,0.462,0.435,0.412,0.328,0.163,0.057,0.081,0.074,0.078,0.073,0.047,0.031,0.046,0.094,0.151,0.256,0.285,0.318,0.313,0.442,0.437,0.384,0.379,0.385,0.261,0.218,0.32,0.309,0.523,0.524,0.729,0.71,0.728,0.5,0.497,0.369,0.339,0.498,0.604,0.729,0.736,0.795,0.679,0.623,0.573,0.672,0.811,0.911,0.886,0.941,0.818,0.607,0.437,0.411,0.282,0.246,0.301,0.309,0.406,0.505,0.521,0.559,0.626,0.634,0.571,0.566,0.528,0.483,0.494,0.482,0.562,0.643,0.885,0.896,0.973,0.834,0.72,0.432,0.267,0.125,0.117,0.18,0.308,0.388,0.528,0.757,0.753,0.722,1.0,0.978,0.777,0.717,0.622,0.352,0.289,0.277,0.196,0.208,0.205,0.188,0.266,0.376,0.502,0.627,0.607,0.541,0.47,0.384,0.194,0.155,0.13,0.123,0.063,0.062,0.248,0.314,0.411,0.54,0.712,0.786,0.908,0.83,0.729,0.674,0.499,0.427,0.423,0.563,0.509,0.516,0.398,0.475,0.407,0.353,0.354,0.382,0.198,0.029],"shares":[[75,25,0,0,0],[74,26,0,0,0],[75,25,0,0,0],[73,27,0,0,0],[68,32,0,0,0],[81,19,0,0,0],[79,19,0,0,0],[79,21,0,0,0],[74,26,0,0,0],[72,28,0,0,0],[71,29,0,0,0],[58,42,0,0,0],[69,31,0,0,0],[71,29,0,0,0],[71,29,0,0,0],[71,29,0,0,0],[78,22,0,0,0],[76,24,0,0,0],[75,25,0,0,0],[77,23,0,0,0],[85,15,0,0,0],[78,22,0,0,0],[80,20,0,0,0],[77,23,0,0,0],[80,20,0,0,0],[78,22,0,0,0],[78,22,0,0,0],[78,22,0,0,0],[77,23,0,0,0],[73,26,0,0,0],[74,26,0,0,0],[77,23,0,0,0],[77,23,0,0,0],[76,24,0,0,0],[75,25,0,0,0],[75,25,0,0,0],[75,25,0,0,0],[75,25,0,0,0],[76,24,0,0,0],[73,27,0,0,0],[56,43,0,0,1],[55,44,0,0,1],[57,42,0,0,1],[52,47,0,0,1],[54,45,0,0,1],[54,45,0,0,1],[54,46,0,0,1],[60,39,0,0,0],[65,35,0,0,0],[65,35,0,0,0],[38,56,3,3,1],[45,37,11,7,1],[51,41,4,3,1],[50,41,4,3,1],[49,43,4,3,1],[42,48,5,4,1],[46,52,0,2,1],[44,52,2,1,1],[42,52,4,2,1],[43,51,4,1,1],[44,48,3,3,2],[44,49,3,2,2],[43,47,4,3,3],[44,46,5,3,1],[51,42,4,2,1],[51,40,4,3,2],[51,40,4,3,2],[51,40,4,3,2],[51,39,5,3,2],[51,38,5,3,2],[52,38,5,3,2],[52,38,5,3,2],[52,37,6,4,2],[52,36,6,4,2],[52,37,5,3,2],[52,37,5,3,2],[52,36,5,3,2],[55,39,1,3,2],[52,42,1,2,3],[56,30,5,5,3],[52,42,1,2,3],[54,35,2,6,3],[47,36,7,7,4],[54,28,7,6,4],[54,27,8,6,5],[54,26,9,6,5],[54,26,8,6,5],[54,27,8,6,5],[54,26,8,6,6],[52,25,12,6,6],[54,26,9,6,5],[54,27,8,6,6],[56,29,6,6,3],[40,49,2,5,5],[55,30,5,5,5],[56,26,6,5,7],[56,23,6,7,8],[56,23,6,7,8],[56,22,6,6,9],[56,22,6,7,9],[56,22,6,7,9],[36,21,19,21,3],[20,10,30,34,6],[24,14,28,31,3],[23,11,34,31,1],[18,11,32,35,4],[21,17,26,30,6],[22,10,26,34,7],[24,25,27,21,2],[24,2,26,45,3],[29,2,30,37,2],[28,1,37,32,2],[29,1,38,30,1],[17,5,10,28,40],[29,1,10,32,29],[29,1,10,32,28],[29,1,11,32,28],[29,1,11,32,28],[28,1,11,32,27],[25,4,11,32,28],[29,1,10,32,27],[29,1,12,32,27],[28,1,13,32,26],[27,1,13,33,26],[27,1,13,32,26],[23,8,5,42,22],[22,6,4,43,24],[24,7,3,44,22],[10,18,2,60,10],[15,23,0,54,7],[26,14,1,55,5],[17,17,1,60,4],[14,21,0,56,8],[22,3,0,68,7],[27,12,1,57,4],[28,2,0,65,4],[22,3,1,66,9],[28,2,2,67,1],[28,2,2,67,1],[27,2,3,67,0],[27,2,2,68,0],[27,2,3,68,0],[27,2,2,68,0],[27,2,3,68,0],[27,2,3,67,0],[27,2,2,68,0],[22,2,10,66,0],[16,2,5,77,0],[26,2,3,68,1],[25,7,1,64,3],[21,6,1,65,8],[24,2,1,68,6],[29,4,1,63,4],[30,4,1,64,2],[30,4,1,64,1],[29,4,1,64,1],[29,4,1,64,1],[29,4,1,64,1],[29,4,2,64,1],[28,4,1,65,1],[28,4,2,64,1],[28,4,3,63,1],[29,4,2,64,1],[29,6,1,56,8],[22,10,2,62,5],[19,4,3,66,8],[19,4,2,67,8],[25,2,3,70,0],[25,2,4,69,0],[25,2,4,69,0],[26,2,4,69,0],[26,2,4,69,0],[26,2,3,69,0],[26,2,4,69,0],[26,2,4,68,0],[26,1,3,69,1],[26,2,4,69,0],[26,2,4,68,1],[25,1,4,69,1],[25,10,1,57,7],[33,5,1,56,5],[19,22,1,53,5],[20,3,1,66,10],[28,2,1,67,1],[28,2,2,67,1],[28,2,2,67,1],[28,2,2,67,1],[25,8,1,59,7],[16,26,0,51,6],[27,2,2,68,0],[27,2,2,68,1],[27,2,2,68,1],[17,11,5,66,0],[21,8,3,68,0],[24,5,3,68,0],[27,3,3,68,0],[24,5,4,67,0],[24,8,2,67,0],[26,5,2,66,1],[26,4,2,67,1]],"thr":0.717,"dt":1.35678391959799};
+const DT = 1.35, N = D.curve.length, THR = D.thr;
+const PK = [92, 103, 111, 136, 150, 182];
+const COL = [['검정', '#2E1F14'], ['흰색', '#d8ccb8'], ['빨강', '#c0392b'], ['주황', '#e67e22'], ['노랑', '#f1c40f']];
+const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const NS = 'http://www.w3.org/2000/svg';
+const sv = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.append(e); return e; };
+const $ = (s, q) => s.querySelector(q);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
+const line = (arr, x0, y0, w, h, n = arr.length, lo = 0, hi = 1) => { let d = ''; for (let i = 0; i < n; i++) { const x = x0 + i / (arr.length - 1) * w, y = y0 + h - (arr[i] - lo) / (hi - lo) * h; d += (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); } return d; };
+const curveAt = sec => { const f = sec / DT, i = Math.min(N - 2, Math.floor(f)), a = f - i; return D.curve[i] * (1 - a) + D.curve[i + 1] * a; };
+const LDX = [-26, -8, 30, 0, 0, 0];
+function peaks(g, x0, y0, w, h, cls, only) {
+  return PK.map((i, k) => {
+    const x = x0 + i / (N - 1) * w, y = y0 + h - D.curve[i] * h;
+    const p = sv('g', { class: 'pk ' + (cls || '') }, g);
+    sv('circle', { cx: x, cy: y, r: 13, fill: '#c9440d', stroke: '#FBF6EC', 'stroke-width': 4 }, p);
+    if (!only || only.includes(k)) { const tx = sv('text', { x: x + LDX[k], y: y - 30, 'text-anchor': 'middle', 'font-size': 32, fill: '#c9440d', class: 'mt' }, p); tx.textContent = fmt(i * DT); }
+    return p;
+  });
+}
+
+// 지금 18장 재현
+(() => {
+  const s = $(document, '.c0svg'), r = D.curve.map(v => 57.7 + v * 102.3);
+  sv('path', { d: r.map((v, i) => (i ? 'L' : 'M') + (i * 440 / (N - 1)).toFixed(1) + ',' + (172 - v).toFixed(1)).join(''), fill: 'none', stroke: '#2E1F14', 'stroke-width': 3, 'stroke-linejoin': 'round' }, s);
+  [42, 71, 120, 136, 154, 200].forEach(t => sv('line', { x1: t / 270 * 440, x2: t / 270 * 440, y1: 150, y2: 168, stroke: '#c9440d', 'stroke-width': 5 }, s));
+})();
+
+// 안1 그림 재료
+(() => {
+  const s = document.querySelector('.c1'), g = $(s, '.ch'), X0 = 180, W = 1500;
+  COL.forEach(([nm, c], k) => {
+    const r = sv('g', { class: 'row', transform: `translate(0,${k * 96})` }, g);
+    sv('rect', { x: 0, y: 26, width: 30, height: 30, rx: 6, fill: c }, r);
+    const tx = sv('text', { x: 44, y: 54, 'font-size': 36, 'font-weight': 800, fill: '#2E1F14' }, r); tx.textContent = nm;
+    sv('line', { x1: X0, x2: X0 + W, y1: 86, y2: 86, stroke: 'rgba(46,31,20,.15)', 'stroke-width': 2 }, r);
+    const ser = D.shares.map(v => v[k]), mx = Math.max(...ser), mn = Math.min(...ser);
+    const p = sv('path', { d: line(ser, X0, 6, W, 80, N, mn, mx + (mx - mn) * .05 + .5), fill: 'none', stroke: c === '#d8ccb8' ? '#a8977f' : c, 'stroke-width': 5, 'stroke-linejoin': 'round' }, r);
+  });
+  const st = sv('g', { class: 'stack' }, g);
+  let acc = D.shares.map(() => 0);
+  COL.forEach(([nm, c], k) => {
+    const top = D.shares.map((v, i) => acc[i] + v[k]);
+    const xs = i => X0 + i / (N - 1) * W, ys = v => 470 - v / 100 * 460;
+    let d = 'M' + top.map((v, i) => xs(i).toFixed(1) + ',' + ys(v).toFixed(1)).join('L');
+    for (let i = N - 1; i >= 0; i--) d += 'L' + xs(i).toFixed(1) + ',' + ys(acc[i]).toFixed(1);
+    sv('path', { d: d + 'Z', fill: c }, st);
+    const lab = sv('text', { x: X0 - 14, y: ys((acc[0] + top[0]) / 2) + 12, 'text-anchor': 'end', 'font-size': 32, 'font-weight': 800, fill: '#2E1F14' }, st);
+    lab.textContent = top[0] - acc[0] > 6 ? nm : '';
+    acc = top;
+  });
+  sv('path', { class: 'crv', fill: 'none', stroke: '#2E1F14', 'stroke-width': 6, 'stroke-linejoin': 'round' }, g);
+  const vf = sv('g', { class: 'vf' }, g);
+  sv('rect', { x: -40, y: 0, width: 80, height: 474, rx: 10, fill: 'none', stroke: '#FBF6EC', 'stroke-width': 8 }, vf);
+  sv('rect', { x: -40, y: 0, width: 80, height: 474, rx: 10, fill: 'none', stroke: '#2E1F14', 'stroke-width': 3 }, vf);
+  sv('rect', { class: 'fl', x: -40, y: 0, width: 80, height: 474, rx: 10, fill: '#fff', opacity: 0 }, vf);
+  s._pk = peaks(sv('g', {}, g), X0, 10, W, 460);
+  s.querySelectorAll('.row path').forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p._L = L; });
+})();
+
+// 안2
+(() => {
+  const s = document.querySelector('.c2'), g = $(s, '.ch');
+  sv('line', { x1: 0, x2: 1680, y1: 330, y2: 330, stroke: 'rgba(46,31,20,.2)', 'stroke-width': 2 }, g);
+  sv('path', { class: 'crv', fill: 'none', stroke: '#2E1F14', 'stroke-width': 6, 'stroke-linejoin': 'round' }, g);
+  sv('line', { class: 'ph', x1: 0, x2: 0, y1: 0, y2: 340, stroke: '#c9440d', 'stroke-width': 6 }, g);
+  const tl = sv('text', { x: 0, y: 372, 'font-size': 32, fill: '#7a6656', class: 'mt' }, g); tl.textContent = '0:00';
+  const tr = sv('text', { x: 1680, y: 372, 'font-size': 32, fill: '#7a6656', class: 'mt', 'text-anchor': 'end' }, g); tr.textContent = '4:30';
+  s._pk = peaks(sv('g', {}, g), 0, 50, 1680, 280);
+  PK.forEach((i, k) => {
+    const c = el('div', 'card', `<i></i><p>${fmt(i * DT)}</p>`);
+    c.style.left = (820 + (k % 3) * 326) + 'px'; c.style.top = (250 + Math.floor(k / 3) * 191) + 'px';
+    c.style.backgroundPosition = (k * 20) + '% 0'; $(s, '.cards').append(c);
+  });
+})();
+
+// 안3
+(() => {
+  const s = document.querySelector('.c3'), reel = $(s, '.reel'), g = $(s, '.ch');
+  for (let k = 0; k < 90; k++) { const i = el('i'); i.style.left = (k * 256) + 'px'; i.style.backgroundPosition = `-${(k % 15) * 240}px -${Math.floor(k / 15) * 135}px`; reel.append(i); }
+  COL.forEach(([nm, c]) => { const i = el('i'); i.style.background = c; $(s, '.mix').append(i); });
+  const bw = 1680 / 90;
+  s._bars = [];
+  for (let k = 0; k < 90; k++) {
+    const v = k === 0 ? 0 : curveAt(k * 3), h = v * 330;
+    const r = sv('rect', { x: k * bw + 2, y: 340 - h, width: bw - 4, height: h, rx: 3, fill: v > THR ? '#c9440d' : '#6b5443', opacity: 0 }, g);
+    r._v = v; s._bars.push(r);
+  }
+  const ty = 340 - THR * 330;
+  sv('line', { class: 'thr', x1: 0, x2: 1680, y1: ty, y2: ty, stroke: '#c9440d', 'stroke-width': 3, 'stroke-dasharray': '12 10' }, g);
+  const tt = sv('text', { x: 0, y: ty - 14, 'font-size': 32, 'font-weight': 800, fill: '#c9440d' }, g); tt.textContent = '문턱';
+  sv('line', { x1: 0, x2: 1680, y1: 342, y2: 342, stroke: 'rgba(46,31,20,.3)', 'stroke-width': 2 }, g);
+  const a = sv('text', { x: 0, y: 380, 'font-size': 32, fill: '#7a6656', class: 'mt' }, g); a.textContent = '0:00';
+  const b = sv('text', { x: 1680, y: 380, 'font-size': 32, fill: '#7a6656', class: 'mt', 'text-anchor': 'end' }, g); b.textContent = '4:30';
+  // 문턱을 넘은 덩어리마다 시각 하나
+  s._labs = [];
+  let run = null; const runs = [];
+  for (let k = 0; k < 90; k++) { const o = s._bars[k]._v > THR; if (o && !run) run = [k, k]; else if (o) run[1] = k; else if (run) { runs.push(run); run = null; } }
+  if (run) runs.push(run);
+  runs.forEach(([a0, a1], j) => {
+    let m = a0; for (let k = a0; k <= a1; k++) if (s._bars[k]._v > s._bars[m]._v) m = k;
+    const tx = sv('text', { x: m * bw + bw / 2, y: 340 - s._bars[m]._v * 330 - 16 - (j % 2) * 40, 'text-anchor': 'middle', 'font-size': 32, fill: '#c9440d', class: 'mt', opacity: 0 }, g);
+    tx.textContent = fmt(m * 3); tx._k = m; s._labs.push(tx);
+  });
+})();
+
+// 안4
+(() => {
+  const s = document.querySelector('.c4'), g = $(s, '.ch');
+  [['.s1'], ['.s2']].forEach(([q]) => COL.forEach(([nm, c]) => { const i = el('i'); i.style.background = c; $(s, q).append(i); }));
+  const ty = 300 + 416 - THR * 416; $(s, '.thr').style.top = (ty - 3) + 'px'; $(s, '.thrl').style.top = (ty - 26) + 'px';
+  sv('path', { class: 'crv', fill: 'none', stroke: '#2E1F14', 'stroke-width': 4, 'stroke-linejoin': 'round' }, g);
+  sv('path', { class: 'rest', d: line(D.curve, 0, 20, 1680, 150), fill: 'none', stroke: 'rgba(46,31,20,.18)', 'stroke-width': 4 }, g);
+  sv('line', { class: 'cur', x1: 0, x2: 0, y1: 0, y2: 180, stroke: '#c9440d', 'stroke-width': 5 }, g);
+  s._pk = peaks(sv('g', {}, g), 0, 20, 1680, 150, '', [1]);
+})();
+
+// 안5
+(() => {
+  const s = document.querySelector('.c5'), g = $(s, '.tsvg');
+  sv('path', { class: 'crv', d: line(D.curve, 0, 20, 1680, 560), fill: 'none', stroke: '#2E1F14', 'stroke-width': 6, 'stroke-linejoin': 'round', 'vector-effect': 'non-scaling-stroke' }, g);
+  const p = $(s, '.crv'); const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.style.transition = 'stroke-dashoffset 1.5s cubic-bezier(.4,0,.2,1)';
+  const bars = (q, idx) => { const v = D.shares[idx]; COL.forEach(([nm, c], k) => { const d = el('div', '', `<b class="m">${v[k]}%</b><i style="height:${Math.max(4, v[k] * 1.6)}px;background:${c}"></i><span>${nm}</span>`); $(s, q).append(d); }); };
+  bars('.h1', 100); bars('.h2', 102);
+})();
+
+window.SCENES = {
+  c1(s, t) {
+    s.classList.toggle('big', t < 2200);
+    const cap = $(s, '.cap');
+    cap.innerHTML = t < 2200 ? '' : t < 6000 ? '① 장면마다 <b>색 다섯 가지</b>가 얼마나 있는지 센다' : t < 7600 ? '② 다섯 색을 한데 모으면, 장면의 <b>색 구성</b>' : t < 12000 ? '③ 찰칵, <b>옆 장면</b>과 색 구성이 얼마나 다른지' : '④ 차이가 확 튄 곳이 <b>주황</b>, 단계가 바뀐 후보';
+    s.querySelectorAll('.row').forEach((r, k) => {
+      const on = t >= 2200 + k * 700; r.classList.toggle('on', on); r.classList.toggle('gone', t >= 6000);
+      const p = r.querySelector('path'); p.style.strokeDashoffset = on ? 0 : p._L;
+    });
+    const st = $(s, '.stack'); st.classList.toggle('on', t >= 6000); st.classList.toggle('mid', t >= 7600 && t < 12000); st.classList.toggle('faint', t >= 12000);
+    const u = Math.max(0, Math.min(1, (t - 7600) / 4400)), i = Math.min(N - 1, Math.floor((N - 1) * u * u));
+    const vf = $(s, '.vf'), X0 = 180, W = 1500;
+    vf.style.opacity = t >= 7600 && t < 12000 ? 1 : 0;
+    vf.setAttribute('transform', `translate(${X0 + i / (N - 1) * W},0)`);
+    const tn = 7600 + 4400 * Math.sqrt(i / (N - 1));
+    $(s, '.fl').setAttribute('opacity', t >= 7600 && t < 12000 ? Math.max(0, .9 - (t - tn) / 160) : 0);
+    const n = t < 7600 ? 0 : t >= 12000 ? N : i + 1;
+    $(s, '.crv').setAttribute('d', n > 1 ? line(D.curve, X0, 10, W, 460, n) : '');
+    s._pk.forEach((p, k) => p.classList.toggle('on', t >= 13200 + k * 200));
+  },
+  c2(s, t) {
+    const sec = Math.max(0, Math.min(270, (t - 600) / 1000 * 2 * 13.5));
+    const n = Math.max(2, Math.min(N, Math.floor(sec / DT) + 1));
+    $(s, '.crv').setAttribute('d', line(D.curve, 0, 50, 1680, 280, n));
+    const x = sec / 270 * 1680; const ph = $(s, '.ph'); ph.setAttribute('x1', x); ph.setAttribute('x2', x); ph.style.opacity = t < 10600 ? 1 : 0;
+    s._pk.forEach((p, k) => p.classList.toggle('on', sec >= PK[k] * DT));
+    s.querySelectorAll('.card').forEach((c, k) => {
+      const ts = 600 + PK[k] * DT / 27 * 1000; c.classList.toggle('on', t >= ts);
+      c.querySelector('i').style.opacity = t >= ts ? Math.max(0, .85 - (t - ts) / 220) : 0;
+    });
+  },
+  c3(s, t) {
+    const f = Math.max(0, Math.min(89, (t - 500) / 110)), k = Math.floor(f);
+    $(s, '.reel').style.transform = `translateX(${832 + 8 - f * 256}px)`;
+    s.querySelectorAll('.reel i').forEach((e, j) => e.classList.toggle('g', j === Math.round(f)));
+    $(s, '.gtime').textContent = fmt(Math.round(f) * 3);
+    const sh = D.shares[Math.min(N - 1, Math.round(Math.round(f) * 3 / DT))];
+    s.querySelectorAll('.mix i').forEach((e, j) => e.style.width = sh[j] + '%');
+    s._bars.forEach((r, j) => r.setAttribute('opacity', t >= 500 && j <= k ? 1 : 0));
+    s._labs.forEach(l => l.setAttribute('opacity', t >= 10400 || (t >= 500 && l._k <= k) ? 1 : 0));
+  },
+  c4(s, t) {
+    // 0:00부터 3초씩: 2:15→2:18(45→46)에서 멈춤. 앞쪽은 빠르게, 2:00 넘어서 느리게
+    let k;
+    if (t < 500) k = 0; else if (t < 4500) k = Math.floor((t - 500) / 4000 * 40); else if (t < 7600) k = 40 + Math.floor((t - 4500) / 3100 * 5); else k = 45;
+    k = Math.min(45, k);
+    const a = k, b = k + 1;
+    const pos = i => `-${(i % 10) * 600}px -${Math.floor(i / 10) * 338}px`;
+    $(s, '.f1').style.backgroundPosition = pos(a); $(s, '.f2').style.backgroundPosition = pos(b);
+    $(s, '.t1').textContent = fmt(a * 3); $(s, '.t2').textContent = fmt(b * 3);
+    const sa = D.shares[Math.round(a * 3 / DT)], sb = D.shares[Math.min(N - 1, Math.round(b * 3 / DT))];
+    s.querySelectorAll('.s1 i').forEach((e, j) => e.style.width = sa[j] + '%'); s.querySelectorAll('.s2 i').forEach((e, j) => e.style.width = sb[j] + '%');
+    const top3 = v => v.map((x, j) => [x, COL[j][0]]).sort((p, q) => q[0] - p[0]).slice(0, 3).map(([x, nm]) => `${nm} ${x}%`).join(' · ');
+    $(s, '.l1').textContent = top3(sa); $(s, '.l2').textContent = top3(sb);
+    const v = curveAt(b * 3), over = v > THR;
+    $(s, '.gauge i').style.height = (v * 416) + 'px'; $(s, '.gauge').classList.toggle('over', over);
+    $(s, '.over-msg').classList.toggle('on', over);
+    const n = Math.max(2, Math.min(N, Math.round(b * 3 / DT) + 1));
+    $(s, '.crv').setAttribute('d', line(D.curve, 0, 20, 1680, 150, n));
+    const x = b * 3 / 270 * 1680; $(s, '.cur').setAttribute('x1', x); $(s, '.cur').setAttribute('x2', x);
+    $(s, '.rest').style.opacity = t >= 9200 ? 1 : 0;
+    s._pk.forEach((p, j) => p.classList.toggle('on', PK[j] * DT <= b * 3 + 1 || t >= 10400));
+  },
+  c5(s, t) {
+    $(s, '.crv').style.strokeDashoffset = t >= 300 ? 0 : $(s, '.crv').getTotalLength();
+    s.classList.toggle('zoomed', t >= 3000);
+    const top = $(s, '.top'), L = $(s, '.tlab');
+    // 주황 점과 시각(HTML 좌표, 위 상자 크기에 맞춰 다시 그림)
+    const H = t >= 3000 ? 200 : 600, T0 = t >= 3000 ? 250 : 300;
+    if (s._h !== H) {
+      s._h = H; L.innerHTML = '';
+      PK.forEach((i, k) => {
+        const x = i / (N - 1) * 1680, y = 20 / 600 * H + (1 - D.curve[i]) * (560 / 600 * H);
+        const g = sv('g', { class: 'pk' }, L);
+        sv('circle', { cx: x, cy: y, r: 13, fill: '#c9440d', stroke: '#FBF6EC', 'stroke-width': 4 }, g);
+        if (H === 600 || i === 103) { const tx = sv('text', { x: x + (H === 600 ? LDX[k] : 0), y: y - 30, 'text-anchor': 'middle', 'font-size': 32, fill: '#c9440d', class: 'mt' }, g); tx.textContent = fmt(i * DT); }
+      });
+    }
+    L.querySelectorAll('.pk').forEach(p => p.classList.toggle('on', t >= 1900));
+    const lens = $(s, '.lens'), cx = 120 + 103 / (N - 1) * 1680;
+    lens.style.left = (cx - 70) + 'px'; lens.style.top = '240px'; lens.style.width = '140px'; lens.style.height = '220px';
+    lens.classList.toggle('on', t >= 3600);
+    const zl = $(s, '.zl'); zl.innerHTML = '';
+    if (t >= 3900) { sv('line', { x1: cx - 70, y1: 460, x2: 120, y2: 500, stroke: '#c9440d', 'stroke-width': 4, 'stroke-dasharray': '10 8' }, zl); sv('line', { x1: cx + 70, y1: 460, x2: 1800, y2: 500, stroke: '#c9440d', 'stroke-width': 4, 'stroke-dasharray': '10 8' }, zl); }
+    s.querySelectorAll('.hg').forEach(h => h.classList.toggle('on', t >= 4300));
+  }
+};
+</script>
+<script src="kit/sian.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- S15P31E109-795: the upload of the original keeps going while the app is in the background or the screen is off -->
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+  <uses-permission android:name="android.permission.WAKE_LOCK" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <application>
+    <!-- stopWithTask=false so onTaskRemoved runs when the app is swiped away: the service then says the upload stopped and ends -->
+    <service
+      android:name="expo.modules.splitkeepalive.SplitKeepAliveService"
+      android:exported="false"
+      android:foregroundServiceType="dataSync"
+      android:stopWithTask="false" />
+    <!-- S15P31E109-938: the ongoing notice's delete intent; the notice comes back while the upload or the analysis goes on -->
+    <receiver
+      android:name="expo.modules.splitkeepalive.SplitNoticeDismissed"
+      android:exported="false" />
+  </application>
+</manifest>

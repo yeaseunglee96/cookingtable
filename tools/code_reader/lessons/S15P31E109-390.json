@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-390",
+  "title": "영상 아닌 파일 안내·뒤로 가기 보완과 앱 점검 기준",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-390",
+  "snapshot": {
+    "head": "342bfee70914e3c34ea36cc211f46bf6cc6d4db5",
+    "dirty": false,
+    "digest": "a6c5ba6cc3aa5f374de51f1c8b48e56fbac55355ecec32b61d61530cb114ef5f",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "pick": {
+      "path": "apps/cooking_app/src/lib/pick.ts",
+      "sha256": "235125203bd00f8594d9b6290c25ad609918d26139b23139cc314c833f94c9c3",
+      "start_line": 8,
+      "end_line": 24,
+      "commit": "342bfee70914e3c34ea36cc211f46bf6cc6d4db5"
+    },
+    "check": {
+      "path": "apps/cooking_app/src/lib/videocheck.ts",
+      "sha256": "b429ec89b1de30418779694e7bbd31f819972145b163b6b0a625c84d10bf6381",
+      "start_line": 1,
+      "end_line": 33,
+      "commit": "342bfee70914e3c34ea36cc211f46bf6cc6d4db5"
+    },
+    "analyze": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "4a8d65f444fb5a8bfce255a209f7a0b5d3d920a8391e0e8db6d2fbd138cc639c",
+      "start_line": 38,
+      "end_line": 42,
+      "commit": "342bfee70914e3c34ea36cc211f46bf6cc6d4db5"
+    },
+    "back": {
+      "path": "apps/cooking_app/src/app/card.tsx",
+      "sha256": "2382a3f086f72634f4c7f64d264ee509499b19fe376554837af9c6d95b5cc222",
+      "start_line": 25,
+      "end_line": 37,
+      "commit": "342bfee70914e3c34ea36cc211f46bf6cc6d4db5"
+    },
+    "flows": {
+      "path": "apps/cooking_app/scripts/dead-taps.mjs",
+      "sha256": "2e3d4c9962dd8e6d9fdbc303623f782abfbd01e2526a4e137a4cdd120e3b180b",
+      "start_line": 198,
+      "end_line": 250,
+      "commit": "342bfee70914e3c34ea36cc211f46bf6cc6d4db5"
+    },
+    "lab": {
+      "path": "apps/cooking_app/src/app/(tabs)/settings.tsx",
+      "sha256": "04e356cc33cd9f7e1b40e080fde6c50381323b95c71573255c120ea2ec33c3d4",
+      "start_line": 35,
+      "end_line": 48,
+      "commit": "342bfee70914e3c34ea36cc211f46bf6cc6d4db5"
+    }
+  },
+  "steps": [
+    {
+      "id": "pick",
+      "title": "영상 고르기에서 먼저 막기",
+      "source_ids": [
+        "pick"
+      ],
+      "explanation": "웹의 앨범 고르기(expo-image-picker)는 영상·사진이 아닌 파일을 받으면 \"Unsupported file type\" 오류를 던집니다. 앱이 이 오류를 받지 않아 JSON을 고르면 아무 안내 없이 끝났습니다. 이제 오류를 받아 \"영상 파일만 올릴 수 있어요 · MP4·MOV·WEBM…\"을 띄우고, 고른 파일은 checkVideo로 한 번 더 확인한 뒤에야 분석 화면으로 넘깁니다.",
+      "input": "고른 파일",
+      "output": "분석 화면 / 이유가 담긴 오류 토스트",
+      "reason": "컨설턴트 피드백: 안 되는 파일에 안내가 없었습니다.",
+      "question": "휴대폰 앱에서도 같나요?",
+      "answer": "휴대폰 갤러리는 영상만 보여 주므로 형식 오류는 드뭅니다. 열어 보는 확인은 웹에서만 합니다."
+    },
+    {
+      "id": "check",
+      "title": "이름이 아니라 실제로 열어 보기",
+      "source_ids": [
+        "check"
+      ],
+      "explanation": "claimsVideo(videoname.ts)는 이름·형식이 영상이라고 말하는지만 봅니다. checkVideo는 브라우저 video 요소로 실제로 열어 길이와 화면 크기를 읽습니다. 8초 안에 못 열거나 화면 크기가 0이면 \"이 파일은 영상으로 열리지 않아요(확장자만 바꾼 파일이거나 망가진 영상)\", 3초보다 짧으면 \"영상이 너무 짧아요\"입니다.",
+      "input": "파일 주소·이름·형식",
+      "output": "ok + 길이 / 제목·이유",
+      "reason": "JSON을 .mp4로 바꾸면 이름 검사는 통과해서 검은 영상으로 다음 화면까지 갔습니다.",
+      "question": "녹화한 webm의 길이가 무한대로 나오던데요?",
+      "answer": "브라우저가 끝까지 읽기 전에는 그렇게 보고합니다. 그건 진짜 영상이라 통과시킵니다."
+    },
+    {
+      "id": "analyze",
+      "title": "분석 화면에서 한 번 더",
+      "source_ids": [
+        "analyze"
+      ],
+      "explanation": "고르기를 거치지 않고 들어온 경우에도 분석 화면이 시작할 때 영상을 확인합니다. 열리지 않으면 걱정하는 셰프와 이유, \"다른 영상 고르기\"와 \"홈으로\"만 보여 줍니다.",
+      "input": "임시 영상",
+      "output": "분석 화면 / 오류 화면",
+      "reason": "검은 화면으로 단계를 나누는 일이 다시 생기지 않게 합니다.",
+      "question": "샘플 체험도 확인하나요?",
+      "answer": "아니요. 샘플은 팀이 넣은 영상이라 건너뜁니다."
+    },
+    {
+      "id": "back",
+      "title": "저장 직후 공유했다 뒤로 와도 같은 카드",
+      "source_ids": [
+        "back"
+      ],
+      "explanation": "새 기록을 저장하면 카드 주소에 ?id를 붙이고 동시에 공유 화면으로 넘어갑니다. 주소가 바뀌기 전에 넘어가면 뒤로 왔을 때 ?id가 없고 초안도 비어 있어 홈으로 갈 수 있었습니다. 이번 방문에 저장한 기록(lastSaved)을 기억해 그 경우에도 같은 카드를 엽니다.",
+      "input": "뒤로 온 카드 주소",
+      "output": "방금 저장한 기록의 카드",
+      "reason": "컨설턴트가 공유 화면에서 뒤로 가자 홈으로 갔습니다. 개발 환경에서는 같은 경로를 재현하지 못해 의심 원인을 막았고, 흐름 시험으로 지킵니다.",
+      "question": "다른 기록 카드가 잘못 열릴 수는 없나요?",
+      "answer": "주소에 ?id가 있으면 그 기록이 먼저입니다. ?id도 초안도 없을 때만 방금 저장한 기록을 씁니다."
+    },
+    {
+      "id": "flows",
+      "title": "점검 도구의 흐름 시험",
+      "source_ids": [
+        "flows"
+      ],
+      "explanation": "JSON 파일, 확장자만 바꾼 파일, 페이지에서 직접 녹화한 진짜 4초 영상을 디스크에 만들어 파일 고르기 창에 넣습니다. JSON·위장 파일은 이유가 뜨고 홈에 머무는지, 진짜 영상은 단계 나누기→카드 저장→공유→뒤로까지 같은 카드로 오는지, 기록장→카드·랭킹, 카드→공유에서 뒤로가 원래 화면인지 확인합니다.",
+      "input": "개발 서버",
+      "output": "흐름 6개 통과/실패",
+      "reason": "버튼 하나하나가 아니라 사람이 실제로 하는 순서에서 생기는 오류를 잡습니다(QA_CHECKLIST.md).",
+      "question": "실패하면 어떻게 보이나요?",
+      "answer": "flows 아래에 실패한 흐름과 이유(\"back went to /\")가 나오고 종료 코드가 1입니다."
+    },
+    {
+      "id": "lab",
+      "title": "시험 기능 숨기기",
+      "source_ids": [
+        "lab"
+      ],
+      "explanation": "\"서버로 보내기 · 팀 앱 서비스\"는 팀 시험용이라 기본으로 숨깁니다. 설정 맨 아래 버전 글자를 다섯 번 누르면 이 기기에서 열고 닫습니다. 로그인했는데 서버 연결이 안 된 사람에게는 바깥에 \"다시 연결하기\"를 따로 둡니다.",
+      "input": "버전 글자 5번",
+      "output": "시험 기능 보임/숨김",
+      "reason": "사용자는 \"서버로 보내기\"가 무엇인지 알 수 없습니다(진미리).",
+      "question": "팀원은 어떻게 쓰나요?",
+      "answer": "설정 맨 아래 \"레시픽 0.4.0\"을 다섯 번 누르면 \"시험 기능을 열었어요\" 토스트와 함께 나타납니다."
+    }
+  ],
+  "edges": [
+    {
+      "from": "pick",
+      "to": "check",
+      "kind": "reading_order",
+      "source_ids": [
+        "pick",
+        "check"
+      ]
+    },
+    {
+      "from": "check",
+      "to": "analyze",
+      "kind": "reading_order",
+      "source_ids": [
+        "check",
+        "analyze"
+      ]
+    },
+    {
+      "from": "analyze",
+      "to": "back",
+      "kind": "reading_order",
+      "source_ids": [
+        "analyze",
+        "back"
+      ]
+    },
+    {
+      "from": "back",
+      "to": "flows",
+      "kind": "reading_order",
+      "source_ids": [
+        "back",
+        "flows"
+      ]
+    },
+    {
+      "from": "flows",
+      "to": "lab",
+      "kind": "reading_order",
+      "source_ids": [
+        "flows",
+        "lab"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-390",
+    "walkthrough_id": "S15P31E109-390",
+    "snapshot_digest": "a6c5ba6cc3aa5f374de51f1c8b48e56fbac55355ecec32b61d61530cb114ef5f"
+  },
+  "limitations": [
+    "컨설턴트가 겪은 \"공유 → 뒤로 = 홈\" 경로는 개발 환경에서 그대로 재현하지 못했습니다. 의심 원인을 막고 흐름 시험으로 지킵니다.",
+    "개발 서버 웹 390×844, 로그인 안 한 상태로 확인했습니다. 휴대폰 실기기와 앱 안 브라우저(카카오톡·인스타)는 미점검입니다."
+  ]
+}

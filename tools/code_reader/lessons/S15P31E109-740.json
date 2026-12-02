@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-740",
+  "title": "단계 나누기 잠시만 기다려 주세요",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-740",
+  "issues": [
+    {
+      "key": "S15P31E109-740",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-740",
+      "relation": "implements"
+    },
+    {
+      "key": "S15P31E109-694",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-694",
+      "relation": "follows"
+    }
+  ],
+  "snapshot": {
+    "head": "6f2dd1baa174a9d9e65f2331340fdacdfedace66",
+    "dirty": false,
+    "digest": "fa3b6e0778c935d6e2949281565768ee089257eb08b472289ef2b6a2aa0980e6",
+    "mode": "commit-blob-hashes"
+  },
+  "sources": {
+    "why": {
+      "path": "apps/cooking_app/src/lib/waitcore.ts",
+      "sha256": "c373f96433f5e1c03289c58d4c26d44767e22dc8d12ff0c8172e17b55d68dd3a",
+      "start_line": 1,
+      "end_line": 9,
+      "commit": "6f2dd1baa174a9d9e65f2331340fdacdfedace66"
+    },
+    "line": {
+      "path": "apps/cooking_app/src/lib/waitcore.ts",
+      "sha256": "c373f96433f5e1c03289c58d4c26d44767e22dc8d12ff0c8172e17b55d68dd3a",
+      "start_line": 14,
+      "end_line": 16,
+      "commit": "6f2dd1baa174a9d9e65f2331340fdacdfedace66"
+    },
+    "screen": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "cdf8d4645c6cd361c6a768cd37554a5632d7c29c7ab889f1711c5581fbe39aff",
+      "start_line": 264,
+      "end_line": 264,
+      "commit": "6f2dd1baa174a9d9e65f2331340fdacdfedace66"
+    },
+    "tests": {
+      "path": "apps/cooking_app/tests/waitcore.test.ts",
+      "sha256": "28a615aadb75245f03f3abed03c94f310c69005726f710f6483acb4fc15948b1",
+      "start_line": 6,
+      "end_line": 15,
+      "commit": "6f2dd1baa174a9d9e65f2331340fdacdfedace66"
+    }
+  },
+  "steps": [
+    {
+      "id": "why",
+      "title": "숫자를 약속하지 않는 이유",
+      "source_ids": [
+        "why"
+      ],
+      "explanation": "694는 서버 판독을 고정 60초로 보고 줄여 나갔습니다. 같은 60초 영상이 약 1분, 80초, 15초, 7초로 끝나 \"약 1분\"이 자주 틀렸습니다. 판독 시간은 맞히기 어려우니 기다려 달라고만 하고, 30초(PATIENT_S)가 넘으면 지난 시간을 보입니다. READ_LIMIT_S(320초)는 그대로입니다.",
+      "input": "-",
+      "output": "상수 PATIENT_S, READ_LIMIT_S",
+      "reason": "사용자 결정: 정확히 근사하지 못하면 \"잠시만 기다려 주세요\"로 바꾼다.",
+      "question": "서버 평균으로 맞히면 안 되나요?",
+      "answer": "평균은 맞아도 이번 요청은 10배까지 달라서 숫자가 여전히 틀립니다.",
+      "next": [
+        "line"
+      ]
+    },
+    {
+      "id": "line",
+      "title": "한 줄 문구",
+      "source_ids": [
+        "line"
+      ],
+      "explanation": "waitLine은 지난 초만 받습니다. 30초 전에는 \"잠시만 기다려 주세요\", 그 뒤로는 \"조금 더 걸리고 있어요 · N분 NN초 지났어요\"입니다.",
+      "input": "지난 초",
+      "output": "화면 한 줄",
+      "reason": "멈춘 것처럼 보이지 않게 오래 걸리면 지난 시간을 보입니다.",
+      "question": "직접 나누기에도 같은 문구인가요?",
+      "answer": "네. 직접 나누기는 대개 30초 전에 끝나서 \"잠시만 기다려 주세요\"만 보입니다.",
+      "next": [
+        "screen"
+      ]
+    },
+    {
+      "id": "screen",
+      "title": "화면",
+      "source_ids": [
+        "screen"
+      ],
+      "explanation": "진행 화면은 1초마다 다시 그려 waitLine을 씁니다(694의 타이머). 시작 전 안내에서는 시간 표시를 뺐습니다.",
+      "input": "시작 시각",
+      "output": "진행 화면",
+      "reason": "에뮬레이터에서 \"잠시만 기다려 주세요\"가 보이고 약 20초에 끝났습니다.",
+      "question": "694의 다른 수정은요?",
+      "answer": "판독 320초 제한, 장면 사진 4장씩·15초 제한, 판독 중 진행 문구는 그대로입니다.",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "시험",
+      "source_ids": [
+        "tests"
+      ],
+      "explanation": "30초 전·후 문구와 반올림을 봅니다. 694의 시간 제한·나눠 뽑기 시험은 그대로 둡니다.",
+      "input": "tsx --test",
+      "output": "6개 통과",
+      "reason": "React Native 없이 돕니다.",
+      "question": "30초가 넘는 실제 화면은 봤나요?",
+      "answer": "이번 재확인의 판독이 약 20초에 끝나 화면에서는 못 봤고 시험으로 확인했습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "why",
+      "to": "line",
+      "kind": "reading_order",
+      "source_ids": [
+        "why",
+        "line"
+      ],
+      "explanation": "상수를 쓰는 함수"
+    },
+    {
+      "from": "line",
+      "to": "screen",
+      "kind": "calls",
+      "source_ids": [
+        "line",
+        "screen"
+      ],
+      "explanation": "화면이 부름"
+    },
+    {
+      "from": "screen",
+      "to": "tests",
+      "kind": "reading_order",
+      "source_ids": [
+        "screen",
+        "tests"
+      ],
+      "explanation": "시험으로 확인"
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-740",
+    "walkthrough_id": "S15P31E109-740",
+    "snapshot_digest": "fa3b6e0778c935d6e2949281565768ee089257eb08b472289ef2b6a2aa0980e6"
+  },
+  "limitations": [
+    "30초가 넘는 경우는 시험으로만 확인했습니다."
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-691",
+  "title": "로그인 화면에 네이버 로그인 추가 — 카카오·네이버·구글·비회원 순서",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-691",
+  "snapshot": {
+    "head": "8f8fb7fa5aa212ebceb52b533b3d2edcc420dd11",
+    "dirty": false,
+    "digest": "13e52b07ba3b9eb74fdea9095b937eaef202a0dcf350e304c4ae83e832ad3a5c",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "screen": {
+      "path": "apps/cooking_app/src/app/login.tsx",
+      "sha256": "ff91ee19806e15001e17c8e39ee9854c276e53d6b4ba6c58516f1f3c905bab62",
+      "start_line": 73,
+      "end_line": 81,
+      "commit": "8f8fb7fa5aa212ebceb52b533b3d2edcc420dd11"
+    },
+    "mark": {
+      "path": "apps/cooking_app/src/components/NaverMark.tsx",
+      "sha256": "953b1024dd7d632bff6a064b176eaf182c2a8841be2bb07e107540d14340dffb",
+      "start_line": 4,
+      "end_line": 10,
+      "commit": "8f8fb7fa5aa212ebceb52b533b3d2edcc420dd11"
+    },
+    "weblogin": {
+      "path": "apps/cooking_app/src/lib/auth.ts",
+      "sha256": "9d7a3a6317d48d04013cd6282ebaffb8b13450bdc3bf6c25c144498ef8d34a82",
+      "start_line": 40,
+      "end_line": 44,
+      "commit": "8f8fb7fa5aa212ebceb52b533b3d2edcc420dd11"
+    },
+    "config": {
+      "path": "services/auth-service/src/main/resources/application.properties",
+      "sha256": "8399abaa19d7e1b42c7fd2048f1e3d349e375deaf16316139a284775401e8260",
+      "start_line": 37,
+      "end_line": 48,
+      "commit": "8f8fb7fa5aa212ebceb52b533b3d2edcc420dd11"
+    },
+    "providers": {
+      "path": "services/auth-service/src/main/java/com/robotable/auth/Providers.java",
+      "sha256": "158708f3f35b0dd6681541b24e39fb8a8a488125a1784e42a1d30633e689dbc0",
+      "start_line": 25,
+      "end_line": 35,
+      "commit": "8f8fb7fa5aa212ebceb52b533b3d2edcc420dd11"
+    },
+    "exchange": {
+      "path": "services/auth-service/src/main/java/com/robotable/auth/OAuthLogin.java",
+      "sha256": "66aeab22c861d4786eea60e34f0964fe4e3565a50185c30cd4a95de434c9bc14",
+      "start_line": 154,
+      "end_line": 173,
+      "commit": "8f8fb7fa5aa212ebceb52b533b3d2edcc420dd11"
+    },
+    "allowlist": {
+      "path": "services/auth-service/src/main/java/com/robotable/auth/Sessions.java",
+      "sha256": "0a8ec1c479ff0f6fce9c1dfafe1c3769bdae87a5f43b1185f7f57f332d908586",
+      "start_line": 29,
+      "end_line": 29,
+      "commit": "8f8fb7fa5aa212ebceb52b533b3d2edcc420dd11"
+    },
+    "migration": {
+      "path": "services/auth-service/src/main/resources/db/migration/V6__naver_provider.sql",
+      "sha256": "abe0baf39338623161d3f5aa8329613097c43c02efe5916a09e9dde851a4ed96",
+      "start_line": 1,
+      "end_line": 5,
+      "commit": "8f8fb7fa5aa212ebceb52b533b3d2edcc420dd11"
+    },
+    "test": {
+      "path": "services/auth-service/src/test/java/com/robotable/auth/OAuthLoginIntegrationTest.java",
+      "sha256": "aed65955e0fa522c5f3baa8abf3d757bcaa1929477ce67c814349db2336fb14a",
+      "start_line": 205,
+      "end_line": 231,
+      "commit": "8f8fb7fa5aa212ebceb52b533b3d2edcc420dd11"
+    }
+  },
+  "steps": [
+    {
+      "id": "screen",
+      "title": "1. 로그인 화면: 카카오 → 네이버 → 구글 → 비회원",
+      "source_ids": [
+        "screen"
+      ],
+      "explanation": "로그인 화면 버튼 묶음에서 카카오 바로 아래에 네이버 버튼을 넣었습니다. 높이 52·둥근 모서리 14·간격 10은 같은 st.sso 스타일이라 카카오·구글과 크기와 정렬이 같습니다. 그 아래로 구글, 그다음 \"로그인 없이 둘러볼게요\"(첫 방문) 또는 \"나중에 할게요\"(첫 저장 직후)가 그대로 이어집니다.",
+      "question": "네이버 버튼만 모양이 달라지지 않나요?",
+      "answer": "배경색(#03C75A)과 글자색(흰색)만 다르고 크기는 같은 스타일입니다. 로고는 다른 아이콘과 같은 18칸 상자(st.ssoMark)에 15크기 N을 넣어 눈에 보이는 크기를 맞췄습니다.",
+      "next": [
+        "mark"
+      ]
+    },
+    {
+      "id": "mark",
+      "title": "2. 네이버 N 로고",
+      "source_ids": [
+        "mark"
+      ],
+      "explanation": "네이버 로그인 버튼 가이드의 초록(#03C75A)과 흰 N을 react-native-svg 경로 하나로 그립니다. 휴대폰과 웹에서 똑같이 보입니다.",
+      "question": "이미지 파일을 쓰지 않은 이유는?",
+      "answer": "SVG 경로 하나라 LFS 파일이 늘지 않고 크기를 바꿔도 흐려지지 않습니다.",
+      "next": [
+        "weblogin"
+      ]
+    },
+    {
+      "id": "weblogin",
+      "title": "3. 앱이 로그인 서버로 보내는 주소",
+      "source_ids": [
+        "weblogin"
+      ],
+      "explanation": "login(\"naver\")는 카카오·구글과 같은 /api/auth/oauth2/authorization/{provider} 주소로 보냅니다. 앱 코드는 제공자 이름만 늘었고 흐름은 같습니다. 휴대폰용 auth.native.ts도 타입만 넓혔습니다.",
+      "question": "휴대폰 앱도 바로 되나요?",
+      "answer": "서버가 딥링크+PKCE 흐름을 제공자와 상관없이 처리하므로 코드상 같습니다. 다만 실기기 시험은 하지 않았습니다.",
+      "next": [
+        "config"
+      ]
+    },
+    {
+      "id": "config",
+      "title": "4. 서버 설정: 키는 환경 변수에서만",
+      "source_ids": [
+        "config"
+      ],
+      "explanation": "네이버 Client ID/Secret은 NAVER_CLIENT_ID·NAVER_CLIENT_SECRET 환경 변수에서만 읽습니다. 값이 비면 네이버가 켜지지 않아 로그인 주소가 404입니다. 네이버는 PKCE를 받지 않아 pkce=false, 대신 token-state=true이고, 계정 ID는 응답 안쪽이라 /response/id(JSON pointer)입니다.",
+      "question": "카페 자동 게시 키와 같아도 되나요?",
+      "answer": "같은 네이버 앱을 써도 됩니다. 그 앱의 Callback URL 목록에 /api/auth/oauth2/callback/naver를 추가해야 합니다.",
+      "next": [
+        "providers"
+      ]
+    },
+    {
+      "id": "providers",
+      "title": "5. 제공자 설정에 token-state 추가",
+      "source_ids": [
+        "providers"
+      ],
+      "explanation": "제공자 레코드에 tokenState 하나를 더했습니다. 기본값이 false라 카카오·구글은 예전과 같은 요청을 보냅니다.",
+      "question": "기존 제공자 동작이 바뀌나요?",
+      "answer": "아니요. token-state를 켠 제공자만 토큰 요청에 state가 붙습니다.",
+      "next": [
+        "exchange"
+      ]
+    },
+    {
+      "id": "exchange",
+      "title": "6. 코드 → 토큰 → 계정 ID",
+      "source_ids": [
+        "exchange"
+      ],
+      "explanation": "콜백에서 받은 state를 accountId에 넘겨 네이버 토큰 요청에 함께 보냅니다. 네이버는 오류도 HTTP 200에 error 필드로 주는데, access_token이 비면 실패로 처리하는 기존 검사가 그대로 막습니다. subject-field가 \"/\"로 시작하면 JSON pointer로 읽어 response.id를 꺼냅니다.",
+      "question": "이미 검증한 state를 다시 보내도 안전한가요?",
+      "answer": "state는 이 브라우저 쿠키와 대조하고 한 번 쓰고 지운 값입니다. 네이버 토큰 주소로만 가며 저장하지 않습니다.",
+      "next": [
+        "allowlist"
+      ]
+    },
+    {
+      "id": "allowlist",
+      "title": "7. 허용 제공자 목록",
+      "source_ids": [
+        "allowlist"
+      ],
+      "explanation": "Sessions.PROVIDERS에 naver를 넣어야 owner_link에 연결할 수 있습니다. Providers도 이 목록을 돌며 설정을 읽습니다.",
+      "question": "목록 순서가 의미 있나요?",
+      "answer": "화면 순서와 맞췄을 뿐 동작에는 영향이 없습니다.",
+      "next": [
+        "migration"
+      ]
+    },
+    {
+      "id": "migration",
+      "title": "8. V6: DB 제약에 naver 허용",
+      "source_ids": [
+        "migration"
+      ],
+      "explanation": "V1·V2에서 provider는 kakao·google만 허용하는 CHECK였습니다. V6가 두 테이블의 제약을 지우고 naver를 포함해 다시 만듭니다. 기존 행은 그대로입니다.",
+      "question": "제약 이름이 다르면?",
+      "answer": "PostgreSQL이 열 CHECK에 붙이는 기본 이름(<테이블>_<열>_check)입니다. 이름이 달랐다면 옛 제약이 남아 네이버 저장이 실패했을 텐데, 통합 시험에서 네이버 owner_link 저장이 통과했습니다.",
+      "next": [
+        "test"
+      ]
+    },
+    {
+      "id": "test",
+      "title": "9. 가짜 네이버로 확인",
+      "source_ids": [
+        "test"
+      ],
+      "explanation": "가짜 네이버 서버는 PKCE가 없고 state가 맞아야만 토큰을 주며, 오류는 HTTP 200으로 돌려줍니다. 첫 시험은 시작→콜백→refresh 쿠키→owner_link(naver) 저장까지, 두 번째는 200 오류 응답이 /app/?login=failed로 끝나는지 확인합니다.",
+      "question": "실제 네이버로 시험했나요?",
+      "answer": "아니요. 키 입력과 Callback URL 등록이 필요해 운영 반영 뒤 확인할 일로 남겼습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "screen",
+      "to": "mark",
+      "kind": "calls",
+      "source_ids": [
+        "screen",
+        "mark"
+      ]
+    },
+    {
+      "from": "screen",
+      "to": "weblogin",
+      "kind": "calls",
+      "source_ids": [
+        "screen",
+        "weblogin"
+      ]
+    },
+    {
+      "from": "weblogin",
+      "to": "exchange",
+      "kind": "http",
+      "source_ids": [
+        "weblogin",
+        "exchange"
+      ]
+    },
+    {
+      "from": "config",
+      "to": "providers",
+      "kind": "data_flow",
+      "source_ids": [
+        "config",
+        "providers"
+      ]
+    },
+    {
+      "from": "providers",
+      "to": "exchange",
+      "kind": "calls",
+      "source_ids": [
+        "providers",
+        "exchange"
+      ]
+    },
+    {
+      "from": "exchange",
+      "to": "allowlist",
+      "kind": "calls",
+      "source_ids": [
+        "exchange",
+        "allowlist"
+      ]
+    },
+    {
+      "from": "allowlist",
+      "to": "migration",
+      "kind": "data_flow",
+      "source_ids": [
+        "allowlist",
+        "migration"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-691",
+    "walkthrough_id": "S15P31E109-691",
+    "snapshot_digest": "13e52b07ba3b9eb74fdea9095b937eaef202a0dcf350e304c4ae83e832ad3a5c"
+  },
+  "issues": [
+    {
+      "key": "S15P31E109-691",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-691",
+      "relation": "이 작업"
+    }
+  ],
+  "limitations": [
+    "실제 네이버 계정 로그인은 하지 않았습니다. 운영 env에 NAVER_CLIENT_ID·NAVER_CLIENT_SECRET을 넣고 네이버 앱 Callback URL에 /api/auth/oauth2/callback/naver를 등록해야 합니다.",
+    "네이버 앱이 \"개발 중\"이면 등록한 멤버만 로그인할 수 있습니다.",
+    "휴대폰 실기기 로그인은 확인하지 않았고 웹 로그인 화면(375px)만 확인했습니다."
+  ]
+}

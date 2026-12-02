@@ -1,0 +1,57 @@
+{
+  "at": "2026-10-26T04:50:11.390998+00:00",
+  "jira": "S15P31E109-200",
+  "question": "Does keeping frozen Mobile576D direction plus its absolute temporal difference improve complementarity over the selected18D union, using the same loss rows and baseline-preservation rule?",
+  "motivation": "Train-only12case observations show both repeated motion and local object/activity changes; they motivate a feature hypothesis but do not establish semantic truth or causal success.",
+  "features": "1170D = parent18D + unit-normalized cached Mobile576D at i + abs(e[i]-e[i-1])576D; unchanged encoder cache, no new decode. Native raw-frame support remains i-4..i+3, common i-11..i+8.",
+  "training": {
+    "assigned_clips": 106,
+    "assigned_originals": 77,
+    "actual_loss_clips": 88,
+    "actual_loss_originals": 71,
+    "actual_rows": 38374,
+    "steps": 600,
+    "seed": 200,
+    "optimizer": "Adam",
+    "learning_rate": 0.03,
+    "initialization": "all weights/bias zero",
+    "normalization": "same eligible train native-support rows only, float64 population mean/std castFP32, floor1e-6,clip[-10,10]",
+    "targets": "same parent triangular1sec targets; same positive_weight cap20",
+    "loss": "weighted BCE mean +lambda*sum(weight^2)/18; bias unregularized; same per-coordinate coefficient as parent18D mean penalty, not dimension-diluted",
+    "parameters": 1171,
+    "l2": [
+      0.001,
+      0.01,
+      0.1
+    ]
+  },
+  "thresholds": [
+    0.2,
+    0.35,
+    0.5,
+    0.65,
+    0.8
+  ],
+  "selection": "15validation19 common-support union policies only. Require P>=previous selected18D unionP AND R>=itsR AND F1>itsF1. Choose highestF1,lowerFP,feweradded,strongerL2,higherthreshold. None feasible =>no selected1170D model; preserve prior research policy and operating Mobile baseline.",
+  "union_rule": "Keep every frozen Mobile prediction; add local maxima/NMS3 new-score peaks only farther than3sec from every Mobile prediction. Same common support and all5008 point-valid refs inFN denominator.",
+  "exposure": "third family adds15 policies to previous two families30 =45 total for these3families only; repeated development validation19,not independent evaluation or whole-project search count; all125 descriptive after selectionfreeze.",
+  "scope": "125development/96originals only, train106 validation19; historical4 excluded from feature/target/score/normalization/fitting/selection/evaluation; shared supervision JSON parsed whole but historical4 not assembled; officialfinal6 registry unknown.",
+  "budget": "3models*600fullbatchFP32 updates,max120s/model,15policies,localRTX4050; no encoder/decode/download/API/paid/newserver/environment change; no widening after results; STOP between models and descriptors.",
+  "source_sha256": {
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/full_mobile_union.py": "1c9ef54c34bbee30fc111077acb2572431df2f89b98b94bf04323ac8d087e655",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/short_linear.py": "fae5f822d84cc44fea3fc38be14aa8114070eb859112c50370cb13099685c6c3",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/linear_union.py": "86ff87a71c699d5eee547e60b579ba360333ecf85409fc92d5b336fa30c6decb",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/compare.py": "c62be325ecb7acc255695406586dfaea6745578317ef05dab22d41a7d79a4b5c",
+    "experiments/boundary_detection/20261026_S15P31E109-193_context_confirm/run.py": "776db928f9be707d26407b97a9f1f8e8b309d86272770234264b92717ca7725b",
+    "experiments/boundary_detection/20261022_S15P31E109-134_ai50_best_embedding_signals/ai50_model.py": "082c296ba3559b5da329ed3f5a136b7728376ab4b2fa31b7be81fe949159e9bf",
+    "experiments/boundary_detection/20261022_S15P31E109-134_ai50_best_embedding_signals/ai50_evaluate.py": "e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b"
+  },
+  "feature_manifest_sha256": "f4b285dcf7c573a3fe18bab4248349a723da2ae80e74d2a00f3679b2d2300451",
+  "allocation_sha256": "8b0c5bc4743e73361d4300a1235299cc74425b68643b893097a40b566eb87d24",
+  "parent18_training_receipts_sha256": "de3241753c5882668bc14e33139bbe2479104f56b6362922e4d826557811d4d3",
+  "parent18_union_results_sha256": "39f64354cea447f2e4280cf8695178ac654ee164aa61abe30f278de55a3b43ae",
+  "parent18_union_selection_sha256": "cd157c9caf6de2d1af596c1cc4aa094ca66edd247a284ad3d0a85331927eea9a",
+  "baseline_predictions_sha256": "a8dad8a4aac83ec559df4280d8cf922aab5c6eb5bbc17ed4ae57b5249ba8949b",
+  "paid_calls": 0,
+  "promotion_allowed": false
+}

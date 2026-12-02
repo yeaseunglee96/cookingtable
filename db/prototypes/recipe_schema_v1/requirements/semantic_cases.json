@@ -1,0 +1,140 @@
+{
+  "version": "1.0.0-draft",
+  "origin": "synthetic_policy_examples_not_observed_videos",
+  "status": "proposal_not_company_approved_not_test_execution_results",
+  "scope": "Requirements for application/review semantics beyond SQL structure checks",
+  "cases": [
+    {
+      "id": "SC01_APPROACH_IS_NOT_ADDITION",
+      "consumer": "행동 구간을 학습 데이터로 채택하는 담당자",
+      "expected_recipe": "재료를 팬에 넣는다",
+      "available_observation": "그릇이 팬 가까이 오지만 재료 유입·전후 내용물 변화는 가려짐",
+      "required_outcome": "투입을 확정하지 않고 가림·불명 상태와 검토 요청을 남김",
+      "forbidden_outcome": "레시피를 근거로 ingredient_addition을 확인된 사실로 채움",
+      "responsibility": "application_and_human_review",
+      "business_failure_if_ignored": "실제로 수행되지 않은 동작을 다음 동작 모델의 선행 상태로 학습",
+      "evidence_requirement": "원본 유입 순간 또는 충분한 전후 내용물 근거"
+    },
+    {
+      "id": "SC02_PRE_POST_IS_NOT_EXACT_EVENT_TIME",
+      "consumer": "구간 경계 평가 담당자",
+      "available_observation": "20초에는 팬에 조각이 없고 23초에는 조각이 보임. 중간 표본 없음",
+      "required_outcome": "전후 상태 차이와 [20,23]초 불확실 범위를 보존. 투입은 추정 근거 유형이며 재료 정체·출처는 별도 불명",
+      "forbidden_outcome": "21.5초를 실측한 정확 경계로 저장하거나 레시피의 재료 이름을 채움",
+      "responsibility": "application_and_human_review",
+      "business_failure_if_ignored": "명확하지 않은 학습 경계를 정밀한 정답으로 전달",
+      "note": "중간값은 정렬·표시용 추정값일 수 있으나 실제 관측 시간과 구분"
+    },
+    {
+      "id": "SC03_SPARSE_NONOBSERVATION_IS_NOT_ABSENCE",
+      "consumer": "레시피 대조 담당자",
+      "expected_recipe": "관련 기회 구간 중 필수 투입",
+      "available_observation": "0~240초 범위를 10초 간격으로 표본만 검토",
+      "required_outcome": "not_sampled 또는 미확정. 미수행을 확정하려면 전체 기회 구간의 충분한 관측·검토가 필요",
+      "forbidden_outcome": "전체 시간 범위의 시작/끝 숫자가 있으니 충분히 봤다고 판정",
+      "responsibility": "database_metadata_guard_and_review_truth",
+      "business_failure_if_ignored": "정상 수행을 누락 오류로 분류해 검토 비용과 잘못된 학습 증가"
+    },
+    {
+      "id": "SC04_CONDITION_UNKNOWN",
+      "consumer": "레시피 진행·불일치 검토자",
+      "expected_recipe": "너무 마를 때만 물 추가",
+      "available_observation": "수분 조건을 확인할 영상·센서 근거 없음",
+      "required_outcome": "condition_unknown; 필수성·준수 여부는 불명",
+      "forbidden_outcome": "물 추가가 없다는 이유만으로 위반",
+      "responsibility": "application_and_human_review",
+      "business_failure_if_ignored": "정상적인 조건 미발동을 오류로 학습"
+    },
+    {
+      "id": "SC05_OPTIONAL_NOT_TAKEN",
+      "consumer": "레시피 대조 담당자",
+      "expected_recipe": "선택 고명",
+      "available_observation": "관련 전체 가시 구간에서 고명 수행 없음",
+      "required_outcome": "optional_not_taken; 회사 정의상 정상 허용",
+      "forbidden_outcome": "미수행 위반으로 확정하거나 맞추기 위해 관측을 생성",
+      "responsibility": "application_and_human_review"
+    },
+    {
+      "id": "SC06_REPEATED_AND_MANY_TO_MANY",
+      "consumer": "레시피 단계 대응·반복 횟수 담당자",
+      "expected_recipe": "준비 재료를 팬에 투입",
+      "available_observation": "서로 다른 두 투입 사건. 각 사건에 event와 segment 표현이 함께 있음",
+      "required_outcome": "한 레시피 단계에 두 사건 연결. 같은 fact의 event/segment는 같은 사건으로 중복 제거",
+      "forbidden_outcome": "표현 track 수를 실제 수행 횟수로 계산하거나 반복 사건 하나를 삭제",
+      "responsibility": "database_fact_identity_and_application_occurrence_policy",
+      "business_failure_if_ignored": "반복 횟수·채택 데이터 수·평가 분모가 부풀려짐"
+    },
+    {
+      "id": "SC07_OVERLAPPING_BOUNDARIES_DO_NOT_PROVE_ORDER",
+      "consumer": "순서 불일치 검토자",
+      "expected_recipe": "A 다음 B",
+      "available_observation": "A 종료 경계와 B 시작 경계의 불확실 범위가 겹침",
+      "required_outcome": "순서 불명 또는 조밀 재검토; 승인된 병렬 허용 정책 확인",
+      "forbidden_outcome": "표시용 경계 중간값의 차이만으로 순서 위반 확정",
+      "responsibility": "application_and_human_review"
+    },
+    {
+      "id": "SC08_ENVELOPE_IS_NOT_ACTIVE_DURATION",
+      "consumer": "지속시간 평가·다음 단계 판단 데이터 담당자",
+      "expected_recipe": "혼합 180초, active time인지 단계 경과시간인지 아직 정의되지 않음",
+      "available_observation": "혼합 구간 3개와 긴 무조작 간격",
+      "required_outcome": "최초 시작~최종 종료 envelope, 조작 구간 합집합 길이, 레시피 시간 의미를 구분",
+      "forbidden_outcome": "공백을 포함한 envelope 길이를 항상 실제 혼합 지속시간으로 사용",
+      "responsibility": "application_duration_policy",
+      "business_failure_if_ignored": "1분만 조작한 사례를 3분 수행으로 잘못 채택"
+    },
+    {
+      "id": "SC09_STATE_CHANGE_WITH_LOW_MOTION",
+      "consumer": "상태 전이를 학습하는 담당자",
+      "available_observation": "움직임 점수는 낮으나 내용물 표면에 기포가 새로 보임",
+      "required_outcome": "사전이 정의한 가시 상태 전이 후보를 검토. 실제 원본 근거 연결",
+      "forbidden_outcome": "차분 점수가 낮으니 경계 없음 또는 기포만으로 온도·익음 완료를 숫자로 확정",
+      "responsibility": "signal_design_and_visual_review",
+      "business_failure_if_ignored": "과제 핵심인 저움직임 상태 전이를 지속적으로 누락"
+    },
+    {
+      "id": "SC10_HIGH_MOTION_IS_NOT_MANY_TRANSITIONS",
+      "consumer": "S1 후보 개선·S4 의미 구간 담당자",
+      "available_observation": "하나의 젓기 구간 안에 많은 차분 피크",
+      "required_outcome": "여러 시각 변화와 의미 구간 경계를 분리. 고정된 구간 시작/끝 규칙 적용",
+      "forbidden_outcome": "피크마다 별도 조리 단계 경계 또는 실행을 생성",
+      "responsibility": "pipeline_semantics",
+      "business_failure_if_ignored": "라벨 단편화와 불필요한 API·검토 비용 증가"
+    },
+    {
+      "id": "SC11_UNEXPECTED_ACTION_MUST_REMAIN",
+      "consumer": "데이터 채택·레시피 불일치 검토자",
+      "expected_recipe": "기존 단계 목록",
+      "available_observation": "사전에 정의된 행동이 실제 보이지만 레시피 단계에 대응되지 않음",
+      "required_outcome": "관측과 라벨을 보존하고 unmatched observation으로 표시",
+      "forbidden_outcome": "레시피를 완벽히 맞추기 위해 사건 삭제 또는 가까운 단계로 강제 매칭",
+      "responsibility": "application_and_human_review"
+    },
+    {
+      "id": "SC12_VOCABULARY_OUTSIDE_IS_NOT_AUTO_EXPANSION",
+      "consumer": "사전 정의·라벨 승인 담당자",
+      "available_observation": "API가 고정 사전에 없는 자유문장 행동을 제안",
+      "required_outcome": "원래 관측 문장을 보존하고 taxonomy suggestion으로 분리. 다음 버전 검토에서 필요·관측 구별성 평가",
+      "forbidden_outcome": "현재 실행의 사전을 자동으로 바꾸고 정상 canonical label로 저장",
+      "responsibility": "API_validation_and_dictionary_governance"
+    },
+    {
+      "id": "SC13_CAUSAL_EXPORT",
+      "consumer": "다음 동작 예측 학습 담당자",
+      "available_observation": "오프라인 정답 작성에는 사후 프레임을 확인함",
+      "required_outcome": "라벨 근거는 보존하되 학습 입력 sample은 cutoff 이전으로 제한",
+      "forbidden_outcome": "동작 완료 이미지·사후 이유를 다음 동작 예측 입력에 포함",
+      "responsibility": "training_export_policy_and_database_cutoff_guard",
+      "business_failure_if_ignored": "미래를 이미 본 입력으로 평가해 다음 동작 성능 과대평가"
+    },
+    {
+      "id": "SC14_MODEL_REVIEW_IS_NOT_INDEPENDENT_GT",
+      "consumer": "최종 품질 평가·회사 수령 담당자",
+      "available_observation": "AI 초안을 보고 사람이 경계를 수정",
+      "required_outcome": "review_correction으로 기록. 독립 사람 정답과 분리하여 평가의 편향을 설명",
+      "forbidden_outcome": "독립 사람이 처음부터 작성한 GT 또는 회사 제공 GT라고 보고",
+      "responsibility": "provenance_metadata_and_independent_workflow",
+      "note": "DB 플래그만으로 사람이 초안을 보지 않았음을 증명할 수 없음"
+    }
+  ]
+}

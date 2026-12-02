@@ -1,0 +1,60 @@
+{
+  "at": "2026-10-26T01:41:26.494547+00:00",
+  "round_status": "COMPLETE",
+  "research_complete": false,
+  "promotion_allowed": false,
+  "case_scope": {
+    "cases": 22,
+    "frames": 110,
+    "unique_video_time_pairs": 22,
+    "hydrated_videos": 8,
+    "cache_only_videos": 8,
+    "continuous_video_viewed": false
+  },
+  "accounting": {
+    "hydrated": {
+      "added_predictions_s": 29,
+      "added_unmatched_s": 14,
+      "added_matched_s": 15,
+      "existing_pred_became_unmatched_s": 1,
+      "existing_pred_became_matched_s": 0,
+      "newly_matched_reference_s": 14,
+      "lost_matched_reference_s": 0,
+      "remaining_fn_s": 52
+    },
+    "cache_only": {
+      "added_predictions_s": 23,
+      "added_unmatched_s": 16,
+      "added_matched_s": 7,
+      "existing_pred_became_unmatched_s": 0,
+      "existing_pred_became_matched_s": 0,
+      "newly_matched_reference_s": 7,
+      "lost_matched_reference_s": 0,
+      "remaining_fn_s": 23
+    },
+    "visual_cases_exported": 22,
+    "visual_inspection_complete": false,
+    "matching_warning": "net FP+31 is not an identifier list of31 new predictions: existing assignments can shift under maximum-cardinality greedy matching"
+  },
+  "gate_result": {
+    "tp": 211,
+    "fp": 311,
+    "fn": 75,
+    "precision": 0.4042145593869732,
+    "recall": 0.7377622377622378,
+    "f1": 0.5222772277227723
+  },
+  "gate_hypothesis_supported": false,
+  "selected_policy": "parent ungated fallback for all6folds",
+  "verification": [
+    "verification_gate.json",
+    "verification_gate_signal.json"
+  ],
+  "next_hypothesis": "fresh frozen video backbone vs matched-frame2D control on hydrated8; separate run and score denominator",
+  "outputs": [
+    "case_report.md",
+    "case_report.html",
+    "runs/case_diagnostic_v1/visual_review.json",
+    "runs/persistence_gate_v1/fallback_lineage_addendum.json"
+  ]
+}

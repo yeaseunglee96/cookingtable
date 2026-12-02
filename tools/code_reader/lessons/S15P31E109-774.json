@@ -1,0 +1,289 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-774",
+  "title": "참여 신청한 계정을 지우면 남은 편수도 돌아오게",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-774",
+  "issues": [
+    {
+      "key": "S15P31E109-774",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-774",
+      "relation": "implements"
+    }
+  ],
+  "snapshot": {
+    "head": "693bf37b136b22bc50c55582f728b348f541af82",
+    "dirty": false,
+    "digest": "6efcd0b457ea5965e031b2233f86cdd3ff6ba5461bf42daca5a36e499512e429",
+    "mode": "commit-blob-hashes"
+  },
+  "sources": {
+    "register": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ParticipationApi.java",
+      "sha256": "3db870de04faa7627c78d465abd560392c50f0c20a4f6fd83ebcafb342ad94c8",
+      "start_line": 160,
+      "end_line": 162,
+      "commit": "693bf37b136b22bc50c55582f728b348f541af82"
+    },
+    "schema": {
+      "path": "services/app-service/src/main/resources/db/migration/V43__participation_reservation.sql",
+      "sha256": "9e5da3ba68700a2c9d09b5427779ecc71dcfa54a95dad333ca06c0900113108c",
+      "start_line": 2,
+      "end_line": 5,
+      "commit": "693bf37b136b22bc50c55582f728b348f541af82"
+    },
+    "entry": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "cae8bfa91f37f89588474afa905a6fa5a7784a0220c2a5959f09f16994811263",
+      "start_line": 308,
+      "end_line": 319,
+      "commit": "693bf37b136b22bc50c55582f728b348f541af82"
+    },
+    "worker": {
+      "path": "services/app-service/src/main/java/com/robotable/app/OwnerDeletionApi.java",
+      "sha256": "04c0622595869479ccb014a74866780761f2a1166bea33cc6b70171bd8a2d972",
+      "start_line": 45,
+      "end_line": 52,
+      "commit": "693bf37b136b22bc50c55582f728b348f541af82"
+    },
+    "purge": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "cae8bfa91f37f89588474afa905a6fa5a7784a0220c2a5959f09f16994811263",
+      "start_line": 331,
+      "end_line": 338,
+      "commit": "693bf37b136b22bc50c55582f728b348f541af82"
+    },
+    "test-delete": {
+      "path": "services/app-service/src/test/java/com/robotable/app/ParticipationApiTest.java",
+      "sha256": "6ea9b0120d757c157563ca8d3aa5173c0fd88c6fc9509b9ffd88eaa4c11b933c",
+      "start_line": 138,
+      "end_line": 140,
+      "commit": "693bf37b136b22bc50c55582f728b348f541af82"
+    },
+    "test-refill": {
+      "path": "services/app-service/src/test/java/com/robotable/app/ParticipationApiTest.java",
+      "sha256": "6ea9b0120d757c157563ca8d3aa5173c0fd88c6fc9509b9ffd88eaa4c11b933c",
+      "start_line": 148,
+      "end_line": 148,
+      "commit": "693bf37b136b22bc50c55582f728b348f541af82"
+    },
+    "test-more": {
+      "path": "services/app-service/src/test/java/com/robotable/app/ParticipationApiTest.java",
+      "sha256": "6ea9b0120d757c157563ca8d3aa5173c0fd88c6fc9509b9ffd88eaa4c11b933c",
+      "start_line": 161,
+      "end_line": 173,
+      "commit": "693bf37b136b22bc50c55582f728b348f541af82"
+    }
+  },
+  "steps": [
+    {
+      "id": "register",
+      "title": "신청이 남은 편수를 잡는 곳",
+      "source_ids": [
+        "register"
+      ],
+      "explanation": "ParticipationApi.register는 신청을 받을 때 캠페인 카운터 행을 만들고(없으면), reserved_count를 신청 편수(planned_video_count, 1~3)만큼 올립니다. 정원(90)을 넘으면 409 capacity_exhausted입니다. 카운터를 올리는 곳은 이곳 하나입니다.",
+      "input": "신청 편수, 캠페인",
+      "output": "reserved_count + 편수",
+      "reason": "남은 편수 = 90 - reserved_count라서, 신청이 사라지면 같은 만큼 내려야 화면 숫자가 맞습니다.",
+      "question": "카운터를 따로 두는 이유는요?",
+      "answer": "동시에 들어온 신청이 정원을 넘지 않게 카운터 행 잠금 하나로 줄 세우기 위해서입니다(V43 설명).",
+      "next": [
+        "schema"
+      ]
+    },
+    {
+      "id": "schema",
+      "title": "카운터 표의 제약",
+      "source_ids": [
+        "schema"
+      ],
+      "explanation": "reserved_count는 0~90만 허용합니다(CHECK). 그래서 되돌릴 때 0보다 작아지면 계정 삭제 전체가 실패합니다.",
+      "input": "V43 표 정의",
+      "output": "CHECK (reserved_count BETWEEN 0 AND 90)",
+      "reason": "되돌리는 식에 greatest(…, 0)을 쓴 이유입니다.",
+      "question": "카운터가 신청 합계보다 작아질 수 있나요?",
+      "answer": "운영에서 사람이 바로잡은 적이 있습니다(11-13, 4 → 3). 그런 카운터도 계정 삭제를 막으면 안 됩니다.",
+      "next": [
+        "entry"
+      ]
+    },
+    {
+      "id": "entry",
+      "title": "계정 삭제가 들어오는 길 1: DELETE /me",
+      "source_ids": [
+        "entry"
+      ],
+      "explanation": "앱의 계정 삭제는 @Transactional deleteMe → purgeUser → purgeUserRows 순서로 같은 트랜잭션 안에서 지웁니다.",
+      "input": "앱 사용자의 삭제 요청",
+      "output": "204",
+      "reason": "되돌리기도 같은 트랜잭션이라, 삭제가 실패하면 카운터도 원래대로입니다.",
+      "question": "삭제 뒤 영상 정리는요?",
+      "answer": "retention.afterCommit()이 커밋 뒤에 따로 합니다. 이번 수정과 관계없습니다.",
+      "next": [
+        "worker"
+      ]
+    },
+    {
+      "id": "worker",
+      "title": "계정 삭제가 들어오는 길 2: 로그인 서비스 작업자",
+      "source_ids": [
+        "worker"
+      ],
+      "explanation": "로그인 서비스의 삭제 작업자가 부르는 purge도 @Transactional이고 같은 purgeUser를 부릅니다. 그래서 고치는 곳은 purgeUserRows 한 곳입니다.",
+      "input": "block 뒤 purge 요청",
+      "output": "users_removed",
+      "reason": "두 길 모두 같은 함수라 한 군데만 고치면 됩니다.",
+      "question": "같은 요청이 두 번 오면요?",
+      "answer": "두 번째에는 이미 지운 사용자라 신청 행이 없어 카운터를 다시 줄이지 않습니다.",
+      "next": [
+        "purge"
+      ]
+    },
+    {
+      "id": "purge",
+      "title": "고친 곳: 지운 신청만큼 되돌리기",
+      "source_ids": [
+        "purge"
+      ],
+      "explanation": "전에는 DELETE FROM participation_registration만 했습니다. 이제 DELETE … RETURNING campaign_id, planned_video_count로 실제로 지운 신청을 받아, 그 캠페인 카운터를 편수만큼 줄입니다. 지운 행에서 바로 계산하니 다른 캠페인 신청도 각자 되돌아가고, 지우지 않은 것은 건드리지 않습니다.",
+      "input": "삭제하는 사용자 id",
+      "output": "신청 행 삭제 + 캠페인별 reserved_count - 편수",
+      "reason": "11-13 운영: 1편 신청 계정이 지워졌는데 화면이 계속 89로 남았습니다(774).",
+      "question": "다른 사람의 신청과 동시에 일어나면요?",
+      "answer": "UPDATE가 register와 같은 카운터 행 잠금을 잡아 차례로 반영됩니다.",
+      "next": [
+        "test-delete"
+      ]
+    },
+    {
+      "id": "test-delete",
+      "title": "시험 1: 지우면 4 → 2",
+      "source_ids": [
+        "test-delete"
+      ],
+      "explanation": "fixture-a(2편)와 fixture-unregistered(2편)가 신청해 카운터 4인 상태에서 fixture-a 계정을 지우면 신청 행이 없어지고 카운터가 2가 됩니다.",
+      "input": "DELETE /me (fixture-a)",
+      "output": "registration 0행, reserved_count 2",
+      "reason": "수정 전 코드로는 이 줄에서 expected 2 but was 4로 실패합니다(같은 시험을 수정 전 AppApi로 돌려 확인).",
+      "question": "선정된 신청도 지워지나요?",
+      "answer": "네, 선정 행은 신청과 함께 지워지고 선정 기록(selection_event)과 연구 기록은 설계대로 남습니다. 이 시험이 그것도 봅니다.",
+      "next": [
+        "test-refill"
+      ]
+    },
+    {
+      "id": "test-refill",
+      "title": "시험 2: 기존 정원 경쟁 시험 맞추기",
+      "source_ids": [
+        "test-refill"
+      ],
+      "explanation": "기존 시험은 지운 계정의 2편이 카운터에 남는 것을 전제로 88에서 마지막 두 신청을 경쟁시켰습니다. 되돌린 2편만큼 한 건(2편)을 더 신청해 같은 88에서 경쟁하게 했습니다.",
+      "input": "28×3편 + 2편",
+      "output": "88에서 2편 두 건 동시 신청 → 201 하나, 409 하나",
+      "reason": "정원 끝자리 동시성 검사는 그대로 유지됩니다.",
+      "question": "왜 시험을 바꿔야 했나요?",
+      "answer": "그 시험이 결함(되돌리지 않음)에 기대고 있었기 때문입니다.",
+      "next": [
+        "test-more"
+      ]
+    },
+    {
+      "id": "test-more",
+      "title": "시험 3: 캠페인별, 다시 신청, 0에서 멈춤",
+      "source_ids": [
+        "test-more"
+      ],
+      "explanation": "quota-1(fixture 3편 + other 2편)을 지우면 fixture 90 → 87, other 3 → 1. 되돌린 3편을 다른 사람이 신청하면 다시 90. 카운터를 손으로 1로 둔 뒤 3편 신청 계정을 지워도 204이고 카운터는 0에서 멈춥니다.",
+      "input": "DELETE /me (quota-1, quota-2)",
+      "output": "87·1·90·0",
+      "reason": "되돌린 자리가 실제로 다시 열리는지, 어긋난 카운터가 삭제를 막지 않는지 봅니다.",
+      "question": "운영 카운터가 이미 어긋나 있으면요?",
+      "answer": "이 수정은 앞으로의 삭제만 맞춥니다. 11-13에 어긋난 1편은 사람이 이미 바로잡았습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "register",
+      "to": "schema",
+      "kind": "reading_order",
+      "source_ids": [
+        "register",
+        "schema"
+      ],
+      "explanation": "카운터 제약"
+    },
+    {
+      "from": "schema",
+      "to": "entry",
+      "kind": "reading_order",
+      "source_ids": [
+        "schema",
+        "entry"
+      ],
+      "explanation": "삭제가 들어오는 길"
+    },
+    {
+      "from": "entry",
+      "to": "worker",
+      "kind": "reading_order",
+      "source_ids": [
+        "entry",
+        "worker"
+      ],
+      "explanation": "두 번째 길"
+    },
+    {
+      "from": "worker",
+      "to": "purge",
+      "kind": "calls",
+      "source_ids": [
+        "worker",
+        "purge"
+      ],
+      "explanation": "purgeUser → purgeUserRows"
+    },
+    {
+      "from": "purge",
+      "to": "test-delete",
+      "kind": "reading_order",
+      "source_ids": [
+        "purge",
+        "test-delete"
+      ],
+      "explanation": "시험"
+    },
+    {
+      "from": "test-delete",
+      "to": "test-refill",
+      "kind": "reading_order",
+      "source_ids": [
+        "test-delete",
+        "test-refill"
+      ],
+      "explanation": "기존 시험 맞추기"
+    },
+    {
+      "from": "test-refill",
+      "to": "test-more",
+      "kind": "reading_order",
+      "source_ids": [
+        "test-refill",
+        "test-more"
+      ],
+      "explanation": "추가 경우"
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-774",
+    "walkthrough_id": "S15P31E109-774",
+    "snapshot_digest": "6efcd0b457ea5965e031b2233f86cdd3ff6ba5461bf42daca5a36e499512e429"
+  },
+  "limitations": [
+    "운영 반영은 app-service 배포 뒤입니다(배포는 이예승 담당).",
+    "계정 삭제가 아닌 다른 길로 신청 행을 지우는 코드는 지금 없습니다. 사람이 DB에서 직접 지우면 카운터는 따로 맞춰야 합니다.",
+    "같은 사람이 신청과 계정 삭제를 같은 순간에 하면 지운 뒤 들어온 신청 몫이 남을 수 있습니다(앱 화면 흐름상 일어나기 어려움)."
+  ]
+}

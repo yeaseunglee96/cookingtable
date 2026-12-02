@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2는 어떤 방식으로 프레임을 골라야 하는가 — 지금까지의 실험 종합</title>
+<style>
+:root{--ink:#242b2f;--muted:#6b767c;--line:#d9e1e4;--soft:#eef4f1;--accent:#08715b;--code:#f1f3f4;--bg:#fff;--zebra:#fbfcfc}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e4e9eb;--muted:#9aa6ab;--line:#34403f;--soft:#1d2a27;
+  --accent:#4fc3a1;--code:#222b2a;--bg:#121716;--zebra:#161d1c}
+  :root:not([data-theme="light"]) img{background:#fff;border-radius:4px;padding:6px}}
+:root[data-theme="dark"]{--ink:#e4e9eb;--muted:#9aa6ab;--line:#34403f;--soft:#1d2a27;--accent:#4fc3a1;--code:#222b2a;--bg:#121716;--zebra:#161d1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  font-size:15px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:880px;margin:0 auto;padding:44px 16px 96px}
+h1{font-size:27px;line-height:1.35;margin:0 0 22px;font-weight:700}
+h2{font-size:20px;margin:52px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);color:var(--accent);font-weight:700}
+h3{font-size:16.5px;margin:30px 0 10px;font-weight:700}
+p{margin:10px 0}
+a{color:var(--accent)}
+ul,ol{margin:8px 0 12px;padding-left:22px}
+li{margin:4px 0}
+li.l1{margin-left:22px}li.l2{margin-left:44px}
+code{font-family:Consolas,"D2Coding",monospace;font-size:.88em;background:var(--code);padding:1px 5px;border-radius:4px}
+pre{background:var(--code);border-radius:6px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.55}
+pre code{background:none;padding:0}
+.tbl{overflow-x:auto;margin:14px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.5}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meta td:first-child{width:160px;color:var(--muted);font-weight:700;background:var(--soft)}
+figure{margin:22px 0 6px;text-align:center}
+figure img,figure svg{max-width:100%;height:auto}
+p.caption{color:var(--muted);font-size:13.5px;text-align:center;margin-top:4px}
+p.caption strong{color:var(--ink)}
+nav.toc{background:var(--soft);border-radius:8px;padding:14px 20px;margin:20px 0 8px;font-size:14px}
+nav.toc .t{font-weight:700;margin-bottom:6px}
+nav.toc ul{margin:0;padding:0;list-style:none;columns:2;column-gap:28px}
+nav.toc li{margin:2px 0;break-inside:avoid}
+nav.toc a{color:var(--ink);text-decoration:none}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+@media (max-width:640px){nav.toc ul{columns:1}main{padding:26px 16px 64px}h1{font-size:22px}body{font-size:14.5px}}
+@media print{@page{size:A4;margin:16mm 15mm}main{max-width:none;padding:0}nav.toc{display:none}
+  h2,h3,p.caption{break-after:avoid}figure,tr,pre{break-inside:avoid}body{font-size:10.5pt}}
+
+:root{--ink:#14181f;--muted:#7a828f;--line:#e2e5ea;--soft:#f3f5f8;--accent:#2a78d6;--code:#f3f5f8;--bg:#e9ebef;--zebra:#fafbfc;--paper:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e6e9ee;--muted:#9aa3b0;--line:#2a2f37;--soft:#1e232a;--accent:#5aa0ef;
+  --code:#1e232a;--bg:#0e1014;--zebra:#1a1e24;--paper:#171a1f}}
+:root[data-theme="dark"]{--ink:#e6e9ee;--muted:#9aa3b0;--line:#2a2f37;--soft:#1e232a;--accent:#5aa0ef;--code:#1e232a;--bg:#0e1014;--zebra:#1a1e24;--paper:#171a1f}
+body{font-family:"IBM Plex Sans KR","Pretendard","Malgun Gothic",sans-serif}
+main{background:var(--paper);max-width:820px;margin:28px auto;padding:48px 56px 72px;box-shadow:0 2px 16px rgba(20,24,31,.12);border-radius:4px}
+h2{color:var(--ink);border-bottom:1px solid var(--line);font-size:18px}
+td.num,code{font-family:"IBM Plex Mono",Consolas,monospace}
+.grade{display:inline-block;min-width:22px;text-align:center;font:600 12px/20px "IBM Plex Mono",Consolas,monospace;color:#fff;background:#434b58;border-radius:4px;margin-right:6px}
+@media (max-width:640px){main{padding:24px 16px;margin:0;box-shadow:none;border-radius:0}}
+@media print{main{box-shadow:none;margin:0;padding:0}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+</head>
+<body>
+<main>
+<h1>S2는 어떤 방식으로 프레임을 골라야 하는가 — 지금까지의 실험 종합</h1>
+<div class="tbl meta"><table><tbody><tr><td>작성 · 상태</td><td>이예승 · 2026-10-23 · 제안(팀 결정 전)</td></tr><tr><td>Jira</td><td><a href="https://ssafy.atlassian.net/browse/S15P31E109-174">S15P31E109-174</a> · 대표 Story S15P31E109-34 · Epic S2</td></tr><tr><td>질문</td><td>지금까지 시험한 S2 샘플링 방식 가운데 무엇이 효과가 있었고, 다음에 무엇을 시험해야 하는가</td></tr><tr><td>대상</td><td>기존 실험 8건(-94, -97, -98, -100, -106, -124, -132, -135). 새 실행 없음</td></tr><tr><td>정답 성격</td><td><span class="grade">B</span> 개인 사람 검수(Dataset 32편, 오라클 실험) · R 회사 제공(시트 2편, 실제 판독 실험) · index.csv 값은 각 실험을 따름</td></tr><tr><td>평가 층</td><td>판독 결과</td></tr><tr><td>판독 주체</td><td>대부분 오라클(완벽 판독 가정) · 일부 오라클 + 시뮬레이션 오류(5~20%) · -100·-135는 실제 모델 gemini-3.8-flash, thinking medium</td></tr><tr><td>매칭 · 허용 오차</td><td>일대일 매칭 · ±1·2·5초 (표는 ±5초)</td></tr><tr><td>예산</td><td>분당 판독 프레임</td></tr><tr><td>기준선 · 상한</td><td>기준선 균일 간격 · 상한 오라클</td></tr><tr><td>비교 기준</td><td>현재 S2 권고: 적응형 이분 탐색 + S1 안전망(<a href="../../experiments/frame_sampling/20261020_S15P31E109-94_s2_oracle_budget/README.md">S15P31E109-94</a>)</td></tr><tr><td>개발 · 평가 분할</td><td>없음(모두 개발 노출 자료)</td></tr><tr><td>코드 · 자료</td><td>각 실험 폴더 · 이 문서는 master 8da3bb1b 기준 README 수치를 옮김 · 평가 코드 각 실험 기준</td></tr><tr><td>모델 · 비용</td><td>이 문서 작성에 모델 호출 0회</td></tr></tbody></table></div>
+<nav class="toc"><div class="t">목차</div><ul><li><a href="#sec1">요약</a></li><li><a href="#sec2">1. 질문과 범위</a></li><li><a href="#sec3">2. 정답 자료</a></li><li><a href="#sec4">3. 방법과 비교 대상</a></li><li><a href="#sec5">4. 측정 방법</a></li><li><a href="#sec6">5. 결과</a></li><li><a href="#sec7">6. 무엇을 놓쳤나 (사례)</a></li><li><a href="#sec8">7. 다음 단계에 주는 것 (제안)</a></li><li><a href="#sec9">8. 한계</a></li><li><a href="#sec10">9. 재현</a></li><li><a href="#sec11">10. 정정 이력</a></li></ul></nav>
+<h2 id="sec1">요약</h2>
+<p><strong>쉽게 말하면:</strong> 영상 전체를 다 보면 비싸서, S2는 &quot;어느 장면을 AI에게 보여줄지&quot; 고릅니다. 지금까지 7가지 방식을 시험했습니다. <strong>&quot;듬성듬성 보다가, 앞뒤 장면이 달라진 곳만 더 촘촘히 보는&quot; 방식(적응형 이분 탐색)</strong>이 가장 좋았습니다. 반대로 S1 점수가 높은 곳에 몰아 보는 방식은 오히려 손해였습니다. 실제 AI로 읽어 보니 성능을 깎는 주범은 S2가 아니라 AI의 판독 실수(S3)였습니다.</p>
+<ul><li><strong>현재 권고가 가장 좋다.</strong> 분당 23.1장으로 ±5초 재현율 98.8%, 평균 오차 0.27초(오라클, 32편). 같은 비용대에서 이를 넘은 방식은 없었다.</li><li><strong>S1 점수에 몰아 뽑으면 균일보다 나쁘다.</strong> 분당 25장에서 균일 95.2%, 점수 비례(α 1~3) 65~86%. 비슷한 장면만 쌓이고 S1이 놓친 곳을 아무도 보지 않는다.</li><li><strong>비용을 줄일 여지는 S1 안전망에 있다.</strong> S1 ±2초 창을 후보 1장으로 바꾸면 분당 23.1 → 16.6장, 재현율 98.8 → 98.1%.</li><li><strong>오라클에서 좋았던 추가 규칙은 실제 판독에서 효과가 없었다.</strong> 확인 판독·영상 끝 판독·움직임 보정 모두 실제 Gemini에서 재현율을 올리지 못했다.</li><li><strong>제안 (팀 결정 전):</strong> S2 권고는 유지하고, 다음 실험은 ① 새 S1(TCN·IVN)로 안전망 비용 다시 재기 ② 판독 실수가 잦은 곳을 더 보는 방식을 우선한다.</li></ul>
+<h2 id="sec2">1. 질문과 범위</h2>
+<p>S2 실험이 여러 사람과 폴더에 흩어져 있어, 무엇이 확인됐고 무엇이 남았는지 한눈에 보기 어렵다. 이 문서는 기존 결과를 한곳에 모은다. 새로 실행한 실험은 없다.</p>
+<ul><li>이번에 다루는 것: 샘플링 방식별 결과와 교훈, 남은 후보</li><li>이번에 다루지 않는 것: 어떤 영상으로 평가할지(고지혁 작업 중), S3 프롬프트 개선</li></ul>
+<h2 id="sec3">2. 정답 자료</h2>
+<div class="tbl"><table><thead><tr><th>정답 세트</th><th class="num">영상</th><th class="num">경계</th><th>분당 경계</th><th>성격</th></tr></thead><tbody><tr><td>Dataset 개인 검수</td><td class="num">32</td><td class="num">419</td><td>평균 2.8</td><td>B 개인 사람 검수</td></tr><tr><td>회사 시트 (불고기3·리조또2)</td><td class="num">2</td><td class="num">59</td><td>5.3~7.1</td><td>R 회사 제공</td></tr></tbody></table></div>
+<ul><li>경계 정의: 첫 구간을 뺀 각 구간의 시작 시각</li><li>회사 시트는 단계를 더 잘게 나눠 짧은 구간이 많다. 두 세트의 수치를 바로 비교하지 않는다.</li></ul>
+<h2 id="sec4">3. 방법과 비교 대상</h2>
+<div class="tbl"><table><thead><tr><th>이름</th><th>무엇을 하는가</th><th>역할</th><th>실험</th></tr></thead><tbody><tr><td>균일 간격</td><td>몇 초마다 1장</td><td>기준선</td><td>-94</td></tr><tr><td>명세서식(anchored)</td><td>바닥 간격 + S1 후보 주변 ±2~6초를 촘촘히</td><td>대안</td><td>-94</td></tr><tr><td>적응형 이분 탐색</td><td>8초마다 보고, 앞뒤 상태가 다르면 그 사이를 1초 간격이 될 때까지 반씩 나눠 봄</td><td>대안</td><td>-94</td></tr><tr><td>적응형 + S1 안전망</td><td>위 방식 + S1 후보 ±2초를 1초 간격으로 추가</td><td>비교 기준(현재 권고)</td><td>-94</td></tr><tr><td>점수 비례 배치(BOLT식)</td><td>S1 점수의 α제곱에 비례해 한 번에 배치</td><td>대안</td><td>-97 조사, -98</td></tr><tr><td>판단 후 분할(AKS식)</td><td>S1 점수 대비로 구간을 쪼개 배분</td><td>대안</td><td>-98</td></tr><tr><td>이분 조기 정지</td><td>이분 탐색을 2·4·8초에서 멈춤</td><td>대안</td><td>-98</td></tr><tr><td>움직임 보정</td><td>프레임 차이로 &quot;젓는지&quot; 판독을 고침</td><td>대안</td><td>-106</td></tr><tr><td>확인 판독·끝 판독</td><td>바뀐 곳을 한 장 더 보거나 영상 끝을 추가로 봄</td><td>대안</td><td>-124, -132, -135</td></tr><tr><td>오라클</td><td>판독이 항상 맞는다고 가정</td><td>상한</td><td>전부</td></tr></tbody></table></div>
+<h2 id="sec5">4. 측정 방법</h2>
+<ul><li>평가 층: 판독 결과. 고른 프레임을 판독하고 S4 규칙(이웃 상태가 다르면 가운데에 경계)으로 만든 경계를 정답과 비교한다.</li><li>판독 주체: 오라클 실험은 그 시각의 정답 구간을 그대로 붙인다. 시뮬레이션 오류는 무작위로 틀리게 한다. 실제 판독은 gemini-3.8-flash.</li><li>지표: ±5초 재현율(정답 경계 중 찾은 비율), 정밀도, 평균 오차</li><li>예산: 분당 판독 프레임</li></ul>
+<h2 id="sec6">5. 결과</h2>
+<h3>5-1. 오라클에서 방식별 비교 (32편)</h3>
+<div class="tbl"><table><thead><tr><th>방법</th><th class="num">분당 판독 프레임</th><th class="num">재현율 ±5초</th><th class="num">평균 오차</th><th>반복 수 · 범위</th></tr></thead><tbody><tr><td>균일 1fps</td><td class="num">60.1</td><td class="num">99.8%</td><td class="num">0.33초</td><td>1회</td></tr><tr><td>균일 0.5fps</td><td class="num">30.1</td><td class="num">96.7%</td><td class="num">0.56초</td><td>1회</td></tr><tr><td>명세서식 바닥 8초, ±4초</td><td class="num">29.5</td><td class="num">95.0%</td><td class="num">0.77초</td><td>1회</td></tr><tr><td>적응형 바닥 8초</td><td class="num">15.0</td><td class="num">97.4%</td><td class="num">0.33초</td><td>1회</td></tr><tr><td><strong>적응형 + S1 안전망 (권고)</strong></td><td class="num"><strong>23.1</strong></td><td class="num"><strong>98.8%</strong></td><td class="num"><strong>0.27초</strong></td><td>1회</td></tr><tr><td>점수 비례 α 1 + 이분 탐색</td><td class="num">18.9</td><td class="num">97.6%</td><td class="num">0.24초</td><td>1회</td></tr><tr><td>이분 4초에서 정지</td><td class="num">21.0</td><td class="num">96.7%</td><td class="num">0.53초</td><td>1회</td></tr></tbody></table></div>
+<p>출처: <a href="../../experiments/frame_sampling/20261020_S15P31E109-94_s2_oracle_budget/README.md">-94 결과</a>, <a href="../../experiments/frame_sampling/20261020_S15P31E109-98_s2_score_sampling/README.md">-98 결과</a></p>
+<p>명세서식은 S1 후보 주변에 프레임을 몰았지만 같은 비용의 균일 0.5fps보다 낮았다. 적응형은 판독 결과를 보고 다음에 볼 곳을 정하므로, S1이 놓친 변화도 8초 바닥 간격 덕분에 찾아낸다.</p>
+<h3>5-2. S1 점수에 몰아 뽑으면 손해 (32편, 분당 25장 목표)</h3>
+<div class="tbl"><table><thead><tr><th>S1 점수</th><th class="num">α 0 (균일)</th><th class="num">α 0.5</th><th class="num">α 1</th><th class="num">α 2</th><th class="num">α 3</th></tr></thead><tbody><tr><td>W35 밀도</td><td class="num">95.2%</td><td class="num">86.2%</td><td class="num">84.3%</td><td class="num">84.3%</td><td class="num">82.1%</td></tr><tr><td>Lab 순위</td><td class="num">95.2%</td><td class="num">85.9%</td><td class="num">80.7%</td><td class="num">74.2%</td><td class="num">71.1%</td></tr><tr><td>회색조 인접 차이</td><td class="num">95.2%</td><td class="num">82.8%</td><td class="num">77.8%</td><td class="num">69.9%</td><td class="num">64.9%</td></tr></tbody></table></div>
+<p>α는 &quot;점수 높은 곳에 얼마나 몰지&quot;다(0이면 균일). 몰수록 재현율이 떨어졌다. AKS식 분할도 모든 조건에서 85% 이하였다. 논문(BOLT, AKS)도 관련도만 따라가면 비슷한 프레임이 쌓인다고 보고했고, 우리 데이터에서는 그 효과가 더 컸다.</p>
+<h3>5-3. 비용은 S1 안전망에서 줄일 수 있다 (32편, 바닥 8초·이분 1초 고정)</h3>
+<div class="tbl"><table><thead><tr><th>S1 안전망</th><th class="num">분당 판독 프레임</th><th class="num">재현율 ±5초</th><th class="num">평균 오차</th></tr></thead><tbody><tr><td>없음</td><td class="num">15.0</td><td class="num">97.4%</td><td class="num">0.33초</td></tr><tr><td>S1 후보 1장</td><td class="num">16.6</td><td class="num">98.1%</td><td class="num">0.25초</td></tr><tr><td>S1 ±1초</td><td class="num">18.7</td><td class="num">98.3%</td><td class="num">0.26초</td></tr><tr><td>S1 ±2초 (권고)</td><td class="num">23.1</td><td class="num">98.8%</td><td class="num">0.27초</td></tr><tr><td>W35 점수 비례, 분당 +8</td><td class="num">19.8</td><td class="num">98.6%</td><td class="num">0.25초</td></tr></tbody></table></div>
+<p>권고안 비용 23.1장 중 바닥 간격이 약 7.5장, 이분 탐색이 약 7.5장, S1 안전망이 약 8장이다. 이분 탐색을 일찍 멈춰도 분당 3장밖에 줄지 않았다(-98). 즉 <strong>줄일 수 있는 부분은 S1 안전망</strong>이고, S1이 좋아질수록 작게 잡아도 된다.</p>
+<h3>5-4. 실제 Gemini 판독 (회사 시트 2편)</h3>
+<div class="tbl"><table><thead><tr><th>영상 · 조건</th><th class="num">분당 판독 프레임</th><th class="num">재현율 ±5초 실제</th><th class="num">재현율 ±5초 오라클</th><th class="num">출처</th></tr></thead><tbody><tr><td>불고기3 · 기본 절차</td><td class="num">21.2</td><td class="num">77.3%</td><td class="num">81.8%</td><td class="num">-100</td></tr><tr><td>리조또2 · 기본 절차</td><td class="num">20.5</td><td class="num">54.1%</td><td class="num">62.2%</td><td class="num">-100</td></tr><tr><td>불고기3 · 움직임 보정</td><td class="num">21.2</td><td class="num">63.6%</td><td class="num">–</td><td class="num">-106</td></tr><tr><td>불고기3 · 한쪽 확인 판독</td><td class="num">–</td><td class="num">68.2%</td><td class="num">63.6%</td><td class="num">-135</td></tr><tr><td>불고기3 · 양쪽 확인 판독</td><td class="num">22.2</td><td class="num">77.3%</td><td class="num">–</td><td class="num">-135</td></tr><tr><td>리조또2 · 양쪽 확인 판독</td><td class="num">23.5</td><td class="num">54.1%</td><td class="num">–</td><td class="num">-135</td></tr></tbody></table></div>
+<p>실제 판독의 프레임 오류 중 45%가 &quot;젓는지&quot; 혼동이었다(-100). 오라클에서 이득이던 확인 판독·끝 판독은 실제 판독에서 경계를 더 찾지 못하고 프레임만 늘렸다. 실제 오류는 무작위가 아니라 연달아 틀려서, 무작위 오류를 가정한 시뮬레이션이 효과를 부풀렸다.</p>
+<h2 id="sec7">6. 무엇을 놓쳤나 (사례)</h2>
+<div class="tbl"><table><thead><tr><th>영상</th><th>시각</th><th>사건</th><th>결과</th><th>원인 분류</th><th>설명</th></tr></thead><tbody><tr><td>불고기3</td><td>2:25 등</td><td>젓기 ↔ 볶기</td><td>놓침</td><td>판독 오류</td><td>정지 프레임으로 젓는지 안 보임(-100, -106)</td></tr><tr><td>불고기3</td><td>짧은 단계</td><td>짧은 투입</td><td>놓침</td><td>구간화</td><td>한쪽 확인 판독이 진짜 짧은 단계를 지움(-135)</td></tr><tr><td>리조또2</td><td>영상 끝</td><td>투입</td><td>놓침</td><td>판독 오류</td><td>끝 판독에서 투입을 끓이기로 읽음(-135)</td></tr><tr><td>32편</td><td>여러 곳</td><td>여러 사건</td><td>놓침</td><td>관측 안 함</td><td>점수 비례 배치에서 S1이 놓친 구간을 아무도 보지 않음(-98)</td></tr></tbody></table></div>
+<ul><li>원인별 경향: 오라클 실험의 놓침은 대부분 관측 안 함(S2), 실제 판독 실험의 놓침은 대부분 판독 오류(S3). 사례별 개수 집계는 각 실험 문서에 있다.</li></ul>
+<h2 id="sec8">7. 다음 단계에 주는 것 (제안)</h2>
+<ul><li><strong>S2 권고 유지.</strong> 적응형 이분 탐색(바닥 8초, 1초까지) + S1 안전망. 확인 판독·끝 판독·움직임 보정·점수 비례 단독 배치는 넣지 않는다.</li><li><strong>다음 실험 1 (무료, 우선):</strong> 모진성 TCN(0.83)·고지혁 IVN(0.74) 후보로 S1 안전망을 다시 재서, ±2초 창을 후보 1장이나 점수 비례로 줄여도 되는지 본다. 지금까지는 W35 후보만 썼다.</li><li><strong>다음 실험 2:</strong> 판독이 불확실한 곳을 더 보는 방식(-97 조사의 4번 후보, 미실행). 병목이 S3이므로 S2가 S3 실수를 보완하는 방향이다.</li><li><strong>다음 실험 3 (유료, 승인 필요):</strong> 두 장을 붙여 &quot;바뀌었나?&quot;를 직접 묻기(IG-VLM), 짧은 클립을 보여 젓기를 판독하기.</li><li><strong>조율:</strong> 진미리 S15P31E109-172(S1 안전망을 붙인 실제 판독 비교)가 진행 예정이라 실험 1과 겹치지 않게 범위를 나눈다. 평가 영상은 고지혁 작업 결과를 따른다.</li></ul>
+<h2 id="sec9">8. 한계</h2>
+<ul><li>오라클 실험은 32편 1회 실행, 실제 판독은 2편이다. 실제 판독 결론은 근거가 약하다.</li><li>모든 자료가 개발에 노출됐다. 독립 평가가 아니다.</li><li>32편 S1 점수는 연속 점수가 아니라 출력 시각에서 만든 대용 점수다(-98).</li><li>정답 세트(B, R)의 경계 밀도가 달라 두 세트 수치를 직접 비교할 수 없다.</li></ul>
+<h2 id="sec10">9. 재현</h2>
+<p>이 문서는 새 실행이 없다. 각 수치는 아래 실험 폴더에서 재현한다.</p>
+<div class="tbl"><table><thead><tr><th>항목</th><th>값</th></tr></thead><tbody><tr><td>오라클 비교</td><td><code>experiments/frame_sampling/20261020_S15P31E109-94_s2_oracle_budget/</code></td></tr><tr><td>점수 배분·조기 정지·안전망</td><td><code>experiments/frame_sampling/20261020_S15P31E109-98_s2_score_sampling/</code></td></tr><tr><td>실제 판독</td><td><code>20261020_S15P31E109-100_real_gemini_pilot/</code>, <code>20261022_S15P31E109-135_real_confirm_end/</code></td></tr><tr><td>움직임 보정</td><td><code>20261020_S15P31E109-106_motion_assist/</code></td></tr><tr><td>논문 조사</td><td><a href="20261020_S2_방법론_조사.md">S2 방법론 조사</a></td></tr></tbody></table></div>
+<h2 id="sec11">10. 정정 이력</h2>
+<div class="tbl"><table><thead><tr><th>날짜</th><th>바꾼 곳</th><th>이유</th><th>수치·판단 영향</th></tr></thead><tbody><tr><td>없음</td><td></td><td></td><td></td></tr></tbody></table></div>
+</main>
+</body>
+</html>

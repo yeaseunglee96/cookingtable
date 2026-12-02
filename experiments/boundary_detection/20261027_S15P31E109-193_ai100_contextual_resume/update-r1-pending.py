@@ -1,0 +1,2 @@
+﻿import json,pathlib
+run=pathlib.Path('runs/r1_clip04'); p=run/'progress.json'; d=json.loads(p.read_text(encoding='utf-8')); d['pending_chunk']={'range_inclusive':[96,119],'dispatch_id':'2cfecfb6-8ea8-4ac5-af32-485b86a1cf04','console_pid':11168,'human_reviewed':False}; d['next_core_sample_index_after_chunk']=96; d['updated_at']='2026-10-27T15:50:35Z'; p.write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')

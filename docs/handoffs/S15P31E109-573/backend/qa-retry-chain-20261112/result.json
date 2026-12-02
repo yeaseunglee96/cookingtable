@@ -1,0 +1,70 @@
+{
+  "recorded_at": "2026-11-12T09:44:26.304779+09:00",
+  "base_commit": "3c17c7c2524d9977e225b8e77d31b33246ca4298",
+  "head_at_record": "1a8612107daa6008ccc61b354e07d4459d7bfbc6",
+  "state": "미커밋 작업 트리",
+  "sha256": {
+    "services/app-service/src/main/java/com/robotable/app/ReviewApi.java": "136a265255d3c1fd775be48e4c1f0027d92e170ab79af60eddf4e821a48a7334",
+    "services/app-service/src/main/resources/db/migration/V35__review_retry_chain.sql": "e0d82b0ea8d62c65e8bbda89272f9ce88bd5e3b2a7c39827986d42470451d149",
+    "services/app-service/src/test/java/com/robotable/app/ReviewChangeTest.java": "1f7b2bce6221bfee8a52247efab3befe7545792b96cd8305d3af24a179b090c0",
+    "services/app-service/src/test/java/com/robotable/app/ReviewEventIntegrityIntegrationTest.java": "054979c57502e99641256d9be20ba70d81121840ec6aa546175bb64f9e83f4d9",
+    "services/app-service/src/test/java/com/robotable/app/ReviewIntegrationTest.java": "75d3854f45e34868c5d208e3b671783abc813c5f2f74326b47f39ee17692cbf3",
+    "services/app-service/REVIEW_REVISION_API.md": "40a5aa409b3c2f08836d65d738225324371705fd833aae643f94b6291b785f11"
+  },
+  "results": {
+    "ReviewChangeTest": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "ReviewEventIntegrityIntegrationTest": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "ReviewIntegrationTest": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "ReviewMetricsIntegrationTest": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "ReviewCohortIntegrationTest": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "ReviewExportIntegrationTest": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "ReviewLeastPrivilegeIntegrationTest": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "commands": [
+    "$env:JAVA_HOME=\"C:\\Users\\SSAFY\\tools\\jdk-17.0.19+10\"",
+    "./mvnw.cmd -q \"-Dtest=ReviewChangeTest,ReviewIntegrationTest,ReviewEventIntegrityIntegrationTest\" test",
+    "./mvnw.cmd -q \"-Dtest=ReviewIntegrationTest\" test",
+    "./mvnw.cmd -q \"-Dtest=ReviewMetricsIntegrationTest,ReviewCohortIntegrationTest,ReviewExportIntegrationTest,ReviewLeastPrivilegeIntegrationTest\" test"
+  ],
+  "notes": [
+    "각 명령은 services/app-service에서 실행. 두 번째 명령은 재전송 검사를 추가한 최종 테스트 소스로 재실행.",
+    "첫 명령 이후 바뀐 소스는 ReviewIntegrationTest의 재전송 확인 한 줄이며 두 번째 명령으로 검증.",
+    "격리 Windows embedded PostgreSQL 16.13, Java 17.0.19. 운영 DB와 외부 모델 호출 없음.",
+    "V1~V34 기존 마이그레이션 변경 없음. V35 운영 적용 안 함."
+  ]
+}

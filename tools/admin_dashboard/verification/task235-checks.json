@@ -1,0 +1,53 @@
+{
+  "task": "S15P31E109-235",
+  "checked_at": "2026-10-26T23:18:24.422364+00:00",
+  "scope": "Chart readability only; no API, metric eligibility, case or service mutation",
+  "tests": {
+    "node": 79,
+    "python": 11,
+    "total": 90,
+    "failed": 0,
+    "new_chart_cases": 5,
+    "diff_check": "PASS",
+    "raw_log": "output/operations-dashboard/chart-235/node-tests.txt"
+  },
+  "actual_browser": {
+    "origin": "http://127.0.0.1:8875/#research",
+    "desktop_viewport": "1440x1000",
+    "mobile_viewport": "390x844 (document375px)",
+    "visible_values": {
+      "기준": "0.4182",
+      "모바일": "0.4286",
+      "HSV": "0.4048"
+    },
+    "scale": "0–1 · 경계 F1 (fraction)",
+    "chart_height_px": 147.2,
+    "missing": "Cost selector: 미측정 · 막대 없음, no zero bar",
+    "paired_selection": "Baseline table button aria-pressed true; corresponding chart bar selected and detail baseline",
+    "delta": "기준 대비 증감 미산출 preserved",
+    "screenshots": [
+      "output/operations-dashboard/chart-235/desktop-chart-1440.png",
+      "output/operations-dashboard/chart-235/mobile-chart-final.png"
+    ],
+    "temporary_viewport": "reset"
+  },
+  "blind_review": {
+    "raw_sha256": "2e4d1b54a8eaf18187a1ec4c3effc4b7e278ab856eab929affe2a2752f438ce3",
+    "report": "coordination/usability/blind-chart-235/observations.json",
+    "image_sha256": "428be81ccc93a61a4264e12ab34f661de84f39a93acaba471916d2df45b8271c",
+    "result": "Identified all three methods, displayed values, fraction and scale; no expected-answer briefing",
+    "limit": "Image-only fallback after tab ownership restriction; no independent DOM, interactions, mobile, or scientific-validity PASS"
+  },
+  "preserved": [
+    "Generic comparability gate",
+    "Dedicated saved-quality gate",
+    "Full-precision underlying values",
+    "Paired table and selected run",
+    "Historical versus local runtime separation"
+  ],
+  "limits": [
+    "Short labels may elide long methods; title/accessible label retain full method and run identity",
+    "Fixed scale text is visible; no tick/grid overlay",
+    "Displayed values round to four decimals; underlying and accessible detail retain original precision"
+  ]
+}

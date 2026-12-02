@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f4ee">
+  <title>쿠킹테이블 — 오늘의 요리가 남는 방법</title>
+  <link rel="stylesheet" href="story.css">
+  <link rel="stylesheet" href="live-stage.css">
+  <link rel="stylesheet" href="reader-stage.css">
+  <script src="story.js" defer></script>
+  <script src="live-stage.js" defer></script>
+</head>
+<body>
+<main id="deck" class="initializing" data-scene="0" aria-label="쿠킹테이블 발표 시안">
+  <header class="masthead"><a class="wordmark" href="#0" aria-label="쿠킹테이블 처음으로"><span class="brand-dot"></span>쿠킹테이블</a><span class="edition">앱 사용 흐름 예시</span><nav class="stage-shortcuts" aria-label="시연 바로가기"><button id="videoStageButton">영상만 보기</button><button id="liveStageButton"><span class="live-dot"></span> 라이브 시연</button></nav><button id="overviewButton" aria-label="장면 목록 열기">장면 목록 <span>↗</span></button></header>
+  <div class="copy" id="copy" aria-live="polite"><div class="eyebrow" id="eyebrow"></div><h1 id="headline"></h1><p id="description"></p><button id="sceneAction" class="primary"></button></div>
+
+  <!-- 같은 영상 DOM을 유지한 채 프레임과 위치만 바꾸어 과업의 연속성을 보여준다. -->
+  <section class="media-stage" aria-label="같은 요리 영상의 상태 변화">
+    <div class="media-window" id="mediaWindow">
+      <video id="cookingVideo" muted loop playsinline preload="auto" poster="assets/fc06_20.jpg" aria-label="실제 조리 장면, 기존 FC06 영상 20~30초 발췌"><source src="assets/fc06_20-30.mp4" type="video/mp4"></video>
+      <div class="media-shade"></div>
+      <div class="camera-overlay"><div class="recording"><span></span>촬영 화면</div><span class="camera-corner tl"></span><span class="camera-corner tr"></span><span class="camera-corner bl"></span><span class="camera-corner br"></span><p>손과 조리 도구가 함께 보이게</p><div class="shutter"><span></span></div></div>
+      <div class="upload-overlay"><span class="file-icon">↑</span><p>오늘의 요리.mp4</p><span>앱에서 영상 파일을 선택합니다</span></div>
+      <div class="shorts-overlay"><span class="shorts-top">나의 요리</span><div class="shorts-side"><span>♡<small>좋아요</small></span><span>↗<small>공유</small></span></div><div class="shorts-caption"><b>오늘의 요리 기록</b><span>요리 기록을 공유하는 화면</span></div></div>
+      <span class="media-tag" id="mediaTag">실제 조리 영상 · 기존 자료</span>
+    </div>
+    <div class="phone-top"><span>9:41</span><i></i><span>▮▮ ▰</span></div>
+    <div class="phone-bottom"></div>
+  </section>
+
+  <div class="intro-caption">오늘도 누군가의 부엌에서는<br>좋은 요리가 만들어지고 있습니다</div>
+  <div class="chapter-number" aria-hidden="true" id="chapterNumber">01</div>
+  <div class="continuity"><span class="tiny-line"></span>오늘의 요리.mp4 <span>하나의 기록이 이어집니다</span></div>
+
+  <section class="processing" aria-label="AI가 조리 단계를 정리하는 화면 예시">
+    <div class="processing-heading"><span>조리 단계를 정리하는 화면 예시</span></div>
+    <div class="filmstrip"><img src="assets/fc06_20.jpg" alt="팬을 불 위에 준비한 장면"><img src="assets/fc06_23.jpg" alt="팬에 마늘을 넣는 장면"><img src="assets/fc06_28.jpg" alt="팬의 마늘을 저으며 볶는 장면"><div class="scan-line"></div></div>
+    <div class="segments"><span>팬 준비하기</span><span>마늘 넣기</span><span>마늘 볶기</span></div>
+    <p>영상 속 장면과 조리 단계가 이어집니다.</p>
+  </section>
+  <section class="review" aria-label="조리 단계를 눌러 영상 장면 확인">
+    <div class="review-title">단계 확인 화면 예시</div>
+    <button class="step selected" data-step="0" aria-pressed="true"><span>01</span><div><b>팬 준비하기</b><small>영상 00:00 · 팬을 불 위에 올린 장면</small></div><span class="check">보기</span></button>
+    <button class="step" data-step="1" aria-pressed="false"><span>02</span><div><b>마늘 넣기</b><small>영상 00:03 · 팬에 마늘을 넣는 장면</small></div><span class="check">보기</span></button>
+    <button class="step" data-step="2" aria-pressed="false"><span>03</span><div><b>마늘 볶기</b><small>영상 00:08 · 마늘을 저으며 볶는 장면</small></div><span class="check">보기</span></button>
+    <button id="reviewContinue" class="primary">공유할 화면 보기</button>
+  </section>
+
+  <section class="publish-panel" aria-label="요리 기록을 공유할 화면"><span class="small-label">공유 화면 예시</span><h2>나의 요리 기록</h2><p id="publishStatus" role="status">영상과 제목이 다른 사람에게 이렇게 보입니다.</p><button id="publishButton" class="primary">공유 화면 확인하기</button></section>
+  <section class="reward" aria-label="참여 기록과 보상 내역의 화면 구상"><span>나의 요리 기록과 참여 보상</span><div class="points reward-word">나의 참여 내역</div><div class="reward-status"><span>기록한 요리</span><b>내 기록에서 확인</b></div><div class="reward-status"><span>참여 보상</span><b>보상 내역에서 확인</b></div><img src="assets/chef-joy.png" alt="요리 기록을 마친 사용자를 축하하는 셰프"></section>
+
+  <section class="accessibility" aria-label="앱 화면 비교"><figure><span>기존 홈의 촬영 영역</span><img src="assets/after_home_r.jpg" alt="현재 앱 홈 화면"><figcaption>촬영 시작하기</figcaption></figure><figure><span>촬영 버튼을 넓힌 시안</span><img src="assets/home_proposal_crop.png" alt="촬영하기를 크게 둔 개선 목업"><figcaption>요리 찍기 시작</figcaption></figure></section>
+
+  <section class="character-cast" aria-label="캐릭터 역할"><figure><img src="assets/chef-happy.png" alt="안내하는 셰프"><figcaption><span>촬영 전</span>촬영 방법을 알려줍니다</figcaption></figure><figure><img src="assets/chef-worried.png" alt="걱정하는 셰프"><figcaption><span>다시 촬영할 때</span>다시 시도하도록 안내합니다</figcaption></figure><figure><img src="assets/chef-joy.png" alt="축하하는 셰프"><figcaption><span>요리 기록을 마쳤을 때</span>완료를 축하합니다</figcaption></figure></section>
+  <button id="characterContinue" class="primary character-next">이용 흐름 마무리</button>
+  <div class="ending-flow"><span>요리 촬영</span><i>→</i><span>영상 선택</span><i>→</i><span>AI 단계 정리</span><i>→</i><span>나의 기록</span></div>
+  <div class="guide-character"><img src="assets/chef-happy.png" alt="촬영 안내 셰프"><span>평소처럼 요리해 주세요</span></div>
+
+  <section class="screening full-stage" id="screening" aria-label="영상 전용 장면" aria-hidden="true" inert>
+    <video id="screeningVideo" muted loop playsinline preload="metadata" poster="assets/fc06_20.jpg" aria-label="영상 전용 재생"><source src="assets/fc06_20-30.mp4" type="video/mp4"></video>
+    <div class="screening-tools transient-tools"><span id="screeningSource">요리 과정을 촬영한 영상</span><div><button id="screeningPlay">일시정지</button><button id="screeningSound" aria-pressed="false">소리 켜기</button><button id="screeningFileButton">다른 영상 선택</button><button id="screeningExit">발표 계속 →</button></div></div>
+    <input id="screeningFile" type="file" accept="video/*" hidden>
+  </section>
+
+  <section class="live-workspace full-stage" id="liveWorkspace" aria-label="실제 앱에서 영상 처리 과정을 보여주는 공간" aria-hidden="true" inert>
+    <div class="live-canvas" id="liveCanvas">
+      <video id="liveVideo" playsinline controls hidden aria-label="선택한 실제 영상 또는 앱 탭 화면"></video>
+      <iframe id="ninjaFrame" title="VDO.Ninja 원격 주방 수신 화면" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="no-referrer" hidden></iframe>
+      <div class="live-empty" id="liveEmpty"><span class="live-empty-kicker">실제 앱 처리 시연</span><h2>주방에서 찍은 영상을<br>앱으로 읽어 봅니다</h2><p>실시간 주방을 보거나 저장 영상을 준비한 뒤,<br>촬영을 마친 파일을 실제 앱에서 선택해 처리합니다.</p>
+        <div class="demo-route">
+          <section><span>1</span><h3>요리 영상 보기</h3><p>실시간 주방 또는 저장 영상을 봅니다.</p><div class="source-options"><button id="chooseNinja">실시간 주방 보기</button><button id="chooseFile">저장 영상 고르기</button></div></section>
+          <section><span>2</span><h3>앱에서 영상 처리</h3><p>촬영을 마친 파일을 앱에서 선택합니다.</p><a href="https://k15e109.p.ssafy.io/app/" target="_blank" rel="noopener noreferrer">앱을 열어 영상 선택 ↗</a></section>
+          <section><span>3</span><h3>처리 과정과 결과 보여주기</h3><p>실제 앱을 띄운 탭·창을 골라 공유합니다.</p><button id="chooseApp">앱 화면 공유하기</button></section>
+        </div>
+      </div>
+    </div>
+    <div class="live-topline transient-tools"><div><span class="live-dot"></span><b>라이브 시연</b><span id="liveSourceLabel">요리 영상을 준비하세요</span></div><div><button id="liveSettingsButton">발표자 설정</button><button id="liveExit">발표로 돌아가기 →</button></div></div>
+    <div class="live-bottomline transient-tools"><div class="live-state"><span id="liveState">준비</span><p id="liveStatus">저장 영상 또는 실시간 주방을 볼 수 있습니다</p></div><div class="live-actions"><button id="liveLocalButton">저장 영상 보기</button><a id="openPipelineApp" href="https://k15e109.p.ssafy.io/app/" target="_blank" rel="noopener noreferrer">앱을 열어 영상 선택 ↗</a><button id="liveShareButton">처리·결과 화면 공유</button><button id="liveDisconnect" hidden>연결 종료</button></div></div>
+    <input id="liveFile" type="file" accept="video/*" hidden>
+    <aside class="live-settings" id="liveSettings" hidden aria-label="발표자 시연 설정">
+      <div class="live-settings-heading"><h3>발표자 설정</h3><button id="closeLiveSettings" aria-label="발표자 설정 닫기">×</button></div>
+      <label for="ninjaUrl">VDO.Ninja 수신 링크</label><div class="ninja-connect"><input id="ninjaUrl" type="url" autocomplete="off" spellcheck="false" placeholder="https://vdo.ninja/?view=…"><button id="connectNinja">수신창 열기</button></div>
+      <p class="settings-note">주방에서는 VDO.Ninja의 송출 링크를 열고, 여기에 <b>view 수신 링크</b>를 넣습니다. 링크는 이 페이지 메모리에만 둡니다.</p>
+      <div class="settings-separator"></div><h4>촬영 파일을 실제 앱에서 처리하는 순서</h4><ol><li>주방의 실시간 화면 또는 저장 영상을 보여줍니다.</li><li><b>앱을 열어 영상 선택</b>에서 촬영 완료 파일을 선택하고 처리합니다.</li><li><b>앱 화면 공유</b>로 그 탭이나 창을 골라 처리·결과를 크게 보여줍니다.</li></ol>
+      <p class="settings-note">수신 영상이 자동으로 분석되는 것은 아닙니다. 앱의 로그인·모델·사용 한도와 실제 처리 상태를 그대로 사용합니다. 이 발표 페이지는 판독 요청을 자동 실행하지 않습니다.</p>
+      <div class="settings-quick"><button id="loadExistingClip">기존 조리 클립으로 화면 확인</button><a href="https://docs.vdo.ninja/guides/how-to-use-vdo.ninja-on-a-website" target="_blank" rel="noopener noreferrer">VDO.Ninja 공식 연결 안내 ↗</a></div>
+    </aside>
+    <div id="liveMessage" class="live-message" role="status" hidden></div>
+  </section>
+
+  <aside id="notes" class="notes" hidden><span>발표자 메모</span><p id="noteText"></p></aside>
+  <dialog id="overview"><div class="dialog-head"><h2>장면을 선택하세요</h2><button id="closeOverview" aria-label="장면 목록 닫기">닫기 ×</button></div><div id="sceneList"></div><a href="direction.html" target="_blank" rel="noopener">교과서 반영 · 레퍼런스 분석 · 제작 메모 ↗</a></dialog>
+  <footer class="controls"><div class="scene-position"><span id="sceneCount">01 / 12</span><div id="dots" aria-label="장면 이동"></div></div><div class="disclosure" id="disclosure">발표 연출 시안 · 실제 앱 처리와 연결하지 않음</div><div class="control-buttons"><button id="motionButton" aria-pressed="false" title="영상 및 모션 정지">영상 정지</button><button id="notesButton" aria-pressed="false" title="발표자 메모 (N)">메모</button><button id="autoButton" aria-pressed="false" title="자동 재생 (A)">자동 재생</button><button id="prevButton" aria-label="이전 장면">←</button><button id="nextButton" aria-label="다음 장면">→</button><button id="fullscreenButton" aria-label="전체 화면 (F)">⛶</button></div></footer>
+  <div class="progress"><i id="progress"></i></div>
+</main>
+</body>
+</html>

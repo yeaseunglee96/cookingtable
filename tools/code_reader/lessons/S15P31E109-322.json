@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-322",
+  "title": "소리 없이 촬영과 흔들림 경고",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-322",
+  "snapshot": {
+    "head": "f230913eec7a6b1f5927a7b8e470b502a544f7ab",
+    "dirty": true,
+    "digest": "f799c65a95697c481dcab023e1fb2a8e296dcc20ee373d475cdd788b3b8a61ee",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "mute": {
+      "path": "apps/cooking_app/src/app/capture.tsx",
+      "sha256": "3639db2c8e4da101dba97e0b52a04ee1abdb6d69a486a55f8c114a4776dbf9de",
+      "start_line": 125,
+      "end_line": 125
+    },
+    "shake": {
+      "path": "apps/cooking_app/src/app/capture.tsx",
+      "sha256": "3639db2c8e4da101dba97e0b52a04ee1abdb6d69a486a55f8c114a4776dbf9de",
+      "start_line": 46,
+      "end_line": 46
+    }
+  },
+  "steps": [
+    {
+      "id": "mute",
+      "title": "소리 없이 촬영",
+      "source_ids": [
+        "mute"
+      ],
+      "explanation": "카메라 권한만 확인하고, CameraView에 mute를 줘 소리 없는 영상만 찍습니다. app.json에서 RECORD_AUDIO를 막고(blockedPermissions) expo-camera의 마이크 설정을 껐습니다. 요리 모드의 따라 찍기도 같은 방식으로 바꿨습니다.",
+      "input": "카메라 권한",
+      "output": "권한 안내 화면 또는 카메라",
+      "reason": "와이어프레임 02b '소리는 녹음하지 않아요' — 목소리·대화가 영상에 남지 않게",
+      "question": "갤러리에서 고른 영상은요?",
+      "answer": "원래 소리가 있을 수 있어 설정의 '목소리 자동 가림 예정' 안내는 그대로 둡니다.",
+      "next": [
+        "shake"
+      ]
+    },
+    {
+      "id": "shake",
+      "title": "흔들림 경고",
+      "source_ids": [
+        "shake"
+      ],
+      "explanation": "녹화 중 가속도계를 0.2초마다 읽어 세 축 변화 합이 0.6g를 넘으면 당황한 캐릭터와 '앗, 휴대폰이 흔들렸어요'를 4초 보여 줍니다. 녹화가 끝나면 센서를 끕니다.",
+      "input": "가속도(expo-sensors)",
+      "output": "경고 배너",
+      "reason": "흔들린 영상은 단계 나누기가 틀리기 쉬워서(와이어프레임 02)",
+      "question": "기준 0.6은 어떻게 정했나요?",
+      "answer": "살짝 닿는 정도는 넘기고 들어 올리거나 부딪칠 때만 뜨도록 잡은 초기값이며 실기기 흔들기 확인은 아직입니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-322",
+    "walkthrough_id": "S15P31E109-322",
+    "snapshot_digest": "f799c65a95697c481dcab023e1fb2a8e296dcc20ee373d475cdd788b3b8a61ee"
+  },
+  "limitations": [
+    "흔들림 경고는 실제로 흔들어 보는 확인 미실행",
+    "개인정보처리방침의 마이크 항목 수정 필요(진미리 님)",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

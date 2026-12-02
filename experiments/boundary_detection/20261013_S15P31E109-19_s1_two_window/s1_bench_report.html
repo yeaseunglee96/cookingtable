@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>S1 검출 방식 벤치마크</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 팀 발표 장표(로보터블 기업연계)의 토큰을 이어받은 세로 스크롤형 16:9 슬라이드 묶음 */
+:root{
+  --ink:#191f28; --muted:#626d7b; --blue:#2677ee; --mint:#00836d; --coral:#c05255; --amber:#d9961a;
+  --soft:#f5f6f8; --line:#dfe3e8; --bg:#e9ecf0; --card:#ffffff;
+  --sans:Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ink:#e8ebf0; --muted:#9aa4b2; --blue:#6aa6ff; --mint:#3fc3a6; --coral:#ef8a8c; --amber:#f0b44a;
+  --soft:#1f242c; --line:#333a45; --bg:#12151a; --card:#181c22; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ink:#e8ebf0; --muted:#9aa4b2; --blue:#6aa6ff; --mint:#3fc3a6; --coral:#ef8a8c; --amber:#f0b44a;
+  --soft:#1f242c; --line:#333a45; --bg:#12151a; --card:#181c22; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;margin:0}
+main{display:flex;flex-direction:column;gap:28px;padding-block:28px;padding-inline:16px;max-width:1180px;margin:0 auto}
+.slide{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(22px,4vw,56px);min-width:0;display:flex;flex-direction:column;gap:22px}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+h1,h2{margin:0;text-wrap:balance;letter-spacing:-.02em;line-height:1.25}
+h1{font-size:clamp(30px,4.4vw,52px);font-weight:800}
+h2{font-size:clamp(23px,3vw,34px);font-weight:800}
+h3{margin:0;font-size:18px}
+p{margin:0;max-width:68ch}
+.lead{font-size:clamp(17px,1.8vw,21px);color:var(--muted)}
+.hl{color:var(--blue)} .bad{color:var(--coral)} .ok{color:var(--mint)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.kpi{border-top:2px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.kpi b{font-size:clamp(28px,3.6vw,42px);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi span{color:var(--muted);font-size:14px}
+.kpi.prop{border-top-color:var(--blue)} .kpi.prop b{color:var(--blue)}
+.kpi.team{border-top-color:var(--coral)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+.cols>*{min-width:0}
+.note{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;max-width:none}
+.chartbox{overflow-x:auto}
+svg.chart{width:100%;min-width:560px;height:auto;display:block;font-family:var(--sans)}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .tick{fill:var(--muted);font-size:12px}
+svg .axis{fill:var(--muted);font-size:13px}
+svg .lab{font-size:13px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px}
+.tablebox{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;min-width:820px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+thead th{color:var(--muted);font-weight:500;font-size:12.5px;vertical-align:bottom;white-space:normal}
+tbody th{text-align:left;font-weight:500}
+tr.prop th,tr.prop td{color:var(--blue);font-weight:700}
+tr.team th{color:var(--coral)}
+.paper{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 0;border-bottom:1px solid var(--line)}
+.paper:last-child{border-bottom:0}
+.paper a{color:var(--blue);font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.paper a:hover,.paper a:focus-visible{text-decoration:underline}
+.paper small{color:var(--muted);font-family:var(--mono);font-size:12px}
+.formula{font-family:var(--mono);background:var(--soft);padding:16px 18px;border-radius:4px;font-size:14px;overflow-x:auto;white-space:pre}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;counter-reset:s}
+.step{border-left:2px solid var(--blue);padding:4px 0 4px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.step h3::before{counter-increment:s;content:"S1-" counter(s) "  ";font-family:var(--mono);color:var(--blue);font-size:13px}
+.step p{font-size:15px;color:var(--muted)}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:72ch}
+figure{margin:0;display:flex;flex-direction:column;gap:8px}
+figure img{border-radius:4px;max-width:100%;height:auto}
+figcaption{font-size:13px;color:var(--muted)}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+table{min-width:640px}
+@page{size:A4 landscape;margin:9mm 11mm}
+code{overflow-wrap:anywhere}
+@media print{body{background:#fff;font-size:12.5px}main{max-width:none;padding:0;gap:0}.slide{break-before:page;border:0;padding:0;gap:12px}.slide:first-child{break-before:auto}h1{font-size:30px}h2{font-size:21px}.lead{font-size:15px}.kpi b{font-size:26px}svg.chart{width:auto;max-width:100%;min-width:0;max-height:112mm;margin:0 auto}table{font-size:11px;min-width:0}th,td{padding:4px 7px}.note{font-size:10.5px}}
+</style>
+<main>
+
+<section class="slide">
+  <div class="eyebrow">S1 전이 후보 검출 · 벤치마크 · 2026-10-14</div>
+  <h1>S1 기본값으로 <span class="hl">PELT 변화점 탐지</span>를 권합니다</h1>
+  <p class="lead">방법론 1~3, 팀원 제안 1·2, 논문 기법(GEBD 앞뒤 비교, PELT)을 같은 후보 수·같은 0.5초 격자로 비교했습니다. 경계 밀도가 다른 세 데이터 모두에서 PELT가 1위이거나 상위권이었고, 방법론 1~3은 균등 간격과 큰 차이가 없거나 더 낮았습니다.</p>
+  <div class="tablebox"><table style="min-width:620px">
+    <thead><tr><th style="text-align:left">데이터 (경계 간격)</th><th>지표</th><th>1위</th><th>PELT · Lab</th><th>방법론 1</th><th>균등 간격</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">볶음밥 LFS 시험 5편 (넓음)</th><td>재현율 ±2초 · 분당 3개</td><td>Lab 앞뒤 5초 0.346</td><td class="hl">0.323</td><td>0.235</td><td>0.202</td></tr>
+      <tr><th scope="row">스테이크 정밀 기준 (3.8초)</th><td>F1 ±2초 · 후보 36개</td><td>PELT · DINOv2 0.92</td><td class="hl">0.87</td><td>0.57</td><td>0.64</td></tr>
+      <tr><th scope="row">편집 숏폼 5편 (2.1초)</th><td>F1 ±1초 · 후보 = 경계 수</td><td>PELT · CLIP 0.80</td><td class="hl">0.76</td><td>0.35</td><td>0.74</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>무엇</b>: 프레임 특징의 분포가 바뀌는 지점을 RBF 커널 PELT로 찾습니다. 후보 수만 주면 되고 창 길이·NMS 폭을 정하지 않습니다. 특징은 저비용이면 Lab 색(OpenCV, 6개 숫자), 정확도 우선이면 CLIP·DINOv2(사전학습 모델 추론만, 학습 없음)입니다.</li>
+    <li><b>왜</b>: 볶는 동작은 색·장면 분포를 거의 바꾸지 않고 재료 투입·덜어내기·익음은 바꿉니다. Lab 신호는 볶기 구간을 백분위 55, 경계를 67로 갈랐고, 흑백 차분은 67와 69로 구분하지 못했습니다.</li>
+    <li><b>고정 창의 한계</b>: Lab 앞뒤 5초 비교는 경계가 넓은 볶음밥에서 최고지만, 경계가 촘촘한 스테이크·숏폼에서는 창이 넓어 무너집니다. 방법론 1의 6초 간격 규칙도 같은 이유로 촘촘한 영상에서 크게 손해를 봅니다.</li>
+  </ul>
+  <p class="note">기준 경계는 모두 사람 정답이 아닙니다: ① 팀 1fps Luna 보정 라벨 ② 팀원 MR의 스테이크 행동표 ③ 같은 방법으로 만든 숏폼 5편 행동표(어시스턴트 검토 초안). 특징 종류 일부는 결과를 본 뒤 골랐습니다. 회사 정답 라벨이 오면 같은 스크립트로 재평가합니다.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">벤치 설계</div>
+  <h2>회사 명세서의 비교 측정 조건을 그대로 따랐습니다</h2>
+  <div class="cols">
+    <ul>
+      <li><b>교체 가능한 모듈</b>: 검출 = 점수 함수(특징 → 시점별 점수) + 선택 규칙(점수, K → 후보). <code>s1bench.py</code>의 <code>methods()</code>에 한 줄로 추가합니다.</li>
+      <li><b>같은 조건</b>: 모든 방식에 같은 후보 수 K(분당 1·2·3·4·6개), 같은 2fps 격자, 같은 S2 규칙(10초 균등 + 후보 ±2초 0.5초 간격).</li>
+      <li><b>지표</b>: 재현율(±2·±5초 일대일 매칭), 정밀도, 경계 평균 오차, 판독 프레임 수, 경계 포착률, 유형별 재현율(투입 · 덜어내기·세척 · 외관 변화).</li>
+    </ul>
+    <ul>
+      <li><b>평가 분리</b>: 개발 5편(v1YP, Mpes, 4FBV, OsF1, U84g)에서 계열별 설정을 고르고 시험 5편(U13K, f1n3, db3X, xokD, 8jWU)에서 보고합니다.</li>
+      <li><b>신호를 따로 잰 뒤 결합</b>: 팀원 제안 1의 특징(Lab, 엔트로피, LBP, 에지, 고주파)과 HSV·CLIP을 하나씩 측정한 뒤 결합했습니다.</li>
+      <li><b>데이터</b>: 팀 LFS 영상 10편(12.2시간) 전체, 정밀 기준은 스테이크 1편 36개 경계.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">결과 1 · 시험 5편 · 분당 후보 3개</div>
+  <h2>단일 특징 중 Lab 색이 가장 좋았고, 아무렇게나 합치면 오히려 떨어졌습니다</h2>
+  <div class="tablebox"><table>
+    <thead><tr><th style="text-align:left">방식 (개발에서 고른 설정)</th><th>재현율 ±2초</th><th>재현율 ±5초</th><th>정밀도 ±2초</th><th>평균 오차</th><th>투입</th><th>덜어내기·세척</th><th>외관 변화</th><th>방법론1 대비 우세(10편)</th></tr></thead>
+    <tbody><tr class=""><th scope="row">균등 간격</th><td>0.202</td><td>0.357</td><td>0.359</td><td>1.95초</td><td>0.212</td><td>0.199</td><td>0.190</td><td>3/10</td></tr>
+<tr class="team"><th scope="row">방법론 1 · 흑백 차분 상위 K</th><td>0.235</td><td>0.371</td><td>0.427</td><td>1.70초</td><td>0.160</td><td>0.338</td><td>0.159</td><td>–</td></tr>
+<tr class="team"><th scope="row">방법론 2 · 임베딩 군집</th><td>0.167</td><td>0.281</td><td>0.367</td><td>1.85초</td><td>0.160</td><td>0.183</td><td>0.147</td><td>2/10</td></tr>
+<tr class="team"><th scope="row">방법론 3 · 1+2 반반 결합</th><td>0.192</td><td>0.308</td><td>0.402</td><td>1.74초</td><td>0.123</td><td>0.283</td><td>0.139</td><td>0/10</td></tr>
+<tr class="prop"><th scope="row">Lab 색 앞뒤 비교</th><td>0.346</td><td>0.475</td><td>0.532</td><td>1.48초</td><td>0.316</td><td>0.408</td><td>0.317</td><td>10/10</td></tr>
+<tr class=""><th scope="row">PELT · CLIP</th><td>0.307</td><td>0.479</td><td>0.460</td><td>1.70초</td><td>0.311</td><td>0.309</td><td>0.302</td><td>9/10</td></tr>
+<tr class=""><th scope="row">CLIP 앞뒤 비교</th><td>0.298</td><td>0.482</td><td>0.435</td><td>1.76초</td><td>0.306</td><td>0.294</td><td>0.341</td><td>10/10</td></tr>
+<tr class=""><th scope="row">HSV 앞뒤 비교</th><td>0.295</td><td>0.433</td><td>0.465</td><td>1.58초</td><td>0.218</td><td>0.402</td><td>0.310</td><td>10/10</td></tr>
+<tr class=""><th scope="row">CLIP 앞뒤 3초 · NMS ±1초</th><td>0.269</td><td>0.394</td><td>0.444</td><td>1.54초</td><td>0.224</td><td>0.320</td><td>0.290</td><td>9/10</td></tr>
+<tr class=""><th scope="row">팀원 제안 2 · 진입×지속 변화</th><td>0.262</td><td>0.402</td><td>0.436</td><td>1.67초</td><td>0.173</td><td>0.389</td><td>0.167</td><td>9/10</td></tr>
+<tr class=""><th scope="row">밝기 엔트로피 앞뒤 비교</th><td>0.246</td><td>0.437</td><td>0.381</td><td>1.93초</td><td>0.217</td><td>0.285</td><td>0.262</td><td>7/10</td></tr>
+<tr class=""><th scope="row">제안 1+2 결합</th><td>0.243</td><td>0.381</td><td>0.424</td><td>1.71초</td><td>0.182</td><td>0.331</td><td>0.187</td><td>7/10</td></tr>
+<tr class=""><th scope="row">고주파 변화 앞뒤 비교</th><td>0.235</td><td>0.402</td><td>0.370</td><td>1.79초</td><td>0.222</td><td>0.256</td><td>0.246</td><td>8/10</td></tr>
+<tr class=""><th scope="row">PELT · 저비용 결합 특징</th><td>0.236</td><td>0.371</td><td>0.402</td><td>1.77초</td><td>0.254</td><td>0.208</td><td>0.282</td><td>8/10</td></tr>
+<tr class=""><th scope="row">저비용 결합+CLIP</th><td>0.226</td><td>0.370</td><td>0.402</td><td>1.74초</td><td>0.180</td><td>0.291</td><td>0.194</td><td>8/10</td></tr>
+<tr class=""><th scope="row">Lab+LBP+에지+HSV 순위 결합</th><td>0.219</td><td>0.346</td><td>0.403</td><td>1.74초</td><td>0.171</td><td>0.283</td><td>0.179</td><td>4/10</td></tr>
+<tr class=""><th scope="row">LBP 질감 앞뒤 비교</th><td>0.182</td><td>0.314</td><td>0.346</td><td>1.84초</td><td>0.163</td><td>0.208</td><td>0.159</td><td>2/10</td></tr>
+<tr class=""><th scope="row">에지 밀도 앞뒤 비교</th><td>0.156</td><td>0.295</td><td>0.337</td><td>1.98초</td><td>0.129</td><td>0.194</td><td>0.123</td><td>1/10</td></tr></tbody>
+  </table></div>
+  <p class="note">유형별은 ±2초 재현율. 평균 오차는 ±5초 안에서 매칭된 경계의 절대 오차. Lab+LBP+에지+HSV 순위 결합(0.219)은 Lab 단독(0.346)보다 낮습니다. 약한 신호(LBP·에지)가 섞이면 희석됩니다. 명세서가 "처음부터 합치지 말고 각각 측정하라"고 한 이유가 숫자로 드러난 부분입니다.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">결과 2 · 예산과 비용</div>
+  <h2>분당 4개 이하에서는 Lab이 가장 높고, 같은 포착률을 더 적은 프레임으로 냅니다</h2>
+  <div class="cols">
+    <div class="chartbox"><svg viewBox="0 0 760 360" role="img" class="chart">
+<line x1="64" x2="560" y1="310.0" y2="310.0" class="grid"/><text x="54" y="315.0" class="tick" text-anchor="end">0.0</text>
+<line x1="64" x2="560" y1="261.0" y2="261.0" class="grid"/><text x="54" y="266.0" class="tick" text-anchor="end">0.1</text>
+<line x1="64" x2="560" y1="212.0" y2="212.0" class="grid"/><text x="54" y="217.0" class="tick" text-anchor="end">0.2</text>
+<line x1="64" x2="560" y1="163.0" y2="163.0" class="grid"/><text x="54" y="168.0" class="tick" text-anchor="end">0.3</text>
+<line x1="64" x2="560" y1="114.0" y2="114.0" class="grid"/><text x="54" y="119.0" class="tick" text-anchor="end">0.4</text>
+<line x1="64" x2="560" y1="65.0" y2="65.0" class="grid"/><text x="54" y="70.0" class="tick" text-anchor="end">0.5</text>
+<line x1="64" x2="560" y1="16.0" y2="16.0" class="grid"/><text x="54" y="21.0" class="tick" text-anchor="end">0.6</text>
+<text x="64.0" y="332" class="tick" text-anchor="middle">1</text>
+<text x="163.2" y="332" class="tick" text-anchor="middle">2</text>
+<text x="262.4" y="332" class="tick" text-anchor="middle">3</text>
+<text x="361.6" y="332" class="tick" text-anchor="middle">4</text>
+<text x="560.0" y="332" class="tick" text-anchor="middle">6</text>
+<text x="312.0" y="354" class="axis" text-anchor="middle">분당 후보 수</text>
+<text x="16" y="163.0" class="axis" text-anchor="middle" transform="rotate(-90 16 163.0)">재현율 (±2초)</text>
+<polyline points="64.0,273.4 163.2,249.4 262.4,210.9 361.6,181.5 560.0,115.9" fill="none" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="5 4"/>
+<circle cx="64.0" cy="273.4" r="3" fill="var(--muted)"/>
+<circle cx="163.2" cy="249.4" r="3" fill="var(--muted)"/>
+<circle cx="262.4" cy="210.9" r="3" fill="var(--muted)"/>
+<circle cx="361.6" cy="181.5" r="3" fill="var(--muted)"/>
+<circle cx="560.0" cy="115.9" r="3" fill="var(--muted)"/>
+<polyline points="64.0,257.1 163.2,224.5 262.4,195.1 361.6,165.7 560.0,84.7" fill="none" stroke="var(--coral)" stroke-width="1.8"/>
+<circle cx="64.0" cy="257.1" r="3" fill="var(--coral)"/>
+<circle cx="163.2" cy="224.5" r="3" fill="var(--coral)"/>
+<circle cx="262.4" cy="195.1" r="3" fill="var(--coral)"/>
+<circle cx="361.6" cy="165.7" r="3" fill="var(--coral)"/>
+<circle cx="560.0" cy="84.7" r="3" fill="var(--coral)"/>
+<polyline points="64.0,284.7 163.2,262.0 262.4,228.1 361.6,184.2 560.0,98.3" fill="none" stroke="var(--coral)" stroke-width="1.8"/>
+<circle cx="64.0" cy="284.7" r="3" fill="var(--coral)"/>
+<circle cx="163.2" cy="262.0" r="3" fill="var(--coral)"/>
+<circle cx="262.4" cy="228.1" r="3" fill="var(--coral)"/>
+<circle cx="361.6" cy="184.2" r="3" fill="var(--coral)"/>
+<circle cx="560.0" cy="98.3" r="3" fill="var(--coral)"/>
+<polyline points="64.0,271.5 163.2,239.4 262.4,215.9 361.6,192.8 560.0,148.9" fill="none" stroke="var(--coral)" stroke-width="1.8"/>
+<circle cx="64.0" cy="271.5" r="3" fill="var(--coral)"/>
+<circle cx="163.2" cy="239.4" r="3" fill="var(--coral)"/>
+<circle cx="262.4" cy="215.9" r="3" fill="var(--coral)"/>
+<circle cx="361.6" cy="192.8" r="3" fill="var(--coral)"/>
+<circle cx="560.0" cy="148.9" r="3" fill="var(--coral)"/>
+<polyline points="64.0,245.8 163.2,197.8 262.4,165.7 361.6,135.8 560.0,80.2" fill="none" stroke="var(--mint)" stroke-width="1.8"/>
+<circle cx="64.0" cy="245.8" r="3" fill="var(--mint)"/>
+<circle cx="163.2" cy="197.8" r="3" fill="var(--mint)"/>
+<circle cx="262.4" cy="165.7" r="3" fill="var(--mint)"/>
+<circle cx="361.6" cy="135.8" r="3" fill="var(--mint)"/>
+<circle cx="560.0" cy="80.2" r="3" fill="var(--mint)"/>
+<polyline points="64.0,261.1 163.2,215.0 262.4,159.8 361.6,121.8 560.0,42.2" fill="none" stroke="var(--mint)" stroke-width="1.8"/>
+<circle cx="64.0" cy="261.1" r="3" fill="var(--mint)"/>
+<circle cx="163.2" cy="215.0" r="3" fill="var(--mint)"/>
+<circle cx="262.4" cy="159.8" r="3" fill="var(--mint)"/>
+<circle cx="361.6" cy="121.8" r="3" fill="var(--mint)"/>
+<circle cx="560.0" cy="42.2" r="3" fill="var(--mint)"/>
+<polyline points="64.0,239.9 163.2,183.3 262.4,140.3 361.6,108.2 560.0,53.5" fill="none" stroke="var(--blue)" stroke-width="3.2"/>
+<circle cx="64.0" cy="239.9" r="3" fill="var(--blue)"/>
+<circle cx="163.2" cy="183.3" r="3" fill="var(--blue)"/>
+<circle cx="262.4" cy="140.3" r="3" fill="var(--blue)"/>
+<circle cx="361.6" cy="108.2" r="3" fill="var(--blue)"/>
+<circle cx="560.0" cy="53.5" r="3" fill="var(--blue)"/>
+<text x="570" y="46.2" class="lab" fill="var(--mint)">PELT · CLIP</text>
+<text x="570" y="61.2" class="lab" fill="var(--blue)">Lab 색 앞뒤 비교</text>
+<text x="570" y="84.2" class="lab" fill="var(--mint)">HSV 앞뒤 비교</text>
+<text x="570" y="99.2" class="lab" fill="var(--coral)">방법론 1 · 흑백 차분 상위 K</text>
+<text x="570" y="114.2" class="lab" fill="var(--coral)">방법론 2 · 임베딩 군집</text>
+<text x="570" y="129.2" class="lab" fill="var(--muted)">균등 간격</text>
+<text x="570" y="152.9" class="lab" fill="var(--coral)">방법론 3 · 1+2 반반 결합</text>
+</svg></div>
+    <div class="chartbox"><svg viewBox="0 0 760 360" role="img" class="chart">
+<line x1="64" x2="560" y1="310.0" y2="310.0" class="grid"/><text x="54" y="315.0" class="tick" text-anchor="end">0.0</text>
+<line x1="64" x2="560" y1="261.0" y2="261.0" class="grid"/><text x="54" y="266.0" class="tick" text-anchor="end">0.1</text>
+<line x1="64" x2="560" y1="212.0" y2="212.0" class="grid"/><text x="54" y="217.0" class="tick" text-anchor="end">0.2</text>
+<line x1="64" x2="560" y1="163.0" y2="163.0" class="grid"/><text x="54" y="168.0" class="tick" text-anchor="end">0.3</text>
+<line x1="64" x2="560" y1="114.0" y2="114.0" class="grid"/><text x="54" y="119.0" class="tick" text-anchor="end">0.4</text>
+<line x1="64" x2="560" y1="65.0" y2="65.0" class="grid"/><text x="54" y="70.0" class="tick" text-anchor="end">0.5</text>
+<line x1="64" x2="560" y1="16.0" y2="16.0" class="grid"/><text x="54" y="21.0" class="tick" text-anchor="end">0.6</text>
+<text x="66.5" y="332" class="tick" text-anchor="middle">5k</text>
+<text x="235.7" y="332" class="tick" text-anchor="middle">10k</text>
+<text x="404.9" y="332" class="tick" text-anchor="middle">15k</text>
+<text x="574.1" y="332" class="tick" text-anchor="middle">20k</text>
+<text x="312.0" y="354" class="axis" text-anchor="middle">S2 판독 프레임 수 (천 장, 시험 5편)</text>
+<text x="16" y="163.0" class="axis" text-anchor="middle" transform="rotate(-90 16 163.0)">경계 포착률 (관측 폭 ≤1초)</text>
+<polyline points="71.7,278.3 168.8,253.9 265.9,219.1 362.6,191.5 560.0,134.5" fill="none" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="5 4"/>
+<circle cx="71.7" cy="278.3" r="3" fill="var(--muted)"/>
+<circle cx="168.8" cy="253.9" r="3" fill="var(--muted)"/>
+<circle cx="265.9" cy="219.1" r="3" fill="var(--muted)"/>
+<circle cx="362.6" cy="191.5" r="3" fill="var(--muted)"/>
+<circle cx="560.0" cy="134.5" r="3" fill="var(--muted)"/>
+<polyline points="71.1,258.9 167.2,229.5 264.0,202.8 360.5,173.8 555.1,95.5" fill="none" stroke="var(--coral)" stroke-width="1.8"/>
+<circle cx="71.1" cy="258.9" r="3" fill="var(--coral)"/>
+<circle cx="167.2" cy="229.5" r="3" fill="var(--coral)"/>
+<circle cx="264.0" cy="202.8" r="3" fill="var(--coral)"/>
+<circle cx="360.5" cy="173.8" r="3" fill="var(--coral)"/>
+<circle cx="555.1" cy="95.5" r="3" fill="var(--coral)"/>
+<polyline points="71.8,286.5 168.1,266.1 265.1,235.8 361.8,193.3 556.4,114.1" fill="none" stroke="var(--coral)" stroke-width="1.8"/>
+<circle cx="71.8" cy="286.5" r="3" fill="var(--coral)"/>
+<circle cx="168.1" cy="266.1" r="3" fill="var(--coral)"/>
+<circle cx="265.1" cy="235.8" r="3" fill="var(--coral)"/>
+<circle cx="361.8" cy="193.3" r="3" fill="var(--coral)"/>
+<circle cx="556.4" cy="114.1" r="3" fill="var(--coral)"/>
+<polyline points="64.0,272.4 150.6,241.2 228.5,220.0 302.1,199.6 437.2,158.0" fill="none" stroke="var(--coral)" stroke-width="1.8"/>
+<circle cx="64.0" cy="272.4" r="3" fill="var(--coral)"/>
+<circle cx="150.6" cy="241.2" r="3" fill="var(--coral)"/>
+<circle cx="228.5" cy="220.0" r="3" fill="var(--coral)"/>
+<circle cx="302.1" cy="199.6" r="3" fill="var(--coral)"/>
+<circle cx="437.2" cy="158.0" r="3" fill="var(--coral)"/>
+<polyline points="71.4,250.7 167.9,206.4 264.5,176.5 361.6,148.9 555.4,98.3" fill="none" stroke="var(--mint)" stroke-width="1.8"/>
+<circle cx="71.4" cy="250.7" r="3" fill="var(--mint)"/>
+<circle cx="167.9" cy="206.4" r="3" fill="var(--mint)"/>
+<circle cx="264.5" cy="176.5" r="3" fill="var(--mint)"/>
+<circle cx="361.6" cy="148.9" r="3" fill="var(--mint)"/>
+<circle cx="555.4" cy="98.3" r="3" fill="var(--mint)"/>
+<polyline points="72.3,259.3 169.8,213.6 266.3,157.5 360.4,115.9 531.5,35.8" fill="none" stroke="var(--mint)" stroke-width="1.8"/>
+<circle cx="72.3" cy="259.3" r="3" fill="var(--mint)"/>
+<circle cx="169.8" cy="213.6" r="3" fill="var(--mint)"/>
+<circle cx="266.3" cy="157.5" r="3" fill="var(--mint)"/>
+<circle cx="360.4" cy="115.9" r="3" fill="var(--mint)"/>
+<circle cx="531.5" cy="35.8" r="3" fill="var(--mint)"/>
+<polyline points="71.4,243.9 167.8,191.0 265.0,153.0 362.0,123.1 555.3,71.1" fill="none" stroke="var(--blue)" stroke-width="3.2"/>
+<circle cx="71.4" cy="243.9" r="3" fill="var(--blue)"/>
+<circle cx="167.8" cy="191.0" r="3" fill="var(--blue)"/>
+<circle cx="265.0" cy="153.0" r="3" fill="var(--blue)"/>
+<circle cx="362.0" cy="123.1" r="3" fill="var(--blue)"/>
+<circle cx="555.3" cy="71.1" r="3" fill="var(--blue)"/>
+<text x="570" y="39.8" class="lab" fill="var(--mint)">PELT · CLIP</text>
+<text x="570" y="75.1" class="lab" fill="var(--blue)">Lab 색 앞뒤 비교</text>
+<text x="570" y="99.5" class="lab" fill="var(--coral)">방법론 1 · 흑백 차분 상위 K</text>
+<text x="570" y="114.5" class="lab" fill="var(--mint)">HSV 앞뒤 비교</text>
+<text x="570" y="129.5" class="lab" fill="var(--coral)">방법론 2 · 임베딩 군집</text>
+<text x="570" y="144.5" class="lab" fill="var(--muted)">균등 간격</text>
+<text x="570" y="162.0" class="lab" fill="var(--coral)">방법론 3 · 1+2 반반 결합</text>
+</svg></div>
+  </div>
+  <p class="note">시험 5편 합산. 방법론 1이 분당 3개(10.8천 장)로 얻는 경계 포착률 0.219을 Lab은 분당 2개(8.0천 장)로 0.243까지 얻습니다. 분당 6개에서는 PELT·CLIP이 앞섭니다(재현율 0.547 vs 0.524). 명세서 추가 기능의 비용-정확도 곡선입니다.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">결과 3 · 팀원 MR 스테이크 정밀 기준 (U84grB8u_-k, 경계 36개)</div>
+  <h2>경계가 촘촘한 영상에서는 창 크기를 정하지 않는 PELT가 강합니다</h2>
+  <div class="tablebox"><table>
+    <thead><tr><th style="text-align:left">방식</th><th>F1 ±1초 (후보 15개)</th><th>F1 ±1초 (후보 36개)</th><th>재현율</th><th>정밀도</th><th>투입</th><th>뚜껑·뒤집기</th></tr></thead>
+    <tbody><tr class=""><th scope="row">균등 간격</th><td>0.20</td><td>0.44</td><td>0.44</td><td>0.44</td><td>0.58</td><td>0.38</td></tr>
+<tr class="team"><th scope="row">방법론 1 · 흑백 차분 상위 K</th><td>0.51</td><td>0.49</td><td>0.36</td><td>0.76</td><td>0.25</td><td>0.38</td></tr>
+<tr class="team"><th scope="row">방법론 2 · 임베딩 군집</th><td>0.40</td><td>0.40</td><td>0.25</td><td>1.00</td><td>0.33</td><td>0.30</td></tr>
+<tr class="team"><th scope="row">방법론 3 · 1+2 반반 결합</th><td>0.49</td><td>0.61</td><td>0.50</td><td>0.78</td><td>0.50</td><td>0.53</td></tr>
+<tr class=""><th scope="row">Lab 색 앞뒤 비교</th><td>0.36</td><td>0.36</td><td>0.25</td><td>0.64</td><td>0.33</td><td>0.23</td></tr>
+<tr class=""><th scope="row">HSV 앞뒤 비교</th><td>0.53</td><td>0.53</td><td>0.36</td><td>1.00</td><td>0.25</td><td>0.53</td></tr>
+<tr class=""><th scope="row">팀원 제안 2 · 진입×지속 변화</th><td>0.47</td><td>0.47</td><td>0.33</td><td>0.80</td><td>0.33</td><td>0.46</td></tr>
+<tr class="prop"><th scope="row">PELT · CLIP</th><td>0.48</td><td>0.75</td><td>0.75</td><td>0.75</td><td>1.00</td><td>0.61</td></tr>
+<tr class=""><th scope="row">CLIP 앞뒤 3초 · NMS ±1초</th><td>0.51</td><td>0.65</td><td>0.58</td><td>0.72</td><td>0.66</td><td>0.53</td></tr>
+<tr class="prop"><th scope="row">PELT · Lab (사후 추가)</th><td>0.42</td><td>0.67</td><td>0.67</td><td>0.67</td><td>–</td><td>–</td></tr></tbody>
+  </table></div>
+  <p class="note">137초에 경계 36개(평균 3.8초 간격, 시간 압축 영상). 앞뒤 5초 창과 ±3초 NMS는 후보를 15개 남짓밖에 만들지 못해 후보 수를 늘려도 정체됩니다(Lab 0.36). 창 길이를 정하지 않는 PELT는 후보 수만 주면 되어 CLIP 0.75, Lab 0.67입니다. 팀원 차트(사람 정답 35개 요리 영상)에서도 RBF PELT가 1위였습니다. 투입·뚜껑 재현율은 ±1초, 후보 36개 기준입니다.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">권장안 · 두 기준을 함께 보면</div>
+  <h2>기본은 Lab 특징, 선택 규칙은 영상의 경계 밀도에 맞춥니다</h2>
+  <div class="tablebox"><table style="min-width:520px">
+    <thead><tr><th style="text-align:left">방식</th><th>볶음밥 개발 5편 재현율</th><th>볶음밥 시험 5편 재현율</th><th>스테이크 F1 (후보 36개)</th></tr></thead>
+    <tbody><tr class=""><th scope="row">Lab 앞뒤 5초</th><td>0.356</td><td>0.346</td><td>0.36</td></tr>
+<tr class="prop"><th scope="row">PELT · Lab</th><td>0.333</td><td>0.323</td><td>0.67</td></tr>
+<tr class=""><th scope="row">PELT · CLIP</th><td>0.299</td><td>0.307</td><td>0.75</td></tr>
+<tr class=""><th scope="row">Lab 앞뒤 2초 · NMS ±1초</th><td>0.273</td><td>0.279</td><td>0.68</td></tr>
+<tr class="team"><th scope="row">방법론 1 · 흑백 차분 상위 K</th><td>–</td><td>0.235</td><td>0.49</td></tr></tbody>
+  </table></div>
+  <ul>
+    <li><b>Lab 앞뒤 5초</b>: 볶음밥처럼 경계 간격이 넓은 영상에서 최고. 촘촘한 영상에서는 창이 넓어 약합니다.</li>
+    <li><b>PELT · Lab</b>: 두 기준 모두에서 상위권이고 창·NMS 설정이 없습니다. 요리 종류가 늘어나는 회사 데이터에 기본값으로 가장 안전합니다.</li>
+    <li><b>PELT · CLIP</b>: 촘촘한 영상에서 최고지만 CLIP 추론이 필요합니다. 상한 확인용 비교 모듈로 둡니다.</li>
+  </ul>
+  <p class="note">PELT·Lab과 Lab 좁은 창은 시험 결과를 본 뒤 추가한 사후 확인이라 개발·시험을 따로 표시했습니다. 개발과 시험 수치가 비슷해 과적합 징후는 작습니다.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">추가 확인 · 팀원 스테이크 전수 실험과 같은 조건 비교</div>
+  <h2>서로 다른 특징·코드로 돌려도 PELT가 가장 좋다는 결론이 같습니다</h2>
+  <div class="tablebox"><table style="min-width:600px">
+    <thead><tr><th style="text-align:left">방식 (스테이크, 기준 경계 36개)</th><th>F1 ±2초 · 후보 10</th><th>후보 20</th><th>후보 30</th><th>후보 36</th><th>F1 ±1초 · 후보 36</th></tr></thead>
+    <tbody><tr class="team"><th scope="row">팀원 전수 실험 최고값 (같은 영상에서 3,632개 설정 중 선택)</th><td>43.5%</td><td>67.9%</td><td>81.8%</td><td>83.8%</td><td>–</td></tr><tr class="team"><th scope="row">방법론 1 · 흑백 차분 상위 K</th><td>43.5%</td><td>56.6%</td><td>56.6%</td><td>56.6%</td><td>49.1%</td></tr>
+<tr class=""><th scope="row">균등 간격</th><td>30.4%</td><td>57.1%</td><td>63.6%</td><td>63.9%</td><td>44.4%</td></tr>
+<tr class=""><th scope="row">Lab 앞뒤 5초 · ±3초 NMS</th><td>39.1%</td><td>48.0%</td><td>48.0%</td><td>48.0%</td><td>40.0%</td></tr>
+<tr class="prop"><th scope="row">PELT · Lab (전체 화면)</th><td>43.5%</td><td>70.2%</td><td>84.8%</td><td>87.3%</td><td>73.2%</td></tr>
+<tr class=""><th scope="row">PELT · CLIP</th><td>40.0%</td><td>67.9%</td><td>84.8%</td><td>86.1%</td><td>75.0%</td></tr>
+<tr class="prop"><th scope="row">PELT · DINOv2 (팬 영역)</th><td>43.5%</td><td>73.7%</td><td>89.6%</td><td>91.7%</td><td>86.1%</td></tr></tbody>
+  </table></div>
+  <ul>
+    <li>팀원 실험(experiments/steak_roi_embeddings_20261013)은 같은 행동표에서 같은 36개 경계를 썼고, RBF PELT가 83.3%로 상위권이었습니다. 이 실험에서도 PELT가 가장 좋았습니다.</li>
+    <li>팀원 값은 이 영상에서 고른 최고값이고, 이 실험은 이 영상으로 창·벌점을 튜닝하지 않았습니다(PELT는 후보 수만 맞춤). 다만 특징 종류(Lab, DINOv2)는 이 영상 결과를 본 뒤 고른 면이 있습니다.</li>
+    <li>±2초는 이 영상에서 쉬운 기준입니다(팀원 결과에서 균등 간격 50개가 76.7%). 방식 차이는 ±1초에서 더 잘 보입니다.</li>
+    <li>PELT·DINOv2(팬 영역)는 볶음밥 시험 5편에서도 0.325로 PELT·Lab(0.323)과 비슷했습니다. 저비용이면 Lab, 정확도 우선이면 DINOv2(사전학습 모델 추론만, 학습 없음)입니다.</li>
+  </ul>
+  <p class="note">코드: steak_vs_team.py, 결과: steak_vs_team.json. 매칭은 ±1·±2초 일대일.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">추가 확인 · 편집된 레시피 숏폼 5편 (카톡 공유 영상, 기준 경계 98개)</div>
+  <h2>경계가 2초마다 있는 편집 영상에서도 PELT가 1위지만, 방식 간 차이는 작습니다</h2>
+  <div class="tablebox"><table style="min-width:560px">
+    <thead><tr><th style="text-align:left">방식</th><th>F1 ±1초 · 후보 = 경계 수 0.5배</th><th>F1 ±1초 · 후보 = 경계 수</th><th>F1 ±2초 · 후보 = 경계 수</th></tr></thead>
+    <tbody><tr class="prop"><th scope="row">PELT · CLIP</th><td>61.7%</td><td>80.0%</td><td>82.1%</td></tr>
+<tr class="prop"><th scope="row">PELT · DINOv2 (중앙 영역)</th><td>61.3%</td><td>78.1%</td><td>80.2%</td></tr>
+<tr class="team"><th scope="row">방법론 1 · 흑백 차분(간격 1초)</th><td>57.5%</td><td>77.6%</td><td>79.6%</td></tr>
+<tr class="prop"><th scope="row">PELT · Lab (전체 화면)</th><td>55.0%</td><td>75.8%</td><td>78.9%</td></tr>
+<tr class=""><th scope="row">균등 간격</th><td>50.7%</td><td>74.5%</td><td>79.6%</td></tr>
+<tr class="team"><th scope="row">방법론 2 · 임베딩 군집</th><td>56.9%</td><td>71.8%</td><td>72.9%</td></tr>
+<tr class=""><th scope="row">CLIP 앞뒤 2초 · ±1초 NMS</th><td>63.0%</td><td>70.9%</td><td>73.3%</td></tr>
+<tr class=""><th scope="row">Lab 앞뒤 2초 · ±1초 NMS</th><td>57.9%</td><td>59.0%</td><td>68.7%</td></tr>
+<tr class=""><th scope="row">Lab 앞뒤 5초 · ±3초 NMS</th><td>37.5%</td><td>37.5%</td><td>43.7%</td></tr>
+<tr class="team"><th scope="row">방법론 1 · 흑백 차분 상위 K</th><td>34.9%</td><td>34.9%</td><td>38.1%</td></tr></tbody>
+  </table></div>
+  <ul>
+    <li>기준은 고지혁님 MR과 같은 방법(1fps 개요 + 0.4초 조밀 시트)으로 만든 어시스턴트 검토 초안입니다. 사람 정답이 아닙니다(kakao_review/K1~K5).</li>
+    <li>편집 컷과 자막 전환이 경계와 겹쳐서, 흑백 차분도 후보 간격을 1초로 줄이면 강합니다. 방법론 1의 6초 간격 규칙은 촘촘한 경계에서 후보를 버려 크게 떨어집니다.</li>
+    <li>고정 창(앞뒤 5초)은 여기서도 무너지고, 후보 수만 주면 되는 PELT가 세 데이터 모두에서 1위 또는 상위권입니다.</li>
+    <li>로봇 조리 영상은 컷 없는 연속 촬영이므로, 이 결과보다 볶음밥·스테이크 결과가 실제 조건에 가깝습니다.</li>
+  </ul>
+  <p class="note">설정은 이 영상들로 고르지 않았습니다. 코드: kakao_bench.py, kakao_review/build_annotations.py</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">추가 확인 · 웍 영역 지정이 꼭 필요한가</div>
+  <h2>웍 영역을 지정하지 않고 전체 화면으로 해도 장점이 유지됩니다</h2>
+  <div class="tablebox"><table style="min-width:560px">
+    <thead><tr><th style="text-align:left">방식</th><th>볶음밥 개발 5편 재현율</th><th>볶음밥 시험 5편 재현율</th><th>시험 정밀도</th><th>스테이크 F1 (후보 36개)</th></tr></thead>
+    <tbody><tr class=""><th scope="row">Lab 앞뒤 5초 · 웍 ROI</th><td>0.356</td><td>0.346</td><td>0.532</td><td>0.36</td></tr>
+<tr class=""><th scope="row">Lab 앞뒤 5초 · 전체 화면</th><td>0.316</td><td>0.336</td><td>0.515</td><td>0.40</td></tr>
+<tr class=""><th scope="row">PELT · Lab · 웍 ROI</th><td>0.333</td><td>0.323</td><td>0.496</td><td>0.67</td></tr>
+<tr class="prop"><th scope="row">PELT · Lab · 전체 화면</th><td>0.299</td><td>0.303</td><td>0.463</td><td>0.73</td></tr>
+<tr class="team"><th scope="row">방법론 1 (전체 화면)</th><td>0.196</td><td>0.235</td><td>0.427</td><td>0.49</td></tr></tbody>
+  </table></div>
+  <ul>
+    <li>볶음밥에서는 웍 영역을 지정하면 0.01~0.03 더 좋습니다. 옆 화구 불꽃과 다른 냄비가 화면에 보이기 때문입니다.</li>
+    <li>스테이크에서는 전체 화면이 오히려 좋았습니다. 팬이 화면 대부분을 차지하고 뚜껑 여닫기가 팬 바깥까지 걸칩니다.</li>
+    <li>전체 화면이어도 모든 Lab 방식이 방법론 1보다 높습니다. 화각이 다른 회사 영상에는 전체 화면으로 먼저 돌리고, 화각이 정해지면 영역을 지정합니다.</li>
+  </ul>
+  <p class="note">이미 뽑아 둔 특징으로만 확인했습니다(새 추출·API 호출 없음). 코드: check_fullframe_lab.py</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">왜 이런 결과인가</div>
+  <h2>신호가 "동작량"이 아니라 "상태"를 잴수록 순위가 올라갑니다</h2>
+  <div class="cols">
+    <div class="tablebox"><table style="min-width:420px">
+      <thead><tr><th style="text-align:left">신호 (시험 5편)</th><th>볶기 구간 백분위</th><th>경계 백분위</th><th>차이</th></tr></thead>
+      <tbody><tr class="team"><th scope="row">방법론 1 · 흑백 차분 상위 K</th><td>67</td><td>69</td><td>+2</td></tr>
+<tr class="team"><th scope="row">방법론 2 · 임베딩 군집</th><td>69</td><td>67</td><td>-1</td></tr>
+<tr class=""><th scope="row">에지 밀도 앞뒤 비교</th><td>58</td><td>53</td><td>-4</td></tr>
+<tr class=""><th scope="row">LBP 질감 앞뒤 비교</th><td>59</td><td>58</td><td>-2</td></tr>
+<tr class=""><th scope="row">HSV 앞뒤 비교</th><td>56</td><td>64</td><td>+8</td></tr>
+<tr class=""><th scope="row">CLIP 앞뒤 비교</th><td>56</td><td>67</td><td>+12</td></tr>
+<tr class="prop"><th scope="row">Lab 색 앞뒤 비교</th><td>55</td><td>67</td><td>+12</td></tr></tbody>
+    </table></div>
+    <ul>
+      <li>흑백 차분과 임베딩 군집은 볶기 구간을 경계와 같거나 더 높게 봅니다. 상위 K가 볶기에 소진되고 균등 간격과 비슷해집니다.</li>
+      <li>LBP 질감과 에지는 볶을 때 계속 흔들려 오히려 볶기 구간을 경계보다 높게 봅니다. 팀원 제안 1에서 이 둘은 빼는 게 맞습니다.</li>
+      <li>Lab 색은 볶기 구간을 무작위 수준으로 낮추고 경계를 가장 높게 둡니다. 달걀·채소·밥·소스 투입과 덜어내기는 모두 웍 안의 색 분포를 바꿉니다.</li>
+      <li>팀원 제안 2(진입×지속 변화)는 덜어내기에 강하고(0.389) 투입에 약했습니다(0.173). 노점 영상은 볶는 내내 손이 웍에 있어 "진입"이 경계를 가려내지 못합니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">한계와 다음 단계</div>
+  <h2>회사 정답 라벨로 같은 벤치를 다시 돌리면 결론이 확정됩니다</h2>
+  <div class="cols">
+    <ul>
+      <li>볶음밥 기준은 Luna 라벨이고 VLM이 조밀 판독한 구간에서만 평가했습니다. 스테이크 기준은 어시스턴트 검토 초안 1편입니다.</li>
+      <li>볶음밥 9편이 같은 채널·주방입니다. 웍 ROI는 이 화각 기준으로 고정했습니다. 화각이 바뀌면 ROI 지정이 필요합니다.</li>
+      <li>정밀도는 0.5 안팎입니다. 후보 절반은 기준 사건과 2초 이상 떨어져 있습니다. S1은 판독 위치를 고르는 단계이고, 확정은 S3·S4의 몫입니다.</li>
+    </ul>
+    <ul>
+      <li>회사 정답 라벨과 사람 간 경계 편차(성능 상한)를 받으면 <code>s1bench.py</code>의 기준 로더만 바꿔 재평가합니다.</li>
+      <li>팀원 차트의 사람 정답 영상 1편(경계 35개)을 같은 벤치에 넣으면 세 번째 독립 기준이 됩니다.</li>
+      <li>S1 모듈 후보: Lab 앞뒤 비교, PELT·Lab(기본), PELT·CLIP(상한 비교), 방법론 1(기준선). DB의 <code>scan_signal</code>·<code>transition_candidate</code>에 그대로 저장할 수 있습니다.</li>
+    </ul>
+  </div>
+  <p class="note">코드·원자료: <code>experiments/s1_two_window_20261013/</code> s1bench.py, steak_bench.py, bench_report.py, posthoc_lab_pelt.py, check_fullframe_lab.py, steak_vs_team.py, extract_handcrafted.py, bench/*.json, bench_summary.json, steak_bench.json. 근거 논문: GEBD(Shou et al., ICCV 2021, arXiv 2101.10511), PELT(Killick et al., JASA 2012), Foote(ICME 2000), ABD(Du et al., CVPR 2022). Git에는 올리지 않았습니다.</p>
+</section>
+
+</main>
+</html>

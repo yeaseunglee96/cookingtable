@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-246",
+  "title": "요리 기록 앱은 어떻게 영상을 팀 서버(request-service)로 보내는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-246",
+  "snapshot": {
+    "head": "0661c0c45c3b146c4b15fadd69cfd4c537972f9f",
+    "dirty": true,
+    "digest": "4844b67643b77578f85b03eb8fc9a3a31f2eb94bfb2da8bd2d96a7db20856c2f",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "config": {
+      "path": "apps/cooking_app/upload.js",
+      "sha256": "c4fee7e45e58172e9a926ac33824f4bdf34b7a6a65ccb159a9591acd6c12ec43",
+      "start_line": 11,
+      "end_line": 26
+    },
+    "call": {
+      "path": "apps/cooking_app/upload.js",
+      "sha256": "c4fee7e45e58172e9a926ac33824f4bdf34b7a6a65ccb159a9591acd6c12ec43",
+      "start_line": 25,
+      "end_line": 41
+    },
+    "problems": {
+      "path": "apps/cooking_app/upload.js",
+      "sha256": "c4fee7e45e58172e9a926ac33824f4bdf34b7a6a65ccb159a9591acd6c12ec43",
+      "start_line": 62,
+      "end_line": 71
+    },
+    "send": {
+      "path": "apps/cooking_app/upload.js",
+      "sha256": "c4fee7e45e58172e9a926ac33824f4bdf34b7a6a65ccb159a9591acd6c12ec43",
+      "start_line": 84,
+      "end_line": 103
+    },
+    "record": {
+      "path": "apps/cooking_app/app.js",
+      "sha256": "0b2e91520bc77f60de21b98bc9506289c8606c6a387512051bdbcc33138fd584",
+      "start_line": 471,
+      "end_line": 485
+    }
+  },
+  "steps": [
+    {
+      "id": "config",
+      "title": "설정: 꺼진 상태가 기본, 비밀번호는 탭에만",
+      "source_ids": [
+        "config"
+      ],
+      "explanation": "config는 localStorage에서 켜짐 여부·서버 주소·계정을, sessionStorage에서 비밀번호를 읽습니다. 비밀번호는 탭을 닫으면 사라지고 기록(records)에는 절대 들어가지 않습니다. 서버 주소를 비우면 같은 서버의 /api를 씁니다(팀 nginx가 /api/를 API로 넘김).",
+      "input": "브라우저 저장소",
+      "output": "{enabled, base, user, pass}",
+      "reason": "서버가 없거나 꺼져도 앱이 지금처럼 동작해야 하므로 기본은 꺼짐입니다.",
+      "question": "비밀번호가 기기에 남나요?",
+      "answer": "localStorage에는 저장하지 않고 이 탭의 sessionStorage에만 둡니다. 자동 시험에서 저장소에 비밀번호가 없음을 확인했습니다.",
+      "next": [
+        "call"
+      ]
+    },
+    {
+      "id": "call",
+      "title": "API 호출과 오류 문구",
+      "source_ids": [
+        "call"
+      ],
+      "explanation": "call은 켜져 있을 때만 fetch하고, 계정이 있으면 Basic 인증 헤더를 붙입니다. HTTP 상태 코드를 MEDIA_API.md의 의미(401 계정, 413 크기, 415 형식, 422 읽기 실패, 429 바쁨, 502 API 꺼짐 등)에 맞춘 한국어 문구로 바꿔 던집니다.",
+      "input": "경로, fetch 옵션",
+      "output": "응답 JSON 또는 오류",
+      "reason": "사용자가 왜 실패했는지 알 수 있게 합니다.",
+      "question": "API가 아직 서버에 없으면?",
+      "answer": "nginx가 502를 돌려주므로 '서버(API)가 아직 켜져 있지 않아요'가 표시됩니다.",
+      "next": [
+        "problems"
+      ]
+    },
+    {
+      "id": "problems",
+      "title": "보내기 전 점검: 현재 API 제한",
+      "source_ids": [
+        "problems"
+      ],
+      "explanation": "현재 request-service는 MP4·60초·720p·32MB 이하만 받습니다. problems는 Blob 형식과 크기를 보고, 영상 메타데이터(길이·해상도)를 읽어 넘는 항목을 이유 목록으로 돌려줍니다. 목록이 비어야 보냅니다. 크기 한도는 check()가 capabilities에서 읽은 값이 있으면 그것을 씁니다.",
+      "input": "영상 Blob",
+      "output": "보낼 수 없는 이유 목록",
+      "reason": "서버에서 413/415/422로 거절당하기 전에 미리 알려 줍니다.",
+      "question": "휴대폰으로 찍은 긴 요리 영상은?",
+      "answer": "대개 60초를 넘거나 WebM이라 지금은 보내지 않고 이유를 보여 줍니다. API 제한이 바뀌면 LIMITS만 고치면 됩니다.",
+      "next": [
+        "send"
+      ]
+    },
+    {
+      "id": "send",
+      "title": "올리기 → 확정 → 처리 요청",
+      "source_ids": [
+        "send"
+      ],
+      "explanation": "MEDIA_API.md 순서 그대로입니다. ① /v1/inputs에 multipart file로 올려 upload_id·sha256·크기를 받고 ② /finalize에 그 sha256·크기를 보내 서버가 같은 바이트인지 재확인하게 한 뒤 media:<uuid> 참조를 받고 ③ /v1/requests에 input_ref를 보내 처리 요청을 만듭니다. Idempotency-Key는 cooking-app-<기록 id>로 고정해 같은 기록을 두 번 눌러도 요청이 하나만 생깁니다.",
+      "input": "기록, 영상 Blob",
+      "output": "{request_id, state, sent}",
+      "reason": "업로드 계약을 장효준 담당 request-service와 맞추고 우리 앱 쪽만 구현했습니다(팀원 파일 미수정).",
+      "question": "기록에는 무엇이 남나요?",
+      "answer": "요청 id·상태·보낸 시각만 남습니다. 서버 내부 경로나 비밀번호는 남지 않습니다.",
+      "next": [
+        "record"
+      ]
+    },
+    {
+      "id": "record",
+      "title": "설정 화면의 '보내기' 버튼",
+      "source_ids": [
+        "record"
+      ],
+      "explanation": "학습 동의한 기록이고 서버로 보내기가 켜져 있을 때만 버튼이 보입니다. 처음 누르면 problems로 점검한 뒤 send를 부르고, 이미 보낸 기록이면 status로 서버 상태(대기·처리 중·완료·실패)를 새로 받아 표시합니다. 실패 이유는 uploadNote로 기록 아래에 보여 줍니다.",
+      "input": "기록 id",
+      "output": "기록의 upload 상태 또는 안내 문구",
+      "reason": "자동 전송 없이 사용자가 직접 누를 때만 보내도록 해 동의 범위를 지킵니다.",
+      "question": "동의를 끄면?",
+      "answer": "버튼이 사라집니다. 이미 서버에 보낸 데이터의 삭제는 API에 DELETE가 없어 아직 할 수 없습니다(한계).",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "record",
+      "to": "problems",
+      "kind": "calls",
+      "source_ids": [
+        "record",
+        "problems"
+      ],
+      "explanation": "sendRecord가 Upload.problems(blob)로 먼저 점검합니다."
+    },
+    {
+      "from": "record",
+      "to": "send",
+      "kind": "calls",
+      "source_ids": [
+        "record",
+        "send"
+      ],
+      "explanation": "문제가 없으면 Upload.send(r, blob, note)를 호출합니다."
+    },
+    {
+      "from": "send",
+      "to": "call",
+      "kind": "calls",
+      "source_ids": [
+        "send",
+        "call"
+      ],
+      "explanation": "세 단계 모두 call()로 요청합니다."
+    },
+    {
+      "from": "call",
+      "to": "config",
+      "kind": "calls",
+      "source_ids": [
+        "call",
+        "config"
+      ],
+      "explanation": "call이 config()로 켜짐·주소·계정을 읽습니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-246",
+    "walkthrough_id": "S15P31E109-246",
+    "snapshot_digest": "4844b67643b77578f85b03eb8fc9a3a31f2eb94bfb2da8bd2d96a7db20856c2f"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "가짜 API(MEDIA_API.md와 같은 경로·응답)로 Edge 헤드리스 자동 시험: 틀린 비밀번호 401 문구, 연결 확인, MP4 올리기→확정→요청→상태 succeeded, WebM 거절 이유, 동의 안 한 기록은 버튼 없음, 비밀번호가 localStorage에 없음. 실제 request-service·팀 서버에는 아직 연결하지 않았습니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

@@ -1,0 +1,12 @@
+# Keep evidence bytes and their SHA values portable, including Windows CRLF.
+*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.jsonl -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.html -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# The shared renderer embeds the verbatim OFL license, including its trailing space.
+# Preserve this generated document; keep other whitespace checks enabled.
+report/body.html -text whitespace=-blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+report/pilot20.html -text whitespace=-blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+report/benchmark20.html -text whitespace=-blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+report/suppression20.html -text whitespace=-blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+report/until1740.html -text whitespace=-blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.log -text -diff

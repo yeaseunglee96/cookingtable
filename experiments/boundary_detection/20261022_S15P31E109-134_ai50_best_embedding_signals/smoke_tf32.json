@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "frames": 16,
+  "seconds": 6.87103759999809,
+  "forward_seconds": 5.568034200001421,
+  "dim": 768,
+  "finite": true,
+  "gpu_peak_allocated": 4003497472,
+  "encoder": {
+    "id": "google/embeddinggemma-2",
+    "revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+    "dtype": "float32",
+    "math": "TF32 permitted; strict-FP32 parity checked on16 actual frames before full extraction",
+    "tokens": 280,
+    "batch_size": 16,
+    "processor": "<class 'transformers.models.embedding_gemma2.processing_embedding_gemma2.EmbeddingGemma2Processor'>",
+    "max_soft_tokens": 280,
+    "transformers": "5.20.2",
+    "sentence_transformers": "6.2.0",
+    "input": "full native-resolution RGB, already cropped media; no second ROI/crop/letterbox",
+    "filter": "setpts=PTS-STARTPTS,select='isnan(prev_selected_t)+gte(t,floor(prev_selected_t)+1)',showinfo",
+    "weights_sha256": "197a32965d4b1105faf060417baa899e193fb73cd401f42ec9295234d5553d79",
+    "code_sha256": "4ecc5f5c584d81720d9c2abdddfbafb95f78394a09e867b29f3c3a48c77d0e18",
+    "note": "Original Robotable wrapper absent; official ST implementation, not old-cache bitwise equivalence claim"
+  }
+}

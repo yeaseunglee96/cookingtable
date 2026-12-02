@@ -1,0 +1,355 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-271",
+  "title": "KTS는 어떤 계산으로 경계를 줄이고, 반복 묶기를 어떻게 확인하는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-271",
+  "snapshot": {
+    "head": "bcca89177b0a5019649902718668bec71ba7f606",
+    "dirty": false,
+    "digest": "ecb1ea8af5aa75c0c0ca4e8b87655ae13f9f578055e825f5d03607cd92d02ecf",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "inputs": {
+      "path": "experiments/boundary_detection/20261028_S15P31E109-271_kts_repetition/run.py",
+      "sha256": "527dc4f2df75f4e6e731444faa0c77c563746b348b26374fc96ab4461f258655",
+      "start_line": 162,
+      "end_line": 191
+    },
+    "kts": {
+      "path": "experiments/boundary_detection/20261028_S15P31E109-271_kts_repetition/run.py",
+      "sha256": "527dc4f2df75f4e6e731444faa0c77c563746b348b26374fc96ab4461f258655",
+      "start_line": 30,
+      "end_line": 75
+    },
+    "penalty": {
+      "path": "experiments/boundary_detection/20261028_S15P31E109-271_kts_repetition/run.py",
+      "sha256": "527dc4f2df75f4e6e731444faa0c77c563746b348b26374fc96ab4461f258655",
+      "start_line": 77,
+      "end_line": 83
+    },
+    "sweep": {
+      "path": "experiments/boundary_detection/20261028_S15P31E109-271_kts_repetition/run.py",
+      "sha256": "527dc4f2df75f4e6e731444faa0c77c563746b348b26374fc96ab4461f258655",
+      "start_line": 192,
+      "end_line": 245
+    },
+    "rule": {
+      "path": "experiments/boundary_detection/20261028_S15P31E109-271_kts_repetition/run.py",
+      "sha256": "527dc4f2df75f4e6e731444faa0c77c563746b348b26374fc96ab4461f258655",
+      "start_line": 86,
+      "end_line": 129
+    },
+    "windows": {
+      "path": "experiments/boundary_detection/20261028_S15P31E109-271_kts_repetition/run.py",
+      "sha256": "527dc4f2df75f4e6e731444faa0c77c563746b348b26374fc96ab4461f258655",
+      "start_line": 259,
+      "end_line": 276
+    },
+    "summary": {
+      "path": "experiments/boundary_detection/20261028_S15P31E109-271_kts_repetition/analyze.py",
+      "sha256": "8a93aa5541cb554f8378abb139b7feb676915dd20a21062c349ec69d91327195",
+      "start_line": 107,
+      "end_line": 121
+    }
+  },
+  "steps": [
+    {
+      "id": "inputs",
+      "title": "1. 두 층의 정답과 저장된 임베딩 불러오기",
+      "source_ids": [
+        "inputs"
+      ],
+      "explanation": "python run.py --run kts_v1 을 실행하면 먼저 tools/boundary_eval의 load_references로 사람 검수 16편을 불러옵니다(구간별 reviewed:true 확인, 제외가 있으면 멈춤). 같은 영상 ID의 frozen_v3 특징 파일에서 1fps 576차원 임베딩을 읽습니다. 다음으로 점검 페이지 data.json의 10클립마다 AI100 특징 폴더 두 곳에서 같은 클립 해시의 임베딩을 찾고, 경계는 페이지의 checks[].i를 씁니다.",
+      "input": "Dataset/manifest.csv, 특징 .npz, 점검 페이지 data.json",
+      "output": "human{vid: times, emb}, ai{clip: times, emb, segments, boundaries}",
+      "reason": "단계 수준(사람 검수)과 동작 수준(AI 초안)의 정답을 처음부터 따로 담아 섞이지 않게 합니다.",
+      "question": "점검 페이지의 segments 수와 경계 수가 다른 클립이 있는 이유는?",
+      "answer": "segments는 라벨 없는 틈과 대기→대기 행에서도 나뉩니다. 페이지가 경계로 센 것은 checks[].i라서 그것을 씁니다.",
+      "next": [
+        "kts"
+      ]
+    },
+    {
+      "id": "kts",
+      "title": "2. 코사인 KTS로 경계 개수별 최적 분할 구하기",
+      "source_ids": [
+        "kts"
+      ],
+      "explanation": "임베딩을 L2 정규화해 내적이 코사인 유사도가 되게 합니다. 누적합으로 모든 [a,b) 구간의 산포(구간 안 자기 유사도 합 - 쌍 유사도 합/길이)를 미리 계산하고, DP로 경계 0개부터 max_cuts개까지 각각의 최소 비용 분할을 한 번에 구합니다. 결과는 경계 개수별 컷 위치(구간이 시작하는 샘플 번호)와 비용입니다.",
+      "input": "(n, 576) 임베딩, 최대 경계 수, 최소 구간 길이",
+      "output": "{경계 수: 컷 샘플 목록}, {경계 수: 총 비용}",
+      "reason": "분당 개수 sweep과 벌점 sweep이 같은 DP 결과를 다시 쓰도록 모든 개수를 한 번에 풉니다.",
+      "question": "분당 20개를 고르면 분당 4개의 경계를 포함하나요?",
+      "answer": "꼭 그렇지는 않습니다. 개수마다 따로 최적화한 분할이라 컷 위치가 달라질 수 있습니다.",
+      "next": [
+        "penalty"
+      ]
+    },
+    {
+      "id": "penalty",
+      "title": "3. 벌점으로 경계 개수 고르기(보조)",
+      "source_ids": [
+        "penalty"
+      ],
+      "explanation": "Potapov 등(2014)의 기준 L_m + C·m(log(n/m)+1)이 가장 작은 경계 수 m을 고릅니다. C가 클수록 경계가 적습니다.",
+      "input": "DP 비용 표, 샘플 수 n, 벌점 C",
+      "output": "선택한 경계 수 m",
+      "reason": "영상마다 개수를 데이터로 고르는 방식과, 분당 개수를 정하는 방식을 비교하기 위해서입니다.",
+      "question": "같은 C인데 사람 16편과 점검 클립의 분당 경계 수가 다른 이유는?",
+      "answer": "비용이 영상 길이와 임베딩 산포에 따라 달라서입니다. C=0.1에서 사람 16편 분당 4.0개, 점검 클립 1.2개였습니다.",
+      "next": [
+        "sweep"
+      ]
+    },
+    {
+      "id": "sweep",
+      "title": "4. 분당 개수·벌점별 채점과 같은 개수 무작위",
+      "source_ids": [
+        "sweep"
+      ],
+      "explanation": "최소 구간 길이마다 모든 영상에 KTS를 풀고, 분당 개수 r이면 영상마다 round(r × 길이/60)개를 꺼냅니다. 사람 16편은 boundary_eval.evaluate로 ±1·2·3초 micro F1을, 점검 클립은 같은 매칭으로 AI 초안 대비 F1을 냅니다. 무작위 기준선은 같은 영상의 1fps 격자에서 KTS와 같은 개수를 200번 뽑아 평균과 상위 5%를 기록합니다.",
+      "input": "KTS 해, config의 rates/penalties/tolerances",
+      "output": "curves 행: 분당 경계 수, 단계 F1, 동작 F1, 무작위 F1",
+      "reason": "경계가 많으면 무작위도 우연히 맞으므로, 같은 밀도의 무작위와 나란히 봐야 의미가 있습니다.",
+      "question": "무작위 경계를 연속 시간에서 뽑지 않은 이유는?",
+      "answer": "KTS 후보도 1fps 샘플 시각에만 놓이므로 같은 격자에서 뽑아야 공정합니다.",
+      "next": [
+        "rule"
+      ]
+    },
+    {
+      "id": "rule",
+      "title": "5. AI 재라벨에 반복 묶기 규칙 적용",
+      "source_ids": [
+        "rule"
+      ],
+      "explanation": "① 같은 라벨이 이어지면 합칩니다(회차만 바뀐 경계 제거). ② 3초 이하 구간이 정확히 두 라벨로 A-B-A…처럼 3번 이상 번갈아 나오면 한 구간으로 합치고 교대 구간(window)으로 기록합니다. 제거된 경계를 원래 checks[].i 목록에서 빼서 규칙 적용 후 경계를 만듭니다.",
+      "input": "점검 페이지 segments, max_segment_s=3, min_alternation_segments=3",
+      "output": "합친 구간, 교대 구간 목록, 제거된 경계 집합",
+      "reason": "LLM 전에 반복을 묶을 수 있다면 얼마나 줄어드는지, AI 초안에서 직접 재기 위해서입니다.",
+      "question": "칼 들기 ↔ 두부 썰기처럼 대상이 다른 교대도 묶나요?",
+      "answer": "묶습니다. 처음에는 같은 대상만 보려 했지만, 실제 반복 예(slice·tofu ↔ lift·knife)가 대상이 달라 두 라벨 교대 조건만 썼습니다.",
+      "next": [
+        "windows"
+      ]
+    },
+    {
+      "id": "windows",
+      "title": "6. 교대 구간 안에 KTS 경계가 떨어지는지 세기",
+      "source_ids": [
+        "windows"
+      ],
+      "explanation": "교대 구간마다 양 끝 1초를 뺀 안쪽에 KTS 경계가 몇 개인지 분당 개수별로 셉니다. 같은 개수를 1fps 격자에 고르게 뿌렸을 때의 기대값(경계 수 × 안쪽 격자 비율)도 함께 남깁니다.",
+      "input": "교대 구간, 분당 개수별 KTS 컷",
+      "output": "kts_interior_cuts, random_interior_expected",
+      "reason": "\"한 구간이 됐다\"가 KTS 덕분인지 경계가 적어서인지 가르려면 무작위 기대값이 필요합니다.",
+      "question": "3초짜리 교대 구간은 왜 무작위 기대값이 0인가요?",
+      "answer": "양 끝 1초를 빼면 안쪽에 1fps 격자 점이 없기 때문입니다. 이런 구간은 묶임 근거로 쓰지 않습니다.",
+      "next": [
+        "summary"
+      ]
+    },
+    {
+      "id": "summary",
+      "title": "7. 요약표와 그림 만들기",
+      "source_ids": [
+        "summary"
+      ],
+      "explanation": "analyze.py는 result.json만 읽어 단계 F1이 가장 높은 분당 개수와 그때의 무작위 F1을 고르고, 분당 개수별 교대 구간 안 경계 수와 무작위 기대값을 합칩니다. 같은 파일에서 그림 1(곡선)과 사례 프레임 SVG를 그립니다. 프레임만 로컬 영상에서 1초 간격으로 읽습니다.",
+      "input": "runs/<id>/result.json, 점검 클립 영상",
+      "output": "summary.json, figures/*.svg",
+      "reason": "보고서 수치를 손으로 옮기지 않고 결과 파일에서 바로 만들기 위해서입니다.",
+      "question": "최고 F1의 분당 6개를 그대로 서비스 설정으로 써도 되나요?",
+      "answer": "아닙니다. 같은 개발 자료에서 고른 값이라 낙관적입니다. 독립 자료로 다시 확인해야 합니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "inputs",
+      "to": "kts",
+      "kind": "data_flow",
+      "source_ids": [
+        "inputs",
+        "sweep"
+      ],
+      "explanation": "불러온 임베딩이 영상마다 kts_all_counts로 들어갑니다."
+    },
+    {
+      "from": "sweep",
+      "to": "kts",
+      "kind": "calls",
+      "source_ids": [
+        "sweep"
+      ],
+      "explanation": "main의 sweep 루프가 영상마다 kts_all_counts를 호출합니다."
+    },
+    {
+      "from": "sweep",
+      "to": "penalty",
+      "kind": "calls",
+      "source_ids": [
+        "sweep"
+      ],
+      "explanation": "벌점 선택기가 penalty_choice를 호출합니다."
+    },
+    {
+      "from": "rule",
+      "to": "windows",
+      "kind": "data_flow",
+      "source_ids": [
+        "rule",
+        "windows"
+      ],
+      "explanation": "규칙이 찾은 교대 구간을 KTS 컷과 대조합니다."
+    },
+    {
+      "from": "windows",
+      "to": "summary",
+      "kind": "data_flow",
+      "source_ids": [
+        "windows",
+        "summary"
+      ],
+      "explanation": "result.json의 교대 구간 기록을 analyze.py가 합산합니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-271",
+    "walkthrough_id": "S15P31E109-271",
+    "snapshot_digest": "ecb1ea8af5aa75c0c0ca4e8b87655ae13f9f578055e825f5d03607cd92d02ecf"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ],
+  "story": {
+    "lede": "AI 재라벨은 분당 약 20개 경계를 만듭니다. LLM 호출을 줄이려면 그 전에 썰기↔칼 들기 같은 반복을 한 구간으로 묶어야 합니다. 이미지 특징이 크게 바뀌는 곳만 자르는 KTS가 그 일을 하는지 문제 → 설계 → 코드 → 효과 순서로 따라갑니다. 밑줄 친 말에 마우스를 올리면 근거 코드가 뜹니다.",
+    "checks": [
+      {
+        "id": "refs-assert",
+        "kinds": [
+          "limit",
+          "failure"
+        ],
+        "reason": "참조에서 빠진 영상이 있으면 assert로 멈춥니다. python -O로 실행하면 assert가 꺼져 이 검사가 사라집니다."
+      },
+      {
+        "id": "shared-rng",
+        "kinds": [
+          "limit"
+        ],
+        "reason": "시드 20261028로 만든 rng 하나를 모든 방법이 차례로 씁니다. 방법을 더하거나 순서를 바꾸면 뒤 방법의 무작위 값이 달라집니다."
+      },
+      {
+        "id": "rate-to-count",
+        "kinds": [
+          "limit",
+          "failure"
+        ],
+        "reason": "분당 비율을 개수로 반올림합니다. KTS가 만들 수 있는 최대보다 크면 times_for에서 말없이 줄어 표의 비율과 실제 개수가 다를 수 있습니다."
+      }
+    ],
+    "chapters": [
+      {
+        "id": "problem",
+        "kicker": "문제",
+        "title": "경계가 너무 많으면 LLM 호출도 많다",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "사람 검수 16편은 분당 3.9개 경계인데, AI 재라벨 10클립은 분당 19.4개입니다. 이 밀도에서는 같은 개수를 무작위로 뽑아도 ±1초 F1이 0.554가 나옵니다(레인 A 점검 페이지 집계). 서비스에서는 경계 하나가 LLM 호출 하나에 가까우므로, 반복을 LLM 앞에서 묶어야 비용이 줄어듭니다."
+          }
+        ]
+      },
+      {
+        "id": "design",
+        "kicker": "설계",
+        "title": "두 층의 정답, 그리고 같은 개수 무작위",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "정답은 처음부터 둘로 나눠 담습니다. 단계 수준은 [[사람 검수 16편|inputs:162-164|!refs-assert]](구간별 `reviewed:true`, 제외가 있으면 멈춤)이고, 동작 수준은 [[레인 A 점검 페이지의 AI 재라벨 초안|inputs:172-174]]입니다. 초안은 미검수라 정답이 아니라 비교 대상입니다."
+          },
+          {
+            "type": "p",
+            "text": "임베딩은 [[저장된 1fps 576차원|inputs:167-169]]만 씁니다. 모델 호출은 0회입니다."
+          },
+          {
+            "type": "callout",
+            "text": "경계가 많으면 무작위도 우연히 맞습니다. 그래서 모든 점수 옆에 [[같은 영상·같은 개수의 무작위|sweep:221-228|!shared-rng]](200회 평균과 상위 5%)를 둡니다."
+          }
+        ]
+      },
+      {
+        "id": "kts",
+        "kicker": "코드 ①",
+        "title": "KTS: 경계 개수마다 최적 분할을 한 번에",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "임베딩을 [[L2 정규화|kts:37-38]]해 내적이 코사인 유사도가 되게 합니다. [[누적합|kts:40-41]]으로 모든 구간 [a,b)의 [[산포 비용|kts:46-50]]을 미리 계산하고, [[DP|kts:55-65]]로 경계 0개부터 최대 개수까지 각각의 최소 비용 분할을 한 번에 구합니다."
+          },
+          {
+            "type": "p",
+            "text": "개수를 고르는 방법은 둘입니다. 분당 개수 r이면 영상마다 [[round(r × 길이/60)개|sweep:210-211|!rate-to-count]]를 꺼내고, 보조로 [[Potapov 벌점|penalty:77-81]]이 가장 작은 개수를 고릅니다."
+          }
+        ]
+      },
+      {
+        "id": "rule",
+        "kicker": "코드 ②",
+        "title": "비교 기준: 재라벨에 반복 묶기 규칙",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "[[같은 라벨이 이어지면 합칩니다|rule:95-100]] (회차만 바뀐 경계 제거).",
+              "3초 이하 구간이 [[정확히 두 라벨로 번갈아|rule:104-114]] 3번 이상 나오면 [[한 구간으로 합치고 교대 구간으로 기록|rule:115-121]]합니다."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "그다음 교대 구간마다 [[양 끝 1초를 뺀 안쪽에 KTS 경계가 몇 개인지|windows:264-269]] 세고, 같은 개수를 격자에 고르게 뿌렸을 때의 [[무작위 기대값|windows:270-273]]도 함께 남깁니다. \"한 구간이 됐다\"가 KTS 덕분인지, 경계가 적어서인지 가르기 위해서입니다."
+          }
+        ]
+      },
+      {
+        "id": "effect",
+        "kicker": "효과",
+        "title": "단계는 무작위보다 잘 맞고, 반복 묶기는 구별되지 않았다",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "요약표는 [[결과 파일에서 바로|summary:107-119]] 만듭니다. 수치는 `runs/kts_v1/summary.json`과 보고서 그대로입니다."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**단계 경계:** 분당 6개에서 가장 잘 맞았습니다. ±3초 F1 0.517(무작위 0.321, 무작위 상위 5% 0.350), ±1초 0.380(무작위 0.146). 분당 4개에서도 ±3초 0.503(무작위 0.284)입니다.",
+              "**반복 교대 구간 8개:** 안쪽 KTS 경계는 분당 4개일 때 2개, 6개일 때 3개였습니다. 무작위 기대값도 2.1개, 3.1개라 구별되지 않습니다. 분당 20개에서는 15개로 무작위(10.6개)보다 더 자주 잘랐습니다.",
+              "**재라벨 + 반복 묶기 규칙:** 경계가 13% 줄었습니다(분당 19.4 → 16.9개). 남은 경계는 재라벨과 F1 0.931입니다. 이 클립에는 사람 정답이 없어 단계 F1은 잴 수 없습니다."
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "text": "사람 검수 16편은 이미 여러 번 본 개발 자료입니다. 개발·평가 분할이 없으므로, 이 숫자를 처음 보는 영상에 대한 성능으로 읽지 않습니다. 동작 수준의 정답은 미검수 AI 초안입니다."
+          },
+          {
+            "type": "p",
+            "text": "제안(팀 결정 전): S1에서 KTS를 분당 4~6개로 쓰면 LLM 호출을 분당 4~6회로 묶으면서 사람 단계 경계 절반 정도를 맞힙니다. \"반복을 묶는다\"는 효과는 KTS 자체보다 경계 수를 줄인 데서 옵니다."
+          },
+          {
+            "type": "qa",
+            "question": "분당 4개에서 교대 구간 안에 KTS 경계가 2개뿐이었다면 KTS가 반복을 알아본 걸까요?",
+            "answer": "그렇게 보기 어렵습니다. 같은 개수를 무작위로 뿌려도 기대값이 2.1개라, 경계를 적게 뽑아서 생긴 결과와 구별되지 않습니다."
+          }
+        ]
+      }
+    ]
+  }
+}

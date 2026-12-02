@@ -1,0 +1,41 @@
+{
+  "task": "S15P31E109-205",
+  "date": "2026-10-26",
+  "requesting_thread": "01a1764c-5eac-7410-a1e3-e8d47628c22a",
+  "communication": "Existing Codex sessions contacted using send_message_to_thread; all three replied directly. This is planning consultation, not human approval or team-wide adoption.",
+  "axmap_bus_request": "20261026T034352Z-janghyojoon-폴더-정리-계획-기존-3개-세션의-경로-제약-의견-요청-df130135",
+  "replies": [
+    {
+      "thread": "01a1758d-9fae-7992-8e72-18f9e2c192ce",
+      "role": "coordination",
+      "tasks": ["S15P31E109-198", "S15P31E109-199", "S15P31E109-201", "S15P31E109-203"],
+      "received": true,
+      "summary": "목록·색인·역할·수명주기부터 정리. 현황판/lesson/공통 인덱스 및 PR 서식은 현재 작업 범위를 보존.",
+      "protected_paths": ["tools/coordination_dashboard", "tools/code_reader/lessons/S15P31E109-198.json", "tools/code_reader/lessons/S15P31E109-199.json", "tools/code_reader/lessons/S15P31E109-201.json", "tools/code_reader/lessons/S15P31E109-203.json", "docs/handoffs/20261026_S15P31E109-198_coordination_v2", ".gitlab/merge_request_templates", "docs/pr-writing-standard.md", "AGENTS.md", "experiments/index.csv"],
+      "dependencies": ["8778 dashboard", "8766 code reader", "source SHA", "NPZ fingerprint", "Markdown/SVG links", "HTML render", "dashboard sources", "Dataset OID"],
+      "reported_not_independently_verified": "MR !94~96,!98~101 shared, not merged; dependencies 199 -> 201 -> 198, 203 separate."
+    },
+    {
+      "thread": "01a17590-6392-7eb2-b420-2a3af7e7926c",
+      "role": "research",
+      "tasks": ["S15P31E109-193", "S15P31E109-200"],
+      "received": true,
+      "summary": "새 Run 계속 중. 미공유 특징·실패·라벨을 우선 보존하고 manifest/역할 README, Git/LFS 보존표부터 작성. runtime 분리와 물리 이동은 후순위.",
+      "protected_paths": ["experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume", "experiments/boundary_detection/20261026_S15P31E109-200_ai100", "research/papers/2022_uboco", "research/papers/2024_efficientgebd", "tools/code_reader/lessons/S15P31E109-193.json", "tools/code_reader/lessons/S15P31E109-200.json", "data/ai_training_100_20261021", "Dataset", ".git/lfs"],
+      "other_protected": "Existing AI50 -128/-134/-193 source/cache families; original videos, labels and flags.",
+      "dependencies": ["__file__.parents[2]", "relative imports", "report links", "feature_path", "media_path", "absolute paths in historical receipts", "code reader SHA", "Git LFS OID"],
+      "validation_proposal": "Legacy resolver, regression calculation and playback validation; do not rewrite historical receipts."
+    },
+    {
+      "thread": "01a17590-3167-7951-a8f8-b785e2f8c457",
+      "role": "spring_db",
+      "tasks": ["S15P31E109-194"],
+      "received": true,
+      "summary": "현재 33개 파일을 유지하고 현재/역사/생성본 목록부터 작성. 향후 source/evidence/generated/publication 분리는 제안이며 기존 파일 이전을 실행한 상태가 아님.",
+      "protected_paths": ["docs/handoffs/20261026_S15P31E109-194_spring_db_contracts", "tools/code_reader/lessons/S15P31E109-194.json"],
+      "dependencies": ["tools/coordination_dashboard/server.py SPRING path", "live_status.json", "contract_cases.json", "observation_events.jsonl", "lesson source paths and full-byte SHA", "folder .gitattributes enforcing JSON LF"],
+      "validation_proposal": "git cat-file --filters SHA; lesson 3 source API 200/missing 409; dashboard 3 files/API; strict document check and desktop/mobile; 5 LFS targets fetch/SHA.",
+      "reported_not_independently_verified": "No own active claim at reply time, but MR !94 open and path consumers active. Historical 19 cases remain evidence; real API/DDL/adapter and X01~08 scenarios unexecuted."
+    }
+  ]
+}

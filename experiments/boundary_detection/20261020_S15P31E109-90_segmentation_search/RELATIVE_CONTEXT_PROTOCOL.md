@@ -1,0 +1,23 @@
+# W33: fixed relative-context descriptors at frozen proposal positions
+
+Question: does removing static per-video appearance,or comparing normalized change directions,improve annotation agreement over W32 context-template rescoring? Previous W32 main F1 is43.8492%,uniform-background restricted F1 44.0440%,and separate proposal-background interval policy IoU55.2613%. None meets85%;the restricted F1 is essentially tied W31. These development results motivate the next method,not evidence that it will improve.
+
+Same32 videos/22 source groups;451 personal human-reviewed segments/419 boundaries assumed GT unchanged. Exact W19 label-blind candidate union:6,807 outer-validation positions. Same outer folds,query/source-group exclusions,positive/background index banks,nearest3 distance ratio,four fixed score mixtures,four floors,three spacings andthree caps as W32. Never use query GT counts or shift/fill candidate timestamps. Original labels,including consecutive same-label splits,remain intact.
+
+Compare three fixed descriptors,each on the same3 frozen encoders and1/2s windows:
+
+- `transition`: byte-identical original context helper and float32 accumulation. Preserve all1,728 original configuration IDs/settings as exact controls.
+- `unit_difference`: compute right-window mean minus left-window mean with float64 accumulation;then float32 unit-normalize the difference. Norms at or below1e-6 become zero. The first frame has an empty left window and is explicitly zero. This removes amplitude and emphasizes direction,which may amplify weak noisy changes;do not assume improvement.
+- `centered_transition`: independently subtract each video's full unlabeled temporal mean,then construct the same normalized concatenation(left,right,2*(right-left)) using float64 accumulation. Full-video statistics are allowed for offline segmentation and use no labels or other-video normalization. This may remove useful state information;it is a fixed numerical transform,not a fitted encoder,projection or trainable head.
+
+The two new descriptors share no fitted weights;existing CLIP/DINO weights and cached features remain fixed. No new encoder forwards,other model,paid API call or supervised head training. All scores remain heuristic distance ratios,not calibrated probabilities.
+
+Grid:1,728 original settings x3 descriptor modes=5,184 configurations,165,888 saved validation conditions,663,552 outer-query evaluations. Reuse metrics for identical cut sets;configuration count is not independent method count. Main F1 and separate interval-IoU settings selected only on outer-training queries. Predeclare saved restrictions:each descriptor mode has1,728 otherwise identical settings (192 selected rows total);each negative mode has2,592 otherwise identical settings (128 selected rows). These are subordinate analyses,not new independent experiments.
+
+Speed change:remove nonpositive-utility candidates before calling the original spacing/cap DP. Do not change the DP recurrence,tie rule or output timestamps. A6,000-case randomized comparison checks exact selected timestamps,including zero/negative utilities,ties,empty/oversized caps and exact minimum spacing. Full-run independent comparison must also confirm all55,296 saved W32 control arrays and128 reference pools unchanged. Preserve failures rather than relabel mismatches as an algorithm improvement.
+
+Implementation tests:72 unit tests passed,including old-control equality,constant-background invariance,constant-video zeros,amplitude/sign behavior,unit norms,and exact DP pruning equality. Tests verify numerical invariants,not video performance. Code/config/protocol must be committed and pushed before the numerical run. Record actual source/dependency/config hashes and CPU environment. Save all configurations,predictions,selection tables and failures.
+
+After completion:independent maximum-cardinality boundary matching and scalar/NetworkX interval matching,full membership/spacing/cap coverage,reference-bank indexing/exclusions,4,608 score-summary rows,320 saved conditional matching rows,W32 controls,density/exact-string rarity slices,FP/minute,symmetric IoU,and rule-selected original missed/extra-cut frame review. Preserve generation-time review flags and record actual agent review separately. Main/conditional policies and F1/IoU selections remain distinct. Development-exposed cohort,not independent final testing. Targets remain85% F1 at+/-1s one-to-one and separate85% interval IoU.
+
+The expanded verifier is re-run against completed W32 saved data into a separately named receipt before W33 launch. Preserve W32 historical receipts and actual execution source hashes. Newly authored transforms cannot retroactively change its original execution identity.

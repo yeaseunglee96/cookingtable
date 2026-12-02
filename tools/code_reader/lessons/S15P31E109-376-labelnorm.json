@@ -1,0 +1,331 @@
+{
+ "schema_version": "1.0",
+ "id": "S15P31E109-376-labelnorm",
+ "title": "Luna 라벨 낱말 정리로 두 번 읽기 경계 일치(천장) 재기",
+ "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-376",
+ "issues": [
+  {
+   "key": "S15P31E109-376",
+   "url": "https://ssafy.atlassian.net/browse/S15P31E109-376",
+   "relation": "구현(낱말 정리 실험·S1 한계 판단 문서)"
+  }
+ ],
+ "snapshot": {
+  "head": "87002bf33c6b539f15fe9d5a254409c40ae16e16",
+  "dirty": false,
+  "digest": "94cb353cbe5ad905e0714e87861d056b9d93a1c77a9e6bdd6eebb754a2cb18cd",
+  "mode": "commit-blob-hashes"
+ },
+ "sources": {
+  "main": {
+   "path": "experiments/boundary_detection/20261102_luna_label_normalization/run.py",
+   "sha256": "a7fec0e317199c5ada8a112f5ab1777eac928510ad0ee8c2401ca069ed0b1eb7",
+   "start_line": 171,
+   "end_line": 215,
+   "commit": "87002bf33c6b539f15fe9d5a254409c40ae16e16"
+  },
+  "hook": {
+   "path": "experiments/boundary_detection/20261102_luna_label_normalization/run.py",
+   "sha256": "a7fec0e317199c5ada8a112f5ab1777eac928510ad0ee8c2401ca069ed0b1eb7",
+   "start_line": 27,
+   "end_line": 48,
+   "commit": "87002bf33c6b539f15fe9d5a254409c40ae16e16"
+  },
+  "vocab": {
+   "path": "experiments/boundary_detection/20261102_luna_label_normalization/run.py",
+   "sha256": "a7fec0e317199c5ada8a112f5ab1777eac928510ad0ee8c2401ca069ed0b1eb7",
+   "start_line": 51,
+   "end_line": 80,
+   "commit": "87002bf33c6b539f15fe9d5a254409c40ae16e16"
+  },
+  "n1": {
+   "path": "experiments/boundary_detection/20261102_luna_label_normalization/norm.py",
+   "sha256": "bc30883d375e0b3ae3e9ed69adf8c8ff003c4f6f7389dc31f05bd91cc91a1440",
+   "start_line": 8,
+   "end_line": 51,
+   "commit": "87002bf33c6b539f15fe9d5a254409c40ae16e16"
+  },
+  "carry": {
+   "path": "experiments/boundary_detection/20261102_luna_label_normalization/norm.py",
+   "sha256": "bc30883d375e0b3ae3e9ed69adf8c8ff003c4f6f7389dc31f05bd91cc91a1440",
+   "start_line": 53,
+   "end_line": 70,
+   "commit": "87002bf33c6b539f15fe9d5a254409c40ae16e16"
+  },
+  "cluster": {
+   "path": "experiments/boundary_detection/20261102_luna_label_normalization/norm.py",
+   "sha256": "bc30883d375e0b3ae3e9ed69adf8c8ff003c4f6f7389dc31f05bd91cc91a1440",
+   "start_line": 72,
+   "end_line": 108,
+   "commit": "87002bf33c6b539f15fe9d5a254409c40ae16e16"
+  },
+  "n5": {
+   "path": "experiments/boundary_detection/20261102_luna_label_normalization/norm.py",
+   "sha256": "bc30883d375e0b3ae3e9ed69adf8c8ff003c4f6f7389dc31f05bd91cc91a1440",
+   "start_line": 110,
+   "end_line": 131,
+   "commit": "87002bf33c6b539f15fe9d5a254409c40ae16e16"
+  },
+  "score": {
+   "path": "experiments/boundary_detection/20261102_luna_label_normalization/run.py",
+   "sha256": "a7fec0e317199c5ada8a112f5ab1777eac928510ad0ee8c2401ca069ed0b1eb7",
+   "start_line": 83,
+   "end_line": 110,
+   "commit": "87002bf33c6b539f15fe9d5a254409c40ae16e16"
+  },
+  "summ": {
+   "path": "experiments/boundary_detection/20261102_luna_label_normalization/run.py",
+   "sha256": "a7fec0e317199c5ada8a112f5ab1777eac928510ad0ee8c2401ca069ed0b1eb7",
+   "start_line": 113,
+   "end_line": 160,
+   "commit": "87002bf33c6b539f15fe9d5a254409c40ae16e16"
+  },
+  "prereg": {
+   "path": "experiments/boundary_detection/20261102_luna_label_normalization/preregistration.md",
+   "sha256": "4f41dca68e7b6fe0a80d65098d0f196809e78538577838bafbf79d74fd4765a7",
+   "start_line": 48,
+   "end_line": 61,
+   "commit": "87002bf33c6b539f15fe9d5a254409c40ae16e16"
+  }
+ },
+ "steps": [
+  {
+   "id": "main",
+   "title": "입구: dev와 test 두 단계",
+   "source_ids": [
+    "main",
+    "prereg"
+   ],
+   "explanation": "run.py main()은 dev_clips.json의 개발 클립으로 어휘를 만들고 규칙 10개를 준비한 뒤, dev면 모든 규칙을 개발 클립에, test면 choice.json에 적힌 규칙과 N0만 시험 20클립에 적용한다. test는 choice.json이 커밋되지 않았으면 멈춘다. 결과는 runs/<단계>/results.json과 per_clip.json이다.",
+   "input": "dev 또는 test",
+   "output": "규칙별 천장·무작위·보존도 요약",
+   "reason": "사전 등록 5절: 개발에서 고르고 시험엔 한 번만",
+   "question": "시험을 두 번 돌리면요?",
+   "answer": "코드로 막지는 않는다. choice.json 커밋 여부만 본다. 한 번만 돌리는 것은 절차(사전 등록)로 지킨다.",
+   "next": [
+    "hook"
+   ]
+  },
+  {
+   "id": "hook",
+   "title": "f5 채점 코드를 읽기 전용으로 빌리기",
+   "source_ids": [
+    "hook"
+   ],
+   "explanation": "load_bench()가 f5 worktree의 bench.py를 파일 경로로 불러 setup()까지 부른다. 그다음 lab.luna_rows를 감싸서, NORMED에 (클립, 'nA'/'nB')로 넣어 둔 정리된 라벨이 있으면 그것을, 없으면 원래 판독을 돌려준다. 그래서 bench.luna_part(v, n, 'nA')가 정리된 라벨로 같은 강도를 계산한다.",
+   "input": "f5 bench.py, 375 lab·zeroshot",
+   "output": "정리된 라벨로 계산하는 같은 강도 함수",
+   "reason": "채점식을 새로 쓰지 않고 f5와 똑같은 계산을 쓰기 위해",
+   "question": "f5 코드를 고치나요?",
+   "answer": "아니다. 이 프로세스 안에서 lab.luna_rows 이름만 바꿔 끼운다. 그래서 run.py를 import만 해도 f5 bench가 열리고 GPU 글 인코더가 준비된다.",
+   "next": [
+    "vocab"
+   ]
+  },
+  {
+   "id": "vocab",
+   "title": "개발 어휘와 규칙 10개",
+   "source_ids": [
+    "vocab"
+   ],
+   "explanation": "dev_vocab()이 개발 클립 두 판독(기준·다시 읽기)의 대상·행위 낱말 빈도를 센다. make_rules()가 N0~N3, N4(CLIP 글 임베딩 묶기, τ 0.80·0.85·0.90), N5(영상별 어휘, 3·5·10%)를 만든다. N4의 대표 낱말은 개발 어휘에서만 나온다.",
+   "input": "개발 클립 라벨",
+   "output": "규칙 함수 사전",
+   "reason": "시험 어휘로 규칙을 만들지 않기 위해",
+   "question": "시험에만 나오는 낱말은요?",
+   "answer": "N1은 단수화에만 개발 어휘를 쓰고, N4는 대표에 묶이지 않으면 그대로 둔다(grow=False).",
+   "next": [
+    "n1"
+   ]
+  },
+  {
+   "id": "n1",
+   "title": "고른 규칙 N1: 표기 통일",
+   "source_ids": [
+    "n1"
+   ],
+   "explanation": "_clean이 소문자·공백·밑줄을 정리하고, obj1이 앞 형용사(ADJ 13개)를 떼고 board를 cutting board로 바꾸고 singular로 복수를 단수로 바꾼다. verb1은 idle·빈 값을 none으로 바꾼다. n1은 행마다 object·verb만 바꾸고 t·desc는 그대로 둔다.",
+   "input": "라벨 행 {t, verb, object, desc}",
+   "output": "같은 모양의 정리된 행",
+   "reason": "한 판독 안에서 표기만 다른 가짜 바뀜을 지우기",
+   "question": "다른 판독을 보나요?",
+   "answer": "보지 않는다. 판독 하나만 보고 바꾼다. 그래야 두 판독 일치를 공정하게 잰다.",
+   "next": [
+    "carry"
+   ]
+  },
+  {
+   "id": "carry",
+   "title": "N2·N3: 빈 대상 이어 쓰기와 동사 묶음",
+   "source_ids": [
+    "carry"
+   ],
+   "explanation": "carry가 빈 대상과 뭉뚱그린 대상(GENERIC 11개)을 바로 앞의 구체적인 대상으로 채운다. n3은 그 위에 VERB_GROUPS(handle·mix·press)로 동사를 묶는다.",
+   "input": "N1 행",
+   "output": "N2·N3 행",
+   "reason": "food↔fish처럼 뭉뚱그린 이름의 흔들림 줄이기",
+   "question": "왜 고르지 않았나요?",
+   "answer": "개발에서 보존도(자세히)가 0.83으로 떨어지고 천장 평균은 N1보다 낮았다. 진짜 바뀜까지 지운 것으로 보인다.",
+   "next": [
+    "cluster"
+   ]
+  },
+  {
+   "id": "cluster",
+   "title": "N4: CLIP 글 임베딩으로 동의어 묶기",
+   "source_ids": [
+    "cluster"
+   ],
+   "explanation": "Clusterer가 개발 어휘를 빈도순으로 돌며, 이미 있는 대표와 코사인 ≥ τ이면 그 대표로, 아니면 새 대표로 둔다. assign()은 시험 낱말을 대표에 묶되 새 대표는 만들지 않는다.",
+   "input": "낱말",
+   "output": "대표 낱말",
+   "reason": "MPTVA 생각(글 임베딩으로 이름 맞추기)을 판독 뒤 정리로 옮김",
+   "question": "결과는요?",
+   "answer": "개발 31클립에서 자세히 천장이 −0.015~−0.043 내려갔다. cut→stir처럼 다른 행위를 묶었다(runs/dev/cluster_maps.json).",
+   "next": [
+    "n5"
+   ]
+  },
+  {
+   "id": "n5",
+   "title": "N5: 영상별 고정 어휘",
+   "source_ids": [
+    "n5"
+   ],
+   "explanation": "그 판독에서 비율이 rare 미만인 낱말을 같은 판독에서 자주 나온 낱말 중 가장 가까운 것(코사인 ≥ 0.75)으로 바꾼다. 대상·행위 따로.",
+   "input": "N2 행",
+   "output": "어휘가 줄어든 행",
+   "reason": "OVTAS 생각(고정 어휘에 대응)을 판독 뒤 정리로 옮김",
+   "question": "결과는요?",
+   "answer": "개발에서 자세히 천장이 −0.027~−0.081로 가장 많이 떨어졌다.",
+   "next": [
+    "score"
+   ]
+  },
+  {
+   "id": "score",
+   "title": "한 클립 채점: 천장·무작위·보존도·동점",
+   "source_ids": [
+    "score"
+   ],
+   "explanation": "score_clip이 기준·다시 읽기 라벨에 같은 규칙을 적용해 NORMED에 넣고, bench.luna_part로 강도를 만든 뒤 bench.peaks로 굵기별 경계를 뽑는다. 정리한 다시 읽기 ↔ 정리한 기준(ceil), 무작위 ↔ 정리한 기준(rand), 정리한 기준 ↔ 원래 기준(keep), 정리한 다시 읽기 ↔ 원래 기준(cross)을 bench.counts로 센다. ties는 봉우리 없이 순서로만 뽑힌 경계 수다.",
+   "input": "클립, 규칙",
+   "output": "굵기별 (맞은 수, 예측 수, 기준 수)",
+   "reason": "천장이 오른 것이 기준 정의가 바뀐 덕인지 함께 보기",
+   "question": "규칙이 모든 라벨을 하나로 묶으면요?",
+   "answer": "강도가 평평해져 경계가 순서로만 뽑히고 두 판독이 우연히 같아진다. ties 비율 ≤ 0.05 가드로 막는다(실제 0.002 이하).",
+   "next": [
+    "summ"
+   ]
+  },
+  {
+   "id": "summ",
+   "title": "요약과 고르기",
+   "source_ids": [
+    "summ"
+   ],
+   "explanation": "summarize가 클립 합산 F1을 듬성(분당 1·2)·분당 4·자세히(6·8·12)로 묶고 클립 부트스트랩 2000회로 95% 구간과 N0 대비 짝지은 차이를 낸다. choose는 가드(동점 ≤ 0.05, 보존도 자세히 ≥ 0.6)를 지난 규칙 중 (듬성+자세히)/2 최고를 고르고, 앞쪽 규칙이 0.005 안이면 앞쪽을 고른다.",
+   "input": "클립별 개수",
+   "output": "results.json, choice",
+   "reason": "사전 등록 5절 그대로",
+   "question": "고른 결과는?",
+   "answer": "N1. 시험에서 듬성 +0.025(+0.003~+0.041), 자세히 +0.000. N1 다시 읽기를 원래 기준과 비교하면 이득이 없어, 기준 정의가 바뀐 몫이다.",
+   "next": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "main",
+   "to": "hook",
+   "kind": "imports",
+   "source_ids": [
+    "main",
+    "hook"
+   ]
+  },
+  {
+   "from": "main",
+   "to": "vocab",
+   "kind": "calls",
+   "source_ids": [
+    "main",
+    "vocab"
+   ]
+  },
+  {
+   "from": "vocab",
+   "to": "n1",
+   "kind": "calls",
+   "source_ids": [
+    "vocab",
+    "n1"
+   ]
+  },
+  {
+   "from": "n1",
+   "to": "carry",
+   "kind": "calls",
+   "source_ids": [
+    "n1",
+    "carry"
+   ]
+  },
+  {
+   "from": "vocab",
+   "to": "cluster",
+   "kind": "calls",
+   "source_ids": [
+    "vocab",
+    "cluster"
+   ]
+  },
+  {
+   "from": "vocab",
+   "to": "n5",
+   "kind": "calls",
+   "source_ids": [
+    "vocab",
+    "n5"
+   ]
+  },
+  {
+   "from": "main",
+   "to": "score",
+   "kind": "calls",
+   "source_ids": [
+    "main",
+    "score"
+   ]
+  },
+  {
+   "from": "score",
+   "to": "hook",
+   "kind": "data_flow",
+   "source_ids": [
+    "score",
+    "hook"
+   ]
+  },
+  {
+   "from": "main",
+   "to": "summ",
+   "kind": "calls",
+   "source_ids": [
+    "main",
+    "summ"
+   ]
+  }
+ ],
+ "action": {
+  "type": "code_reading.open",
+  "method": "GET",
+  "href": "/read/S15P31E109-376-labelnorm",
+  "walkthrough_id": "S15P31E109-376-labelnorm",
+  "snapshot_digest": "94cb353cbe5ad905e0714e87861d056b9d93a1c77a9e6bdd6eebb754a2cb18cd"
+ },
+ "limitations": [
+  "채점식은 f5 bench.py(로컬 브랜치)를 불러 쓰며 이 자료에는 그 코드를 넣지 않았다. f5 worktree가 있어야 run.py가 돈다.",
+  "판단 문서(research/decisions/20261102_s1_limit_decision.md)는 다른 세션 결과를 옮긴 문서라 코드 읽기 대상에서 뺐다.",
+  "코드 파일이 바뀌면 409로 중단한다. 읽음 표시는 승인·MR 허가가 아니다."
+ ]
+}

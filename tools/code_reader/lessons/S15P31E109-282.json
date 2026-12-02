@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-282",
+  "title": "S2 철회 원인 분석에서 재검증까지 코드는 어떻게 이어지나?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-282",
+  "snapshot": {
+    "head": "488eb7576710b425fee7ae9b96b004c54678f9a9",
+    "dirty": true,
+    "digest": "2967c482034810ce8dc9bee195d166fcaaf24551f77e447be11bf07103dbd50b",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "classify": {
+      "path": "experiments/frame_sampling/20261028_S15P31E109-282_s2_margin_only/step1/analyze.py",
+      "sha256": "d7290435a587c5f0657cdcc3067ead61c4e159b3144ff53ae834afa4a0e0e021",
+      "start_line": 19,
+      "end_line": 39
+    },
+    "misread": {
+      "path": "experiments/frame_sampling/20261028_S15P31E109-282_s2_margin_only/step2/oracle_misread.py",
+      "sha256": "f872876281994420f553cc80132c18d9ed68024bebcab72ab67f08928444872e",
+      "start_line": 19,
+      "end_line": 40
+    },
+    "score": {
+      "path": "experiments/frame_sampling/20261028_S15P31E109-282_s2_margin_only/step3/score.py",
+      "sha256": "9342e111cee0e1e8b534e68a68a9c6d7792da7674cb35d3ff30696e9081a05b5",
+      "start_line": 34,
+      "end_line": 40
+    }
+  },
+  "steps": [
+    {
+      "id": "classify",
+      "title": "놓친 경계마다 원인 붙이기",
+      "source_ids": [
+        "classify"
+      ],
+      "explanation": "m2_n8_b0은 찾고 m1_n16_b0은 놓친 정답 경계마다, 양옆 정답 구간에 뽑힌 프레임 수와 판독 라벨을 보고 관측 안 함(A)·판독 오류(B)·매칭 규칙(C)으로 나눕니다.",
+      "input": "두 조건의 경계 파일, 선별 파일, 판독 기록, 정답",
+      "output": "missed_by_m1_n16.csv(24행)",
+      "reason": "원인을 알아야 무엇을 바꿀지 하나만 고를 수 있습니다.",
+      "question": "왜 m1만 찾은 경계는 따로 세나요?",
+      "answer": "순손실(24−12=12)이 -239 재현율 차이와 맞는지 확인하려고요.",
+      "next": [
+        "misread"
+      ]
+    },
+    {
+      "id": "misread",
+      "title": "오판독을 섞은 오라클",
+      "source_ids": [
+        "misread"
+      ],
+      "explanation": "뽑힌 프레임마다 확률 p로 앞이나 뒤 정답 단계의 라벨을 붙여 판독 실수를 흉내 냅니다. p=0·0.1·0.2, seed 20개 평균. 선별·경계·매칭은 -180 코드 그대로입니다.",
+      "input": "조건 ID, 정답 구간",
+      "output": "results.csv(분당 프레임, P/R/F1, 짧은 구간 재현율)",
+      "reason": "완벽 판독 오라클은 -239에서 손실을 과소평가했기 때문입니다.",
+      "question": "실제 판독과 같은가요?",
+      "answer": "아니요. 오류 모양을 가정한 시뮬레이션이며, 실제로는 손실이 약 두 배였습니다.",
+      "next": [
+        "score"
+      ]
+    },
+    {
+      "id": "score",
+      "title": "같은 날 두 조건 채점과 부트스트랩",
+      "source_ids": [
+        "score"
+      ],
+      "explanation": "-180 evaluate.py를 바꾸지 않고 불러 영상별 지표를 만든 뒤, 16편을 2,000번 다시 뽑아 제안−비교 기준 차이의 95% 구간을 냅니다(seed 20261027).",
+      "input": "run 20261028_s2_282의 영상별 지표",
+      "output": "results.txt",
+      "reason": "-239와 같은 채점·같은 부트스트랩이라야 두 결과를 나란히 볼 수 있습니다.",
+      "question": "왜 영상 단위로 뽑나요?",
+      "answer": "같은 영상 안 경계들은 서로 독립이 아니어서요.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "classify",
+      "to": "misread",
+      "kind": "data_flow",
+      "source_ids": [
+        "classify",
+        "misread"
+      ],
+      "explanation": "관측 안 함이 주원인이라 안전망은 두고 마진만 바꾸는 후보를 오라클로 비교했습니다."
+    },
+    {
+      "from": "misread",
+      "to": "score",
+      "kind": "data_flow",
+      "source_ids": [
+        "misread",
+        "score"
+      ],
+      "explanation": "고른 m1_n8_b0을 실제 판독한 뒤 채점합니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-282",
+    "walkthrough_id": "S15P31E109-282",
+    "snapshot_digest": "2967c482034810ce8dc9bee195d166fcaaf24551f77e447be11bf07103dbd50b"
+  },
+  "limitations": [
+    "검증: 보고서 검사기 v2.1 오류 0, 같은 날 실제 판독 617회·실패 0. 1회 실행, 개발 노출 자료.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

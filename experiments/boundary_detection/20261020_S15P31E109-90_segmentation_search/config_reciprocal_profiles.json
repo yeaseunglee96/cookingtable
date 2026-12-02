@@ -1,0 +1,20 @@
+{
+  "task": "S15P31E109-90",
+  "score_archive_run": "20261020_wave36_query_calibration32",
+  "joint_endpoint_curve_source_run": "20261020_wave42_joint_profiles32",
+  "frozen_policy_run": "20261020_wave42_joint_profiles32/j",
+  "reciprocal_pilot": "20261020_reciprocal_pilot_v1",
+  "methods": ["one_way", "reverse1", "reverse3", "reverse7"],
+  "profile_windows_s": [2, 4],
+  "negative_modes": ["uniform", "proposals"],
+  "profile_weights": [0.25, 0.5, 0.75],
+  "base_objectives": ["boundary_f1", "interval_iou"],
+  "floors": [0.35, 0.45, 0.5, 0.55],
+  "spacing_s": [0.5, 1, 2],
+  "cap_per_min": [null, 6],
+  "expected_configurations": 2738,
+  "paid_api_calls_allowed": false,
+  "new_encoder_training": false,
+  "new_trainable_head": false,
+  "status": "frozen_before_detector_metrics"
+}

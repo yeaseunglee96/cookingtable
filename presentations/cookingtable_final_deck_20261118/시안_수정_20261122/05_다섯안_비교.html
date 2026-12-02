@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5장 다섯 안 비교</title>
+<style>
+@font-face{font-family:P;src:url(../assets/PretendardVariable.woff2) format("woff2");font-weight:100 900}
+:root{--paper:#FBF6EC;--ink:#2E1F14;--accent:#c9440d;--muted:#7a6656;--line:#e4d9c8}
+html,body{margin:0;height:100%;background:#111;overflow:hidden;font-family:P,sans-serif;color:var(--ink);word-break:keep-all}
+#deck{position:absolute;width:1920px;height:1080px;left:50%;top:50%;transform-origin:0 0;background:var(--paper);padding:48px 70px;box-sizing:border-box}
+h1{font-size:44px;margin:0;font-weight:800}
+.msg{font-size:32px;color:var(--muted);font-weight:600;margin:10px 0 26px;line-height:1.4}
+.msg b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 30px;width:1600px;margin:0 auto}
+figure{margin:0}
+figure img{width:100%;display:block;border-radius:12px;border:3px solid var(--line);aspect-ratio:16/9;object-fit:cover}
+figure.pick img{border:6px solid var(--accent)}
+figcaption{font-size:32px;font-weight:800;margin-top:10px;line-height:1.3}
+figcaption small{display:block;font-size:32px;font-weight:600;color:var(--muted)}
+.tag{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:0 16px;font-size:28px;margin-left:10px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div id="deck">
+  <h1>5장 다섯 안 · 넘겨 보기는 05_다섯안.html (→ 키)</h1>
+  <p class="msg">5장이 전할 한 문장: <b>로보터블이 낸 과제는 요리 영상 한 편을 네 단계(후보 찾기 → 장면 고르기 → AI 판독 → 구간 확정)로 좁혀 단계와 이름을 붙이는 것이고, 사람이 나눈 경계와 비교해 평가한다.</b> (앞 4장: 로봇에게는 단계가 필요 / 뒤 6장: 라벨 작업에 사람 시간 68배)</p>
+  <div class="grid">
+    <figure><img src="captures/05_지금.jpg" alt="지금 5장"><figcaption>지금 5장<small>작은 글자 22~34px가 많음</small></figcaption></figure>
+    <figure><img src="captures/05_안1.jpg" alt="①"><figcaption>① 지금 구성 다듬기<small>설명 줄을 빼고 단계 이름을 크게</small></figcaption></figure>
+    <figure class="pick"><img src="captures/05_안2.jpg" alt="②"><figcaption>② 영상 한 편 위의 타임라인<span class="tag">추천</span><small>실제 영상이 흐르고 아래 막대에 단계가 쌓임</small></figcaption></figure>
+    <figure><img src="captures/05_안3.jpg" alt="③"><figcaption>③ 들어가는 것 / 나오는 것<small>영상 한 편 → 7단계 시작 시각</small></figcaption></figure>
+    <figure><img src="captures/05_안4.jpg" alt="④"><figcaption>④ 질문 한 줄 + 답 카드<small>짙은 장, 1.2초마다 카드 하나</small></figcaption></figure>
+    <figure><img src="captures/05_안5_뜬순간.jpg" alt="⑤"><figcaption>⑤ 카드가 가운데로 크게 → 제자리<small>4장 B안과 같은 연출</small></figcaption></figure>
+  </div>
+</div>
+<script>
+(() => { const d = document.getElementById('deck'); const fit = () => { const s = Math.min(innerWidth / 1920, innerHeight / 1080); d.style.transform = `scale(${s}) translate(-50%,-50%)`; }; addEventListener('resize', fit); fit(); })();
+</script>
+</body>
+</html>

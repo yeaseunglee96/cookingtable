@@ -1,0 +1,57 @@
+{
+  "status": "plots_generated_agent_review_pending",
+  "video_id": "07562391322b",
+  "cases": [
+    {
+      "time_s": 79.061,
+      "label": "Leaving to cook",
+      "figure": "case_79_061.svg",
+      "heatmap_upper_limit_p99": 0.14907079066190893
+    },
+    {
+      "time_s": 182.016,
+      "label": "Leaving to cook",
+      "figure": "case_182_016.svg",
+      "heatmap_upper_limit_p99": 0.14907079066190893
+    }
+  ],
+  "code_commit": "d585a531a6f9cb99b0cdb1895d191f854d6eabaf",
+  "code_sha256": "fe1d7cadf4f3a7d070408cb945bf1deb018a65f0071fde5e47e91997698512c4",
+  "signal_code_sha256": "61f8183e44fd73da4463a520c253e1c1a93b301c1ee6b1799c103ef61c2ecfff",
+  "config_sha256": "39a12557b308adf64af41fd3361b9b27ba4cd2d4cb246abccbde87a492b46beb",
+  "feature_receipt": {
+    "source": "experiments/boundary_detection/20261020_S15P31E109-90_segmentation_search/feature_sets/20261020_dino_spatial_tiles_2fps_v1/features/07562391322b.npz",
+    "sha256": "e656d065f26a33e338b674dcc06fd656abfcbcfec1b76d3c6645329865f8257a",
+    "samples": 517,
+    "tile_shape": [
+      517,
+      16,
+      768
+    ],
+    "batches": 33,
+    "elapsed_seconds": 128.97077060000083,
+    "prior_global_cache_sha256": "7d0743bee4f0b205555feb5249a7207c446cfb22b4ed7ef3066ebe27f96d4f41",
+    "max_global_abs_error": 1.341104507446289e-07,
+    "max_tile_unit_norm_error": 7.283687591552734e-05,
+    "original_video_sha256": "07562391322b05b4b5fa0be99a7f5dd8de5cfcc41a1e0a1d72859c752d010b0f",
+    "model": "facebook/dinov2-base",
+    "weight_sha256": "d73036b56966966d07975d696bde331762f37297e2f095de8cea0040c3aa0841",
+    "thinking_level": null,
+    "paid_api_calls": 0
+  },
+  "classic_feature_receipt": {
+    "source": "experiments\\boundary_detection\\20261016_S15P31E109-31_weekend\\runs\\20261016_initial\\features\\07562391322b.npz",
+    "sha256": "26ec68b7526c4931e2417a6233419afb325afb09a2c2c5e57814b781d768dc38",
+    "reused": true
+  },
+  "label_sha256": "dc601bd86a7893c9eed21f6722060bbd17ded5806bb1bb5fb6d91b5458bb1664",
+  "model_calls": 0,
+  "paid_calls": 0,
+  "case_selection": "Previously documented quiet-state false negatives at 79.061 and 182.016 seconds; not selected by new detector performance.",
+  "limitations": [
+    "Single-video post-hoc feature inspection, not a benchmark result or independent test.",
+    "Ranks are within-video relative scores, not calibrated probabilities. Heatmap shared scale is full-video p99 across tiles.",
+    "Tile locations are in the official DINO center-cropped input, not verified hands or pans.",
+    "Only this per-video feature cache is required and SHA-checked. Full feature extraction may still be running."
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "jira": "S15P31E109-193",
+  "run": "consensus_v2",
+  "state": "BOUNDED_ROUND_COMPLETE",
+  "pooled_held": {
+    "1": {
+      "tp": 122,
+      "fp": 347,
+      "fn": 164,
+      "precision": 0.2601279317697228,
+      "recall": 0.42657342657342656,
+      "f1": 0.32317880794701986
+    },
+    "3": {
+      "tp": 192,
+      "fp": 277,
+      "fn": 94,
+      "precision": 0.4093816631130064,
+      "recall": 0.6713286713286714,
+      "f1": 0.5086092715231788
+    },
+    "5": {
+      "tp": 221,
+      "fp": 248,
+      "fn": 65,
+      "precision": 0.47121535181236673,
+      "recall": 0.7727272727272727,
+      "f1": 0.5854304635761589
+    }
+  },
+  "verification": {
+    "at": "2026-10-27T03:02:14.937251+00:00",
+    "candidate_assignment_checks": 336,
+    "normalized_control_equal": true,
+    "paired_group_bootstrap": {
+      "seed": 193,
+      "replicates": 5000,
+      "delta_f1_pp_95_percentile": [
+        -2.4138777514115084,
+        2.1803399852180325
+      ],
+      "limitation": "Only6historically exposed groups, unequal sizes; descriptive sensitivity, not independent confirmation."
+    },
+    "groups": [
+      {
+        "group": "unknown_source_all",
+        "before": [
+          159,
+          218,
+          72
+        ],
+        "after": [
+          158,
+          203,
+          73
+        ],
+        "selected": {
+          "method": "geometric",
+          "weight": 0.5
+        }
+      },
+      {
+        "group": "url:https://www.youtube.com/watch?v=5qbePpD4MsI",
+        "before": [
+          8,
+          5,
+          11
+        ],
+        "after": [
+          9,
+          5,
+          10
+        ],
+        "selected": {
+          "method": "geometric",
+          "weight": 0.5
+        }
+      },
+      {
+        "group": "url:https://www.youtube.com/watch?v=OsF1iIOmOUU",
+        "before": [
+          6,
+          23,
+          3
+        ],
+        "after": [
+          7,
+          30,
+          2
+        ],
+        "selected": {
+          "method": "arithmetic",
+          "weight": 0.5
+        }
+      },
+      {
+        "group": "url:https://www.youtube.com/watch?v=db3XAh7dIDw",
+        "before": [
+          9,
+          17,
+          2
+        ],
+        "after": [
+          10,
+          23,
+          1
+        ],
+        "selected": {
+          "method": "arithmetic",
+          "weight": 0.5
+        }
+      },
+      {
+        "group": "url:https://www.youtube.com/watch?v=gObtyEHrHuA",
+        "before": [
+          4,
+          6,
+          0
+        ],
+        "after": [
+          4,
+          8,
+          0
+        ],
+        "selected": {
+          "method": "arithmetic",
+          "weight": 0.5
+        }
+      },
+      {
+        "group": "url:https://www.youtube.com/watch?v=zsDQ1FKTFqk",
+        "before": [
+          4,
+          11,
+          8
+        ],
+        "after": [
+          4,
+          8,
+          8
+        ],
+        "selected": {
+          "method": "geometric",
+          "weight": 0.5
+        }
+      }
+    ],
+    "v1_addendum": "Preflight v1 verified label/cache identities, not original media bytes. Legacy loader emitted media_status full_sha256_verified with media_sha256:null when verify_media=False; that status is incorrect. v2 reran actual media SHA/LFS identity checks. Scores match v1."
+  },
+  "media_checks": {
+    "full_sha256_verified": 8,
+    "lfs_pointer_identity_only_original_bytes_unavailable": 8
+  },
+  "promotion": false,
+  "remaining": [
+    "Next hypothesis not run",
+    "Shared index and reader unchanged due another-session claims",
+    "Publication pending"
+  ],
+  "stable_improvement_confirmed": false
+}

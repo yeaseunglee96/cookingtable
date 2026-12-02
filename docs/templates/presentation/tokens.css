@@ -1,0 +1,54 @@
+/* 발표 디자인 토큰. 색·글꼴·크기·간격·모서리·움직임을 한곳에서 정합니다.
+   장(슬라이드)은 1280×720 고정 캔버스이고, 화면 크기에는 deck.js가 통째로 맞춥니다. 그래서 px 단위를 그대로 씁니다.
+   밝은 장(A)과 어두운 장(B)은 같은 이름의 변수를 다른 값으로 덮어써서, 부품은 어느 장에서든 같은 코드로 그려집니다. */
+:root{
+  /* 글꼴: Pretendard 하나만 씁니다. build.js가 저장소의 PretendardVariable.woff2를 HTML 안에 넣습니다. */
+  --ds-font:Pretendard,sans-serif;
+
+  /* 캔버스 */
+  --ds-w:1280px;--ds-h:720px;
+  --ds-pad-x:64px;--ds-pad-right:56px;--ds-pad-top:56px;--ds-pad-bottom:64px;
+  --ds-stage-bg:#DADCE0; /* 장 바깥(발표 화면의 여백) */
+
+  /* 글자 크기 */
+  --ds-text-hero:56px;   /* 표지·어두운 장 제목 */
+  --ds-text-title:44px;  /* 밝은 장 제목 */
+  --ds-text-number:34px; /* 큰 숫자 */
+  --ds-text-lead:17px;   /* 설명 문단 */
+  --ds-text-body:14.5px;
+  --ds-text-small:13px;
+  --ds-text-caption:12px;
+  --ds-tracking-title:-.035em;
+  --ds-leading-title:1.14;
+  --ds-leading-body:1.6;
+
+  /* 간격(4의 배수) */
+  --ds-space-1:4px;--ds-space-2:8px;--ds-space-3:12px;--ds-space-4:16px;--ds-space-5:22px;--ds-space-6:28px;--ds-space-7:36px;
+
+  /* 모서리 */
+  --ds-radius-pill:999px;--ds-radius-photo:22px;--ds-radius-card:18px;--ds-radius-chip:12px;--ds-radius-bar:4px;
+
+  /* 데이터 색(범주형, 고정 순서). 밝은 #FFFFFF·어두운 #0B0B0C 바탕 모두에서 dataviz 검증기 통과(2026-10-28).
+     색은 뜻을 따라갑니다: 한 덱 안에서 1번 색은 끝까지 같은 대상입니다. 순위가 바뀌어도 색을 바꾸지 않습니다. */
+  --ds-data-1:#C0751A;--ds-data-2:#6D4CBB;--ds-data-3:#1F8A70;
+  --ds-data-neutral:#9AA0A8; /* 기준선·무작위·기타 */
+
+  /* 상태(범주 색과 섞어 쓰지 않음. 항상 ✓ ✕ ▲ ▼ 같은 기호·글자와 함께) */
+  --ds-good:#1F9D55;--ds-good-bg:#E9F5EF;--ds-good-ink:#1F6B47;
+  --ds-bad:#9B1C1C;
+
+  /* 움직임 */
+  --ds-ease:cubic-bezier(.2,.8,.2,1);
+  --ds-dur-fast:.2s;--ds-dur:.35s;--ds-dur-slow:.55s;
+}
+
+/* A: 밝은 장 */
+.ds-light{
+  --ds-bg:#FFFFFF;--ds-surface:#F3F4F6;--ds-ink:#111214;--ds-muted:#6B7079;--ds-faint:#8A8F98;--ds-line:#E6E7EA;
+  --ds-pill-bg:#F3F4F6;--ds-pill-ink:#3A3D43;--ds-accent:#111214;--ds-accent-ink:#FFFFFF;
+}
+/* B: 어두운 장(표지·장 구분·마무리·강조 본문) */
+.ds-dark{
+  --ds-bg:#0B0B0C;--ds-surface:#1B1C1F;--ds-ink:#FFFFFF;--ds-muted:#9A9FA8;--ds-faint:#7D828B;--ds-line:#2C2D31;
+  --ds-pill-bg:#232428;--ds-pill-ink:#C9CCD2;--ds-accent:#FFFFFF;--ds-accent-ink:#111214;
+}

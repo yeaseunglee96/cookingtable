@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-421",
+  "title": "작업 관리자 수집기를 sudo 없는 전용 계정으로",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-421",
+  "snapshot": {
+    "head": "aeb67446f1637f118fa4f2dbe6168a306d21cfd6",
+    "dirty": false,
+    "digest": "709b21a72247c32056f4f9894edc35e5adb1edc0b5db84b7504152154f27c396",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "install": {
+      "path": "tools/job_monitor/install_server.sh",
+      "sha256": "e4c1e87a566240c8b780155890500c8a2599dcb59ced413c9d0ec8d2e719f209",
+      "start_line": 14,
+      "end_line": 16,
+      "commit": "aeb67446f1637f118fa4f2dbe6168a306d21cfd6"
+    }
+  },
+  "steps": [
+    {
+      "id": "install",
+      "title": "계정과 공유 폴더 만들기",
+      "source_ids": [
+        "install"
+      ],
+      "explanation": "설치 스크립트가 robotable-monitor 시스템 계정(로그인 셸 없음, 홈 없음)을 없을 때만 만들고, /var/lib/robotable-monitor와 jobs·live를 ubuntu:robotable-monitor 2775로 만듭니다. 2775의 setgid 덕분에 새 파일도 그 그룹이 되어, ubuntu(작업 등록·PC 상태 받기)와 수집기가 둘 다 os.replace로 파일을 바꿀 수 있습니다. 서비스 파일은 User=robotable-monitor, UMask=0002에 NoNewPrivileges·ProtectSystem=strict(쓰기는 이 폴더만)·ProtectHome·CapabilityBoundingSet= 등을 더했습니다.",
+      "input": "설치 실행",
+      "output": "전용 계정으로 도는 수집기",
+      "reason": "ubuntu는 NOPASSWD:ALL이라 수집기가 뚫리면 곧 root였습니다(보안 점검 C).",
+      "question": "예전대로 다시 설치하면 되돌아가나요?",
+      "answer": "아니요. 스크립트도 같이 바꿔서 다시 설치해도 전용 계정과 2775가 유지됩니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-421",
+    "walkthrough_id": "S15P31E109-421",
+    "snapshot_digest": "709b21a72247c32056f4f9894edc35e5adb1edc0b5db84b7504152154f27c396"
+  },
+  "limitations": [
+    ".service 파일은 읽기 도구가 지원하지 않는 확장자라 단계 설명으로만 다룹니다."
+  ]
+}

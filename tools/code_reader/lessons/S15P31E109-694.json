@@ -1,0 +1,255 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-694",
+  "title": "단계 나누기 남은 시간과 판독 멈춤",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-694",
+  "issues": [
+    {
+      "key": "S15P31E109-694",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-694",
+      "relation": "implements"
+    }
+  ],
+  "snapshot": {
+    "head": "ac67343d5fcbeb938ead84a9008dcf7e27c1ce19",
+    "dirty": false,
+    "digest": "055ec1c8e7e654a863d681e7a3048eb445eddaf71c6138534fddbe99b1e2dfef",
+    "mode": "commit-blob-hashes"
+  },
+  "sources": {
+    "plan": {
+      "path": "apps/cooking_app/src/lib/waitcore.ts",
+      "sha256": "0cf62bdfeebeed895540e30bb3ab7ff819e446cad83358c03a4395e5bf02c98a",
+      "start_line": 7,
+      "end_line": 21,
+      "commit": "ac67343d5fcbeb938ead84a9008dcf7e27c1ce19"
+    },
+    "line": {
+      "path": "apps/cooking_app/src/lib/waitcore.ts",
+      "sha256": "0cf62bdfeebeed895540e30bb3ab7ff819e446cad83358c03a4395e5bf02c98a",
+      "start_line": 21,
+      "end_line": 28,
+      "commit": "ac67343d5fcbeb938ead84a9008dcf7e27c1ce19"
+    },
+    "screen": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "55118b7f552ea3b7aa5681e3173e81109759a529620dc8bd843970aba5cdd5ba",
+      "start_line": 113,
+      "end_line": 120,
+      "commit": "ac67343d5fcbeb938ead84a9008dcf7e27c1ce19"
+    },
+    "read-limit": {
+      "path": "apps/cooking_app/src/lib/readserve.ts",
+      "sha256": "b6fa733b1d12535be342b46e6de7329346974d12c2df2f13158ce107ada5a2b6",
+      "start_line": 73,
+      "end_line": 76,
+      "commit": "ac67343d5fcbeb938ead84a9008dcf7e27c1ce19"
+    },
+    "in-turns": {
+      "path": "apps/cooking_app/src/lib/waitcore.ts",
+      "sha256": "0cf62bdfeebeed895540e30bb3ab7ff819e446cad83358c03a4395e5bf02c98a",
+      "start_line": 38,
+      "end_line": 52,
+      "commit": "ac67343d5fcbeb938ead84a9008dcf7e27c1ce19"
+    },
+    "thumbs": {
+      "path": "apps/cooking_app/src/lib/media.ts",
+      "sha256": "02b03aa72ae5224888952e32863f8ab0351a1172739988bbc218cc84b6d357ce",
+      "start_line": 47,
+      "end_line": 53,
+      "commit": "ac67343d5fcbeb938ead84a9008dcf7e27c1ce19"
+    },
+    "tests": {
+      "path": "apps/cooking_app/tests/waitcore.test.ts",
+      "sha256": "a34470111b0a1943c8fb63f345ac0fedc05447c1b8af61c6afeb3732f063b898",
+      "start_line": 12,
+      "end_line": 50,
+      "commit": "ac67343d5fcbeb938ead84a9008dcf7e27c1ce19"
+    }
+  },
+  "steps": [
+    {
+      "id": "plan",
+      "title": "얼마나 걸릴지 계획",
+      "source_ids": [
+        "plan"
+      ],
+      "explanation": "plannedS는 휴대폰 작업(영상 20초당 1초, 최소 5초)에 자동 판독일 때 READ_GUESS_S(60초)를 더합니다. 60초는 앱이 이미 판독 중에 \"1분쯤 걸려요\"라고 말하던 값입니다. READ_LIMIT_S(320초)는 Nginx가 /read/steps를 기다리는 300초 바로 다음입니다.",
+      "input": "영상 길이, 자동 판독 여부",
+      "output": "계획한 초",
+      "reason": "예전 공식은 판독을 빼서 60초 영상이 5초였습니다.",
+      "question": "직접 나누기는요?",
+      "answer": "판독이 없으니 휴대폰 작업 시간만 씁니다.",
+      "next": [
+        "line"
+      ]
+    },
+    {
+      "id": "line",
+      "title": "지난 시간으로 줄어드는 안내",
+      "source_ids": [
+        "line"
+      ],
+      "explanation": "waitLine은 계획한 초에서 지난 초를 빼 남은 시간을 말하고, 다 쓰면 \"조금 더 걸리고 있어요 · N분 NN초 지났어요\"로 바꿉니다.",
+      "input": "계획한 초, 시작 뒤 지난 초",
+      "output": "화면 한 줄",
+      "reason": "예전에는 단계 번호로만 줄어 판독 내내 약 3초였습니다(223초 관찰).",
+      "question": "예상보다 빨리 끝나면요?",
+      "answer": "결과 화면으로 넘어가므로 남은 시간은 더 보이지 않습니다.",
+      "next": [
+        "screen"
+      ]
+    },
+    {
+      "id": "screen",
+      "title": "화면이 1초마다 다시 그림",
+      "source_ids": [
+        "screen"
+      ],
+      "explanation": "나누는 동안(stage 0~2) 1초 간격 타이머가 상태를 바꿔 다시 그리고, 시작 시각은 run()이 적습니다. 판독 단계에서도 진행 문구(detail)를 보이게 했습니다.",
+      "input": "stage",
+      "output": "다시 그린 화면",
+      "reason": "에뮬레이터 캡처에서 약 1분 → 59초 → 57초 → 54초 → 52초로 줄어드는 것을 확인했습니다.",
+      "question": "타이머는 언제 멈추나요?",
+      "answer": "결과로 넘어가거나 실패해 stage가 -1이나 3이 되면 effect가 정리합니다.",
+      "next": [
+        "read-limit"
+      ]
+    },
+    {
+      "id": "read-limit",
+      "title": "판독 응답에 시간 제한",
+      "source_ids": [
+        "read-limit"
+      ],
+      "explanation": "within으로 /read/steps를 320초까지만 기다리고, 넘으면 기존 catch가 unread(failed)를 돌려 \"확인하지 못했어요\"(다시 시도·직접 나누기) 화면으로 갑니다.",
+      "input": "판독 요청",
+      "output": "판독 결과 또는 시간 초과",
+      "reason": "응답이 오지 않을 때 끝없이 기다리지 않게 합니다.",
+      "question": "서버의 판독은 멈추나요?",
+      "answer": "아니요. 앱이 더 기다리지 않을 뿐이고, 그 판독은 횟수로 셀 수 있습니다.",
+      "next": [
+        "in-turns"
+      ]
+    },
+    {
+      "id": "in-turns",
+      "title": "몇 개씩 차례로",
+      "source_ids": [
+        "in-turns"
+      ],
+      "explanation": "inTurns는 항목을 atOnce개까지만 동시에 돌리고 결과 순서를 지킵니다. FRAMES_AT_ONCE=4, FRAME_LIMIT_MS=15초입니다.",
+      "input": "항목, 동시 개수, 함수",
+      "output": "순서대로 모은 결과",
+      "reason": "장면 사진 20장을 한꺼번에 뽑을 때 디코더가 하나씩 열렸고, 앱을 한참 쓴 뒤 두 번은 서버 연결 없이 8~20분 멈췄습니다.",
+      "question": "느려지지 않나요?",
+      "answer": "장당 수백 ms라 4장씩이어도 60초 영상에서 큰 차이가 없습니다. 재확인에서 판독 전체가 약 15초에 끝났습니다.",
+      "next": [
+        "thumbs"
+      ]
+    },
+    {
+      "id": "thumbs",
+      "title": "장면 사진 뽑기에 적용",
+      "source_ids": [
+        "thumbs"
+      ],
+      "explanation": "휴대폰에서 thumbs는 inTurns(4장씩)와 장당 within(15초)을 씁니다. 늦은 사진은 빈 값이 되고, readSteps는 절반보다 적게 남으면 판독 실패로 봅니다.",
+      "input": "영상, 시각들",
+      "output": "사진 경로(실패는 \"\")",
+      "reason": "멈춘 사진 하나가 전체를 붙잡지 않게 합니다.",
+      "question": "웹은요?",
+      "answer": "웹은 원래 한 장씩 차례로 뽑아서 바꾸지 않았습니다.",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "시험",
+      "source_ids": [
+        "tests"
+      ],
+      "explanation": "남은 시간이 줄어드는지, 예상을 넘으면 문구가 바뀌는지, within의 시간 초과, inTurns의 동시 개수와 순서, 응답 없는 사진이 잘리는지를 봅니다.",
+      "input": "tsx --test",
+      "output": "7개 통과",
+      "reason": "React Native 없이 돌도록 waitcore에 모았습니다.",
+      "question": "실제 시간 초과도 봤나요?",
+      "answer": "앱에서 일부러 멈추게 하지는 못했습니다. 시간 초과는 시험으로만 확인했습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "plan",
+      "to": "line",
+      "kind": "calls",
+      "source_ids": [
+        "plan",
+        "line"
+      ],
+      "explanation": "계획한 초를 안내 줄이 씁니다."
+    },
+    {
+      "from": "line",
+      "to": "screen",
+      "kind": "calls",
+      "source_ids": [
+        "line",
+        "screen"
+      ],
+      "explanation": "화면이 1초마다 부릅니다."
+    },
+    {
+      "from": "screen",
+      "to": "read-limit",
+      "kind": "reading_order",
+      "source_ids": [
+        "screen",
+        "read-limit"
+      ],
+      "explanation": "판독 단계로 넘어갑니다."
+    },
+    {
+      "from": "read-limit",
+      "to": "in-turns",
+      "kind": "reading_order",
+      "source_ids": [
+        "read-limit",
+        "in-turns"
+      ],
+      "explanation": "판독 전 장면 사진 뽑기."
+    },
+    {
+      "from": "in-turns",
+      "to": "thumbs",
+      "kind": "calls",
+      "source_ids": [
+        "in-turns",
+        "thumbs"
+      ],
+      "explanation": "thumbs가 inTurns를 씁니다."
+    },
+    {
+      "from": "thumbs",
+      "to": "tests",
+      "kind": "reading_order",
+      "source_ids": [
+        "thumbs",
+        "tests"
+      ],
+      "explanation": "시험으로 확인."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-694",
+    "walkthrough_id": "S15P31E109-694",
+    "snapshot_digest": "055ec1c8e7e654a863d681e7a3048eb445eddaf71c6138534fddbe99b1e2dfef"
+  },
+  "limitations": [
+    "판독 예상 60초는 앱 문구에서 가져온 값이고 운영 step_read 시간으로 아직 확인하지 않았습니다.",
+    "실제 판독 시간 초과는 앱에서 재현하지 못해 시험으로만 확인했습니다."
+  ]
+}

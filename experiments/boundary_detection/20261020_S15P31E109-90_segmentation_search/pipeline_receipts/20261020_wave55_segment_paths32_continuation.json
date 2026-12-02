@@ -1,0 +1,115 @@
+{
+  "status": "automatic_analysis_complete_actual_agent_frame_review_pending",
+  "started_utc": "2026-10-20T14:09:32.881985+00:00",
+  "execution_code_commit": "c0e31dd49d945aa714f0ce66195f8c78158b9476",
+  "pid": 12652,
+  "create_time": 1792505371.619288,
+  "command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "watch_segment_path_pipeline.py"
+  ],
+  "original_launch_sha256": "5605605fa39b523b4dbbde46e8766380f25016bc33f3d58b209c3cfa63583351",
+  "source_hashes": {
+    "watch_segment_path_pipeline.py": "101568979d353a57d4e1918cf6e1b911656ff230ffef6bfde3f8a1a0074b89f8",
+    "verify_segment_path_job.py": "473cb6ee3d9e7e70637a36966ddf5e029a9df9bff6a2a2768b77980961ea3ced",
+    "postprocess_segment_paths.py": "6bbb3dd76e2f11dfb7970897da6b033c17292e7a41261c3b047bc18ea02a23dc",
+    "inventory_segment_path_review.py": "dd9c15aa0bf8bc558ea19a99a4eb05e018561b1f3de8b37b1d719b99d1e94fb6",
+    "verify_segment_energy_tables.py": "24d4db7980ce58e0f54dc18cf88ee442b2de098faf8638fd8647c325257cce3b",
+    "verify_segment_path_predictions.py": "73a3641f8080f69744ef08119792ef4bdad7f38d6003ad07ec3fa00c3c0f2c0a",
+    "verify_segment_path_selection.py": "6544c8659ca60efac6391947553a8d78e221fd7faea2f186d4bd071f7afecaa8",
+    "independent_segment_costs.py": "fbc74b69da6d94bff1239834b17b1bc508c0a6d972845b73e54a47d880b74343"
+  },
+  "completed_steps": [
+    {
+      "name": "checks",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_segment_path_job.py",
+        "--run-id",
+        "20261020_wave55_segment_paths32"
+      ],
+      "pid": 5216,
+      "create_time": 1792507007.9282947,
+      "stdout": "pipeline_receipts/w55_chain/1.out.txt",
+      "stderr": "pipeline_receipts/w55_chain/1.err.txt",
+      "exit_code": 0,
+      "seconds": 1844.0406071999896,
+      "stdout_sha256": "556daba71619f236ad74bff28151031a24163280cf38b1bcaeb0689f0d193c88",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "post",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\postprocess_segment_paths.py",
+        "--run-id",
+        "20261020_wave55_segment_paths32"
+      ],
+      "pid": 23540,
+      "create_time": 1792508851.9925416,
+      "stdout": "pipeline_receipts/w55_chain/2.out.txt",
+      "stderr": "pipeline_receipts/w55_chain/2.err.txt",
+      "exit_code": 0,
+      "seconds": 289.87495159999526,
+      "stdout_sha256": "dd71904241d934e7747b8e293933adfb5f6fcf373920a8a6e911dd4c50cd7883",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "inventory",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\inventory_segment_path_review.py",
+        "20261020_wave55_segment_paths32",
+        "--prior",
+        "20261020_wave54_score_cases32"
+      ],
+      "pid": 14608,
+      "create_time": 1792509141.8706288,
+      "stdout": "pipeline_receipts/w55_chain/3.out.txt",
+      "stderr": "pipeline_receipts/w55_chain/3.err.txt",
+      "exit_code": 0,
+      "seconds": 0.9841966000094544,
+      "stdout_sha256": "23aaebb981ceb2d0f3e35cc03cc8b7e97540ae09f6a402945d3cf459d580f060",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "current_step": null,
+  "original_processes": {
+    "wrapper": {
+      "pid": 860,
+      "create_time": 1792503549.2860172,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "run_segment_path_search.py"
+      ]
+    },
+    "producer": {
+      "pid": 9356,
+      "create_time": 1792503625.7269049,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "segment_path_search.py",
+        "--run-id",
+        "20261020_wave55_segment_paths32"
+      ]
+    }
+  },
+  "agent_frame_review_complete": false,
+  "paid_calls": 0,
+  "last_observed_utc": "2026-10-20T14:36:45.902960+00:00",
+  "original_processes_live": {
+    "wrapper": true,
+    "producer": true
+  },
+  "last_receipt_status": "running",
+  "observation_problem": null,
+  "seconds": 3769.9747964000126,
+  "terminal_producer_receipt_sha256": "e5d4a669aea957214d5ff9075f74485d7db2415c696df7c016baf9ca43bcc273",
+  "completed_utc": "2026-10-20T15:12:22.854831+00:00"
+}

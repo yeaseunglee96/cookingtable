@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-11-11T23:55:00+09:00",
+  "rule": "공식 물리 해상도와 QA용 CSS/dp 가정을 구분한다. 3으로 나눈 시험 크기는 실제 브라우저 DPR·OneUI 논리 해상도를 실측한 값이 아니다.",
+  "devices": [
+    {"model":"iPhone 18 Pro","source":"https://www.apple.com/iphone-18-pro/specs/","physical_pixels_portrait":[1206,2622],"web_test_assumption":[402,874],"actual_device_test":false},
+    {"model":"Galaxy S26","source":"https://www.samsung.com/uk/business/smartphones/galaxy-s/galaxy-s26-black-256gb-sm-s942bzkgeub/","physical_pixels_portrait":[1080,2340],"web_test_assumption":[360,780],"actual_device_test":false},
+    {"model":"Galaxy Z Fold8 cover","source":"https://www.samsung.com/uk/business/smartphones/galaxy-z/galaxy-z-fold8-lavender-256gb-sm-f971blvbeub/","physical_pixels_portrait":[1248,1972],"web_test_assumption":[416,657],"actual_device_test":false},
+    {"model":"Galaxy Z Fold8 main","source":"https://www.samsung.com/uk/business/smartphones/galaxy-z/galaxy-z-fold8-lavender-256gb-sm-f971blvbeub/","official_resolution_text":"1848 x 2448","official_unfolded_height_width_mm":[123.9,161.4],"native_landscape_test_target":[2448,1848],"web_landscape_test_assumption":[816,616],"previous_portrait_test":[616,816],"note":"기존 세로 방향 시험을 자연 펼침 가로 방향 검증으로 대체하지 않는다. 가로 방향 추가 검증은 별도 결과 기록을 확인한다.","actual_device_test":false}
+  ],
+  "limitations":["물리 폴드 힌지·접힘 이벤트·OneUI 미검증","iOS Safari·네이티브 미검증","시스템 바·브라우저 UI·안전 영역은 전체 디스플레이 픽셀과 다름"]
+}

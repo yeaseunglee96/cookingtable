@@ -1,0 +1,94 @@
+{
+  "checked_at": "2026-10-26T14:59:13.581429+00:00",
+  "source_file": "tools/admin_dashboard/verification/actual-runtime-automatic-003.json",
+  "classification": "independent GET-only observation of service-owned automatic bounded media dispatch",
+  "origin": "http://127.0.0.1:8000",
+  "auto_success": {
+    "request_id": "4e798662-457d-4203-8197-25365fd990e5",
+    "state": "succeeded",
+    "revision": 8,
+    "sql_origin_elapsed_s": 2.662561,
+    "queue_wait_s": 0.885019,
+    "attempt_count": 1,
+    "measurements": {
+      "scope": "bounded-first5s-max120frames; worker process excludes queue/download/finalize; cache not flushed",
+      "unit": "seconds",
+      "probe_wall_s": 0.04867290000038338,
+      "process_wall_s": 0.3783204999999725,
+      "decode_wall_s": 0.07982850000007602,
+      "frames_decoded": 120,
+      "source": "validated-published-artifact",
+      "request_id": "4e798662-457d-4203-8197-25365fd990e5",
+      "media": {
+        "frame_rate": 30.0,
+        "video_codec": "h264",
+        "height_px": 360,
+        "duration_s": 8.0,
+        "width_px": 640
+      },
+      "decode": {
+        "frames_decoded": 120,
+        "output_bytes": 1474560,
+        "output_sha256": "f539c41f3867a1890eb9baebf329e4209d8795ba689e95b9f695f031eaf8213b",
+        "first_pts_s": 0.0,
+        "last_pts_s": 3.966667
+      },
+      "artifact": {
+        "size_bytes": 905,
+        "media_type": "application/json",
+        "sha256": "c7705e0497eb2959bcce42fc68659f8831d1db7c5fd287bbd7047a674b78ff68",
+        "artifact_id": "4cbb0fa7-c210-4747-b16d-b90000d98e9c"
+      },
+      "provenance": {
+        "domain_schema": "robotable.media-analysis.v1",
+        "source": {
+          "size_bytes": 413336,
+          "input_ref": "media:b90ee120-f6fd-4a2e-bcec-5a8029bc161e",
+          "sha256": "c633f19d673f232fdc29ed306e361e2467271bcac7aeb82af4b68f6db1de16e9"
+        },
+        "validation": "strict-published-bytes-hash-and-recursive-schema"
+      }
+    }
+  },
+  "auto_failure": {
+    "request_id": "fffdae77-1684-4c60-b695-f84b5d5fb1e8",
+    "state": "failed",
+    "error_code": "media_decode_failed",
+    "measurements": null
+  },
+  "supervisor": {
+    "mode": "on-demand-bounded-local-process",
+    "configured": true,
+    "active": false,
+    "last_started_at": "2026-10-26T14:52:23.813308100Z",
+    "last_exit_code": 0,
+    "last_error": null,
+    "launch_count": 2,
+    "circuit_open": false,
+    "startup_failure_count": 0,
+    "max_consecutive_unfinished_starts": 3,
+    "next_start_at": null,
+    "last_request_id": "f91e0464-113d-469e-9ccd-9dbda8b841b0",
+    "health": "ready",
+    "worker_code_sha256": "d29266ffe237aa1e92c1ffe716171012105f55e3ce3ec8d8cfab19ca004d9e2f",
+    "worker_dependency_sha256": "abd9f19bfa6ed531209ac298f989c0a982957309dff02866ee5d952804fe44a8",
+    "max_process_wall_s": 45,
+    "max_jobs_per_process": 1,
+    "max_concurrent_processes": 1,
+    "private_retained_start_threshold_bytes": 134217728
+  },
+  "server_window": {
+    "window_end": "2026-10-26T14:59:13.137168Z",
+    "window_s": 300,
+    "scope": "media-analysis-only",
+    "completed_request_count": 0,
+    "unit": "completed requests/min",
+    "window_start": "2026-10-26T14:54:13.137168Z",
+    "completed_requests_per_min": 0.0
+  },
+  "instance_id": "local-service:849e4355-2b32-4921-92ac-9bc22227a95d",
+  "database_started_at": "2026-10-26T13:02:13.240508Z",
+  "worker_commands_from_dashboard": 0,
+  "model_calls_by_observer": 0,
+  "limits": "Actual bounded CPU media decode, not semantic/recipe/model processing. Pure decoder duration distinct from queue-inclusive SQL-origin request interval and fixed-window observed throughput. Dispatcher readiness differs from recent next-poll presence."
+}

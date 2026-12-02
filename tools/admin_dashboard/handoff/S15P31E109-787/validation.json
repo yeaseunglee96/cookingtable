@@ -1,0 +1,23 @@
+{
+  "task": "S15P31E109-787",
+  "git_base": "e8661f2c798f39b07e84531ff0a6158a0a6d8524",
+  "candidate_operating_source": "a2f8e2a677accc934a84653b1c429cf38b024292",
+  "candidate_jar": "C:/Users/rlead/AppData/Local/Temp/robotable-787-service-n1h0q8x4/services/app-service/target/app-service-0.1.0-SNAPSHOT.jar",
+  "candidate_jar_sha256": "6b98ceff73af4ef410d41ca0bd6fadd759d59e703f52582d22787ebf94a0756a",
+  "candidate_jar_bytes": 80951770,
+  "candidate_overlay": "운영 소스에서 서비스 폴더만 추출하고 DashboardParticipation.java 및 해당 검증 클래스만 추가",
+  "checks": {
+    "dashboard_java": {"tests": 11, "failures": 0, "errors": 0},
+    "existing_prod_jwt": {"tests": 7, "failures": 0, "errors": 0},
+    "nginx_real_container": {"tests": 4, "failures": 0, "errors": 0},
+    "frontend_existing_scenarios": "권한 거부·예약 현황·우수 5명 상한·no-store·JWT 갱신 없는 단일 요청·503 개인정보 비표시 통과",
+    "candidate_package": "운영 소스 후보에서 위 Java 테스트를 다시 수행한 뒤 Maven package 성공",
+    "independent_review": "읽기 전용 검토에서 차단할 인증 우회 발견 없음. 사람 승인·운영 수락을 대신하지 않음"
+  },
+  "docker_nginx_digest": "sha256:901e593c95dc85f5a729f5765516321366ef4ac401821431d408897e95287d0a",
+  "docker_maven_digest": "sha256:e4a7ace3dc0d645ed97f8d9ad0b0d3f0b14fa8d150138f27f116d7105a639b82",
+  "environment_issue": "기존 mvnw Maven 배포 체크섬 실패. 검사·wrapper 수정 없이 공식 Maven 컨테이너 사용",
+  "preserved": ["공개 ADMIN JWT 검사", "모집 조회·개인정보 폐기·선정 거래와 감사 로직", "다른 세션의 783 서비스·설정", "기존 작업지도와 변경 이력"],
+  "not_performed": ["운영 배포", "실제 신청자 개인정보 조회", "실제 우수 선정·취소", "운영 DB 변경", "유료 모델 호출", "병합", "Jira 완료 전이"],
+  "handoff": "운영 후보 경로·SHA와 서버 설정 절차를 조율 채팅 01a1d445-8090-7371-bb28-45adbf6d89bd에 전달함"
+}

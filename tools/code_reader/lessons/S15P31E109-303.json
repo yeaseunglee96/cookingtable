@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-303",
+  "title": "설정 화면에서 개인정보처리방침과 약관은 어떻게 열리는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-303",
+  "snapshot": {
+    "head": "debaa241ae781cf753f4c7ba08a392a30f4a0531",
+    "dirty": false,
+    "digest": "2c303c99b5558f9b12f7d7b1f71e5a4b5214c1ff44eec5dc3e8e70986cf43e28",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "url": {
+      "path": "apps/cooking_app/src/app/(tabs)/settings.tsx",
+      "sha256": "cd4fd960cfadfc517d4931b24cc4c5864a96d09b2bfc523c5006b4e9fd8fe120",
+      "start_line": 18,
+      "end_line": 18
+    },
+    "links": {
+      "path": "apps/cooking_app/src/app/(tabs)/settings.tsx",
+      "sha256": "cd4fd960cfadfc517d4931b24cc4c5864a96d09b2bfc523c5006b4e9fd8fe120",
+      "start_line": 162,
+      "end_line": 165
+    }
+  },
+  "steps": [
+    {
+      "id": "url",
+      "title": "약관 페이지 주소",
+      "source_ids": [
+        "url"
+      ],
+      "explanation": "팀 서버가 내는 두 페이지(/legal/privacy, /legal/terms)의 공통 주소입니다. 휴대폰 앱은 같은 사이트가 아니므로 전체 주소를 씁니다.",
+      "input": "없음",
+      "output": "LEGAL",
+      "reason": "웹과 안드로이드 앱이 같은 주소를 열게",
+      "question": "주소가 바뀌면요?",
+      "answer": "이 한 줄만 고치면 됩니다.",
+      "next": [
+        "links"
+      ]
+    },
+    {
+      "id": "links",
+      "title": "두 링크",
+      "source_ids": [
+        "links"
+      ],
+      "explanation": "설정 맨 아래에 밑줄 링크 두 개를 두고, 누르면 Linking.openURL로 브라우저에서 엽니다.",
+      "input": "누르기",
+      "output": "브라우저 페이지",
+      "reason": "구글 로그인 게시 조건과 사용자 안내를 위해",
+      "question": "웹에서는요?",
+      "answer": "새 탭으로 열립니다(로컬 웹에서 확인)."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-303",
+    "walkthrough_id": "S15P31E109-303",
+    "snapshot_digest": "2c303c99b5558f9b12f7d7b1f71e5a4b5214c1ff44eec5dc3e8e70986cf43e28"
+  },
+  "limitations": [
+    "검증: tsc 통과, npm test 실패 0. 로컬 웹(390px)에서 두 링크가 각각 https://k15e109.p.ssafy.io/legal/privacy, /legal/terms 새 탭을 엶. 안드로이드 APK에는 다음 빌드부터 포함(미확인).",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

@@ -1,0 +1,745 @@
+{
+  "tool": "robotable-labeling-desktop",
+  "schema_version": 1,
+  "provenance": {
+    "annotator_type": "ai_recipe_review_draft",
+    "model_calls": 0,
+    "model": "gpt-6-luna",
+    "thinking_level": "medium",
+    "human_reviewed": true,
+    "boundary_convention": "[start_s,end_s)",
+    "sample_interval_s": 0.5,
+    "prompt_version": "cooking-recipe-stage-events-en-v4",
+    "sampling_fps": 2.0,
+    "backend": "terminal",
+    "annotation_policy": "recipe-steps-with-event-evidence-v1",
+    "ai_evidence": {},
+    "analysis_history": [],
+    "requested_model": "gpt-6-luna",
+    "reported_models": [],
+    "output_language": "en",
+    "translation_id": null,
+    "translation_history": []
+  },
+  "videos": [
+    {
+      "display_title": "전분입힌닭고기볶음",
+      "duration_s": 120.0,
+      "file_size": 148144947,
+      "filename": "전분입힌닭고기볶음_1080p_02m00s_714664eea0a8.mp4",
+      "frame_count": 3600,
+      "height": 1080,
+      "nominal_fps": 30.0,
+      "registered_video_id": "hd1080_gObtyEHrHuA_310_430",
+      "repo_path": "video/0. 박재현/전분입힌닭고기볶음_1080p_02m00s_714664eea0a8/전분입힌닭고기볶음_1080p_02m00s_714664eea0a8.mp4",
+      "sha256": "714664eea0a8de3b8686b6e2877418079753c187d104798cda96c901fe1409a7",
+      "width": 1920,
+      "annotation": {
+        "author": "고지혁",
+        "completed": true,
+        "segments": [
+          {
+            "id": "160d2686-9754-47a2-bdae-55a7073edadc",
+            "start_s": 0.0,
+            "end_s": 2.288,
+            "label": "Cook the chicken",
+            "reviewed": true,
+            "ai_origin": true,
+            "grouping_provenance": {
+              "version": "recipe-steps-with-event-evidence-v1",
+              "annotation_policy": "recipe-steps-with-event-evidence-v1",
+              "reviewer": "Codex assistant",
+              "review_model": null,
+              "review_model_identity_status": "not_programmatically_verified",
+              "external_model_calls": 0,
+              "human_reviewed": false,
+              "reason": "Keep repeated stirring, tossing, turning and pauses of the same cooking phase in one recipe step.",
+              "recipe_step_kind": "cook",
+              "source_project_sha256": "6c3ab79f770b5d227d12124f9f4e37051ee98ed2af4fefe681bfc9f703823340",
+              "source_annotation_source": {
+                "backend": "terminal",
+                "model": "gpt-6-luna",
+                "thinking_level": "medium",
+                "prompt_version": "cooking-recipe-stage-events-en-v4",
+                "sampling_fps": 2.0,
+                "annotator_type": "human_reviewed_ai",
+                "output_language": "en",
+                "annotation_policy": "recipe-stage-events-v1",
+                "recipe_grouping": "luna-recipe-review-grouping-v1",
+                "recipe_grouping_receipt": "전분입힌닭고기볶음_1080p_02m00s_714664eea0a8.terminal-requests/eafee8c0-a7c0-4b48-abd9-31f32e81b990/recipe-grouping-v1/receipt.json"
+              },
+              "source_segments": [
+                {
+                  "id": "f9cef6d0-25b9-4884-b0bb-0eb6a8daeab1",
+                  "start_s": 0.0,
+                  "end_s": 4.0,
+                  "label": "Cooking chicken",
+                  "reviewed": false,
+                  "ai_origin": true,
+                  "grouping_provenance": {
+                    "version": "luna-recipe-review-grouping-v1",
+                    "annotation_policy": "recipe-stage-events-v1",
+                    "model": "gpt-6-luna",
+                    "thinking_level": "medium",
+                    "source_sample_start": 0,
+                    "source_sample_end": 8,
+                    "rationale": "The chicken cooks in bubbling liquid; brief utensil movements later continue this same cooking stage.",
+                    "protected_event": false,
+                    "receipt_path": "전분입힌닭고기볶음_1080p_02m00s_714664eea0a8.terminal-requests/eafee8c0-a7c0-4b48-abd9-31f32e81b990/recipe-grouping-v1/receipt.json",
+                    "source_segments": [
+                      {
+                        "id": "155693d7-6e88-494b-a867-d37648fb5487",
+                        "start_s": 0.0,
+                        "end_s": 4.0,
+                        "label": "Cooking chicken",
+                        "reviewed": false,
+                        "ai_origin": true
+                      }
+                    ]
+                  }
+                }
+              ],
+              "source_overlaps": [
+                {
+                  "source_id": "f9cef6d0-25b9-4884-b0bb-0eb6a8daeab1",
+                  "start_s": 0,
+                  "end_s": 4.0
+                }
+              ],
+              "event_evidence": [],
+              "event_evidence_status": "Original AI event candidates; not human-confirmed",
+              "reviewed_contact_sample_indices": [
+                0,
+                10,
+                21,
+                31,
+                42,
+                52,
+                62,
+                73,
+                83,
+                94,
+                104,
+                114,
+                125,
+                135,
+                145,
+                156,
+                166,
+                177,
+                187,
+                197,
+                208,
+                218,
+                229,
+                239
+              ],
+              "report_repo_path": "research/labeling_recipe_compression_20261016.json"
+            }
+          },
+          {
+            "id": "a86eb2dc-d262-428d-b8f2-546e744d01e7",
+            "start_s": 2.288,
+            "end_s": 8.566,
+            "label": "Add peppercorns",
+            "reviewed": true,
+            "ai_origin": true,
+            "grouping_provenance": {
+              "version": "recipe-steps-with-event-evidence-v1",
+              "annotation_policy": "recipe-steps-with-event-evidence-v1",
+              "reviewer": "Codex assistant",
+              "review_model": null,
+              "review_model_identity_status": "not_programmatically_verified",
+              "external_model_calls": 0,
+              "human_reviewed": false,
+              "reason": "Keep repeated stirring, tossing, turning and pauses of the same cooking phase in one recipe step.",
+              "recipe_step_kind": "cook",
+              "source_project_sha256": "6c3ab79f770b5d227d12124f9f4e37051ee98ed2af4fefe681bfc9f703823340",
+              "source_annotation_source": {
+                "backend": "terminal",
+                "model": "gpt-6-luna",
+                "thinking_level": "medium",
+                "prompt_version": "cooking-recipe-stage-events-en-v4",
+                "sampling_fps": 2.0,
+                "annotator_type": "human_reviewed_ai",
+                "output_language": "en",
+                "annotation_policy": "recipe-stage-events-v1",
+                "recipe_grouping": "luna-recipe-review-grouping-v1",
+                "recipe_grouping_receipt": "전분입힌닭고기볶음_1080p_02m00s_714664eea0a8.terminal-requests/eafee8c0-a7c0-4b48-abd9-31f32e81b990/recipe-grouping-v1/receipt.json"
+              },
+              "source_segments": [
+                {
+                  "id": "f9cef6d0-25b9-4884-b0bb-0eb6a8daeab1",
+                  "start_s": 0.0,
+                  "end_s": 4.0,
+                  "label": "Cooking chicken",
+                  "reviewed": false,
+                  "ai_origin": true,
+                  "grouping_provenance": {
+                    "version": "luna-recipe-review-grouping-v1",
+                    "annotation_policy": "recipe-stage-events-v1",
+                    "model": "gpt-6-luna",
+                    "thinking_level": "medium",
+                    "source_sample_start": 0,
+                    "source_sample_end": 8,
+                    "rationale": "The chicken cooks in bubbling liquid; brief utensil movements later continue this same cooking stage.",
+                    "protected_event": false,
+                    "receipt_path": "전분입힌닭고기볶음_1080p_02m00s_714664eea0a8.terminal-requests/eafee8c0-a7c0-4b48-abd9-31f32e81b990/recipe-grouping-v1/receipt.json",
+                    "source_segments": [
+                      {
+                        "id": "155693d7-6e88-494b-a867-d37648fb5487",
+                        "start_s": 0.0,
+                        "end_s": 4.0,
+                        "label": "Cooking chicken",
+                        "reviewed": false,
+                        "ai_origin": true
+                      }
+                    ]
+                  }
+                }
+              ],
+              "source_overlaps": [
+                {
+                  "source_id": "f9cef6d0-25b9-4884-b0bb-0eb6a8daeab1",
+                  "start_s": 0,
+                  "end_s": 4.0
+                }
+              ],
+              "event_evidence": [],
+              "event_evidence_status": "Original AI event candidates; not human-confirmed",
+              "reviewed_contact_sample_indices": [
+                0,
+                10,
+                21,
+                31,
+                42,
+                52,
+                62,
+                73,
+                83,
+                94,
+                104,
+                114,
+                125,
+                135,
+                145,
+                156,
+                166,
+                177,
+                187,
+                197,
+                208,
+                218,
+                229,
+                239
+              ],
+              "report_repo_path": "research/labeling_recipe_compression_20261016.json"
+            }
+          },
+          {
+            "id": "e8bc1bd0-0e79-4a7b-80e4-649e5784bdbc",
+            "start_s": 8.566,
+            "end_s": 108.3,
+            "label": "Stir-fry the chicken",
+            "reviewed": true,
+            "ai_origin": true,
+            "grouping_provenance": {
+              "version": "recipe-steps-with-event-evidence-v1",
+              "annotation_policy": "recipe-steps-with-event-evidence-v1",
+              "reviewer": "Codex assistant",
+              "review_model": null,
+              "review_model_identity_status": "not_programmatically_verified",
+              "external_model_calls": 0,
+              "human_reviewed": false,
+              "reason": "Treat ingredient addition and the following cooking as one recipe instruction; retain every original addition in event evidence.",
+              "recipe_step_kind": "add",
+              "source_project_sha256": "6c3ab79f770b5d227d12124f9f4e37051ee98ed2af4fefe681bfc9f703823340",
+              "source_annotation_source": {
+                "backend": "terminal",
+                "model": "gpt-6-luna",
+                "thinking_level": "medium",
+                "prompt_version": "cooking-recipe-stage-events-en-v4",
+                "sampling_fps": 2.0,
+                "annotator_type": "human_reviewed_ai",
+                "output_language": "en",
+                "annotation_policy": "recipe-stage-events-v1",
+                "recipe_grouping": "luna-recipe-review-grouping-v1",
+                "recipe_grouping_receipt": "전분입힌닭고기볶음_1080p_02m00s_714664eea0a8.terminal-requests/eafee8c0-a7c0-4b48-abd9-31f32e81b990/recipe-grouping-v1/receipt.json"
+              },
+              "source_segments": [
+                {
+                  "id": "1bf496e4-1412-48ca-949a-fecd5936a79f",
+                  "start_s": 4.0,
+                  "end_s": 6.0,
+                  "label": "Adding peppercorns",
+                  "reviewed": false,
+                  "ai_origin": true,
+                  "grouping_provenance": {
+                    "version": "luna-recipe-review-grouping-v1",
+                    "annotation_policy": "recipe-stage-events-v1",
+                    "model": "gpt-6-luna",
+                    "thinking_level": "medium",
+                    "source_sample_start": 8,
+                    "source_sample_end": 12,
+                    "rationale": "Protected event span; a container visibly tips peppercorn-like pieces into the pan.",
+                    "protected_event": true,
+                    "receipt_path": "전분입힌닭고기볶음_1080p_02m00s_714664eea0a8.terminal-requests/eafee8c0-a7c0-4b48-abd9-31f32e81b990/recipe-grouping-v1/receipt.json",
+                    "source_segments": [
+                      {
+                        "id": "2d63a388-aab1-4584-bfa1-05bc2af9ae43",
+                        "start_s": 4.0,
+                        "end_s": 6.0,
+                        "label": "Adding peppercorns",
+                        "reviewed": false,
+                        "ai_origin": true
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "2329cb46-c506-4c10-8222-838ed41a4bfa",
+                  "start_s": 6.0,
+                  "end_s": 53.5,
+                  "label": "Cooking chicken",
+                  "reviewed": false,
+                  "ai_origin": true,
+                  "grouping_provenance": {
+                    "version": "luna-recipe-review-grouping-v1",
+                    "annotation_policy": "recipe-stage-events-v1",
+                    "model": "gpt-6-luna",
+                    "thinking_level": "medium",
+                    "source_sample_start": 12,
+                    "source_sample_end": 107,
+                    "rationale": "The chicken continues cooking in the pan, with repeated pressing, turning, and stirring.",
+                    "protected_event": false,
+                    "receipt_path": "전분입힌닭고기볶음_1080p_02m00s_714664eea0a8.terminal-requests/eafee8c0-a7c0-4b48-abd9-31f32e81b990/recipe-grouping-v1/receipt.json",
+                    "source_segments": [
+                      {
+                        "id": "d9f97302-b347-470d-8914-37c4c6c89c17",
+                        "start_s": 6.0,
+                        "end_s": 109.0,
+                        "label": "Cooking chicken",
+                        "reviewed": false,
+                        "ai_origin": true
+                      }
+                    ]
+                  }
+                }
+              ],
+              "source_overlaps": [
+                {
+                  "source_id": "1bf496e4-1412-48ca-949a-fecd5936a79f",
+                  "start_s": 4.0,
+                  "end_s": 6.0
+                },
+                {
+                  "source_id": "2329cb46-c506-4c10-8222-838ed41a4bfa",
+                  "start_s": 6.0,
+                  "end_s": 53.5
+                }
+              ],
+              "event_evidence": [
+                {
+                  "id": "2d63a388-aab1-4584-bfa1-05bc2af9ae43",
+                  "start_s": 4.0,
+                  "end_s": 6.0,
+                  "label": "Adding peppercorns",
+                  "reviewed": false,
+                  "ai_origin": true
+                }
+              ],
+              "event_evidence_status": "Original AI event candidates; not human-confirmed",
+              "reviewed_contact_sample_indices": [
+                0,
+                10,
+                21,
+                31,
+                42,
+                52,
+                62,
+                73,
+                83,
+                94,
+                104,
+                114,
+                125,
+                135,
+                145,
+                156,
+                166,
+                177,
+                187,
+                197,
+                208,
+                218,
+                229,
+                239
+              ],
+              "report_repo_path": "research/labeling_recipe_compression_20261016.json"
+            }
+          },
+          {
+            "id": "9f17a000-1ded-4fcf-b8aa-d890b545d13f",
+            "start_s": 108.3,
+            "end_s": 113.533,
+            "label": "Add scallions",
+            "reviewed": true,
+            "ai_origin": true,
+            "grouping_provenance": {
+              "version": "recipe-steps-with-event-evidence-v1",
+              "annotation_policy": "recipe-steps-with-event-evidence-v1",
+              "reviewer": "Codex assistant",
+              "review_model": null,
+              "review_model_identity_status": "not_programmatically_verified",
+              "external_model_calls": 0,
+              "human_reviewed": false,
+              "reason": "Treat ingredient addition and the following cooking as one recipe instruction; retain every original addition in event evidence.",
+              "recipe_step_kind": "add",
+              "source_project_sha256": "6c3ab79f770b5d227d12124f9f4e37051ee98ed2af4fefe681bfc9f703823340",
+              "source_annotation_source": {
+                "backend": "terminal",
+                "model": "gpt-6-luna",
+                "thinking_level": "medium",
+                "prompt_version": "cooking-recipe-stage-events-en-v4",
+                "sampling_fps": 2.0,
+                "annotator_type": "human_reviewed_ai",
+                "output_language": "en",
+                "annotation_policy": "recipe-stage-events-v1",
+                "recipe_grouping": "luna-recipe-review-grouping-v1",
+                "recipe_grouping_receipt": "전분입힌닭고기볶음_1080p_02m00s_714664eea0a8.terminal-requests/eafee8c0-a7c0-4b48-abd9-31f32e81b990/recipe-grouping-v1/receipt.json"
+              },
+              "source_segments": [
+                {
+                  "id": "1bf496e4-1412-48ca-949a-fecd5936a79f",
+                  "start_s": 4.0,
+                  "end_s": 6.0,
+                  "label": "Adding peppercorns",
+                  "reviewed": false,
+                  "ai_origin": true,
+                  "grouping_provenance": {
+                    "version": "luna-recipe-review-grouping-v1",
+                    "annotation_policy": "recipe-stage-events-v1",
+                    "model": "gpt-6-luna",
+                    "thinking_level": "medium",
+                    "source_sample_start": 8,
+                    "source_sample_end": 12,
+                    "rationale": "Protected event span; a container visibly tips peppercorn-like pieces into the pan.",
+                    "protected_event": true,
+                    "receipt_path": "전분입힌닭고기볶음_1080p_02m00s_714664eea0a8.terminal-requests/eafee8c0-a7c0-4b48-abd9-31f32e81b990/recipe-grouping-v1/receipt.json",
+                    "source_segments": [
+                      {
+                        "id": "2d63a388-aab1-4584-bfa1-05bc2af9ae43",
+                        "start_s": 4.0,
+                        "end_s": 6.0,
+                        "label": "Adding peppercorns",
+                        "reviewed": false,
+                        "ai_origin": true
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "2329cb46-c506-4c10-8222-838ed41a4bfa",
+                  "start_s": 6.0,
+                  "end_s": 53.5,
+                  "label": "Cooking chicken",
+                  "reviewed": false,
+                  "ai_origin": true,
+                  "grouping_provenance": {
+                    "version": "luna-recipe-review-grouping-v1",
+                    "annotation_policy": "recipe-stage-events-v1",
+                    "model": "gpt-6-luna",
+                    "thinking_level": "medium",
+                    "source_sample_start": 12,
+                    "source_sample_end": 107,
+                    "rationale": "The chicken continues cooking in the pan, with repeated pressing, turning, and stirring.",
+                    "protected_event": false,
+                    "receipt_path": "전분입힌닭고기볶음_1080p_02m00s_714664eea0a8.terminal-requests/eafee8c0-a7c0-4b48-abd9-31f32e81b990/recipe-grouping-v1/receipt.json",
+                    "source_segments": [
+                      {
+                        "id": "d9f97302-b347-470d-8914-37c4c6c89c17",
+                        "start_s": 6.0,
+                        "end_s": 109.0,
+                        "label": "Cooking chicken",
+                        "reviewed": false,
+                        "ai_origin": true
+                      }
+                    ]
+                  }
+                }
+              ],
+              "source_overlaps": [
+                {
+                  "source_id": "1bf496e4-1412-48ca-949a-fecd5936a79f",
+                  "start_s": 4.0,
+                  "end_s": 6.0
+                },
+                {
+                  "source_id": "2329cb46-c506-4c10-8222-838ed41a4bfa",
+                  "start_s": 6.0,
+                  "end_s": 53.5
+                }
+              ],
+              "event_evidence": [
+                {
+                  "id": "2d63a388-aab1-4584-bfa1-05bc2af9ae43",
+                  "start_s": 4.0,
+                  "end_s": 6.0,
+                  "label": "Adding peppercorns",
+                  "reviewed": false,
+                  "ai_origin": true
+                }
+              ],
+              "event_evidence_status": "Original AI event candidates; not human-confirmed",
+              "reviewed_contact_sample_indices": [
+                0,
+                10,
+                21,
+                31,
+                42,
+                52,
+                62,
+                73,
+                83,
+                94,
+                104,
+                114,
+                125,
+                135,
+                145,
+                156,
+                166,
+                177,
+                187,
+                197,
+                208,
+                218,
+                229,
+                239
+              ],
+              "report_repo_path": "research/labeling_recipe_compression_20261016.json"
+            }
+          },
+          {
+            "id": "ffe1089d-99d9-4959-91d2-0c3dea13a994",
+            "start_s": 113.533,
+            "end_s": 120.0,
+            "label": "Stir-fry the chicken",
+            "reviewed": true,
+            "ai_origin": true,
+            "grouping_provenance": {
+              "version": "recipe-steps-with-event-evidence-v1",
+              "annotation_policy": "recipe-steps-with-event-evidence-v1",
+              "reviewer": "Codex assistant",
+              "review_model": null,
+              "review_model_identity_status": "not_programmatically_verified",
+              "external_model_calls": 0,
+              "human_reviewed": false,
+              "reason": "Treat ingredient addition and the following cooking as one recipe instruction; retain every original addition in event evidence.",
+              "recipe_step_kind": "add",
+              "source_project_sha256": "6c3ab79f770b5d227d12124f9f4e37051ee98ed2af4fefe681bfc9f703823340",
+              "source_annotation_source": {
+                "backend": "terminal",
+                "model": "gpt-6-luna",
+                "thinking_level": "medium",
+                "prompt_version": "cooking-recipe-stage-events-en-v4",
+                "sampling_fps": 2.0,
+                "annotator_type": "human_reviewed_ai",
+                "output_language": "en",
+                "annotation_policy": "recipe-stage-events-v1",
+                "recipe_grouping": "luna-recipe-review-grouping-v1",
+                "recipe_grouping_receipt": "전분입힌닭고기볶음_1080p_02m00s_714664eea0a8.terminal-requests/eafee8c0-a7c0-4b48-abd9-31f32e81b990/recipe-grouping-v1/receipt.json"
+              },
+              "source_segments": [
+                {
+                  "id": "f8b1f998-3eae-4c9b-be99-6c8ac351b489",
+                  "start_s": 109.0,
+                  "end_s": 111.0,
+                  "label": "Adding chopped scallions",
+                  "reviewed": false,
+                  "ai_origin": true,
+                  "grouping_provenance": {
+                    "version": "luna-recipe-review-grouping-v1",
+                    "annotation_policy": "recipe-stage-events-v1",
+                    "model": "gpt-6-luna",
+                    "thinking_level": "medium",
+                    "source_sample_start": 218,
+                    "source_sample_end": 222,
+                    "rationale": "Protected event span; chopped green and pale pieces are tipped from a container into the wok.",
+                    "protected_event": true,
+                    "receipt_path": "전분입힌닭고기볶음_1080p_02m00s_714664eea0a8.terminal-requests/eafee8c0-a7c0-4b48-abd9-31f32e81b990/recipe-grouping-v1/receipt.json",
+                    "source_segments": [
+                      {
+                        "id": "370c374a-3625-4540-bbc6-1de0d483cb76",
+                        "start_s": 109.0,
+                        "end_s": 111.0,
+                        "label": "Adding chopped scallions",
+                        "reviewed": false,
+                        "ai_origin": true
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "18cb3b58-b3e7-46a7-bc9f-947a2d548906",
+                  "start_s": 111.0,
+                  "end_s": 112.5,
+                  "label": "Cooking chicken and scallions",
+                  "reviewed": false,
+                  "ai_origin": true,
+                  "grouping_provenance": {
+                    "version": "luna-recipe-review-grouping-v1",
+                    "annotation_policy": "recipe-stage-events-v1",
+                    "model": "gpt-6-luna",
+                    "thinking_level": "medium",
+                    "source_sample_start": 222,
+                    "source_sample_end": 225,
+                    "rationale": "The chicken and added scallions are folded and stirred together in the wok.",
+                    "protected_event": false,
+                    "receipt_path": "전분입힌닭고기볶음_1080p_02m00s_714664eea0a8.terminal-requests/eafee8c0-a7c0-4b48-abd9-31f32e81b990/recipe-grouping-v1/receipt.json",
+                    "source_segments": [
+                      {
+                        "id": "f6ff8ffd-d7ec-4dd6-8bb3-ea5a4aab6e24",
+                        "start_s": 111.0,
+                        "end_s": 112.5,
+                        "label": "Mixing chicken and scallions",
+                        "reviewed": false,
+                        "ai_origin": true
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "90994e49-b85e-4095-9913-4e2b13cfdb9a",
+                  "start_s": 112.5,
+                  "end_s": 113.5,
+                  "label": "Adding chopped scallions",
+                  "reviewed": false,
+                  "ai_origin": true,
+                  "grouping_provenance": {
+                    "version": "luna-recipe-review-grouping-v1",
+                    "annotation_policy": "recipe-stage-events-v1",
+                    "model": "gpt-6-luna",
+                    "thinking_level": "medium",
+                    "source_sample_start": 225,
+                    "source_sample_end": 227,
+                    "rationale": "Protected event span; a container of chopped scallions is held above the wok as another addition event.",
+                    "protected_event": true,
+                    "receipt_path": "전분입힌닭고기볶음_1080p_02m00s_714664eea0a8.terminal-requests/eafee8c0-a7c0-4b48-abd9-31f32e81b990/recipe-grouping-v1/receipt.json",
+                    "source_segments": [
+                      {
+                        "id": "0356feec-038f-411c-bfa2-42199624dd44",
+                        "start_s": 112.5,
+                        "end_s": 113.5,
+                        "label": "Adding chopped scallions",
+                        "reviewed": false,
+                        "ai_origin": true
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "9ff97069-cf5e-4df0-8360-3d3627646339",
+                  "start_s": 113.5,
+                  "end_s": 120.0,
+                  "label": "Cooking chicken and scallions",
+                  "reviewed": false,
+                  "ai_origin": true,
+                  "grouping_provenance": {
+                    "version": "luna-recipe-review-grouping-v1",
+                    "annotation_policy": "recipe-stage-events-v1",
+                    "model": "gpt-6-luna",
+                    "thinking_level": "medium",
+                    "source_sample_start": 227,
+                    "source_sample_end": 240,
+                    "rationale": "The chicken and scallions continue to be stirred and turned together in the wok.",
+                    "protected_event": false,
+                    "receipt_path": "전분입힌닭고기볶음_1080p_02m00s_714664eea0a8.terminal-requests/eafee8c0-a7c0-4b48-abd9-31f32e81b990/recipe-grouping-v1/receipt.json",
+                    "source_segments": [
+                      {
+                        "id": "bd313471-0f48-4c10-80b1-6176addd7805",
+                        "start_s": 113.5,
+                        "end_s": 120.0,
+                        "label": "Mixing chicken and scallions",
+                        "reviewed": false,
+                        "ai_origin": true
+                      }
+                    ]
+                  }
+                }
+              ],
+              "source_overlaps": [
+                {
+                  "source_id": "f8b1f998-3eae-4c9b-be99-6c8ac351b489",
+                  "start_s": 109.0,
+                  "end_s": 111.0
+                },
+                {
+                  "source_id": "18cb3b58-b3e7-46a7-bc9f-947a2d548906",
+                  "start_s": 111.0,
+                  "end_s": 112.5
+                },
+                {
+                  "source_id": "90994e49-b85e-4095-9913-4e2b13cfdb9a",
+                  "start_s": 112.5,
+                  "end_s": 113.5
+                },
+                {
+                  "source_id": "9ff97069-cf5e-4df0-8360-3d3627646339",
+                  "start_s": 113.5,
+                  "end_s": 120.0
+                }
+              ],
+              "event_evidence": [
+                {
+                  "id": "370c374a-3625-4540-bbc6-1de0d483cb76",
+                  "start_s": 109.0,
+                  "end_s": 111.0,
+                  "label": "Adding chopped scallions",
+                  "reviewed": false,
+                  "ai_origin": true
+                },
+                {
+                  "id": "0356feec-038f-411c-bfa2-42199624dd44",
+                  "start_s": 112.5,
+                  "end_s": 113.5,
+                  "label": "Adding chopped scallions",
+                  "reviewed": false,
+                  "ai_origin": true
+                }
+              ],
+              "event_evidence_status": "Original AI event candidates; not human-confirmed",
+              "reviewed_contact_sample_indices": [
+                0,
+                10,
+                21,
+                31,
+                42,
+                52,
+                62,
+                73,
+                83,
+                94,
+                104,
+                114,
+                125,
+                135,
+                145,
+                156,
+                166,
+                177,
+                187,
+                197,
+                208,
+                218,
+                229,
+                239
+              ],
+              "report_repo_path": "research/labeling_recipe_compression_20261016.json"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

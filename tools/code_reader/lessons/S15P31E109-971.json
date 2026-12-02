@@ -1,0 +1,274 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-971",
+  "title": "둘러보기 표지는 어느 초에서 어떻게 뽑히고, 예전 표지는 어떻게 다시 만드는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-971",
+  "issues": [
+    {
+      "key": "S15P31E109-971",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-971",
+      "relation": "implements"
+    }
+  ],
+  "snapshot": {
+    "head": "cc08111b23a094443bf1535bc8fbaad84f1fd9e2",
+    "dirty": false,
+    "digest": "fef704d74b7922e4d027328ac38745ed18345710dbf88142756fc8cb1beca2aa",
+    "mode": "commit-blob-hashes"
+  },
+  "sources": {
+    "pick": {
+      "path": "services/app-service/src/main/java/com/robotable/app/FeedMediaWorker.java",
+      "sha256": "bc382f6d6c4832fc91e3057039fc64d28f80d4d986dbbb5d1680737851436068",
+      "start_line": 204,
+      "end_line": 218,
+      "commit": "cc08111b23a094443bf1535bc8fbaad84f1fd9e2"
+    },
+    "moment": {
+      "path": "services/app-service/src/main/java/com/robotable/app/FeedMediaWorker.java",
+      "sha256": "bc382f6d6c4832fc91e3057039fc64d28f80d4d986dbbb5d1680737851436068",
+      "start_line": 276,
+      "end_line": 301,
+      "commit": "cc08111b23a094443bf1535bc8fbaad84f1fd9e2"
+    },
+    "safe": {
+      "path": "services/app-service/src/main/java/com/robotable/app/FeedMediaWorker.java",
+      "sha256": "bc382f6d6c4832fc91e3057039fc64d28f80d4d986dbbb5d1680737851436068",
+      "start_line": 303,
+      "end_line": 311,
+      "commit": "cc08111b23a094443bf1535bc8fbaad84f1fd9e2"
+    },
+    "tries": {
+      "path": "services/app-service/src/main/java/com/robotable/app/FeedMediaWorker.java",
+      "sha256": "bc382f6d6c4832fc91e3057039fc64d28f80d4d986dbbb5d1680737851436068",
+      "start_line": 313,
+      "end_line": 330,
+      "commit": "cc08111b23a094443bf1535bc8fbaad84f1fd9e2"
+    },
+    "cover": {
+      "path": "services/app-service/src/main/java/com/robotable/app/FeedMediaWorker.java",
+      "sha256": "bc382f6d6c4832fc91e3057039fc64d28f80d4d986dbbb5d1680737851436068",
+      "start_line": 332,
+      "end_line": 352,
+      "commit": "cc08111b23a094443bf1535bc8fbaad84f1fd9e2"
+    },
+    "call": {
+      "path": "services/app-service/src/main/java/com/robotable/app/FeedMediaWorker.java",
+      "sha256": "bc382f6d6c4832fc91e3057039fc64d28f80d4d986dbbb5d1680737851436068",
+      "start_line": 239,
+      "end_line": 249,
+      "commit": "cc08111b23a094443bf1535bc8fbaad84f1fd9e2"
+    },
+    "proof": {
+      "path": "services/app-service/src/test/java/com/robotable/app/FeedIntegrationTest.java",
+      "sha256": "3eebd6f6391e5019854695ae3872ea1766cff76407a98eced9efdaf37376f6ec",
+      "start_line": 399,
+      "end_line": 454,
+      "commit": "cc08111b23a094443bf1535bc8fbaad84f1fd9e2"
+    },
+    "redo": {
+      "path": "services/app-service/src/test/java/com/robotable/app/FeedIntegrationTest.java",
+      "sha256": "3eebd6f6391e5019854695ae3872ea1766cff76407a98eced9efdaf37376f6ec",
+      "start_line": 456,
+      "end_line": 463,
+      "commit": "cc08111b23a094443bf1535bc8fbaad84f1fd9e2"
+    },
+    "guide": {
+      "path": "services/app-service/deploy/FEED_20261117.md",
+      "sha256": "8f6c27d898adb147c8e3697588317b9f866ecf0c7749bf4e07295c1eba7e0073",
+      "start_line": 90,
+      "end_line": 135,
+      "commit": "cc08111b23a094443bf1535bc8fbaad84f1fd9e2"
+    }
+  },
+  "steps": [
+    {
+      "id": "pick",
+      "title": "1. 변환할 항목을 고를 때 표지 재료도 함께 읽는다",
+      "source_ids": [
+        "pick",
+        "call"
+      ],
+      "explanation": "FeedMediaWorker.transcodeNext가 pending인 항목 가운데 가장 오래된 한 편을 고르는 SELECT가 이번 변경으로 둘을 더 읽는다. 기록의 길이(duration_s)와 단계 목록(steps_text)이다. 단계는 기록의 최신 step_revision, 없으면 팀 영상의 team_steps로 둘러보기 목록(FeedApi)이 보여 주는 값과 같다. 이 행을 coverAt에 넘겨 표지를 뽑을 초를 정하고, 변환이 끝나면 그 초로 cover를 부른다(call 조각).",
+      "input": "pending인 feed_item, record.duration_s, 최신 step_revision.steps 또는 team_steps",
+      "output": "id, source_upload_id, source_sha256, duration_s, steps_text, 그리고 표지 초(coverAt)",
+      "reason": "표지를 마지막 단계의 장면으로 하려면 변환하는 시점에 단계를 알아야 해서.",
+      "question": "사람이 단계를 고친 기록은 어느 단계를 쓰나요?",
+      "answer": "revision이 가장 큰 행(ORDER BY sr.revision DESC LIMIT 1)이라 AI의 첫 분할이 아니라 사람이 고친 새 revision을 쓴다. 시험이 이것을 확인한다(고친 마지막 단계의 3.2초는 초록).",
+      "next": [
+        "safe"
+      ]
+    },
+    {
+      "id": "safe",
+      "title": "2. 단계를 못 읽어도 변환은 계속한다",
+      "source_ids": [
+        "safe"
+      ],
+      "explanation": "coverAt은 행의 steps_text를 JSON으로 읽어 coverSecond에 넘긴다. 읽다가 실패하면(JSON 오류, 형 변환) 예전 값 1초(FALLBACK_COVER_S)를 돌려준다. steps_text가 null이어도 coverSecond가 같은 1초를 돌려준다.",
+      "input": "SQL 한 행(steps_text, duration_s)",
+      "output": "초(double)",
+      "reason": "표지는 덤이다. 단계 정보 때문에 360p 사본 변환까지 실패하면 안 된다.",
+      "question": "steps_text가 깨진 JSON이면 항목은 실패하나요?",
+      "answer": "아니요. RuntimeException을 잡아 1초로 되돌아가고 변환은 그대로 이어진다.",
+      "next": [
+        "moment"
+      ]
+    },
+    {
+      "id": "moment",
+      "title": "3. 마지막 단계의 대표 장면은 몇 초인가",
+      "source_ids": [
+        "moment"
+      ],
+      "explanation": "coverSecond는 단계 배열의 마지막 원소만 본다. 시각은 start_s·end_s(기록) 또는 start·end(팀 영상)에서 읽고, 그 단계 안에 key가 있으면 그 값(앱 keyTime처럼 start ≤ key < end), 없으면 start + (end − start) × 0.6이다. 단계가 없거나 시각을 숫자로 읽을 수 없거나 길이가 0 이하이면, 또 그 지점이 영상 길이 이상이면 1초를 돌려준다. 예외를 던지지 않는다. 서버는 지금 key를 저장하지 않아서 실제로는 60% 규칙이 쓰인다.",
+      "input": "단계 JSON 배열(JsonNode), 영상 길이(초; 0 이하는 모름)",
+      "output": "표지를 뽑을 초(double)",
+      "reason": "앞쪽 1초는 대개 빈 팬이다. 마지막 단계는 완성된 요리라 레시피 카드 표지(S15P31E109-950)와 같은 기준이다.",
+      "question": "마지막 단계가 6~8초이고 영상이 8초이면 몇 초에서 뽑나요?",
+      "answer": "6 + 2 × 0.6 = 7.2초다. 8초 안이라 그대로 쓴다. 단계가 7.8~9초처럼 영상 밖으로 나가 8.52초가 되면 1초로 되돌아간다.",
+      "next": [
+        "tries"
+      ]
+    },
+    {
+      "id": "tries",
+      "title": "4. 시도할 초의 순서와 ffmpeg 인자",
+      "source_ids": [
+        "tries"
+      ],
+      "explanation": "coverTries는 고른 초, 예전 1초, 첫 프레임(0초) 순서로 문자열 목록을 만든다. 같은 값은 한 번만 넣는다. 초는 밀리초 단위의 평범한 숫자('22', '110.4')로 쓴다(지수 표기 없음). coverCommand는 예전 ffmpeg 인자를 그대로 두고 -ss 값만 바꾼다. -ss가 -i 앞에 있어 ffmpeg가 그 지점으로 바로 건너뛴다.",
+      "input": "고른 초(double)",
+      "output": "초 문자열 목록, ffmpeg 인자 목록",
+      "reason": "고른 초가 안 되어도 예전 방식으로 되돌아갈 그물을 항상 남기려고.",
+      "question": "고른 초가 1.0004이면 어떻게 되나요?",
+      "answer": "밀리초로 반올림하면 '1'이라 목록에 두 번 들어가지 않고 ['1', '0']이 된다. 단위 시험(FeedCoverTimeTest)이 확인한다.",
+      "next": [
+        "cover"
+      ]
+    },
+    {
+      "id": "cover",
+      "title": "5. 그림이 없는 초는 다음 초로 넘어간다",
+      "source_ids": [
+        "cover"
+      ],
+      "explanation": "cover는 목록의 초를 차례로 ffmpeg로 돌려 그림 파일이 생긴 첫 초를 돌려준다. 기록의 길이보다 파일이 짧아 그 초에 그림이 없으면 ffmpeg 9.0.2는 오류로 끝나는 것을 이 PC에서 확인했다. 그래서 마지막 시도 전까지는 오류도 다음 초로 넘어가고(로그: no cover picture at … s), 마지막(첫 프레임) 시도의 오류만 변환 실패가 된다. 변환이 끝나면 로그에 실제로 쓴 초(cover at … s)가 남는다.",
+      "input": "원본 파일, 초 목록(coverTries)",
+      "output": "540px 표지 JPEG와 실제로 쓴 초",
+      "reason": "원본이 기록 길이보다 짧으면 그 초에는 그림이 없다. 이때 변환이 pending에 걸리지 않게 한다.",
+      "question": "운영 서버의 ffmpeg에서도 같나요?",
+      "answer": "확인하지 못했다. 이 PC의 9.0.2만 확인했다. 오류 종료와 그림 파일 없음(빈 결과) 두 경우를 모두 같은 순서로 처리하게 해 두었다.",
+      "next": [
+        "proof"
+      ]
+    },
+    {
+      "id": "proof",
+      "title": "6. 색이 다른 영상으로 어느 초에서 뽑았는지 확인한다",
+      "source_ids": [
+        "proof"
+      ],
+      "explanation": "8초 영상을 빨강(0~2초)·초록·파랑·노랑(6~8초)으로 만들고, 표지 가운데 픽셀의 색으로 뽑은 초를 알아낸다. 마지막 단계 6~8초의 7.2초는 노랑(예전 1초 규칙이면 빨강), 사람이 고친 마지막 단계 2~4초의 3.2초는 초록, 영상 밖으로 나가는 단계와 기록(20초)이 파일(8초)보다 긴 경우는 1초(빨강)다. 실제 ffmpeg와 실제 DB·변환기를 쓴다.",
+      "input": "합성 8초 영상(원본 대역), 기록과 단계",
+      "output": "표지의 색",
+      "reason": "숫자 계산만이 아니라 ffmpeg가 실제로 그 초의 그림을 뽑았는지까지 보려고.",
+      "question": "이 시험은 어떤 실수를 잡나요?",
+      "answer": "항상 1초로 되돌리면 노랑을 기대한 첫 단언이 빨강으로 실패한다. 오류를 다음 초로 넘기지 않으면 파일이 짧은 경우 변환이 pending에 걸려 실패한다(둘 다 일부러 고쳐 실패하는 것을 확인했다).",
+      "next": [
+        "redo"
+      ]
+    },
+    {
+      "id": "redo",
+      "title": "7. 예전 표지를 다시 만드는 방법",
+      "source_ids": [
+        "redo",
+        "guide"
+      ],
+      "explanation": "표지는 변환할 때 한 번만 만들고 ready인 항목은 다시 보지 않는다. 그래서 새 jar를 올려도 예전 항목의 표지는 그대로이고, 항목을 pending으로 되돌려 다시 변환해야 바뀐다(표지만 다시 만드는 길은 없다). 원본이 이미 지워진 항목을 되돌리면 작업기가 removed/source_purged로 적고 사본을 지우므로, record_video에서 원본이 남은 것만 고르는 문장을 쓴다. 이 문장은 시험(redo 조각)이 같은 문장으로 확인하고, 운영 DB에서는 실행하지 않았다.",
+      "input": "되돌릴 card_key 몇 개(5편 안팎)",
+      "output": "pending이 된 항목 수(UPDATE n), 다시 변환된 항목의 새 표지",
+      "reason": "새 표지를 예전 항목에도 입히되, 원본이 없는 항목의 사본을 잃지 않으려고.",
+      "question": "원본이 지워진 항목을 되돌리면 어떻게 되나요?",
+      "answer": "되돌리지 않는다(문장의 EXISTS 조건). 되돌리면 removed가 되고 360p 사본과 표지가 지워진다. 시험이 이 경우 예전 표지가 남는 것을 확인한다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "pick",
+      "to": "safe",
+      "kind": "calls",
+      "source_ids": [
+        "pick",
+        "safe"
+      ],
+      "explanation": "transcodeNext가 coverAt(행)을 불러 표지 초를 받는다."
+    },
+    {
+      "from": "safe",
+      "to": "moment",
+      "kind": "calls",
+      "source_ids": [
+        "safe",
+        "moment"
+      ],
+      "explanation": "coverAt이 단계 JSON과 길이로 coverSecond를 부른다."
+    },
+    {
+      "from": "pick",
+      "to": "cover",
+      "kind": "data_flow",
+      "source_ids": [
+        "call",
+        "cover"
+      ],
+      "explanation": "coverAt의 결과가 cover의 second로 가고, cover가 돌려준 초가 완료 로그에 남는다."
+    },
+    {
+      "from": "cover",
+      "to": "tries",
+      "kind": "calls",
+      "source_ids": [
+        "cover",
+        "tries"
+      ],
+      "explanation": "cover가 coverTries로 시도할 초를, coverCommand로 ffmpeg 인자를 얻는다."
+    },
+    {
+      "from": "proof",
+      "to": "pick",
+      "kind": "calls",
+      "source_ids": [
+        "proof",
+        "call"
+      ],
+      "explanation": "시험이 worker.transcodeNext()를 불러 실제 변환을 돌린다."
+    },
+    {
+      "from": "redo",
+      "to": "pick",
+      "kind": "data_flow",
+      "source_ids": [
+        "redo",
+        "call"
+      ],
+      "explanation": "pending으로 되돌린 항목이 다시 transcodeNext에서 변환된다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-971",
+    "walkthrough_id": "S15P31E109-971",
+    "snapshot_digest": "fef704d74b7922e4d027328ac38745ed18345710dbf88142756fc8cb1beca2aa"
+  },
+  "limitations": [
+    "코드를 읽고 쓴 정적 설명이다. 표지 장면은 이 PC에서 색이 다른 합성 8초 영상으로 확인했다(FeedCoverTimeTest 8개, FeedIntegrationTest 9개 통과, 이 PC의 ffmpeg 9.0.2). 실제 참여자 영상과 운영 서버에서는 실행하지 않았다.",
+    "운영 서버의 ffmpeg(배포 문서에는 6.1.1로 기록)에서 '그림이 없는 초'가 어떻게 끝나는지는 확인하지 못했다. 오류 종료와 빈 결과를 둘 다 처리하도록 짜 두었다.",
+    "마지막 단계가 완성된 요리라는 것은 AI의 단계 분할이 맞을 때의 가정이다. 실제 영상에서 표지가 얼마나 나아지는지는 배포 뒤 봐야 한다.",
+    "예전 표지를 다시 만드는 절차는 내장된 pending 되돌리기뿐이며 운영 DB에서는 실행하지 않았다. 팀 영상 9편의 표지(team/*.jpg)는 이 변경의 대상이 아니다.",
+    "소스 파일이 바뀌면 고정 커밋의 원본을 읽는다. 읽음 표시는 승인이나 MR 허가가 아니다."
+  ]
+}

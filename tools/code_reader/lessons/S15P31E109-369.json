@@ -1,0 +1,284 @@
+{
+ "schema_version": "1.0",
+ "id": "S15P31E109-369",
+ "title": "사람 정답으로 잰 Luna 판독 영상 분할과 격자 판독 비용 절감 따라 읽기",
+ "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-369",
+ "snapshot": {
+  "head": "4c5f6c288eef1638d9ff7794bddf5855b89b3179",
+  "dirty": true,
+  "digest": "2b75cc936d1546e0fc74f627128be9733dce4956970aeccdfc6190e90e4ff1e4",
+  "mode": "worktree-file-hashes"
+ },
+ "sources": {
+  "select": {
+   "path": "experiments/boundary_detection/20261101_S15P31E109-369_ek100_luna_seg/select_and_download.py",
+   "sha256": "d8f4ac41a9d6c8766e37456cc398e9b60cb923b237d3ea1a6e9f715b95b4af3e",
+   "start_line": 26,
+   "end_line": 35
+  },
+  "ek-gt": {
+   "path": "experiments/boundary_detection/20261101_S15P31E109-369_ek100_luna_seg/ek_eval.py",
+   "sha256": "c1984e3da362e49d37ab8f8ef5fd4be6e4b955502aa8794acd54069096662afa",
+   "start_line": 80,
+   "end_line": 87
+  },
+  "co-gt": {
+   "path": "experiments/boundary_detection/20261101_S15P31E109-369_ek100_luna_seg/robotable_gt.py",
+   "sha256": "35bfcf4ff2f70738a0e51d4a2b1a95f7da28770c421a4f49894b1454a9c0d7ac",
+   "start_line": 26,
+   "end_line": 36
+  },
+  "label": {
+   "path": "experiments/boundary_detection/20261101_S15P31E109-369_ek100_luna_seg/run_luna.py",
+   "sha256": "f87739896f75617bfff582a19929c9ab4162f79cde952db302eead57fa37712d",
+   "start_line": 218,
+   "end_line": 291
+  },
+  "grid": {
+   "path": "experiments/boundary_detection/20261101_S15P31E109-369_ek100_luna_seg/run_luna.py",
+   "sha256": "f87739896f75617bfff582a19929c9ab4162f79cde952db302eead57fa37712d",
+   "start_line": 134,
+   "end_line": 155
+  },
+  "ask": {
+   "path": "experiments/boundary_detection/20261101_S15P31E109-369_ek100_luna_seg/run_luna.py",
+   "sha256": "f87739896f75617bfff582a19929c9ab4162f79cde952db302eead57fa37712d",
+   "start_line": 164,
+   "end_line": 204
+  },
+  "keys": {
+   "path": "experiments/boundary_detection/20261101_S15P31E109-369_ek100_luna_seg/evaluate_runs.py",
+   "sha256": "77ad5f8fb136c337fa374a486b615133825137420beb03c16902f95cf00a01ce",
+   "start_line": 40,
+   "end_line": 63
+  },
+  "pred": {
+   "path": "experiments/boundary_detection/20261101_S15P31E109-369_ek100_luna_seg/ek_eval.py",
+   "sha256": "c1984e3da362e49d37ab8f8ef5fd4be6e4b955502aa8794acd54069096662afa",
+   "start_line": 90,
+   "end_line": 96
+  },
+  "score": {
+   "path": "experiments/boundary_detection/20261101_S15P31E109-369_ek100_luna_seg/ek_eval.py",
+   "sha256": "c1984e3da362e49d37ab8f8ef5fd4be6e4b955502aa8794acd54069096662afa",
+   "start_line": 99,
+   "end_line": 126
+  },
+  "boot": {
+   "path": "experiments/boundary_detection/20261101_S15P31E109-369_ek100_luna_seg/compare.py",
+   "sha256": "c029b18315d93e942936c224c45118c1735282507a0df467bc5493a2e9933dee",
+   "start_line": 46,
+   "end_line": 63
+  },
+  "s1": {
+   "path": "experiments/boundary_detection/20261101_S15P31E109-369_ek100_luna_seg/s1_signals.py",
+   "sha256": "11c87124c83b3d98b2bcff6b1b84e1d3525279e83e30a44da1bab4954eaa2f34",
+   "start_line": 63,
+   "end_line": 70
+  }
+ },
+ "steps": [
+  {
+   "id": "select",
+   "title": "EK100 영상 고르기와 받기",
+   "source_ids": [
+    "select"
+   ],
+   "explanation": "공식 validation 영상 중 3~10분·59.94fps를 참가자당 1편씩 seed로 뽑습니다. 받은 파일은 md5를 공식 목록과 대조합니다.",
+   "input": "data/EPIC_100_validation.csv, video_sizes.csv",
+   "output": "selection_dev.json·selection_heldout.json, local-data/ek100_work/videos/*.MP4",
+   "reason": "정답이 사람 주석인 영상을 개발·확인으로 나눠, 고른 조건을 처음 보는 영상에서 한 번만 판정하려고",
+   "question": "왜 참가자당 1편인가요?",
+   "answer": "같은 사람·같은 부엌 영상이 섞이면 비슷한 장면이 반복돼 결과가 부풀기 때문입니다.",
+   "next": [
+    "ek-gt"
+   ]
+  },
+  {
+   "id": "ek-gt",
+   "title": "EK100 주석을 경계로 바꾸기",
+   "source_ids": [
+    "ek-gt"
+   ],
+   "explanation": "행위 시작 시각을 1초 안에서 묶어 action 정답으로, 주 대상(noun_class)이 바뀌는 행위 시작을 object 정답으로 만듭니다. 앞뒤 1초는 뺍니다.",
+   "input": "행위 목록(start, stop, verb, noun_class)",
+   "output": "{'action': [초...], 'object': [초...]}",
+   "reason": "EK100 주석은 1~2초짜리 손동작까지 달려 있어 두 수준을 함께 봐야 하기 때문",
+   "question": "stop 시각은 왜 안 쓰나요?",
+   "answer": "다음 행위 시작과 거의 겹치고(간격 중앙값 0.3~3.6초) 행위 사이 빈칸은 주석이 비어 있는 경우가 많아서입니다.",
+   "next": [
+    "co-gt"
+   ]
+  },
+  {
+   "id": "co-gt",
+   "title": "회사 정답 시트를 경계로 바꾸기",
+   "source_ids": [
+    "co-gt"
+   ],
+   "explanation": "한국어 시간 표기(1분5초, 56~1분 5초 등)에서 각 행의 시작만 읽어 첫 행을 뺀 시작 시각을 경계로 씁니다.",
+   "input": "Dataset/Robotable_given_answers/sheets/*.csv",
+   "output": "경계 초 목록과 (시작, 라벨) 쌍",
+   "reason": "우리와 같은 고정 화각 영상의 사람 정답이라 제품 기준에 가장 가까워서",
+   "question": "오타 행(끝이 시작보다 앞)은 어떻게 되나요?",
+   "answer": "시작만 읽기 때문에 영향이 없습니다. 원본 셀은 고치지 않습니다.",
+   "next": [
+    "label"
+   ]
+  },
+  {
+   "id": "label",
+   "title": "영상 하나를 Luna로 판독하기",
+   "source_ids": [
+    "label",
+    "grid"
+   ],
+   "explanation": "1fps 프레임을 batch초씩 묶어 차례로 Codex에 보냅니다. --grid이면 여러 초를 한 장 격자로 붙이고 칸 왼쪽 위에 초를 적습니다. 앞 호출의 대상 이름과 직전 6초 라벨을 글로 넘깁니다. 형식이 틀리면 한 번만 다시 묻고, 그래도 틀리면 그 초를 실패로 둡니다.",
+   "input": "frames_1fps_640/<영상>/*.jpg, 지시문",
+   "output": "runs/<실행>/<영상>/labels.json, 호출별 receipt.json",
+   "reason": "Codex 호출마다 붙는 고정 입력(약 1만 토큰)이 비용 대부분이라 호출 수를 줄이는 것이 핵심이기 때문",
+   "question": "격자 칸이 너무 작으면?",
+   "answer": "AI100처럼 넓은 화각에서는 손이 작아져 라벨이 크게 달라졌습니다(S15P31E109-370 기록).",
+   "next": [
+    "ask"
+   ]
+  },
+  {
+   "id": "ask",
+   "title": "Codex 헤드리스 호출 한 번",
+   "source_ids": [
+    "ask"
+   ],
+   "explanation": "짧은 판독 지시문·도구 끔·저장소 밖 빈 폴더로 실행해 고정 입력을 줄입니다. 이벤트에서 토큰과 시간을 영수증으로 남기고, 할당량·인증 오류로 실제 실패했을 때만 새 요청을 멈춥니다.",
+   "input": "프롬프트 글, 이미지 경로",
+   "output": "응답 JSON, receipt.json(토큰·시간·반환 코드)",
+   "reason": "실제 사용량을 추정하지 않고 기록하기 위해",
+   "question": "실제 모델 이름은?",
+   "answer": "이벤트에 없어 요청 이름(gpt-6-luna)만 남기고 실제 모델은 미확인으로 둡니다.",
+   "next": [
+    "keys"
+   ]
+  },
+  {
+   "id": "keys",
+   "title": "초 단위 라벨을 경계 키로 바꾸기",
+   "source_ids": [
+    "keys",
+    "pred"
+   ],
+   "explanation": "수준(action·verb·family·object·core)에 따라 초마다 키를 만들고, 키가 바뀌는 두 표본의 중간(t-0.5초)을 경계로 둡니다. core는 손 이동·도구·물·기타 묶음을 앞 구간에 붙입니다(사후 규칙).",
+   "input": "labels.json",
+   "output": "예측 경계 초 목록",
+   "reason": "회사 정답은 조리 상태 전환만 세고 손 이동은 세지 않아 오탐이 많았기 때문",
+   "question": "core는 결과를 보고 만든 규칙 아닌가요?",
+   "answer": "맞습니다. 그래서 요리 A에서 고르고 B에서 따로 확인한 값만 판정에 씁니다.",
+   "next": [
+    "score"
+   ]
+  },
+  {
+   "id": "score",
+   "title": "채점과 무작위 기준선",
+   "source_ids": [
+    "score",
+    "boot"
+   ],
+   "explanation": "팀 공용 일대일 매처로 ±1·2·3초 F1을 영상 합계로 내고, 같은 개수의 무작위 경계 200회 평균을 함께 냅니다. compare.py는 두 조건의 차이를 영상 단위 부트스트랩 2,000회로 구간을 냅니다.",
+   "input": "예측·정답 경계",
+   "output": "runs/eval_*.json, 비교 JSON",
+   "reason": "경계가 많을수록 우연히 맞는 수도 늘어서, 무작위 대비로 봐야 하기 때문",
+   "question": "왜 영상 단위로 다시 뽑나요?",
+   "answer": "같은 영상 안의 경계들은 서로 독립이 아니라서 영상을 단위로 뽑아야 구간이 과하게 좁아지지 않습니다.",
+   "next": [
+    "s1"
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "토큰 0 기준: S1 CLIP 변화 점수",
+   "source_ids": [
+    "s1"
+   ],
+   "explanation": "1fps CLIP 임베딩에서 앞 w초와 뒤 w초 평균의 코사인 거리를 경계 점수로 쓰고, 분당 d개를 2초 간격으로 고릅니다.",
+   "input": "emb/<모델>/<영상>.npy",
+   "output": "runs/s1_clip_w*_d*/<영상>/pred.json",
+   "reason": "판독 없이 얼마나 되는지 알아야 판독의 값어치를 말할 수 있어서",
+   "question": "EK100에서는 왜 S1이 더 좋았나요?",
+   "answer": "머리 착용 카메라는 행위가 바뀔 때 시선과 화면이 함께 크게 바뀌어서로 보입니다(가설, 따로 검증하지 않음).",
+   "next": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "select",
+   "to": "ek-gt",
+   "kind": "reading_order",
+   "source_ids": [
+    "select"
+   ]
+  },
+  {
+   "from": "ek-gt",
+   "to": "co-gt",
+   "kind": "reading_order",
+   "source_ids": [
+    "ek-gt"
+   ]
+  },
+  {
+   "from": "co-gt",
+   "to": "label",
+   "kind": "reading_order",
+   "source_ids": [
+    "co-gt"
+   ]
+  },
+  {
+   "from": "label",
+   "to": "ask",
+   "kind": "reading_order",
+   "source_ids": [
+    "label",
+    "grid"
+   ]
+  },
+  {
+   "from": "ask",
+   "to": "keys",
+   "kind": "reading_order",
+   "source_ids": [
+    "ask"
+   ]
+  },
+  {
+   "from": "keys",
+   "to": "score",
+   "kind": "reading_order",
+   "source_ids": [
+    "keys",
+    "pred"
+   ]
+  },
+  {
+   "from": "score",
+   "to": "s1",
+   "kind": "reading_order",
+   "source_ids": [
+    "score",
+    "boot"
+   ]
+  }
+ ],
+ "action": {
+  "type": "code_reading.open",
+  "method": "GET",
+  "href": "/read/S15P31E109-369",
+  "walkthrough_id": "S15P31E109-369",
+  "snapshot_digest": "2b75cc936d1546e0fc74f627128be9733dce4956970aeccdfc6190e90e4ff1e4"
+ },
+ "limitations": [
+  "실행 관찰이 아니라 코드 정적 읽기와 실제 실행 결과 파일을 근거로 썼습니다.",
+  "fusion.py·snap.py·ensemble.py·learned_boundary.py는 사후 시험이라 읽기 순서에서 뺐습니다(README·log.md 참고).",
+  "영상·프레임·임베딩은 라이선스 때문에 저장소 밖(local-data)에 있어 서버에서 열 수 없습니다."
+ ]
+}

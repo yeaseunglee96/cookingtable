@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 550" role="img" aria-labelledby="clipfig-title clipfig-desc">
+<title id="clipfig-title">사진 변화 점수가 만들어지는 과정</title><desc id="clipfig-desc">1초마다 뽑은 사진을 CLIP이 숫자 512개로 바꾸고, 앞 3초 평균과 뒤 3초 평균의 거리를 변화 점수로 삼아, 점수가 솟은 곳을 경계 후보로 고른다.</desc>
+<defs><marker id="clipfig-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6" fill="none" stroke="#8050b9"/></marker></defs>
+<g font-family="Pretendard,sans-serif" fill="#17121b">
+<g data-step="1" data-label="1초마다 사진">
+<rect x="10" y="10" width="500" height="80" fill="white" stroke="#302638"/>
+<text x="24" y="38" font-size="17" font-weight="700">① 1초마다 사진 1장</text>
+<text x="24" y="66" font-size="15">10분 영상이면 600장</text>
+<rect x="300" y="30" width="34" height="28" fill="#efe9f6" stroke="#302638"/><rect x="340" y="30" width="34" height="28" fill="#efe9f6" stroke="#302638"/><rect x="380" y="30" width="34" height="28" fill="#efe9f6" stroke="#302638"/><rect x="420" y="30" width="34" height="28" fill="#d9c8ee" stroke="#302638"/><rect x="460" y="30" width="34" height="28" fill="#d9c8ee" stroke="#302638"/>
+<path class="flow-line" d="M260 90V112" fill="none" stroke="#8050b9" stroke-width="2" marker-end="url(#clipfig-arrow)"/></g>
+<g data-step="2" data-label="CLIP이 숫자로">
+<rect x="10" y="118" width="500" height="88" fill="white" stroke="#302638"/>
+<text x="24" y="146" font-size="17" font-weight="700">② CLIP(사진 → 숫자 모델)</text>
+<text x="24" y="172" font-size="15">사진 1장 → 숫자 512개. 비슷한 장면은 비슷한 숫자.</text>
+<text x="24" y="196" font-size="15">대형 모델 판독이 없어 토큰이 들지 않는다.</text>
+<path class="flow-line" d="M260 206V228" fill="none" stroke="#8050b9" stroke-width="2" marker-end="url(#clipfig-arrow)"/></g>
+<g data-step="3" data-label="앞뒤 3초 비교">
+<rect x="10" y="234" width="500" height="104" fill="white" stroke="#302638"/>
+<text x="24" y="262" font-size="17" font-weight="700">③ 초마다 앞 3초 평균 ↔ 뒤 3초 평균</text>
+<rect x="60" y="276" width="190" height="26" fill="#efe9f6" stroke="#302638"/><rect x="250" y="276" width="190" height="26" fill="#d9c8ee" stroke="#302638"/>
+<text x="155" y="295" font-size="14" text-anchor="middle">앞 3초</text><text x="345" y="295" font-size="14" text-anchor="middle">뒤 3초</text>
+<text x="24" y="328" font-size="15">둘이 멀수록 "여기서 장면이 바뀜" = 변화 점수</text>
+<path class="flow-line" d="M260 338V360" fill="none" stroke="#8050b9" stroke-width="2" marker-end="url(#clipfig-arrow)"/></g>
+<g data-step="4" data-label="봉우리 = 경계 후보">
+<rect x="10" y="366" width="500" height="174" fill="white" stroke="#302638"/>
+<text x="24" y="394" font-size="17" font-weight="700">④ 변화 점수 곡선(가로 = 시간)</text>
+<path d="M24 518 L70 514 L100 510 L120 460 L140 512 L200 516 L240 510 L265 445 L285 508 L330 514 L370 506 L395 482 L415 510 L450 514 L470 455 L488 511 L500 516" fill="none" stroke="#302638" stroke-width="2"/>
+<circle cx="120" cy="460" r="6" fill="#8050b9"/><circle cx="265" cy="445" r="6" fill="#8050b9"/><circle cx="470" cy="455" r="6" fill="#8050b9"/><circle cx="395" cy="482" r="5" fill="none" stroke="#8050b9" stroke-width="2"/>
+<text x="24" y="420" font-size="14">● 높은 봉우리부터 = 경계 후보</text>
+<text x="260" y="420" font-size="14">○ 개수가 차면 버림</text></g>
+</g></svg>

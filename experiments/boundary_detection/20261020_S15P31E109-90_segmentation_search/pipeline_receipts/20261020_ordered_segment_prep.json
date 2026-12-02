@@ -1,0 +1,55 @@
+{
+  "status": "passed_preparation_only",
+  "execution_code_commit": "e7bb1f62194055b7e6846948e818d5101e79d098",
+  "started_utc": "2026-10-20T13:30:18.706346+00:00",
+  "source_hashes": {
+    "ordered_segment_energy.py": "e875cdd4b458f673b7164b85e210ff3f109ba4f5480d372634203416686fd582",
+    "test_ordered_segments.py": "921c99b9a4d43126aed4e1f4358afb956a47ae4b6f8a7f133dcc651042bbf74c",
+    "SEGMENT_ORDER_EXTENSION.md": "1f098af3c4027046639988c6da9dcc95844f45dd672eda14ce9425de607deb36",
+    "probe_ordered_segments.py": "e3d03ca95b2a0cc8c3acebd9b9beea2a5525c5b23cf5c35b8257b8e60dca97ec",
+    "run_ordered_segment_prep.py": "5d2c3b608dc807fc47520bfeaa3db912f38d25f19f4f46681cf54440a18357b8"
+  },
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "test_segment_templates",
+        "test_ordered_segments",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.7732867000013357,
+      "stdout": "pipeline_receipts/20261020_ordered_segment_tests_stdout.txt",
+      "stderr": "pipeline_receipts/20261020_ordered_segment_tests_stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "8866fbf41ed4a6ea9a0e9a9728ad7b5cb3b0f98460e5897ab00c73a96a9358d5"
+    },
+    {
+      "name": "probe",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "probe_ordered_segments.py"
+      ],
+      "exit_code": 0,
+      "seconds": 144.06091479999304,
+      "stdout": "pipeline_receipts/20261020_ordered_segment_probe_stdout.txt",
+      "stderr": "pipeline_receipts/20261020_ordered_segment_probe_stderr.txt",
+      "stdout_sha256": "ed298b7d4c8409687251bd713996088c5a85f135450ce628424078f664dfb55e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "paid_calls": 0,
+  "current_step": null,
+  "pid": 32900,
+  "command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "probe_ordered_segments.py"
+  ],
+  "seconds": 144.87176329999056,
+  "completed_utc": "2026-10-20T13:32:43.554118+00:00"
+}

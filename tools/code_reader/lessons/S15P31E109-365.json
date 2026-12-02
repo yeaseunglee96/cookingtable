@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-365",
+  "title": "계정 삭제 때 로그인 연결도 지우기",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-365",
+  "snapshot": {
+    "head": "32ddbfe6d593ddd17095d686d346bd21a74667ff",
+    "dirty": false,
+    "digest": "ac3015d4e41d6f74c220ee586879eb299129dc1a0000e7193b3c2cf245a6f148",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "web": {
+      "path": "apps/cooking_app/src/lib/auth.ts",
+      "sha256": "75fe361fa46c4363905866e8bed4ce4fd2471bfbf535d2a6a280900dafe298c6",
+      "start_line": 55,
+      "end_line": 60
+    }
+  },
+  "steps": [
+    {
+      "id": "web",
+      "title": "웹",
+      "source_ids": [
+        "web"
+      ],
+      "explanation": "DELETE /api/auth/me(쿠키)로 카카오·구글 연결과 모든 기기 로그인을 지웁니다. 아직 서버에 없으면(404·405) 로그아웃으로 대신합니다.",
+      "input": "쿠키",
+      "output": "204 또는 로그아웃",
+      "reason": "진미리 !280",
+      "question": "앱은?",
+      "answer": "auth.native.ts의 같은 이름 함수가 refresh_token 본문으로 부릅니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open"
+  },
+  "limitations": []
+}

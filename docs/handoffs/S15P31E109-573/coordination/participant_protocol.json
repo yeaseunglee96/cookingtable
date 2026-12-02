@@ -1,0 +1,109 @@
+{
+  "version": "pilot-100-draft-3",
+  "status": "파일럿 준비안; 실제 참여자·응답 자료는 아직 수집하지 않음",
+  "planned_participants": 100,
+  "planned_recruitment": "Mattermost와 지인에게 APK가 담긴 참여 글로 모집",
+  "incentive": {
+    "promised_by_user": true,
+    "amount": null,
+    "payment_terms": null,
+    "positive_review_required": false,
+    "algorithm_changes": false
+  },
+  "purpose": "자가 촬영 요리 영상의 라벨을 사용자가 그대로 받아들이는지, 무엇을 고치는지, 문제 해결 뒤 만족하는지 확인",
+  "participant_flow": [
+    "모집 글에서 참여 목적·APK 설치와 호환 기기를 확인한다.",
+    "회원가입 과정에서 후기·영상 활용 목적과 범위를 확인하고 동의한다. 카카오·Google 가입에도 같은 절차를 적용한다. 기존 가입자는 첫 참여 때 아직 없는 동의만 확인한다. 실제 동의 문구 버전·시각·계정 연결을 보존한다.",
+    "자신의 요리 영상을 고르고 생성된 라벨과 구간을 원본 영상과 대조한다.",
+    "수정할 곳이 없으면 좋아요로 명시 수락한다. 라벨 이름·구간 이동·분할·합치기·삭제가 필요하면 같은 편집 흐름에서 직접 고친다.",
+    "각 편집은 직전 결과와 새 결과를 연결한다. 마음에 들지 않으면 같은 결과를 다시 수정하거나 수정 요청을 남기고 이후 결과를 확인한다.",
+    "수정 후 좋아요는 최초 무수정 수락과 구분한다. 저장·전송 실패는 완료로 표시하지 않고 같은 요청 ID로 재시도한다.",
+    "자유 후기를 남긴다. 부정적 후기와 미응답은 만족으로 처리하지 않으며 좋은 평가를 보상의 조건으로 삼지 않는다."
+  ],
+  "questions": [
+    {
+      "key": "initial_acceptance",
+      "text": "라벨과 구간을 이대로 사용해도 괜찮나요?",
+      "choices": [
+        "좋아요",
+        "고칠 곳이 있어요",
+        "아직 판단하기 어려워요"
+      ]
+    },
+    {
+      "key": "editing",
+      "text": "같은 화면에서 라벨과 구간을 고쳐 주세요.",
+      "capture": [
+        "기준 결과와 직전 수정본",
+        "라벨 이름과 구간 경계·전체 이동·분할·합치기·삭제의 전후",
+        "수정 요청 대상 버전과 선택 의견"
+      ]
+    },
+    {
+      "key": "followup",
+      "text": "고친 결과는 원하는 대로 되었나요?",
+      "choices": [
+        "좋아요",
+        "더 고칠게요",
+        "수정을 요청할게요",
+        "아직 확인하지 못했어요"
+      ]
+    },
+    {
+      "key": "free_feedback",
+      "text": "편했던 점이나 불편했던 점을 자유롭게 알려주세요.",
+      "required": false
+    }
+  ],
+  "ir_usage": {
+    "default": "익명 집계 통계와 회원가입/첫 참여 때 실제로 동의받은 범위의 후기·영상 활용. 가입 사실만으로 동의를 추정하지 않는다.",
+    "separate_permission_needed_for": [
+      "가입 때 안내·동의한 범위를 벗어나는 모델 학습·데이터 판매·다른 상업적 재사용"
+    ],
+    "recruitment_bias": "보상 약속을 받은 지인·교육생 표본의 결과이며 전체 소비자나 라벨 구매 기업을 대표한다고 주장하지 않음",
+    "no_fabricated_testimonials": true,
+    "report_negative_and_missing": true,
+    "consent_capture": {
+      "stage": "회원가입 공통 단계, 기존 계정은 첫 참여",
+      "channels": [
+        "카카오",
+        "Google",
+        "이메일"
+      ],
+      "records": [
+        "계정 식별자",
+        "정책/문구 버전",
+        "활용 범위",
+        "동의 시각",
+        "철회 이력"
+      ],
+      "implementation_state": "사용자 방향 확정, 가입 연결 구현 전",
+      "copy_status": "정확 문구와 보관기간 등 최종 항목 확인 필요",
+      "unknown_participants": "동의 자료가 없으면 활용 가능으로 표시하지 않음"
+    },
+    "consent_independent_of": "긍정적인 평가·검수 수락과 동의는 별도 기록. 좋지 않은 후기나 재수정 요청으로 보상 조건을 바꾸지 않음"
+  },
+  "metrics": {
+    "participant_response_rate": "기간 내 고유 응답자 수 / 실제로 초대·적격 확인된 고유 참여자 수. 초대 장부가 없으면 산출 불가",
+    "review_response_rate": "기간·버전 조건에 해당하는 명시 응답 검수 세션 수 / 같은 조건의 수집된 검수 세션 수",
+    "unchanged_acceptance_among_respondents": "무수정 명시 수락 세션 수 / 명시 응답 세션 수",
+    "unchanged_acceptance_among_eligible": "무수정 명시 수락 세션 수 / 대상 검수 세션 수",
+    "problem_frame_ratio": "같은 영상·같은 라벨 버전에서 지목된 원본 프레임 인덱스 합집합 크기 / 전체 원본 프레임 수",
+    "correction_completion": "수정 후 완료 수를 무수정 수락과 별도 표기",
+    "relabel_followup": "재라벨 요청·완료·후속응답·후속만족 각각의 수와 분모를 표시",
+    "repeat_users": "영상 단위와 사람 단위를 별도 보고. 여러 영상을 낸 한 사람을 여러 사용자로 세지 않음",
+    "measurement_window": "한국 시간 시작 포함·끝 제외와 서버수신/클라이언트관측 시계 구분",
+    "edit_history": "원본→직전 버전→수정 버전 및 라벨·구간 변경 전후를 보존. 수정 없이 수락한 결과와 수정 후 수락한 결과를 별도로 집계",
+    "robot_unit_interpretation": "사용자가 수락한 라벨·구간이라는 관측. 로봇 실행 가능성·정답 정확성 자체의 검증 결과로 확대하지 않음"
+  },
+  "evidence_packet": [
+    "앱·서버 build와 schema version",
+    "익명 참여/응답 funnel",
+    "버전별 무수정/수정/미응답",
+    "문제구간 합집합 및 원본분모 출처",
+    "수정전후·재라벨 연결",
+    "동의한 후기의 원문과 익명 인용",
+    "같은 조건의 원가·외부견적·판매가 근거"
+  ],
+  "user_decision_at_kst": "2026-11-12T09:25:49.377595+09:00"
+}

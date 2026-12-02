@@ -1,0 +1,39 @@
+{
+  "scan_fps": 2,
+  "tracking_fps": 10,
+  "baseline_step_s": 1,
+  "sparse_step_s": 10,
+  "dense_step_s": 0.5,
+  "dense_radius_s": 4,
+  "candidate_gap_s": 10,
+  "candidate_limit": 20,
+  "before_window_s": 3,
+  "after_window_s": 3,
+  "confirmation_delay_s": 3,
+  "persistence_fraction": 0.7,
+  "histogram_distance_threshold": 0.12,
+  "joint_hist_threshold": 0.08,
+  "joint_motion_threshold": 0.045,
+  "image_frame_size": [
+    512,
+    288
+  ],
+  "frames_per_sheet": 9,
+  "frames_per_call": 54,
+  "tracker_seed_full_resolution": {
+    "center": [
+      250,
+      240
+    ],
+    "axes": [
+      240,
+      230
+    ]
+  },
+  "label_smoothing_min_samples": 2,
+  "primary_boundary_tolerance_s": 5,
+  "rim_realign_fps": 2,
+  "roi_interior_radius": 0.78,
+  "tracking_method": "rim LK with absolute ellipse-edge alignment",
+  "smoothing": "remove <=2s isolated known-label runs only when neighboring labels agree"
+}

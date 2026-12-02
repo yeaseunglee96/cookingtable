@@ -1,0 +1,87 @@
+{
+  "id": "loop-pilot-v1",
+  "version": "1.0-draft",
+  "approval_state": "draft",
+  "terms": [
+    {
+      "code": "ingredient_addition",
+      "kind": "action",
+      "label": "재료 투입",
+      "track": "event",
+      "definition": "Material visibly enters the pan. An approaching container alone is not addition.",
+      "aliases": [
+        "넣기",
+        "넣",
+        "붓",
+        "투입",
+        "추가",
+        "쏟",
+        "add",
+        "pour",
+        "transfer into"
+      ]
+    },
+    {
+      "code": "stir_mix",
+      "kind": "action",
+      "label": "젓기·혼합",
+      "track": "segment",
+      "definition": "A utensil visibly displaces and mixes pan contents. Pan movement alone is insufficient.",
+      "aliases": [
+        "젓",
+        "섞",
+        "혼합",
+        "휘젓",
+        "뒤섞",
+        "stir",
+        "mix"
+      ]
+    },
+    {
+      "code": "transfer_out",
+      "kind": "action",
+      "label": "배출",
+      "track": "event",
+      "definition": "Material visibly leaves the pan for another container. Movement within the pan is insufficient.",
+      "aliases": [
+        "배출",
+        "덜",
+        "옮겨 담",
+        "꺼내",
+        "담아",
+        "remove",
+        "plate",
+        "transfer out"
+      ]
+    },
+    {
+      "code": "idle_observe",
+      "kind": "action",
+      "label": "조작 없음",
+      "track": "segment",
+      "definition": "No visible manipulation in an observable region. Occluded or offscreen regions are unknown.",
+      "aliases": [
+        "조작 없음",
+        "가만",
+        "대기",
+        "정지",
+        "그대로",
+        "idle",
+        "wait"
+      ]
+    },
+    {
+      "code": "visible_bubbling",
+      "kind": "state",
+      "label": "기포 관찰",
+      "track": "state",
+      "definition": "Bubbles visibly appear on the surface. Does not prove temperature, doneness or completion.",
+      "aliases": [
+        "기포",
+        "거품",
+        "보글",
+        "bubble"
+      ]
+    }
+  ]
+}

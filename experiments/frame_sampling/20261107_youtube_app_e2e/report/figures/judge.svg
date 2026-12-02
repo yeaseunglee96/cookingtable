@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 430" role="img" aria-labelledby="yte2e-judge-title yte2e-judge-desc">
+<title id="yte2e-judge-title">앱이 영상을 처리하는 두 단계: 판독과 판정</title>
+<desc id="yte2e-judge-desc">판독은 AI가 장면을 읽고 단계로 묶는 일, 판정은 앱 코드가 그 결과를 보고 사용자에게 단계, 요리 아님, 읽지 못했어요 중 무엇을 보여 줄지 정하는 일이다. 제안 규칙 R1~R3은 판정 단계에 들어간다. 2B는 판독의 장면 읽기만 맡는다.</desc>
+<defs><marker id="yte2e-judge-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6" fill="none" stroke="#8050b9"/></marker></defs>
+<g font-family="Pretendard,sans-serif" fill="#17121b">
+<g data-step="1" data-label="판독: AI가 읽고 묶음">
+<rect x="10" y="10" width="580" height="140" fill="white" stroke="#302638"/>
+<text x="24" y="44" font-size="26" font-weight="700">① 판독 — AI가 장면을 읽고 묶는다</text>
+<text x="24" y="82" font-size="22">장면 읽기: 3초마다 "무엇을 하는지" 적기</text>
+<text x="44" y="110" font-size="20" fill="#4a4250">지금 Sonnet · 제안: 2B는 여기만 맡김(2배 빠름)</text>
+<text x="24" y="138" font-size="22">단계로 묶기 · 한국어 이름: Sonnet 그대로</text>
+<path class="flow-line" d="M300 150V182" fill="none" stroke="#8050b9" stroke-width="2.5" marker-end="url(#yte2e-judge-arrow)"/>
+</g>
+<g data-step="2" data-label="판정: 앱 코드가 결과를 정함">
+<rect x="10" y="190" width="580" height="230" fill="white" stroke="#302638"/>
+<text x="24" y="224" font-size="26" font-weight="700">② 판정 — 앱 코드가 보여 줄 것을 정한다</text>
+<text x="24" y="258" font-size="20" fill="#4a4250">readsteps.ts · 이번에 틀린 4편은 모두 여기서 버려짐</text>
+<text x="24" y="296" font-size="22" font-weight="700" fill="#8050b9">R3 먹는 장면이 20% 이상 → 요리 아님</text>
+<text x="24" y="330" font-size="22" font-weight="700" fill="#8050b9">R1 팬 위에서 익는 장면도 요리로 셈</text>
+<text x="24" y="364" font-size="22" font-weight="700" fill="#8050b9">R2 단계가 1개여도 그 단계를 보여 줌</text>
+<text x="24" y="402" font-size="21">결과: 단계 / 요리 아님 / 읽지 못했어요</text>
+</g>
+</g></svg>

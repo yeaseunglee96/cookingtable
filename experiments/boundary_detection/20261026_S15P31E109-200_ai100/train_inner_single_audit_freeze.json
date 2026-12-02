@@ -1,0 +1,44 @@
+{
+  "at": "2026-10-26T06:14:10.327141+00:00",
+  "jira": "S15P31E109-200",
+  "purpose": "Singleaudit of candidate fixed by groupedtrainOOF;no newvalidationgrid or post-audit threshold search.",
+  "candidate": {
+    "kind": "linear18D",
+    "lambda": 0.01,
+    "threshold": 0.5,
+    "NMS_s": 3,
+    "seed": 200,
+    "steps": 600,
+    "optimizer": "CPUAdam",
+    "lr": 0.03,
+    "support": "native i-4..i+3",
+    "pipeline": "puremodelpeaks,notmixingoldprotectedpredictions"
+  },
+  "refit": "allassignedtrain106/77originals;actualnative88/71,38374rows,targetmass3207;mean/std/posweighttrainonly;4CPUthreads,45ssoftmodel/600stotal checks from frozeninnerhelper.",
+  "audit": "Onevalidation19/19originals581refs policy only after source/protocolfreeze;all125/96originals5008refs descriptive train+validation;historical4 excluded. Compare candidateP/R>=currentCPU-complementreferenceP/R andstrictFgain at3s. No parameter changes or extra policy after auditfailure;operatingMobile unchanged.",
+  "comparison_role": "purecandidate vs existingmixedresearchpolicy is pipeline comparison,not isolatedarchitectureablation. Same native coverage/AI100criterion.",
+  "exposure": {
+    "prior_outer_configs": 120,
+    "this_outer_policy": 1,
+    "new_outer_total": 121,
+    "prior_inner_configs": 30,
+    "independence": "validation19alreadyrepeatedlyexposed;oneauditdoesnotmakeitfreshholdout;innerOOFwasusedforselection"
+  },
+  "label_policy": "AI100userauthorized;provenance/reviewstate notqualitygrade orautomaticweight;flags/partitions unchanged,positiveclassweight fromtraintargetmass only;officialfinal6unknown.",
+  "budget": "one600stepCPUmodel,onevalidationthreshold;noencoder/decode/newGPU/API/paid/cloud/server/environment;STOPchecks;no widenedthresholdsearch.",
+  "source_sha256": {
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/train_inner_single_audit.py": "8c4f0313633cd368edb183b2378b05ce3222997f35f7a40c33a83624f76a3321",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/train_inner_oof.py": "a62256a0774e8bda22962813c42e826b946cb351074884c497d59cfed3debe15",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/short_linear.py": "fae5f822d84cc44fea3fc38be14aa8114070eb859112c50370cb13099685c6c3",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/compare.py": "c62be325ecb7acc255695406586dfaea6745578317ef05dab22d41a7d79a4b5c",
+    "experiments/boundary_detection/20261022_S15P31E109-134_ai50_best_embedding_signals/ai50_model.py": "082c296ba3559b5da329ed3f5a136b7728376ab4b2fa31b7be81fe949159e9bf",
+    "experiments/boundary_detection/20261022_S15P31E109-134_ai50_best_embedding_signals/ai50_evaluate.py": "e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b"
+  },
+  "inner_selection_sha256": "6609612357650a3abf19ca934db8f8293e0bc98b8c5ff11e767a1e16fe6c3cb4",
+  "inner_verification_sha256": "e046c8b5726706290a41921831a366aca19086d1a86c5283caccd3c4d1bdcc1e",
+  "reference_results_sha256": "5aff7f1f86179190d9145f5f56d31ab39664b669afdf8d20bf358a9df1ac92dc",
+  "feature18_sha256": "e6e44b0daa47c812787103d6419bd34413e787071a173e2b0051cb4f095a0547",
+  "allocation_sha256": "8b0c5bc4743e73361d4300a1235299cc74425b68643b893097a40b566eb87d24",
+  "paid_calls": 0,
+  "operational_adoption": false
+}

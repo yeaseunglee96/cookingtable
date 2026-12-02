@@ -1,0 +1,433 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-890",
+  "title": "앱 안에서 목소리를 녹음하고, 서버가 잡음을 줄여 참고 음성으로 저장하는 경로",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-890",
+  "issues": [
+    {
+      "key": "S15P31E109-890",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-890",
+      "relation": "implements"
+    },
+    {
+      "key": "S15P31E109-549",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-549",
+      "relation": "relates"
+    },
+    {
+      "key": "S15P31E109-269",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-269",
+      "relation": "relates"
+    }
+  ],
+  "snapshot": {
+    "head": "83910f672dd401437880238788aeb11e95a557a6",
+    "dirty": false,
+    "digest": "53358c3339730a7df195e8215d934e35e7d13728db21bcc9d65b5c57ce7a0d24",
+    "mode": "commit-blob-hashes"
+  },
+  "sources": {
+    "screen": {
+      "path": "apps/cooking_app/src/app/myvoice.tsx",
+      "sha256": "714989ac273b2ecb9a02fffaeaaefb14cc682a4e1b39d2517484cd645c45c060",
+      "start_line": 113,
+      "end_line": 115,
+      "commit": "83910f672dd401437880238788aeb11e95a557a6"
+    },
+    "register": {
+      "path": "apps/cooking_app/src/app/myvoice.tsx",
+      "sha256": "714989ac273b2ecb9a02fffaeaaefb14cc682a4e1b39d2517484cd645c45c060",
+      "start_line": 22,
+      "end_line": 30,
+      "commit": "83910f672dd401437880238788aeb11e95a557a6"
+    },
+    "upload": {
+      "path": "apps/cooking_app/src/app/myvoice.tsx",
+      "sha256": "714989ac273b2ecb9a02fffaeaaefb14cc682a4e1b39d2517484cd645c45c060",
+      "start_line": 62,
+      "end_line": 75,
+      "commit": "83910f672dd401437880238788aeb11e95a557a6"
+    },
+    "blocked": {
+      "path": "apps/cooking_app/app.json",
+      "sha256": "6914621e113e44fe6891dac79b490271fbeb97e45809ec693917d1ea13628c73",
+      "start_line": 36,
+      "end_line": 38,
+      "commit": "83910f672dd401437880238788aeb11e95a557a6"
+    },
+    "plugin": {
+      "path": "apps/cooking_app/app.json",
+      "sha256": "6914621e113e44fe6891dac79b490271fbeb97e45809ec693917d1ea13628c73",
+      "start_line": 61,
+      "end_line": 67,
+      "commit": "83910f672dd401437880238788aeb11e95a557a6"
+    },
+    "wire": {
+      "path": "apps/cooking_app/src/components/VoiceRecorder.tsx",
+      "sha256": "261937f7e37117677e752af3713ca9ced47c9535dec781e6bd98ea9152d4c88a",
+      "start_line": 62,
+      "end_line": 65,
+      "commit": "83910f672dd401437880238788aeb11e95a557a6"
+    },
+    "ports": {
+      "path": "apps/cooking_app/src/components/VoiceRecorder.tsx",
+      "sha256": "261937f7e37117677e752af3713ca9ced47c9535dec781e6bd98ea9152d4c88a",
+      "start_line": 22,
+      "end_line": 33,
+      "commit": "83910f672dd401437880238788aeb11e95a557a6"
+    },
+    "start": {
+      "path": "apps/cooking_app/src/lib/voicesession.ts",
+      "sha256": "550cebccbdfd2a4fb761260f12dbe2946676fdfedf0c156f886b2647fe4f09d7",
+      "start_line": 62,
+      "end_line": 88,
+      "commit": "83910f672dd401437880238788aeb11e95a557a6"
+    },
+    "tick": {
+      "path": "apps/cooking_app/src/lib/voicesession.ts",
+      "sha256": "550cebccbdfd2a4fb761260f12dbe2946676fdfedf0c156f886b2647fe4f09d7",
+      "start_line": 91,
+      "end_line": 103,
+      "commit": "83910f672dd401437880238788aeb11e95a557a6"
+    },
+    "finish": {
+      "path": "apps/cooking_app/src/lib/voicesession.ts",
+      "sha256": "550cebccbdfd2a4fb761260f12dbe2946676fdfedf0c156f886b2647fe4f09d7",
+      "start_line": 106,
+      "end_line": 127,
+      "commit": "83910f672dd401437880238788aeb11e95a557a6"
+    },
+    "session-test": {
+      "path": "apps/cooking_app/tests/myvoice.test.ts",
+      "sha256": "2581c17e058f89053b2e879f0a729e4d76e0b0548d23e708e028c4f964816b7c",
+      "start_line": 281,
+      "end_line": 310,
+      "commit": "83910f672dd401437880238788aeb11e95a557a6"
+    },
+    "rules": {
+      "path": "apps/cooking_app/src/lib/voicerec.ts",
+      "sha256": "a7fe0cdd4cea50e6bd5b8067d90c2a7037d14abd640e6893a59e608465db7434",
+      "start_line": 12,
+      "end_line": 19,
+      "commit": "83910f672dd401437880238788aeb11e95a557a6"
+    },
+    "limits": {
+      "path": "apps/cooking_app/src/lib/voicerec.ts",
+      "sha256": "a7fe0cdd4cea50e6bd5b8067d90c2a7037d14abd640e6893a59e608465db7434",
+      "start_line": 26,
+      "end_line": 31,
+      "commit": "83910f672dd401437880238788aeb11e95a557a6"
+    },
+    "assess": {
+      "path": "apps/cooking_app/src/lib/voicerec.ts",
+      "sha256": "a7fe0cdd4cea50e6bd5b8067d90c2a7037d14abd640e6893a59e608465db7434",
+      "start_line": 121,
+      "end_line": 144,
+      "commit": "83910f672dd401437880238788aeb11e95a557a6"
+    },
+    "towav": {
+      "path": "services/app-service/src/main/java/com/robotable/app/MyVoice.java",
+      "sha256": "1e7ac53c43b7fee6e377c60df5a3de1bf65f89cb17b6b027f455b5b791a187c3",
+      "start_line": 145,
+      "end_line": 175,
+      "commit": "83910f672dd401437880238788aeb11e95a557a6"
+    },
+    "denoise": {
+      "path": "services/app-service/src/main/java/com/robotable/app/MyVoice.java",
+      "sha256": "1e7ac53c43b7fee6e377c60df5a3de1bf65f89cb17b6b027f455b5b791a187c3",
+      "start_line": 178,
+      "end_line": 193,
+      "commit": "83910f672dd401437880238788aeb11e95a557a6"
+    },
+    "filter": {
+      "path": "services/app-service/src/main/java/com/robotable/app/VoiceClean.java",
+      "sha256": "96c7483c910e62cb032a7e0895f1523302f4b197059b069081c850bafe12ba50",
+      "start_line": 119,
+      "end_line": 124,
+      "commit": "83910f672dd401437880238788aeb11e95a557a6"
+    },
+    "trim": {
+      "path": "services/app-service/src/main/java/com/robotable/app/VoiceClean.java",
+      "sha256": "96c7483c910e62cb032a7e0895f1523302f4b197059b069081c850bafe12ba50",
+      "start_line": 134,
+      "end_line": 177,
+      "commit": "83910f672dd401437880238788aeb11e95a557a6"
+    },
+    "cap": {
+      "path": "services/app-service/src/main/java/com/robotable/app/VoiceClean.java",
+      "sha256": "96c7483c910e62cb032a7e0895f1523302f4b197059b069081c850bafe12ba50",
+      "start_line": 161,
+      "end_line": 170,
+      "commit": "83910f672dd401437880238788aeb11e95a557a6"
+    },
+    "snr": {
+      "path": "services/app-service/src/test/java/com/robotable/app/MyVoiceCleanupTest.java",
+      "sha256": "88248ce174b1f2830d6ca69b667f29b11bf3036aecb72d5321731869f3773429",
+      "start_line": 242,
+      "end_line": 262,
+      "commit": "83910f672dd401437880238788aeb11e95a557a6"
+    },
+    "stall": {
+      "path": "services/app-service/src/test/java/com/robotable/app/MyVoiceCleanupTest.java",
+      "sha256": "88248ce174b1f2830d6ca69b667f29b11bf3036aecb72d5321731869f3773429",
+      "start_line": 342,
+      "end_line": 349,
+      "commit": "83910f672dd401437880238788aeb11e95a557a6"
+    }
+  },
+  "steps": [
+    {
+      "id": "screen",
+      "title": "1. 설정 › 내 목소리 화면이 녹음 상자를 2번 칸에 놓는다",
+      "source_ids": [
+        "screen"
+      ],
+      "explanation": "myvoice.tsx 는 서버가 준 상태(st: 읽을 문장 prompt_text, 동의 문장 consent_text)가 도착하면 카드 안에 1) 문장 2) 녹음 3) 동의를 차례로 놓습니다. 2번 칸에 새 VoiceRecorder 를 놓았고(웹은 제외: Platform.OS !== \"web\"), 아래의 「녹음 파일 고르기」는 그대로 남아 있습니다. VoiceRecorder 가 등록해도 되는 녹음을 만들면 onReady 로 picked 에 넘기고, 그 뒤는 예전 파일 올리기와 같은 길입니다. 파일을 고르거나 올리기가 끝나면 recKey 가 올라 VoiceRecorder 를 새로 열고, 새로 열릴 때 쓰던 녹음 파일이 지워집니다.",
+      "input": "서버 상태(prompt_text 등), 사람의 버튼 누름",
+      "output": "VoiceRecorder 화면, picked(올릴 녹음)",
+      "reason": "새 기능이 예전 길(동의 → 올리기)을 건드리지 않고 같은 picked 를 채우도록 해서 동의 처리와 서버 호출이 한 곳에만 있게 합니다.",
+      "question": "앱에서 녹음하면 동의를 건너뛰나요?",
+      "answer": "아닙니다. 올리기 버튼은 예전과 같이 동의 스위치(PAPER_TEST_MODE 가 아니면)가 켜져야 눌립니다. 녹음 상자는 서버로 아무것도 보내지 않습니다.",
+      "next": [
+        "perm"
+      ]
+    },
+    {
+      "id": "perm",
+      "title": "2. 마이크 권한은 어디서 선언하고 언제 묻나",
+      "source_ids": [
+        "blocked",
+        "plugin",
+        "start",
+        "ports"
+      ],
+      "explanation": "app.json 의 blockedPermissions 에서 RECORD_AUDIO 를 풀었습니다(오디오 읽기 READ_MEDIA_AUDIO 는 계속 막습니다). expo-audio 플러그인이 Android 의 RECORD_AUDIO 와 iOS 의 마이크 안내 문구를 넣고, 백그라운드 녹음·재생(enableBackgroundRecording·enableBackgroundPlayback)은 꺼서 서비스·iOS 백그라운드 모드가 더해지지 않게 했습니다. 촬영의 CameraView 는 전부 mute 라서 마이크를 묻지 않습니다. 권한 창은 VoiceSession.start() 의 앞부분에서만 뜹니다(화면의 devicePorts 가 expo-audio 의 허용 함수를 이어 줍니다): 이미 허용이면 그대로, 아니면 requestRecordingPermissionsAsync 를 부르고, 거절하면 denied 화면(다시 시도 / 다시 묻지 않음이면 설정 열기)과 「녹음 파일 고르기」 안내가 보입니다.",
+      "input": "app.json, 사람의 허용·거절",
+      "output": "RECORD_AUDIO(+iOS 문구) 선언, 허용되면 녹음 시작, 거절이면 안내 화면",
+      "reason": "마이크는 이 한 화면에서만 쓰는 것을 파일(tests/myvoice.test.ts)로 지킵니다: expo-audio 를 가져오는 곳은 VoiceRecorder 하나이고 CameraView 는 모두 mute 입니다.",
+      "question": "촬영 화면에서도 마이크 창이 뜰 수 있나요?",
+      "answer": "뜨지 않아야 합니다. 카메라 플러그인은 recordAudioAndroid 가 false 이고 모든 CameraView 가 mute 라서 마이크를 요청하는 코드 경로가 없습니다. 실기기 확인은 APK 를 새로 빌드한 뒤 합니다.",
+      "next": [
+        "record"
+      ]
+    },
+    {
+      "id": "record",
+      "title": "3. 녹음하는 동안 0.1초마다 소리 크기를 읽는다",
+      "source_ids": [
+        "wire",
+        "start",
+        "tick"
+      ],
+      "explanation": "순서는 React 와 expo-audio 를 직접 부르지 않는 상태 기계 VoiceSession 이 맡고, 화면(VoiceRecorder)은 기기 기능을 Ports 로 이어 주고 상태를 그리기만 합니다. VoiceSession.start() 는 권한을 얻은 뒤 오디오 모드(iOS 녹음 허용)를 켜고 recorder.prepareToRecordAsync → recorder.record({ forDuration: 10 }) 로 시작합니다: 앱이 멈추지 못해도 기기가 10초에서 멈춥니다. 그다음 every(0.1초) 로 tick 을 부릅니다(화면에서는 setInterval). tick 은 recorder.getStatus() 에서 경과 시간과 metering(dBFS)을 읽어 samples 에 쌓고, 막대와 시계를 갱신하고, 처음 1초(CALIBRATION_MS)가 지나면 그때까지의 값으로 주변 소음 단계(ambientLevel)를 한 번 정해 시끄러우면 경고 띠를 띄웁니다. 기기가 먼저 멈췄거나 10초에 닿으면 finish 로 넘어가고, 4초가 지나도 시간이 0이면 시작 실패로 보고 버립니다.",
+      "input": "마이크, recorder.getStatus() 의 durationMillis·metering",
+      "output": "samples(시각·dB), 화면의 막대·시계·경고",
+      "reason": "처음 1초를 조용히 있게 해 소음 크기를 재면 말이 시작되기 전의 순수한 소음 값을 얻습니다(그 구간은 서버가 뗍니다).",
+      "question": "metering 값이 안 나오면(웹 등) 어떻게 되나요?",
+      "answer": "samples 가 비어 assessRecording 이 unknown 을 돌려주고, 막지도 경고하지도 않습니다. 소리 정리는 서버가 합니다.",
+      "next": [
+        "finish"
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "4. 읽기 끝: 파일을 확인하고 소리 크기를 판단한다",
+      "source_ids": [
+        "finish",
+        "session-test"
+      ],
+      "explanation": "VoiceSession.finish 는 타이머를 멈추고 recorder.stop() 을 기다린 뒤 recorder.uri 로 파일 위치를 얻고, 오디오 모드를 되돌립니다(iOS 는 녹음 모드에서 소리가 수화기로 나가므로). 읽은 시간이 3.5초(canStop)보다 짧으면 파일을 지우고 안내하며, 아니면 크기를 재서 assessRecording(samples) 으로 판단합니다. 결과가 깨끗하거나 판단 불가이면 바로 onReady(audio) 로 올릴 수 있게 하고, 시끄러운 곳이면 「그래도 사용하기」를 눌러야 onReady 가 불리며, 너무 작거나 깨졌으면 onReady 를 부르지 않고 「다시 녹음하기」만 보입니다.",
+      "input": "samples, 녹음 파일 uri",
+      "output": "review 화면(다시 듣기·판단 결과), onReady(audio) 또는 아무것도 아님",
+      "reason": "쓸 수 없는 녹음이 picked 로 넘어가지 못하게 하고, 쓰지 않는 파일은 바로 지워 휴대폰 캐시에 목소리가 남지 않게 합니다.",
+      "question": "녹음 도중 전화가 오면 어떻게 되나요?",
+      "answer": "AppState 가 active 가 아니게 되면 화면이 appLeft 를 불러 녹음을 멈추고 파일을 지운 뒤 「앱을 벗어나서 녹음이 멈췄어요」를 보여 줍니다. 화면을 나갈 때(dispose)도 같이 정리하고 그 뒤로는 아무 알림도 보내지 않습니다. 이 순서와 정리는 가짜 기기로 시험합니다(session-test).",
+      "next": [
+        "assess"
+      ]
+    },
+    {
+      "id": "assess",
+      "title": "5. 소리 크기를 어떤 기준으로 판단하나",
+      "source_ids": [
+        "rules",
+        "limits",
+        "assess"
+      ],
+      "explanation": "시간 규칙은 서버 3~15초와 GPT-SoVITS 3~10초 안쪽입니다: 조용히 1초 + 읽기 최대 9초 = 10초. 소리 크기는 두 종류의 기준(LIMITS)을 씁니다: Android 는 0.1초마다의 가장 큰 값(peak), iOS 는 평균 세기(average)를 주기 때문입니다. assessRecording 은 조용히 구간의 가운데 값(전체의 가장 조용한 20% 선을 넘지 않게)을 잡음으로, 그 뒤 값의 90% 번째를 말소리로 보고 차이(snrDb)를 냅니다. 깨진 값이 3개 이상이고 5% 이상이면 loud(막음), 말소리가 너무 작으면 quiet(막음), 잡음이 크거나 차이가 20dB 미만이면 noisy(경고만), 아니면 ok 입니다. 값이 8개 미만이면 unknown 입니다.",
+      "input": "samples, meter(peak|average)",
+      "output": "Assessment(verdict, blocked, warn, 제목, 조언, 숫자들)",
+      "reason": "경고와 막기를 나눈 이유: 시끄러운 방의 녹음도 서버가 줄여 쓸 수 있지만, 너무 작거나 깨진 녹음은 정리로 고쳐지지 않습니다.",
+      "question": "기준값이 틀리면 사람이 등록을 못 하나요?",
+      "answer": "막는 것은 작음·깨짐뿐이고 기준을 보수적으로 잡았으며 파일 올리기는 그대로 남아 있습니다. 기준값은 처음 값이라 실기기 결과로 조정합니다(이 자료의 한계 참고).",
+      "next": [
+        "upload"
+      ]
+    },
+    {
+      "id": "upload",
+      "title": "6. 등록: 올리는 길과 동의는 예전과 같다",
+      "source_ids": [
+        "upload",
+        "register"
+      ],
+      "explanation": "upload() 는 동의가 켜졌는지(종이 안내문 정책이 아니면) 확인한 뒤 registerMyVoice 로 multipart PUT /publish/voice/mine 을 보냅니다. 녹음 파일은 name my-voice.m4a, type audio/mp4 로 audio 칸에 들어가고 동의 칸(consent)은 파일 올리기와 똑같이 붙습니다. 성공하면 picked 를 비우고 recKey 를 올려 녹음 상자를 새로 엽니다(쓴 녹음 파일 삭제).",
+      "input": "picked(녹음 파일 또는 고른 파일), 동의",
+      "output": "서버 응답(registered, seconds), 새로 열린 녹음 상자",
+      "reason": "서버에 녹음이 가는 시점은 「이걸로 등록」을 누른 때 하나뿐입니다. 그 전에는 휴대폰 캐시에만 있습니다.",
+      "question": "녹음 파일 크기 제한은 어디서 보나요?",
+      "answer": "앱의 checkAudio 는 20MB 이하만 받고 서버도 20MB 를 넘으면 413 입니다. 10초 AAC 녹음은 약 160KB 입니다.",
+      "next": [
+        "towav"
+      ]
+    },
+    {
+      "id": "towav",
+      "title": "7. 서버: 올린 소리를 풀고 잡음을 줄인다",
+      "source_ids": [
+        "towav",
+        "denoise"
+      ],
+      "explanation": "MyVoice.toWav 는 임시 폴더에 올린 소리를 쓰고 ffmpeg 를 최대 두 번 부릅니다. 첫 번째는 32 kHz 모노로 풀고 80Hz 아래를 걷어냅니다(앞 30초까지만). 시간 제한이 걸린 Exec 로 부르므로 멈춘 ffmpeg 는 422 입니다. 두 번째는 afftdn 잡음 줄이기이고 denoise 가 맡습니다: 필요 없거나 실패·시간 초과이면 줄이지 않고 이어 갑니다. 그 뒤 VoiceClean.trimAndLevel 로 앞뒤 무음을 떼고 크기를 맞춰 44바이트 머리의 WAV 를 돌려줍니다. 소리가 없으면 422 'no sound', 사람이 만든 녹음이 15초를 넘으면 422 입니다. 올린 원본은 임시 폴더에서 지워지고 따로 보관하지 않습니다.",
+      "input": "업로드 바이트",
+      "output": "32 kHz 모노 16비트 WAV(저장할 참고 음성)",
+      "reason": "ffmpeg 가 맡는 일을 줄였습니다. 예전 체인(silenceremove,areverse,…,loudnorm)은 운영 ffmpeg 6.1.1 에서 앞에 자를 무음이 없는 소음 큰 WAV·MP3 를 끝내지 못했습니다(60초 제한에 걸려 422).",
+      "question": "잡음 줄이기가 실패하면 등록이 막히나요?",
+      "answer": "아닙니다. denoise 는 실패하면 경고 로그만 남기고 원래 소리로 계속합니다(MyVoiceCleanupTest.aFailedNoiseReductionKeepsTheRecording).",
+      "next": [
+        "clean"
+      ]
+    },
+    {
+      "id": "clean",
+      "title": "8. VoiceClean: 얼마나 줄일지, 어디를 자를지, 얼마나 키울지",
+      "source_ids": [
+        "filter",
+        "trim",
+        "cap"
+      ],
+      "explanation": "denoiseFilter 는 가장 조용한 10% 칸(0.05초)의 세기(잡음)를 재서 -62dB 보다 크면 그 세기보다 4dB 높게 nf 를 주고 12dB 줄이라고(afftdn=nr=12:nf=…) 합니다. 합성 신호 탐색에서 afftdn 의 자동 추적(tn=1)은 nr 을 바꿔도 거의 줄이지 못했고 nf 를 실제보다 훨씬 낮게 주면 줄이지 않았습니다. trimAndLevel 은 0.02초 칸의 세기에서 말하는 칸의 기준선을 정하고(가장 조용한 칸보다 4dB 또는 간격의 30% 위, 큰 소리보다 25dB 아래 이상), 기준선 이상이 3칸 이어지는 처음과 끝을 찾아 앞 0.15초·뒤 0.25초를 남기고 자릅니다. 그다음 말하는 칸의 평균을 -20dBFS 로 맞추되 가장 큰 값이 -1.5dBFS 를 넘지 않게 하고 올리는 폭은 24dB 까지입니다. 앞뒤 무음을 뗀 길이가 9.8초를 넘으면 9.5초 앞 1초 안의 가장 조용한 자리(말 사이의 쉼)에서 끊고(그 이하는 그대로 둠) 끝 0.02초를 줄입니다.",
+      "input": "풀어 둔 소리값(short[]), 상수",
+      "output": "잡음이 줄고 자르고 크기를 맞춘 소리값",
+      "reason": "9.5초로 끊는 이유: 작업기의 GPT-SoVITS 가 참고 음성을 3~10초만 받아(TTS.py _set_prompt_semantic, 밖이면 OSError) 10~15초 녹음은 등록돼도 한 번도 쓰이지 못하고 숏폼이 기본 목소리로 나갔습니다. 실제 작업기 실행에서도 11초 녹음의 문장이 모두 실패했습니다.",
+      "question": "잘라 낸 곳이 말소리라면요?",
+      "answer": "기준선을 낮게 잡고 3칸 연속이어야 시작으로 봅니다. 그래도 잡음에 묻힌 약한 첫 음절은 잘릴 수 있습니다(잡음 줄이기를 건너뛴 합성 신호 시험에서 목소리 7.69초 중 7.08초가 남았습니다). 줄인 뒤에는 목소리 전체가 남았습니다.",
+      "next": [
+        "test"
+      ]
+    },
+    {
+      "id": "test",
+      "title": "9. 합성 잡음 신호로 SNR 이 오르는지 잰다",
+      "source_ids": [
+        "snr",
+        "stall"
+      ],
+      "explanation": "시험은 사람 목소리 대신 목소리 비슷한 합성 신호(성문 펄스열 + 모음 공명 + 음절 박자)에 잡음을 섞습니다. 깨끗한 신호를 정확히 아니까 처리한 소리가 그 신호에 얼마나 가까운지(SNR)를 잴 수 있습니다. 기준은 같은 80Hz 걷어내기를 거친 깨끗한 신호이고, 자른 소리의 위치는 크기 곡선의 상관으로 찾습니다. 흰 잡음 10dB 에서 SNR 이 약 11dB 오르고 처리는 약 0.15초입니다. 예전 체인이 끝나지 않던 소음 큰 WAV 를 같은 서버 코드로 변환하는 시험도 있습니다. 실제 사람 목소리나 실기기 결과가 아닙니다.",
+      "input": "합성 신호 + 잡음(WAV·AAC)",
+      "output": "SNR 변화(dB), 길이, 크기, 처리 시간",
+      "reason": "수치로 줄었다는 주장을 하려면 정답(깨끗한 신호)이 있어야 합니다. 합성 신호는 그 정답을 줍니다.",
+      "question": "다른 잡음에서도 같은가요?",
+      "answer": "아닙니다. 흰 잡음은 크게 줄고(+11dB) 웅웅·전원 소리·쉬익 소리를 섞은 잡음은 +1.4dB, 전원 소리 60Hz 는 목소리 대비 7dB 줄었습니다. afftdn 이 넓은 대역 잡음을 가정하기 때문입니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "screen",
+      "to": "perm",
+      "kind": "calls",
+      "source_ids": [
+        "screen",
+        "wire",
+        "start"
+      ],
+      "explanation": "VoiceRecorder 의 「앱에서 녹음하기」 버튼이 VoiceSession.start() 를 부르고 start() 가 먼저 마이크 권한을 묻는다"
+    },
+    {
+      "from": "perm",
+      "to": "record",
+      "kind": "calls",
+      "source_ids": [
+        "start",
+        "tick"
+      ],
+      "explanation": "권한이 허용되면 start() 가 녹음을 시작하고 setInterval 로 tick 을 부른다"
+    },
+    {
+      "from": "record",
+      "to": "finish",
+      "kind": "calls",
+      "source_ids": [
+        "tick",
+        "finish"
+      ],
+      "explanation": "10초에 닿거나 기기가 먼저 멈추면 tick 이 finish 를 부른다"
+    },
+    {
+      "from": "finish",
+      "to": "assess",
+      "kind": "calls",
+      "source_ids": [
+        "finish",
+        "assess"
+      ],
+      "explanation": "finish 가 assessRecording(samples, meter) 로 판단한다"
+    },
+    {
+      "from": "assess",
+      "to": "upload",
+      "kind": "data_flow",
+      "source_ids": [
+        "finish",
+        "upload"
+      ],
+      "explanation": "쓸 수 있는 녹음만 onReady → picked 로 넘어가 upload 가 그 파일을 보낸다"
+    },
+    {
+      "from": "upload",
+      "to": "towav",
+      "kind": "http",
+      "source_ids": [
+        "register",
+        "towav"
+      ],
+      "explanation": "앱이 PUT /api/app/v1/publish/voice/mine (multipart audio + consent) 을 보내고 서버 register 가 toWav 를 부른다"
+    },
+    {
+      "from": "towav",
+      "to": "clean",
+      "kind": "calls",
+      "source_ids": [
+        "towav",
+        "filter",
+        "trim"
+      ],
+      "explanation": "toWav 가 VoiceClean.denoiseFilter·trimAndLevel 을 부른다"
+    },
+    {
+      "from": "clean",
+      "to": "test",
+      "kind": "reading_order",
+      "source_ids": [
+        "trim",
+        "snr"
+      ],
+      "explanation": "처리한 결과를 시험이 합성 신호로 재 본다"
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-890",
+    "walkthrough_id": "S15P31E109-890",
+    "snapshot_digest": "53358c3339730a7df195e8215d934e35e7d13728db21bcc9d65b5c57ce7a0d24"
+  },
+  "limitations": [
+    "앱 화면(녹음·다시 듣기·권한 창)은 휴대폰에서 실행해 보지 않았습니다. 타입 검사, 순수 계산 시험과 가짜 기기를 쓴 녹음 상태 기계 시험(tests/myvoice.test.ts), 웹·Android JS 번들 빌드까지 확인했습니다. 마이크·재생·metering 값은 APK 를 새로 빌드한 뒤 실기기에서 봐야 합니다.",
+    "소리 크기 기준값(LIMITS, 20dB 등)은 문서와 합성 값으로 정한 처음 값입니다. 실제 기기의 metering 값으로 조정합니다.",
+    "서버는 Docker(ffmpeg 6.1.1, 운영과 같은 버전)에서 시험했고 운영 서버에는 반영하지 않았습니다. 합성 신호 시험은 사람 목소리가 아닙니다.",
+    "GPT-SoVITS 3~10초 제한은 이 컴퓨터의 작업기 설치본(TTS.py)을 읽어 확인했고 실제 작업기 실행에서도 확인됐습니다(11초 녹음의 문장이 모두 실패). 이미 10초를 넘게 등록된 목소리는 그대로라 계속 실패하며, 그런 목소리가 몇 개인지는 조회하지 않았습니다.",
+    "소스 파일이 바뀌면 고정 커밋의 원본을 읽습니다. 읽음 표시는 승인이나 완료를 뜻하지 않습니다."
+  ]
+}

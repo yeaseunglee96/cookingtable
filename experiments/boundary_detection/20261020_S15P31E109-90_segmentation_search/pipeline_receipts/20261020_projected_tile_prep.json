@@ -1,0 +1,69 @@
+{
+  "status": "passed_preparation_only",
+  "execution_code_commit": "f4e4435a0ee4bd8f5fe542f1786bebb8809d5704",
+  "started_utc": "2026-10-20T14:01:18.219880+00:00",
+  "source_hashes": {
+    "projected_tile_states.py": "8e7d565b9a7cba7af21644447bd9f87ad31b4f462f4d9caaf2380f12f2973164",
+    "test_projected_tile_states.py": "708fe1ac53543c69a6126d2c2dba3d99ab3f5954f3c53cba1830324c44d2acbf",
+    "PROJECTED_TILE_STATE_PROTOCOL.md": "f8923f02743b0aacb69e263fec5ebaced9ad9cc916d4650545187cde7008e410",
+    "derive_projected_tile_states.py": "19ea9df32ea307798f15cd8c540932027e4d09f5fcf031dd20aa015b1ba60e97",
+    "verify_projected_tile_states.py": "1d8237ae5a7131797af3b8e2906f65a2e3b08d554f181cc71196eb4d9b85b629",
+    "run_projected_tile_prep.py": "a045ce0bf751b81346ac2a779a6cf34c31a6b305c8d262d2be6cf9be160ff9af"
+  },
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "test_projected_tile_states",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.26609360000293236,
+      "stdout": "pipeline_receipts/20261020_projected_tile_tests_stdout.txt",
+      "stderr": "pipeline_receipts/20261020_projected_tile_tests_stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "1da9b9f8b7cbe9d2c38c99efb48b51ba3589aa9dbd86d6ee3e9a69deff555ed9"
+    },
+    {
+      "name": "derive",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "derive_projected_tile_states.py"
+      ],
+      "exit_code": 0,
+      "seconds": 24.766599199996563,
+      "stdout": "pipeline_receipts/20261020_projected_tile_derive_stdout.txt",
+      "stderr": "pipeline_receipts/20261020_projected_tile_derive_stderr.txt",
+      "stdout_sha256": "e0cc2d75bc2dc8525e06b713bbfb3bf738503d07a1e90eb413e43f7da4627a8f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "verify",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "verify_projected_tile_states.py"
+      ],
+      "exit_code": 0,
+      "seconds": 17.58916319999844,
+      "stdout": "pipeline_receipts/20261020_projected_tile_verify_stdout.txt",
+      "stderr": "pipeline_receipts/20261020_projected_tile_verify_stderr.txt",
+      "stdout_sha256": "5fdf04cac31d7939d63bad80a4a6bf9ca547b773a6a51e5dc6a12aa055bf6de9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "paid_calls": 0,
+  "current_step": null,
+  "pid": 20884,
+  "command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "verify_projected_tile_states.py"
+  ],
+  "seconds": 42.685195000012754,
+  "completed_utc": "2026-10-20T14:02:00.875100+00:00"
+}

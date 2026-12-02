@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-558",
+  "title": "앱 서버 QA 버그 11건 수정: 출금 중복·판독 한도·ffmpeg 멈춤·탈퇴 기록",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-558",
+  "snapshot": {
+    "head": "5a6f8f9cb3a0e6dfc3a6785a1cf517ceb1aa75b4",
+    "dirty": false,
+    "digest": "835429ad09dac335c517ffff9344a2b53dabe022255cc9aa545edceff7c021ed",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "claimsql": {
+      "path": "services/app-service/src/main/resources/db/migration/V17__payout_claim.sql",
+      "sha256": "3e0fc7adb9c002de60d0763dd77718322f9e258094a46c862508e71f1703d7a5",
+      "start_line": 15,
+      "end_line": 24,
+      "commit": "5a6f8f9cb3a0e6dfc3a6785a1cf517ceb1aa75b4"
+    },
+    "reclaimsql": {
+      "path": "services/app-service/src/main/resources/db/migration/V17__payout_claim.sql",
+      "sha256": "3e0fc7adb9c002de60d0763dd77718322f9e258094a46c862508e71f1703d7a5",
+      "start_line": 26,
+      "end_line": 37,
+      "commit": "5a6f8f9cb3a0e6dfc3a6785a1cf517ceb1aa75b4"
+    },
+    "send": {
+      "path": "services/app-service/src/main/java/com/robotable/app/RewardJobs.java",
+      "sha256": "d669d7a209cf4e013a22cb60e30cfe772c12e0ab4b39a3485a8ed804a04ba233",
+      "start_line": 73,
+      "end_line": 94,
+      "commit": "5a6f8f9cb3a0e6dfc3a6785a1cf517ceb1aa75b4"
+    },
+    "ask": {
+      "path": "services/app-service/src/main/java/com/robotable/app/RewardJobs.java",
+      "sha256": "d669d7a209cf4e013a22cb60e30cfe772c12e0ab4b39a3485a8ed804a04ba233",
+      "start_line": 96,
+      "end_line": 121,
+      "commit": "5a6f8f9cb3a0e6dfc3a6785a1cf517ceb1aa75b4"
+    },
+    "deletetts": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "0d645f453b8e4e10892bd9b365e3cb8cbbc758127b2cf3fe42d35304cd4924a2",
+      "start_line": 253,
+      "end_line": 254,
+      "commit": "5a6f8f9cb3a0e6dfc3a6785a1cf517ceb1aa75b4"
+    },
+    "stepsin": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "0d645f453b8e4e10892bd9b365e3cb8cbbc758127b2cf3fe42d35304cd4924a2",
+      "start_line": 59,
+      "end_line": 62,
+      "commit": "5a6f8f9cb3a0e6dfc3a6785a1cf517ceb1aa75b4"
+    },
+    "exec": {
+      "path": "services/app-service/src/main/java/com/robotable/app/Exec.java",
+      "sha256": "144d2957a9d0d0665ae6a36677755073d33a7ee4faa401dcf8651c3ed9d949eb",
+      "start_line": 26,
+      "end_line": 46,
+      "commit": "5a6f8f9cb3a0e6dfc3a6785a1cf517ceb1aa75b4"
+    },
+    "compose": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ShortRender.java",
+      "sha256": "279a276955487f2236127a1600cd1f6e853bbc47dd738e2496afc4d11661f7af",
+      "start_line": 325,
+      "end_line": 343,
+      "commit": "5a6f8f9cb3a0e6dfc3a6785a1cf517ceb1aa75b4"
+    },
+    "towav": {
+      "path": "services/app-service/src/main/java/com/robotable/app/MyVoice.java",
+      "sha256": "918b934927c4d5824dfc1af64144fe5af6b0e82778ca4a72909639263fc8e074",
+      "start_line": 115,
+      "end_line": 131,
+      "commit": "5a6f8f9cb3a0e6dfc3a6785a1cf517ceb1aa75b4"
+    },
+    "render": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ShortRender.java",
+      "sha256": "279a276955487f2236127a1600cd1f6e853bbc47dd738e2496afc4d11661f7af",
+      "start_line": 151,
+      "end_line": 179,
+      "commit": "5a6f8f9cb3a0e6dfc3a6785a1cf517ceb1aa75b4"
+    },
+    "checklimits": {
+      "path": "services/app-service/src/main/java/com/robotable/app/StepReader.java",
+      "sha256": "fb423f1603d36ff4602dc03f04b572f252f4e8d92dec95d765b6d6b3cac0bb90",
+      "start_line": 138,
+      "end_line": 170,
+      "commit": "5a6f8f9cb3a0e6dfc3a6785a1cf517ceb1aa75b4"
+    },
+    "steps": {
+      "path": "services/app-service/src/main/java/com/robotable/app/StepReader.java",
+      "sha256": "fb423f1603d36ff4602dc03f04b572f252f4e8d92dec95d765b6d6b3cac0bb90",
+      "start_line": 183,
+      "end_line": 199,
+      "commit": "5a6f8f9cb3a0e6dfc3a6785a1cf517ceb1aa75b4"
+    },
+    "call": {
+      "path": "services/app-service/src/main/java/com/robotable/app/StepReader.java",
+      "sha256": "fb423f1603d36ff4602dc03f04b572f252f4e8d92dec95d765b6d6b3cac0bb90",
+      "start_line": 242,
+      "end_line": 267,
+      "commit": "5a6f8f9cb3a0e6dfc3a6785a1cf517ceb1aa75b4"
+    },
+    "drop": {
+      "path": "services/app-service/src/main/java/com/robotable/app/PublishMediaCleanup.java",
+      "sha256": "288390dc44011c7726cd9755b6b6534c107a9ee1e8df3144cdda35c46165cae6",
+      "start_line": 37,
+      "end_line": 52,
+      "commit": "5a6f8f9cb3a0e6dfc3a6785a1cf517ceb1aa75b4"
+    },
+    "blogger": {
+      "path": "services/app-service/src/main/java/com/robotable/app/GooglePublish.java",
+      "sha256": "6f3939e65135c7ec592ad6371464f8c128e85f0165482732c2500b905271c6de",
+      "start_line": 169,
+      "end_line": 194,
+      "commit": "5a6f8f9cb3a0e6dfc3a6785a1cf517ceb1aa75b4"
+    },
+    "keeping": {
+      "path": "services/app-service/src/main/java/com/robotable/app/InstagramPublish.java",
+      "sha256": "fa5ed6a78897808186aebf093d21447a5ddf63b65f9415aca1904945bf14b543",
+      "start_line": 229,
+      "end_line": 248,
+      "commit": "5a6f8f9cb3a0e6dfc3a6785a1cf517ceb1aa75b4"
+    },
+    "cafe": {
+      "path": "services/app-service/src/main/java/com/robotable/app/NaverPublish.java",
+      "sha256": "54fb8b361ae48a3ace35b48892ed752c8eaa85e7b4d73a799286c65f5826ea86",
+      "start_line": 149,
+      "end_line": 157,
+      "commit": "5a6f8f9cb3a0e6dfc3a6785a1cf517ceb1aa75b4"
+    },
+    "narrate": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ShortVoice.java",
+      "sha256": "0da17bf4ca0b9042a58d803a9660870134fc4396c81219ec49f0681e4e2073f3",
+      "start_line": 130,
+      "end_line": 158,
+      "commit": "5a6f8f9cb3a0e6dfc3a6785a1cf517ceb1aa75b4"
+    }
+  },
+  "steps": [
+    {
+      "id": "claim",
+      "title": "1. 출금은 한 쪽만 집어서 보낸다 (버그 1)",
+      "source_ids": [
+        "claimsql",
+        "send"
+      ],
+      "explanation": "승인된 출금은 1분마다 도는 보내기 작업(RewardJobs.sendApproved)이 지급사로 보냅니다. 운영자의 '지금 보내기' 버튼도 같은 메서드를 부릅니다. 예전에는 출금을 '보내는 중(sending)'으로 바꾸는 set_payout_state가 이미 sending인 출금에도 오류 없이 'sending'을 돌려줘서, 두 쪽이 동시에 집으면 둘 다 자기가 집은 줄 알고 지급사에 두 번 보냈습니다. 이제 reward.claim_payout이 UPDATE ... WHERE state = 'approved' 한 문장으로 바꾸고, 행이 실제로 바뀐 쪽에만 true를 돌려줍니다. sendApproved는 true를 받은 출금만 지급사에 보냅니다.",
+      "input": "승인된 출금 id(한 번에 최대 20건)와 지급사 이름",
+      "output": "claim_payout이 true인 출금만 지급사로 갑니다. false는 건너뜁니다.",
+      "reason": "같은 출금이 두 번 나가면 돈이 두 번 나갑니다. 상태를 바꾸는 문장 하나가 승자를 정해야 합니다.",
+      "question": "두 번째로 집으려던 쪽은 어떻게 되나요?",
+      "answer": "claim_payout이 false를 돌려주고 sendApproved는 그 출금을 건너뜁니다. 지급사에는 한 번만 갑니다.",
+      "next": [
+        "again"
+      ]
+    },
+    {
+      "id": "again",
+      "title": "2. 보내는 중에 멈춘 출금은 10분 뒤 같은 번호로 다시 묻는다 (버그 2)",
+      "source_ids": [
+        "reclaimsql",
+        "send",
+        "ask"
+      ],
+      "explanation": "보내다가 서버가 멈추거나 지급사가 오류를 내면 출금이 '보내는 중'에 남았는데, 아무도 다시 보지 않아 포인트가 빠진 채 남고 탈퇴도 409로 막혔습니다. 이제 sending이 된 시각(sending_at)과 마지막으로 물어본 시각(last_try_at)을 적습니다. sendApproved는 10분 넘게 답이 없는 출금을 찾고, reclaim_payout으로 다시 물어볼 권리를 한 쪽만 얻습니다. 권리를 얻은 쪽은 ask에서 같은 출금 번호(지급사가 중복을 가려내는 열쇠, 멱등키)로 지급사에 다시 묻고, 답이 오면 paid 또는 failed로 닫습니다.",
+      "input": "sending에 10분 넘게 머문 출금과 처음 보낸 지급사 이름",
+      "output": "지급사의 답이 오면 paid 또는 failed. 답이 없으면 sending으로 두고 10분 뒤에 다시 합니다.",
+      "reason": "답 없이 실패로 돌리면 포인트가 돌아가는데, 지급사가 이미 돈을 보냈을 수 있습니다. 그래서 지급사의 답이 올 때까지 기다리고, 처음 보낸 지급사와 같은 곳에만 다시 묻습니다.",
+      "question": "보내는 중에 사용자가 계좌를 바꾸면요?",
+      "answer": "처음 시도 전이면 실패로 닫고 포인트를 돌려줍니다. 이미 한 번 보낸 뒤면 예전 계좌로 돈이 갔을 수 있어 다시 묻지 않고 sending으로 두며, 운영자 대사(reconcile)의 stuck_sending에 나옵니다.",
+      "next": [
+        "appapi"
+      ]
+    },
+    {
+      "id": "appapi",
+      "title": "3. 탈퇴 때 음성 사용 기록을 지우고, 단계 목록은 100개까지 받는다 (버그 3·8)",
+      "source_ids": [
+        "deletetts",
+        "stepsin"
+      ],
+      "explanation": "음성 사용 기록(tts_usage)은 사용자 행이 지워질 때만 함께 지워지는데, 리워드 기록이 있는 사용자는 이름만 가리고 행을 남기므로 기록이 남았습니다. deleteMe가 이제 tts_usage도 직접 지웁니다. 단계 저장 요청(StepsIn)의 steps는 개수 제한이 없어 아무리 길어도 저장됐습니다. 판독 초안과 평가 초안의 한도와 같은 100개로 제한하고, 넘으면 400입니다.",
+      "input": "탈퇴하는 사용자 / 단계 저장 요청의 steps 목록",
+      "output": "탈퇴: tts_usage 행이 없어짐. 저장: 101개 이상은 400이고 아무것도 저장하지 않음.",
+      "question": "단계가 101개면 어떻게 되나요?",
+      "answer": "요청 검증에서 400으로 거절되고 아무것도 저장하지 않습니다. 100개까지는 저장됩니다.",
+      "next": [
+        "exec"
+      ]
+    },
+    {
+      "id": "exec",
+      "title": "4. 멈춘 ffmpeg가 서버를 붙잡지 못하게 한다 (버그 4)",
+      "source_ids": [
+        "exec",
+        "compose",
+        "towav"
+      ],
+      "explanation": "숏폼 만들기(ShortRender.compose)와 내 목소리 변환(MyVoice.toWav)은 ffmpeg를 실행하고 출력을 readAllBytes()로 끝까지 읽은 뒤에야 waitFor(제한 시간)을 불렀습니다. ffmpeg가 멈추면 출력 통로가 닫히지 않아 읽기에서 영원히 기다리고, 제한 시간 줄에는 닿지도 못했습니다. 이제 Exec.run이 출력을 파일(ffmpeg.log)로 보내고 기다림에만 제한 시간을 겁니다. 시간이 지나면 ffmpeg와 그가 띄운 프로세스를 강제 종료하고 timedOut을 돌려줍니다. 숏폼은 IllegalStateException, 내 목소리는 422로 끝납니다.",
+      "input": "실행할 명령, 작업 폴더, 로그 파일, 제한 시간(숏폼 3분, 내 목소리 60초)",
+      "output": "Done(timedOut, exit, 출력 끝 4KB)",
+      "question": "ffmpeg가 뭐라고 했는지는 어디서 보나요?",
+      "answer": "로그 파일의 끝 4KB를 tail로 읽어 실패 로그에 남깁니다. 파일 전체를 메모리에 읽지 않습니다.",
+      "next": [
+        "slot"
+      ]
+    },
+    {
+      "id": "slot",
+      "title": "5. 숏폼 임시 폴더를 못 만들어도 렌더 자리를 돌려준다 (버그 7)",
+      "source_ids": [
+        "render"
+      ],
+      "explanation": "숏폼은 동시에 2개까지만 만듭니다(RENDERS 세마포어). 자리를 잡은 뒤 임시 폴더를 try 밖에서 만들어서, 폴더를 못 만들면(디스크가 가득 차는 등) 자리를 돌려주지 않았습니다. 이런 일이 두 번 있으면 숏폼이 영영 막힙니다. 폴더 만들기를 try 안으로 옮겨 어떤 경우에도 finally에서 자리를 돌려줍니다. 폴더 지우기가 실패해도 다른 오류로 바뀌지 않게 로그만 남깁니다.",
+      "question": "폴더 만들기가 실패하면 사용자에게는 어떻게 보이나요?",
+      "answer": "그대로 서버 오류가 가지만, 자리는 돌아와 다음 요청이 숏폼을 만들 수 있습니다.",
+      "next": [
+        "reserve"
+      ]
+    },
+    {
+      "id": "reserve",
+      "title": "6. 판독 한도: 모델을 부르기 전에 자리를 잡고, 사진은 먼저 검사한다 (버그 5·6)",
+      "source_ids": [
+        "steps",
+        "checklimits",
+        "call"
+      ],
+      "explanation": "하루 판독 한도(사람당 3, 서비스 20)는 read_usage의 오늘 행 수로 셌는데, 그 행은 Claude가 답한 뒤에야 써서 동시에 온 요청이 모두 같은 숫자를 보고 통과했습니다(돈이 드는 호출이 한도를 넘음). 이제 reserve가 짧은 트랜잭션에서 DB 잠금을 잡고 한도를 다시 센 뒤 step_read 행과 read_usage 자리(ok=false, error='reserved')를 함께 씁니다. 모델이 답하면 call이 그 자리에 실제 사용량을 채웁니다. 한도를 넘으면 429이고, 자리가 안 잡힌 요청은 모델을 부르지 않습니다. 또 사진 판독(sheets)을 자리 잡기 전에 하도록 옮겨서, 사진이 깨졌을 때(415) step_read 행이 '진행 중'으로 남지 않습니다.",
+      "input": "사람, 프레임 시각과 사진 목록, 오늘의 read_usage 행 수",
+      "output": "Held(readId, usageId), 또는 429(한도)·415(깨진 사진)",
+      "reason": "세는 일과 자리를 잡는 일이 한 덩어리가 아니면 동시에 온 요청이 모두 통과합니다. 서비스 전체 한도는 모든 사람의 행을 세므로 잠금은 사람별이 아니라 하나입니다.",
+      "question": "서버가 모델 호출 도중 멈추면 자리는 어떻게 되나요?",
+      "answer": "ok=false, error='reserved'로 남아 한도에 계속 셈됩니다. 돈이 이미 나갔을 수 있으니 안전한 쪽입니다.",
+      "next": [
+        "post"
+      ]
+    },
+    {
+      "id": "post",
+      "title": "7. 게시가 실패하면 그 요청이 올린 사진을 지운다 (버그 10)",
+      "source_ids": [
+        "drop",
+        "blogger",
+        "keeping"
+      ],
+      "explanation": "블로그와 인스타그램은 사진을 우리 서버 주소(publish_media)에서 가져가서, 게시 전에 사진을 보관합니다. 게시가 실패해도 사진은 지워지지 않아 누구나 주소로 볼 수 있었습니다. 구글(postBlog)과 인스타그램(keeping)이 이번 요청에서 보관한 id를 모아 두었다가, 게시가 나가지 않으면 PublishMediaCleanup.drop으로 그 id만 지웁니다. 구글은 블로그 응답이 200이 되는 순간부터는 글이 사진 주소를 쓰므로 지우지 않습니다. 인스타그램에서 media_id로 고른, 이미 만들어 둔 숏폼은 이번 요청이 보관한 것이 아니라서 지우지 않습니다.",
+      "question": "이전에 올린 다른 사진도 같이 지워지나요?",
+      "answer": "아니요. 이번 요청이 보관한 id 중 그 사용자의 것만 지웁니다.",
+      "next": [
+        "cafe"
+      ]
+    },
+    {
+      "id": "cafe",
+      "title": "8. 카페 사진은 5MB까지, 한 번만 읽는다 (버그 9)",
+      "source_ids": [
+        "cafe"
+      ],
+      "explanation": "네이버 카페 게시(postCafe)는 사진 크기 검사가 없었고, getBytes()를 사진마다 두 번 불러 같은 파일을 두 번 읽었습니다. 블로그·인스타그램과 같은 GooglePublish.MAX_PHOTO_BYTES(5MB)를 넘으면 415로 거절하고, 바이트는 한 번만 읽어 형식 검사와 보관에 같이 씁니다.",
+      "question": "5MB가 넘는 사진을 보내면요?",
+      "answer": "415 'photos must be images of 5 MB or less'로 거절되고 네이버에는 보내지 않습니다.",
+      "next": [
+        "voice"
+      ]
+    },
+    {
+      "id": "voice",
+      "title": "9. 숏폼 음성 캐시는 한 번만 읽는다 (버그 11)",
+      "source_ids": [
+        "narrate"
+      ],
+      "explanation": "숏폼 음성은 같은 목소리·같은 문장이면 캐시(작은 LRU, 가장 오래 안 쓴 것부터 밀어내는 저장소)에서 다시 씁니다. 예전에는 containsKey로 있다고 확인한 뒤 나중에 get으로 꺼냈는데, 그 사이 다른 요청의 추가로 항목이 밀려나면 그 문장은 호출도 하지 않고 말도 빠졌습니다. 이제 문장마다 cache.get을 한 번만 읽어 지역 변수(cached)에 두고 끝까지 그 값을 씁니다.",
+      "question": "그 사이에 캐시에서 밀려난 문장은 어떻게 되나요?",
+      "answer": "이미 지역 변수로 가져와 있으므로 그대로 읽힙니다. 글자 수 예약(need)에서도 처음부터 빠져 있어 일관됩니다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-558",
+    "walkthrough_id": "S15P31E109-558",
+    "snapshot_digest": "835429ad09dac335c517ffff9344a2b53dabe022255cc9aa545edceff7c021ed"
+  },
+  "issues": [
+    {
+      "key": "S15P31E109-558",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-558",
+      "relation": "이 작업"
+    },
+    {
+      "key": "S15P31E109-556",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-556",
+      "relation": "버그를 찾은 전체 QA"
+    },
+    {
+      "key": "S15P31E109-484",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-484",
+      "relation": "출금 코드를 만든 작업(모진성)"
+    }
+  ],
+  "limitations": [
+    "실제 지급사·실제 Claude·실제 구글·인스타그램·네이버·실제 TTS는 부르지 않았습니다. 지급사는 모의 제공자, 모델은 모의 모델이고, 게시는 바깥으로 나가는 호출을 시험용으로 바꿔 확인했습니다.",
+    "출금 코드는 운영에서 app.reward.enabled=false 라 실제로 돌지 않습니다. 켜서 확인하지 않았습니다.",
+    "ffmpeg 멈춤은 일부러 멈추게 만든 자식 프로세스로 확인했습니다. 실제 ffmpeg가 멈추는 상황은 만들지 못했습니다.",
+    "동시 요청 시험은 한 컴퓨터의 내장 PostgreSQL 16, 서버 1대에서 했습니다. 출금 선점과 판독 자리는 DB가 승자를 정하는 방식이라 서버가 여러 대여도 같게 동작하도록 만들었지만, 여러 대로는 시험하지 않았습니다.",
+    "숏폼 음성 사용 기록의 자리 잡기(ShortVoice.reserve)도 한 문장 안에서 세는 방식이라 동시에 오면 한도를 조금 넘길 수 있습니다. 이번에는 고치지 않았습니다.",
+    "운영 서버에 DB 마이그레이션 V17을 적용하고 서버를 다시 시작한 결과는 이 자료에 없고 MR과 Jira에 적습니다."
+  ]
+}

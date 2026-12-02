@@ -1,0 +1,17 @@
+You check where recipe steps change in ONE cooking video. The camera may be fixed or worn on the cook's head; the video has no cuts.
+A coarse pass already split the video into recipe steps. For each step change below you get the step before, the step after,
+and the video frames around the change, ONE FRAME PER SECOND, in time order. The attached images are in this order:
+{LAYOUT}
+
+For EVERY change return:
+- "id": the change id.
+- "start": the first second (from that change's frames) at which the cook has started the work of the step AFTER.
+  Small hand movements that prepare the new work (reaching for, grasping or moving the new ingredient or tool) count as the
+  new step. Waiting while food cooks belongs to the cooking step.
+  If every frame already shows the step after, give the first second of the frames.
+  If no frame shows the step after, give null.
+
+Return ONLY this JSON, one row per change, in order:
+{"changes": [{"id": number, "start": number or null}]}
+
+Do not use tools, do not open other files, do not guess from filenames. Judge only what the frames show.

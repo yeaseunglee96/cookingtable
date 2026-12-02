@@ -1,0 +1,30 @@
+# S15P31E109-287 boundary evaluation split by level and kind. Cached 1fps features and
+# stored predictions only; no model calls, no re-extraction, no training.
+human_features: experiments/boundary_detection/20261026_S15P31E109-193_human_dev/runs/frozen_v3/features
+human_stored_predictions: experiments/boundary_detection/20261026_S15P31E109-193_human_dev/runs/frozen_v3/results.json
+ai_feature_dirs:
+  - experiments/boundary_detection/20261026_S15P31E109-200_ai100/features
+  - experiments/boundary_detection/20261022_S15P31E109-128_modular_ai50/features
+ai_stored_predictions: experiments/boundary_detection/20261026_S15P31E109-200_ai100/runs/frozen_compare_v2/predictions.json
+hgb_scores: experiments/boundary_detection/20261026_S15P31E109-200_ai100/runs/cpu_tree_native_union_v1/leaves15_scores.npz
+ai100_supervision: data/ai_training_100_20261021/boundary-supervision.json
+ai100_allocation: experiments/boundary_detection/20261026_S15P31E109-200_ai100/runs/allocation_v2/allocation.json
+# Same frozen AI relabel snapshot as S15P31E109-271 (sha256 ee699946...), copied in.
+audit_data: inputs/label-audit-10-data.json
+kts_code: ../20261028_S15P31E109-271_kts_repetition/run.py
+tolerances_s: [1, 2, 3]
+kts_rates_per_minute: [4, 6, 20]
+kts_min_len_samples: 1
+seed: 20261028
+random_draws: 200
+# 271 repetition rule, unchanged.
+rule: {max_segment_s: 3, min_alternation_segments: 3}
+# HGB leaves15 was never selected in S15P31E109-200 (0/15 feasible). 0.5 is the middle of
+# its pre-registered threshold grid [0.2..0.8], NMS 3 s as in that run; fixed before scoring here.
+hgb: {threshold: 0.5, nms_s: 3}
+# Short-period self-similarity (label-blind): S(lag) = mean cos(e_i, e_{i+lag}) over |i-t|<=half_window.
+# contrast(t) = max_{lag in 2..max_lag} S(lag) - S(1); zero threshold means "farther frame more similar
+# than the next frame", fixed before scoring. A window needs min_run consecutive positive samples.
+self_similarity: {half_window: 4, max_lag: 6, threshold: 0.0, min_run: 4, edge_margin_s: 1}
+# 2-tier proposal from lane A audit: boundaries next to a segment shorter than this are absorbed.
+short_segment_s: 2

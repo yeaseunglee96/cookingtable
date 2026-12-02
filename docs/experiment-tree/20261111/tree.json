@@ -1,0 +1,1415 @@
+{
+  "schema": "experiment-tree/1",
+  "source_of_truth": "TREE.md",
+  "jira": {
+    "epic": "S15P31E109-1",
+    "unit": "마디(실험 하나)마다 Task 하나(2026-11-12 사용자 결정). 가지 Task는 마디 Task 목록을 보여 주는 묶음.",
+    "branch_tasks": {
+      "0_ledger_ops": "S15P31E109-563",
+      "1_ingredient_names": "S15P31E109-564",
+      "2_next_item_boundary": "S15P31E109-644",
+      "3_step_grouping": "S15P31E109-642",
+      "4_feedback_serving": "S15P31E109-643",
+      "5_video_collection": "S15P31E109-645"
+    },
+    "label": "실험나무",
+    "map": "JIRA_MAP.md",
+    "node_tasks": {
+      "0-이어받기": "S15P31E109-649",
+      "1-심": "S15P31E109-646",
+      "1-심-2": "S15P31E109-647",
+      "1-가": "S15P31E109-651",
+      "1-나": "S15P31E109-653",
+      "1-다": "S15P31E109-655",
+      "1-다-0": "S15P31E109-661",
+      "1-다-1": "S15P31E109-664",
+      "1-다-2": "S15P31E109-665",
+      "1-다-3": "S15P31E109-667",
+      "1-잠": "S15P31E109-648",
+      "1-잠-1": "S15P31E109-657",
+      "1-잠-2": "S15P31E109-658",
+      "1-라": "S15P31E109-668",
+      "1-마": "S15P31E109-669",
+      "1-바": "S15P31E109-671",
+      "1-사": "S15P31E109-672",
+      "1-사-2": "S15P31E109-678",
+      "3-0": "S15P31E109-650",
+      "3-심": "S15P31E109-652",
+      "3-심-2": "S15P31E109-654",
+      "3-1": "S15P31E109-656",
+      "3-2": "S15P31E109-660",
+      "3-3": "S15P31E109-663",
+      "4-0": "S15P31E109-659",
+      "4-1": "S15P31E109-662",
+      "4-2": "S15P31E109-666",
+      "4-3": "S15P31E109-670",
+      "4-4": "S15P31E109-673",
+      "4-5": "S15P31E109-674",
+      "4-6": "S15P31E109-675",
+      "5-1": "S15P31E109-676",
+      "뿌리": "S15P31E109-563",
+      "1": "S15P31E109-564",
+      "2": "S15P31E109-644",
+      "3": "S15P31E109-642",
+      "4": "S15P31E109-643",
+      "5": "S15P31E109-645"
+    }
+  },
+  "branch": "docs/S15P31E109-563-experiment-tree",
+  "coordination": {
+    "last_check_kst": "2026-11-12T18:50:00+09:00",
+    "last_check_by": "집 PC 조율 세션",
+    "sessions": [
+      {
+        "name": "조율(집 PC)",
+        "id": null,
+        "state": "running",
+        "nodes": [
+          "뿌리"
+        ]
+      }
+    ],
+    "runpod_pods": [],
+    "background_jobs": [],
+    "watchdog": {
+      "scheduled_tasks_found": 2,
+      "note": "세션 안 예약: 17 * * * * 정기 점검, 43 7 * * * 넘기기 점검(집 PC)"
+    },
+    "cost": {
+      "runpod_pods_usd": 1.6,
+      "runpod_pods_basis": "보고서 5절 실행 시간 x 시간당 가격 합계, 추정값",
+      "runpod_limit_usd": 150,
+      "runpod_volume_usd": null,
+      "opus_list_price_usd": 83.11,
+      "opus_actual_usd": 0
+    },
+    "next": [
+      "1-다-3 결과 판정",
+      "통과하면 재료 목록 칸 채우는 마디, 못 넘으면 1-다 닫고 1로 올라감",
+      "4-0 서버·앱 배포(회사 PC, 11/12 오전)",
+      "1-다-3·장부 master 병합(회사 PC, glab)"
+    ],
+    "ask_user": [
+      "앱을 꺼도 남는 예약(scheduled-tasks) 허용",
+      "집 PC 끄는 시각",
+      "AI200·AI300 미검수 자료 사용 해석 확인",
+      "이 조율 세션은 새 세션을 열 수 없음: 하위 일은 하위 에이전트로 처리 중"
+    ],
+    "note": "이 사본의 조율 상태·비용·다음 할 일은 TREE.md보다 늦을 수 있다. TREE.md가 맞다."
+  },
+  "judges": [
+    {
+      "id": "name_changes",
+      "counts": "한 구간 안에서 재료 이름이 바뀐 횟수",
+      "better": "lower",
+      "current": {
+        "serving_2b": 54,
+        "aux_diff": 48,
+        "aux_same": 34
+      }
+    },
+    {
+      "id": "absent_ingredient",
+      "counts": "영상에 없는 재료를 부른 횟수",
+      "better": "lower",
+      "current": {
+        "serving_2b": 52,
+        "per_clip": 4.73
+      }
+    },
+    {
+      "id": "cross_model",
+      "counts": "만든 모델과 다른 큰 모델이 맞다고 답한 비율",
+      "better": "higher",
+      "current": {
+        "serving_2b": 0.789,
+        "luna_1s": 0.8,
+        "denominator_segments": 275
+      }
+    },
+    {
+      "id": "public_annotation",
+      "counts": "EPIC-KITCHENS 주석이 있는 초의 재료 대조",
+      "better": "higher",
+      "current": {
+        "2b_serving_3s": 0.593,
+        "luna_1s": 0.657,
+        "denominator_seconds": 1746
+      }
+    }
+  ],
+  "rules": {
+    "default_children": 2,
+    "node_cap_usd": 5,
+    "node_cap_hours": 2,
+    "close_family_after_no_gain": 2
+  },
+  "nodes": [
+    {
+      "id": "뿌리",
+      "parent": null,
+      "name": "회사에 줄 초 단위 (동작, 재료) 라벨이 맞는가",
+      "state": "실행 중",
+      "verdict": null,
+      "commit": null,
+      "session": "local_85b37749-d9e9-4902-99f9-f102b8e9faee"
+    },
+    {
+      "id": "0-이어받기",
+      "parent": "뿌리",
+      "name": "다른 PC에서 실험 나무 이어받기 구조",
+      "state": "닫힘",
+      "verdict": "통과",
+      "commit": null,
+      "session": "local_81628cd0-1cc3-4165-9f0e-dc22407df807",
+      "handoff": {
+        "done": "START_HERE, workspace-rules, 이어받기 칸, 절차 세 가지 작성, 새로 받은 폴더에서 시험, SELF_CHECK 기록",
+        "next_command": null,
+        "artifacts": {
+          "git": "docs/S15P31E109-563-experiment-tree",
+          "volume": null
+        },
+        "pc_only": null,
+        "pods": []
+      }
+    },
+    {
+      "id": "1",
+      "parent": "뿌리",
+      "name": "재료 이름 바로잡기",
+      "state": "실행 중",
+      "verdict": null,
+      "commit": null,
+      "session": "local_85b37749-d9e9-4902-99f9-f102b8e9faee",
+      "jira": "S15P31E109-564",
+      "criteria_status": "조율 세션 확정(2026-11-11, 사용자가 판단을 맡김)",
+      "criteria": [
+        "구간 안 재료 이름 바뀜이 지금의 절반 아래",
+        "영상에 없는 재료 호출 영상당 1번 아래",
+        "교차 확인에서 맞다고 한 비율이 지금 값보다 10%포인트 이상 높고 같은 방법으로 잰 Luna 1초 판독의 값보다 낮지 않음"
+      ],
+      "note": "2026-11-12 22:40 사용자 결정으로 2B 쪽 전체 폐기. 더 열지 않는다."
+    },
+    {
+      "id": "1-심",
+      "parent": "1",
+      "name": "고정 심판 값 재기",
+      "state": "닫힘",
+      "verdict": "채택 없음",
+      "commit": "929cf21fae",
+      "session": "local_14590ca5-7ca6-4388-95c1-be9bcedbee0e",
+      "merge": "!474 a7133881c6",
+      "nearest": [
+        "c",
+        "d"
+      ],
+      "result": {
+        "now": {
+          "changes": 54,
+          "diff": 48,
+          "same": 34,
+          "absent": 52,
+          "absent_per_clip": 4.7272727272727275,
+          "yes": 217,
+          "yes_rate": 0.7890909090909091,
+          "acc": 0.5927835051546392
+        },
+        "luna1s": {
+          "changes": 107,
+          "diff": 61,
+          "same": 36,
+          "absent": 0,
+          "absent_per_clip": 0.0,
+          "yes": 220,
+          "yes_rate": 0.8,
+          "acc": 0.656930126002291
+        },
+        "a": {
+          "changes": 0,
+          "diff": 92,
+          "same": 62,
+          "absent": 12,
+          "absent_per_clip": 1.0909090909090908,
+          "yes": 223,
+          "yes_rate": 0.8109090909090909,
+          "acc": 0.6179839633447881
+        },
+        "b": {
+          "changes": 0,
+          "diff": 55,
+          "same": 40,
+          "absent": 5,
+          "absent_per_clip": 0.45454545454545453,
+          "yes": 220,
+          "yes_rate": 0.8,
+          "acc": 0.6540664375715922
+        },
+        "c": {
+          "changes": 0,
+          "diff": 60,
+          "same": 34,
+          "absent": 0,
+          "absent_per_clip": 0.0,
+          "yes": 227,
+          "yes_rate": 0.8254545454545454,
+          "acc": 0.693012600229095
+        },
+        "d": {
+          "changes": 0,
+          "diff": 58,
+          "same": 44,
+          "absent": 0,
+          "absent_per_clip": 0.0,
+          "yes": 227,
+          "yes_rate": 0.8254545454545454,
+          "acc": 0.7422680412371134
+        }
+      }
+    },
+    {
+      "id": "1-가",
+      "parent": "1",
+      "name": "2B에 사진을 더 크게 주기",
+      "state": "닫힘",
+      "verdict": "보류",
+      "commit": "79874dce6e",
+      "session": "local_73e2a2fa-4253-4ed3-aa68-57fca38e73f5",
+      "result": {
+        "metric": "재료 이름이 맞은 초의 비율, 1746초, 자유 답",
+        "by_long_side_px": {
+          "448": 0.511,
+          "672": 0.591,
+          "896": 0.618,
+          "1120": 0.629,
+          "1280": 0.623
+        }
+      },
+      "merge": "!474 a7133881c6"
+    },
+    {
+      "id": "1-나",
+      "parent": "1",
+      "name": "큰 모델이 재료만 듬성듬성 읽기",
+      "state": "닫힘",
+      "verdict": "보류",
+      "commit": "79874dce6e",
+      "session": "local_73e2a2fa-4253-4ed3-aa68-57fca38e73f5",
+      "result": {
+        "metric": "재료 이름이 맞은 초의 비율, 1746초, 1280픽셀",
+        "free": {
+          "2B": 0.622,
+          "27B": 0.616,
+          "Luna": 0.637,
+          "Opus": 0.679
+        },
+        "own_list": {
+          "2B": 0.665,
+          "27B": 0.675,
+          "Luna": 0.649,
+          "Opus": 0.742
+        },
+        "opus_list_2b_pick": 0.693
+      },
+      "merge": "!474 a7133881c6",
+      "rejected_branches": [
+        "27B"
+      ]
+    },
+    {
+      "id": "1-다",
+      "parent": "1",
+      "name": "2B에게 재료 이름 가르치기",
+      "state": "닫힘",
+      "verdict": "채택 취소(자식 1-다-3의 채택 취소)",
+      "commit": "76dedf1c6d",
+      "session": null
+    },
+    {
+      "id": "1-다-0",
+      "parent": "1-다",
+      "name": "재료 선생 라벨 만들기",
+      "state": "닫힘",
+      "verdict": "기각",
+      "commit": "3a508426f0",
+      "session": "axMap bd185c73",
+      "criteria": [
+        "합의 구간 50% 이상이고 900구간 이상",
+        "합의 무작위 60개 Luna 확인 비율 보고"
+      ],
+      "handoff": {
+        "done": null,
+        "next_command": null,
+        "artifacts": {
+          "git": null,
+          "volume": null
+        },
+        "pc_only": null,
+        "pods": []
+      },
+      "result": {
+        "metric": "Opus와 2B의 답이 같은 구간 수/전체 구간 수",
+        "segments": 1927,
+        "agreed": 698,
+        "agreed_rate": 0.3622,
+        "pass": false,
+        "luna_yes": 44,
+        "luna_n": 60
+      }
+    },
+    {
+      "id": "1-다-1",
+      "parent": "1-다",
+      "name": "보는 쪽까지 포함한 LoRA",
+      "state": "닫힘",
+      "verdict": "기각",
+      "commit": "00442aab04",
+      "session": null,
+      "result": {
+        "segments": 275,
+        "base": {
+          "public": 0.612,
+          "absent_per_clip": 1.0,
+          "cross": 0.804
+        },
+        "A": {
+          "windows": 698,
+          "public": 0.667,
+          "absent_per_clip": 1.82,
+          "cross": 0.822
+        },
+        "B": {
+          "windows": 1883,
+          "public": 0.645,
+          "absent_per_clip": 1.45,
+          "cross": 0.764
+        },
+        "pass": false
+      }
+    },
+    {
+      "id": "1-다-2",
+      "parent": "1-다",
+      "name": "전체 파인튜닝",
+      "state": "대기",
+      "verdict": null,
+      "commit": null,
+      "session": null
+    },
+    {
+      "id": "2",
+      "parent": "뿌리",
+      "name": "같은 재료의 다음 개체로 넘어가는 경계",
+      "state": "대기",
+      "verdict": null,
+      "commit": null,
+      "session": null
+    },
+    {
+      "id": "3",
+      "parent": "뿌리",
+      "name": "재료와 작업이 같은 구간을 단계로 묶기",
+      "state": "보류",
+      "verdict": null,
+      "commit": null,
+      "session": null
+    },
+    {
+      "id": "5",
+      "parent": "뿌리",
+      "name": "새 요리 영상 수집",
+      "state": "닫힘",
+      "verdict": "통과",
+      "commit": "653d0da44c",
+      "session": "local_f990fd91-cc2f-4e94-a4ac-ac9f4a6da0d2",
+      "jira": "S15P31E109-559",
+      "handoff": {
+        "done": null,
+        "next_command": null,
+        "artifacts": {
+          "git": null,
+          "volume": null
+        },
+        "pc_only": null,
+        "pods": []
+      }
+    },
+    {
+      "id": "1-심-2",
+      "parent": "1",
+      "name": "교차 확인 심판이 틀린 이름을 가려내는지 재기",
+      "state": "닫힘",
+      "verdict": "기각",
+      "commit": "e85f91bcef",
+      "session": "local_14590ca5-7ca6-4388-95c1-be9bcedbee0e",
+      "result": {
+        "opus_true": "265/267",
+        "opus_same_video_other": "6/140",
+        "opus_absent": "1/275"
+      }
+    },
+    {
+      "id": "1-다-3",
+      "parent": "1-다",
+      "name": "학습한 2B에 영상별 재료 목록 붙이기",
+      "state": "닫힘",
+      "verdict": "채택 취소(잠근 채널 채점 기준 미달, 11/12)",
+      "commit": "76dedf1c6d",
+      "session": "집 PC 조율 세션의 하위 에이전트 node-1da3",
+      "criteria": [
+        "공개 주석 대조 0.684 이상",
+        "없는 재료 호출 영상당 1회 아래",
+        "교차 확인(Opus) 0.790 이상",
+        "대조군 학습 전 2B+자기 목록 재측정(해석용)"
+      ],
+      "criteria_commit": "5db80b3ceb",
+      "limit": {
+        "usd": 10,
+        "hours": 3
+      },
+      "branch": "exp/S15P31E109-564-lora-self-list",
+      "mr": 493,
+      "result": {
+        "segments": 275,
+        "base": {
+          "public": 0.652,
+          "absent_per_clip": 0.55,
+          "cross": 0.8
+        },
+        "ga": {
+          "public": 0.706,
+          "absent_per_clip": 0.36,
+          "cross": 0.833,
+          "pass": true
+        },
+        "na": {
+          "public": 0.592,
+          "absent_per_clip": 0.82,
+          "cross": 0.633,
+          "pass": false
+        }
+      }
+    },
+    {
+      "id": "4",
+      "parent": "뿌리",
+      "name": "피드백으로 되먹이기",
+      "state": "대기",
+      "verdict": null,
+      "commit": null,
+      "session": "조율"
+    },
+    {
+      "id": "4-0",
+      "parent": "4",
+      "name": "분석 결과에 판 정보와 중간 결과가 남는지 확인",
+      "state": "닫힘",
+      "verdict": "통과",
+      "commit": "c7d04e873b",
+      "session": "local_81628cd0-1cc3-4165-9f0e-dc22407df807",
+      "note": "서버·앱 배포는 회사 PC에서 남음"
+    },
+    {
+      "id": "4-1",
+      "parent": "4",
+      "name": "채택한 재료 읽는 방식을 서비스 판독에 붙이는 길 조사",
+      "state": "닫힘",
+      "verdict": "통과(조사), 가설 앞쪽 기각",
+      "commit": "b89dfa34bf",
+      "session": "집 PC 조율 세션 안의 하위 에이전트 node-4-1",
+      "limit": {
+        "usd": 0,
+        "hours": 2
+      }
+    },
+    {
+      "id": "4-2",
+      "parent": "4",
+      "name": "서비스 사진 조건에서 채택한 재료 읽는 방식의 정확도",
+      "state": "닫힘",
+      "verdict": "측정 끝: 휴대폰 조건 가능, 웹 조건 불가",
+      "commit": "8f9451ac35",
+      "session": "집 PC 조율 세션 안의 하위 에이전트 node-4-2",
+      "limit": {
+        "usd": 5,
+        "hours": 3
+      },
+      "branch": "exp/S15P31E109-564-service-input",
+      "result": {
+        "base": {
+          "public": 0.7,
+          "absent_per_clip": 0.36,
+          "cross": 0.833
+        },
+        "web": {
+          "public": 0.608,
+          "absent_per_clip": 1.64,
+          "cross": 0.749,
+          "pass": false
+        },
+        "phone": {
+          "public": 0.719,
+          "absent_per_clip": 0.73,
+          "cross": 0.822,
+          "pass": true
+        }
+      }
+    },
+    {
+      "id": "4-3",
+      "parent": "4",
+      "name": "2B에 넘길 사진의 가장 작은 크기 재기",
+      "state": "닫힘",
+      "verdict": "측정 끝: 줄이면 안 된다(원래 크기로 넘김)",
+      "commit": "a7d49a874a",
+      "session": "집 PC 조율 세션 안의 하위 에이전트 node-4-3",
+      "limit": {
+        "usd": 5,
+        "hours": 3
+      },
+      "branch": "exp/S15P31E109-564-min-size",
+      "result": {
+        "s448": {
+          "public": 0.629,
+          "absent_per_clip": 1.45,
+          "cross": 0.727,
+          "pass": false
+        },
+        "s560": {
+          "public": 0.68,
+          "absent_per_clip": 1.0,
+          "cross": 0.804,
+          "pass": false
+        },
+        "s672": {
+          "public": 0.69,
+          "absent_per_clip": 0.91,
+          "cross": 0.796,
+          "pass": true
+        },
+        "s784": {
+          "public": 0.672,
+          "absent_per_clip": 0.64,
+          "cross": 0.8,
+          "pass": false
+        },
+        "s896": {
+          "public": 0.679,
+          "absent_per_clip": 0.91,
+          "cross": 0.807,
+          "pass": false
+        }
+      }
+    },
+    {
+      "id": "1-잠",
+      "parent": "1",
+      "name": "잠근 채널 채점 방법 고정",
+      "state": "닫힘",
+      "verdict": "통과(준비). 채택 판정은 대안 C",
+      "commit": "2343a85c6f",
+      "session": "집 PC 조율 세션 안의 하위 에이전트 node-1-jam",
+      "limit": {
+        "usd": 0,
+        "hours": 2
+      },
+      "branch": "exp/S15P31E109-564-locked-score"
+    },
+    {
+      "id": "1-잠-1",
+      "parent": "1-잠",
+      "name": "잠근 채널 35클립 한 번 채점",
+      "state": "닫힘",
+      "verdict": "채택 취소",
+      "commit": "4c7cf9d659",
+      "session": "집 PC 조율 세션 안의 하위 에이전트 node-1-jam-1",
+      "limit": {
+        "usd": 10,
+        "hours": 10
+      },
+      "branch": "exp/S15P31E109-564-locked-score",
+      "result": {
+        "clips": 35,
+        "segments": 1095,
+        "ga": {
+          "cross": 0.75,
+          "absent_per_clip": 4.74
+        },
+        "base": {
+          "cross": 0.735,
+          "absent_per_clip": 8.34
+        },
+        "now": {
+          "cross": 0.638,
+          "absent_per_clip": 9.29
+        },
+        "A": false,
+        "B": false,
+        "C_alt": true,
+        "C_default": false
+      }
+    },
+    {
+      "id": "3-0",
+      "parent": "3",
+      "name": "단계 묶기를 무엇으로 어떻게 잴지 정하기",
+      "state": "닫힘",
+      "verdict": "통과(준비)",
+      "commit": "c9df2e3086",
+      "session": "집 PC 조율 세션 안의 하위 에이전트 node-3-0",
+      "limit": {
+        "usd": 0,
+        "hours": 2
+      }
+    },
+    {
+      "id": "3-심",
+      "parent": "3",
+      "name": "단계 묶기 심판 고정과 사람끼리 값 재기",
+      "state": "닫힘",
+      "verdict": "측정 끝: 주된 자로 쓰지 않음(10초 자르기를 가려내지 못함)",
+      "commit": "bf00e43a27",
+      "session": "집 PC 조율 세션 안의 하위 에이전트 node-3-sim",
+      "limit": {
+        "usd": 0,
+        "hours": 3
+      },
+      "branch": "exp/S15P31E109-563-step-judge",
+      "result": {
+        "human_transition": 0.174,
+        "human_survival": 0.549,
+        "ctrl_10s_transition": 0.137,
+        "ctrl_whole_transition": 0.057
+      }
+    },
+    {
+      "id": "3-심-2",
+      "parent": "3",
+      "name": "사진을 보고 단계 묶기를 재는 자 만들기",
+      "state": "닫힘",
+      "verdict": "쓸 수 있다(9편)",
+      "commit": "0d682a0405",
+      "session": "집 PC 조율 세션 안의 하위 에이전트 node-3-sim-2",
+      "limit": {
+        "usd": 0,
+        "hours": 4
+      },
+      "branch": "exp/S15P31E109-563-step-judge",
+      "result": {
+        "human_boundary": 0.61,
+        "human_within": 0.903,
+        "ctrl_10s_boundary": 0.144,
+        "ctrl_whole_within": 0.333,
+        "repeat_same": 0.933
+      }
+    },
+    {
+      "id": "4-4",
+      "parent": "4",
+      "name": "최신 파이프라인과 모델을 Runpod에서 서빙할 준비",
+      "state": "닫힘",
+      "verdict": "통과(준비)",
+      "commit": "6f2516e2a8",
+      "session": "집 PC 조율 세션 안의 하위 에이전트 node-4-4",
+      "limit": {
+        "usd": 15,
+        "hours": 6
+      },
+      "branch": "feat/S15P31E109-564-runpod-serving",
+      "result": {
+        "version": "svc-20261112-a",
+        "ingredients_status": "provisional",
+        "match_prev": "23/25"
+      }
+    },
+    {
+      "id": "3-1",
+      "parent": "3",
+      "name": "단계 묶기 첫 시험: 규칙으로 합치기와 큰 모델이 바로 쓰기",
+      "state": "닫힘",
+      "verdict": "기각(두 가지 모두 기준 미달)",
+      "commit": "e456c2f7a0",
+      "session": "집 PC 조율 세션 안의 하위 에이전트 node-3-1",
+      "limit": {
+        "usd": 0,
+        "hours": 4
+      },
+      "branch": "exp/S15P31E109-563-step-judge",
+      "criteria": [
+        "경계 맞음 0.488 이상",
+        "단계 안 같음 0.722 이상",
+        "단계 수 사람의 0.7~1.5배"
+      ],
+      "result": {
+        "rule": {
+          "boundary": 0.481,
+          "within": 0.63,
+          "count_ratio": 0.622
+        },
+        "luna": {
+          "boundary": 0.772,
+          "within": 0.676,
+          "count_ratio": 0.634
+        },
+        "seg25": {
+          "boundary": 0.257,
+          "within": 0.8,
+          "count_ratio": 5.698
+        }
+      }
+    },
+    {
+      "id": "1-잠-2",
+      "parent": "1",
+      "name": "잠근 채널에서 왜 기준을 못 넘었는지 뜯어보기",
+      "state": "닫힘",
+      "verdict": "통과(분석)",
+      "commit": "4287dea47c",
+      "session": "집 PC 조율 세션 안의 하위 에이전트 node-1-jam-2",
+      "limit": {
+        "usd": 0,
+        "hours": 3
+      },
+      "branch": "exp/S15P31E109-564-locked-score"
+    },
+    {
+      "id": "3-2",
+      "parent": "3",
+      "name": "단계 묶기 둘째 시험: 이웃 구간의 사진을 함께 보고 같은 일인가 묻기",
+      "state": "닫힘",
+      "verdict": "기각(두 가지 모두 기준 하나씩 미달)",
+      "commit": "b8fb1c2514",
+      "session": "집 PC 조율 세션 안의 하위 에이전트 node-3-2",
+      "limit": {
+        "usd": 3,
+        "hours": 4
+      },
+      "branch": "exp/S15P31E109-563-step-judge",
+      "result": {
+        "2b": {
+          "boundary": 0.361,
+          "within": 0.907,
+          "count_ratio": 1.385
+        },
+        "luna": {
+          "boundary": 0.614,
+          "within": 0.648,
+          "count_ratio": 0.728
+        }
+      }
+    },
+    {
+      "id": "1-라",
+      "parent": "1",
+      "name": "재료 읽기 고친 방식: 도구를 못 고르게 하고 목록을 빠짐없이 만들기",
+      "state": "닫힘",
+      "verdict": "기각(두 가지 모두)",
+      "commit": "1dc24201d1",
+      "session": "집 PC 조율 세션 안의 하위 에이전트 node-1-ra",
+      "limit": {
+        "usd": 5,
+        "hours": 4
+      },
+      "branch": "exp/S15P31E109-564-ingredient-fix",
+      "result": {
+        "baseline": {
+          "locked35": 0.705,
+          "ek11": 0.847
+        },
+        "no_tools": {
+          "locked35": 0.724,
+          "ek11": 0.767
+        },
+        "list_from_segments": {
+          "locked35": 0.822,
+          "ek11": 0.778
+        },
+        "baseline_prev_locked35": 0.75
+      }
+    },
+    {
+      "id": "3-3",
+      "parent": "3",
+      "name": "단계 묶기 셋째 시험: 두 모델의 답 합치기",
+      "state": "닫힘",
+      "verdict": "기각(두 가지 모두). 9편에서의 고르기 중단",
+      "commit": "d49113f2a9",
+      "session": "집 PC 조율 세션 안의 하위 에이전트 node-3-3",
+      "limit": {
+        "usd": 0,
+        "hours": 2
+      },
+      "branch": "exp/S15P31E109-563-step-judge",
+      "result": {
+        "both": {
+          "boundary": 0.717,
+          "within": 0.685,
+          "count_ratio": 0.609
+        },
+        "either": {
+          "boundary": 0.361,
+          "within": 0.852,
+          "count_ratio": 1.449
+        }
+      }
+    },
+    {
+      "id": "1-마",
+      "parent": "1",
+      "name": "재료 읽기의 재실행 흔들림 재기와 줄이기",
+      "state": "닫힘",
+      "verdict": "측정 끝: 하나씩 보내면 흔들림이 없어진다",
+      "commit": "d911500195",
+      "session": "집 PC 조율 세션 안의 하위 에이전트 node-1-ma",
+      "limit": {
+        "usd": 5,
+        "hours": 3
+      },
+      "branch": "exp/S15P31E109-564-ingredient-fix",
+      "result": {
+        "locked35_seq": [
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75
+        ],
+        "locked35_batch": [
+          0.705,
+          0.748,
+          0.747,
+          0.748,
+          0.747
+        ],
+        "batch_sd": 0.019,
+        "ek11_seq": 0.847,
+        "ek11_batch": [
+          0.847,
+          0.851,
+          0.851
+        ]
+      }
+    },
+    {
+      "id": "4-5",
+      "parent": "4",
+      "name": "서비스 크기의 요청에서 Runpod 처리기가 얼마나 걸리는지 재기",
+      "state": "닫힘",
+      "verdict": "측정 끝: 쓸 수 있다, GPU는 RTX 4090으로 고정",
+      "commit": "00cbe3fba3",
+      "session": "집 PC 조율 세션 안의 하위 에이전트 node-4-5",
+      "limit": {
+        "usd": 5,
+        "hours": 3
+      },
+      "result": {
+        "rtx4090_160_sec": [
+          14.6,
+          15.6,
+          15.5
+        ],
+        "l4_160_sec": [
+          36.2,
+          37.8,
+          37.4
+        ],
+        "ready_sec": {
+          "rtx4090": 377,
+          "l4": 431
+        },
+        "empty_list": "4090 5/15, L4 3/11"
+      }
+    },
+    {
+      "id": "1-바",
+      "parent": "1",
+      "name": "재료 읽기 방식 넷을 흔들림 없는 방식으로 다시 재기",
+      "state": "닫힘",
+      "verdict": "(나)·(다) 조건 충족(확인할 후보는 다), (가) 기각",
+      "commit": "5e9139a1b2",
+      "session": "집 PC 조율 세션 안의 하위 에이전트 node-1-ba",
+      "limit": {
+        "usd": 5,
+        "hours": 3
+      },
+      "branch": "exp/S15P31E109-564-ingredient-fix",
+      "result": {
+        "baseline": {
+          "locked35": 0.75,
+          "ek11": 0.847
+        },
+        "no_tools": {
+          "locked35": 0.757,
+          "ek11": 0.745
+        },
+        "list_from_segments": {
+          "locked35": 0.82,
+          "ek11": 0.796
+        },
+        "list_from_segments_tools_ok": {
+          "locked35": 0.816,
+          "ek11": 0.807
+        }
+      }
+    },
+    {
+      "id": "5-1",
+      "parent": "뿌리",
+      "name": "재료 읽기 후보를 확인할 새 영상 모아 잠그기",
+      "state": "닫힘",
+      "verdict": "통과(자료 준비)",
+      "commit": "8db902488c",
+      "session": "집 PC 조율 세션 안의 하위 에이전트 node-5-1",
+      "limit": {
+        "usd": 0,
+        "hours": 3.5
+      },
+      "branch": "data/S15P31E109-564-locked2",
+      "result": {
+        "clips": 24,
+        "sources": 7,
+        "channels": 7,
+        "minutes": 54.73
+      }
+    },
+    {
+      "id": "4-6",
+      "parent": "4",
+      "name": "한 영상의 사진으로 보냈을 때 재료 목록이 비는 비율과 막는 방법",
+      "state": "닫힘",
+      "verdict": "측정 끝: 실제 한 영상에서는 빈 목록 0/92. 고친 처리기는 넣지 않음",
+      "commit": "57a9996e42",
+      "session": "집 PC 조율 세션 안의 하위 에이전트 node-4-6",
+      "limit": {
+        "usd": 3,
+        "hours": 2
+      },
+      "branch": "fix/S15P31E109-564-serving-empty-list",
+      "result": {
+        "empty_current": "0/92",
+        "empty_fixed": "0/46",
+        "salvaged": 0
+      }
+    },
+    {
+      "id": "1-사",
+      "parent": "1",
+      "name": "새로 잠근 24클립으로 재료 읽기 후보 확인 채점",
+      "state": "닫힘",
+      "verdict": "채택 안 함",
+      "commit": "510e0d887e",
+      "session": "회사 PC 조율 세션이 만든 하위 세션(마디 1-사 전용)",
+      "result": {
+        "segments": 449,
+        "candidate_nc": "245/449 = 0.546",
+        "baseline_bl": "218/449 = 0.486",
+        "diff": "+0.060",
+        "ci95_by_original": "-0.041~+0.196",
+        "runs_identical": true,
+        "c1_ge_0790": false,
+        "c2_diff_ge_003": true
+      },
+      "limit": {
+        "usd": 5,
+        "hours": 4
+      },
+      "criteria": [
+        "후보 교차 확인 0.790 이상",
+        "후보가 기준선보다 0.03 이상 높음"
+      ]
+    },
+    {
+      "id": "1-사-2",
+      "parent": "1",
+      "name": "새 24클립에서 왜 두 방식 모두 0.5 안팎인지 뜯어보기",
+      "state": "닫힘",
+      "verdict": "분석 통과",
+      "jira": "S15P31E109-678"
+    },
+    {
+      "id": "1-아",
+      "parent": "1",
+      "name": "후보 이름을 확률 순으로 여러 개 받아 이웃 구간과 이어 붙이기",
+      "state": "닫힘",
+      "verdict": "기각",
+      "jira": "S15P31E109-680"
+    },
+    {
+      "id": "1-심-3",
+      "parent": "1",
+      "name": "3인칭 영상에서도 답을 내는 교차 확인 판 2 만들기",
+      "state": "닫힘",
+      "verdict": "기각",
+      "jira": "S15P31E109-685"
+    },
+    {
+      "id": "1-자",
+      "parent": "1",
+      "name": "후보 다섯 개 가운데 다른 근거로 다시 고르기",
+      "state": "닫힘",
+      "verdict": "가지 (나) 확인할 후보",
+      "jira": "S15P31E109-683"
+    },
+    {
+      "id": "1-차",
+      "parent": "1",
+      "name": "사람이 라벨링한 영상으로 재료 읽기 방식 다시 재기",
+      "state": "닫힘",
+      "verdict": "1단계 통과, 2단계 안 함",
+      "jira": "S15P31E109-695"
+    },
+    {
+      "id": "1-카",
+      "parent": "1",
+      "name": "조정에 쓰지 않은 사람 라벨 영상으로 재료 읽기 방식 셋 재기",
+      "state": "닫힘",
+      "verdict": "기각",
+      "jira": "S15P31E109-697",
+      "session": "node-1ka-holdout (local_e152a14f-ac1f-42de-b625-3071641a3478, 집 PC)",
+      "limit": {
+        "usd": 8,
+        "hours": 4
+      },
+      "criteria": [
+        "주된 자료 16편에서 후보가 기준 방식보다 0.03 이상 높음",
+        "주된 자료 16편에서 후보가 지금보다 0.10 이상 높음",
+        "보조 자료 7편에서 후보가 기준 방식보다 0.01 넘게 낮지 않음"
+      ],
+      "result": {
+        "dataset16": {
+          "now": 0.442,
+          "baseline": 0.384,
+          "candidate": 0.4215
+        },
+        "ek7": {
+          "now": 0.485,
+          "baseline": 0.691,
+          "candidate": 0.681
+        }
+      },
+      "commit": "c56f2f8aeb"
+    },
+    {
+      "id": "2-0",
+      "parent": "2",
+      "name": "다음 개체로 넘어가는 경계를 무엇으로 어떻게 잴지 정하기",
+      "state": "닫힘",
+      "verdict": "통과(조사 마디, 가지 2 보류)",
+      "jira": "S15P31E109-693"
+    },
+    {
+      "id": "4-7",
+      "parent": "4",
+      "name": "유료 API 없이 Runpod 모델만으로 앱 처리 흐름 전체를 돌려 지금 방식과 견주기",
+      "state": "닫힘",
+      "verdict": "두 길 모두 그대로는 못 바꾼다",
+      "jira": "S15P31E109-701",
+      "session": "node-47-apifree (local_9766a653-1168-423a-8f2a-93919fada6d0, 집 PC)",
+      "limit": {
+        "usd": 15,
+        "hours": 4
+      },
+      "criteria": [
+        "23편 모두 완주, 외부 API 호출 0회",
+        "주된 16편에서 재료가 맞은 초의 비율이 지금 앱 방식보다 0.05 넘게 낮지 않음",
+        "영상 한 편이 120초 안에 끝남"
+      ],
+      "commit": "675cdcb064",
+      "result": {
+        "dataset16_ingredient": {
+          "2b": 0.272,
+          "27b": 0.55,
+          "sonnet_now": 0.711
+        },
+        "finished_of_23": {
+          "2b": 2,
+          "27b": 23,
+          "sonnet_now": 23
+        },
+        "median_sec_per_video": {
+          "2b": 24.6,
+          "27b": 116.9,
+          "sonnet_now": 30.1
+        }
+      }
+    },
+    {
+      "id": "4-9",
+      "parent": "4",
+      "name": "지금 앱 방식의 편당 API 비용을 품질을 지키며 줄이는 길 재기",
+      "state": "닫힘",
+      "verdict": "통과(단서: 1인칭 영상에서 크게 떨어짐)",
+      "jira": "S15P31E109-708",
+      "limit": {
+        "usd": 0,
+        "hours": 3
+      },
+      "criteria": [
+        "23편 모두 완주",
+        "주된 16편 재료가 맞은 초의 비율이 0.711보다 0.05 넘게 낮지 않음",
+        "편당 정가 환산 비용 0.0565달러 이하"
+      ],
+      "commit": "f8a65b64ce",
+      "result": {
+        "dataset16_ingredient": {
+          "sonnet_now": 0.711,
+          "haiku_all": 0.688,
+          "sonnet_low_effort": 0.766,
+          "sonnet_half_photos": 0.63,
+          "haiku_read_only": 0.663
+        },
+        "usd_per_video": {
+          "sonnet_now": 0.1134,
+          "haiku_all": 0.0082,
+          "haiku_read_only": 0.0238
+        }
+      }
+    },
+    {
+      "id": "4-10",
+      "parent": "4",
+      "name": "공개 모델 27B 길의 처리 시간을 줄이고 재료 정확도를 올리는 길 재기",
+      "state": "닫힘",
+      "verdict": "기각: 속도는 됨, 정확도 모자람",
+      "jira": "S15P31E109-710",
+      "session": "node-410-27b (local_c7fb68c3-0b35-427e-81e9-0f3548e22dd8, 집 PC)",
+      "limit": {
+        "usd": 15,
+        "hours": 4
+      },
+      "criteria": [
+        "23편 모두 완주, 외부 API 호출 0회",
+        "한 편씩 처리한 23편 모두 120초 이하",
+        "주된 16편 재료가 맞은 초의 비율 0.661 이상"
+      ],
+      "commit": "cb8d0c6dc0",
+      "result": {
+        "chunk4": {
+          "dataset16": 0.452,
+          "median_sec": 43.3
+        },
+        "chunk4_short": {
+          "dataset16": 0.43,
+          "median_sec": 23.3
+        }
+      }
+    },
+    {
+      "id": "4-11",
+      "parent": "4",
+      "name": "27B 구동에 필요한 GPU 메모리를 재고 양자화로 가장 싼 GPU 찾기",
+      "state": "닫힘",
+      "verdict": "통과: 양자화 세 판",
+      "jira": "S15P31E109-711",
+      "session": "node-411-vram (집 PC)",
+      "branch": "exp/S15P31E109-711-27b-vram-quant",
+      "commit": "c45f183281",
+      "result": {
+        "awq4_32gb": {
+          "dataset16": 0.552,
+          "median_sec": 80.3,
+          "over120": 3,
+          "usd_per_video": 0.016
+        },
+        "fp8_a100": {
+          "dataset16": 0.616,
+          "median_sec": 81.9,
+          "over120": 3,
+          "usd_per_video": 0.041
+        },
+        "gptq4_a100": {
+          "dataset16": 0.566,
+          "median_sec": 72.9,
+          "over120": 1,
+          "usd_per_video": 0.036
+        },
+        "vram_gb": {
+          "bf16": 61.6,
+          "fp8": 39.6,
+          "gptq4": 38.3,
+          "awq4": 26.9
+        }
+      }
+    },
+    {
+      "id": "4-12",
+      "parent": "4",
+      "name": "27B에 주는 사진의 크기와 묶는 방법을 바꿔 재료 정확도 올리기",
+      "state": "닫힘",
+      "verdict": "통과(단서 있음)",
+      "jira": "S15P31E109-712",
+      "session": "node-412-photo (집 PC)",
+      "branch": "exp/S15P31E109-712-27b-photo-size",
+      "commit": "3fb6915640",
+      "result": {
+        "grid6_640": 0.63,
+        "grid4_896": 0.596,
+        "single_640": 0.638
+      }
+    },
+    {
+      "id": "4-13",
+      "parent": "4",
+      "name": "27B보다 작은 사진·영상 특화 공개 모델을 찾아 같은 자로 재기",
+      "state": "닫힘",
+      "verdict": "통과: Qwen3.5-9B",
+      "jira": "S15P31E109-713",
+      "session": "node-413-smallvlm (집 PC)",
+      "branch": "exp/S15P31E109-713-smaller-vlm",
+      "commit": "e4e1988f39",
+      "result": {
+        "qwen35_9b": {
+          "finished": 23,
+          "dataset16_ingredient": 0.607,
+          "ek7": 0.425,
+          "median_sec": 63.8,
+          "max_sec": 118.5,
+          "usd_per_video": 0.0128,
+          "gpu": "RTX PRO 4500 32GB 0.72/h"
+        },
+        "gemma4_26b_a4b": {
+          "finished": 11,
+          "dataset16_ingredient": 0.577
+        },
+        "qwen3_vl_8b": {
+          "finished": 0
+        }
+      }
+    },
+    {
+      "id": "4-14",
+      "parent": "4",
+      "name": "느리지만 정확한 공개 모델 설정의 답으로 27B를 추가 학습해 재료 정확도 올리기",
+      "state": "닫힘",
+      "verdict": "기각: 선생이 없다",
+      "jira": "S15P31E109-714",
+      "session": "node-414-distill (집 PC)",
+      "branch": "exp/S15P31E109-714-27b-distill",
+      "commit": "38acbe479e",
+      "result": {
+        "teacher_dataset16": 0.543,
+        "needed": 0.6,
+        "teacher_ek7": 0.633
+      }
+    },
+    {
+      "id": "4-15",
+      "parent": "4",
+      "name": "지금 앱 방식(Sonnet)의 판독을 정답 삼아 27B를 추가 학습해 재료 정확도 올리기",
+      "state": "닫힘",
+      "verdict": "통과: 학습으로 오름, 지금 방식 수준",
+      "jira": "S15P31E109-716",
+      "session": "node-415-sonnet-distill (집 PC)",
+      "branch": "exp/S15P31E109-716-27b-sonnet-distill",
+      "commit": "97c31cc4b1",
+      "result": {
+        "dataset16": 0.771,
+        "ek7": 0.561,
+        "median_sec": 79.0,
+        "max_sec": 134.2,
+        "over120": 3,
+        "usd_per_video": 0.039
+      }
+    },
+    {
+      "id": "4-16",
+      "parent": "4",
+      "name": "작은 공개 모델 9B를 지금 앱 방식(Sonnet)의 판독으로 추가 학습해 재료 정확도 올리기",
+      "state": "닫힘",
+      "verdict": "기각",
+      "jira": "S15P31E109-723",
+      "session": "node-413-smallvlm (집 PC, 쪽지로 맡김)",
+      "branch": "exp/S15P31E109-723-9b-sonnet-distill",
+      "commit": "b0cfd26ec1",
+      "result": {
+        "finished": 18,
+        "dataset16": 0.527,
+        "ek7": 0.726,
+        "median_sec": 43.6,
+        "max_sec": 396.1
+      }
+    },
+    {
+      "id": "4-17",
+      "parent": "4",
+      "name": "작은 공개 모델 9B를 테스터 100명 규모로 서빙할 때의 흔들림·동시 처리·준비 시간 재기",
+      "state": "닫힘",
+      "verdict": "기준 근소 미달, 측정 끝",
+      "jira": "S15P31E109-724",
+      "session": "node-411-vram (집 PC, 쪽지로 맡김)",
+      "branch": "exp/S15P31E109-724-9b-serving-load",
+      "commit": "8d17336b34",
+      "result": {
+        "dataset16_4runs": [
+          0.607,
+          0.62,
+          0.607,
+          0.645
+        ],
+        "concurrency4_over120": 4,
+        "cold_start_sec": 414
+      }
+    },
+    {
+      "id": "4-18",
+      "parent": "4",
+      "name": "Sonnet 판독으로 학습한 27B를 양자화해 모든 영상을 120초 안에 더 싼 GPU로 돌리기",
+      "state": "닫힘",
+      "verdict": "그대로는 못 바꾼다: 4비트는 속도 통과, 16편 재료 0.612로 0.049 미달, 8비트는 못 잼. master 4efa6d2599",
+      "jira": "S15P31E109-725",
+      "session": "node-415-sonnet-distill (집 PC, 쪽지로 맡김)",
+      "branch": "exp/S15P31E109-725-27b-distill-quant"
+    },
+    {
+      "id": "4-19",
+      "parent": "4",
+      "name": "학습 영상에 1인칭 영상을 더해 27B가 1인칭 영상의 재료도 맞히게 하기",
+      "state": "닫힘",
+      "verdict": "기각: 1인칭 클립 40개를 더해 학습해도 1인칭 7편 재료 0.598(기준 0.661), 16편 0.781은 지킴. master 6bb94f6533",
+      "jira": "S15P31E109-726",
+      "session": "node-414-distill (집 PC, 쪽지로 맡김)",
+      "branch": "exp/S15P31E109-726-27b-distill-firstperson"
+    },
+    {
+      "id": "4-20",
+      "parent": "4",
+      "name": "이전 수집 묶음과 회사 영상까지 더해 27B를 크게 학습하고 처음 보는 채널에서 재기",
+      "state": "닫힘",
+      "verdict": "기각: 141클립 전부 모델은 16편 재료 0.475(기준 0.741). 71클립 절반 모델은 16편 0.777, 처음 보는 채널 0.664. master dfca1d4219",
+      "jira": "S15P31E109-727",
+      "session": "node-420-bigtrain (집 PC)",
+      "branch": "exp/S15P31E109-727-27b-bigtrain"
+    },
+    {
+      "id": "5-2",
+      "parent": "5",
+      "name": "범용성을 높일 학습용 요리 영상을 종류별로 더 모으기",
+      "state": "닫힘",
+      "verdict": "부분 통과: 새 클립 126개·채널 67개·모두 720p 이상. master 37e219c10e",
+      "jira": "S15P31E109-728",
+      "session": "node-52-collect (집 PC, Sonnet medium)",
+      "branch": "data/S15P31E109-728-train-video-variety"
+    },
+    {
+      "id": "4-21",
+      "parent": "4",
+      "name": "사진 크기(448·720·1080)에 따라 지금 앱 방식의 재료 정확도와 비용이 얼마나 달라지는지 재기",
+      "state": "닫힘",
+      "verdict": "가설 기각: 448 묶음 0.711, 720 낱장 0.671, 448 낱장 0.560, 1080은 720과 같음. master 5f59af82dc",
+      "jira": "S15P31E109-730",
+      "session": "4-9-api (집 PC, 쪽지로 맡김)",
+      "branch": "exp/S15P31E109-730-photo-resolution"
+    },
+    {
+      "id": "4-22",
+      "parent": "4",
+      "name": "단계 묶기와 한국어 이름도 지금 앱 방식의 답으로 27B에 가르치고 사람 단계 라벨로 재기",
+      "state": "닫힘",
+      "verdict": "통과: 판독·단계 묶기·한국어 이름을 모두 학습한 27B가 Sonnet 수준(경계 맞음 0.856, 단계 안 같음 0.540, 16편 재료 0.775). master 6d2bc99910",
+      "jira": "S15P31E109-731",
+      "session": "node-410-27b (집 PC, 쪽지로 맡김)",
+      "branch": "exp/S15P31E109-731-27b-grouping"
+    }
+  ],
+  "judges_definition": "TREE.md 고정 심판의 심판 정의, experiments/boundary_detection/20261111_S15P31E109-564_fixed_judges/PREREG.md",
+  "handoff_doc": "START_HERE.md"
+}

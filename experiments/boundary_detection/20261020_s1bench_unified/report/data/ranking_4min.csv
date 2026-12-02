@@ -1,0 +1,50 @@
+﻿method_id,name,features,segmenter,ds_p@3,ds_r@3,ds_f1@3,ds_p@5,ds_r@5,ds_f1@5,sh13_p@5,sh13_r@5,sh13_f1@5,sh12_p@5,sh12_r@5,sh12_f1@5
+egemma_kts_1fps,Gemma · KTS,Gemma embedding,Optimal segmentation,0.4561,0.6444,0.5341,0.4932,0.6969,0.5776,0.8535,0.5683,0.6823,0.845,0.6211,0.7159
+ptt_rbf_tree,Gemma · split tree (RBF),Gemma embedding,Greedy split tree,0.4527,0.6396,0.5302,0.4932,0.6969,0.5776,0.8352,0.5561,0.6676,0.8256,0.6068,0.6995
+ptt_l2_pelt_budget,Gemma · PELT (L2),Gemma embedding,Optimal segmentation,0.4608,0.6444,0.5373,0.4932,0.6897,0.5751,0.855,0.561,0.6775,0.8471,0.6154,0.7129
+ptt_rbf_pelt_budget,Gemma · PELT (RBF),Gemma embedding,Optimal segmentation,0.4589,0.6396,0.5344,0.4932,0.6874,0.5743,0.8545,0.5585,0.6755,0.8465,0.6125,0.7107
+ptt_l2_tree,Gemma · split tree (L2),Gemma embedding,Greedy split tree,0.4443,0.6277,0.5203,0.4848,0.685,0.5678,0.8205,0.5463,0.6559,0.8101,0.5954,0.6864
+egemma_window_change_1fps,Gemma · window change,Gemma embedding,Local change score + peaks,0.4375,0.6181,0.5124,0.4713,0.6659,0.5519,0.8425,0.561,0.6735,0.8333,0.6125,0.7061
+egemma_local_similarity_1fps,Gemma · local similarity,Gemma embedding,Local change score + peaks,0.4443,0.6277,0.5203,0.4696,0.6635,0.55,0.8681,0.578,0.694,0.8605,0.6325,0.7291
+egemma_tree_1fps,Gemma · VideoTree,Gemma embedding,Clustering,0.4223,0.5967,0.4946,0.4544,0.642,0.5321,0.8498,0.5659,0.6794,0.8411,0.6182,0.7126
+ptt_kmeans_tree,Gemma · split tree (K-means),Gemma embedding,Greedy split tree,0.424,0.599,0.4965,0.4527,0.6396,0.5302,0.7656,0.5098,0.612,0.7519,0.5527,0.6371
+ptt_twfinch,Gemma · TW-FINCH,Gemma embedding,Clustering,0.3971,0.5895,0.4745,0.4405,0.6539,0.5264,0.7509,0.522,0.6158,0.7425,0.567,0.643
+clip_rbf_pelt_budget,CLIP · PELT (RBF),CLIP embedding,Optimal segmentation,0.3823,0.5346,0.4458,0.4505,0.6301,0.5254,0.8229,0.5439,0.6549,0.8164,0.5954,0.6886
+clip_kts_1fps,CLIP · KTS,CLIP embedding,Optimal segmentation,0.3784,0.5346,0.4431,0.4459,0.6301,0.5223,0.8205,0.5463,0.6559,0.8101,0.5954,0.6864
+clip_pelt_budget,CLIP · PELT (L2),CLIP embedding,Optimal segmentation,0.3793,0.5322,0.4429,0.4473,0.6277,0.5223,0.8155,0.539,0.649,0.8047,0.5869,0.6787
+e109_lab_tw5,Lab colour · 5 s window change,Colour/texture statistics,Local change score + peaks,0.3733,0.5274,0.4372,0.4392,0.6205,0.5143,0.7582,0.5049,0.6061,0.7442,0.547,0.6305
+e109_pmsc_color_w5,"PMSC · colour only, 5 s",Colour/texture statistics,Local change score + peaks,0.375,0.5298,0.4392,0.4375,0.6181,0.5124,0.7729,0.5146,0.6179,0.7597,0.5584,0.6437
+e109_hsv_tw5,HSV histogram · 5 s window change,Colour/texture statistics,Local change score + peaks,0.3699,0.5227,0.4332,0.4358,0.6158,0.5104,0.8205,0.5463,0.6559,0.814,0.5983,0.6897
+frame_difference_4fps_160,"Frame diff · 4 fps, 160 px",Pixel motion,Signal peaks,0.3699,0.5227,0.4332,0.4274,0.6038,0.5005,0.7509,0.5,0.6003,0.7364,0.5413,0.624
+frame_difference_4fps_refined,Frame diff · 4 fps + refine,Pixel motion,Signal peaks,0.3649,0.5155,0.4273,0.4274,0.6038,0.5005,0.7399,0.4927,0.5915,0.7248,0.5328,0.6141
+frame_difference_4fps,Frame diff · 4 fps,Pixel motion,Signal peaks,0.3666,0.5179,0.4293,0.424,0.599,0.4965,0.7436,0.4951,0.5944,0.7287,0.5356,0.6174
+e109_pmsc_full_w3,PMSC · 3 s,Colour/texture statistics,Local change score + peaks,0.3615,0.5107,0.4233,0.4223,0.5967,0.4946,0.8315,0.5537,0.6647,0.8217,0.604,0.6962
+clip_local_similarity_1fps,CLIP · local similarity,CLIP embedding,Local change score + peaks,0.3615,0.5107,0.4233,0.4206,0.5943,0.4926,0.8168,0.5439,0.653,0.8062,0.5926,0.6831
+e109_pmsc_full_no_persistence,"PMSC · 5 s, no smoothing",Colour/texture statistics,Local change score + peaks,0.3615,0.5107,0.4233,0.4189,0.5919,0.4906,0.8462,0.5634,0.6764,0.8372,0.6154,0.7094
+e109_hsv_full,HSV histogram · adjacent change,Colour/texture statistics,Signal peaks,0.3514,0.4964,0.4115,0.4172,0.5895,0.4886,0.7729,0.5146,0.6179,0.7597,0.5584,0.6437
+e109_pmsc_full_w5,PMSC · 5 s,Colour/texture statistics,Local change score + peaks,0.3581,0.506,0.4194,0.4172,0.5895,0.4886,0.8425,0.561,0.6735,0.8333,0.6125,0.7061
+frame_difference_6fps_160,"Frame diff · 6 fps, 160 px",Pixel motion,Signal peaks,0.3564,0.5036,0.4174,0.4155,0.5871,0.4866,0.7399,0.4927,0.5915,0.7248,0.5328,0.6141
+e109_feature_color,Centre colour · 5 s window change,Colour/texture statistics,Local change score + peaks,0.3311,0.4678,0.3877,0.4088,0.5776,0.4787,0.7106,0.4732,0.5681,0.6977,0.5128,0.5911
+e109_lab_center_tw5,Lab colour · 5 s window change (centre),Colour/texture statistics,Local change score + peaks,0.3311,0.4678,0.3877,0.4088,0.5776,0.4787,0.7106,0.4732,0.5681,0.6977,0.5128,0.5911
+ptt_visual_peaks,Gemma · change peaks,Gemma embedding,Local change score + peaks,0.3649,0.5155,0.4273,0.4088,0.5776,0.4787,0.7399,0.4927,0.5915,0.7248,0.5328,0.6141
+frame_difference_1fps,Frame diff · 1 fps,Pixel motion,Signal peaks,0.3429,0.4845,0.4016,0.4037,0.5704,0.4728,0.7509,0.5,0.6003,0.7403,0.5442,0.6273
+multiscale_hybrid_4fps,Frame diff + colour shift · hybrid,Pixel motion,Signal peaks,0.3395,0.4797,0.3976,0.4037,0.5704,0.4728,0.7363,0.4902,0.5886,0.7209,0.5299,0.6108
+e109_pelt_lab_fixed_grid,Lab colour · PELT (penalty grid),Colour/texture statistics,Penalized segmentation,0.3828,0.3819,0.3823,0.4617,0.4606,0.4612,0.8438,0.3293,0.4737,0.8355,0.3618,0.505
+e109_feature_fusion,Centre features · rank fusion,Colour/texture statistics,Local change score + peaks,0.3142,0.4439,0.368,0.3936,0.5561,0.4609,0.7875,0.5244,0.6296,0.7791,0.5726,0.6601
+e109_feature_motion,Centre motion · 5 s window change,Pixel motion,Local change score + peaks,0.326,0.4606,0.3818,0.3919,0.5537,0.459,0.7839,0.522,0.6266,0.7752,0.5698,0.6568
+e109_foote_style_lab,Lab colour · Foote-style 5 s contrast,Colour/texture statistics,Local change score + peaks,0.3412,0.4821,0.3996,0.3902,0.5513,0.457,0.7106,0.4732,0.5681,0.6938,0.51,0.5878
+e109_hsv_center_proxy,HSV histogram · adjacent change (centre),Colour/texture statistics,Signal peaks,0.3024,0.4272,0.3541,0.3902,0.5513,0.457,0.7143,0.4756,0.571,0.6977,0.5128,0.5911
+flowgebd_fn,FlowGEBD · flow magnitude,Pixel motion,Signal peaks,0.3091,0.4368,0.362,0.3868,0.5465,0.453,0.7473,0.4976,0.5974,0.7364,0.5413,0.624
+e109_feature_texture,Centre texture (LBP) · 5 s window change,Colour/texture statistics,Local change score + peaks,0.3091,0.4368,0.362,0.3784,0.5346,0.4431,0.7582,0.5049,0.6061,0.7442,0.547,0.6305
+e109_pmsc_full_w8,PMSC · 8 s,Colour/texture statistics,Local change score + peaks,0.3311,0.4678,0.3877,0.3784,0.5346,0.4431,0.7802,0.5195,0.6237,0.7674,0.5641,0.6502
+e109_abd_style_lab,Lab colour · ABD-style adjacent change,Colour/texture statistics,Signal peaks,0.3277,0.463,0.3838,0.375,0.5298,0.4392,0.6813,0.4537,0.5447,0.6628,0.4872,0.5616
+ptt_flat_kmeans_ranked,Gemma · K-means switches,Gemma embedding,Clustering,0.3361,0.4749,0.3937,0.3733,0.5274,0.4372,0.6923,0.461,0.5534,0.6744,0.4957,0.5714
+optical_flow_4fps,Optical flow · 4 fps,Pixel motion,Signal peaks,0.2973,0.42,0.3482,0.3615,0.5107,0.4233,0.6777,0.4512,0.5417,0.6628,0.4872,0.5616
+e109_entry_x_persistence,Centre motion burst × state change,Pixel motion,Signal peaks,0.2804,0.3962,0.3284,0.3514,0.4964,0.4115,0.7216,0.4805,0.5769,0.7093,0.5214,0.601
+e109_feature_shape,Centre edges · 5 s window change,Colour/texture statistics,Local change score + peaks,0.2686,0.3795,0.3145,0.3497,0.494,0.4095,0.6923,0.461,0.5534,0.686,0.5043,0.5813
+uniform,Uniform spacing,Baseline/control,Evenly spaced,0.223,0.315,0.2611,0.3463,0.4893,0.4055,0.5788,0.3854,0.4627,0.562,0.4131,0.4762
+flowgebd_ensemble,FlowGEBD · combined,Pixel motion,Signal peaks,0.2635,0.3723,0.3086,0.3412,0.4821,0.3996,0.7033,0.4683,0.5622,0.6899,0.5071,0.5846
+e109_gray_adjacent,Gray · adjacent change (2 fps),Pixel motion,Signal peaks,0.2635,0.3723,0.3086,0.3378,0.4773,0.3956,0.6703,0.4463,0.5359,0.655,0.4815,0.555
+egemma_grouping_1fps,Gemma · K-means grouping,Gemma embedding,Clustering,0.3789,0.3508,0.3643,0.4098,0.3795,0.3941,0.8667,0.222,0.3534,0.8462,0.2194,0.3484
+e109_entry_proxy,Centre motion · burst,Pixel motion,Signal peaks,0.228,0.3222,0.2671,0.3024,0.4272,0.3541,0.6044,0.4024,0.4832,0.5853,0.4302,0.4959
+flowgebd_pt,FlowGEBD · point-track loss,Pixel motion,Signal peaks,0.2196,0.3103,0.2572,0.2973,0.42,0.3482,0.652,0.4341,0.5212,0.6357,0.4672,0.5386

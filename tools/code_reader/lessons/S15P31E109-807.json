@@ -1,0 +1,235 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-807",
+  "title": "긴 영상의 27B 판독 구간을 동시에 보내는 경로",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-807",
+  "snapshot": {
+    "head": "70087b08860fecbade2414577719267da936a580",
+    "dirty": false,
+    "digest": "33621fd73cec9ce7b3258d551a1b6f15ee1c8fb1ee3a8fa3078545f3d086a5c2",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "entry": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AnalysisOriginalProcessor.java",
+      "sha256": "0ffdf3c2c30c210897699c3066ac8cc88be06acfa7d7553ff42c77c57752bc86",
+      "start_line": 190,
+      "end_line": 214
+    },
+    "pieces": {
+      "path": "services/app-service/src/main/java/com/robotable/app/StepReader.java",
+      "sha256": "7f80b32675ce6b04fce37bb7ffc0f28dedec5d28f4e3ac11760829325a776a54",
+      "start_line": 336,
+      "end_line": 360
+    },
+    "parallel": {
+      "path": "services/app-service/src/main/java/com/robotable/app/StepReader.java",
+      "sha256": "7f80b32675ce6b04fce37bb7ffc0f28dedec5d28f4e3ac11760829325a776a54",
+      "start_line": 352,
+      "end_line": 376
+    },
+    "merge": {
+      "path": "services/app-service/src/main/java/com/robotable/app/StepReader.java",
+      "sha256": "7f80b32675ce6b04fce37bb7ffc0f28dedec5d28f4e3ac11760829325a776a54",
+      "start_line": 371,
+      "end_line": 395
+    },
+    "prompt": {
+      "path": "services/app-service/src/main/java/com/robotable/app/StepReader.java",
+      "sha256": "7f80b32675ce6b04fce37bb7ffc0f28dedec5d28f4e3ac11760829325a776a54",
+      "start_line": 444,
+      "end_line": 468
+    },
+    "setting": {
+      "path": "services/app-service/src/main/java/com/robotable/app/StepReader.java",
+      "sha256": "7f80b32675ce6b04fce37bb7ffc0f28dedec5d28f4e3ac11760829325a776a54",
+      "start_line": 455,
+      "end_line": 479
+    },
+    "tests": {
+      "path": "services/app-service/src/test/java/com/robotable/app/StepReaderParallelTest.java",
+      "sha256": "7746a2b60160eda072d35f9675235be3705bc2b79029ffd355e1ca2090f6c777",
+      "start_line": 34,
+      "end_line": 58
+    }
+  },
+  "steps": [
+    {
+      "id": "entry",
+      "title": "1. 원본 판독의 입구",
+      "source_ids": [
+        "entry"
+      ],
+      "explanation": "서버가 원본에서 1초마다 뽑은 사진 전부를 StepReader에 넘긴다. 21분 떡국 영상이면 1,247장이다.",
+      "input": "원본 사진 목록",
+      "output": "StepReader.readSteps 호출",
+      "reason": "이 경로의 시간 대부분이 아래 구간 판독에서 쓰인다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "StepReader.readSteps 호출",
+      "next": [
+        "pieces"
+      ]
+    },
+    {
+      "id": "pieces",
+      "title": "2. 192장씩 구간 나누기",
+      "source_ids": [
+        "pieces"
+      ],
+      "explanation": "사진 12장을 한 장의 묶음 사진으로, 묶음 사진 16장을 한 요청으로 만든다. 1,247장이면 구간 7개다. 기록 행을 쓰기 전에 모든 묶음 사진을 먼저 만든다(558).",
+      "input": "사진, 초",
+      "output": "구간별 묶음 사진",
+      "reason": "Pod가 한 요청에 묶음 사진 16장까지 받는다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "구간별 묶음 사진",
+      "next": [
+        "parallel"
+      ]
+    },
+    {
+      "id": "parallel",
+      "title": "3. 구간을 동시에 보내기 (이번 변경)",
+      "source_ids": [
+        "parallel"
+      ],
+      "explanation": "READ_OPENAI_PARALLEL이 1보다 크면 구간을 그 수만큼 동시에 Pod에 보낸다. 동시 구간에는 앞 구간 판독을 붙이지 않는다. 1이면 예전처럼 하나씩, 앞 구간 판독 48줄을 붙여 보낸다.",
+      "input": "구간별 묶음 사진과 지시문",
+      "output": "구간별 답(JSON)",
+      "reason": "구간 7개를 하나씩 기다리던 시간(약 6분 x 7)을 vLLM의 동시 처리로 줄인다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "구간별 답(JSON)",
+      "next": [
+        "merge"
+      ]
+    },
+    {
+      "id": "merge",
+      "title": "4. 시간 순서대로 합치기",
+      "source_ids": [
+        "merge"
+      ],
+      "explanation": "답을 구간 순서대로 읽어 초별 줄을 합친다. 한 구간이라도 물은 초가 빠지면 지금처럼 unread로 끝낸다.",
+      "input": "구간별 답",
+      "output": "1초 단위 판독 줄",
+      "reason": "회사 라벨링에 필요한 1초 단위 출력 형식은 그대로다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "1초 단위 판독 줄",
+      "next": [
+        "prompt"
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "5. 같은 지시문 만들기",
+      "source_ids": [
+        "prompt"
+      ],
+      "explanation": "예전 반복문 안에 있던 지시문 조립을 함수로 꺼냈다. 순차일 때 보내는 문장은 바이트 단위로 예전과 같다.",
+      "input": "구간 초, 묶음 사진 수, 앞 구간 판독",
+      "output": "지시문",
+      "reason": "동시·순차 두 경로가 같은 문장을 쓰게 한다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "지시문",
+      "next": [
+        "setting"
+      ]
+    },
+    {
+      "id": "setting",
+      "title": "6. 동시 수 설정",
+      "source_ids": [
+        "setting"
+      ],
+      "explanation": "기본 1(변화 없음), 1~16만 받는다. 운영 Pod에서 시간과 메모리를 잰 뒤 서버 환경 변수로 올린다.",
+      "input": "READ_OPENAI_PARALLEL",
+      "output": "동시 수",
+      "reason": "측정 전에는 운영 동작을 바꾸지 않는다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "동시 수",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "7. 시험",
+      "source_ids": [
+        "tests"
+      ],
+      "explanation": "400장(구간 3개)을 가짜 Pod로 순차·동시로 읽어 같은 초별 결과, 실제 동시 실행, 빠진 초면 unread, 설정 범위를 확인한다.",
+      "input": "가짜 Pod 답",
+      "output": "기대 결과",
+      "reason": "실제 Pod 시간과 판독 일치율은 운영 측정으로 따로 잰다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "기대 결과",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "entry",
+      "to": "pieces",
+      "kind": "data_flow",
+      "source_ids": [
+        "entry"
+      ],
+      "explanation": "원본 판독의 입구의 결과가 192장씩 구간 나누기로 이어진다."
+    },
+    {
+      "from": "pieces",
+      "to": "parallel",
+      "kind": "data_flow",
+      "source_ids": [
+        "pieces"
+      ],
+      "explanation": "192장씩 구간 나누기의 결과가 구간을 동시에 보내기 (이번 변경)로 이어진다."
+    },
+    {
+      "from": "parallel",
+      "to": "merge",
+      "kind": "data_flow",
+      "source_ids": [
+        "parallel"
+      ],
+      "explanation": "구간을 동시에 보내기 (이번 변경)의 결과가 시간 순서대로 합치기로 이어진다."
+    },
+    {
+      "from": "merge",
+      "to": "prompt",
+      "kind": "data_flow",
+      "source_ids": [
+        "merge"
+      ],
+      "explanation": "시간 순서대로 합치기의 결과가 같은 지시문 만들기로 이어진다."
+    },
+    {
+      "from": "prompt",
+      "to": "setting",
+      "kind": "data_flow",
+      "source_ids": [
+        "prompt"
+      ],
+      "explanation": "같은 지시문 만들기의 결과가 동시 수 설정로 이어진다."
+    },
+    {
+      "from": "setting",
+      "to": "tests",
+      "kind": "data_flow",
+      "source_ids": [
+        "setting"
+      ],
+      "explanation": "동시 수 설정의 결과가 시험로 이어진다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-807",
+    "walkthrough_id": "S15P31E109-807",
+    "snapshot_digest": "33621fd73cec9ce7b3258d551a1b6f15ee1c8fb1ee3a8fa3078545f3d086a5c2"
+  },
+  "limitations": [
+    "가짜 Pod 시험과 app-service 전체 시험(370개 실패 0)만 했다. 운영 Pod에서 실제 시간, GPU 메모리(KV 캐시) 여유, 앞 구간 판독을 빼서 생기는 판독 차이는 아직 재지 않았다.",
+    "기본값 1이라 배포해도 운영 동작은 바뀌지 않는다. 동시 수는 측정 뒤 정한다."
+  ]
+}

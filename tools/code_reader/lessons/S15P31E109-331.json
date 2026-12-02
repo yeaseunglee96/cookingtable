@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-331",
+  "title": "랭킹 나 두 번 보임 수정",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-331",
+  "snapshot": {
+    "head": "76f20a7590a68e6498acc4e544596112f7cfd560",
+    "dirty": true,
+    "digest": "fc651c05b1d3ddd85cc324954fa5c8a4f7d66cddd553f49dbe27a499c4661973",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "me": {
+      "path": "apps/cooking_app/src/app/ranking.tsx",
+      "sha256": "b9638b23d498cda1a0b3820e96b786946760a4ae4608266a2b6821ddabdbab5e",
+      "start_line": 38,
+      "end_line": 38
+    }
+  },
+  "steps": [
+    {
+      "id": "me",
+      "title": "나를 서버 닉네임으로 찾기",
+      "source_ids": [
+        "me"
+      ],
+      "explanation": "랭킹 응답의 me 행에 담긴 서버 닉네임으로 목록에서 나를 찾습니다. 예전에는 이 기기에 저장된 닉네임과 비교해, 휴대폰이 임시 닉네임(요리사5485)을 갖고 있으면 서버의 '예승'과 '요리사5485'가 따로 보였습니다.",
+      "input": "랭킹 응답",
+      "output": "내 행 표시",
+      "reason": "10-29 21:11 갤럭시 실기기에서 발견(1위 예승, 2위 요리사5485가 같은 사람)",
+      "question": "이 기기 닉네임은요?",
+      "answer": "연결할 때(appsvc.connect) /me의 닉네임으로 덮어써 앞으로는 같아집니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-331",
+    "walkthrough_id": "S15P31E109-331",
+    "snapshot_digest": "fc651c05b1d3ddd85cc324954fa5c8a4f7d66cddd553f49dbe27a499c4661973"
+  },
+  "limitations": [
+    "이미 연결된 기기는 다음 연결 전까지 설정 화면에 옛 임시 닉네임이 보일 수 있음(랭킹은 바로 맞음)",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

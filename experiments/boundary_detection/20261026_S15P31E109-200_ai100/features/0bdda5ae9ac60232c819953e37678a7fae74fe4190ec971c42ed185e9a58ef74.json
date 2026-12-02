@@ -1,0 +1,73 @@
+{
+  "id": "0bdda5ae9ac60232c819953e37678a7fae74fe4190ec971c42ed185e9a58ef74",
+  "duration_s": 1104.0,
+  "samples": 1104,
+  "media_sha256": "0bdda5ae9ac60232c819953e37678a7fae74fe4190ec971c42ed185e9a58ef74",
+  "decode_s": 21.86387139999988,
+  "embedding_s": 0.5767995000005612,
+  "total_s": 22.966121899999962,
+  "peak_torch_allocated_bytes": 211174912,
+  "fingerprint": "fe488bebc94d163a039991aee46979c5394516ff6cfdb12f353c43511af03da5",
+  "fingerprint_inputs": {
+    "media_sha256": "0bdda5ae9ac60232c819953e37678a7fae74fe4190ec971c42ed185e9a58ef74",
+    "extractor": {
+      "schema": "modular-ai50-extractor-v1",
+      "code_sha256": "43e2ce8b23ef8393dcaa99132e319e30ddd4e6a2856ce32a6ddae2e8e2faa54e",
+      "weights_sha256": "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f",
+      "encoder": "mobilenet_v3_small.features + adaptive average pool, 576D",
+      "sampling": "First decoded frame in each integer-second bucket; no frame synthesis or padding",
+      "timestamps": "Actual FFmpeg decoded PTS relative to first frame; showinfo precision",
+      "ffmpeg_filter": "setpts=PTS-STARTPTS,select='isnan(prev_selected_t)+gte(t,floor(prev_selected_t)+1)',scale=224:224:force_original_aspect_ratio=decrease,pad=224:224:(ow-iw)/2:(oh-ih)/2,showinfo",
+      "ffmpeg_sha256": "2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3",
+      "torch_version": "2.7.1+cu128",
+      "cv2_version": "4.11.0",
+      "embedding": "RGB aspect-preserving black letterbox 224x224, float32 /255, ImageNet mean/std; no embedding L2 normalization",
+      "difference": "Resize letterboxed RGB to 96x96 INTER_AREA; 3x3 tiles, each 32x32; per tile RGB absolute mean and grayscale absolute mean/std; row-major 45D",
+      "comparisons": "Current versus immediately previous sampled frame in same clip; first zero and invalid",
+      "support": "[previous_sample_time,current_sample_time]; first [current,current]. Endpoint union hull for two discrete observations, not dense observations.",
+      "embedding_dim": 576,
+      "difference_dim": 45,
+      "precision": "float32",
+      "prepare_code_sha256": "6b1c420698b1a7c1434be33cb0f94257709f25c92bf340c7ae290cb7b61c9d94"
+    },
+    "sampling_hz": 1,
+    "resolution": [
+      224,
+      224
+    ],
+    "recorded_crop_xywh": [
+      0,
+      0,
+      1280,
+      720
+    ],
+    "crop_application": "already applied in verified clip; no second crop"
+  },
+  "raw_sample_rgb_sha256": "efea0741ec4e82116905caf38647fb227298577f30b75355d4489b82d6f51698",
+  "timestamps_sha256": "f690d9a07e5a98391166aaf595b8132e83f3bd5820d71a1bf75e59095ed030a3",
+  "first_timestamp_s": 0.0,
+  "last_timestamp_s": 1103.0,
+  "decode_command": [
+    "C:\\Users\\SSAFY\\miniforge3\\envs\\generative_ai\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe",
+    "-hide_banner",
+    "-nostdin",
+    "-threads",
+    "2",
+    "-i",
+    "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\.git\\lfs\\objects\\0b\\dd\\0bdda5ae9ac60232c819953e37678a7fae74fe4190ec971c42ed185e9a58ef74",
+    "-an",
+    "-vf",
+    "setpts=PTS-STARTPTS,select='isnan(prev_selected_t)+gte(t,floor(prev_selected_t)+1)',scale=224:224:force_original_aspect_ratio=decrease,pad=224:224:(ow-iw)/2:(oh-ih)/2,showinfo",
+    "-vsync",
+    "0",
+    "-f",
+    "rawvideo",
+    "-pix_fmt",
+    "rgb24",
+    "pipe:1"
+  ],
+  "canonical_code_sha256": "43e2ce8b23ef8393dcaa99132e319e30ddd4e6a2856ce32a6ddae2e8e2faa54e",
+  "wrapper_sha256": "1b833eb9359d7cfec36adbd7e15aed8efa19a5796ae7070be882556b84d89997",
+  "npz_sha256": "129ee2f8cb771d740b034ce71b5ef874d4e0998ea2f27bcae5be1c41af95ff09",
+  "feature_path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/features/0bdda5ae9ac60232c819953e37678a7fae74fe4190ec971c42ed185e9a58ef74.npz"
+}

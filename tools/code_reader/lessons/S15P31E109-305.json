@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-305",
+  "title": "app-service는 서버에서 어떻게 안전하게 실행되는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-305",
+  "snapshot": {
+    "head": "cfe5bb918d4112f10f97da9934f201013133cb14",
+    "dirty": false,
+    "digest": "b75656fc3fa4973a9e1bb93a4164aa21f3cd35ce212e09055a89541b059ca08a",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "db": {
+      "path": "services/app-service/deploy/postgres-setup.sql",
+      "sha256": "0e7ed0b2c58d467fda6fe407181b0e9d90aaed1c830a54d798ef87ae6c672925",
+      "start_line": 12,
+      "end_line": 16
+    },
+    "env": {
+      "path": "services/app-service/deploy/app-service.env.example",
+      "sha256": "8b980041af53c746d8989128088974fc0caec34ef056b4f865f15433c0ff7b3e",
+      "start_line": 20,
+      "end_line": 26
+    },
+    "unit": {
+      "path": "services/app-service/deploy/robotable-app.service",
+      "sha256": "6f60b297d28b55ceb3a1325f07913a1ab46e50ab64ed21475901265cf61f4e60",
+      "start_line": 20,
+      "end_line": 20
+    }
+  },
+  "steps": [
+    {
+      "id": "db",
+      "title": "전용 계정과 데이터베이스",
+      "source_ids": [
+        "db"
+      ],
+      "explanation": "request-service와 나눈 전용 계정 robotable_app과 DB robotable_app_prod를 만들고, 이 DB에서만 CREATE를 줍니다. 스키마 app_service와 Flyway 기록은 서비스가 첫 시작 때 만듭니다.",
+      "input": "postgres 슈퍼유저",
+      "output": "계정·DB",
+      "reason": "한쪽 사고가 다른 서비스 데이터에 닿지 않게",
+      "question": "public 스키마는요?",
+      "answer": "아무것도 만들지 않아 쓰기 권한을 주지 않습니다(리허설 public 표 0개).",
+      "next": [
+        "env"
+      ]
+    },
+    {
+      "id": "env",
+      "title": "운영 환경 값",
+      "source_ids": [
+        "env"
+      ],
+      "explanation": "운영은 prod-jwt, JWKS는 서버 안 로그인 서비스 주소, 시험 키는 false. 빈 줄은 기본값이 아니라 빈 값이라 grep으로 확인합니다.",
+      "input": "환경 파일",
+      "output": "Caller 설정",
+      "reason": "X-Owner-Id를 믿는 dev-header가 인터넷에 열리지 않게",
+      "question": "토큰 aud는요?",
+      "answer": "코드 고정 robotable-app, 로그인 서비스가 [robotable-request, robotable-app]으로 발급.",
+      "next": [
+        "unit"
+      ]
+    },
+    {
+      "id": "unit",
+      "title": "systemd 유닛",
+      "source_ids": [
+        "unit"
+      ],
+      "explanation": "전용 사용자로 jar를 힙 512MiB로 실행하고, 실패하면 5초 뒤 재시작(5분에 5번까지)합니다.",
+      "input": "env 파일",
+      "output": "프로세스",
+      "reason": "request-service와 같은 운영 방식",
+      "question": "파일을 쓰나요?",
+      "answer": "아니요. 작업 폴더만 쓰기 가능하고 나머지는 읽기 전용입니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-305",
+    "walkthrough_id": "S15P31E109-305",
+    "snapshot_digest": "b75656fc3fa4973a9e1bb93a4164aa21f3cd35ce212e09055a89541b059ca08a"
+  },
+  "limitations": [
+    "검증(이 PC 리허설): jar sha256 2aa9c951…, postgres:16-alpine 16.15에 setup SQL 성공, prod-jwt로 3.5초 시작·app_service v1 적용, 127.0.0.1만 열림, /me 토큰 없음·X-Owner-Id만·잘못된 Bearer 모두 401. 미확인: 실제 로그인 토큰 200, systemd, Nginx.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

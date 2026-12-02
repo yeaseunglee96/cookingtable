@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- S15P31E109-796 (시안 A): the big expected finish time, the bar in four parts (one per stage), and the stage line.
+     split_notice_small is the folded notification (about 48dp tall on Android 12+), split_notice_big the opened one. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:orientation="vertical">
+  <!-- 시안 A: the expected finish time big on the left, the minutes left on the right in the brand colour, on one line -->
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical">
+    <TextView
+      android:id="@+id/split_title"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_weight="1"
+      android:textAppearance="@android:style/TextAppearance.Material.Notification.Title"
+      android:textSize="17sp"
+      android:textStyle="bold"
+      android:singleLine="true"
+      android:ellipsize="end" />
+    <TextView
+      android:id="@+id/split_eta"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginStart="8dp"
+      android:textColor="@color/split_notice_bar"
+      android:textSize="14sp"
+      android:textStyle="bold"
+      android:singleLine="true" />
+  </LinearLayout>
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="6dp"
+    android:orientation="horizontal">
+    <ProgressBar
+      android:id="@+id/split_seg0"
+      style="?android:attr/progressBarStyleHorizontal"
+      android:layout_width="0dp"
+      android:layout_height="6dp"
+      android:minHeight="6dp"
+      android:maxHeight="6dp"
+      android:indeterminateOnly="false"
+      android:layout_weight="1"
+      android:layout_marginEnd="4dp"
+      android:max="100"
+      android:progressTint="@color/split_notice_bar"
+      android:progressBackgroundTint="@color/split_notice_track"
+      android:indeterminateTint="@color/split_notice_bar" />
+    <ProgressBar
+      android:id="@+id/split_seg1"
+      style="?android:attr/progressBarStyleHorizontal"
+      android:layout_width="0dp"
+      android:layout_height="6dp"
+      android:minHeight="6dp"
+      android:maxHeight="6dp"
+      android:indeterminateOnly="false"
+      android:layout_weight="1"
+      android:layout_marginEnd="4dp"
+      android:max="100"
+      android:progressTint="@color/split_notice_bar"
+      android:progressBackgroundTint="@color/split_notice_track"
+      android:indeterminateTint="@color/split_notice_bar" />
+    <ProgressBar
+      android:id="@+id/split_seg2"
+      style="?android:attr/progressBarStyleHorizontal"
+      android:layout_width="0dp"
+      android:layout_height="6dp"
+      android:minHeight="6dp"
+      android:maxHeight="6dp"
+      android:indeterminateOnly="false"
+      android:layout_weight="1"
+      android:layout_marginEnd="4dp"
+      android:max="100"
+      android:progressTint="@color/split_notice_bar"
+      android:progressBackgroundTint="@color/split_notice_track"
+      android:indeterminateTint="@color/split_notice_bar" />
+    <ProgressBar
+      android:id="@+id/split_seg3"
+      style="?android:attr/progressBarStyleHorizontal"
+      android:layout_width="0dp"
+      android:layout_height="6dp"
+      android:minHeight="6dp"
+      android:maxHeight="6dp"
+      android:indeterminateOnly="false"
+      android:layout_weight="1"
+      android:max="100"
+      android:progressTint="@color/split_notice_bar"
+      android:progressBackgroundTint="@color/split_notice_track"
+      android:indeterminateTint="@color/split_notice_bar" />
+  </LinearLayout>
+  <TextView
+    android:id="@+id/split_body"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="6dp"
+    android:textAppearance="@android:style/TextAppearance.Material.Notification"
+    android:singleLine="true"
+    android:ellipsize="end" />
+</LinearLayout>

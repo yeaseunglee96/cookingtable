@@ -1,0 +1,92 @@
+{
+  "date": "2026-11-09",
+  "scope": "Desktop HTML presentation; all 12 scenes",
+  "review": "Root source and visual review plus independent design and live-stage review",
+  "scene_findings": [
+    {
+      "scene": 0,
+      "resolved": "App purpose, user input and AI output explained on cover"
+    },
+    {
+      "scene": 10,
+      "resolved": "Raw video fills stage; cover establishes why it is shown"
+    },
+    {
+      "scene": 1,
+      "resolved": "User camera setup and cooking capture replace designer instructions"
+    },
+    {
+      "scene": 2,
+      "resolved": "File selection replaces fake upload-completed progress"
+    },
+    {
+      "scene": 3,
+      "resolved": "AI role and ordered cooking actions; all frames within same clip"
+    },
+    {
+      "scene": 4,
+      "resolved": "Actual visible actions, corresponding timestamps, pause on selection, next action below related list"
+    },
+    {
+      "scene": 5,
+      "resolved": "Explicit sharing-screen example; confirmation stays on scene without a fake post"
+    },
+    {
+      "scene": 6,
+      "resolved": "Participation/reward screen concept; no invented payment or posting-to-reward implication"
+    },
+    {
+      "scene": 11,
+      "resolved": "Video viewing alternatives, completed file processing in real app, selected tab capture shown as ordered steps"
+    },
+    {
+      "scene": 7,
+      "resolved": "Compare actual camera regions and wider proposed action button; remove unrelated reward numbers from crop"
+    },
+    {
+      "scene": 8,
+      "resolved": "Character roles tied to concrete user situations; independent continue button"
+    },
+    {
+      "scene": 9,
+      "resolved": "Summarize capture, video selection, AI steps and personal record"
+    }
+  ],
+  "interaction_fixes": [
+    "Native video controls retain arrow keys",
+    "Modal and modifier guards on stage shortcuts",
+    "Manual stage entry returns to original scene",
+    "Regular navigation clears stale return target",
+    "Confirmation no longer auto-advances to reward",
+    "Initial deep links render the requested scene without briefly overlapping the cover"
+  ],
+  "observed_browser": "Chrome through CUA, 1920x1080 presentation viewport; default viewport restored",
+  "observed": [
+    "All 12 scene entry points rendered, media readyState 4",
+    "Step 2 selected at clip time 3 and paused",
+    "Sharing confirmation stayed in scene 5; no points DOM",
+    "V ignored while scene menu was open",
+    "Existing clip played on live stage; VIDEO focus + Right kept scene 11",
+    "Manual live exit returned to scene 5; file/receiver src cleared",
+    "Cover continued to video-only then capture scene",
+    "Live then End then three previous steps did not retain old return target",
+    "Updated scenes 3/4/7/8/11 have no off-viewport headings, actions or labels"
+  ],
+  "remaining_rehearsal": [
+    "Remote kitchen VDO.Ninja connection",
+    "Native user-file selection in actual app and real pipeline processing",
+    "Actual app/window screen capture"
+  ],
+  "new_model_calls": 0,
+  "external_posts": 0,
+  "reward_issuance": 0,
+  "screenshots": [
+    "preview-cover.jpg",
+    "preview-steps.jpg",
+    "preview-live-setup.jpg",
+    "preview-design.jpg",
+    "preview-scenes-1.jpg",
+    "preview-scenes-2.jpg",
+    "preview-processing.jpg"
+  ]
+}

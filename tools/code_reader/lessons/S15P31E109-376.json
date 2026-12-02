@@ -1,0 +1,330 @@
+{
+ "schema_version": "1.0",
+ "id": "S15P31E109-376",
+ "title": "Luna 판독 줄이기 흉내와 굵기 조각 실험 따라 읽기",
+ "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-376",
+ "snapshot": {
+  "head": "09fa64fde9a2e7f196b5864816413d05eb523f3a",
+  "dirty": false,
+  "digest": "6eaf1e229e06c32671a4d4419873fdda7fce896f9b0fdd52a9efb514d0359207",
+  "mode": "worktree-file-hashes"
+ },
+ "sources": {
+  "split": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-376_luna_call_reduction/sim.py",
+   "sha256": "0025c010cc98c44735a4c4efa8ed5efd785910eca8235ee2cccc154a6df55ac8",
+   "start_line": 44,
+   "end_line": 52
+  },
+  "uniform": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-376_luna_call_reduction/sim.py",
+   "sha256": "0025c010cc98c44735a4c4efa8ed5efd785910eca8235ee2cccc154a6df55ac8",
+   "start_line": 69,
+   "end_line": 70
+  },
+  "its": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-376_luna_call_reduction/sim.py",
+   "sha256": "0025c010cc98c44735a4c4efa8ed5efd785910eca8235ee2cccc154a6df55ac8",
+   "start_line": 115,
+   "end_line": 123
+  },
+  "fill": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-376_luna_call_reduction/sim.py",
+   "sha256": "0025c010cc98c44735a4c4efa8ed5efd785910eca8235ee2cccc154a6df55ac8",
+   "start_line": 126,
+   "end_line": 142
+  },
+  "refine": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-376_luna_call_reduction/sim.py",
+   "sha256": "0025c010cc98c44735a4c4efa8ed5efd785910eca8235ee2cccc154a6df55ac8",
+   "start_line": 88,
+   "end_line": 112
+  },
+  "run": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-376_luna_call_reduction/sim.py",
+   "sha256": "0025c010cc98c44735a4c4efa8ed5efd785910eca8235ee2cccc154a6df55ac8",
+   "start_line": 172,
+   "end_line": 215
+  },
+  "boot": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-376_luna_call_reduction/boot.py",
+   "sha256": "a6ce5ee9409aafdceddc25fae047ce1a0a77aac654d1250ab137bcd8faf51947",
+   "start_line": 30,
+   "end_line": 51
+  },
+  "agg": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-376_luna_call_reduction/hier.py",
+   "sha256": "d1057e0ce86465abccade80825bcff0e696aa025973f41d0353d7f13d121f92b",
+   "start_line": 38,
+   "end_line": 56
+  },
+  "twf": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-376_luna_call_reduction/hier.py",
+   "sha256": "d1057e0ce86465abccade80825bcff0e696aa025973f41d0353d7f13d121f92b",
+   "start_line": 64,
+   "end_line": 96
+  }
+ },
+ "steps": [
+  {
+   "id": "split",
+   "title": "AI100을 출처 단위로 개발·시험으로 나누기",
+   "source_ids": [
+    "split"
+   ],
+   "explanation": "같은 유튜브 출처의 클립이 개발과 시험에 함께 들어가지 않게 출처(source_key)를 섞어 절반씩 나눕니다.",
+   "input": "370 selection_ai100.json",
+   "output": "{ai100_dev, ai100_test} 클립 목록",
+   "reason": "AI100에서 고른 방식을 처음 보는 출처로 확인하려고",
+   "next": [
+    "uniform"
+   ],
+   "question": "왜 클립이 아니라 출처로 나누나요?",
+   "answer": "한 출처에서 잘라낸 클립끼리는 화면이 비슷해 시험 점수가 부풀 수 있기 때문입니다."
+  },
+  {
+   "id": "uniform",
+   "title": "일정 간격으로 읽기(U)",
+   "source_ids": [
+    "uniform"
+   ],
+   "explanation": "k초마다 한 초를 읽었다고 가정합니다. 마지막 초는 항상 넣습니다.",
+   "input": "길이 n, 간격 k",
+   "output": "읽은 초 집합",
+   "reason": "가장 단순한 기준이자 현재 권장안(U3)",
+   "next": [
+    "its"
+   ],
+   "question": "실제로는 어떻게 읽히나요?",
+   "answer": "369 run_luna.py --every 3과 같습니다. 호출당 120장이면 영상 6분을 한 번에 읽습니다."
+  },
+  {
+   "id": "its",
+   "title": "S1 강도 분포로 읽을 곳 고르기(I, BOLT)",
+   "source_ids": [
+    "its"
+   ],
+   "explanation": "S1 강도를 0~1로 바꿔 alpha제곱한 분포의 누적합에서 같은 간격 분위수 초를 고릅니다. alpha=0이면 균등, 클수록 S1 봉우리에 몰립니다.",
+   "input": "S1 강도, 예산, alpha",
+   "output": "읽은 초 집합",
+   "reason": "377 논문 정리의 프레임 선택 아이디어",
+   "next": [
+    "fill"
+   ],
+   "question": "왜 채택하지 않았나요?",
+   "answer": "AI100·EK100에서 Luna 재현도는 높았지만 EK100 사람 점수가 −0.029 [−0.047, −0.012] 내려갔습니다."
+  },
+  {
+   "id": "fill",
+   "title": "읽지 않은 초 채우기(F, Timestamp)",
+   "source_ids": [
+    "fill"
+   ],
+   "explanation": "이웃 판독 두 초의 라벨이 다르면 바뀐 시점을 그 사이 S1 최고점에 두고, 같으면 앞 라벨로 채웁니다.",
+   "input": "읽은 초의 라벨, S1 강도",
+   "output": "1초마다 채운 라벨",
+   "reason": "가장 가까운 판독으로 채우면 바뀜이 항상 가운데 놓이는 문제를 줄이려고",
+   "next": [
+    "refine"
+   ],
+   "question": "채우기만으로 얼마나 달라지나요?",
+   "answer": "AI100 개발에서 U4 0.693→0.700, I4a1 0.726→0.743처럼 재현도가 조금 올랐습니다."
+  },
+  {
+   "id": "refine",
+   "title": "바뀐 곳만 다시 읽기(R·RS·RO)",
+   "source_ids": [
+    "refine"
+   ],
+   "explanation": "K초마다 읽고, 이웃 판독이 다르면 그 사이를 반씩(또는 S1 최고점부터) 다시 읽어 1초까지 좁힙니다.",
+   "input": "라벨, K",
+   "output": "읽은 초와 라운드 수",
+   "reason": "VideoAgent식 2단 읽기를 흉내",
+   "next": [
+    "run"
+   ],
+   "question": "왜 예산을 못 맞췄나요?",
+   "answer": "Luna 라벨이 분당 약 22번(대상만 9~11번) 바뀌어 다시 읽을 구간이 너무 많았습니다(45~59%)."
+  },
+  {
+   "id": "run",
+   "title": "재현도·라벨 일치도·사람 점수 재기",
+   "source_ids": [
+    "run"
+   ],
+   "explanation": "전체 판독 결합 경계와 줄인 판독 결합 경계를 분당 1~12개에서 ±2초 F1로 비교하고, EK100이면 사람 주석 주 점수도 냅니다. 'real:종류'는 실제 다른 판독과 비교합니다.",
+   "input": "자료 이름, 설정 목록",
+   "output": "runs/sim_*.json",
+   "reason": "같은 기준으로 모든 방식을 비교하려고",
+   "next": [
+    "boot"
+   ],
+   "question": "재현도 1.0이 목표인가요?",
+   "answer": "아닙니다. 다른 설정으로 전부 다시 읽혀도 0.70~0.72라 그 정도가 실질적 천장입니다."
+  },
+  {
+   "id": "boot",
+   "title": "사람 점수 차의 신뢰 구간",
+   "source_ids": [
+    "boot"
+   ],
+   "explanation": "영상을 복원 추출해 2000번 다시 계산한 주 점수 차의 2.5·97.5 백분위입니다.",
+   "input": "자료, 설정",
+   "output": "runs/boot_*.json",
+   "reason": "작은 차이가 우연인지 가리려고",
+   "next": [
+    "agg"
+   ],
+   "question": "얼마 차이부터 의미가 있나요?",
+   "answer": "구간이 0을 포함하지 않으면 우연이 아니라고 봅니다. 잠금 판정은 하한 > −0.02를 '유지'로 미리 정했습니다."
+  },
+  {
+   "id": "agg",
+   "title": "짧은 조각 줄이기: 이웃 구간 합치기",
+   "source_ids": [
+    "agg"
+   ],
+   "explanation": "세밀한 경계(분당 12개)에서 시작해 내용(영상·라벨 글 평균 임베딩)이 가장 비슷한 이웃 쌍부터 합칩니다. 짧은 구간은 비용을 낮춰 먼저 합칩니다.",
+   "input": "강도, 임베딩, tau",
+   "output": "없앨 경계 순서",
+   "reason": "굵은 굵기의 2초 조각 문제",
+   "next": [
+    "twf"
+   ],
+   "question": "결과는요?",
+   "answer": "EK100 분당 2개에서 5초 미만 조각이 25%→9%로 줄었지만 사람 F1이 0.02~0.05 내려갔습니다. EK100 정답 자체가 짧은 행위라서입니다."
+  },
+  {
+   "id": "twf",
+   "title": "TW-FINCH 계층 군집",
+   "source_ids": [
+    "twf"
+   ],
+   "explanation": "시간 가중 거리의 1-최근접 이웃 연결 요소를 반복해 세밀→굵은 계층을 만듭니다.",
+   "input": "초별 특징",
+   "output": "단계별 초 라벨",
+   "reason": "377 논문 1순위",
+   "next": [],
+   "question": "기존 방식보다 나았나요?",
+   "answer": "아닙니다. EK100 개발에서 모든 굵기에서 기존 봉우리 방식보다 낮았습니다."
+  }
+ ],
+ "edges": [
+  {
+   "from": "split",
+   "to": "uniform",
+   "kind": "reading_order",
+   "source_ids": [
+    "split"
+   ]
+  },
+  {
+   "from": "uniform",
+   "to": "its",
+   "kind": "reading_order",
+   "source_ids": [
+    "uniform"
+   ]
+  },
+  {
+   "from": "its",
+   "to": "fill",
+   "kind": "reading_order",
+   "source_ids": [
+    "its"
+   ]
+  },
+  {
+   "from": "fill",
+   "to": "refine",
+   "kind": "reading_order",
+   "source_ids": [
+    "fill"
+   ]
+  },
+  {
+   "from": "refine",
+   "to": "run",
+   "kind": "reading_order",
+   "source_ids": [
+    "refine"
+   ]
+  },
+  {
+   "from": "run",
+   "to": "boot",
+   "kind": "reading_order",
+   "source_ids": [
+    "run"
+   ]
+  },
+  {
+   "from": "boot",
+   "to": "agg",
+   "kind": "reading_order",
+   "source_ids": [
+    "boot"
+   ]
+  },
+  {
+   "from": "agg",
+   "to": "twf",
+   "kind": "reading_order",
+   "source_ids": [
+    "agg"
+   ]
+  },
+  {
+   "from": "run",
+   "to": "uniform",
+   "kind": "calls",
+   "source_ids": [
+    "run"
+   ]
+  },
+  {
+   "from": "run",
+   "to": "its",
+   "kind": "calls",
+   "source_ids": [
+    "run"
+   ]
+  },
+  {
+   "from": "run",
+   "to": "fill",
+   "kind": "calls",
+   "source_ids": [
+    "run"
+   ]
+  },
+  {
+   "from": "run",
+   "to": "refine",
+   "kind": "calls",
+   "source_ids": [
+    "run"
+   ]
+  },
+  {
+   "from": "boot",
+   "to": "run",
+   "kind": "calls",
+   "source_ids": [
+    "boot"
+   ]
+  }
+ ],
+ "action": {
+  "type": "code_reading.open",
+  "method": "GET",
+  "href": "/read/S15P31E109-376",
+  "walkthrough_id": "S15P31E109-376",
+  "snapshot_digest": "6eaf1e229e06c32671a4d4419873fdda7fce896f9b0fdd52a9efb514d0359207"
+ },
+ "limitations": [
+  "정적 읽기 순서와 실험 기록(README·runs)을 근거로 만든 자료입니다.",
+  "실제 Luna 판독은 369 run_luna.py(--every 3)를 그대로 썼으므로 여기서는 설명하지 않습니다.",
+  "프레임·임베딩은 저장소 밖(local-data)이라 이 자료만으로 재실행할 수 없습니다."
+ ]
+}

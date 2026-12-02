@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-461",
+  "title": "게시용 사진·영상을 실제 파일 내용으로 확인",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-461",
+  "snapshot": {
+    "head": "737b9cb49d93f6635250775d173a258f78cef74a",
+    "dirty": false,
+    "digest": "f3944ecda04f31247851408618dafc1e38abe2fe4237fa67314eb608efbd2666",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "sniff": {
+      "path": "services/app-service/src/main/java/com/robotable/app/PublishFiles.java",
+      "sha256": "c50197e14b61740a61aed12d1fd0678e14ecc68e15de2fd0d29b553042198ff9",
+      "start_line": 17,
+      "end_line": 38,
+      "commit": "737b9cb49d93f6635250775d173a258f78cef74a"
+    },
+    "blog-check": {
+      "path": "services/app-service/src/main/java/com/robotable/app/GooglePublish.java",
+      "sha256": "0c516f506a524a6d112d22763258af9b473793c315f31320ff0e6d4c90c5c26a",
+      "start_line": 159,
+      "end_line": 163,
+      "commit": "737b9cb49d93f6635250775d173a258f78cef74a"
+    },
+    "blog-keep": {
+      "path": "services/app-service/src/main/java/com/robotable/app/GooglePublish.java",
+      "sha256": "0c516f506a524a6d112d22763258af9b473793c315f31320ff0e6d4c90c5c26a",
+      "start_line": 199,
+      "end_line": 205,
+      "commit": "737b9cb49d93f6635250775d173a258f78cef74a"
+    },
+    "youtube": {
+      "path": "services/app-service/src/main/java/com/robotable/app/GooglePublish.java",
+      "sha256": "0c516f506a524a6d112d22763258af9b473793c315f31320ff0e6d4c90c5c26a",
+      "start_line": 235,
+      "end_line": 239,
+      "commit": "737b9cb49d93f6635250775d173a258f78cef74a"
+    },
+    "insta": {
+      "path": "services/app-service/src/main/java/com/robotable/app/InstagramPublish.java",
+      "sha256": "08705244cf6947d72ca8fab481e0a583997849de7d6b6802f8aa5e0f6256e9ad",
+      "start_line": 233,
+      "end_line": 236,
+      "commit": "737b9cb49d93f6635250775d173a258f78cef74a"
+    },
+    "insta-video": {
+      "path": "services/app-service/src/main/java/com/robotable/app/InstagramPublish.java",
+      "sha256": "08705244cf6947d72ca8fab481e0a583997849de7d6b6802f8aa5e0f6256e9ad",
+      "start_line": 263,
+      "end_line": 268,
+      "commit": "737b9cb49d93f6635250775d173a258f78cef74a"
+    },
+    "serve": {
+      "path": "services/app-service/src/main/java/com/robotable/app/GooglePublish.java",
+      "sha256": "0c516f506a524a6d112d22763258af9b473793c315f31320ff0e6d4c90c5c26a",
+      "start_line": 207,
+      "end_line": 215,
+      "commit": "737b9cb49d93f6635250775d173a258f78cef74a"
+    },
+    "test": {
+      "path": "services/app-service/src/test/java/com/robotable/app/PublishFilesTest.java",
+      "sha256": "cd4bf76a3dbc37d68bc9d85f7dae4c747ea6b4190fd5d9465a6770ccbe18310f",
+      "start_line": 31,
+      "end_line": 49,
+      "commit": "737b9cb49d93f6635250775d173a258f78cef74a"
+    }
+  },
+  "steps": [
+    {
+      "id": "problem",
+      "title": "문제: 앱이 붙인 이름표만 믿었다",
+      "source_ids": [
+        "serve"
+      ],
+      "explanation": "블로그·인스타에 올리는 사진과 영상은 publish_media 표에 저장된 뒤 /api/app/v1/publish/media/{id} 공개 주소로 나갑니다. 응답의 Content-Type은 저장할 때 적어 둔 값 그대로입니다. 그런데 그 값은 앱(또는 아무 HTTP 클라이언트)이 보낸 Content-Type이었습니다. 로그인한 사람이면 image/로 시작하는 이름표만 붙여 SVG·HTML·압축 파일도 우리 도메인에 올려 둘 수 있었습니다.",
+      "input": "multipart 파일과 앱이 붙인 Content-Type",
+      "output": "공개 주소 응답(저장된 Content-Type)",
+      "reason": "2026-11-05 서버 점검에서 발견. 현재 DB 42개는 모두 정상이라 예방 수정입니다.",
+      "question": "nosniff·CSP가 있는데도 고쳐야 하나요?",
+      "answer": "스크립트 실행은 서버의 nosniff·CSP 덕분에 막히지만, 아무 파일이나 공개 파일 창고처럼 둘 수 있는 건 그대로라 막습니다.",
+      "next": [
+        "sniff"
+      ]
+    },
+    {
+      "id": "sniff",
+      "title": "PublishFiles: 앞 바이트로 종류를 정한다",
+      "source_ids": [
+        "sniff"
+      ],
+      "explanation": "photo()는 파일 맨 앞의 표식(매직 바이트)을 봅니다. FF D8 FF면 JPEG, 89 PNG면 PNG, RIFF…WEBP면 WebP, GIF87a/89a면 GIF이고 그 밖은 415입니다. SVG는 글자 파일이라 표식이 없고, 스크립트를 품을 수 있어 일부러 뺐습니다. mp4()는 4번째 바이트부터 ftyp 상자가 있는지, video()는 거기에 WebM(1A 45 DF A3)까지 받습니다.",
+      "input": "파일 바이트",
+      "output": "서버가 정한 MIME 문자열, 아니면 415",
+      "reason": "이름표 대신 내용으로 판단해야 이름만 바꾼 파일을 거를 수 있습니다.",
+      "question": "표식만 맞추고 뒤는 엉망인 파일은요?",
+      "answer": "통과합니다. 표식 검사는 '다른 종류의 파일'을 거르는 1차 관문입니다. 디코딩까지 하는 검사는 스토리 카드(ImageIO)와 숏폼(ffmpeg)에서만 일어납니다.",
+      "next": [
+        "blog"
+      ]
+    },
+    {
+      "id": "blog",
+      "title": "블로그: 검사 후 판별한 종류로 저장",
+      "source_ids": [
+        "blog-check",
+        "blog-keep"
+      ],
+      "explanation": "postBlog는 사진마다 크기를 본 뒤 PublishFiles.photo로 내용을 확인합니다. 하나라도 사진이 아니면 Blogger에 글을 쓰기 전에 415로 끝납니다. keepPhoto는 저장할 때 f.getContentType() 대신 photo(bytes)가 돌려준 값을 content_type 열에 씁니다. 그래서 공개 주소의 Content-Type도 실제 내용과 같아집니다.",
+      "input": "블로그 글 + 사진 최대 10장",
+      "output": "publish_media 행(서버가 정한 종류)",
+      "reason": "저장 종류가 공개 응답으로 그대로 나가므로 여기가 핵심입니다.",
+      "question": "카페(Naver)는요?",
+      "answer": "같은 photo()로 확인하고, 네이버로 보낼 때 붙이는 Content-Type도 판별한 값을 씁니다. 숏폼 렌더(ShortRender)도 ffmpeg에 넘기기 전에 같은 검사를 합니다.",
+      "next": [
+        "video"
+      ]
+    },
+    {
+      "id": "video",
+      "title": "영상과 인스타: 형식 제한 유지",
+      "source_ids": [
+        "youtube",
+        "insta",
+        "insta-video"
+      ],
+      "explanation": "유튜브는 웹이 브라우저에서 녹화한 WebM도 받으므로 video()를, 인스타 릴스·스토리는 MP4만 받으므로 mp4()를 씁니다. 인스타 캐러셀은 예전처럼 JPEG만 받되, 이제 이름표가 아니라 photo()가 image/jpeg라고 판별해야 통과합니다.",
+      "input": "영상 또는 사진",
+      "output": "저장 종류 video/mp4·video/webm·image/jpeg",
+      "reason": "플랫폼마다 받는 형식이 달라 판별 함수도 나눴습니다.",
+      "question": "앱이 PNG를 JPEG라고 보내던 경우가 있었다면?",
+      "answer": "이제 인스타 캐러셀에서 거절됩니다. 서버 DB의 사진 39장은 모두 실제 JPEG였고 앱 코드도 JPEG로 만들어 보내서, 지금 흐름에서는 생기지 않습니다.",
+      "next": [
+        "test"
+      ]
+    },
+    {
+      "id": "test",
+      "title": "시험: 정상 파일과 위장 파일",
+      "source_ids": [
+        "test"
+      ],
+      "explanation": "ImageIO로 만든 진짜 JPEG·PNG와 WebP·GIF 머리는 통과하고, script가 든 SVG, HTML, ZIP, 두 바이트짜리 JPEG 흉내, 빈 배열, null은 모두 415인지 봅니다. 영상은 ftyp MP4, WebM, 이름만 .mp4인 글자 파일을 확인합니다.",
+      "input": "시험용 바이트",
+      "output": "판별 결과 또는 415",
+      "reason": "경계값(짧은 파일·null)에서 예외 없이 415가 나와야 합니다.",
+      "question": "실제 서버에서 게시까지 돌려 봤나요?",
+      "answer": "아니요. 단위 시험과 기존 통합 시험(전체 45개)만 통과를 확인했고, 외부 플랫폼 게시는 실행하지 않았습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "blog",
+      "to": "sniff",
+      "kind": "calls",
+      "source_ids": [
+        "blog-check",
+        "blog-keep"
+      ],
+      "explanation": "postBlog와 keepPhoto가 PublishFiles.photo를 직접 호출합니다."
+    },
+    {
+      "from": "video",
+      "to": "sniff",
+      "kind": "calls",
+      "source_ids": [
+        "youtube",
+        "insta",
+        "insta-video"
+      ],
+      "explanation": "유튜브는 video, 인스타는 photo·mp4를 직접 호출합니다."
+    },
+    {
+      "from": "test",
+      "to": "sniff",
+      "kind": "calls",
+      "source_ids": [
+        "test"
+      ],
+      "explanation": "단위 시험이 세 판별 함수를 직접 부릅니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-461",
+    "walkthrough_id": "S15P31E109-461",
+    "snapshot_digest": "f3944ecda04f31247851408618dafc1e38abe2fe4237fa67314eb608efbd2666"
+  },
+  "limitations": [
+    "외부 플랫폼(Blogger·Naver·Instagram·YouTube) 실제 게시는 실행하지 않았습니다.",
+    "표식 검사는 디코딩 검사가 아닙니다. 표식만 맞춘 깨진 파일은 통과합니다.",
+    "이미 저장된 publish_media 행은 바꾸지 않았습니다(2026-11-05 점검 결과 42개 모두 정상)."
+  ]
+}

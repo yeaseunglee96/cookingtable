@@ -1,0 +1,16 @@
+
+    @Test @Order(7) void identicalReportsAndStorageFailureAreDistinguished() throws Exception {
+        String same = "{\"where\":\"qa.same\",\"message\":\"TEST_ONLY_PLACEHOLDER\",\"platform\":\"web\"}";
+        assertEquals(202, http(null, null, "POST", "/client-errors", same).code());
+        assertEquals(202, http(null, null, "POST", "/client-errors", same).code());
+        assertEquals(2, rows("message = 'TEST_ONLY_PLACEHOLDER'"));
+        assertEquals(1, groupsOf("message = 'TEST_ONLY_PLACEHOLDER'"));
+        assertEquals("TEST_ONLY_PLACEHOLDER", db.queryForObject("SELECT message FROM app_service.error_report WHERE message = 'TEST_ONLY_PLACEHOLDER' LIMIT 1", String.class));
+        db.execute("ALTER TABLE app_service.error_report RENAME TO error_report_qa_hidden");
+        try {
+            assertEquals(202, http(null, null, "POST", "/client-errors", "{\"where\":\"qa.failure\",\"message\":\"TEST_ONLY_STORAGE_FAILURE\"}").code());
+        } finally {
+            db.execute("ALTER TABLE app_service.error_report_qa_hidden RENAME TO error_report");
+        }
+        assertEquals(0, rows("message = 'TEST_ONLY_STORAGE_FAILURE'"));
+    }

@@ -1,0 +1,140 @@
+{
+  "audited_at_utc": "2026-10-11T21:47:08.291Z",
+  "scope": "LLM issue detection, reobservation, correction lineage and training adoption",
+  "environment": "Fresh in-memory PGlite; synthetic data only",
+  "schema_sha256": "6113e218e73615c391ac4b56344a2134984d47620e9b43d0c3598da1d22b0b47",
+  "seed_sha256": "dd100db15c41f667a2b412109df8a4f74b53a9a93d8158c8b403d1fc5a0d81ba",
+  "schema_changed": false,
+  "new_model_calls": 0,
+  "probes": [
+    {
+      "id": "reobservation_run_and_evidence_supported",
+      "accepted": true,
+      "expectedAcceptance": true,
+      "reproduced": true,
+      "interpretation": "Parent runs, review_request samples, model outputs and versioned revised proposals can already be recorded.",
+      "error": null,
+      "details": null
+    },
+    {
+      "id": "dedicated_llm_audit_stage_rejected",
+      "accepted": false,
+      "expectedAcceptance": false,
+      "reproduced": true,
+      "interpretation": "There is no dedicated audit stage; S4 or recipe_compare could hold a generic run but do not define finding/request lineage.",
+      "error": {
+        "code": "23514",
+        "message": "new row for relation \"pipeline_run\" violates check constraint \"pipeline_run_stage_check\""
+      },
+      "details": null
+    },
+    {
+      "id": "review_decision_requires_existing_annotation",
+      "accepted": false,
+      "expectedAcceptance": false,
+      "reproduced": true,
+      "interpretation": "A missing event without an annotation cannot be represented by review_decision. Recipe assessments cover only recipe-linked steps.",
+      "error": {
+        "code": "23503",
+        "message": "insert or update on table \"review_decision\" violates foreign key constraint \"review_decision_annotation_id_set_id_video_id_fkey\""
+      },
+      "details": null
+    },
+    {
+      "id": "machine_only_correction_export_blocked_without_acceptance",
+      "accepted": false,
+      "expectedAcceptance": false,
+      "reproduced": true,
+      "interpretation": "An unaccepted model correction is blocked by the exact-version binary review gate. Authenticated human identity remains an application responsibility.",
+      "error": {
+        "code": "P0001",
+        "message": "Training export requires an explicit accept decision for this annotation version"
+      },
+      "details": null
+    },
+    {
+      "id": "raw_proposal_training_export_rejected",
+      "accepted": false,
+      "expectedAcceptance": false,
+      "reproduced": true,
+      "interpretation": "The export gate blocks raw proposals; the problem is specifically the unverified correction ownership.",
+      "error": {
+        "code": "P0001",
+        "message": "Training export requires an explicit accept decision for this annotation version"
+      },
+      "details": null
+    },
+    {
+      "id": "llm_review_accept_has_no_typed_actor_gate",
+      "accepted": true,
+      "expectedAcceptance": true,
+      "reproduced": true,
+      "interpretation": "reviewer_id is free text; a model review and authorized human adoption are not structurally distinguished.",
+      "error": null,
+      "details": null
+    },
+    {
+      "id": "contradictory_recipe_assessments_have_no_revision_lineage",
+      "accepted": true,
+      "expectedAcceptance": true,
+      "reproduced": true,
+      "interpretation": "Both meets and violates can be recorded for the same set/step/window without run, supersedes or active-result lineage.",
+      "error": null,
+      "details": [
+        {
+          "id": "assess-mix",
+          "compliance_status": "violates",
+          "reason_code": "duration_mismatch"
+        },
+        {
+          "id": "conflicting-mix",
+          "compliance_status": "meets",
+          "reason_code": "aligned"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Not a production PostgreSQL, privilege, concurrency or video-quality test."
+  ],
+  "tables": [
+    "adjudication_source",
+    "annotation",
+    "annotation_evidence",
+    "annotation_fact",
+    "annotation_set",
+    "coverage_interval",
+    "evaluation_result",
+    "frame_sample",
+    "model_response",
+    "observation",
+    "observation_sample",
+    "pipeline_run",
+    "recipe_step",
+    "recipe_step_alignment",
+    "recipe_step_assessment",
+    "recipe_step_relation",
+    "recipe_version",
+    "review_decision",
+    "sample_roi",
+    "scan_signal",
+    "selected_sample",
+    "training_export",
+    "training_input_sample",
+    "transition_candidate",
+    "video",
+    "vocabulary_alias",
+    "vocabulary_term",
+    "vocabulary_track",
+    "vocabulary_version"
+  ],
+  "gaps": [
+    "No normalized audit finding with suspected/confirmed/refuted/unresolved lifecycle or targets for missing annotations.",
+    "No reobservation request linking a finding, interval, question, evidence inputs and the resulting run.",
+    "Object preconditions/effects and observation state-transition links are not structured; recipe relations express order/parallel allowance only.",
+    "No explicit loop root, total budget, reserve, stop reason or membership for all LLM/VLM runs; per-run costs exist.",
+    "Export requires explicit acceptance, but human identity authentication remains an application responsibility; recipe assessment revisions lack producing-run lineage."
+  ],
+  "verdict": "Foundation available; complete trustworthy LLM review loop not yet supported.",
+  "all_probes_reproduced": true
+}

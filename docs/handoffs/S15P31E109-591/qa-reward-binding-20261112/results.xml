@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="com.robotable.app.RewardSubmissionBindingIntegrationTest" tests="1" failures="0" errors="0" skipped="0" time="50.365">
+    <testcase name="원본변경과경합에서도고정된제출만생성한다" classname="com.robotable.app.RewardSubmissionBindingIntegrationTest" time="50.329" />
+  </testsuite>
+  <testsuite name="com.robotable.app.RewardIdempotencyIntegrationTest" tests="2" failures="0" errors="0" skipped="0" time="23.616">
+    <testcase name="보상기능비활성은키검증보다먼저적용된다" classname="com.robotable.app.RewardIdempotencyIntegrationTest" time="0.01" />
+    <testcase name="고정제출키는탈락과동시재시도를안전하게보존한다" classname="com.robotable.app.RewardIdempotencyIntegrationTest" time="23.604" />
+  </testsuite>
+  <testsuite name="com.robotable.app.RecruitmentRewardIntegrationTest" tests="1" failures="0" errors="0" skipped="0" time="33.673">
+    <testcase name="기존과모집정책을분리하고동의를만들지않는다" classname="com.robotable.app.RecruitmentRewardIntegrationTest" time="33.628" />
+  </testsuite>
+  <testsuite name="com.robotable.app.RewardConcurrencyTest" tests="16" failures="0" errors="0" skipped="0" time="35.701">
+    <testcase name="releaseAndApprovalAtOnceDoNotDeadlock" classname="com.robotable.app.RewardConcurrencyTest" time="0.914" />
+    <testcase name="theSameSubmissionIdAtOnceSubmitsOnceAndAnswersTheSame" classname="com.robotable.app.RewardConcurrencyTest" time="0.029" />
+    <testcase name="theSameBonusIdQueuedAtTheCampaignAnswersTheSame" classname="com.robotable.app.RewardConcurrencyTest" time="1.048" />
+    <testcase name="payoutRequestsNeverTakeMoreThanTheBalance" classname="com.robotable.app.RewardConcurrencyTest" time="0.023" />
+    <testcase name="theSameRecordTwiceAtOnceIsReviewedOnce" classname="com.robotable.app.RewardConcurrencyTest" time="0.111" />
+    <testcase name="twoReleaseRunsAtOnceReleaseEachOnce" classname="com.robotable.app.RewardConcurrencyTest" time="0.04" />
+    <testcase name="paidAndFailedAtOnceSettleOnceAndGiveBackAtMostOnce" classname="com.robotable.app.RewardConcurrencyTest" time="0.115" />
+    <testcase name="theSameAchievementWithTwoIdsIsRefusedWithTheUsualCode" classname="com.robotable.app.RewardConcurrencyTest" time="1.031" />
+    <testcase name="theSameIdempotencyKeyMakesOnePayout" classname="com.robotable.app.RewardConcurrencyTest" time="0.013" />
+    <testcase name="cancelAndSendAtOnceDoOnlyOne" classname="com.robotable.app.RewardConcurrencyTest" time="0.102" />
+    <testcase name="bonusesAndApprovalsShareOneBudget" classname="com.robotable.app.RewardConcurrencyTest" time="0.045" />
+    <testcase name="releaseAndApprovalQueuedAtTheCampaignDoNotDeadlock" classname="com.robotable.app.RewardConcurrencyTest" time="0.708" />
+    <testcase name="theSameBonusIdAtOnceGrantsOnceAndAnswersTheSame" classname="com.robotable.app.RewardConcurrencyTest" time="0.111" />
+    <testcase name="theSameSubmissionIdQueuedAtTheRecordAnswersTheSame" classname="com.robotable.app.RewardConcurrencyTest" time="0.997" />
+    <testcase name="approvingTheSameSubmissionAtOnceAccruesOnce" classname="com.robotable.app.RewardConcurrencyTest" time="0.027" />
+    <testcase name="approvalsStopAtTheBudget" classname="com.robotable.app.RewardConcurrencyTest" time="0.049" />
+  </testsuite>
+</testsuites>

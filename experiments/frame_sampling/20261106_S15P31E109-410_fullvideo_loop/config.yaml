@@ -1,0 +1,44 @@
+# S15P31E109-469 전체 길이 영상 × 410 판정 × 402 루프 전후. 정의는 preregistration.md.
+# 영상: video/manifest.csv의 팀 촬영 원본(gdrive SSAFY조리영상/원본영상 · 진미리 폴더) 9편. 사람 라벨 없음.
+videos:
+  - {id: team-ae125f5dd5b3, dish: 리조또, duration_s: 310.977, oid: "sha256:ae125f5dd5b32f1aa21948581ccab38826c860652cd6a1b67954f1b757b630d9", path: "video/0. 진미리/리조또_1080p_05m10s_ae125f5dd5b3/리조또_1080p_05m10s_ae125f5dd5b3.mp4"}
+  - {id: team-aa528944a4a3, dish: 리조또, duration_s: 395.195, oid: "sha256:aa528944a4a38fcd30aef139b499e7415867c296e12d70b4e9a03e21ed03e891", path: "video/0. 진미리/리조또_1080p_06m35s_aa528944a4a3/리조또_1080p_06m35s_aa528944a4a3.mp4"}
+  - {id: team-ca2f567d41c9, dish: 리조또, duration_s: 430.897, oid: "sha256:ca2f567d41c97157156c29b73a80e6cfca6e22c19fbb15a7d051ac76b56fc144", path: "video/0. 진미리/리조또_1080p_07m10s_ca2f567d41c9/리조또_1080p_07m10s_ca2f567d41c9.mp4"}
+  - {id: team-42eb79bb7b8d, dish: 불고기, duration_s: 248.548, oid: "sha256:42eb79bb7b8dfce838c662cf5adc4da21905272e0bd9e94b31c6c7f0e5d1d503", path: "video/0. 진미리/불고기_1080p_04m08s_42eb79bb7b8d/불고기_1080p_04m08s_42eb79bb7b8d.mp4"}
+  - {id: team-e278c5b57242, dish: 불고기, duration_s: 252.385, oid: "sha256:e278c5b572428bc325fed2231cf7f8faa7dedf3d450113aa5808789ee6f02cc2", path: "video/0. 진미리/불고기_1080p_04m12s_e278c5b57242/불고기_1080p_04m12s_e278c5b57242.mp4"}
+  - {id: team-07562391322b, dish: 불고기, duration_s: 258.291, oid: "sha256:07562391322b05b4b5fa0be99a7f5dd8de5cfcc41a1e0a1d72859c752d010b0f", path: "video/0. 진미리/불고기_1080p_04m18s_07562391322b/불고기_1080p_04m18s_07562391322b.mp4"}
+  - {id: team-4dfe8fdaf17a, dish: 파스타, duration_s: 270.036, oid: "sha256:4dfe8fdaf17a6682abcbec8e413ee2309c13569f12f3048f353b5ae5a2fb2a9d", path: "video/0. 진미리/파스타_1080p_04m30s_4dfe8fdaf17a/파스타_1080p_04m30s_4dfe8fdaf17a.mp4"}
+  - {id: team-237df28acd31, dish: 파스타, duration_s: 361.061, oid: "sha256:237df28acd313e676c74de0d16fd33226ba29ac8ab1727f1118c146d19151152", path: "video/0. 진미리/파스타_1080p_06m01s_237df28acd31/파스타_1080p_06m01s_237df28acd31.mp4"}
+  - {id: team-d9d173a08b13, dish: 파스타, duration_s: 363.763, oid: "sha256:d9d173a08b13c39eefcc5441db23bf0e38eb29ee893da8de2ef88d64a8d04717", path: "video/0. 진미리/파스타_1080p_06m03s_d9d173a08b13/파스타_1080p_06m03s_d9d173a08b13.mp4"}
+
+# 판독·루프·판정 모델(요청 모델). 410·402는 gpt-6-luna. 이 PC 계정에서 쓸 수 없어 2026-11-06 사용자 위임으로 바꿈(사전 등록 추가분).
+# 추론 강도는 410·402처럼 지정하지 않는다(--ignore-user-config, 모델 기본값).
+model: gpt-6-astra
+
+frames: {ffmpeg_vf: "fps=1:round=near,scale=640:-2", jpeg_q: 4}   # 400 embed.py · 402 run_luna.py와 같은 명령
+
+embedding:            # 400 embed.py와 같음
+  model: google/embeddinggemma-2
+  revision: f9972ac22e696a105c482202646979e33e4b5a1e
+  batch: 16
+
+read:                 # 402 4판 3초 판독(dev10_v4_read3)과 같은 조건
+  prompt: prompt_v4f_e3.txt
+  batch: 120
+  width: 448
+  every: 3
+  workers: 3
+
+loop:                 # 402 1판 loop.CFG, 2판 loop2.CFG2는 코드 기본값 그대로
+  workers: 3
+
+judge:                # 410 판정기(prompt_reward.txt, judge.valid) 그대로. 구간 기록은 prompt_reward_seg.txt
+  # 추가 등록 2(2026-11-06): 판정만 Claude Code 헤드리스로. v1(Codex gpt-6-astra)은 사용 한도로 31건에서 멈춰 runs/v1_judge에 보존.
+  run: v2_judge
+  backend: claude
+  model: claude-sonnet-5-5
+  cli_version: "2.1.318"
+  repeats: 3          # 주 기록(3초 판독 원본, 루프 1판 전·후, 2판 전·후)은 3번씩 판정
+  seed: 469
+  workers: 6
+  min_up: 7           # 9편 중 7편 이상 올라야 "높다"

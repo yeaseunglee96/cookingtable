@@ -1,0 +1,242 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-247",
+  "title": "React Native(Expo)로 옮긴 요리 기록 앱은 영상 한 편을 어떤 코드로 레시피 카드까지 만드는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-247",
+  "snapshot": {
+    "head": "9caf3e149e50a18bb7a071b442cb1c43366f3867",
+    "dirty": true,
+    "digest": "f821984883e13cb84b70d4e92c2951971b86a722d1a70738a6bf755bc1c54950",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "pick": {
+      "path": "apps/cooking_app/src/lib/pick.ts",
+      "sha256": "7aa332cbc9993883f5263d7dda70d1a94ecfa13ee1e7fd27194db7a9cf9ab9bd",
+      "start_line": 6,
+      "end_line": 16
+    },
+    "analyze": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "f0c87ab13f20abdf46a74305764c75e8fc72787d4500afc91717b5d7aa24bf10",
+      "start_line": 22,
+      "end_line": 35
+    },
+    "edit": {
+      "path": "apps/cooking_app/src/lib/domain.ts",
+      "sha256": "7304daea233ccec4a75856140c1fce07d7a38dca839e1437b450e84c51d1fe24",
+      "start_line": 24,
+      "end_line": 49
+    },
+    "save": {
+      "path": "apps/cooking_app/src/app/card.tsx",
+      "sha256": "7914ed19c2cc742a23790294e88b13196d05bdcb5c2e9289234a35ee0c052072",
+      "start_line": 29,
+      "end_line": 39
+    },
+    "store": {
+      "path": "apps/cooking_app/src/lib/store.ts",
+      "sha256": "7b9228a1b5db95d731c4de7ece47c4ae08cce52f4ef9f26328abafa4ff7b1069",
+      "start_line": 45,
+      "end_line": 70
+    },
+    "player": {
+      "path": "apps/cooking_app/src/components/Player.tsx",
+      "sha256": "24ec1b9cfa497cc285b6a81bb0e4dcc4ec43ae7d79af841f255faef49c51b972",
+      "start_line": 12,
+      "end_line": 38
+    },
+    "upload": {
+      "path": "apps/cooking_app/src/lib/upload.ts",
+      "sha256": "2903150fdc4946bbcb9cbc9f6389ef8920936bb70e5ec2714ca6e1a4fcc9c10d",
+      "start_line": 54,
+      "end_line": 75
+    }
+  },
+  "steps": [
+    {
+      "id": "pick",
+      "title": "영상 받기: 갤러리 또는 카메라",
+      "source_ids": [
+        "pick"
+      ],
+      "explanation": "usePickVideo는 expo-image-picker로 갤러리 영상을 고르고, 고른 파일 주소를 앱 상태의 draftUri에 넣은 뒤 /analyze로 이동합니다. 촬영 화면(capture.tsx)도 expo-camera recordAsync({codec: 'avc1'})로 MP4를 녹화한 뒤 같은 방식으로 /analyze에 넘깁니다. 파일은 이 단계에서 복사하지 않습니다(저장은 카드에서).",
+      "input": "갤러리 선택 또는 녹화 결과",
+      "output": "draftUri, 화면 이동 파라미터(길이·형식·크기)",
+      "reason": "Android·iOS·웹이 같은 흐름을 탑니다. 네이티브 녹화가 MP4라 팀 API 형식과 맞습니다.",
+      "question": "웹에서 촬영 버튼을 누르면?",
+      "answer": "expo-camera가 브라우저 녹화를 지원하지 않아, 촬영 화면이 갤러리 고르기를 안내합니다.",
+      "next": [
+        "analyze"
+      ]
+    },
+    {
+      "id": "analyze",
+      "title": "단계 나누기(예시)와 단계 사진",
+      "source_ids": [
+        "analyze"
+      ],
+      "explanation": "run은 Media.duration으로 파일에서 길이를 직접 읽고(피커가 주는 길이는 기기마다 단위가 달라 보조로만 씀), exampleSteps로 3~6단계를 나누고, Media.thumbs로 각 단계 60% 지점 사진을 뽑아 draft 기록을 만든 뒤 /result로 갑니다.",
+      "input": "draftUri, 요리 이름",
+      "output": "draft 기록(Rec)",
+      "reason": "S1~S4가 연결되면 exampleSteps 자리만 바꾸면 됩니다.",
+      "question": "사진은 어떻게 뽑나요?",
+      "answer": "네이티브는 expo-video-thumbnails, 웹은 숨긴 video를 그 시각으로 옮겨 canvas에 그립니다(media.ts).",
+      "next": [
+        "edit"
+      ]
+    },
+    {
+      "id": "edit",
+      "title": "결과 편집 규칙(순수 함수)",
+      "source_ids": [
+        "edit"
+      ],
+      "explanation": "editStep은 목록을 복사해 바꾼 새 목록을 돌려주고, 규칙에 어긋나면 원래 목록을 그대로 돌려줍니다(그래서 canEdit이 '바뀌었는가'로 버튼 사용 가능 여부를 판단). 앞당기기·미루기는 이 단계 시작과 앞 단계 끝을 함께 1초 옮기되 1초 간격을 지키고, 나누기는 가운데에서 둘로, 합치기는 다음 단계를 흡수합니다.",
+      "input": "단계 목록, 편집 종류, 단계 번호",
+      "output": "새 단계 목록",
+      "reason": "React 상태는 바꾸지 않고 새로 만들어야 화면이 다시 그려집니다. 순수 함수라 tests/domain.test.ts로 시험합니다.",
+      "question": "첫 단계를 앞당기거나 마지막 단계를 합치면?",
+      "answer": "원래 목록을 돌려주므로 버튼이 비활성화됩니다(단위 시험 포함).",
+      "next": [
+        "save"
+      ]
+    },
+    {
+      "id": "save",
+      "title": "카드 저장: 영상 복사와 포인트",
+      "source_ids": [
+        "save"
+      ],
+      "explanation": "처음 저장할 때 Store.putVideo로 영상을 기기 저장소(네이티브: 앱 문서 폴더, 웹: IndexedDB)에 기록 id 이름으로 복사하고, saveRecord로 기록과 포인트(영상 100, 고침 50, 앱 표시 20)를 AsyncStorage에 남깁니다. 이미 저장된 기록이면 정보·동의만 갱신합니다.",
+      "input": "draft 기록, draftUri, 레시피 정보, 동의",
+      "output": "저장된 기록",
+      "reason": "갤러리 원본이 지워져도 기록 영상은 남게 하려고 복사합니다.",
+      "question": "학습 동의와 공유는 어떻게 다른가요?",
+      "answer": "train은 학습 활용 동의, mark는 공유물의 앱 표시입니다. 둘은 별개 스위치입니다.",
+      "next": [
+        "store"
+      ]
+    },
+    {
+      "id": "store",
+      "title": "기기 저장소: 플랫폼별 영상 보관",
+      "source_ids": [
+        "store"
+      ],
+      "explanation": "putVideo는 웹이면 파일을 Blob으로 받아 IndexedDB에, 네이티브면 expo-file-system의 File.copy로 documents/videos/<id>.mp4에 저장합니다. videoUri는 재생 가능한 주소(웹은 object URL, 네이티브는 파일 URI)를 돌려주고 없으면 null입니다.",
+      "input": "기록 id, 원본 주소",
+      "output": "기기 안 영상",
+      "reason": "서버 없이 기록이 남아야 하므로 기기 저장소를 씁니다.",
+      "question": "앱을 지우면?",
+      "answer": "앱 데이터와 함께 지워집니다. 서버로 보낸 것만 남습니다.",
+      "next": [
+        "player"
+      ]
+    },
+    {
+      "id": "player",
+      "title": "영상 재생: 단계 구간 반복과 장면 이동",
+      "source_ids": [
+        "player"
+      ],
+      "explanation": "expo-video의 useVideoPlayer로 플레이어를 만들고, timeUpdate 이벤트(0.5초)마다 재생 위치를 확인합니다. range가 있으면(요리 모드) 단계 끝을 넘거나 앞으로 벗어날 때 시작으로 되돌려 그 구간만 반복하고, seekTo가 바뀌면(영상 보기 목차·결과 화면) 그 시각으로 옮깁니다.",
+      "input": "영상 소스, 구간, 이동 요청",
+      "output": "재생 화면, 현재 시각 콜백",
+      "reason": "결과·영상 보기·요리 모드가 같은 부품을 씁니다.",
+      "question": "팀 영상은 어디서 오나요?",
+      "answer": "assets/feed의 360p 사본을 require로 앱에 넣습니다. 웹에서는 URL 문자열, 네이티브에서는 모듈 번호라 cards.ts가 둘 다 처리합니다.",
+      "next": [
+        "upload"
+      ]
+    },
+    {
+      "id": "upload",
+      "title": "서버로 보내기(기본 꺼짐)",
+      "source_ids": [
+        "upload"
+      ],
+      "explanation": "MEDIA_API.md 순서 그대로 inputs(multipart) → finalize(서버가 sha256·크기 재확인) → requests(Idempotency-Key = cooking-app-<기록 id>)를 호출합니다. 네이티브는 FormData에 {uri, name, type}을, 웹은 Blob을 넣습니다. 보내기 전 limits.ts의 problems가 60초·32MB·MP4 제한을 점검합니다.",
+      "input": "기록, 영상 주소",
+      "output": "{request_id, state, sent}",
+      "reason": "팀 request-service(장효준)를 그대로 쓰고, 이 앱 폴더만 고쳤습니다.",
+      "question": "비밀번호는 어디 저장되나요?",
+      "answer": "메모리에만 둡니다. 앱을 끄면 지워지고 저장소·기록에는 남지 않습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "pick",
+      "to": "analyze",
+      "kind": "data_flow",
+      "source_ids": [
+        "pick",
+        "analyze"
+      ],
+      "explanation": "draftUri와 파라미터를 들고 /analyze로 이동합니다."
+    },
+    {
+      "from": "analyze",
+      "to": "edit",
+      "kind": "data_flow",
+      "source_ids": [
+        "analyze",
+        "edit"
+      ],
+      "explanation": "만든 draft를 결과 화면에서 editStep으로 고칩니다."
+    },
+    {
+      "from": "edit",
+      "to": "save",
+      "kind": "data_flow",
+      "source_ids": [
+        "edit",
+        "save"
+      ],
+      "explanation": "고친 단계가 담긴 draft가 카드 저장으로 넘어갑니다."
+    },
+    {
+      "from": "save",
+      "to": "store",
+      "kind": "calls",
+      "source_ids": [
+        "save",
+        "store"
+      ],
+      "explanation": "save가 Store.putVideo를 호출합니다."
+    },
+    {
+      "from": "store",
+      "to": "player",
+      "kind": "data_flow",
+      "source_ids": [
+        "store",
+        "player"
+      ],
+      "explanation": "videoUri가 돌려준 주소를 Player가 재생합니다(cards.ts useCardVideo)."
+    },
+    {
+      "from": "store",
+      "to": "upload",
+      "kind": "data_flow",
+      "source_ids": [
+        "store",
+        "upload"
+      ],
+      "explanation": "설정의 서버로 보내기가 videoUri 주소를 send에 넘깁니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-247",
+    "walkthrough_id": "S15P31E109-247",
+    "snapshot_digest": "f821984883e13cb84b70d4e92c2951971b86a722d1a70738a6bf755bc1c54950"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "검증: tsc 오류 0, 도메인 단위 시험 8/8, 웹 내보내기를 Edge 헤드리스로 홈·둘러보기·영상 보기·요리 모드·갤러리→분석→결과→카드 저장→블로그 글·설정·기록장까지 자동 확인(스크립트 오류 0), Android·iOS JS 번들 내보내기 성공. 실기기 설치·카메라 녹화는 미검증.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

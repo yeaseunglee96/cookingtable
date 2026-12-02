@@ -1,0 +1,8 @@
+import json
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+out=Path(__file__).parent/'evidence';steps=[{'label':'재료 손질','start':0,'end':5},{'label':'볶기','start':5,'end':10}]
+r={'id':'back-fixture','dish':'시험 요리','date':'2026-11-11','duration':10,'steps':steps,'firstSteps':steps,'train':False,'mark':False,'mime':'video/mp4','origin':'read','postVer':'fixture'}
+with sync_playwright() as p:
+ b=p.chromium.launch(channel='msedge',headless=True);c=b.new_context(viewport={'width':360,'height':780});c.add_init_script("if(!sessionStorage.fixtureSeeded){sessionStorage.fixtureSeeded='1';localStorage.setItem('recipick-onboarded','1');localStorage.setItem('cooking-app-draft-v1',%s)}"%json.dumps(json.dumps({'rec':r,'uri':'http://localhost:18974/fixture-10s.mp4'})));c.route('**/api/**',lambda r:r.abort());c.route('**/fixture-10s.mp4',lambda r:r.fulfill(path=str(out/'fixture-10s.mp4'),content_type='video/mp4'));page=c.new_page();page.goto('http://localhost:18974/',wait_until='domcontentloaded',timeout=120000);page.wait_for_url('**/result',timeout=60000);page.get_by_role('button',name='1단계 재료 손질').click();page.get_by_label('1단계 이름').fill('뒤로가기 전 수정');page.wait_for_function("JSON.parse(localStorage.getItem('cooking-app-draft-v1')).rec.steps[0].label === '뒤로가기 전 수정'",timeout=30000)
+ page.goto('http://localhost:18974/me',wait_until='domcontentloaded',timeout=120000);page.go_back(wait_until='domcontentloaded',timeout=120000);page.wait_for_url('**/result',timeout=60000);page.get_by_role('button',name='1단계 뒤로가기 전 수정').wait_for(timeout=60000);print('back navigation reopens edited non-sample draft from retained fixture URL; no network');c.close();b.close()

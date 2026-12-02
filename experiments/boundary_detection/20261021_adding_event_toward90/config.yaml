@@ -1,0 +1,62 @@
+gemini:
+  model: gemini-3.8-flash
+  thinking_level: medium
+  temperature: 0
+  max_output_tokens: 16384
+
+video:
+  crf: 28
+
+prompts:
+  video_events: |
+    This is a silent cooking video, {duration} seconds long. Every frame shows its original video time as "t=...s" in the top-left corner.
+    List every moment an ingredient, oil, sauce, seasoning or water is put into the pan, pot or wok.
+    Report each separate addition separately, even when additions happen only a few seconds apart or the same ingredient is added again.
+    Do not report stirring, flipping, tasting, or food that is already in the pan.
+    For time_s, use the time printed on the frame where the item first enters the pan.
+    Return JSON only: {"events": [{"time_s": <number>, "ingredient": "<short English name>"}]}
+
+  frames_events: |
+    These are consecutive frames sampled at 1 fps from a silent cooking video. Each image is preceded by its video_time_s.
+    List every moment where an ingredient (including oil, sauce or seasoning) is being added into the pan, pot or wok.
+    Return JSON only: {"events": [{"time_s": <number>, "ingredient": "<one or two English words>"}]}. Return {"events": []} if none.
+  verify_clip: |
+    This short clip comes from a silent cooking video and covers t={a}s to t={b}s; every frame shows its original time as "t=...s" in the top-left corner.
+    Did anyone put a new ingredient, oil, sauce, seasoning or water into the pan, pot or wok during this clip?
+    Report each addition separately with the printed time when it first enters the pan. Do not report stirring, flipping, tasting or food already in the pan.
+    Return JSON only: {"events": [{"time_s": <number>, "ingredient": "<short English name>"}]}, or {"events": []} if nothing is added.
+
+methods:
+  v2_low_stamp:          # 동영상 2fps, LOW, 타임스탬프 각인
+    kind: video
+    fps: 2
+    long_side: 480
+    stamp: true
+    media_resolution: MEDIA_RESOLUTION_LOW
+    prompt: video_events
+
+  a05_low:               # 관점 A: 0.5fps 이미지 12장/호출, LOW (이전 실험 baseline_low_fps0.5와 같은 프롬프트)
+    kind: frames
+    fps: 0.5
+    long_side: 640
+    frames_per_call: 12
+    media_resolution: MEDIA_RESOLUTION_LOW
+    prompt: frames_events
+
+  ens_a05_v2:            # 두 관점 ±3s 일치 → 확정, 한쪽만 → ±4s 클립 4fps 기본 해상도로 확인
+    kind: ensemble
+    views: [a05_low, v2_low_stamp]
+    agree_tol_s: 3.0
+    half_window_s: 4.0
+    fps: 4
+    long_side: 640
+    media_resolution: null
+    prompt: verify_clip
+
+  b1_default:            # 기준 비교용: 1fps 이미지 12장/호출, 기본 해상도 (VLM 단독 기준선)
+    kind: frames
+    fps: 1
+    long_side: 640
+    frames_per_call: 12
+    media_resolution: null
+    prompt: frames_events

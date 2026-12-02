@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-339",
+  "title": "DB 백업 서버 밖 보관과 복구 연습",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-339",
+  "snapshot": {
+    "head": "dee13711bc96f0c0c29e84492af1cf3d4c59151a",
+    "dirty": false,
+    "digest": "dfd29004fd601e9792e6625b7c3a3d018515dd12213c96d3a1c67d6a506a1608",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "offsite": {
+      "path": "infra/network/README.md",
+      "sha256": "2e80fc8ab65a43a9d06984c17ce7052674405e7809f465004d02a90f7bc8b932",
+      "start_line": 152,
+      "end_line": 162,
+      "commit": "dee13711bc96f0c0c29e84492af1cf3d4c59151a"
+    },
+    "drill": {
+      "path": "infra/network/README.md",
+      "sha256": "2e80fc8ab65a43a9d06984c17ce7052674405e7809f465004d02a90f7bc8b932",
+      "start_line": 163,
+      "end_line": 170,
+      "commit": "dee13711bc96f0c0c29e84492af1cf3d4c59151a"
+    },
+    "log": {
+      "path": "infra/network/README.md",
+      "sha256": "2e80fc8ab65a43a9d06984c17ce7052674405e7809f465004d02a90f7bc8b932",
+      "start_line": 53,
+      "end_line": 53,
+      "commit": "dee13711bc96f0c0c29e84492af1cf3d4c59151a"
+    },
+    "policy": {
+      "path": "infra/network/server/www/legal/privacy.html",
+      "sha256": "411e1f1e5a410639a3c71b6d43fc69706bae971f390372fc1cb5cc06707165f7",
+      "start_line": 49,
+      "end_line": 54,
+      "commit": "dee13711bc96f0c0c29e84492af1cf3d4c59151a"
+    }
+  },
+  "steps": [
+    {
+      "id": "offsite",
+      "title": "백업을 암호화해서 서버 밖으로",
+      "source_ids": [
+        "offsite"
+      ],
+      "explanation": "매일 04:30 백업이 끝나면 그날 덤프를 tar로 묶어 age 공개키로 암호화합니다. 서버에는 공개키만 있어 서버에서는 못 풉니다. PC의 예약 작업이 매일 새 파일만 가져와 age 인증과 tar 목록을 확인한 뒤 남깁니다.",
+      "input": "/var/backups/k15e109-db 의 그날 덤프 3개와 계정 파일",
+      "output": "PC %USERPROFILE%\\k15e109-backups\\k15e109-db-<시각>.tar.age",
+      "reason": "서버가 Lightsail이라 S3를 못 쓰고 백업이 같은 디스크에만 있었음",
+      "question": "중간에 파일이 깨지면 PC가 알아채나요?",
+      "answer": "네. age가 조각마다 인증 태그를 확인합니다. 처음 판은 파이프에서 tar 종료 코드만 봐서 놓쳤고, 지금은 age를 따로 한 번 더 돌려 그 종료 코드를 봅니다. 한 바이트 바꾼 파일로 거부(exit 1)를 확인했습니다.",
+      "next": [
+        "drill"
+      ]
+    },
+    {
+      "id": "drill",
+      "title": "매주 진짜로 복구해 보기",
+      "source_ids": [
+        "drill"
+      ],
+      "explanation": "월요일 05:00에 DB마다 최신 덤프를 임시 DB에 실제로 복구하고, 덤프에 쓰인 표별 행 수와 복구된 표별 행 수가 같은지 봅니다. 임시 DB는 실패해도 지웁니다.",
+      "input": "각 DB의 최신 .dump",
+      "output": "journal 한 줄(표 수·행 수) / 실패 시 failed 유닛",
+      "reason": "pg_restore --list는 목록만 읽어서 실제로 복구되는지는 몰랐음",
+      "question": "임시 DB가 다음 백업에 섞이지 않나요?",
+      "answer": "이름이 k15e109_drill_ 로 시작해 백업 대상 robotable_% 에 걸리지 않습니다. 설치 직후 실행 뒤 남은 임시 DB 0개를 확인했습니다.",
+      "next": [
+        "log"
+      ]
+    },
+    {
+      "id": "log",
+      "title": "설치하고 바로 돌려 본 결과",
+      "source_ids": [
+        "log"
+      ],
+      "explanation": "설치 직후 백업과 복구 연습을 한 번씩 돌렸습니다. 세 DB 모두 표·행 수가 같았고, PC가 암호화본을 가져와 확인했습니다.",
+      "input": "운영 서버 10/30 00:16 UTC 백업",
+      "output": "app 10표 22행, auth 5표 65행, service 28표 11행 일치",
+      "reason": "설치만 하고 실제 동작을 안 보면 다음 장애 때 처음 알게 됨",
+      "question": "되돌리려면?",
+      "answer": "이전 스크립트·유닛이 /root/backup-20261030-before-offsite/ 에 있습니다. 공개키 파일을 지우면 암호화 단계만 건너뜁니다.",
+      "next": [
+        "policy"
+      ]
+    },
+    {
+      "id": "policy",
+      "title": "개인정보처리방침에 보관 위치 알리기",
+      "source_ids": [
+        "policy"
+      ],
+      "explanation": "백업이 서버 밖(운영 담당자 PC)에도 있다는 사실과 암호화·키 보관자를 5절과 6절에 적었습니다.",
+      "input": "v3 방침",
+      "output": "/legal/privacy.html (공개됨)",
+      "reason": "방침에 AWS 서울에서만 운영한다고 적혀 있었음",
+      "question": "시행일은 바뀌었나요?",
+      "answer": "같은 날(10월 30일) 앞서 공개한 v3에 이어진 보완이라 시행일은 10월 30일 그대로입니다."
+    }
+  ],
+  "edges": [
+    {
+      "from": "offsite",
+      "to": "drill",
+      "kind": "reading_order",
+      "source_ids": [
+        "offsite",
+        "drill"
+      ]
+    },
+    {
+      "from": "drill",
+      "to": "log",
+      "kind": "reading_order",
+      "source_ids": [
+        "drill",
+        "log"
+      ]
+    },
+    {
+      "from": "log",
+      "to": "policy",
+      "kind": "reading_order",
+      "source_ids": [
+        "log",
+        "policy"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-339",
+    "walkthrough_id": "S15P31E109-339",
+    "snapshot_digest": "dfd29004fd601e9792e6625b7c3a3d018515dd12213c96d3a1c67d6a506a1608"
+  },
+  "limitations": [
+    "셸 스크립트(확장자 없음)·.ps1·systemd 유닛은 읽기 도구가 허용하는 확장자가 아니라 README 설명으로 대신합니다. 원문은 MR diff에서 보세요.",
+    "비밀키는 진미리 PC에만 있습니다. PC 밖 한 부 보관은 사람이 직접 해야 합니다.",
+    "PC가 꺼져 있거나 잠들면 그날은 못 가져오고 다음 실행(09:30·로그인) 때 가져옵니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

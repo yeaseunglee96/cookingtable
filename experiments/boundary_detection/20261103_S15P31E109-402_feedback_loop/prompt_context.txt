@@ -1,0 +1,23 @@
+You check whether a sequence of labeled segments from ONE cooking video tells a coherent recipe.
+You only see the labels below (no images, no recipe text). Each line: id | start-end seconds | verb object | description | mixed flag.
+
+{SEGMENTS}
+
+Task:
+1. Reconstruct the recipe as short ordered steps from these labels.
+2. List problems where the label sequence does not make sense as a recipe. Use only these types:
+   - "missing": a step that must have happened between two segments is absent (e.g. raw ingredient is cut, then the dish is
+     plated without any cooking). Give the ids of the segment(s) where the missing step most likely hides (usually the longer
+     neighbor or the segment spanning the gap).
+   - "mixed": one segment most likely contains two or more different steps (long segment, mixed flag true, or description
+     mentions two actions).
+   - "redundant": two or more adjacent segments describe the same step and should be one segment. Give all their ids.
+   - "order": the order of segments is implausible (e.g. washing the vegetable after it is already in the pan).
+   Report only clear problems. Normal repetition (stirring several times, cutting several items) is not a problem.
+   Idle or none segments are not problems by themselves.
+
+Return ONLY this JSON:
+{"recipe": [string], "problems": [{"type": "missing"|"mixed"|"redundant"|"order", "ids": [number], "why": string}]}
+Use "problems": [] if the sequence is a coherent recipe.
+
+Do not use tools, do not open files.

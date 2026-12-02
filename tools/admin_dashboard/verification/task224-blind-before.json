@@ -1,0 +1,50 @@
+﻿{
+  "review_type": "blind first-contact usability evaluation",
+  "review_date": "2026-10-27",
+  "url": "http://127.0.0.1:8875/#research",
+  "scope": "Visible page content, navigation labels, and read-only disclosures only; no repository, coordination, other tabs, credentials, or APIs inspected.",
+  "reviewer_interpretation": {
+    "purpose": "An operations/research dashboard for monitoring model or recipe improvement hypotheses and comparing experiment records while distinguishing those from live media processing and historical catalog data.",
+    "what_is_happening_now": "A saved report for S15P31E109-193 is marked '마지막 보고: 진행 중' (last report: in progress), but the page also says constrained labeling is complete and registered in an internal research store. It explicitly says API observation is not connected and the displayed data is a fixed owner export; server-latest observations require OPS connection.",
+    "what_results_mean": "The page preserves 13 event-priority draft groups and 7 candidate interval-grouping proposals, both unreviewed by people. It warns that fewer intervals do not establish better quality. Three comparison groups are listed, but automatic deltas are withheld pending comparable conditions and source review. The HSV group shows 0.4048 boundary F1 and 57.3647 seconds for decode/resize only; its expanded run table has baseline F1 0.4182, mobile 0.4286, and hsv_topK 0.4048, all over 3 exposed development videos / 32 personally reviewed boundaries. No independent final test, fresh holdout, full pipeline latency, provider usage/cost, or resource measurement is shown. AI drafts cite 38 image/PTS observations and are not human reviewed; grouping proposal is derived from assertions, not human truth.",
+    "what_user_can_do_next": "Use navigation to open local execution, historical records, video catalog, method comparison, or data sources; refresh or query the fixed report; expand the hypotheses and run evidence; use saved views for CSV references, boundary review, or AI drafts. A '비교 준비 근거 검토' button appears to offer a next review step, but clicking it produced no visible change.",
+    "unclear_or_misleading": [
+      "The strongest status conflict is 'last report: in progress' alongside 'constrained labeling complete' and a notice that API observations are not connected. A plain 'saved snapshot / producer reported status / live connection status' treatment would clarify whether anything is running now.",
+      "Metrics are dense and technical. 'Boundary F1' lacks an immediately visible explanation of what constitutes a match; expanded details reveal one-to-one +/-3 seconds and the denominator. Put the unit, scope, denominator, and limitation in the summary row or tooltip.",
+      "Two disclosures (TRAIN AI draft and interval-grouping proposal) show mixed English status strings while the rest of the page is Korean, reducing scanability.",
+      "The Research page includes an Export button in the main DOM, while its accessibility tree did not expose it in the visible first view; affordance visibility/keyboard accessibility is uncertain.",
+      "The primary 'comparison evidence review' button seems inert in the current UI. It needs a destination, disclosure, or disabled explanation.",
+      "The metric 0.002 seconds for derived grouping could be misread as model processing latency; it should be explicitly labeled as proposal-generation time and visually separated from media/model latency.",
+      "The first view does not make the next safe user action obvious beyond reading evidence; specify what evidence is missing and who can resolve it."
+    ]
+  },
+  "visible_evidence": [
+    "Heading: 현재 연구 Research; intro asks the user to see what is being improved and what evidence informs the next attempt.",
+    "Sidebar distinguishes 현재 연구, 로컬 실행, 역사 기록, 영상 카탈로그 43, 과거 방법 비교, 데이터 출처; footer says records are viewed without model execution.",
+    "Research card question: 짧은 재료 사건을 남기면서 불필요한 구간 나눔을 줄일 수 있을까? It shows 13 event-priority groups and 7 grouping candidates and says both are unreviewed.",
+    "Current work: 제한된 라벨링 완료 · 내부 연구 저장소 등록 확인. Recent result says same conversation had 38/38 frame evidence checks, appearance-only material names, and preserved schema rejection/correction history.",
+    "Next attempt says model owner updates fixed data/code reading/MR; operator checks source/usage/time boundaries; separate from customer publication and human quality confirmation.",
+    "Notice states original changed at 2026-10-27 02:50:22 KST, producer report at 02:52:39 KST, API observation not connected, fixed owner export; latest server observations after OPS connection.",
+    "Scope disclosure states 3 observation sets are kept separate and deltas require same input, labels, exposure, split, sampling, model settings, evaluation code, and time range.",
+    "Expanded HSV run evidence names baseline/mobile/hsv_topK and describes development-only denominator, sampling and timing limitations; independent verification hashes appear at the bottom of the expanded evidence.",
+    "Bottom note: AI 초안 ≠ 사람 검수."
+  ],
+  "smallest_useful_improvements": [
+    "Replace the ambiguous status line with three explicit badges: snapshot time, producer-reported task state, and live OPS/API connection state.",
+    "Keep the prominent caution about unreviewed drafts, and add a concise definition to each metric summary: value, unit, denominator/scope, and what it excludes.",
+    "Translate or consistently localize the two mixed-language trust summaries.",
+    "Make '비교 준비 근거 검토' lead to the relevant evidence or state why it is unavailable; otherwise render it as disabled with a short reason.",
+    "Clarify that the 0.002-second figure is derived grouping proposal computation, not media decode or model latency."
+  ],
+  "interaction_log": [
+    "Opened a new dedicated Chrome tab at the requested URL; did not inspect prior tabs.",
+    "Read the main view and expanded the visible '가설·출처와 해석 범위' and first run evidence disclosures.",
+    "Clicked '비교 준비 근거 검토'; no visible accessibility-tree change occurred.",
+    "Captured a screenshot in the browser session. Saving its bytes into the requested local output folder was blocked by the available browser tool surface; an attempted data-URL navigation was explicitly rejected by browser URL policy, so no alternative route was attempted."
+  ],
+  "screenshot": {
+    "requested_path": "C:/Users/rlead/Desktop/git/robotable_hj_workspace/output/operations-dashboard/blind-current-20261027/research-first-view.png",
+    "saved": false,
+    "reason": "Browser screenshot was captured and shown in the tool output, but the browser/CUA interface did not expose a local-file save operation. The browser URL policy rejected the attempted data-URL approach."
+  }
+}

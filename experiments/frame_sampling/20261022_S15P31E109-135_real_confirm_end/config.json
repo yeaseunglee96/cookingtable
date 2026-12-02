@@ -1,0 +1,32 @@
+{
+  "jira": "S15P31E109-135",
+  "prev_dir": "experiments/frame_sampling/20261020_S15P31E109-100_real_gemini_pilot",
+  "videos": {
+    "bulgogi3": {
+      "run_id": "20261022_bulgogi3",
+      "prev_config": "config.json",
+      "prev_run": "20261020_v1",
+      "frame_cache": "tmp/pilot132/frames_bulgogi3",
+      "answers_local": "tmp/pilot132/answers_12.csv"
+    },
+    "risotto2": {
+      "run_id": "20261022_risotto2",
+      "prev_config": "config_v2.json",
+      "prev_run": "20261020_v2_risotto2",
+      "frame_cache": "tmp/pilot132/frames_risotto2",
+      "answers_local": "tmp/pilot132/answers_08.csv"
+    }
+  },
+  "procedure": {
+    "base": "S15P31E109-100: 0 s then every 8 s, bisect integer midpoints of differing usable neighbours down to 1 s, unknown not usable, no S1 safety net",
+    "confirm_offset_s": 1,
+    "end_offset_s": 0.5,
+    "note": "Integer seconds as in S15P31E109-100: end read at floor(duration - 0.5), probe at x+1 (or x-1)"
+  },
+  "model": "gemini-3.8-flash",
+  "thinking_level": "medium",
+  "batch_size": 12,
+  "max_output_tokens": 8192,
+  "caps": {"max_new_frames_total": 100, "max_new_tokens_total": 120000},
+  "reuse_rule": "A frame time already read in S15P31E109-100 is not re-sent; its label is reused (same video, prompt, model, temperature 0). Only new times are read."
+}

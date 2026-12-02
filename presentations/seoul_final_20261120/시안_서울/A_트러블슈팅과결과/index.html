@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>트러블슈팅과 결과 시안</title>
+<style>
+@font-face{font-family:P;src:url(assets/PretendardVariable.woff2) format("woff2");font-weight:100 900;font-display:block}
+:root{
+  --bg:#0f1b33; --panel:#16264a; --line:#2b3f6b; --ink:#ffffff; --sub:#b9c4dc; --dim:#8a98b8;
+  --accent:#ff8a3d; --page:#0a1326;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--page);color:var(--ink);font-family:P,"Malgun Gothic",sans-serif}
+body{padding:16px 0 80px}
+.frame{margin:0 auto 24px;position:relative;overflow:hidden}
+.slide{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:top left;background:var(--bg);
+  padding:72px 96px 0;display:flex;flex-direction:column;word-break:keep-all}
+.top{display:flex;align-items:center;gap:20px;font-size:26px;color:var(--sub);font-weight:600;height:40px}
+.top .sec{color:var(--accent);font-weight:800}
+.chip{border:2px solid var(--line);border-radius:999px;padding:4px 18px;font-size:22px;color:var(--sub)}
+.num{position:absolute;right:96px;bottom:30px;color:var(--dim);font-size:22px}
+h1{font-size:66px;font-weight:800;line-height:1.22;letter-spacing:-.02em;margin-top:36px}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:36px;line-height:1.5;color:var(--sub);margin-top:20px;max-width:1600px}
+.lead b{color:var(--ink);font-weight:700}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:24px}
+.src{border-top:1px solid var(--line);font-size:23px;line-height:1.45;color:var(--dim);padding:16px 110px 26px 0;min-height:88px}
+.src b{color:var(--sub);font-weight:600}
+
+/* 문제 → 제약 → 해결 → 수치 */
+.flow{display:grid;grid-template-columns:1fr 1fr 1fr 1.5fr;gap:0;align-items:stretch}
+.step{background:var(--panel);padding:30px 32px;position:relative;min-height:300px}
+.step + .step{margin-left:34px}
+.step + .step::before{content:"";position:absolute;left:-28px;top:50%;margin-top:-14px;border:14px solid transparent;border-left:18px solid var(--line)}
+.step .k{font-size:24px;font-weight:800;color:var(--dim);letter-spacing:.06em}
+.step p{font-size:34px;line-height:1.38;font-weight:600;margin-top:14px}
+.step.res{background:transparent;border:3px solid var(--accent)}
+.step.res .k{color:var(--accent)}
+.big{white-space:nowrap;font-size:76px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-top:12px}
+.big small{font-size:34px;font-weight:600;color:var(--sub);letter-spacing:0}
+.big .to{color:var(--accent)}
+.cap{font-size:26px;color:var(--sub);margin-top:10px;line-height:1.4}
+
+/* 빈칸 */
+.blank{border:3px dashed var(--accent);background:rgba(255,138,61,.06);display:flex;flex-direction:column;justify-content:center}
+.blank .need{font-size:30px;font-weight:800;color:var(--accent)}
+.blank .what{font-size:30px;line-height:1.4;margin-top:10px;font-weight:600}
+
+/* 약한 곳 표시 */
+.weak{position:absolute;right:96px;top:60px;max-width:560px;border:2px solid var(--accent);color:var(--accent);
+  font-size:22px;line-height:1.4;padding:10px 18px;border-radius:10px;font-weight:600;background:var(--bg)}
+.weak::before{content:"질문에 약함 · ";font-weight:800}
+
+/* 막대 비교 */
+.bars{display:flex;flex-direction:column;gap:26px;margin-top:40px}
+.bar{display:grid;grid-template-columns:480px 1fr 250px;align-items:center;gap:24px;font-size:32px}
+.bar .lab{color:var(--sub);font-weight:600}
+.bar .trk{height:56px;background:var(--panel);position:relative}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;background:var(--line)}
+.bar.hi .fill{background:var(--accent)}
+.bar .v{font-size:44px;font-weight:800;text-align:right}
+.bar.hi .v{color:var(--accent)}
+
+/* 칸 묶음 */
+.grid{display:grid;gap:28px;margin-top:36px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--panel);padding:30px 34px}
+.card .k{font-size:24px;color:var(--dim);font-weight:800;letter-spacing:.04em}
+.card .v{font-size:62px;font-weight:800;margin-top:10px;letter-spacing:-.02em;line-height:1.1}
+.card .v.o{color:var(--accent)}
+.card p{font-size:28px;line-height:1.42;color:var(--sub);margin-top:12px}
+.card p b{color:var(--ink)}
+
+/* 시간 축 */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border-top:4px solid var(--line);position:relative}
+.tl div{padding:30px 26px 0 0;position:relative}
+.tl div::before{content:"";position:absolute;top:-14px;left:0;width:24px;height:24px;border-radius:50%;background:var(--line)}
+.tl div.on::before{background:var(--accent)}
+.tl .d{font-size:30px;font-weight:800}
+.tl div.on .d{color:var(--accent)}
+.tl p{font-size:28px;line-height:1.42;color:var(--sub);margin-top:8px}
+
+/* 질문과 답 */
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;margin-top:34px}
+.qa div{border-left:5px solid var(--accent);padding:4px 0 4px 26px}
+.qa .q{font-size:30px;font-weight:800;line-height:1.35}
+.qa .a{font-size:26px;line-height:1.48;color:var(--sub);margin-top:8px}
+
+.cover h1{font-size:96px;margin-top:0}
+.cover .body{justify-content:center}
+.agenda{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:56px}
+.agenda div{background:var(--panel);padding:26px 24px;min-height:200px}
+.agenda .t{font-size:28px;font-weight:800;color:var(--accent)}
+.agenda p{font-size:28px;line-height:1.4;margin-top:10px;font-weight:600}
+.hint{position:fixed;right:16px;bottom:16px;font-size:13px;color:var(--dim);background:var(--page);padding:6px 10px;border:1px solid var(--line);border-radius:8px}
+@media (max-width:600px){.hint{display:none}}
+</style>
+</head>
+<body>
+
+<!-- 0. 표지 -->
+<section class="slide cover"><div class="top"><span class="sec">시안 A</span><span>트러블슈팅과 결과 · 확인된 수치로 다시 쓴 판</span><span class="num"></span></div>
+<div class="body">
+<h1>로보터블이 요구한 것을<br><em>이렇게 풀었고</em>, 수치는 이렇습니다</h1>
+<p class="lead" style="margin-top:40px">모든 수치는 저장소의 결과 파일과 멘토링 일지에서 확인한 것만 썼습니다. 재지 않은 값은 빈칸으로 두었고, 심사 질문에 약한 장은 오른쪽 위에 표시했습니다.</p>
+</div>
+<div class="src">근거 정리: <b>발표\기획\A_근거수치.md</b> (2026-11-20, 저장소 master ffddcfeb46 기준). 디자인은 작업 D에서 따로 정하므로 이 시안은 장 구성·문장·수치만 봅니다.</div></section>
+
+<!-- 1. 구간 지도 -->
+<section class="slide"><div class="top"><span class="sec">구간 2 · 함께 풀어간 과정</span><span class="num"></span></div>
+<div class="body">
+<h1>네 가지 문제를 멘토링에서 받은 말로 풀었습니다</h1>
+<div class="agenda">
+<div><span class="t">T1</span><p>경계를 어디에 둘지 애매함</p><p class="cap">2주차</p></div>
+<div><span class="t">T2</span><p>F1이 0.7대에 머무름</p><p class="cap">4주차</p></div>
+<div><span class="t">T3</span><p>품질을 지킬수록 비용 증가</p><p class="cap">4주차</p></div>
+<div><span class="t">운영</span><p>지금 앱이 우리 모델로 돎</p><p class="cap">11/14~</p></div>
+<div><span class="t">T4</span><p>학습 데이터가 계속 필요</p><p class="cap">2·4·6·7주차</p></div>
+<div><span class="t">결과</span><p>요구한 것 + 알파</p><p class="cap">7주차</p></div>
+</div>
+</div>
+<div class="src">장마다 문제 → 제약 → 해결 → 수치 순서입니다. 주차는 로보터블 멘토링 일지(1~7주차)의 날짜입니다.</div></section>
+
+<!-- 2. 왜 어려운가 -->
+<section class="slide"><div class="top"><span class="sec">구간 1 · 받은 과제</span><span class="chip">왜 어려운가</span><span class="num"></span></div>
+<div class="weak">68시간은 외부 논문 값이고, 구간 라벨이 아닌 주석까지 포함</div>
+<div class="body">
+<h1>요리 영상에 단계를 다는 일은 <em>사람 손이 많이 듭니다</em></h1>
+<div class="grid g2">
+<div class="card"><span class="k">공개 데이터셋 EGO4D (논문 값)</span><div class="v">영상 1시간 → 약 68시간</div><p>영상 3,670시간에 주석 작업만 25만 시간 이상이 들었습니다.</p></div>
+<div class="card"><span class="k">우리가 직접 나눠 본 시간</span><div class="v o">3분 영상 → 약 9분</div><p>단계 경계만 표시해도 <b>영상 길이의 약 3배</b>가 걸렸습니다.</p></div>
+</div>
+</div>
+<div class="src">왼쪽: Ego4D 논문(주석 전체 포함). 오른쪽: 작업 524에서 팀원이 EPIC-KITCHENS 3분 클립 한 편의 단계를 나눈 시간, 11/9 한 번 잰 값 (브랜치 exp/S15P31E109-524-labels-janghyojoon, NEXT.md).</div></section>
+
+<!-- 3. T1 -->
+<section class="slide"><div class="top"><span class="sec">T1</span><span>경계 기준</span><span class="chip">멘토링 2주차 · "변화가 생기는 모든 지점을 경계로"</span><span class="num"></span></div>
+<div class="weak">우리 라벨에서만 차이. 로보터블 시트에서는 두 방법 모두 0.656</div>
+<div class="body">
+<h1>59가지 방법을 같은 조건에서 겨뤄 <em>임베딩</em>을 골랐습니다</h1>
+<div class="flow" style="margin-top:44px">
+<div class="step"><span class="k">문제</span><p>어디서 단계가 바뀌는지 기준이 애매함</p></div>
+<div class="step"><span class="k">제약</span><p>AI 판독 없이, 싼 계산으로 영상 전체를 훑어야 함</p></div>
+<div class="step"><span class="k">해결</span><p>색·움직임·임베딩 59가지를 비교해 Gemma 임베딩 + KTS 구간 나누기 선택</p></div>
+<div class="step res"><span class="k">수치 · 경계 F1</span><div class="big">0.517<span class="to"> → 0.586</span></div><p class="cap">색·움직임 특징 대비, 같은 조건에서 약 13% 높음</p></div>
+</div>
+</div>
+<div class="src">우리 사람 검수 라벨 16편(경계 286개), 분당 후보 4개·앞뒤 3초 허용, 1회 실행, 95% 구간으로 차이 확인. 로보터블 정답 시트 13편에서는 차이 없음 (작업 301, experiments/boundary_detection/20261028_S15P31E109-301_s1_method_families). 59가지 비교: 20261020_s1bench_unified.</div></section>
+
+<!-- 4. T1 보충: 무엇을 잡고 놓치나 -->
+<section class="slide"><div class="top"><span class="sec">T1</span><span>방법마다 잡는 장면</span><span class="num"></span></div>
+<div class="body">
+<h1>방법마다 잡는 장면이 달랐고, <em>양념 투입은 아무도 못 잡았습니다</em></h1>
+<div class="bars">
+<div class="bar hi"><span class="lab">임베딩 · 재료 투입</span><span class="trk"><span class="fill" style="width:79%"></span></span><span class="v">0.79</span></div>
+<div class="bar"><span class="lab">움직임 · 뒤집기</span><span class="trk"><span class="fill" style="width:61%"></span></span><span class="v">0.61</span></div>
+<div class="bar"><span class="lab">임베딩 · 뒤집기</span><span class="trk"><span class="fill" style="width:45%"></span></span><span class="v">0.40~0.45</span></div>
+<div class="bar"><span class="lab">모든 방법 · 양념 투입</span><span class="trk"><span class="fill" style="width:41%"></span></span><span class="v">0.25~0.41</span></div>
+</div>
+<p class="lead">양념 투입은 우연히 맞힐 확률(0.22~0.27)과 거의 같았습니다. 그래서 싼 계산만으로는 부족하고, AI 판독이 필요하다고 봤습니다.</p>
+</div>
+<div class="src">사람 경계를 앞뒤로 찾아낸 비율(포착률). 우리 사람 검수 라벨 32편·경계 419개, 개발·평가 분할 없음 (s1bench 보고서, experiments/boundary_detection/20261020_s1bench_unified/report/body.md).</div></section>
+
+<!-- 5. T2-1 -->
+<section class="slide"><div class="top"><span class="sec">T2</span><span>점수가 오르지 않음</span><span class="chip">멘토링 4주차 · "단일 수치보다 무엇을 놓치는지"</span><span class="num"></span></div>
+<div class="weak">"0.7 초반"은 로보터블 시트 기준. 우리 라벨로는 0.58</div>
+<div class="body">
+<h1>점수가 멈춘 이유를 보니 <em>사람끼리도 경계가 달랐습니다</em></h1>
+<div class="grid g3">
+<div class="card"><span class="k">4주차에 보고한 점수</span><div class="v">0.7 초반</div><p>로보터블 시트 기준 0.72, 우리 사람 라벨 기준 0.58</p></div>
+<div class="card"><span class="k">사람 두 명끼리 경계 일치</span><div class="v o">0.55</div><p>6명이 7편을 3명씩 나눈 결과, 두 사람 사이 평균</p></div>
+<div class="card"><span class="k">3명 모두 찍은 경계 중 AI가 찾은 것</span><div class="v">52~60%</div><p>AI 경계의 80% 이상은 누군가 찍은 자리였지만, <b>중요한 경계를 먼저 고르지 못했습니다</b></p></div>
+</div>
+</div>
+<div class="src">0.72·0.58: Gemma·KTS ±5초 F1, 로보터블 시트 / 우리 Dataset 32편 (작업 139). 0.55·52~60%: 작업 524 라벨 품질 보고서, 7편·6명, ±5초 (브랜치 exp/S15P31E109-524-labels-janghyojoon). 사람 2명·6편만 보면 0.81~0.86이라 범위가 큽니다.</div></section>
+
+<!-- 6. T2-2 -->
+<section class="slide"><div class="top"><span class="sec">T2</span><span>평가 기준을 다시 정함</span><span class="chip">멘토링 4주차</span><span class="num"></span></div>
+<div class="body">
+<h1>"위치가 맞나" 대신 <em>"정말 다른 일로 넘어갔나"</em>로 쟀습니다</h1>
+<div class="flow" style="margin-top:40px">
+<div class="step"><span class="k">문제</span><p>경계 위치 F1로는 좋은 결과와 나쁜 결과가 안 갈림</p></div>
+<div class="step"><span class="k">제약</span><p>사람 라벨도 서로 달라 정답 하나로 채점할 수 없음</p></div>
+<div class="step"><span class="k">해결</span><p>큰 AI가 사진을 보고 "재료나 작업이 바뀌었나"를 판정</p></div>
+<div class="step res"><span class="k">수치 · 경계 맞음</span><div class="big"><span class="to">0.610</span> <small>대</small> 0.144</div><p class="cap">사람이 나눈 경계 대 10초마다 기계적으로 자른 경계</p></div>
+</div>
+<p class="lead" style="margin-top:34px">같은 자로 "한 단계 안이 같은 일인가"도 쟀습니다. 사람이 묶은 단계는 <b>0.903</b>, 영상 전체를 한 단계로 둔 것은 <b>0.333</b>이었습니다.</p>
+</div>
+<div class="src">실험 나무 마디 3-심-2, 사람 단계 라벨이 있는 9편, 판정은 Claude Opus, 1회. 차이 +0.467 (95% 구간 +0.266~+0.666). 이후 모든 27B 평가의 "경계 맞음·단계 안 같음"이 이 자입니다 (docs/experiment-tree/20261111/TREE.md 304행).</div></section>
+
+<!-- 7. T3-1 -->
+<section class="slide"><div class="top"><span class="sec">T3</span><span>품질과 비용</span><span class="chip">멘토링 4주차 · "토큰 절감도 함께"</span><span class="num"></span></div>
+<div class="weak">1회 실행, 3초 간격·A100 조건. 1인칭 7편은 변화 없음</div>
+<div class="body">
+<h1>Claude를 선생으로 <em>27B 모델을 직접 가르쳤습니다</em></h1>
+<div class="flow" style="margin-top:44px">
+<div class="step"><span class="k">문제</span><p>품질 확인을 붙이니 판독보다 약 7배 비쌈</p></div>
+<div class="step"><span class="k">제약</span><p>테스터용 API 한도 300달러</p></div>
+<div class="step"><span class="k">해결</span><p>Claude Sonnet이 답한 예제로 Qwen3.5-27B에 어댑터를 학습</p></div>
+<div class="step res"><span class="k">수치 · 재료를 맞힌 시간 비율</span><div class="big">61.6%<span class="to"> → 78.0%</span></div><p class="cap">같은 27B, 학습 전 → 학습 후</p></div>
+</div>
+</div>
+<div class="src">사람 단계 라벨이 있는 팀 3인칭 영상 16편, 3초에 사진 1장, A100, 1회. 95% 구간 +5.8~+28.1%p (작업 793, 브랜치 exp/S15P31E109-793-train123, 미병합). 선생 답은 사람이 검수하지 않은 Sonnet 답. 7배: 정가 환산 추정 (작업 697·708).</div></section>
+
+<!-- 8. T3-2 -->
+<section class="slide"><div class="top"><span class="sec">T3</span><span>단계 묶기와 비용</span><span class="num"></span></div>
+<div class="weak">비용은 3초 간격 기준 정가 환산 추정이고, 운영(1초 간격)으로 다시 계산하지 않음</div>
+<div class="body">
+<h1>단계 묶기까지 가르쳤고, <em>처리할 때는 외부 API를 부르지 않습니다</em></h1>
+<div class="grid g3">
+<div class="card"><span class="k">한 단계 안이 같은 일인 비율</span><div class="v">51.9% <span style="color:var(--accent)">→ 58.4%</span></div><p>묶기를 더 가르친 뒤 (작업 871)</p></div>
+<div class="card"><span class="k">처리 중 외부 API 호출</span><div class="v o">0회</div><p>모델이 우리 GPU 안에서만 돎. <b>학습용 선생 답은 Claude로 만듦</b></p></div>
+<div class="card"><span class="k">10분 영상 한 편 처리 비용</span><div class="v">약 160원</div><p>같은 조건의 Claude Sonnet 약 390원</p></div>
+</div>
+</div>
+<div class="src">871: 3인칭 16편, 같은 판독 기록 입력, 1회, 95% 구간 +0.3~+13.9%p (experiments/boundary_detection/20261116_S15P31E109-871_grouping_ft/results.md). 0회: 호출을 센 값이 아니라 설계상 0 (작업 701 score.py). 비용: GPU 정가 × 처리 시간, 3초 간격·A100 (decision_table_20261114.md).</div></section>
+
+<!-- 9. 운영 -->
+<section class="slide"><div class="top"><span class="sec">운영</span><span>지금 앱의 상태</span><span class="num"></span></div>
+<div class="body">
+<h1>11월 14일부터 앱은 <em>우리가 가르친 27B</em>로 돌아갑니다</h1>
+<div class="tl">
+<div><span class="d">11/14</span><p>앱 판독을 Claude에서 우리 GPU의 27B로 옮김 (학습 전 모델, 1초에 한 장)</p></div>
+<div><span class="d">11/16</span><p>학습한 모델(작업 793)로 교체</p></div>
+<div class="on"><span class="d">11/17 · 지금</span><p>단계 묶기까지 배운 모델(작업 871)로 교체</p></div>
+<div><span class="d">11/19</span><p>GPU를 끄면 Claude로 돌아가는 스위치 추가 (쓴 기록 없음)</p></div>
+</div>
+<div class="grid g2" style="margin-top:44px">
+<div class="card blank"><span class="need">여기에 필요한 수치</span><span class="what">운영 조건(1초에 한 장, L40 GPU)에서 잰 정확도와 영상 1분 처리 시간</span></div>
+<div class="card"><span class="k">지금까지 잰 조건</span><p style="font-size:32px;color:var(--ink)">앞 장의 수치는 모두 <b>3초에 한 장, A100</b>에서 잰 값입니다. 운영 조건에서는 아직 재지 않았습니다.</p></div>
+</div>
+</div>
+<div class="src">운영 설정 READ_BACKEND=openai, READ_MODEL=Qwen/Qwen3.5-27B-FP8, READ_ADAPTER=s15p31e109-871-grouping-ft (services/app-service/deploy/RUNPOD_EXIT_20261119.md). 코드 기본값은 아직 Claude Sonnet이고 서버 설정으로 27B를 고릅니다.</div></section>
+
+<!-- 10. T4 -->
+<section class="slide"><div class="top"><span class="sec">T4</span><span>데이터를 계속 모으기</span><span class="chip">멘토링 2·4·6·7주차</span><span class="num"></span></div>
+<div class="weak">수집 실적 수치가 11/16 이후 없음</div>
+<div class="body">
+<h1>명세에 없던 앱으로 <em>데이터가 계속 모이는 길</em>을 제안했습니다</h1>
+<div class="flow" style="margin-top:40px">
+<div class="step"><span class="k">문제</span><p>모델보다 학습 데이터를 계속 만드는 길이 필요 (2주차)</p></div>
+<div class="step"><span class="k">제약</span><p>스타트업이라 수집에 큰돈을 쓸 수 없음</p></div>
+<div class="step"><span class="k">해결</span><p>요리를 찍어 올리면 AI가 단계를 나누는 리워드 앱</p></div>
+<div class="step res blank"><span class="need">여기에 필요한 수치</span><span class="what">11/20 기준 실제 수집 편수 · 용량 · 참여자 수</span></div>
+</div>
+<p class="lead" style="margin-top:30px">7주차에는 수집 이벤트로 <b>약 90편</b>을 모을 것으로 예상했습니다. 아직 예상치입니다.</p>
+</div>
+<div class="src">7주차 일지(11/17): "다음 주 중까지 약 90편을 모을 수 있을 것으로 예상". 문서로 남은 마지막 실적은 11/16 03시 90편 중 17편 예약·4편 수신 (모집 점검 보고 20261116, 브랜치 docs/recruit-review-20261116).</div></section>
+
+<!-- 11. 결과: 요구한 것 -->
+<section class="slide"><div class="top"><span class="sec">구간 3 · 결과</span><span>요구한 것</span><span class="num"></span></div>
+<div class="weak">수치마다 자료와 자가 달라 한 줄로 합쳐 비교할 수 없음</div>
+<div class="body">
+<h1>로보터블이 요구한 S1~S4를 <em>사람 라벨로 쟀습니다</em></h1>
+<div class="grid g3">
+<div class="card"><span class="k">S1 · 바뀔 만한 곳 찾기</span><div class="v">0.586</div><p>경계 F1, 우리 사람 라벨 16편</p></div>
+<div class="card"><span class="k">S1 + AI 판독 · 공개 사람 정답</span><div class="v o">0.657</div><p>EPIC-KITCHENS 35편, S1만 쓸 때 0.623에서</p></div>
+<div class="card"><span class="k">S3~S4 · 우리 27B</span><div class="v">78.0%</div><p>재료를 맞힌 시간 비율, 3인칭 16편</p></div>
+</div>
+<p class="lead" style="margin-top:34px">기업이 1주차에 요청한 대로 <b>무엇을 놓치는지</b>도 함께 남겼습니다. 양념 투입과 손질 시작은 싼 계산으로는 우연 수준이었습니다.</p>
+</div>
+<div class="src">0.657: S1 + Luna 1초 판독, 영상별 경계 수 맞춤, 잠근 35편(174.8분), 행위·대상 F1 평균 ±2초, 결정적 재채점 1회, +0.034 (95% 구간 +0.008~+0.057) (experiments/boundary_detection/20261109_S15P31E109-504_eg2_luna). 나머지는 T1·T3 장과 같은 출처.</div></section>
+
+<!-- 12. 결과: 알파 -->
+<section class="slide"><div class="top"><span class="sec">구간 3 · 결과</span><span>요구 + 알파</span><span class="num"></span></div>
+<div class="body">
+<h1>요구 밖에서 만든 것과 <em>아직 비어 있는 것</em></h1>
+<div class="grid g4">
+<div class="card"><span class="k">요리 앱</span><div class="v" style="font-size:48px">APK 0.4.11</div><p>직접 배포 중. 찍기, AI 단계 나누기, 사용자가 고치기</p></div>
+<div class="card blank"><span class="need">여기에 필요한 수치</span><span class="what">수집 이벤트 실제 편수·용량</span></div>
+<div class="card"><span class="k">플레이스토어</span><div class="v" style="font-size:48px">합의</div><p>로보터블 계정으로 등록하기로 함. 진행 기록 없음</p></div>
+<div class="card"><span class="k">산출물 반출</span><div class="v" style="font-size:48px">합의</div><p>최종 산출물은 GitLab으로. 진행 기록 없음</p></div>
+</div>
+<p class="lead" style="margin-top:34px">사용자가 AI 단계를 고치는 화면은 명세서의 추가 기능 후보 <b>"사용자 확인 인터페이스"</b>에 답한 것입니다.</p>
+</div>
+<div class="src">앱 버전: 커밋 6bdfc5edc1(11/20), 빌드 스크립트에 "debug-signed; not for the Play Store". 플레이스토어·GitLab: 7주차 일지 4항. 테스터 수·처리 영상 수·API 사용액은 확인한 기록 없음.</div></section>
+
+<!-- 13. 예상 질문 1 -->
+<section class="slide"><div class="top"><span class="sec">부록</span><span>예상 질문과 답 1</span><span class="num"></span></div>
+<div class="body">
+<h1>예상 질문과 답</h1>
+<div class="qa">
+<div><p class="q">그 정답 라벨은 누가 만들었나요?</p><p class="a">팀원이 검수한 라벨과 공개 데이터 EPIC-KITCHENS의 사람 라벨입니다. 로보터블 시트는 작성 기록이 없어 보조로만 썼습니다.</p></div>
+<div><p class="q">"0.7대에서 멈췄다"는 어느 자료 값인가요?</p><p class="a">로보터블 시트 기준 0.72입니다. 우리 사람 라벨로는 0.58이었습니다.</p></div>
+<div><p class="q">사람끼리는 얼마나 맞나요?</p><p class="a">2명·6편에서는 0.81~0.86, 6명·7편에서는 평균 0.55였습니다. 그래서 위치 F1 대신 사진으로 판정하는 자를 만들었습니다.</p></div>
+<div><p class="q">몇 번 돌린 결과인가요?</p><p class="a">27B 비교는 같은 23편에서 한 번씩입니다. 우연 폭은 95% 구간으로 함께 적었습니다.</p></div>
+</div>
+</div>
+<div class="src">답의 근거는 모두 A_근거수치.md 2·3절에 출처와 함께 있습니다.</div></section>
+
+<!-- 14. 예상 질문 2 -->
+<section class="slide"><div class="top"><span class="sec">부록</span><span>예상 질문과 답 2</span><span class="num"></span></div>
+<div class="body">
+<h1>예상 질문과 답</h1>
+<div class="qa">
+<div><p class="q">정말 외부 API를 안 쓰나요?</p><p class="a">처리할 때는 0회입니다. 모델이 우리 GPU 안에서만 돕니다. 학습용 선생 답을 만들 때는 Claude를 썼습니다.</p></div>
+<div><p class="q">160원은 실제 청구액인가요?</p><p class="a">아닙니다. GPU 정가에 처리 시간을 곱한 추정이고 3초 간격 기준입니다. GPU를 늘 켜 두는 비용은 따로입니다.</p></div>
+<div><p class="q">1인칭 영상에서도 좋아졌나요?</p><p class="a">아니요, 61.9%와 62.1%로 같았습니다. 로봇 주방과 같은 고정 카메라(3인칭)를 주 지표로 삼았습니다.</p></div>
+<div><p class="q">지금 앱 조건에서 잰 값인가요?</p><p class="a">아직 아닙니다. 운영은 1초 간격·L40이고, 발표한 값은 3초 간격·A100입니다.</p></div>
+</div>
+</div>
+<div class="src">1인칭 7편: 작업 793 결과. 상시 GPU 비용 하루 약 21~43달러 어림: 실험 나무 마디 4-7.</div></section>
+
+<div class="hint">↑ ↓ 키로 장 이동</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var frames=slides.map(function(s,i){
+    var f=document.createElement('div');f.className='frame';s.parentNode.insertBefore(f,s);f.appendChild(s);
+    var n=s.querySelector('.num');if(n)n.textContent=(i+1)+' / '+slides.length;return f;
+  });
+  function fit(){
+    var w=Math.min(document.documentElement.clientWidth-32,1600),sc=w/1920;
+    frames.forEach(function(f,i){f.style.width=w+'px';f.style.height=(1080*sc)+'px';slides[i].style.transform='scale('+sc+')';});
+  }
+  fit();window.addEventListener('resize',fit);
+  function cur(){var y=window.scrollY+10,k=0;frames.forEach(function(f,i){if(f.offsetTop<=y)k=i;});return k;}
+  document.addEventListener('keydown',function(e){
+    var k=cur();
+    if(e.key==='ArrowDown'||e.key==='PageDown'||e.key===' '){k=Math.min(k+1,frames.length-1);}
+    else if(e.key==='ArrowUp'||e.key==='PageUp'){k=Math.max(k-1,0);}else return;
+    e.preventDefault();window.scrollTo({top:frames[k].offsetTop-16,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-569",
+  "title": "폴더블 QA를 위한 앱 기능과 실행 경로 조사",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-569",
+  "snapshot": {
+    "head": "911933b52bb7dfac4bcff062e0556c116376c111",
+    "dirty": false,
+    "digest": "c3ea48e3994ba8e30ce397496a9cebeacf3da0bc2bc1d4d0b4b1c51d4792aefb",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "login": {
+      "path": "apps/cooking_app/src/app/login.tsx",
+      "sha256": "6e8a9caa851441c1b01db8a4d4ee0b6637bde03ad37264ddafbb918274553916",
+      "start_line": 25,
+      "end_line": 48,
+      "commit": "911933b52bb7dfac4bcff062e0556c116376c111"
+    },
+    "service": {
+      "path": "apps/cooking_app/src/lib/appsvc.ts",
+      "sha256": "5cef0acaf21e1af322bddd6ad6b250303d0fc6577bcb609249d6dfec65eeb251",
+      "start_line": 20,
+      "end_line": 34,
+      "commit": "911933b52bb7dfac4bcff062e0556c116376c111"
+    },
+    "ratings": {
+      "path": "services/app-service/src/main/java/com/robotable/app/RatingApi.java",
+      "sha256": "0bae6c6b4c8ae2c96047abae0e0991cf8756c0e1042f6c206e4d06304a0d9d5e",
+      "start_line": 36,
+      "end_line": 76,
+      "commit": "911933b52bb7dfac4bcff062e0556c116376c111"
+    },
+    "reward": {
+      "path": "services/app-service/src/main/java/com/robotable/app/RewardApi.java",
+      "sha256": "9b615da45c55055b772c13e5fb4fd5bbb461cd78f2a2802d8b031d6e0202478d",
+      "start_line": 32,
+      "end_line": 90,
+      "commit": "911933b52bb7dfac4bcff062e0556c116376c111"
+    }
+  },
+  "steps": [
+    {
+      "id": "login",
+      "title": "로그인 복귀",
+      "source_ids": [
+        "login"
+      ],
+      "explanation": "로그인 후 앱 서비스에 연결을 시도하고 이전 화면으로 돌아갑니다. 연결 실패를 삼키므로 로그인 성공만으로 서버 저장을 확정할 수 없습니다.",
+      "input": "화면 동작 또는 HTTP 요청",
+      "output": "화면 이동 또는 서버 응답",
+      "reason": "시험 대상과 관찰할 결과를 연결합니다.",
+      "question": "이 코드만으로 실기기 통과를 알 수 있나요?",
+      "answer": "아니요. 실행 환경과 결과를 따로 확인해야 합니다.",
+      "next": [
+        "service"
+      ]
+    },
+    {
+      "id": "service",
+      "title": "앱 서비스 주소",
+      "source_ids": [
+        "service"
+      ],
+      "explanation": "웹은 현재 출처를 쓰고 네이티브는 팀 서버를 사용합니다. 실제 연결 성공은 별도 시험이 필요합니다.",
+      "input": "화면 동작 또는 HTTP 요청",
+      "output": "화면 이동 또는 서버 응답",
+      "reason": "시험 대상과 관찰할 결과를 연결합니다.",
+      "question": "이 코드만으로 실기기 통과를 알 수 있나요?",
+      "answer": "아니요. 실행 환경과 결과를 따로 확인해야 합니다.",
+      "next": [
+        "ratings"
+      ]
+    },
+    {
+      "id": "ratings",
+      "title": "사용자 평가 저장",
+      "source_ids": [
+        "ratings"
+      ],
+      "explanation": "평가 요청의 인증과 입력을 살펴봅니다. 사용자 평가는 검수된 정답이 아닙니다.",
+      "input": "화면 동작 또는 HTTP 요청",
+      "output": "화면 이동 또는 서버 응답",
+      "reason": "시험 대상과 관찰할 결과를 연결합니다.",
+      "question": "이 코드만으로 실기기 통과를 알 수 있나요?",
+      "answer": "아니요. 실행 환경과 결과를 따로 확인해야 합니다.",
+      "next": [
+        "reward"
+      ]
+    },
+    {
+      "id": "reward",
+      "title": "리워드 신청",
+      "source_ids": [
+        "reward"
+      ],
+      "explanation": "신청 API와 사용자 확인을 살펴봅니다. 가상돈과 격리 DB로 실제 원장 결과를 확인해야 합니다.",
+      "input": "화면 동작 또는 HTTP 요청",
+      "output": "화면 이동 또는 서버 응답",
+      "reason": "시험 대상과 관찰할 결과를 연결합니다.",
+      "question": "이 코드만으로 실기기 통과를 알 수 있나요?",
+      "answer": "아니요. 실행 환경과 결과를 따로 확인해야 합니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "login",
+      "to": "service",
+      "kind": "reading_order",
+      "source_ids": []
+    },
+    {
+      "from": "service",
+      "to": "ratings",
+      "kind": "reading_order",
+      "source_ids": []
+    },
+    {
+      "from": "ratings",
+      "to": "reward",
+      "kind": "reading_order",
+      "source_ids": []
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-569",
+    "walkthrough_id": "S15P31E109-569",
+    "snapshot_digest": "c3ea48e3994ba8e30ce397496a9cebeacf3da0bc2bc1d4d0b4b1c51d4792aefb"
+  },
+  "limitations": [
+    "정적 코드 조사이며 실제 기기·운영 기능·DB 검증 결과가 아닙니다.",
+    "운영 버전과 이 소스의 일치 여부는 확인하지 않았습니다."
+  ]
+}

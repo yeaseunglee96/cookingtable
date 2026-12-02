@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-224",
+  "title": "How do fixed research records, task status and evidence actions stay honest and usable?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-224",
+  "snapshot": {
+    "head": "6924462621d502d784f7eb17af811c2a99873576",
+    "dirty": true,
+    "digest": "6f138d7983c7436f2bb9f5f0534841bae2fdf32b7c5c57f98269762bdaf2a9e6",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "contract": {
+      "path": "tools/admin_dashboard/research.js",
+      "sha256": "2b05754f05cf94db99c8eda7f1021e84133149d2e31ac07303ceb95a3450f323",
+      "start_line": 29,
+      "end_line": 30
+    },
+    "status": {
+      "path": "tools/admin_dashboard/research.js",
+      "sha256": "2b05754f05cf94db99c8eda7f1021e84133149d2e31ac07303ceb95a3450f323",
+      "start_line": 31,
+      "end_line": 32
+    },
+    "evidence": {
+      "path": "tools/admin_dashboard/research.js",
+      "sha256": "2b05754f05cf94db99c8eda7f1021e84133149d2e31ac07303ceb95a3450f323",
+      "start_line": 33,
+      "end_line": 42
+    },
+    "before": {
+      "path": "tools/admin_dashboard/verification/task224-blind-before.json",
+      "sha256": "21942e6644ac700d3538d1c83dbe3e83708a5cc8eba6c57c323c6cba58f7628b",
+      "start_line": 1,
+      "end_line": 50
+    },
+    "after": {
+      "path": "tools/admin_dashboard/verification/task224-blind-after.json",
+      "sha256": "4cdc038e2fff3ee1d02e7d7a64dbe58b60bf856a4d74e178571662aceaeb1ae4",
+      "start_line": 1,
+      "end_line": 96
+    },
+    "checks": {
+      "path": "tools/admin_dashboard/verification/task224-checks.json",
+      "sha256": "740a76c4c40deabe1dfb77744ae5005dc1597ad31512e0070c3c0d965b0c4ee3",
+      "start_line": 1,
+      "end_line": 44
+    }
+  },
+  "steps": [
+    {
+      "id": "contract",
+      "title": "1. Keep fallback distinct from current source",
+      "source_ids": [
+        "contract"
+      ],
+      "explanation": "mount resets source state before showing a fixed export; generation guards old requests, and errors retain honest last-source clocks.",
+      "input": "Actual source observation or explicitly labeled review/test evidence",
+      "output": "Keep fallback distinct from current source",
+      "reason": "Preserve source truth and an understandable safe nextaction",
+      "question": "Can a new fallback inherit the previous server badge?",
+      "answer": "No. Mount resets to snapshot before rendering; only a real successful read sets server.",
+      "next": [
+        "status"
+      ]
+    },
+    {
+      "id": "status",
+      "title": "2. Separate task status, substage and connection",
+      "source_ids": [
+        "status"
+      ],
+      "explanation": "A dated fixed export is not current worker activity. Existing Runtime OPS connection followed by returning to Research provides the actual GET path.",
+      "input": "Actual source observation or explicitly labeled review/test evidence",
+      "output": "Separate task status, substage and connection",
+      "reason": "Preserve source truth and an understandable safe nextaction",
+      "question": "Does researchactive prove a worker is alive?",
+      "answer": "No. Producer task state, substage completion and next-poll/worker liveness are separate.",
+      "next": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "evidence",
+      "title": "3. Make evidence action visible and stable across refresh",
+      "source_ids": [
+        "evidence"
+      ],
+      "explanation": "A real target disclosure receives focus, aria-controls/expanded and retained feedback. No groups produces a disabled explained action; exact source scopes are retained.",
+      "input": "Actual source observation or explicitly labeled review/test evidence",
+      "output": "Make evidence action visible and stable across refresh",
+      "reason": "Preserve source truth and an understandable safe nextaction",
+      "question": "Can normal polling erase evidencefeedback or focus?",
+      "answer": "The selected evidence feedback and summary focus are preserved; no stage or duration is invented.",
+      "next": [
+        "before"
+      ]
+    },
+    {
+      "id": "before",
+      "title": "4. Fresh first-contact findings",
+      "source_ids": [
+        "before"
+      ],
+      "explanation": "An unprimed Luna reviewer identified fixed/current and task/substage confusion plus a seemingly inert evidence action. Raw findings are preserved.",
+      "input": "Actual source observation or explicitly labeled review/test evidence",
+      "output": "Fresh first-contact findings",
+      "reason": "Preserve source truth and an understandable safe nextaction",
+      "question": "Was its screenshot file successfully saved?",
+      "answer": "No. The raw report says unavailable; the beforePNG is a separately labeled OPS reproduction.",
+      "next": [
+        "after"
+      ]
+    },
+    {
+      "id": "after",
+      "title": "5. Independent post-change first contact",
+      "source_ids": [
+        "after"
+      ],
+      "explanation": "A second fresh reviewer correctly interpreted a dated disconnected record, limiteddiagnostic metrics, non-model derivation time and evidence navigation. Remaining limitations are retained.",
+      "input": "Actual source observation or explicitly labeled review/test evidence",
+      "output": "Independent post-change first contact",
+      "reason": "Preserve source truth and an understandable safe nextaction",
+      "question": "Does this establish statistical usability effectiveness?",
+      "answer": "No. It is bounded qualitative review, not a benchmark or human-quality experiment.",
+      "next": [
+        "checks"
+      ]
+    },
+    {
+      "id": "checks",
+      "title": "6. Read renderer and actual browser proof",
+      "source_ids": [
+        "checks"
+      ],
+      "explanation": "Five new rendererchecks plus41priorchecks passed. Actual desktop/mobile and authenticated7group observation are separate from test-only fixtures.",
+      "input": "Actual source observation or explicitly labeled review/test evidence",
+      "output": "Read renderer and actual browser proof",
+      "reason": "Preserve source truth and an understandable safe nextaction",
+      "question": "Were model jobs, worker commands or new DTO routes needed?",
+      "answer": "No. ExistingGET and memory OPS rights were retained; only qualitativeLuna reviews were explicitly requested.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "contract",
+      "to": "status",
+      "kind": "data_flow",
+      "source_ids": [
+        "contract",
+        "status"
+      ],
+      "explanation": "Actual source state controls fixed-record versus server-response presentation."
+    },
+    {
+      "from": "evidence",
+      "to": "status",
+      "kind": "calls",
+      "source_ids": [
+        "evidence",
+        "status"
+      ],
+      "explanation": "paint calls taskReportLabel and connectionNote."
+    },
+    {
+      "from": "before",
+      "to": "evidence",
+      "kind": "reading_order",
+      "source_ids": [
+        "before",
+        "evidence"
+      ],
+      "explanation": "The reported ambiguity informs the state and feedback fixes."
+    },
+    {
+      "from": "evidence",
+      "to": "checks",
+      "kind": "data_flow",
+      "source_ids": [
+        "evidence",
+        "checks"
+      ],
+      "explanation": "Renderer and browser checks verify the actual interaction and boundaries."
+    },
+    {
+      "from": "after",
+      "to": "checks",
+      "kind": "data_flow",
+      "source_ids": [
+        "after",
+        "checks"
+      ],
+      "explanation": "Post-change independent review is recorded without claiming a quantitative effectiveness score."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-224",
+    "walkthrough_id": "S15P31E109-224",
+    "snapshot_digest": "6f138d7983c7436f2bb9f5f0534841bae2fdf32b7c5c57f98269762bdaf2a9e6"
+  },
+  "limitations": [
+    "Agent-authored reading map, not a complete automatic call graph.",
+    "A changed source must fail409; reader markers do not authorize merge."
+  ]
+}

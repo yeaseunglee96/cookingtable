@@ -1,0 +1,394 @@
+{
+ "rule": "F5 참조가 있는 AI100 중 개발10·검증 풀·W4A16 보정 8편·408 선택 목록(dev·test·s1)과 그 원본(source_key)을 모두 뺀 96초 이상 클립을 sha256('435-O|clip') 순으로, 원본이 겹치지 않게 48구간이 찰 때까지 더한다. 클립마다 24초 격자 창(시작초 24의 배수) 중 F5 Luna 1초 참조(by_d 8) 경계가 없는 창 최대 1개, 나머지는 있는 창으로 최대 3개를 sha256('435-O|clip|start') 순. 남은 긴 클립이 없어 600초 조건(처음 안)은 버렸다. 교정 표본이며 최종 검증 아님. 그래도 24구간뿐이라, 개발10 중 2026-11-06 판독 방식 시험(day5) 표본에 쓰지 않은 4클립에서 변화 없는 창 최대 2개·나머지 있는 창으로 6개씩 24구간을 더했다(stratum=dev10_unused, 이 4클립은 day4 전체 비교에는 쓰였다). 두 묶음을 따로 보고한다.",
+ "excluded_clip_count": 72,
+ "clips": [
+  "ai100-68e230879d46",
+  "ai100-f857a250bac9",
+  "ai100-95baae1cfdfb",
+  "ai100-13549f42da9d",
+  "ai100-3ce9bf3cac1d",
+  "ai100-f58475f04b2f",
+  "ai100-3958c6b18a9e",
+  "ai100-72aee31d55be",
+  "ai100-d4fdd2125c99",
+  "ai100-b50c4ff11275",
+  "ai100-bcf4b4eacff3",
+  "ai100-499881c091ea"
+ ],
+ "notes": {
+  "ai100-68e230879d46": {
+   "n": 120,
+   "windows": 5,
+   "change": 3,
+   "no_change": 2,
+   "picked": 3
+  },
+  "ai100-f857a250bac9": {
+   "n": 120,
+   "windows": 5,
+   "change": 4,
+   "no_change": 1,
+   "picked": 3
+  },
+  "ai100-95baae1cfdfb": {
+   "n": 102,
+   "windows": 4,
+   "change": 3,
+   "no_change": 1,
+   "picked": 3
+  },
+  "ai100-13549f42da9d": {
+   "n": 97,
+   "windows": 4,
+   "change": 4,
+   "no_change": 0,
+   "picked": 3
+  },
+  "ai100-3ce9bf3cac1d": {
+   "n": 167,
+   "windows": 6,
+   "change": 5,
+   "no_change": 1,
+   "picked": 3
+  },
+  "ai100-f58475f04b2f": {
+   "n": 118,
+   "windows": 4,
+   "change": 3,
+   "no_change": 1,
+   "picked": 3
+  },
+  "ai100-3958c6b18a9e": {
+   "n": 161,
+   "windows": 6,
+   "change": 6,
+   "no_change": 0,
+   "picked": 3
+  },
+  "ai100-72aee31d55be": {
+   "n": 111,
+   "windows": 4,
+   "change": 3,
+   "no_change": 1,
+   "picked": 3
+  },
+  "ai100-d4fdd2125c99": {
+   "n": 1085,
+   "windows": 45,
+   "change": 38,
+   "no_change": 7,
+   "picked": 6
+  },
+  "ai100-b50c4ff11275": {
+   "n": 610,
+   "windows": 25,
+   "change": 20,
+   "no_change": 5,
+   "picked": 6
+  },
+  "ai100-bcf4b4eacff3": {
+   "n": 427,
+   "windows": 17,
+   "change": 11,
+   "no_change": 6,
+   "picked": 6
+  },
+  "ai100-499881c091ea": {
+   "n": 294,
+   "windows": 12,
+   "change": 11,
+   "no_change": 1,
+   "picked": 6
+  }
+ },
+ "windows": [
+  {
+   "clip": "ai100-68e230879d46",
+   "start": 48,
+   "ref_change": false,
+   "stratum": "new_short"
+  },
+  {
+   "clip": "ai100-68e230879d46",
+   "start": 72,
+   "ref_change": true,
+   "stratum": "new_short"
+  },
+  {
+   "clip": "ai100-68e230879d46",
+   "start": 96,
+   "ref_change": true,
+   "stratum": "new_short"
+  },
+  {
+   "clip": "ai100-f857a250bac9",
+   "start": 0,
+   "ref_change": true,
+   "stratum": "new_short"
+  },
+  {
+   "clip": "ai100-f857a250bac9",
+   "start": 24,
+   "ref_change": true,
+   "stratum": "new_short"
+  },
+  {
+   "clip": "ai100-f857a250bac9",
+   "start": 96,
+   "ref_change": false,
+   "stratum": "new_short"
+  },
+  {
+   "clip": "ai100-95baae1cfdfb",
+   "start": 24,
+   "ref_change": false,
+   "stratum": "new_short"
+  },
+  {
+   "clip": "ai100-95baae1cfdfb",
+   "start": 48,
+   "ref_change": true,
+   "stratum": "new_short"
+  },
+  {
+   "clip": "ai100-95baae1cfdfb",
+   "start": 72,
+   "ref_change": true,
+   "stratum": "new_short"
+  },
+  {
+   "clip": "ai100-13549f42da9d",
+   "start": 0,
+   "ref_change": true,
+   "stratum": "new_short"
+  },
+  {
+   "clip": "ai100-13549f42da9d",
+   "start": 24,
+   "ref_change": true,
+   "stratum": "new_short"
+  },
+  {
+   "clip": "ai100-13549f42da9d",
+   "start": 48,
+   "ref_change": true,
+   "stratum": "new_short"
+  },
+  {
+   "clip": "ai100-3ce9bf3cac1d",
+   "start": 48,
+   "ref_change": false,
+   "stratum": "new_short"
+  },
+  {
+   "clip": "ai100-3ce9bf3cac1d",
+   "start": 96,
+   "ref_change": true,
+   "stratum": "new_short"
+  },
+  {
+   "clip": "ai100-3ce9bf3cac1d",
+   "start": 120,
+   "ref_change": true,
+   "stratum": "new_short"
+  },
+  {
+   "clip": "ai100-f58475f04b2f",
+   "start": 0,
+   "ref_change": true,
+   "stratum": "new_short"
+  },
+  {
+   "clip": "ai100-f58475f04b2f",
+   "start": 24,
+   "ref_change": false,
+   "stratum": "new_short"
+  },
+  {
+   "clip": "ai100-f58475f04b2f",
+   "start": 48,
+   "ref_change": true,
+   "stratum": "new_short"
+  },
+  {
+   "clip": "ai100-3958c6b18a9e",
+   "start": 0,
+   "ref_change": true,
+   "stratum": "new_short"
+  },
+  {
+   "clip": "ai100-3958c6b18a9e",
+   "start": 24,
+   "ref_change": true,
+   "stratum": "new_short"
+  },
+  {
+   "clip": "ai100-3958c6b18a9e",
+   "start": 120,
+   "ref_change": true,
+   "stratum": "new_short"
+  },
+  {
+   "clip": "ai100-72aee31d55be",
+   "start": 0,
+   "ref_change": false,
+   "stratum": "new_short"
+  },
+  {
+   "clip": "ai100-72aee31d55be",
+   "start": 48,
+   "ref_change": true,
+   "stratum": "new_short"
+  },
+  {
+   "clip": "ai100-72aee31d55be",
+   "start": 72,
+   "ref_change": true,
+   "stratum": "new_short"
+  },
+  {
+   "clip": "ai100-d4fdd2125c99",
+   "start": 24,
+   "ref_change": true,
+   "stratum": "dev10_unused"
+  },
+  {
+   "clip": "ai100-d4fdd2125c99",
+   "start": 48,
+   "ref_change": true,
+   "stratum": "dev10_unused"
+  },
+  {
+   "clip": "ai100-d4fdd2125c99",
+   "start": 192,
+   "ref_change": false,
+   "stratum": "dev10_unused"
+  },
+  {
+   "clip": "ai100-d4fdd2125c99",
+   "start": 240,
+   "ref_change": false,
+   "stratum": "dev10_unused"
+  },
+  {
+   "clip": "ai100-d4fdd2125c99",
+   "start": 312,
+   "ref_change": true,
+   "stratum": "dev10_unused"
+  },
+  {
+   "clip": "ai100-d4fdd2125c99",
+   "start": 960,
+   "ref_change": true,
+   "stratum": "dev10_unused"
+  },
+  {
+   "clip": "ai100-b50c4ff11275",
+   "start": 0,
+   "ref_change": true,
+   "stratum": "dev10_unused"
+  },
+  {
+   "clip": "ai100-b50c4ff11275",
+   "start": 24,
+   "ref_change": true,
+   "stratum": "dev10_unused"
+  },
+  {
+   "clip": "ai100-b50c4ff11275",
+   "start": 144,
+   "ref_change": false,
+   "stratum": "dev10_unused"
+  },
+  {
+   "clip": "ai100-b50c4ff11275",
+   "start": 168,
+   "ref_change": false,
+   "stratum": "dev10_unused"
+  },
+  {
+   "clip": "ai100-b50c4ff11275",
+   "start": 288,
+   "ref_change": true,
+   "stratum": "dev10_unused"
+  },
+  {
+   "clip": "ai100-b50c4ff11275",
+   "start": 312,
+   "ref_change": true,
+   "stratum": "dev10_unused"
+  },
+  {
+   "clip": "ai100-bcf4b4eacff3",
+   "start": 0,
+   "ref_change": true,
+   "stratum": "dev10_unused"
+  },
+  {
+   "clip": "ai100-bcf4b4eacff3",
+   "start": 120,
+   "ref_change": true,
+   "stratum": "dev10_unused"
+  },
+  {
+   "clip": "ai100-bcf4b4eacff3",
+   "start": 144,
+   "ref_change": true,
+   "stratum": "dev10_unused"
+  },
+  {
+   "clip": "ai100-bcf4b4eacff3",
+   "start": 264,
+   "ref_change": false,
+   "stratum": "dev10_unused"
+  },
+  {
+   "clip": "ai100-bcf4b4eacff3",
+   "start": 336,
+   "ref_change": false,
+   "stratum": "dev10_unused"
+  },
+  {
+   "clip": "ai100-bcf4b4eacff3",
+   "start": 360,
+   "ref_change": true,
+   "stratum": "dev10_unused"
+  },
+  {
+   "clip": "ai100-499881c091ea",
+   "start": 72,
+   "ref_change": true,
+   "stratum": "dev10_unused"
+  },
+  {
+   "clip": "ai100-499881c091ea",
+   "start": 144,
+   "ref_change": true,
+   "stratum": "dev10_unused"
+  },
+  {
+   "clip": "ai100-499881c091ea",
+   "start": 192,
+   "ref_change": true,
+   "stratum": "dev10_unused"
+  },
+  {
+   "clip": "ai100-499881c091ea",
+   "start": 216,
+   "ref_change": true,
+   "stratum": "dev10_unused"
+  },
+  {
+   "clip": "ai100-499881c091ea",
+   "start": 240,
+   "ref_change": true,
+   "stratum": "dev10_unused"
+  },
+  {
+   "clip": "ai100-499881c091ea",
+   "start": 264,
+   "ref_change": false,
+   "stratum": "dev10_unused"
+  }
+ ]
+}

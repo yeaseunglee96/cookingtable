@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-842",
+  "title": "이미 저장된 판독 초안(마지막 끝이 영상보다 1초 늦음)의 기록 없는 확인 완료는 왜 DB 에서 거절됐고, 어떻게 받아 주게 했나?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-842",
+  "issues": [
+    {
+      "key": "S15P31E109-842",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-842",
+      "relation": "implements"
+    },
+    {
+      "key": "S15P31E109-841",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-841",
+      "relation": "relates"
+    },
+    {
+      "key": "S15P31E109-783",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-783",
+      "relation": "relates"
+    },
+    {
+      "key": "S15P31E109-269",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-269",
+      "relation": "relates"
+    }
+  ],
+  "snapshot": {
+    "head": "c011ecfe28f8ebbfbb5aeb26f8ff218c7d239c1c",
+    "dirty": false,
+    "digest": "363ee3c6933e3fc0a5a4fede6a61c98988fd929b923ce96b8facc8e5f4882596",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "proc-seconds": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AnalysisOriginalProcessor.java",
+      "sha256": "8849433eb3d4578ae8188cddcaf266bef955d37aa3813ae6dc7addec2b7049d1",
+      "start_line": 171,
+      "end_line": 172
+    },
+    "proc-steps": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AnalysisOriginalProcessor.java",
+      "sha256": "8849433eb3d4578ae8188cddcaf266bef955d37aa3813ae6dc7addec2b7049d1",
+      "start_line": 319,
+      "end_line": 344
+    },
+    "proc-publish": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AnalysisOriginalProcessor.java",
+      "sha256": "8849433eb3d4578ae8188cddcaf266bef955d37aa3813ae6dc7addec2b7049d1",
+      "start_line": 256,
+      "end_line": 259
+    },
+    "step-bounds": {
+      "path": "services/app-service/src/main/java/com/robotable/app/StepBounds.java",
+      "sha256": "14cf71bb89420f52b471398d963d8d2c077aa00cb6a2df0a724cd85ed35c5174",
+      "start_line": 14,
+      "end_line": 27
+    },
+    "rating-check": {
+      "path": "services/app-service/src/main/java/com/robotable/app/RatingApi.java",
+      "sha256": "3c4aa7ad0c91eb3f1674c906af6ba0370b53f3d942a90ad199bdc98a695cc687",
+      "start_line": 118,
+      "end_line": 126
+    },
+    "review-checks": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ReviewApi.java",
+      "sha256": "409612a18ee87f3f2a9fb1959a0f7f03d021a3bd17cdc1edccf80e06f4cb97da",
+      "start_line": 313,
+      "end_line": 321
+    },
+    "review-complete": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ReviewApi.java",
+      "sha256": "409612a18ee87f3f2a9fb1959a0f7f03d021a3bd17cdc1edccf80e06f4cb97da",
+      "start_line": 219,
+      "end_line": 230
+    },
+    "review-insert": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ReviewApi.java",
+      "sha256": "409612a18ee87f3f2a9fb1959a0f7f03d021a3bd17cdc1edccf80e06f4cb97da",
+      "start_line": 264,
+      "end_line": 272
+    },
+    "sql-v32-before": {
+      "path": "services/app-service/src/main/resources/db/migration/V32__review_event_integrity.sql",
+      "sha256": "f8b6b63f463349bacc85d28be110596a68f2f18a16322ca36a4769b806322582",
+      "start_line": 91,
+      "end_line": 91
+    },
+    "sql-v51": {
+      "path": "services/app-service/src/main/resources/db/migration/V51__draft_end_tolerance.sql",
+      "sha256": "7a01030ba391e6639c3c0dc66ae762c64fca04f225a47cb22527182cc5c5ae5d",
+      "start_line": 12,
+      "end_line": 24
+    },
+    "test-e2e": {
+      "path": "services/app-service/src/test/java/com/robotable/app/AnalysisOriginalProcessorTest.java",
+      "sha256": "d91edcbf88ad6167633dc1096c3de769da798a25c5d51a80c65b599f3be50413",
+      "start_line": 334,
+      "end_line": 348
+    },
+    "test-http": {
+      "path": "services/app-service/src/test/java/com/robotable/app/DraftEndDbToleranceTest.java",
+      "sha256": "c1483175ad64b724d1f0b154a33de188cd28292bdbd6d9b515ca5e9a89fb6820",
+      "start_line": 84,
+      "end_line": 114
+    },
+    "test-sql": {
+      "path": "services/app-service/src/test/java/com/robotable/app/DraftEndDbToleranceTest.java",
+      "sha256": "c1483175ad64b724d1f0b154a33de188cd28292bdbd6d9b515ca5e9a89fb6820",
+      "start_line": 141,
+      "end_line": 165
+    }
+  },
+  "steps": [
+    {
+      "id": "entry",
+      "title": "1. 문제와 이미 병합된 고침: 올림 초 → 마지막 끝 121 → 검사들의 여유 차이 (841)",
+      "source_ids": [
+        "proc-seconds",
+        "proc-steps",
+        "step-bounds",
+        "rating-check",
+        "review-checks"
+      ],
+      "explanation": "원본 서버 판독의 process 는 영상 줄기 길이를 올림한 정수 초(seconds)로 1초마다 사진을 뽑아 읽습니다(proc-seconds). 120.163초 영상은 121초가 되고 모델의 마지막 단계는 121에서 끝납니다. 수정 전에는 이 값이 그대로 step_read_draft 에 등록됐고, 별점(RatingApi.checkDraft)과 기록 없는 확인 완료(ReviewApi, DB 함수)는 영상+0.5초까지만 받아 422 였습니다. 효준의 S15P31E109-841(a62362afb5, 이미 master)이 이를 고쳤습니다: steps 는 단계 끝을 기록 길이로 자르고 길이가 없어진 단계는 버리며(proc-steps), StepBounds 의 1초(step-bounds)를 별점(rating-check)·확인 수정본·확인 완료(review-checks)·기록장 저장이 함께 씁니다. 그 고침은 DB 를 바꾸지 않았습니다.",
+      "input": "모델 recipe(올림 초 기준), 기록 길이 record.duration_s, 확인 세션의 영상 길이(앱이 올림한 값)",
+      "output": "새로 등록되는 초안은 기록 길이에서 끝나고, 이미 저장된 초안은 영상+1초까지 Java 검사를 통과",
+      "reason": "이번 Task 가 남은 곳(이미 저장된 초안의 기록 없는 확인 완료)이 어디인지 가르려고",
+      "question": "그럼 이미 저장된 121 초안의 확인 완료는 841 만으로 저장되나요?",
+      "answer": "아닙니다. Java 검사는 통과하지만 확인 완료를 저장하는 INSERT 의 트리거가 DB 함수 review_completion_matches(V32)를 부르고, 그 함수는 기록 없는 확인에 0.5초만 허용했습니다. 그래서 거절되고, 841 은 그 거절을 500 대신 422 로 답하게만 했습니다(review-insert).",
+      "next": [
+        "database"
+      ]
+    },
+    {
+      "id": "database",
+      "title": "2. 남은 곳: DB 함수 review_completion_matches 가 기록 없는 확인에 0.5초만 허용했다 → V51 로 1초",
+      "source_ids": [
+        "review-complete",
+        "review-insert",
+        "sql-v32-before",
+        "sql-v51"
+      ],
+      "explanation": "기록 없는 확인 완료(앱이 쓰는 길: POST /reviews/{id}/events)는 review_event 에 INSERT 되고, 트리거 review_event_owner_guard 가 review_completion_matches 를 불러 제출한 단계가 불변 초안과 같은지(맞음)/다른지(고침)와 영상 끝 안인지를 DB 안에서 한 번 더 검사합니다. V32 는 이 함수에서 기록이 없으면 0.5초, 있으면 1초를 썼습니다(sql-v32-before). V51 은 같은 함수를 CREATE OR REPLACE 로 바꿔 둘 다 1초로 맞춥니다(sql-v51): 바뀐 것은 허용 초 하나(CASE … → 1)이고 불변 초안과의 비교·순서·양의 길이·1초 넘는 끝의 거절은 그대로입니다. Java 쪽(review-complete)은 841 에서 이미 1초이므로 둘이 같아집니다. 함수 소유자와 Flyway 실행 계정은 운영에서 같은 robotable_app 입니다(읽기 전용 조회로 확인).",
+      "input": "저장된 초안, 확인 세션의 영상 길이(기록 없는 세션), 사람이 제출한 단계(accepted_steps 또는 review revision)",
+      "output": "트리거가 허용(저장) 또는 check_violation(Java 가 422 로 답함)",
+      "reason": "이미 저장된 초안(운영 3개, 영상+0.84초 이하)이 기기에 보관된 확인을 다시 보냈을 때 저장되게 하려고. 초안은 고칠 수 없고 앱도 바꾸지 않기 때문",
+      "question": "마이그레이션이 운영에서 위험하지 않나요?",
+      "answer": "함수 하나를 같은 이름·인자로 바꾸는 것이라 테이블·행은 건드리지 않고, Flyway 는 한 트랜잭션으로 적용합니다. 예전 jar 로 되돌려도 새 함수는 더 많은 경우를 받아 줄 뿐이라 동작합니다. 번호 V51 은 열린 Draft MR !659(S15P31E109-839)와 겹치므로 먼저 병합되는 쪽이 가지고 나중 쪽이 바꿉니다.",
+      "next": [
+        "path"
+      ]
+    },
+    {
+      "id": "path",
+      "title": "3. 전체 경로 확인: 올림 초(8) 답 → 자른 초안 → 결과 파일과 저장 단계의 JSON 수가 같다",
+      "source_ids": [
+        "proc-publish",
+        "test-e2e"
+      ],
+      "explanation": "시험은 실제 ffmpeg/ffprobe 로 7.333초 영상을 만들어 process 를 끝까지 부릅니다. 대역 모델은 운영처럼 마지막 단계를 올림 초(8)에서 끝낸다고 답하고, 기록 길이는 7.333 입니다. publish 는 step_read_draft·step_revision 1번에 같은 단계를 넣고(proc-publish), 시험은 초안의 마지막 끝이 7.333 인지, 결과 파일(artifact)의 단계가 같은지, 요청 서비스가 공개 전에 하는 비교(artifact 단계와 app-service 가 저장한 단계의 JSON 노드 같음)가 통과하는지 확인합니다(test-e2e). 잘린 수 120.163 이 jsonb 를 거쳐 같은 수로 읽혀야 하기 때문입니다.",
+      "input": "합성 7.333초 영상, 올림 초로 답하는 대역 모델, 기록 길이 7.333",
+      "output": "초안·첫 판·결과 파일 모두 마지막 끝 7.333",
+      "reason": "841 의 자르기가 전체 경로(ffprobe → 모델 → 저장 → 요청 서비스 비교)에서 실제로 맞는지 한 번에 보려고",
+      "question": "자르기 단위 시험(841)과 무엇이 다른가요?",
+      "answer": "841 의 시험은 steps 함수와 저장된 초안의 검사를 따로 봅니다. 이 시험은 process 전체를 거쳐 저장된 값과 요청 서비스가 비교하는 JSON 수까지 봅니다. 요청 서비스 프로세스 자체는 돌리지 못했고 JSON 노드 비교만 같은 방식으로 흉내 냈습니다.",
+      "next": [
+        "checked"
+      ]
+    },
+    {
+      "id": "checked",
+      "title": "4. 무엇으로 확인했나",
+      "source_ids": [
+        "test-http",
+        "test-sql"
+      ],
+      "explanation": "test-http 는 운영 초안 그대로(영상 120.163/120.164초, 마지막 끝 121)를 실제 HTTP 경로와 V51 이 적용된 DB 로 별점(문제 구간 끝 121 포함), 그대로 맞음, 고쳐서 맞음을 저장하고, 1초 넘게 늦은 초안(121.2)의 확인은 422 이며 아무것도 저장되지 않음을 확인합니다. test-sql 은 같은 초안·세션을 V50(거절)과 V51(통과)에서 DB 함수와 트리거에 물어봅니다: 불변 초안과의 비교, 1초 넘는 끝, 기록 있는 완료는 V50·V51 에서 그대로입니다. V51 이 없는 master 에서는 이 시험들이 실패합니다(그대로 맞음 422, 'V51 is applied expected 1 but was 0'). 전체 app-service 시험(같은 환경)은 375개 중 373개 통과·18개 건너뜀·2개 실패이고, 실패 둘(ShortRenderTest 폴라로이드 종이색, EvaluationMediaIntegrationTest 별점 필수)은 수정 전 master 에서도 같은 자리에서 실패합니다.",
+      "input": "운영 초안과 같은 값(합성 사용자·합성 모델이지만 단계 이름·시각·길이는 운영 값)",
+      "output": "통과/실패와 실패 메시지",
+      "reason": "눈으로 보기 전에 운영과 같은 값으로 Java 검사와 DB 함수를 같은 입력에 대 보려고",
+      "question": "이 시험이 하지 못하는 것은?",
+      "answer": "운영 휴대폰이 보관한 요청을 다시 보내는 것과 실제 27B 모델의 답은 시험하지 못했습니다. 배포 뒤 확인은 Jira 에 따로 남깁니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "entry",
+      "to": "database",
+      "kind": "data_flow",
+      "source_ids": [
+        "review-checks",
+        "sql-v32-before"
+      ],
+      "explanation": "Java 검사를 통과한 확인 완료가 INSERT 되면 DB 트리거가 review_completion_matches 로 한 번 더 검사합니다."
+    },
+    {
+      "from": "database",
+      "to": "path",
+      "kind": "data_flow",
+      "source_ids": [
+        "sql-v51",
+        "proc-publish"
+      ],
+      "explanation": "publish 가 저장한 초안이 DB 함수의 '불변 초안'이 됩니다."
+    },
+    {
+      "from": "path",
+      "to": "checked",
+      "kind": "data_flow",
+      "source_ids": [
+        "test-e2e",
+        "test-sql"
+      ],
+      "explanation": "시험이 같은 값으로 전체 경로와 DB 함수를 부릅니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-842",
+    "walkthrough_id": "S15P31E109-842",
+    "snapshot_digest": "363ee3c6933e3fc0a5a4fede6a61c98988fd929b923ce96b8facc8e5f4882596"
+  },
+  "limitations": [
+    "실행 관찰한 것: Docker maven:3.9-eclipse-temurin-17(JDK 17.0.20, 비루트 사용자, ffmpeg/ffprobe 6.1.1)에서 내장 PostgreSQL 16으로 돌린 시험, 운영 DB 읽기 전용 조회(초안 숫자·길이·개수, 함수 소유자만. 사람 정보 없음), 운영 jar 클래스와 master 빌드의 javap 비교. 이 설명은 코드를 읽고 쓴 것이므로 코드와 대조해 읽어야 합니다.",
+    "시험으로 못 본 것: 운영 휴대폰이 다시 보내는 요청, 실제 27B 모델의 답, 요청 서비스 프로세스(JSON 노드 비교만 같은 방식으로 흉내). 운영 반영 결과는 병합 뒤 Jira S15P31E109-842 에 따로 기록합니다.",
+    "이 Task 는 841 의 Java 고침(1초 통일)을 바꾸지 않았습니다. 그 고침은 상세 확인 수정본과 확인 완료의 허용을 0.5초에서 1초로 넓혔고(기존 ReviewIntegrationTest 의 0.75초 거절 기대값을 바꿈), 이 Task 의 V51 은 DB 를 같은 1초로 맞출 뿐입니다. 더 좁게(저장된 초안 자신의 끝까지만) 허용하는 대안은 브랜치 fix/S15P31E109-842-draft-end-clamp 에 남겨 두었습니다(병합하지 않음).",
+    "마이그레이션 번호 V51 은 이 MR 병합 시점의 다음 번호입니다. 열린 Draft MR !659(S15P31E109-839)도 V51 을 쓰므로 먼저 병합되는 쪽이 번호를 가지고 나중 쪽이 바꿔야 합니다. 코드 파일이 바뀌면 409로 중단하며 읽음 표시는 승인·MR 허가·배포 허가가 아닙니다."
+  ]
+}

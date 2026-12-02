@@ -1,0 +1,282 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-768",
+  "title": "짧은 단계도 번호가 보이고 눌리는 타임라인은, 손가락 위치를 어떻게 시간으로 바꾸는가? (로그인 안내 문구 수정 포함)",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-768",
+  "issues": [
+    {
+      "key": "S15P31E109-768",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-768",
+      "relation": "implements"
+    },
+    {
+      "key": "S15P31E109-760",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-760",
+      "relation": "relates"
+    },
+    {
+      "key": "S15P31E109-743",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-743",
+      "relation": "relates"
+    }
+  ],
+  "snapshot": {
+    "head": "60cf397e03216fd96f1b5f93584a484942ae55db",
+    "dirty": false,
+    "digest": "f5ad496921afea4d8b90b6f53236856857ca35db4886ed9e425260ecc2ad71ba",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "login-note": {
+      "path": "apps/cooking_app/src/app/login.tsx",
+      "sha256": "94bf92334066a5ebb8753c4ed0dfcaa7a1d35cb439f26f89e524d9c1f661a4e8",
+      "start_line": 114,
+      "end_line": 116
+    },
+    "login-finish": {
+      "path": "apps/cooking_app/src/app/login.tsx",
+      "sha256": "94bf92334066a5ebb8753c4ed0dfcaa7a1d35cb439f26f89e524d9c1f661a4e8",
+      "start_line": 39,
+      "end_line": 49
+    },
+    "settings-entry": {
+      "path": "apps/cooking_app/src/app/(tabs)/settings.tsx",
+      "sha256": "085a7ee1c6c9eff049da09f5f8714196b51452772f64496d1ff5ca8bb54e27ec",
+      "start_line": 325,
+      "end_line": 330
+    },
+    "track-map": {
+      "path": "apps/cooking_app/src/lib/timelinelayout.ts",
+      "sha256": "01c42bd476dafaecea74f5ea79a97e0da5c3704a47b72aa8fc570ca3c390ad2a",
+      "start_line": 28,
+      "end_line": 67
+    },
+    "map-fns": {
+      "path": "apps/cooking_app/src/lib/timelinelayout.ts",
+      "sha256": "01c42bd476dafaecea74f5ea79a97e0da5c3704a47b72aa8fc570ca3c390ad2a",
+      "start_line": 69,
+      "end_line": 101
+    },
+    "tl-memo": {
+      "path": "apps/cooking_app/src/components/Timeline.tsx",
+      "sha256": "4cb9b570211f4b98b4315aae314b95700519485c045949c422f22a02eed6fcf2",
+      "start_line": 44,
+      "end_line": 50
+    },
+    "tl-blocks": {
+      "path": "apps/cooking_app/src/components/Timeline.tsx",
+      "sha256": "4cb9b570211f4b98b4315aae314b95700519485c045949c422f22a02eed6fcf2",
+      "start_line": 156,
+      "end_line": 168
+    },
+    "tl-drag": {
+      "path": "apps/cooking_app/src/components/Timeline.tsx",
+      "sha256": "4cb9b570211f4b98b4315aae314b95700519485c045949c422f22a02eed6fcf2",
+      "start_line": 53,
+      "end_line": 90
+    },
+    "test-drag": {
+      "path": "apps/cooking_app/tests/timelinelayout.test.ts",
+      "sha256": "4e8436c7723f25fa1d9b310a2b7047e8f6abaa8d8ff2e60ceac1f7e5c257c47d",
+      "start_line": 148,
+      "end_line": 164
+    },
+    "test-login": {
+      "path": "apps/cooking_app/tests/loginroute.test.ts",
+      "sha256": "0b72c52cc765df8637e464fbd87fbb86b3a3fe54e99f22bd01db92f54bae24ff",
+      "start_line": 44,
+      "end_line": 62
+    }
+  },
+  "steps": [
+    {
+      "id": "note",
+      "title": "1. 로그인 안내: 로그인만으로는 동의하지 않고, 선택은 설정에서",
+      "source_ids": [
+        "login-note",
+        "login-finish",
+        "settings-entry"
+      ],
+      "explanation": "login.tsx의 finish()는 로그인이 끝나면 router.replace(to)로 로그인을 연 화면(없으면 홈)에 바로 보냅니다(S15P31E109-760). 그래서 예전 문구 '로그인 후 참여 안내와 선택 동의를 따로 확인해 주세요'는 사실이 아니었습니다. 지금 문구는 두 가지만 말합니다. 로그인만으로는 영상 학습·소개 활용에 동의하지 않는다는 것, 그리고 원할 때 설정에서 따로 확인하고 바꿀 수 있다는 것입니다. 설정의 '참여와 활용 동의' 묶음에 '모집 참여 안내와 저장된 동의 확인'과 '후기·영상 소개 동의 확인과 변경' 두 입구가 있어 문구가 가리키는 곳이 실제로 있습니다. (학습 활용은 이번 모집 평가에서 새 동의를 받지 않고 이전 동의를 끄기만 하므로 '확인하고 바꿀 수 있어요'라고 썼습니다.)",
+      "input": "로그인 화면이 열릴 때(첫 방문·설정·카드 저장 뒤 모두 같은 화면)",
+      "output": "작은 글씨 안내 한 줄",
+      "reason": "로그인 뒤에 참여 안내가 나온다고 믿게 하는 틀린 안내를 없애고, 동의는 따로이며 설정에서 다룬다는 사실만 남기려고",
+      "question": "로그인하면 모집 참여 안내 페이지가 열리나요?",
+      "answer": "아니요. finish()는 로그인을 연 화면으로 보냅니다. 참여 안내 페이지는 설정(또는 그 페이지 안의 로그인 버튼)에서만 열리고, tests/loginroute.test.ts가 그것을 지킵니다.",
+      "next": [
+        "floor"
+      ]
+    },
+    {
+      "id": "floor",
+      "title": "2. 타임라인: 모든 단계에 28px을 주고 긴 단계에서 덜어 온다 (trackMap)",
+      "source_ids": [
+        "track-map"
+      ],
+      "explanation": "trackMap은 영상을 '단계 구간'과 '단계가 덮지 않는 빈 구간'으로 자릅니다. 먼저 모든 구간을 길이에 비례해 나눠 보고, 단계가 28px(MIN_STEP_PX)보다 좁게 나오면 그 단계를 28px로 고정(pinned)합니다. 고정한 만큼 남은 너비가 줄어 다른 단계가 28px 아래로 내려갈 수 있으므로, 더 고정할 단계가 없을 때까지 되풀이합니다(한 번 돌 때마다 하나 이상 고정되어 반드시 끝납니다). 고정되지 않은 구간은 남은 너비를 길이에 비례해 나눠 가져, 순서와 0:00부터 영상 끝까지가 그대로입니다. 단계가 너무 많아 28px씩 줄 수 없으면 모두 같은 너비를 받습니다.",
+      "input": "steps(start·end), duration(영상 길이), 막대 너비(px)",
+      "output": "구간마다 시간(t0–t1)과 위치(x0–x1)를 가진 TrackMap",
+      "reason": "5초 단계가 7px이 되어 번호가 숨겨지고 누르기 어려웠던 문제를 없애려고",
+      "question": "짧은 단계를 넓히면 긴 단계는 어떻게 되나요?",
+      "answer": "남은 너비를 길이에 비례해 나눠 가져 조금 좁아집니다. 폭 316px·231초 영상에서 5초 단계는 6.8px에서 28px이 되고, 긴 단계는 약 8% 좁아졌습니다(웹에서 잰 값).",
+      "next": [
+        "map"
+      ]
+    },
+    {
+      "id": "map",
+      "title": "3. 시간과 위치를 오가는 한 쌍: timeToX · xToTime",
+      "source_ids": [
+        "map-fns"
+      ],
+      "explanation": "timeToX(시간→위치)와 xToTime(위치→시간)은 같은 TrackMap을 구간별 직선으로 앞뒤로 읽습니다. boxOf는 단계의 왼쪽 끝과 너비를, numberSize는 그 너비에 번호를 넣을 수 있는 글자 크기(11, 빠듯하면 9, 안 맞으면 0)를 돌려줍니다. 0보다 작은 시간·영상 끝을 넘은 위치·숫자가 아닌 값은 양 끝(0, 전체 너비 또는 영상 길이)으로 맞춥니다.",
+      "input": "TrackMap과 시간(초) 또는 위치(px)",
+      "output": "위치(px) 또는 시간(초)",
+      "reason": "손잡이가 그려진 자리와 끌어서 정해지는 시각이 어긋나지 않게, 그리기와 끌기가 같은 눈금을 쓰게 하려고",
+      "question": "xToTime(timeToX(t))는 늘 t인가요?",
+      "answer": "너비가 있는 구간 안에서는 그렇습니다(시험이 무작위 입력으로 확인). 단계가 너무 많아 빈 구간의 너비가 0이 된 경우에만 그 구간 안의 시각은 되돌릴 수 없습니다.",
+      "next": [
+        "when"
+      ]
+    },
+    {
+      "id": "when",
+      "title": "4. 막대를 언제 다시 그리고 언제 그대로 두나",
+      "source_ids": [
+        "tl-memo"
+      ],
+      "explanation": "Timeline은 useMemo로 지도(map)를 한 번 만들고 live ref에도 넣어 둡니다. 너비·영상 길이·단계 수·focus가 바뀌거나, 끌 수 있는 것이 없는 목록(focus가 null)에서 steps가 바뀌면 다시 만듭니다. 한 단계를 고치는 동안(focus가 단계 번호)에는 시각만 바뀌는 편집으로는 다시 만들지 않습니다. 그래서 손잡이를 끄는 동안과 놓은 뒤에도 막대가 튀지 않고, 목록으로 돌아오면 새 시각으로 다시 그려 28px을 지킵니다.",
+      "input": "steps, duration, w(막대 너비), focus",
+      "output": "map: 그리기와 끌기가 함께 쓰는 지도",
+      "reason": "28px으로 고정된 단계는 시각이 바뀌어도 너비가 그대로라, 편집마다 지도를 다시 만들면 손잡이가 손가락을 따라오지 못하고 놓을 때 제자리로 돌아가 보이기 때문",
+      "question": "고치는 중에 단계를 짧게 만들면 28px보다 좁아지나요?",
+      "answer": "네. 고치는 동안은 지도가 그대로라 좁게 그려지고(예: 10초가 14px), 목록으로 돌아오면 다시 28px이 됩니다(시험 'a map is kept while a step is fixed').",
+      "next": [
+        "blocks"
+      ]
+    },
+    {
+      "id": "blocks",
+      "title": "5. 단계 블록: 번호를 넣고 누르는 자리를 넓힌다",
+      "source_ids": [
+        "tl-blocks"
+      ],
+      "explanation": "각 단계는 boxOf(map, 단계)로 왼쪽 끝과 너비를 받아 위치가 정해진 블록이 됩니다. 번호는 numberSize가 정한 크기로 넣습니다(예전에는 16px 미만이면 숨겼습니다). 목록 화면처럼 끌 수 없는 단계는 Pressable이라 블록 전체가 누르는 자리이고, 최소 28×44px에 위아래 8px의 여유(hitSlop)를 더했습니다. 옆 단계와 겹치지 않도록 좌우로는 넓히지 않습니다. 누르면 onPick(i)가 불려 영상이 그 단계 시작으로 가고 그 단계가 선택됩니다(S15P31E109-760).",
+      "input": "map, steps, active, onPick",
+      "output": "번호가 있는 블록 · 누르면 단계를 고르는 버튼",
+      "reason": "좁은 단계도 번호로 알아볼 수 있고 믿고 누를 수 있게",
+      "question": "28px보다 좁은 단계가 있을 수 있나요?",
+      "answer": "단계가 많아 28px씩 줄 수 없을 때(폭 316px에서는 12개부터)와, 고치는 중 짧아진 단계입니다. 그때는 번호를 작게 넣고(9) 더 좁으면 숨깁니다.",
+      "next": [
+        "drag"
+      ]
+    },
+    {
+      "id": "drag",
+      "title": "6. 손잡이 끌기: 손가락 위치를 같은 지도로 시간으로",
+      "source_ids": [
+        "tl-drag"
+      ],
+      "explanation": "손잡이를 잡는 순간(onPanResponderGrant) 그때의 지도(scale)와 손잡이의 위치(x0 = timeToX(m, 시작 시각))를 붙잡습니다. 움직일 때마다 xToTime(scale, x0 + dx)로 시각을 얻고, moveBoundary가 양쪽 1초 이상·0.5초 눈금으로 맞춥니다. 단계 통째로 끌기(segmentResponder)와 가장자리 끌기(edgeResponder)도 같은 식입니다. 끄는 동안 지도가 바뀌지 않으므로 손잡이는 늘 손가락 아래에 있습니다.",
+      "input": "손가락 이동 거리 dx(px)",
+      "output": "바뀐 단계 목록(onChange)과 영상 이동(onSeek), 놓으면 onCommit",
+      "reason": "시간당 픽셀이 단계마다 달라서(28px로 늘린 단계는 1초가 더 넓다) 한 가지 비율로 곱하면 손잡이와 시각이 어긋나기 때문",
+      "question": "5초짜리 6단계 쪽으로 손잡이를 1px 끌면 몇 초 움직이나요?",
+      "answer": "6단계 쪽(28px에 5초)은 1px이 약 0.18초이고 7단계 쪽(28px에 20초)은 약 0.71초입니다. 예전 직선 눈금에서는 6단계 쪽이 6.8px에 5초라 1px에 약 0.74초로 거칠었습니다(너비에서 계산한 값). 웹에서 7단계 쪽으로 14px 끌어 3:31 → 3:41, 손잡이 325 → 339px로 확인했습니다.",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "7. 시험이 지키는 것",
+      "source_ids": [
+        "test-drag",
+        "test-login"
+      ],
+      "explanation": "tests/timelinelayout.test.ts는 변환의 성질을 지킵니다: 모든 단계 28px 이상(무작위 400건), 순서와 꽉 찬 너비, 왕복 변환, 손잡이를 끈 자리의 시각, 잘못된 입력(단계 없음·너비 0·겹침·숫자 아님). 컴포넌트에 예전 직선 눈금 계산이 다시 들어오지 못하게 Timeline.tsx 원본도 검사합니다. tests/loginroute.test.ts는 로그인 문구가 새 문장이고, 그 문구가 가리키는 입구가 설정에 있으며, 어떤 화면도 로그인 뒤 참여 단계를 약속하지 않음을 지킵니다.",
+      "input": "소스 파일과 순수 함수",
+      "output": "통과·실패",
+      "reason": "화면을 매번 손으로 열지 않고도 눈금 계산과 문구가 다시 틀어지는 것을 잡으려고",
+      "question": "이 시험이 화면 전체를 확인하나요?",
+      "answer": "아니요. 순수 계산과 원본 문자열만 확인합니다. 화면은 Edge 헤드리스 웹(390x844)에서 따로 확인했고 실기기는 확인하지 않았습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "note",
+      "to": "floor",
+      "kind": "reading_order",
+      "source_ids": [
+        "login-note",
+        "track-map"
+      ],
+      "explanation": "문구 수정을 먼저 보고 타임라인 계산으로 넘어갑니다. 두 변경은 서로 부르지 않습니다."
+    },
+    {
+      "from": "floor",
+      "to": "map",
+      "kind": "data_flow",
+      "source_ids": [
+        "track-map",
+        "map-fns"
+      ],
+      "explanation": "trackMap이 만든 pieces를 timeToX·xToTime·boxOf가 읽습니다."
+    },
+    {
+      "from": "map",
+      "to": "when",
+      "kind": "calls",
+      "source_ids": [
+        "map-fns",
+        "tl-memo"
+      ],
+      "explanation": "Timeline의 useMemo가 trackMap을 부릅니다."
+    },
+    {
+      "from": "when",
+      "to": "blocks",
+      "kind": "data_flow",
+      "source_ids": [
+        "tl-memo",
+        "tl-blocks"
+      ],
+      "explanation": "map이 boxOf를 거쳐 블록의 위치와 너비가 됩니다."
+    },
+    {
+      "from": "when",
+      "to": "drag",
+      "kind": "data_flow",
+      "source_ids": [
+        "tl-memo",
+        "tl-drag"
+      ],
+      "explanation": "끌기는 잡는 순간의 map을 붙잡아 xToTime에 씁니다."
+    },
+    {
+      "from": "drag",
+      "to": "tests",
+      "kind": "reading_order",
+      "source_ids": [
+        "tl-drag",
+        "test-drag"
+      ],
+      "explanation": "끌기 계산을 시험이 어떻게 지키는지 봅니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-768",
+    "walkthrough_id": "S15P31E109-768",
+    "snapshot_digest": "f5ad496921afea4d8b90b6f53236856857ca35db4886ed9e425260ecc2ad71ba"
+  },
+  "limitations": [
+    "검증: npm test 506개(이 작업의 새 시험 17개 포함) 통과, tsc 오류 0. 웹(이 작업 폴더의 expo export, Edge 헤드리스 390×844, 231초 영상과 서버가 읽은 것처럼 만든 7단계 초안)에서 6단계(5초)가 6.8px·번호 없음에서 28px·번호 6이 됨, 1~7단계 누르기와 손잡이 끌기를 확인했습니다. 서버 호출은 막았습니다.",
+    "Android·iPhone 실기기는 확인하지 않았습니다(새 APK 필요). 손가락으로 28px 단계를 누르는 정확도와 큰 글씨 설정은 기기에서 봐야 합니다.",
+    "단계 사이의 빈 구간(isolated edge)의 가장자리 끌기는 웹 초안에 빈 구간이 없어 화면으로는 확인하지 못했고, 같은 변환을 쓰는 계산(단위 시험)만 확인했습니다. 28px 단계의 가운데는 손잡이 두 개의 잡는 영역(44px)에 덮여 통째로 끌 수 없는 것은 이전과 같습니다(더 보기의 통째로 옮기기를 씁니다).",
+    "설정 화면(settings.tsx)과 참여 안내 화면(participation.tsx)은 고치지 않았습니다. 설정의 안내 문구는 이미 사실과 맞아 읽기 자료에서 가리키기만 합니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

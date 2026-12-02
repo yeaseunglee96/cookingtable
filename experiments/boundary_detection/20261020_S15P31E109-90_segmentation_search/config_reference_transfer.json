@@ -1,0 +1,17 @@
+{
+  "task": "S15P31E109-90",
+  "feature_set": "20261020_local_clip_dino_2fps",
+  "seed": "S15P31E109-90-v1",
+  "encoders": ["clip", "dino_mean"],
+  "temporal_penalties": [0, 0.25],
+  "reference_counts": [1, 3, 5],
+  "vote_sigma_s": [0.5, 1.5],
+  "vote_thresholds": [0.2, 0.5, 0.8],
+  "peak_distance_s": [1, 3],
+  "refine_radius_s": [0, 1],
+  "offsets_s": [-0.5, 0, 0.5],
+  "alignment_fps": 1,
+  "paid_api_calls_allowed": false,
+  "new_encoder_training": false,
+  "selection_policy": "Nested outer-fold exclusion for reference labels, including selection queries; exclude same source group; rank references only by DTW feature cost."
+}

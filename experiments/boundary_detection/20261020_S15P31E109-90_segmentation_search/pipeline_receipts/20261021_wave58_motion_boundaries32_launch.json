@@ -1,0 +1,83 @@
+{
+  "status": "original_producer_verified_live_not_complete",
+  "observed_utc": "2026-10-20T20:43:18.421895+00:00",
+  "execution_code_commit": "4a8f2890023721ad6b70bc3f34f366d625f2cba9",
+  "source_hashes": {
+    "search.py": "bd0f63510a7fb0adc0401e8c7e815d1a85e76e41dede28ee4167714b2b4a4eab",
+    "run_motion_boundary_search.py": "164261e9c1b42c1b6e9db99554d7964b9dcb281309b07606720fcafe4c36baf6",
+    "motion_boundary_model.py": "1d05b55b24885ec27f2a1433e402992065848c414f74e37040c79711acaeba08",
+    "motion_boundary_grid.py": "c7c662ae3f2e44e9547f5f4a1918c201efd8780a98a57cc4608a8b4da316a934",
+    "motion_boundary_inputs.py": "9bb02bec1abb8d7bea369aeb316f5da4201c55526c49a5d2c55d6eb4f8b57dec",
+    "motion_temporal_features.py": "810901b13f31ad44125262518afb345e4fe44eda30f0e401a9ec6f22fb733db8",
+    "motion_boundary_features.py": "c6b9df313eb11041921a7ea6b709e7c1957ce5dcc6e906e49437d12c72b42745",
+    "temporal_boundary_model.py": "a45b506bc25c25c37310d09cf958281f186f5c2643cdbb9156f0b80b7a70b7d9",
+    "temporal_boundary_banks.py": "6d80ff9f4fe7ec35112995cb468dc1760700b59747bc6c962c7e732580800907",
+    "temporal_boundary_inputs.py": "636f311fb95ebd5b3b38c9fa69553fdd66c9864e5b750f97c96fb3d7192a8a44",
+    "temporal_bin_features.py": "1e448263ba0fc5172e4fc74c78183616abf47abf3b1450891985d9b7e3ebc0af",
+    "segment_template_energy.py": "76c293aceb4bd08a177274087ca859093e25c128fed829de1f7d6c63874a5108",
+    "border_change_model.py": "59fc85e1b17a8c0abae41bc5e285a234c74708100a9d5ff3b66072ab0921beb2",
+    "event_profile_model.py": "9fcc730313ec258b46b912dff40658768ebdc9ac1f615af586df2b438148d941",
+    "query_score_archive.py": "6a6c76a01195f4d6d80fd827014373d280c6044e3eb32551d9467eb138f7c76c",
+    "relative_context.py": "777342ad6de5be9c705b6322b59a957a223f621a62a9b17b7d3d764c07b76838",
+    "proposal_context.py": "5f15679c458ee04bc8eaaffd33c898b51fa18a0c1287a2942baa4f34758f623a",
+    "motion_boundary_search.py": "23719ff14ebc3ff905fb0ff2f6152538c045ef582f13b7bdcd5600e4e3a6c420",
+    "config_motion_boundary_search.json": "158d74ef8c1dd101cfb7d2fcb546214b0c748c2ba22f22aab176019101e7e5a9",
+    "MOTION_BOUNDARY_SEARCH_PROTOCOL.md": "8a8c432bf51c00d9e182b519e5d193de103e26c0deed86ce0b45e4d4a39bcd31",
+    "test_motion_boundary_grid.py": "c732b385a7ee055b1b213d56afbf15720ebeb92ac31ea8b5f75713cc1662f09d",
+    "test_temporal_boundary_model.py": "fc1d724d859a557a89508b1fafbc8a9d2a9e0e2fed4109a49bdaba69a52d9824",
+    "probe_motion_boundary_adapter.py": "524f96dd508ec514cf9bfa964608253f20e9d39f78d59b1105b2be3a2cb32660",
+    "verify_calibrated_selection.py": "8f641e23833e98095e1146990515f27d025ce251a6abde3ebab8b1aa494b8da5"
+  },
+  "producer_pid": 18124,
+  "producer_create_time": 1792528992.6252716,
+  "producer_command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "motion_boundary_search.py",
+    "--run-id",
+    "20261021_wave58_motion_boundaries32"
+  ],
+  "wrapper_pid": 30180,
+  "wrapper_create_time": 1792528877.2148185,
+  "wrapper_command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "run_motion_boundary_search.py"
+  ],
+  "closed_prelaunch_steps": [
+    {
+      "name": "tests",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "test_motion_boundary_grid",
+        "test_temporal_boundary_model",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.7302495000039926,
+      "stdout": "pipeline_receipts/w58_tests_stdout.txt",
+      "stderr": "pipeline_receipts/w58_tests_stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "c05853ad5b443b53d73c4b9330de5665708d8d47d47b82afc754a297863a6739"
+    },
+    {
+      "name": "adapter",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "probe_motion_boundary_adapter.py"
+      ],
+      "exit_code": 0,
+      "seconds": 112.70070940000005,
+      "stdout": "pipeline_receipts/w58_adapter_stdout.txt",
+      "stderr": "pipeline_receipts/w58_adapter_stderr.txt",
+      "stdout_sha256": "8c73a1ad18a338977bb1eaf1577ea11083a23e3c683f6fc36dfdad0e12658dda",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "adapter_receipt_sha256": "703faed12e4d238d322025c130643ed55a7b4f0553bada893ec8fe611c9ab49e",
+  "protocol_sha256": "329e529a0472fe970c3433c98549afc7a07c7626f236605960bb1276fdd02b24",
+  "paid_calls": 0
+}

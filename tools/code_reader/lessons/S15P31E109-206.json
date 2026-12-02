@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-206",
+  "title": "실제 라벨·벤치마크를 발표 장면으로 만드는 과정",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-206",
+  "snapshot": {
+    "head": "6fb8d4ed3d28f5dd03a6e5895f0fd7e2eefd46c1",
+    "dirty": true,
+    "digest": "19ad9cdf996f896a96bee337ed749b0479a1d6047e9b1bf59059acd140408b62",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "entry": {
+      "path": "docs/reports/20261026_S15P31E109-206_robotable_meeting/presentation/README.md",
+      "sha256": "cafa79b120c52be1758b6d7e076946c703f45b3e6fc94094dead9ca8ccc13868",
+      "start_line": 3,
+      "end_line": 12
+    },
+    "snapshot": {
+      "path": "docs/reports/20261026_S15P31E109-206_robotable_meeting/presentation/prepare-benchmark.py",
+      "sha256": "fdab06c28a55e3114a0b907e75a144bcaa2551d3974ed935ba1295adbaf9a2f4",
+      "start_line": 35,
+      "end_line": 58
+    },
+    "benchmark": {
+      "path": "docs/reports/20261026_S15P31E109-206_robotable_meeting/presentation/benchmark-visuals.js",
+      "sha256": "4457657384cf1137d3500c22c9446d1bd4c4a38fcbae5aeb6307a3a6000e2c2f",
+      "start_line": 24,
+      "end_line": 35
+    },
+    "short": {
+      "path": "docs/reports/20261026_S15P31E109-206_robotable_meeting/presentation/benchmark-visuals.js",
+      "sha256": "4457657384cf1137d3500c22c9446d1bd4c4a38fcbae5aeb6307a3a6000e2c2f",
+      "start_line": 32,
+      "end_line": 45
+    },
+    "erase": {
+      "path": "docs/reports/20261026_S15P31E109-206_robotable_meeting/presentation/benchmark-visuals.js",
+      "sha256": "4457657384cf1137d3500c22c9446d1bd4c4a38fcbae5aeb6307a3a6000e2c2f",
+      "start_line": 43,
+      "end_line": 52
+    },
+    "planning": {
+      "path": "docs/reports/20261026_S15P31E109-206_robotable_meeting/presentation/planning-visuals.js",
+      "sha256": "e11c0b9e1c92678959d9b24f4f90481bc72c89005e9cd5afd1b209a34353c8d7",
+      "start_line": 17,
+      "end_line": 33
+    },
+    "s2": {
+      "path": "docs/reports/20261026_S15P31E109-206_robotable_meeting/presentation/s2-visuals.js",
+      "sha256": "cb8da4897ea3839bca17794edd683b5c077565319364ca666e2bf3ebf68d182e",
+      "start_line": 8,
+      "end_line": 22
+    },
+    "research": {
+      "path": "docs/reports/20261026_S15P31E109-206_robotable_meeting/presentation/research-visuals.js",
+      "sha256": "70c0adbe396a29d4e337d591642af57f47b67adcd04fc3ec3251871e514ebbbe",
+      "start_line": 7,
+      "end_line": 30
+    },
+    "render": {
+      "path": "docs/reports/20261026_S15P31E109-206_robotable_meeting/presentation/build-web.js",
+      "sha256": "1e1e3cae7823be1e5291789a8fb90f5a84bfd769e5b9bd24594026f21d5bbf25",
+      "start_line": 40,
+      "end_line": 51
+    }
+  },
+  "steps": [
+    {
+      "id": "entry",
+      "title": "1. 발표본 열기",
+      "source_ids": [
+        "entry"
+      ],
+      "explanation": "16장 발표본의5~7장은 실제 라벨·예측·영상 시점으로 구성했습니다. 한 장에 핵심 메시지 하나를 담고 상세 조건은 노트에 둡니다.",
+      "input": "완성 HTML",
+      "output": "한 장씩 보는 발표",
+      "reason": "추상적인 예시를 실제 기록으로 바꿉니다.",
+      "question": "노트를 여는 키는 무엇인가요?",
+      "answer": "N으로 엽니다.",
+      "next": [
+        "snapshot"
+      ]
+    },
+    {
+      "id": "snapshot",
+      "title": "2. 원본 근거와 프레임 추출",
+      "source_ids": [
+        "snapshot"
+      ],
+      "explanation": "원본 영상 해시를 확인하고9프레임을 추출합니다. 실제 PTS와 원본 명령·좌표·개별 reviewed 상태를 스냅샷에 남깁니다.",
+      "input": "기존 실험과 원본 영상",
+      "output": "근거 스냅샷과 프레임",
+      "reason": "기존 라벨과 실험을 수정하지 않습니다.",
+      "question": "프레임 추출이 새 의미 검수인가요?",
+      "answer": "아니요. 원본 상태를 보존하고 새 사람 검수를 주장하지 않습니다.",
+      "next": [
+        "benchmark"
+      ]
+    },
+    {
+      "id": "benchmark",
+      "title": "3. 같은 시점의 라벨과 예측 표시",
+      "source_ids": [
+        "benchmark"
+      ],
+      "explanation": "파스타2의 회사·개인 참조와 동일한114초 예측을 표시합니다. 같은 예측도 참조 범위에 따라 일치 여부가 달라집니다.",
+      "input": "실제 라벨과 예측 좌표",
+      "output": "발표5장",
+      "reason": "가정 대신 실제 시간축을 봅니다.",
+      "question": "회사와 개인 참조를 품질 순위로 두나요?",
+      "answer": "아니요. 서로 다른 출처로 유지합니다.",
+      "next": [
+        "short"
+      ]
+    },
+    {
+      "id": "short",
+      "title": "4. 짧은 투입과 실제 변화 곡선",
+      "source_ids": [
+        "short"
+      ],
+      "explanation": "분말·후추·고추 투입 참조와 기존 IVN 점수·선택 경계를 같은 시간축에 표시합니다. 점수는 표준화된 변화량이며 확률이 아닙니다.",
+      "input": "저장된 곡선과 참조",
+      "output": "발표6장",
+      "reason": "짧은 구간이 예측에서 빠진 위치를 보여줍니다.",
+      "question": "최신 AI100 수치와 같은 실행인가요?",
+      "answer": "아니요. 별도의 과거 개발 벤치마크 사례입니다.",
+      "next": [
+        "erase"
+      ]
+    },
+    {
+      "id": "erase",
+      "title": "5. 실제 확인 처리의 구간 소실",
+      "source_ids": [
+        "erase"
+      ],
+      "explanation": "불고기3의6.5/8.5초 예측이 확인 처리 뒤 사라진 결과를 표시합니다. 전체 영상 재현율77.3에서68.2%는 기존 측정값입니다.",
+      "input": "역사적 판독·경계·점수",
+      "output": "발표7장",
+      "reason": "짧은 사건을 제거하는 처리의 실제 손실을 보여줍니다.",
+      "question": "새 모델을 호출했나요?",
+      "answer": "아니요. 기존 기록을 재사용했습니다.",
+      "next": [
+        "planning"
+      ]
+    },
+    {
+      "id": "planning",
+      "title": "6. 준비 방향과 회사 질문",
+      "source_ids": [
+        "planning"
+      ],
+      "explanation": "먼저 기업용대시보드와B2C소비자앱 중 필요한제품을 묻습니다. 대시보드가필요할때만정보질문을이어갑니다.",
+      "input": "기존 설계·계약 준비 문서",
+      "output": "준비 방향과 요구사항 질문",
+      "reason": "세부 구현보다 회사 업무의 정보 요구를 확인합니다.",
+      "question": "이미 구현된 대시보드인가요?",
+      "answer": "아니요. 설계 방향과 논의할 정보 후보입니다.",
+      "next": [
+        "s2"
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "7. S2조건과실측비교",
+      "source_ids": [
+        "s2"
+      ],
+      "explanation": "기준은1fps30초창과전후2초,전체묶음은S1구간별전체,선별은후보전후2초와8초간격이다. 같은이름으로실제이미지수/호출/토큰/F1을표시한다.",
+      "input": "원격고정코드와기존파일럿지표",
+      "output": "방식설명과실측비교두장",
+      "reason": "기준조건을설명하고비용차이를해석한다.",
+      "question": "토큰증가를이미지수증가라고설명할수있나요?",
+      "answer": "아니요. 전체묶음은107장으로기준119장보다적지만호출수와출력형식도달라총토큰이증가했습니다.",
+      "next": [
+        "research"
+      ]
+    },
+    {
+      "id": "research",
+      "title": "8. 경계후보보완과실사용준비",
+      "source_ids": [
+        "research"
+      ],
+      "explanation": "기존15/20초예측을남기고6/9초후보를추가한실제예를보여준다. 별도고정모델진단64.10%와실사용다음검증은구분한다.",
+      "input": "연구200 실제예측과고정진단",
+      "output": "후보보완/원인진단/개발진척세장",
+      "reason": "구현용어대신실제역할과남은검증을설명한다.",
+      "question": "64.10은새학습성과인가요?",
+      "answer": "아니요. 같은모델의평가제한을분리한진단결과입니다.",
+      "next": [
+        "render"
+      ]
+    },
+    {
+      "id": "render",
+      "title": "9. HTML 조립과 발표 동작",
+      "source_ids": [
+        "render"
+      ],
+      "explanation": "benchmarkCase가 있으면 실제 사례 렌더러를 호출하고 나머지 장면은 기존 도식을 사용합니다. 방향키·노트·인쇄를 유지합니다.",
+      "input": "slides.json과 사례 도식",
+      "output": "오프라인 HTML",
+      "reason": "원고와 근거를 결과 파일에 반영합니다.",
+      "question": "HTML만 수정하면 되나요?",
+      "answer": "아니요. 원고와 렌더러를 수정하고 다시 생성합니다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-206",
+    "walkthrough_id": "S15P31E109-206",
+    "snapshot_digest": "19ad9cdf996f896a96bee337ed749b0479a1d6047e9b1bf59059acd140408b62"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

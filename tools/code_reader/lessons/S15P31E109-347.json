@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-347",
+  "title": "/admin/ 비밀번호 대입 막기",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-347",
+  "snapshot": {
+    "head": "da8fa042e96b0852c86875504ac9a80d1abe691a",
+    "dirty": false,
+    "digest": "8d87ea5a62ade7995f9e0265c6aea77d2032e4ae08eae79cb896010b996ed618",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "zone": {
+      "path": "infra/network/server/nginx/conf.d/k15e109-limits.conf",
+      "sha256": "91dcd9b5785a2d9d8b241c2b2d8a325065b636f988a70465e92e4374f9f2a305",
+      "start_line": 7,
+      "end_line": 9,
+      "commit": "da8fa042e96b0852c86875504ac9a80d1abe691a"
+    },
+    "admin": {
+      "path": "infra/network/server/nginx/snippets/k15e109-web.conf",
+      "sha256": "3a9bb13b9e4fd686ef788f0ec6d478e3adf85178cdbbe316227b89fed22f1eca",
+      "start_line": 9,
+      "end_line": 18,
+      "commit": "da8fa042e96b0852c86875504ac9a80d1abe691a"
+    },
+    "log": {
+      "path": "infra/network/README.md",
+      "sha256": "3f2c7a75359fa1b3ad58a11157d00f7cf710c2209f1c15d42c9beebbf18c6ba6",
+      "start_line": 53,
+      "end_line": 53,
+      "commit": "da8fa042e96b0852c86875504ac9a80d1abe691a"
+    }
+  },
+  "steps": [
+    {
+      "id": "zone",
+      "title": "/admin/ 전용 요청 제한 영역",
+      "source_ids": [
+        "zone"
+      ],
+      "explanation": "IP마다 분당 30회까지 받는 k15e109_admin 영역을 만들었습니다. 로그인 API용 k15e109_auth와 나눠서 대시보드를 보다가 로그인이 막히는 일이 없게 했습니다.",
+      "input": "요청한 IP",
+      "output": "넘치면 429",
+      "reason": "비밀번호를 무한히 시도할 수 있었음",
+      "question": "팀원이 대시보드를 여러 번 새로고침하면 막히나요?",
+      "answer": "한 화면에 파일이 8개 안팎이고 순간 40까지 바로 받아서, 사람이 보는 속도로는 걸리지 않습니다. 동시 80회 요청에서야 52회가 429였습니다.",
+      "next": [
+        "admin"
+      ]
+    },
+    {
+      "id": "admin",
+      "title": "/admin/ 블록에 제한 걸기",
+      "source_ids": [
+        "admin"
+      ],
+      "explanation": "효준님이 켠 /admin/ 블록에 limit_req 한 줄만 더했습니다. 요청 제한은 비밀번호 확인보다 먼저 적용됩니다. 비밀번호를 10분에 10번 틀린 IP는 fail2ban nginx-http-auth 감옥이 error.log를 보고 30분 막습니다. 차단은 그 IP의 사이트 전체에 걸려서 팀이 같은 SSAFY 출구 IP를 쓸 때를 생각해 느슨하게 잡았습니다.",
+      "input": "/admin/ 요청",
+      "output": "429 / 401 / 200",
+      "reason": "요청 속도를 늦추는 것만으로는 천천히 오래 시도하는 공격을 못 막음",
+      "question": "fail2ban 감옥 파일은 왜 읽기 자료에 없나요?",
+      "answer": ".local 확장자는 읽기 도구가 허용하지 않아 MR diff에서 보시면 됩니다. sshd도 aggressive 모드로 바꿔 키만 쓰는 접속 시도까지 셉니다.",
+      "next": [
+        "log"
+      ]
+    },
+    {
+      "id": "log",
+      "title": "서버 반영과 확인 기록",
+      "source_ids": [
+        "log"
+      ],
+      "explanation": "백업, nginx -t, fail2ban-client -t를 거쳐 반영했고, 429와 실패 집계, 다른 경로가 그대로인 것을 확인했습니다.",
+      "input": "운영 서버",
+      "output": "README 기록",
+      "reason": "서버를 바꾼 근거를 남김",
+      "question": "되돌리려면?",
+      "answer": "/root/backup-20261030-before-admin-guard/ 의 세 파일을 되돌리고 k15e109-nginx-auth.local을 지운 뒤 reload·재시작합니다."
+    }
+  ],
+  "edges": [
+    {
+      "from": "zone",
+      "to": "admin",
+      "kind": "reading_order",
+      "source_ids": [
+        "zone",
+        "admin"
+      ]
+    },
+    {
+      "from": "admin",
+      "to": "log",
+      "kind": "reading_order",
+      "source_ids": [
+        "admin",
+        "log"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-347",
+    "walkthrough_id": "S15P31E109-347",
+    "snapshot_digest": "8d87ea5a62ade7995f9e0265c6aea77d2032e4ae08eae79cb896010b996ed618"
+  },
+  "limitations": [
+    "fail2ban .local 파일은 읽기 도구 확장자가 아니라 MR diff에서 확인",
+    "팀이 같은 SSAFY 출구 IP를 쓰면 한 사람이 10분에 10번 틀릴 때 같은 IP 전체가 30분 동안 사이트(80·443)에 접속하지 못함",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

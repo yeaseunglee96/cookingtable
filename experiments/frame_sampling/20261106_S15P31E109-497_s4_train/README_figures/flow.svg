@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 220" role="img" aria-labelledby="s4-497-title s4-497-desc">
+<title id="s4-497-title">고정 판독에서 S4 학습과 비교까지</title><desc id="s4-497-desc">S3 학생 판독을 고정하고 별도 S4 LoRA를 학습한 뒤 같은 입력에서 개발 선택과 확인 비교를 수행했다.</desc>
+<defs><marker id="s4-497-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6" fill="none" stroke="#8050b9"/></marker></defs>
+<g font-family="Pretendard,sans-serif" text-anchor="middle" fill="#17121b">
+<g data-step="1" data-label="판독 고정"><rect x="20" y="35" width="300" height="150" fill="white" stroke="#302638"/><text x="170" y="80" font-size="24" font-weight="700">판독 고정</text><text x="170" y="120" font-size="17">train36 · 9,561관측</text><text x="170" y="151" font-size="17">기존 S3 ep2 · 3초 간격</text><path class="flow-line" d="M320 110H390" fill="none" stroke="#8050b9" stroke-width="2" marker-end="url(#s4-497-arrow)"/></g>
+<g data-step="2" data-label="묶기 전용 학습"><rect x="400" y="35" width="300" height="150" fill="white" stroke="#302638"/><text x="550" y="80" font-size="24" font-weight="700">묶기 전용 학습</text><text x="550" y="120" font-size="17">137코어 · LoRA 2바퀴</text><text x="550" y="151" font-size="17">S4에 별도 어댑터</text><path class="flow-line" d="M700 110H770" fill="none" stroke="#8050b9" stroke-width="2" marker-end="url(#s4-497-arrow)"/></g>
+<g data-step="3" data-label="같은 입력 비교"><rect x="780" y="35" width="300" height="150" fill="white" stroke="#302638"/><text x="930" y="80" font-size="24" font-weight="700">같은 입력 비교</text><text x="930" y="120" font-size="17">개발6 선택 · 확인4 비교</text><text x="930" y="151" font-size="17">F1↑ · 재현율↓ · 문구 점검</text></g>
+</g></svg>

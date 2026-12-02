@@ -1,0 +1,61 @@
+{
+  "status": "passed_math_preparation_only",
+  "started_utc": "2026-10-20T18:38:46.548585+00:00",
+  "execution_code_commit": "bb1c1744acef01acb6ca472ece9ce051708dcf70",
+  "source_hashes": {
+    "motion_temporal_features.py": "810901b13f31ad44125262518afb345e4fe44eda30f0e401a9ec6f22fb733db8",
+    "test_motion_temporal_features.py": "e7229b54fa8fbe6b021914ca3f8b9d923cc03e121216819ae75bc2d74771c4d4",
+    "probe_motion_temporal.py": "9e15b03d58a9bf62f2f0db9ce36d1ce224272d645f751de6902c30ed5b54953c",
+    "MOTION_TEMPORAL_ADAPTER_PROTOCOL.md": "f8fa2ba8c57e9397299aab4c48aec793c1274224698090f924c5ed847c7f16e4",
+    "motion_boundary_features.py": "c6b9df313eb11041921a7ea6b709e7c1957ce5dcc6e906e49437d12c72b42745",
+    "segment_template_energy.py": "76c293aceb4bd08a177274087ca859093e25c128fed829de1f7d6c63874a5108",
+    "temporal_bin_features.py": "1e448263ba0fc5172e4fc74c78183616abf47abf3b1450891985d9b7e3ebc0af",
+    "verify_temporal_bin_cache.py": "216ac246ccaaa0a627ba345ec9735e66cb2d838412ecb189d84f0cb6a4ab3ebf",
+    "test_temporal_bins.py": "ca11206091d88a27d56bb28848d6da60550ac12de3cc9ded503862b9cbd26fd9"
+  },
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "test_temporal_bins",
+        "test_motion_temporal_features",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.2814466999989236,
+      "stdout": "pipeline_receipts/motion_temporal_v1_tests_stdout.txt",
+      "stderr": "pipeline_receipts/motion_temporal_v1_tests_stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "51b1be34700255886051ded97a42702a1e89615514938b179ce126cf31b75b83"
+    },
+    {
+      "name": "pilot",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "probe_motion_temporal.py"
+      ],
+      "exit_code": 0,
+      "seconds": 2.541407699987758,
+      "stdout": "pipeline_receipts/motion_temporal_v1_pilot_stdout.txt",
+      "stderr": "pipeline_receipts/motion_temporal_v1_pilot_stderr.txt",
+      "stdout_sha256": "b0695135a769c7824ca9814c31e794f9ef8179dc6094bbb24f28b558a6d0583a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "detector_metrics_computed": false,
+  "paid_calls": 0,
+  "current_step": null,
+  "pid": 19060,
+  "create_time": 1792521526.8770256,
+  "command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "probe_motion_temporal.py"
+  ],
+  "seconds": 2.8393612999934703,
+  "completed_utc": "2026-10-20T18:38:49.419818+00:00"
+}

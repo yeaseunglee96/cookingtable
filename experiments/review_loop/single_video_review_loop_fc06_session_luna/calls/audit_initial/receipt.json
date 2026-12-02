@@ -1,0 +1,32 @@
+{
+  "model": "gpt-6-luna",
+  "backend": "conversation_luna_worker",
+  "worker_id": "/root/luna_llm_audit_initial",
+  "modality": "text_only",
+  "started_at_utc": "2026-10-11T22:43:19.852736+00:00",
+  "completed_at_utc": "2026-10-11T22:44:51.215352+00:00",
+  "elapsed_s": 91.363,
+  "elapsed_scope": "handoff wall time including image/file transport; not pure inference latency",
+  "exit_code": 0,
+  "status": "validated_response",
+  "exit_code_meaning": "driver response validation succeeded; no CLI process was launched",
+  "usage": {},
+  "usage_available": false,
+  "prompt_sha256": "656cabb1f8123334262fd8cea2588c1b8a35009aca19d7c55f2f5c54e7265842",
+  "image_sha256": [],
+  "result_sha256": "1a84f0f41f2302727fd099e23702b669f8c6f334a1e5dd85aed2cf53fc670f3d",
+  "deterministic_transformations": [
+    {
+      "event_id": "initial-B00-E04",
+      "discarded_candidate": "stir_mix",
+      "rule": "non-matched status requires null canonical term"
+    }
+  ],
+  "worker_raw_result_sha256": "38e5698e4297b14923bab3fc5e827a33c8f0ef701088b67b51cb8fcf86f96df3",
+  "tool_calls": [
+    "request_read",
+    "text_packet_read",
+    "result_write"
+  ],
+  "evidence_policy": "Only request text and listed images; no video, reference labels, web or external files"
+}

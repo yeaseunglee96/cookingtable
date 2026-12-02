@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-403",
+  "title": "분석 파이프라인 DB 설계안은 어떻게 끊김 재개·호출 장부·시험/운용 기록을 DB 제약으로 지키는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-403",
+  "issues": [
+    {
+      "key": "S15P31E109-403",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-403",
+      "relation": "task"
+    },
+    {
+      "key": "S15P31E109-402",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-402",
+      "relation": "related"
+    }
+  ],
+  "snapshot": {
+    "head": "84b2af1d1ecb8355763a000aeb385bd201cbdaf6",
+    "dirty": false,
+    "digest": "07f2cdb01dd3f2aa0773bfb3cd896949a93f912bcc40fc4c879d11aa54234e1b",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "run-mode": {
+      "path": "db/prototypes/analysis_pipeline_v1/schema.sql",
+      "sha256": "5a1b66fe0885868027fffe587ee90fbf91f66ad42287a067102f222cf1802a06",
+      "start_line": 7,
+      "end_line": 24
+    },
+    "chunk": {
+      "path": "db/prototypes/analysis_pipeline_v1/schema.sql",
+      "sha256": "5a1b66fe0885868027fffe587ee90fbf91f66ad42287a067102f222cf1802a06",
+      "start_line": 58,
+      "end_line": 75
+    },
+    "commit-chunk": {
+      "path": "db/prototypes/analysis_pipeline_v1/check.mjs",
+      "sha256": "3f95986cad357a90cc968a400d215a53f7d7ba4bc8c37765974803be590422b2",
+      "start_line": 71,
+      "end_line": 87
+    },
+    "resume": {
+      "path": "db/prototypes/analysis_pipeline_v1/check.mjs",
+      "sha256": "3f95986cad357a90cc968a400d215a53f7d7ba4bc8c37765974803be590422b2",
+      "start_line": 100,
+      "end_line": 102
+    },
+    "ledger": {
+      "path": "db/prototypes/analysis_pipeline_v1/schema.sql",
+      "sha256": "5a1b66fe0885868027fffe587ee90fbf91f66ad42287a067102f222cf1802a06",
+      "start_line": 144,
+      "end_line": 184
+    },
+    "reuse-guard": {
+      "path": "db/prototypes/analysis_pipeline_v1/schema.sql",
+      "sha256": "5a1b66fe0885868027fffe587ee90fbf91f66ad42287a067102f222cf1802a06",
+      "start_line": 326,
+      "end_line": 347
+    },
+    "headless-check": {
+      "path": "db/prototypes/analysis_pipeline_v1/check.mjs",
+      "sha256": "3f95986cad357a90cc968a400d215a53f7d7ba4bc8c37765974803be590422b2",
+      "start_line": 225,
+      "end_line": 252
+    },
+    "gap-view": {
+      "path": "db/prototypes/analysis_pipeline_v1/schema.sql",
+      "sha256": "5a1b66fe0885868027fffe587ee90fbf91f66ad42287a067102f222cf1802a06",
+      "start_line": 235,
+      "end_line": 247
+    },
+    "mode-guard": {
+      "path": "db/prototypes/analysis_pipeline_v1/schema.sql",
+      "sha256": "5a1b66fe0885868027fffe587ee90fbf91f66ad42287a067102f222cf1802a06",
+      "start_line": 349,
+      "end_line": 358
+    },
+    "ops-check": {
+      "path": "db/prototypes/analysis_pipeline_v1/check.mjs",
+      "sha256": "3f95986cad357a90cc968a400d215a53f7d7ba4bc8c37765974803be590422b2",
+      "start_line": 272,
+      "end_line": 295
+    }
+  },
+  "steps": [
+    {
+      "id": "run-mode",
+      "title": "실행 하나 = pipeline_run 한 행, 기록 범위를 여기서 정한다",
+      "source_ids": [
+        "run-mode"
+      ],
+      "explanation": "분석 요청(request) 하나에 pipeline_run 한 행을 만듭니다. 끊긴 뒤 새 attempt가 이어받아도 같은 행을 씁니다. v1.1에서 record_mode(test 시험 / ops 운용)를 추가했습니다. 기본값이 없어서 실행을 만드는 코드가 반드시 어느 쪽인지 정해야 합니다.",
+      "input": "요청 ID, 입력 영상 해시, 설정 해시, 기록 범위",
+      "output": "pipeline_run 행(state=running)",
+      "reason": "장효준 님 의견: 시험은 자유 서술까지, 운용은 타임스탬프·라벨만 남겨야 해서 실행 단위로 범위를 고정했습니다.",
+      "question": "record_mode를 빼고 INSERT하면 어떻게 되나요?",
+      "answer": "NOT NULL이라 거절됩니다. check.mjs의 \"기록 범위 없이 실행 생성\" 시나리오가 이것을 확인합니다.",
+      "next": [
+        "chunk"
+      ]
+    },
+    {
+      "id": "chunk",
+      "title": "임베딩 청크 행이 곧 체크포인트",
+      "source_ids": [
+        "chunk"
+      ],
+      "explanation": "worker는 60초마다 청크 파일을 해시 주소로 먼저 쓰고, 마지막에 embedding_chunk 행을 커밋합니다. 행이 있으면 끝난 청크, 없으면 다시 할 청크입니다. (job_id, spec_sha256) 복합 외래 키 때문에 모델·설정이 다른 청크는 이어 붙일 수 없습니다.",
+      "input": "청크 순번, 시간 범위, 파일 해시·크기, 작성 attempt·epoch",
+      "output": "청크 행 1개(수정 불가)",
+      "reason": "GPU 임베딩이 끊길 때 잃는 계산을 청크 하나(최대 약 40초)로 줄이려는 것입니다.",
+      "question": "파일은 썼는데 행을 커밋하기 전에 끊기면?",
+      "answer": "행이 없으니 그 청크는 미완료로 보고 다시 계산합니다. 행 없는 파일은 정리 작업이 지울 대상입니다(미구현).",
+      "next": [
+        "commit-chunk"
+      ]
+    },
+    {
+      "id": "commit-chunk",
+      "title": "청크 커밋 한 번 = fence 확인 + INSERT + 진행률·lease 갱신",
+      "source_ids": [
+        "commit-chunk",
+        "resume"
+      ],
+      "explanation": "check.mjs의 commitChunk가 worker 쪽 저장 순서를 흉내 냅니다. 트랜잭션 안에서 fenceOk로 지금 attempt가 현재 세대인지 확인하고, ON CONFLICT DO NOTHING으로 넣습니다. 이미 있으면 해시를 비교해 같으면 재전송 성공, 다르면 chunk_conflict입니다. 그 아래 missing 조회가 재개 때 남은 청크 번호만 돌려줍니다.",
+      "input": "attempt·epoch·worker, 청크 순번",
+      "output": "'inserted' / 'duplicate-same' / 오류(stale_attempt·chunk_conflict)",
+      "reason": "멈췄던 이전 worker가 늦게 깨어나 쓰는 것을 409로 막고, 응답을 못 받은 재전송은 성공으로 처리하기 위해서입니다.",
+      "question": "시나리오에서 재개 때 남은 청크는 무엇이었나요?",
+      "answer": "200초 영상 4청크 중 0·1을 attempt1이 커밋했고, 재claim 뒤 [2,3]만 남았습니다.",
+      "next": [
+        "ledger"
+      ]
+    },
+    {
+      "id": "ledger",
+      "title": "호출 장부 model_call: API와 헤드리스를 같은 규칙으로",
+      "source_ids": [
+        "ledger"
+      ],
+      "explanation": "호출 전에 state='started' 행을 먼저 커밋하고, 같은 실행에서 같은 call_key의 succeeded는 부분 유니크 인덱스(model_call_success_once)로 한 번만 허용합니다. v1.1에서 call_method(api/headless), exit_code, cost_usd, context_from_call_id와 usage_source='cli'를 추가했습니다. CHECK 세 줄이 사용량 규칙을 지킵니다. provider면 토큰이 있어야 하고, unavailable이면 토큰·비용이 모두 NULL이어야 하며, provider는 API 호출에만 쓸 수 있습니다.",
+      "input": "call_key, 호출 방식, 요청 모델·설정, (선택) 앞 요약을 낸 호출",
+      "output": "started → succeeded/failed/abandoned/reused 행",
+      "reason": "시험은 Luna 헤드리스 호출로 하고 토큰·비용을 모를 수 있습니다. 모르는 값을 0으로 채우면 비용 집계가 틀어지기 때문입니다.",
+      "question": "SQL에서 (A) <= (B)는 무슨 뜻인가요?",
+      "answer": "boolean 비교에서 false < true이므로 \"A이면 B\"(함의)입니다. A가 거짓이면 항상 참입니다.",
+      "next": [
+        "reuse-guard"
+      ]
+    },
+    {
+      "id": "reuse-guard",
+      "title": "바뀐 구간만 다시 호출: 재사용 트리거",
+      "source_ids": [
+        "reuse-guard"
+      ],
+      "explanation": "다음 라운드에서 범위가 그대로인 구간은 앞 결과를 state='reused'로 기록합니다. 트리거는 재사용 원본이 같은 실행의 성공 호출인지, 코어·문맥 범위가 정확히 같은지, same_input이면 call_key까지 같은지 확인합니다.",
+      "input": "state='reused' 행, reused_from_call_id",
+      "output": "통과 또는 check_violation",
+      "reason": "범위가 바뀐 구간에 이전 라벨을 붙이는 실수를 DB가 막도록 했습니다.",
+      "question": "경계 97초가 95초로 옮겨지면 몇 구간을 다시 부르나요?",
+      "answer": "그 경계를 공유하는 앞뒤 두 구간만입니다. 시나리오에서 4개 중 2개를 새로 호출하고 2개는 재사용했습니다.",
+      "next": [
+        "headless-check"
+      ]
+    },
+    {
+      "id": "headless-check",
+      "title": "시나리오: 라운드 2를 헤드리스로",
+      "source_ids": [
+        "headless-check"
+      ],
+      "explanation": "check.mjs가 라운드 2의 두 구간을 call_method='headless'로 호출합니다. 첫 호출은 사용량을 모르는 경우(unavailable), 둘째는 도구가 토큰을 알려 준 경우(cli)이고 앞 호출 요약을 context_from_call_id로 잇습니다. 이어서 HTTP 상태 기입, provider 표기, 비용 0 채우기, 같은 call_key 이중 성공이 모두 거절되는지 봅니다.",
+      "input": "구간 1·2, call_key",
+      "output": "PASS 2건 + 거절 4건",
+      "reason": "장효준 님 의견 1을 실제 DB 제약으로 확인하기 위해서입니다.",
+      "question": "헤드리스 호출에도 started를 먼저 커밋해야 하나요?",
+      "answer": "예. 유료는 아니어도 할당량과 시간을 쓰고, 재개 때 같은 호출을 다시 하지 않으려면 장부가 필요합니다.",
+      "next": [
+        "gap-view"
+      ]
+    },
+    {
+      "id": "gap-view",
+      "title": "시험 기록 누락은 쓰기 때가 아니라 뷰로 점검",
+      "source_ids": [
+        "gap-view",
+        "mode-guard"
+      ],
+      "explanation": "label_interval.note와 boundary_feedback.reason은 NULL을 허용합니다. test_record_gap 뷰가 record_mode='test'인 실행에서 비어 있는 곳만 나열합니다. record_mode 변경을 막는 트리거는 pipeline_run을 UPDATE할 때만 걸립니다.",
+      "input": "실행별 라벨 구간·경계 피드백",
+      "output": "(pipeline_run_id, 빠진 칸, 항목) 목록",
+      "reason": "운용 쓰기 경로에 기록 범위를 조회하는 트리거를 두면 행마다 조회가 늘어납니다. 운용은 그대로 커밋하고 시험만 나중에 점검하려는 것입니다.",
+      "question": "운용 속도에 영향이 없다는 것은 측정한 값인가요?",
+      "answer": "아닙니다. 쓰기 경로에 트리거를 추가하지 않았다는 설계상 판단이고, 실제 쓰기 시간은 재지 않았습니다.",
+      "next": [
+        "ops-check"
+      ]
+    },
+    {
+      "id": "ops-check",
+      "title": "시나리오: 운용 실행은 서술 없이 저장된다",
+      "source_ids": [
+        "ops-check"
+      ],
+      "explanation": "두 번째 요청으로 record_mode='ops' 실행을 만들고, note·reason 없이 라벨과 피드백을 한 트랜잭션에 넣습니다. 점검 뷰에 0건으로 나오는지, 운용→시험 변경이 거절되는지 확인합니다.",
+      "input": "운용 실행 1개(60초 영상, 구간 1개)",
+      "output": "PASS 2건 + 거절 2건(범위 누락, 범위 변경)",
+      "reason": "장효준 님 의견 2를 실제 DB 동작으로 확인하기 위해서입니다.",
+      "question": "시험 실행에서는 점검 뷰가 무엇을 찾았나요?",
+      "answer": "일부러 비운 구간 3의 note 한 곳(label_interval.note#3)만 찾았습니다."
+    }
+  ],
+  "edges": [
+    {
+      "from": "run-mode",
+      "to": "chunk",
+      "kind": "data_flow",
+      "source_ids": [
+        "run-mode",
+        "chunk"
+      ]
+    },
+    {
+      "from": "chunk",
+      "to": "commit-chunk",
+      "kind": "data_flow",
+      "source_ids": [
+        "chunk",
+        "commit-chunk"
+      ]
+    },
+    {
+      "from": "ledger",
+      "to": "reuse-guard",
+      "kind": "calls",
+      "source_ids": [
+        "reuse-guard"
+      ]
+    },
+    {
+      "from": "headless-check",
+      "to": "ledger",
+      "kind": "data_flow",
+      "source_ids": [
+        "headless-check",
+        "ledger"
+      ]
+    },
+    {
+      "from": "gap-view",
+      "to": "run-mode",
+      "kind": "data_flow",
+      "source_ids": [
+        "gap-view",
+        "run-mode"
+      ]
+    },
+    {
+      "from": "ops-check",
+      "to": "gap-view",
+      "kind": "data_flow",
+      "source_ids": [
+        "ops-check",
+        "gap-view"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-403",
+    "walkthrough_id": "S15P31E109-403",
+    "snapshot_digest": "07f2cdb01dd3f2aa0773bfb3cd896949a93f912bcc40fc4c879d11aa54234e1b"
+  },
+  "limitations": [
+    "설계안(제안)입니다. request-service 마이그레이션과 Spring 쓰기 API는 구현하지 않았습니다.",
+    "check.mjs는 PGlite 단일 연결(PostgreSQL 18.3)에서 실행했습니다. PostgreSQL 16 직접 적용과 두 연결 동시 경쟁은 미실행입니다.",
+    "KTS·구간 확정·경계 피드백 테이블과 stage_run·embedding_job 트리거는 단계에서 자세히 다루지 않았습니다. schema.sql 원문을 함께 보세요.",
+    "운용 쓰기 속도는 측정하지 않았습니다."
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-296",
+  "title": "옛 Expo Go에서 알림 부품이 없을 때 앱은 어떻게 계속 열리는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-296",
+  "snapshot": {
+    "head": "a90f8fd30b99498b957f6d58e4b2bb7719340100",
+    "dirty": false,
+    "digest": "1da5826262801af905a8c4ea45ff31abf3d25f37d6632b77b1264b089927f32b",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "load": {
+      "path": "apps/cooking_app/src/lib/remind.ts",
+      "sha256": "6fa385dbe67d522de651cc08f267e2e8b9876dfe471d1d6d8c25f75213e81a24",
+      "start_line": 7,
+      "end_line": 12
+    },
+    "flag": {
+      "path": "apps/cooking_app/src/lib/remind.ts",
+      "sha256": "6fa385dbe67d522de651cc08f267e2e8b9876dfe471d1d6d8c25f75213e81a24",
+      "start_line": 13,
+      "end_line": 13
+    }
+  },
+  "steps": [
+    {
+      "id": "load",
+      "title": "알림 부품을 안전하게 불러오기",
+      "source_ids": [
+        "load"
+      ],
+      "explanation": "웹이 아니면 expo-notifications를 require로 불러오고, 실패하면 Notifications가 비어 있는 채로 둡니다. 옛 Expo Go(58.0.5)에는 ExpoTopicSubscriptionModule이 없어 import 단계에서 앱 전체가 멈췄습니다.",
+      "input": "휴대폰 실행 환경",
+      "output": "Notifications 또는 빈 값",
+      "reason": "부품 하나가 없다고 앱 전체가 멈추지 않게 하려고",
+      "question": "불러오기에 실패하면 무엇이 꺼지나요?",
+      "answer": "알림 예약만 꺼집니다. 나머지 화면은 그대로입니다.",
+      "next": [
+        "flag"
+      ]
+    },
+    {
+      "id": "flag",
+      "title": "지원 여부를 하나로 정하기",
+      "source_ids": [
+        "flag"
+      ],
+      "explanation": "remindSupported가 불러오기 성공 여부를 따릅니다. 설정 화면은 이 값으로 알림 스위치를 끄고, setReminder는 바로 false를 돌려줍니다.",
+      "input": "Notifications",
+      "output": "remindSupported",
+      "reason": "기존 웹 분기와 같은 길로 처리하려고",
+      "question": "웹에서는요?",
+      "answer": "웹은 처음부터 불러오지 않으므로 기존처럼 꺼져 있습니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-296",
+    "walkthrough_id": "S15P31E109-296",
+    "snapshot_digest": "1da5826262801af905a8c4ea45ff31abf3d25f37d6632b77b1264b089927f32b"
+  },
+  "limitations": [
+    "검증: tsc 통과, npm test 실패 0. Galaxy S22 + Expo Go 58.0.5에서 홈·설정 화면이 열리고 알림 스위치가 꺼진 상태로 표시됨(수정 전에는 시작 즉시 오류).",
+    "알림이 실제로 오는지는 개발 빌드에서 따로 확인해야 합니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

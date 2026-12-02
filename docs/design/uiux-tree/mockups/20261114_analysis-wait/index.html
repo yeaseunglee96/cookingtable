@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영상 분석 대기 화면 시안</title>
+<style>
+:root{--bg:#fbf7f3;--card:#fff;--sunk:#f4eee8;--ink:#2b1d14;--ink2:#5e4a3f;--ink3:#776458;--line:#ede3da;--brand:#c9440d;--brandInk:#a63408;--brandSoft:#fdece2;--green:#1f7a52;--greenSoft:#e6f4ec;--page:#efe9e3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--page);color:var(--ink);word-break:keep-all;line-height:1.45}
+header{max-width:1200px;margin:0 auto;padding:40px 24px 8px}
+header h1{font-size:28px;letter-spacing:-.5px}
+header p{color:var(--ink2);margin-top:8px;max-width:760px}
+.flow{max-width:1200px;margin:0 auto;padding:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:32px 28px}
+figure{display:flex;flex-direction:column;gap:12px}
+figcaption b{display:block;font-size:16px}
+figcaption span{font-size:14px;color:var(--ink2)}
+.step{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:2px 9px;margin-bottom:6px}
+.phone{width:300px;height:620px;border-radius:38px;background:#1b1410;padding:10px;box-shadow:0 18px 40px rgba(43,29,20,.18)}
+.screen{width:100%;height:100%;border-radius:30px;background:var(--bg);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.sb{height:28px;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-size:12px;font-weight:700;color:var(--ink)}
+.pad{padding:8px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card{background:var(--card);border-radius:16px;padding:12px;border:1px solid var(--line)}
+.small{font-size:11.5px;color:var(--ink3)}
+.title{font-size:19px;font-weight:800;letter-spacing:-.4px;text-align:center}
+.body{font-size:13px;color:var(--ink2)}
+.btn{background:var(--brand);color:#fff;border-radius:14px;text-align:center;font-weight:700;font-size:14px;padding:12px}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.bar{height:6px;border-radius:3px;background:var(--sunk);overflow:hidden;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--brand);border-radius:3px}
+.bar.indet i{width:35%;animation:slide 1.4s ease-in-out infinite}
+@keyframes slide{from{left:-35%}to{left:100%}}
+.rows{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.row{display:flex;gap:9px;align-items:flex-start}
+.dot{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--ink3)}
+.done .dot{background:var(--brand);border-color:var(--brand);color:#fff}
+.now .dot{border-color:var(--brand);border-top-color:transparent;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wait{opacity:.4}
+.row b{font-size:12.5px;display:block}
+.row .now-t{color:var(--brandInk);font-size:11px}
+.art{width:104px;height:104px;border-radius:50%;background:var(--brandSoft);margin:6px auto 0;position:relative;display:flex;align-items:center;justify-content:center;animation:breath 1.6s ease-in-out infinite}
+@keyframes breath{50%{transform:scale(1.06)}}
+.cloud{font-size:36px;color:var(--brand)}
+.up{position:absolute;bottom:22px;display:flex;gap:5px}
+.up i{width:6px;height:6px;border-radius:50%;background:var(--brand);animation:rise 1.6s ease-in-out infinite}
+.up i:nth-child(2){animation-delay:.53s}.up i:nth-child(3){animation-delay:1.06s}
+@keyframes rise{0%{transform:translateY(10px);opacity:0}25%{opacity:1}80%{opacity:1}100%{transform:translateY(-12px);opacity:0}}
+.spark{font-size:34px;color:var(--brand);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.15)}}
+.cards3{position:absolute;bottom:20px;display:flex;gap:5px}
+.cards3 i{width:15px;height:11px;border-radius:3px;background:var(--brand);opacity:.15;animation:appear 2.4s infinite}
+.cards3 i:nth-child(2){animation-delay:.4s}.cards3 i:nth-child(3){animation-delay:.8s}
+@keyframes appear{40%,100%{opacity:1}}
+.homecard{display:flex;gap:10px;align-items:center;border:1px solid var(--brandSoft)}
+.mini{width:46px;height:46px;border-radius:50%;background:var(--brandSoft);flex:none;display:flex;align-items:center;justify-content:center;color:var(--brand);font-size:20px;animation:breath 1.6s infinite}
+.homecard b{font-size:13.5px;display:block}
+.chev{margin-left:auto;color:var(--ink3)}
+.tabbar{margin:auto 12px 12px;background:#fff;border-radius:24px;height:52px;display:flex;justify-content:space-around;align-items:center;font-size:11px;color:var(--ink2);border:1px solid var(--line)}
+.tabbar .on{color:var(--brand);font-weight:700}
+/* Android notification shade */
+.shade{background:#20232a;color:#e9e9ef}
+.shade .sb{color:#e9e9ef}
+.qs{display:flex;gap:10px;justify-content:center;padding:10px 0 14px}
+.qs i{width:40px;height:40px;border-radius:50%;background:#3a3f4a}
+.noti{background:#2d313a;border-radius:20px;margin:0 10px 8px;padding:12px 14px}
+.noti .app{font-size:11px;color:#b9bcc7;display:flex;gap:6px;align-items:center}
+.noti .app em{width:16px;height:16px;border-radius:50%;background:var(--brand);display:inline-block}
+.noti h4{font-size:15.5px;margin-top:6px;letter-spacing:-.3px}
+.noti p{font-size:12.5px;color:#cfd2db;margin-top:2px}
+.noti .bar{background:#454a56;margin-top:9px}
+.noti .bar i{background:#ff8a57}
+.noti .chrono{font-size:11px;color:#9ea2ae;float:right}
+.note{max-width:1200px;margin:0 auto;padding:8px 24px 48px;color:var(--ink2);font-size:14px}
+.note ul{margin:8px 0 0 18px}
+.note li{margin:4px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>영상 분석 대기 화면 시안</h1>
+  <p>요리 영상을 올린 뒤 결과가 나올 때까지 사람이 보는 화면입니다. master에 병합된 코드(783·792·795)의 실제 문구와 숫자 규칙을 그대로 옮겼습니다. APK를 빌드하기 전에 보시는 시안이며, 그림은 움직이는 모습까지 재현했습니다. 휴대폰의 동작 줄이기 설정이 켜져 있으면 움직임은 멈춥니다.</p>
+</header>
+
+<section class="flow">
+
+<figure>
+  <div class="phone"><div class="screen">
+    <div class="sb"><span>3:31</span><span>LTE 82%</span></div>
+    <div class="pad">
+      <div class="art"><span class="cloud">☁</span><span class="up"><i></i><i></i><i></i></span></div>
+      <div class="small" style="text-align:center">청경채볶음 · 3:36</div>
+      <div class="title">영상을 서버로 보내고 있어요</div>
+      <div class="body" style="text-align:center">잠시만 기다려 주세요</div>
+      <div class="card">
+        <div class="bar"><i style="width:11%"></i></div>
+        <div class="rows">
+          <div class="row now"><span class="dot"></span><div><b>원본 영상 올리기</b><span class="now-t">원본 영상 올리는 중… 37%</span></div></div>
+          <div class="row wait"><span class="dot">2</span><div><b>서버 대기</b></div></div>
+          <div class="row wait"><span class="dot">3</span><div><b>AI가 단계 나누기</b></div></div>
+          <div class="row wait"><span class="dot">4</span><div><b>결과 저장</b></div></div>
+        </div>
+      </div>
+      <div class="btn">⌂ 홈에서 기다리기</div>
+      <div class="small" style="text-align:center">다른 메뉴를 써도 계속 올라가요. 다 올라갈 때까지 앱을 완전히 닫지는 마세요.</div>
+    </div>
+  </div></div>
+  <figcaption><span class="step">1</span><b>올리는 동안</b><span>단계 나누기를 누르면 바로 이 화면입니다. 홈에서 기다리기나 뒤로 키를 눌러도 올리기는 계속됩니다. 이미 시작한 올리기는 되돌릴 수 없어 멈추기 버튼은 없습니다.</span></figcaption>
+</figure>
+
+<figure>
+  <div class="phone"><div class="screen shade">
+    <div class="sb"><span>3:32</span><span>LTE 81%</span></div>
+    <div class="qs"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="noti">
+      <div class="app"><em></em>쿠킹테이블 · 청경채볶음 <span class="chrono">1:12</span></div>
+      <h4>오후 3:41쯤 끝나요 · 약 9분</h4>
+      <p>1/4 원본 영상 올리기 · 37%</p>
+      <div class="bar"><i style="width:37%"></i></div>
+    </div>
+    <div class="noti" style="opacity:.55">
+      <div class="app"><em style="background:#5c6170"></em>카카오톡</div>
+      <h4 style="font-size:13.5px">다른 앱 알림</h4>
+    </div>
+  </div></div>
+  <figcaption><span class="step">2</span><b>앱을 내렸을 때 (Android 상태바)</b><span>배달 앱처럼 큰 글씨로 끝나는 시각, 아래에 지금 단계와 진행 막대를 보여 줍니다. 끝나는 시각은 지금까지의 전송 속도와 "영상 1분당 약 20초" 가정으로 어림합니다. 오른쪽 위 시계는 시작부터 흐른 시간입니다.</span></figcaption>
+</figure>
+
+<figure>
+  <div class="phone"><div class="screen shade">
+    <div class="sb"><span>3:35</span><span>LTE 80%</span></div>
+    <div class="qs"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="noti">
+      <div class="app"><em></em>쿠킹테이블 · 청경채볶음 <span class="chrono">4:40</span></div>
+      <h4>빠르면 오후 3:40쯤 끝나요 · 약 5분</h4>
+      <p>2/4 서버 대기 · 차례가 오면 약 1분 걸려요</p>
+      <div class="bar indet"><i></i></div>
+    </div>
+    <div class="noti">
+      <div class="app"><em></em>쿠킹테이블 · 청경채볶음 <span class="chrono">6:05</span></div>
+      <h4>오후 3:39쯤 끝나요 · 약 2분</h4>
+      <p>3/4 AI가 단계 나누기 · 48%</p>
+      <div class="bar"><i style="width:48%"></i></div>
+    </div>
+  </div></div>
+  <figcaption><span class="step">3</span><b>서버가 분석하는 동안</b><span>다 올라가면 같은 알림이 서버 단계로 바뀝니다(위: 대기, 아래: 분석. 한 번에 하나만 보입니다). 기다리는 줄의 길이는 알 수 없어 "빠르면"이라고 씁니다. 서버가 진행 숫자를 보내지 않으면 막대가 흐릅니다.</span></figcaption>
+</figure>
+
+<figure>
+  <div class="phone"><div class="screen">
+    <div class="sb"><span>3:36</span><span>LTE 80%</span></div>
+    <div class="pad">
+      <div class="small" style="font-weight:700;color:var(--ink2)">오늘의 요리 기록</div>
+      <div class="card homecard"><span class="mini">✦</span><div><b>청경채볶음 분석 중 · 영상 장면 분석 중</b><span class="small">3/4 AI가 단계 나누기 · 48%</span></div><span class="chev">›</span></div>
+      <div style="font-size:23px;font-weight:800;line-height:1.3;margin-top:6px">오늘은 무엇을<br>만드세요?</div>
+      <div class="body">요리 점수 <b style="color:var(--brandInk)">1,240점</b></div>
+      <div class="card" style="padding:16px"><div class="body" style="font-size:14px;color:var(--ink)">휴대폰을 세워 두고<br>평소처럼 요리하세요</div><div class="btn" style="margin-top:12px">▶ 요리 찍기 시작</div></div>
+    </div>
+    <div class="tabbar"><span class="on">홈</span><span>기록장</span><span>둘러보기</span></div>
+  </div></div>
+  <figcaption><span class="step">4</span><b>홈 카드</b><span>홈 맨 위에 올리는 중·분석 중·끝난 작업이 카드로 보입니다. 누르면 올리는 중이면 1번 화면, 그 뒤면 5번 화면이 열립니다. 예전처럼 "영상 올리기 → 이전 영상 분석 상태 확인"을 찾아갈 필요가 없습니다.</span></figcaption>
+</figure>
+
+<figure>
+  <div class="phone"><div class="screen">
+    <div class="sb"><span>3:36</span><span>LTE 80%</span></div>
+    <div class="pad">
+      <div class="small" style="display:flex;gap:6px;align-items:center;font-weight:700;color:var(--ink)">← 영상 분석 상태</div>
+      <div class="art"><span class="spark">✦</span><span class="cards3"><i></i><i></i><i></i></span></div>
+      <div class="small" style="text-align:center">청경채볶음</div>
+      <div class="title">영상 장면 분석 중</div>
+      <div class="card">
+        <div class="bar"><i style="width:48%"></i></div>
+        <div class="small" style="margin-top:6px">분석 진행 48%</div>
+        <div class="rows">
+          <div class="row done"><span class="dot">✓</span><div><b>원본 영상 올리기</b></div></div>
+          <div class="row done"><span class="dot">✓</span><div><b>서버 대기</b></div></div>
+          <div class="row now"><span class="dot"></span><div><b>AI가 단계 나누기</b><span class="small">AI가 1초마다 장면을 읽고 요리 단계를 나누고 있어요</span></div></div>
+          <div class="row wait"><span class="dot">4</span><div><b>결과 저장</b></div></div>
+        </div>
+      </div>
+      <div class="btn">⌂ 홈으로 가기</div>
+      <div class="small" style="text-align:center">서버가 분석을 이어 가요. 앱을 닫아도 되고, 홈 카드에서 언제든 다시 볼 수 있어요.</div>
+    </div>
+  </div></div>
+  <figcaption><span class="step">5</span><b>분석 상태 화면</b><span>1번과 같은 4단계에서 이어집니다. 뒤로와 홈으로 가기는 홈으로 갑니다(예전에는 카메라 화면으로 돌아감). 원격 알림 설정이 없는 빌드라 "완료 알림 켜기"는 보이지 않습니다.</span></figcaption>
+</figure>
+
+<figure>
+  <div class="phone"><div class="screen shade">
+    <div class="sb"><span>3:39</span><span>LTE 79%</span></div>
+    <div class="qs"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="noti">
+      <div class="app"><em></em>쿠킹테이블 · 지금</div>
+      <h4>청경채볶음 단계 나누기가 끝났어요</h4>
+      <p>눌러서 나뉜 단계를 확인해 주세요</p>
+    </div>
+    <div class="noti" style="opacity:.8">
+      <div class="app"><em></em>쿠킹테이블 · 어제</div>
+      <h4 style="font-size:14px">라면 영상 보내기가 멈췄어요</h4>
+      <p>앱을 닫으면 영상 보내기도 멈춰요. 앱을 열어 다시 보내 주세요</p>
+    </div>
+  </div></div>
+  <figcaption><span class="step">6</span><b>끝났을 때</b><span>위: 다 끝나면 진행 알림이 사라지고 결과 알림이 남습니다. 누르면 5번 화면에서 "요리 단계 결과 확인"으로 이어집니다. 아래: 올리는 도중 앱을 밀어서 닫으면 계속된다고 하지 않고 멈췄다고 알립니다.</span></figcaption>
+</figure>
+
+</section>
+
+<div class="note">
+  <b>이 시안에서 정해야 하거나 알아 둘 점</b>
+  <ul>
+    <li>2·3·6번 상태바 알림은 Android 기준입니다. iOS는 앱을 내리면 짧은 시간만 이어 가고, 상태바에 계속 떠 있는 진행 알림은 만들 수 없습니다.</li>
+    <li>끝나는 시각은 어림값입니다. 서버가 진행 숫자(completed_units/total_units)나 남은 시간(eta_s)을 보내면 더 정확해집니다.</li>
+    <li>앱을 닫은 뒤에도 분석이 끝났다고 알려 주는 원격 알림은 EAS projectId와 FCM·APNs 키가 없어 이번 빌드에는 없습니다.</li>
+    <li>숫자(3:41, 37%, 48% 등)는 예시입니다.</li>
+  </ul>
+</div>
+</body>
+</html>

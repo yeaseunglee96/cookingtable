@@ -1,0 +1,12 @@
+// Pure JS handler unit checks with a small DOM mock. No browser/network/UI.
+const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('node:assert/strict');
+const H=__dirname,D=JSON.parse(fs.readFileSync(path.join(H,'qa-caseData.json'),'utf8'));let plays=0,prints=0,downloads=[];const els={};
+function element(id){return els[id]||=( {id,textContent:'',value:'250',currentTime:0,playbackRate:1,events:{},attrs:{},addEventListener(k,fn){this.events[k]=fn},setAttribute(k,v){this.attrs[k]=v},play(){plays++;return Promise.resolve()},remove(){},click(){downloads.push(this.download)}} )}
+element('caseData').textContent=JSON.stringify(D);element('evidenceZip').textContent=fs.readFileSync(path.join(H,'qa-evidence.b64'),'utf8');const jumps=[242,248,251,254,258].map(t=>({dataset:{time:String(t)},events:{},addEventListener(k,f){this.events[k]=f}}));
+const ctx={console,Blob,Uint8Array,atob,Infinity,Math,Number,JSON,setTimeout:fn=>fn(),URL:{createObjectURL:b=>{assert(b.size>0);return 'blob:unit-test'},revokeObjectURL(){}},window:{print(){prints++}},document:{getElementById:element,querySelectorAll:q=>{assert.equal(q,'.jump');return jumps},createElement:()=>element('download-'+downloads.length),body:{appendChild(){}}}};vm.createContext(ctx);new vm.Script(fs.readFileSync(path.join(H,'report-script.js'),'utf8')).runInContext(ctx);
+element('video').events.loadedmetadata();assert.equal(element('video').currentTime,15);assert.match(element('status').textContent,/250\.00초/);
+jumps[1].events.click();assert.equal(element('video').currentTime,13);assert.equal(plays,1);assert.match(element('status').textContent,/버터 투입/);
+element('seek').value='254.4';element('seek').events.input();assert(Math.abs(element('video').currentTime-19.4)<1e-8);assert.match(element('status').textContent,/액체 투입/);
+element('slow').events.click();assert.equal(element('video').playbackRate,.5);element('normal').events.click();assert.equal(element('video').playbackRate,1);
+element('downloadEvidence').events.click();element('downloadJson').events.click();assert.deepEqual(downloads,['250s_case_evidence.zip','250s_case_numeric.json']);element('print').events.click();assert.equal(prints,1);assert(Number(element('cursor').attrs.x1)>500);
+console.log('PASS: initial seek,5event jump handlers,AI event display,slider,0.5/1x speed,2blob downloads,print and cursor calculation (mock DOM; no browser playback assertion)');

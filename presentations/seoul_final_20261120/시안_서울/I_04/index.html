@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 I-04 연구 발표형</title>
+<style>
+@font-face { font-family: "Pretendard"; src: url("fonts/Pretendard-sub.woff2") format("woff2"); font-weight: 100 900; }
+body { margin: 0; background: #fff; color: #111; font-family: "Pretendard", "Malgun Gothic", sans-serif; line-height: 1.55; word-break: keep-all; }
+.wrap { max-width: 1400px; margin: 0 auto; padding: 32px 24px 80px; }
+h1 { font-size: 28px; margin: 0 0 6px; }
+h2 { font-size: 22px; margin: 44px 0 10px; padding-top: 16px; border-top: 1px solid #ddd; }
+p, li { font-size: 16px; }
+.mute { color: #555; }
+.screen { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; }
+.screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+.bar { display: flex; gap: 10px; align-items: center; margin: 10px 0; }
+.bar button { font: inherit; font-size: 15px; padding: 7px 14px; border: 1px solid #bbb; background: #fff; border-radius: 6px; cursor: pointer; }
+.bar b { margin-right: auto; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 18px; }
+.pair img { width: 100%; display: block; border: 1px solid #ddd; }
+.pair figure { margin: 0; }
+.pair figcaption { font-size: 13px; color: #666; }
+.ref { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ref img { width: 100%; border: 1px solid #ddd; }
+@media (max-width: 800px) { .pair, .ref { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>시안 I-04 · Pitch 「Research Presentation」 방식</h1>
+  <p class="mute">작업 I-04 · 2026-11-20. 템플릿 조사 04번의 배치 규칙만 따랐고, 원본의 그림과 로고는 쓰지 않았습니다. 장 내용은 이야기 뼈대(시안 G), 수치는 <code>기획/A_근거수치.md</code>에서 확인된 것만 썼습니다. 모두 12장입니다(마지막 장은 시안 평가라 덱에 넣지 않습니다). 덱은 결과 장에서 끝납니다. 감사 장은 두지 않기로 했습니다(11/20 장효준 님 결정).</p>
+
+  <div class="screen"><iframe id="main" title="시안 화면"></iframe></div>
+  <div class="bar"><b id="now"></b><button id="prev">← 이전</button><button id="next">다음 →</button><button id="fs">전체 화면</button><a href="deck.html" style="font-size:15px">덱만 따로 열기</a></div>
+  <p class="mute" style="font-size:14px;margin:0">← → 키로 넘깁니다.</p>
+
+  <h2>원본에서 가져온 배치 규칙</h2>
+  <ul>
+    <li><b>바탕 셋</b>: 밝은 파랑(#1c78db) · 크림(#e7e1d7) · 거의 검정(#1a1a1a). 원본처럼 표지·가설은 파랑, 목차·방법은 검정, 본문·결과는 크림입니다. 우리 덱에서는 파랑을 기업의 말이 나오는 장(대화, 결과의 "두 곳으로")에 썼습니다.</li>
+    <li><b>위쪽 둥근 사진 줄</b>: 정사각 색면과 넓은 사진을 같은 높이(화면의 약 24%)로 나란히 둡니다. 모서리는 둥글고, 사진은 줄 안에서 잘라 씁니다.</li>
+    <li><b>작은 머리 라벨 → 제목 → 가는 선 → 단</b>: 원본의 본문 장 순서 그대로입니다. 크림 장에서는 제목과 라벨이 파랑입니다.</li>
+    <li><b>번호</b>: 원본 목차의 파란 네모 번호를 목차와 대화의 네 칸(막힌 곳 → 기업과 나눈 대화 → 깨달음 → 바꾼 것)에 썼습니다. 원본의 오른쪽 위 작은 머리글은 32px로 키워 진행 표시(구간 번호와 이름)로 바꿨습니다.</li>
+    <li><b>결과 막대</b>: 원본 결과 장의 가로 파란 막대로 0.610 대 0.144를 보였습니다.</li>
+  </ul>
+  <div class="ref">
+    <figure style="margin:0"><img src="../H_템플릿조사/shots/04_pitch_1.jpg" alt="원본 표지"><figcaption class="mute" style="font-size:13px">원본 표지 (템플릿 조사 갈무리)</figcaption></figure>
+    <figure style="margin:0"><img src="ref_pitch_pages.jpg" alt="원본 본문 장들"><figcaption class="mute" style="font-size:13px">원본 본문 장들: 목차(검정), 가설(파랑), 소개·방법·결과(크림)</figcaption></figure>
+  </div>
+
+  <h2>중계 흐림 시험</h2>
+  <p>장마다 왼쪽은 원본(1920×1080), 오른쪽은 1280×720으로 줄이고 JPEG 품질 40으로 저장한 그림입니다. 글자 크기는 본문 44px 이상, 가장 작은 글자 32px 이상입니다(출처 줄·각주는 화면에 두지 않음).</p>
+  <p><b>흐림 시험에서 고친 것</b></p>
+  <ul>
+    <li>대화 네 칸에서 아직 안 온 칸(옅게 둔 칸)이 크림 바탕에서 거의 사라짐 → 옅기를 45%에서 62%로 올림.</li>
+    <li>작은 머리 라벨(32px 파랑)이 흐림 그림에서 가늘게 보임 → 34px로 키움.</li>
+    <li>"숫자로 찾기" 장(세 칸)은 글이 44px라 아래 절반이 비고 칸 글이 작아 보임 → 칸 글 50px, 칸 제목 40px로 키움.</li>
+    <li>처음 계획에서 이미 쪼갠 것: 시간 축(뼈대 7장)은 한눈에 보기 1장 + 숫자로 찾기(색·임베딩·KTS) 1장 + AI가 직접 읽기(AI 읽기·27B) 1장의 3장으로, 대화 2는 막힌 곳·대화 1장 + 깨달음 1장 + 바꾼 것(큰 숫자) 1장의 3장으로, 결과는 요구한 것 1장 + 우리가 더한 것 1장으로 나눴습니다.</li>
+  </ul>
+  <div id="pairs"></div>
+
+  <h2>수치를 고른 이유</h2>
+  <ul>
+    <li>깨달음 장의 사람끼리 일치는 뼈대의 "370곳 중 50곳" 대신 <code>A_근거수치.md</code>에서 확인된 "6명·18편, 경계 위치 일치 0.174"를 0.17로 썼습니다. 안내에 따라 A 문서에서 확인된 값만 썼습니다.</li>
+    <li>결과 장의 세 수치(0.586, 0.657, 78%)는 자료와 자가 서로 달라, 같은 줄에 두되 한 막대로 비교하지 않고 따로 적었습니다. 78%는 3인칭 16편에서 재료를 맞힌 비율(77.96%)입니다.</li>
+    <li>수집 이벤트 편수, 리워드 결제, 지원 금액, 외장하드는 넣지 않았습니다.</li>
+  </ul>
+</div>
+<script>
+var names = ['표지','목차','받은 과제','대화 1 · 시간 축 한눈에','대화 1 · 숫자로 찾기','대화 1 · AI가 직접 읽기','대화 2 · 막힌 곳과 기업의 말','대화 2 · 깨달음','대화 2 · 바꾼 것 (큰 숫자)','결과 · 요구한 것','결과 · 우리가 더한 것','시안 평가 (덱 밖)'];
+var cur = 0, N = names.length;
+var main = document.getElementById('main'), now = document.getElementById('now');
+function go(k) { cur = (k + N) % N; main.src = 'deck.html?s=' + (cur + 1) + '&embed=1'; now.textContent = (cur + 1) + ' / ' + N + ' · ' + names[cur]; }
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () { go(cur + 1); };
+document.getElementById('fs').onclick = function () { var s = document.querySelector('.screen'); (s.requestFullscreen || s.webkitRequestFullscreen).call(s); };
+document.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+go(0);
+var pairs = document.getElementById('pairs');
+names.forEach(function (n, i) {
+  var k = (i + 1 < 10 ? '0' : '') + (i + 1);
+  pairs.insertAdjacentHTML('beforeend', '<div class="pair"><figure><img loading="lazy" src="blur/s' + k + '_orig.jpg"><figcaption>' + (i + 1) + '. ' + n + ' · 원본</figcaption></figure><figure><img loading="lazy" src="blur/s' + k + '_blur.jpg"><figcaption>' + (i + 1) + '. 흐림 시험 (1280×720, JPEG 40)</figcaption></figure></div>');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,403 @@
+<title>E109 연구 라이브러리</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: 보고서와 같은 토큰. 머리 → 단계 띠 → 최신 벤치마크 → 기록 목록(펼치면 보고서 머리와 같은 메타 칸). 색은 데이터에만. */
+:root{
+  --bg:#f3f4f6; --paper:#ffffff; --ink:#14181f; --ink-2:#434b58; --muted:#7a828f;
+  --line:#e2e5ea; --line-2:#c3c9d2; --tint:#eef0f3; --hover:#f7f8fa;
+  --s-base:#9aa1ab; --s-color:#eb6834; --s-embed:#2a78d6; --s-multi:#1baf7a;
+  --g-a:#14181f; --g-b:#2a78d6; --g-c:#5b6472; --g-d:#b4561f; --g-r:#6a4fc4; --warn-bg:#fdf1e7;
+  --sans:"IBM Plex Sans KR","Pretendard","Malgun Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,"Malgun Gothic",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1115; --paper:#171a1f; --ink:#eef0f3; --ink-2:#b9c0ca; --muted:#8a929e;
+  --line:#272b32; --line-2:#3a3f48; --tint:#1e2229; --hover:#1b1f25;
+  --s-base:#7d848f; --s-color:#d95926; --s-embed:#3987e5; --s-multi:#199e70;
+  --g-a:#eef0f3; --g-b:#5598e7; --g-c:#9aa1ab; --g-d:#e08a55; --g-r:#a58bf0; --warn-bg:#2a1f17; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1115; --paper:#171a1f; --ink:#eef0f3; --ink-2:#b9c0ca; --muted:#8a929e;
+  --line:#272b32; --line-2:#3a3f48; --tint:#1e2229; --hover:#1b1f25;
+  --s-base:#7d848f; --s-color:#d95926; --s-embed:#3987e5; --s-multi:#199e70;
+  --g-a:#eef0f3; --g-b:#5598e7; --g-c:#9aa1ab; --g-d:#e08a55; --g-r:#a58bf0; --warn-bg:#2a1f17; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.62;margin:0;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono)}
+.k{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:2px solid var(--s-embed);outline-offset:2px;border-radius:4px}
+
+/* 머리띠: 보고서의 러닝 헤더와 같은 문법 */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.brand{display:flex;align-items:baseline;gap:10px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.brand small{font-family:var(--mono);font-weight:400;font-size:11.5px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+.nav a{font-size:13.5px;text-decoration:none;color:var(--ink-2);padding:6px 10px;border-radius:6px;white-space:nowrap}
+.nav a:hover{background:var(--tint);color:var(--ink)}
+
+/* 머리 */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;padding-block:56px 40px;align-items:end;border-bottom:1.5px solid var(--ink)}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.14;font-weight:700;letter-spacing:-.025em;margin-top:14px}
+.hero .lead{font-size:16.5px;color:var(--ink-2);max-width:56ch;margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stat{background:var(--paper);padding:16px 18px;display:grid;gap:4px;min-width:0}
+.stat .v{font-family:var(--mono);font-size:32px;line-height:1;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:15px;color:var(--muted);letter-spacing:0}
+.stat span{font-size:13px;color:var(--ink-2)}
+.stat.warn{background:var(--warn-bg)}
+.stat.warn .v{color:var(--g-d)}
+
+/* 단계 띠: S1→S4 실제 순서 */
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr);gap:10px;padding-block:28px}
+.stage{appearance:none;font:inherit;color:inherit;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:4px;cursor:pointer;position:relative;min-width:0}
+.stage:hover{border-color:var(--line-2)}
+.stage[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.stage .no{font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+.stage .no b{font-weight:500;color:var(--ink)}
+.stage .nm{font-size:15px;font-weight:600}
+.stage .ds{font-size:12.5px;color:var(--muted);line-height:1.45}
+.stage:not(:last-child)::after{content:"";position:absolute;right:-8px;top:50%;width:6px;height:1px;background:var(--line-2)}
+.stage.other::after{display:none}
+.others{display:grid;gap:6px}
+.others .stage{padding:8px 14px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.others .stage .nm{font-size:13.5px;font-weight:500}
+.others .stage::after{display:none}
+
+/* 최신 벤치마크 */
+section{padding-block:44px;border-top:1px solid var(--line)}
+.shead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.shead h2{font-size:24px}
+.shead p{color:var(--muted);font-size:13.5px}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.feature .l{padding:26px 28px;display:grid;gap:14px;align-content:start;border-right:1px solid var(--line);min-width:0}
+.feature .r{padding:22px 24px 18px;display:grid;gap:10px;align-content:start;min-width:0}
+.feature h3{font-size:21px;line-height:1.3}
+.answer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:baseline;font-weight:500}
+.answer span{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--muted);font-weight:400}
+.tagline{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:11.5px;padding:2px 8px;border-radius:5px;background:var(--tint);color:var(--ink-2);white-space:nowrap}
+.callout{border-left:3px solid var(--ink);padding:2px 0 2px 12px;font-size:14px;color:var(--ink-2)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;text-decoration:none;padding:8px 14px;border-radius:7px;border:1px solid var(--line-2);background:var(--paper);color:var(--ink)}
+.btn.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn:hover{filter:brightness(.97)}
+.fig figcaption{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--muted)}
+.fig figcaption b{color:var(--ink);font-weight:600}
+.fig{margin:0;display:grid;gap:8px}
+.fig svg{width:100%;height:auto;display:block}
+.sv-t{font-family:var(--sans);font-size:11.5px;fill:var(--ink-2)}
+.sv-m{font-family:var(--mono);font-size:10px;fill:var(--muted)}
+.sv-v{font-family:var(--mono);font-size:10.5px;fill:var(--ink)}
+.sv-g{stroke:var(--line);stroke-width:1}
+.sv-b{stroke:var(--line-2);stroke-width:1}
+
+/* 배지: 보고서와 동일 */
+.badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11.5px;font-weight:500;padding:1px 7px 1px 2px;border-radius:5px;border:1px solid currentColor;white-space:nowrap}
+.badge i{font-style:normal;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:3px;background:currentColor}
+.badge i b{color:var(--paper);font-size:10.5px;font-weight:600}
+.badge.a{color:var(--g-a)}.badge.b{color:var(--g-b)}.badge.c{color:var(--g-c)}.badge.d{color:var(--g-d);border-style:dashed}
+.badge.n{color:var(--muted);border-style:dotted}
+.badge.r{color:var(--g-r)}.badge.u{color:var(--muted);border-style:dashed}
+
+/* 목록 */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line-2);border-radius:8px;padding:0 12px;min-width:0}
+.search input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:14px;color:var(--ink);padding:9px 0;min-width:0}
+.search svg{flex:none}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{appearance:none;font:inherit;font-size:13px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);padding:6px 11px;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.count{font-size:13px;color:var(--muted);margin:2px 0 10px}
+.list{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lhead,.row{display:grid;grid-template-columns:96px minmax(0,1fr) 72px 150px 104px 20px;gap:16px;align-items:center;padding:12px 18px}
+.lhead{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);border-bottom:1.5px solid var(--ink);padding-block:10px}
+.item{border-bottom:1px solid var(--line);scroll-margin-top:72px}
+section{scroll-margin-top:56px}
+.item:last-child{border-bottom:0}
+.row{appearance:none;width:100%;font:inherit;color:inherit;background:none;border:0;text-align:left;cursor:pointer}
+.row:hover{background:var(--hover)}
+.row .dt{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.row .dt.none{color:var(--muted)}
+.row .tt{display:grid;gap:2px;min-width:0}
+.row .tt b{font-weight:500;font-size:14.5px}
+.row .tt code{font-family:var(--mono);font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .st{font-size:12.5px;color:var(--ink-2)}
+.row .st i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:var(--ink);vertical-align:1px}
+.row .st i.o{background:transparent;border:1.5px solid var(--muted)}
+.row .st i.x{background:var(--g-d)}
+.pill{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line-2);border-radius:999px;padding:1px 8px;width:max-content;color:var(--ink-2)}
+.chev{transition:transform .15s;color:var(--muted)}
+.item.open .chev{transform:rotate(90deg)}
+.grades{display:flex;gap:4px;flex-wrap:wrap}
+
+/* 펼친 기록 = 보고서 1쪽 머리와 같은 구조 */
+.doc{display:none;padding:4px 18px 24px 130px}
+.item.open .doc{display:block}
+.sheet{border-top:1.5px solid var(--ink);display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;padding-top:16px}
+.runline{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-bottom:8px;grid-column:1/-1;margin-top:-6px}
+.meta{display:grid;gap:12px;align-content:start;border-right:1px solid var(--line);padding-right:20px;min-width:0}
+.meta div{display:grid;gap:2px;min-width:0}
+.meta small{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.meta span{font-size:13.5px;overflow-wrap:anywhere}
+.meta .m{font-family:var(--mono);font-size:12.5px}
+.meta a.dep{font-family:var(--mono);font-size:12px;color:var(--s-embed);text-decoration:none;display:block;overflow-wrap:anywhere}
+.meta a.dep:hover{text-decoration:underline}
+.dbody{display:grid;gap:14px;align-content:start;min-width:0}
+.dbody h3{font-size:19px;line-height:1.35}
+.dh{display:flex;align-items:baseline;gap:8px;font-size:15px;font-weight:600}
+.dh em{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--muted);font-weight:400}
+.dbody p{color:var(--ink-2);font-size:14px}
+.dbody ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:14px;display:grid;gap:4px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpi{border:1px solid var(--line-2);border-radius:8px;padding:10px 12px;display:grid;gap:3px}
+.kpi .v{font-family:var(--mono);font-size:24px;line-height:1;font-weight:500;letter-spacing:-.03em;white-space:nowrap}
+.kpi .v small{font-size:12px;color:var(--muted);letter-spacing:0}
+.kpi .n{font-size:12px;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.kpi .n i{width:8px;height:8px;border-radius:2px;flex:none}
+.todo{background:var(--tint);border-radius:8px;padding:12px 14px;font-size:13.5px;color:var(--ink-2);display:grid;gap:4px}
+.todo b{color:var(--ink);font-weight:600}
+.empty{padding:40px 18px;text-align:center;color:var(--muted)}
+
+/* 범례 */
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:grid;gap:12px;align-content:start;min-width:0}
+.box h3{font-size:16px}
+.defs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;align-items:baseline;font-size:13.5px;color:var(--ink-2)}
+footer{padding-block:28px 64px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:960px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:28px}
+  .stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stage::after{display:none}
+  .others{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .feature{grid-template-columns:minmax(0,1fr)}
+  .feature .l{border-right:0;border-bottom:1px solid var(--line)}
+  .lhead{display:none}
+  .row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+  .row .dt{grid-column:1;grid-row:1}
+  .row .tt{grid-column:1/-1;grid-row:2}
+  .row .pill{grid-column:1;grid-row:3}
+  .row .st{grid-column:1/-1;grid-row:4}
+  .row .grades{grid-column:2;grid-row:1;justify-self:end}
+  .row .chev{display:none}
+  .doc{padding:4px 18px 22px}
+  .runline span:nth-child(2){display:none}
+  .sheet{grid-template-columns:minmax(0,1fr)}
+  .meta{border-right:0;border-bottom:1px solid var(--line);padding:0 0 14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .legend{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .stages,.others{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:minmax(0,1fr)}
+  .nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+</style>
+
+<header class="bar"><div class="wrap">
+  <div class="brand">E109 연구 라이브러리<small>Robotable 프로젝트</small></div>
+  <nav class="nav" aria-label="페이지 안 이동"><a href="#bench">최신 벤치마크</a><a href="#records">기록</a><a href="#grades">정답 등급</a><a href="report.html">보고서 양식</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <span class="k">S15P31E109 · experiments/index.csv · __BUILD_DATE__ 기준</span>
+      <h1>무엇을 시도했고,<br>왜 그렇게 나왔는지</h1>
+      <p class="lead">명세서가 성과로 보는 것은 수치보다 시도와 그 이유입니다. 팀의 실험, 참조 라벨, 지원 기록을 단계별로 모으고, 숫자마다 어떤 정답과 비교했는지 등급을 붙였습니다.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <div class="stages" id="stages" role="group" aria-label="단계로 거르기"></div>
+
+  <section id="bench">
+    <div class="shead"><h2>최신 벤치마크</h2><p>공통 보고서 양식을 적용한 첫 기록입니다.</p></div>
+    <article class="feature">
+      <div class="l">
+        <div class="tagline"><span class="chip">S15P31E109-31</span><span class="chip">S1 · 경계 후보</span><span class="badge c"><i><b>C</b></i>사람 검수 AI 포함</span></div>
+        <h3>같은 관측 예산에서 어떤 특징이 조리 경계를 더 많이 보여주나</h3>
+        <div class="answer"><span>답</span><p>임베딩 앞뒤 비교는 경계 213개 중 114개를 관측해 균일 샘플링(35개)의 3.3배였다.</p></div>
+        <p class="callout">S2 탐색 3편에서는 적응형 4방식 모두 균일보다 구간 mIoU가 낮았다. 채택은 보류 상태다.</p>
+        <div class="btns"><a class="btn pri" href="report.html">A4 보고서 열기</a><button class="btn" type="button" id="jump31">기록에서 보기</button></div>
+      </div>
+      <div class="r">
+        <figure class="fig">
+          <figcaption><b>방법별 경계 관측률</b><span class="mono">평가 11편 · 0.5장/초 · 양쪽 1초 · C</span></figcaption>
+          <svg id="fbar" viewBox="0 0 480 252" role="img" aria-label="방법별 경계 관측률 가로 막대"></svg>
+          <figcaption><span>색 = 특징 · 회색 = 기준선 · 0에서 시작</span><span class="mono">all_conditions.csv</span></figcaption>
+        </figure>
+      </div>
+    </article>
+  </section>
+
+  <section id="records">
+    <div class="shead"><h2>기록</h2><p>줄을 누르면 보고서 머리와 같은 형식으로 펼쳐집니다.</p></div>
+    <div class="tools">
+      <label class="search" for="q"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="제목, 폴더, 지라 키로 찾기" autocomplete="off"></label>
+      <div class="seg" id="gradeSeg" role="group" aria-label="정답 등급으로 거르기"></div>
+      <div class="seg" id="kindSeg" role="group" aria-label="종류로 거르기"></div>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="list">
+      <div class="lhead" aria-hidden="true"><span>실행일</span><span>기록</span><span>단계</span><span>상태</span><span>정답 등급</span><span></span></div>
+      <div id="rows"></div>
+    </div>
+  </section>
+
+  <section id="grades">
+    <div class="shead"><h2>읽는 법</h2><p>보고서 메타 칸과 같은 기준입니다.</p></div>
+    <div class="legend">
+      <div class="box"><h3>정답 등급</h3>
+        <div class="defs">
+          <span class="badge a"><i><b>A</b></i>사람 합의</span><span>두 명 이상 검수 후 합의한 labels.csv. 아직 없습니다.</span>
+          <span class="badge b"><i><b>B</b></i>사람 개인</span><span>한 사람이 만들거나 검수를 마친 개인 라벨(labels_작성자.csv, Dataset 검수본). 팀 합의가 아닙니다.</span>
+          <span class="badge c"><i><b>C</b></i>사람 검수 AI</span><span>AI 초안을 사람이 검수한 구간이 섞인 정답</span>
+          <span class="badge d"><i><b>D</b></i>기계·AI 참조</span><span>모델·어시스턴트 참조, 모델 간 일치도, 잠정 라벨. 사람 정답이 아닙니다.</span>
+          <span class="badge r"><i><b>R</b></i>회사 제공</span><span>로보터블이 준 정답 스프레드시트. 작성자·검수 절차는 기록이 없습니다.</span>
+          <span class="badge n"><i><b>–</b></i>비교 없음</span><span>속도 측정, 코드, 수집·DB 기록처럼 정답과 비교하지 않는 기록</span>
+        </div>
+      </div>
+      <div class="box"><h3>기록을 남기는 규칙</h3>
+        <div class="defs">
+          <span class="mono">01</span><span>실험 하나 = Jira 이슈 하나 = 폴더 하나</span>
+          <span class="mono">02</span><span>제목은 질문, 바로 밑에 한 문장 답. 반대 결과도 같이</span>
+          <span class="mono">03</span><span>비율은 n/N과 함께, 그림마다 분할 · 예산 · 허용오차 · 등급</span>
+          <span class="mono">04</span><span>실패·중단도 지우지 않고 상태로 남긴다</span>
+          <span class="mono">05</span><span>결론은 채택 · 보류 · 폐기 중 하나</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>원본: experiments/index.csv (__ROWS__행) · 날짜는 폴더 이름에 있는 실행일만 표시</span><span>시안 v1.1 · 진미리 · 2026-10-19 작성 · __BUILD_DATE__ 갱신</span></footer>
+
+<script>
+(function(){
+const R=/*__DATA__*/[];
+const REPORT31="report.html";
+const STAGES=[["S1","경계 후보","싼 연산으로 상태가 바뀔 지점 찾기"],["S2","프레임 선택","후보 주변은 조밀하게, 나머지는 성기게"],["S3","VLM 판독","고른 프레임을 모델로 읽기"],["S4","구간·불확실성","프레임 라벨을 구간으로, 경계 폭 산출"]];
+const OTHERS=[["PRE","전처리 속도"],["ARC","보관 · 파일럿·참조"],["SUP","지원 · 수집·DB·문서"]];
+const STAGE_LABEL={S1:"S1",S2:"S2",S3:"S3","S3-S4":"S3–S4",PRE:"전처리",ARC:"보관",SUP:"지원"};
+const FAMILY={boundary_detection:"S1 경계 검출",frame_sampling:"S2 프레임 선택",image_packing:"S3 입력 최적화",review_loop:"S3–S4 판독·검수",preprocessing:"전처리",archive:"보관",research:"연구 자료",docs:"문서",db:"DB"};
+const inStage=(r,s)=>s==="S3"?(r.stage==="S3"||r.stage==="S3-S4"):s==="S4"?r.stage==="S3-S4":r.stage===s;
+
+// 풍부한 요약이 있는 기록 (README·결과 파일에서 옮김)
+const RICH={
+ "20261016_S15P31E109-31_weekend":{applied:true,author:"janghyojoon (Git 작성자)",q:"같은 관측 예산에서 어떤 특징이 조리 경계를 더 많이 보여주나",a:"임베딩 앞뒤 비교는 경계 213개 중 114개를 관측해 균일(35개)의 3.3배. S2 탐색 3편에서는 적응형 4방식 모두 균일보다 mIoU가 낮아 채택 보류.",
+   kpi:[["114","/213","S1 관측 · DINOv2 앞뒤","embed"],["35","/213","S1 관측 · 균일","base"],["0.26"," vs 0.39","S2 mIoU · DINOv2 vs 균일","embed"]],
+   data:"13편 · 64.42분 · 개발 2 / 평가 11",lim:["관측 기회이며 사건 인식 정확도가 아니다","S2는 3편·1회·거친 분류 탐색이다"]},
+ "20261013_S15P31E109-19_s1_two_window":{applied:false,author:"진미리",q:"같은 후보 수에서 앞뒤 구간 비교나 변화점 검출(PELT)이 기존 방법론 1~3보다 경계를 더 많이 찾는가",a:"리조또 사람 라벨(B)에서 앞뒤 비교·CLIP 재현율 0.514로 방법론 1(0.243)의 약 2.1배. 볶음밥 시험 5편(D 참조)은 Lab 앞뒤 5초 0.346, PELT·Lab 0.323(방법론 1 0.235).",
+   kpi:[["0.514","","리조또 재현율 · 앞뒤·CLIP · B","embed"],["0.243","","리조또 재현율 · 방법론 1 · B","base"],["0.75","","스테이크 F1 · PELT·CLIP · D","embed"]],
+   data:"볶음밥 10 · 스테이크 1 · 리조또 3",lim:["볶음밥·스테이크 기준은 사람 정답이 아니다","특징 캐시는 공유되지 않아 재실행하려면 다시 추출해야 한다"]}
+};
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const badge=g=>{const map={A:["a","사람 합의","합의"],B:["b","사람 개인","개인"],C:["c","사람 검수 AI","검수 AI"],D:["d","기계·AI 참조","참조"],R:["r","회사 제공 정답","회사"],"?":["u","미분류 참조","미분류"],"-":["n","정답 비교 없음","없음"]};
+  return g.split("+").map(x=>{const [c,t,s]=map[x]||map["?"];return `<span class="badge ${c}" title="${t}"><i><b>${x==="-"?"–":x}</b></i>${s}</span>`}).join("")};
+const dot=s=>/blocked|partial|invalid/.test(s)?"x":/reference|code|legacy|support/.test(s)?"o":"";
+
+// 통계
+(function(){
+  const exp=R.filter(r=>r.kind==="experiment").length;
+  const human=R.filter(r=>r.kind==="experiment"&&/B|C|R/.test(r.grade)).length;
+  document.getElementById("stats").innerHTML=
+   `<div class="stat"><span class="k">기록</span><div class="v">${R.length}</div><span>실험 ${exp} · 지원 ${R.length-exp}</span></div>`+
+   `<div class="stat"><span class="k">사람 정답과 비교</span><div class="v">${human}<small>/${exp}</small></div><span>B·C·R 등급이 있는 실험</span></div>`+
+   `<div class="stat"><span class="k">새 양식 적용</span><div class="v">1<small>/${exp}</small></div><span>-31 견본</span></div>`+
+   `<div class="stat warn"><span class="k">사람 합의 정답 (A)</span><div class="v">0</div><span>성능 상한 측정이 아직 없다</span></div>`;
+})();
+
+// 단계 띠
+let stage=null,grade="all",kind="all",q="";
+(function(){
+  const el=document.getElementById("stages");
+  const cnt=s=>R.filter(r=>inStage(r,s)).length;
+  el.innerHTML=STAGES.map(([s,n,d])=>`<button class="stage" type="button" data-s="${s}" aria-pressed="false"><span class="no"><span>${s}</span><b>${cnt(s)}</b></span><span class="nm">${n}</span><span class="ds">${d}</span></button>`).join("")+
+   `<div class="others">${OTHERS.map(([s,n])=>`<button class="stage other" type="button" data-s="${s}" aria-pressed="false"><span class="nm">${n}</span><span class="no"><b>${cnt(s)}</b></span></button>`).join("")}</div>`;
+  el.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;stage=stage===b.dataset.s?null:b.dataset.s;
+    el.querySelectorAll("[data-s]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.s===stage)));render();
+    document.getElementById("records").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+})();
+
+// 필터 버튼
+function seg(id,opts,get,set){const el=document.getElementById(id);el.innerHTML=opts.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${v===get()}">${t}</button>`).join("");
+  el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;set(b.dataset.v);el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===get())));render()})}
+seg("gradeSeg",[["all","모든 등급"],["human","사람 정답 포함"],["D","D 참조만"],["-","비교 없음"]],()=>grade,v=>grade=v);
+seg("kindSeg",[["all","전체"],["experiment","실험"],["support","지원"]],()=>kind,v=>kind=v);
+document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
+
+// 목록
+const sorted=[...R].sort((a,b)=>(b.date||"0").localeCompare(a.date||"0")||a.id.localeCompare(b.id));
+function detail(r){
+  const x=RICH[r.id];
+  const deps=r.deps.length?r.deps.map(d=>`<a class="dep" href="#rec-${esc(d)}" data-go="${esc(d)}">${esc(d)}</a>`).join(""):'<span class="m">없음</span>';
+  const meta=`<aside class="meta">
+    <div><small>지라</small><span class="m">${r.jira||"미기록"}</span></div>
+    <div><small>실행일</small><span class="m">${r.date||"폴더 이름에 없음"}</span></div>
+    <div><small>단계</small><span>${esc(FAMILY[r.family]||r.family)}</span></div>
+    <div><small>정답</small><span>${badge(r.grade)}</span><span style="font-size:12.5px;color:var(--ink-2)">${esc(r.ref)}</span></div>
+    ${x?`<div><small>작성</small><span>${esc(x.author)}</span></div><div><small>데이터</small><span>${esc(x.data)}</span></div>`:""}
+    <div><small>대표 결과 파일</small><span class="m">${r.report?esc(r.report.replace(r.path+"/","")):"미기록"}</span></div>
+    <div><small>먼저 볼 기록</small>${deps}</div>
+  </aside>`;
+  let body;
+  if(x){body=`<h3>${esc(x.q)}</h3><div class="answer"><span>답</span><p>${esc(x.a)}</p></div>
+    <div class="kpis">${x.kpi.map(k=>`<div class="kpi"><div class="v">${k[0]}<small>${k[1]}</small></div><div class="n"><i style="background:var(--s-${k[3]})"></i>${esc(k[2])}</div></div>`).join("")}</div>
+    <div class="dh"><em>06</em>한계</div><ul>${x.lim.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>
+    ${x.applied?`<div class="btns"><a class="btn pri" href="${REPORT31}">A4 보고서 열기</a></div>`:`<div class="todo"><b>새 양식 미적용</b>위 요약은 README에서 옮겼습니다. 보드에 올릴 때 질문 · 답 · 메타 칸만 새 양식으로 추가하면 됩니다.</div>`}`;}
+  else{body=`<h3>${esc(r.title)}</h3>
+    ${r.notes?`<p>${esc(r.notes)}</p>`:""}
+    <div class="todo"><b>요약 카드 미작성</b>질문과 한 문장 답이 아직 없습니다. 과거 기록은 원본을 그대로 두고, 이 카드만 새 양식으로 채웁니다.</div>`;}
+  return `<div class="sheet"><div class="runline"><span>${r.kind==="experiment"?"실험 기록":"지원 기록"} · ${esc(STAGE_LABEL[r.stage])}</span><span>${esc(r.id)}</span><span>${esc(r.statusKo)}</span></div>${meta}<div class="dbody">${body}</div></div>`;
+}
+function render(){
+  const list=sorted.filter(r=>(!stage||inStage(r,stage))&&(kind==="all"||r.kind===kind)&&
+    (grade==="all"||(grade==="human"?/B|C|R/.test(r.grade):r.grade===grade))&&
+    (!q||(r.title+" "+r.id+" "+r.path+" "+r.jira+" "+r.notes).toLowerCase().includes(q)));
+  document.getElementById("count").textContent=`${list.length}개 기록${stage?` · ${STAGE_LABEL[stage]||stage}`:""} · 실행일 최신순`;
+  const el=document.getElementById("rows");
+  if(!list.length){el.innerHTML='<p class="empty">조건에 맞는 기록이 없습니다. 거르기를 풀어 보세요.</p>';return}
+  el.innerHTML=list.map(r=>`<div class="item" id="rec-${esc(r.id)}">
+    <button class="row" type="button" aria-expanded="false" data-id="${esc(r.id)}">
+      <span class="dt ${r.date?"":"none"}">${r.date||"—"}</span>
+      <span class="tt"><b>${esc(r.title)}</b><code>${esc(r.path)}</code></span>
+      <span class="pill">${esc(STAGE_LABEL[r.stage])}</span>
+      <span class="st"><i class="${dot(r.status)}"></i>${esc(r.statusKo)}</span>
+      <span class="grades">${badge(r.grade)}</span>
+      <svg class="chev" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    </button><div class="doc">${detail(r)}</div></div>`).join("");
+}
+document.getElementById("rows").addEventListener("click",e=>{
+  const go=e.target.closest("[data-go]");if(go){e.preventDefault();openRec(go.dataset.go);return}
+  const b=e.target.closest(".row");if(!b)return;const it=b.parentElement,o=!it.classList.contains("open");it.classList.toggle("open",o);b.setAttribute("aria-expanded",String(o))});
+function openRec(id){stage=null;grade="all";kind="all";q="";document.getElementById("q").value="";
+  document.querySelectorAll("#stages [data-s]").forEach(x=>x.setAttribute("aria-pressed","false"));
+  document.querySelectorAll("#gradeSeg button,#kindSeg button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v==="all")));
+  render();const it=document.getElementById("rec-"+id);if(!it)return;it.classList.add("open");it.querySelector(".row").setAttribute("aria-expanded","true");it.scrollIntoView({block:"start",behavior:"auto"})}
+document.getElementById("jump31").addEventListener("click",()=>openRec("20261016_S15P31E109-31_weekend"));
+render();
+
+// 최신 벤치마크 막대 (보고서 그림 1과 같은 값·같은 그림)
+(function(){
+  const NS="http://www.w3.org/2000/svg",s=document.getElementById("fbar"),N=213;
+  const M=[["Foote·DINOv2","embed",115],["앞뒤 비교·DINOv2","embed",114],["앞뒤 비교·CLIP","embed",112],["앞뒤 비교·HSV","color",102],["앞뒤 비교·Lab","color",101],["PMSC 창 3초","multi",99],["PELT·Lab","color",85],["기존 흑백 차분","base",57],["균일 샘플링","base",35]];
+  const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);s.appendChild(e);return e};
+  const tx=(x,y,str,c,an)=>{const e=el("text",{x,y,class:c,"text-anchor":an||"start"});e.textContent=str};
+  const L=124,Rr=430,T=4,rh=25.5,bh=14,x=v=>L+(Rr-L)*v;
+  [0,.25,.5,.75,1].forEach(v=>{el("line",{x1:x(v),x2:x(v),y1:T,y2:T+rh*M.length,class:"sv-g"});tx(x(v),T+rh*M.length+14,v*100+"%","sv-m","middle")});
+  M.forEach((d,i)=>{const y=T+i*rh+(rh-bh)/2,v=d[2]/N,w=x(v)-L;tx(L-8,y+bh/2+4,d[0],"sv-t","end");
+    el("path",{d:`M${L},${y} h${w-3} a3,3 0 0 1 3,3 v${bh-6} a3,3 0 0 1 -3,3 h${-(w-3)} z`,fill:`var(--s-${d[1]})`});
+    tx(x(v)+5,y+bh/2+3.5,`${d[2]}/${N}  ${(v*100).toFixed(1)}%`,"sv-v")});
+  el("line",{x1:L,x2:L,y1:T,y2:T+rh*M.length,class:"sv-b"});
+})();
+})();
+</script>

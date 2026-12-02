@@ -1,0 +1,2 @@
+﻿import json,pathlib
+run=pathlib.Path('runs/r1_clip05'); p=run/'progress.json'; d=json.loads(p.read_text(encoding='utf-8')); d['pending_correction']={'dispatch_id':'c0692e2d-b321-4503-82c6-515714ab2a18','target_range':[0,31],'reason':'remove unsupported wooden-spoon mention and verify transfer wording'}; d['pending_chunk']=None; d['updated_at']='2026-10-27T15:58:10Z'; p.write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')

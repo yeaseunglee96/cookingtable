@@ -1,0 +1,71 @@
+{
+  "method": "Fresh calls to same model, same3images; adaptively selected after baseline issues, not heldout",
+  "assets": {
+    "context": {
+      "receipt": "confirm-context",
+      "statuses": [
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "excerpt": "영상 프레임(초당 1장)과 이전 단계의 요약을 함께 결합하여 매 시점(t, t+1, t+2) 새로운 관찰 요약을 생성하고 전달하는 방식을 설명하는 개념 도식입니다.",
+      "same_image_as_candidate": true,
+      "remaining_uncertainties": [
+        "프레임 상자 우측 하단에 있는 삼각형 기호(재생 버튼 형태)의 정확한 기능 여부",
+        "'장면 설명 · 새 요약'이 텍스트 형태인지, 임베딩 벡터인지 등 구체적인 데이터 형식"
+      ],
+      "remaining_possible_misreadings": [
+        "실제 가동 중인 AI 영상 분석 파이프라인 모니터링 화면이나 성능 대시보드로 오인할 수 있음.",
+        "상단 프레임 상자 간에 가로 연결 화살표가 없으나 프레임끼리 직접 연속 처리된다고 오해할 수 있음."
+      ]
+    },
+    "comparison": {
+      "receipt": "confirm-comparison",
+      "statuses": [
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "excerpt": "예측에 사용되는 영상 입력 경로와 평가에 쓰이는 정답 경로를 분리하여 두 가지 방법(A, B)을 동일한 기준으로 평가하는 구조를 설명하는 다이어그램입니다.",
+      "same_image_as_candidate": true,
+      "remaining_uncertainties": [
+        "방법 A와 방법 B가 구체적으로 어떤 알고리즘이나 모델인지 알 수 없음",
+        "입력 영상 및 고정 정답의 구체적인 형식이나 데이터 유형을 알 수 없음",
+        "도출되는 점수의 산출 수식이나 실제 평가 지표를 알 수 없음"
+      ],
+      "remaining_possible_misreadings": [
+        "'고정한 정답'이 점선 화살표로 연결되어 있어 선택 사항이거나 비필수적인 단계로 오해할 수 있으나, 문구상 예측 단계가 아닌 평가 단계로만 분리 전달됨을 나타내는 표시임",
+        "점수 A / 점수 B 상자가 존재하여 실제 성능 벤치마크 결과나 우열이 나와 있는 표로 오인할 수 있으나, 실제 값은 포함되어 있지 않음"
+      ]
+    },
+    "review": {
+      "receipt": "confirm-review",
+      "statuses": [
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "excerpt": "AI가 생성한 조리 영상 구간 초안을 사람이 검수하여 확인된 구간만 수집하는 과정을 나타낸 설명용 도식이다.",
+      "same_image_as_candidate": true,
+      "remaining_uncertainties": [
+        "범위 밖으로 명시된 '일반 수집 경로' 및 'AI100의 별도 승인 AI 참조 정책'의 상세 내용",
+        "실제 검수가 이루어지는 구체적인 시스템 도구 및 인터페이스"
+      ],
+      "remaining_possible_misreadings": [
+        "상자 안의 'reviewed: false', 'reviewed: true' 및 체크박스 아이콘을 보고 실제 시스템 데이터가 현재 처리 중이거나 완료된 것으로 오인할 수 있다."
+      ]
+    }
+  },
+  "counts": {
+    "pass_count": 12,
+    "partial_count": 0,
+    "fail_count": 0,
+    "total": 12
+  },
+  "not_repeated": [
+    "pipeline"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "jira": "S15P31E109-622",
+  "case": "QA-DRAFT-NAV-001",
+  "plan": "draft-navigation-plan.json",
+  "observed_at_kst": "2026-11-12T01:12:00+09:00",
+  "source": "4b9e4838c3a5a76fd2976e466761ce1e7f52eb29",
+  "apk_sha256": "3d5d67f507b8b3f3e6c6f69448245596c00904bc58ac44a8d3523e32a8937e2a",
+  "environment": "Android API36 x86_64 에뮬레이터, 1080×2340, density480, font_scale1, 오프라인. 합성 31초 영상만 사용",
+  "result": "계획한 기본 경로의 UI 관측 통과. 실제 기기·따라 찍기 완료·서버 기록 검증은 별도",
+  "observations": [
+    {"action": "단계 이름을 단계 1_NATIVE622로 변경, 미확인 유지", "evidence": "122-draft-name-changed.png", "actual": "수정 이름 표시, 0/1 확인"},
+    {"action": "Android 뒤로가기 후 이어서 확인하기", "evidence": ["123-draft-home-resume.xml", "125-draft-resume-name.png"], "actual": "홈에 이어하기 표시, 재진입 시 수정 이름·0/1 유지"},
+    {"action": "갤러리 합성 영상 선택 후 기존 단계 유지", "evidence": ["127-draft-gallery.xml", "128-draft-replace-dialog.xml", "129-draft-gallery-cancel.xml"], "actual": "교체 확인창 표시, 취소 후 이어하기 있는 홈 복귀"},
+    {"action": "샘플 시작 후 기존 단계 유지", "evidence": ["130-draft-sample-entry.xml", "131-draft-sample-cancel.xml"], "actual": "교체 확인창 표시, 취소 후 홈 복귀"},
+    {"action": "촬영 준비→카메라 녹화 시작→기존 단계 유지", "evidence": ["132-draft-camera-entry.xml", "133-draft-camera-ready.xml", "134-draft-camera-guard.xml", "135-draft-camera-cancel.xml"], "actual": "녹화 시작 전 교체 확인창, 취소 후 녹화 시작 버튼으로 복귀. 실제 영상 녹화는 하지 않음"},
+    {"action": "촬영 교체 확인창을 다시 연 채 am force-stop 후 재시작", "evidence": ["136-draft-camera-guard-again.xml", "138-draft-restored.png"], "actual": "단계 1_NATIVE622와 0/1 확인이 복구됨. 앞선 갤러리·샘플·촬영 취소를 누적 수행한 뒤 보존 확인"},
+    {"action": "다시 갤러리 선택 후 새 영상 시작을 명시 선택", "evidence": ["140-draft-final-gallery.xml", "141-draft-final-confirm.xml", "142-draft-explicit-replace.xml"], "actual": "갤러리에서 고른 31초 영상의 요리 이름 입력 화면으로 전환. 자동 판독·저장·만족 응답은 실행하지 않음"}
+  ],
+  "limits": [
+    "같은 합성 원본을 재선택했으며 서로 다른 영상 파일 교체는 기존 Edge 시험 근거와 구분",
+    "취소마다 저장소를 직접 조회하지 않았고 최종 강제 종료 후 UI 복구로 누적 보존을 관찰",
+    "따라 찍기의 실제 녹화 완료 경로, 빠른 동시 교체 요청, 물리 Fold8, 운영 서버 이벤트는 이 시험에서 미검증",
+    "영상 화면에서 uiautomator idle 실패 발생. PNG만 남은 캡처에는 XML이 있다고 주장하지 않음",
+    "에뮬레이터 상태 표시 시각과 호스트 시각이 달라 실행 기록은 호스트 KST 기준. 117 시작 캡처의 SystemUI ANR은 Wait 후 복구"
+  ]
+}

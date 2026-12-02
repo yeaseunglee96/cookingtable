@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="20">
+<meta name="robots" content="noindex">
+<title>잠시 기다려 주세요</title>
+<style>
+/* S15P31E109-859: 참여자 모집 페이지(/participate/)가 429·502·503·504일 때 Nginx가 보여 주는 안내. 장효준이 고른 시안 3(메모장, memo.css 계열).
+   글꼴은 모집 페이지가 이미 올려 둔 Pretendard(/participate/assets/)를 쓴다. 스크립트 없음(사이트 CSP script-src 'self'). */
+@font-face{font-family:"Pretendard";src:url(/participate/assets/regular.ttf);font-display:swap}
+@font-face{font-family:"Pretendard";font-weight:700;src:url(/participate/assets/bold.ttf);font-display:swap}
+:root{color-scheme:light;
+  --font:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --ink:#1c1c1e;--sub:#3a3a3c;--gray:#505050;--mute:#636366;--line:#e5e5ea;--y:#e0a100;--hl:#ffe066;--bg:#fff;--paper:#f2f2f7;--desk:#e9e6e0;--side:#f6f5f2;--cur:#ffe9a8;--track:#ececf0}
+/* 메모장 디자인에는 어두운 판이 없어서 대시보드 어두운 토큰(app.css)을 빌린다. 형광펜은 글자 아래 밑줄로 바꾼다 */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --ink:#e3e3e3;--sub:#c4c7c5;--gray:#c4c7c5;--mute:#c4c7c5;--line:#444746;--bg:#1e1f20;--paper:#131314;--desk:#131314;--side:#1b1b1c;--cur:#5c4200;--track:#333537;--hl:#5c4200}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --ink:#e3e3e3;--sub:#c4c7c5;--gray:#c4c7c5;--mute:#c4c7c5;--line:#444746;--bg:#1e1f20;--paper:#131314;--desk:#131314;--side:#1b1b1c;--cur:#5c4200;--track:#333537;--hl:#5c4200}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);max-width:480px;margin:0 auto;min-height:100vh;word-break:keep-all;letter-spacing:-.4px;line-height:1.55}
+/* 위 막대는 눌리는 "뒤로" 버튼처럼 보이지 않게 가운데 제목으로만 둔다 */
+.bar{height:52px;display:flex;align-items:center;justify-content:center;padding:0 16px;color:var(--ink);font-size:17px;font-weight:700;cursor:default;user-select:none}
+.date{text-align:center;color:var(--mute);font-size:13px;margin:2px 0 14px}
+.wrap{padding:0 20px 48px}
+h1{font-size:30px;line-height:1.3;font-weight:700;margin-bottom:14px}
+h2{font-size:23px;font-weight:700;margin:36px 0 10px;line-height:1.3}
+p,li{font-size:17px}
+.sub{color:var(--sub)}
+.h{background:linear-gradient(transparent 56%,var(--hl) 56%);font-weight:700}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.remain{margin:22px 0 4px}
+.remain-k{font-size:16px;font-weight:700;color:var(--gray)}
+.remain-n{display:flex;align-items:baseline;gap:2px 8px;margin-top:2px;line-height:1.2;font-variant-numeric:tabular-nums}
+.remain-n b{font-size:40px;font-weight:700;letter-spacing:-1px}
+.remain-n small{font-size:20px;font-weight:700}
+.remain-bar{height:8px;border-radius:999px;background:var(--track);overflow:hidden;margin:10px 0 8px}
+.remain-bar i{display:block;height:100%;width:100%;border-radius:999px;background:var(--y);transform-origin:left;animation:drain 20s linear forwards}
+@keyframes drain{to{transform:scaleX(0)}}
+.remain-s{font-size:16px;color:var(--gray)}
+.tick{display:inline-block;height:1.2em;overflow:hidden;vertical-align:bottom}
+.tick i{display:block;font-style:normal;animation:up 20s steps(20,end) forwards}
+.tick i::before{content:"20\A 19\A 18\A 17\A 16\A 15\A 14\A 13\A 12\A 11\A 10\A 9\A 8\A 7\A 6\A 5\A 4\A 3\A 2\A 1\A 0";white-space:pre;display:block;line-height:1.2em}
+@keyframes up{to{transform:translateY(-24em)}}
+.chk{list-style:none}
+.chk li{display:flex;gap:10px;align-items:flex-start;padding:7px 0}
+.chk li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--y);margin-top:2px}
+.chk li.x::before{border-color:var(--line);background:var(--line)}
+.again{display:flex;justify-content:center;align-items:center;height:56px;margin-top:24px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:700;font-size:18px;text-decoration:none;visibility:hidden;animation:show 0s linear 20s forwards}
+@keyframes show{to{visibility:visible}}
+.foot{font-size:13px;color:var(--mute);margin-top:28px;line-height:1.7}
+.side{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* 데스크톱: 메모 앱 창 */
+@media (min-width:960px){
+  html{background:var(--desk)}
+  body{max-width:1040px;margin:48px auto;min-height:0;border-radius:18px;box-shadow:0 24px 70px #0000002e;display:grid;grid-template-columns:260px minmax(0,1fr);overflow:clip}
+  .side{display:block;background:var(--side);border-right:1px solid var(--line);padding:16px 12px}
+  .lights{display:flex;gap:8px;padding:2px 6px 18px}
+  .lights i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+  .side h3{font-size:13px;color:var(--mute);padding:0 10px 8px;font-weight:700}
+  .side .cur{padding:11px 12px;border-radius:10px;background:var(--cur)}
+  .side b{display:block;font-size:15px;line-height:1.35}
+  .side span{display:block;font-size:13px;color:var(--sub)}
+  .bar{height:56px;padding:0 40px;justify-content:flex-start}
+  .wrap{padding:0 56px 56px;max-width:640px}
+  h1{font-size:36px}
+}
+</style>
+</head>
+<body>
+<aside class="side" aria-hidden="true">
+  <div class="lights"><i></i><i></i><i></i></div>
+  <h3>메모</h3>
+  <div class="cur"><b>잠깐 접속이 몰렸어요</b><span>20초 뒤 다시 열려요</span></div>
+</aside>
+<div class="doc">
+  <div class="bar" aria-hidden="true">메모</div>
+  <p class="date">로보터블 안내</p>
+  <main class="wrap">
+    <h1>잠깐 접속이 몰렸어요</h1>
+    <p class="sub">한꺼번에 많은 분이 들어오셨거나 서버가 잠깐 다시 켜지는 중이라 지금은 화면을 열 수 없어요. <span class="h">잠시 뒤면 다시 열려요.</span> 잘못 누르신 것도 아니에요.</p>
+
+    <div class="remain" aria-hidden="true">
+      <p class="remain-k">다시 열리기까지</p>
+      <p class="remain-n"><b class="tick"><i></i></b><small>초</small></p>
+      <div class="remain-bar"><i></i></div>
+      <p class="remain-s">시간이 다 되면 이 화면이 저절로 다시 열려요.</p>
+    </div>
+    <p class="sr">약 20초 뒤에 저절로 다시 열립니다.</p>
+
+    <h2>지금 할 일</h2>
+    <ul class="chk">
+      <li>이 창을 그대로 두고 기다리기</li>
+      <li class="x">새로고침 여러 번 누르기 — 서버가 회복하는 시간이 더 길어지고, 같은 와이파이를 쓰는 분들도 함께 기다리게 돼요</li>
+    </ul>
+    <a class="again" href="">지금 다시 열기</a>
+
+    <hr>
+    <p class="sub">1분이 지나도 이 화면이면 진행 담당자(로보터블 팀)에게 이 화면을 보여 주세요.</p>
+    <p class="foot">일시적으로 응답할 수 없음 (HTTP 429·502·503·504)</p>
+  </main>
+</div>
+</body>
+</html>

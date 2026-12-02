@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenCV 연산과 오토라벨링에서의 역할</title>
+<style>
+:root{font-family:system-ui,"Malgun Gothic",sans-serif;color:#252c2e;background:#fff;line-height:1.75;letter-spacing:0}
+*{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:auto;padding:28px 24px 60px}h1{font-size:28px;line-height:1.4;margin:0 0 14px}h2{font-size:22px;line-height:1.5;margin:0 0 18px}h3{font-size:18px;margin:20px 0 8px}p{max-width:980px;margin:12px 0}a{color:#08705c;text-underline-offset:3px}small,.meta{color:#5b666a}section{padding:28px 0;border-top:1px solid #d6dfe1}nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin:20px 0 26px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid #d6dfe1}th{background:#f1f5f4}td:first-child code{white-space:nowrap}code,pre{font-family:Consolas,monospace;font-size:13px}code{overflow-wrap:anywhere}pre{padding:16px;background:#f4f6f7;overflow:auto;line-height:1.65;margin:16px 0}.scroll{overflow:auto}.callout{border-left:4px solid #be465d;padding:2px 0 2px 18px;margin:22px 0}.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:18px 0}.flow div{border-bottom:3px solid #268a73;padding:10px 0}.flow strong{display:block}.flow span{font-size:14px;color:#566367}.demo{background:#f5f7f8;padding:20px;border-radius:4px;margin:20px 0}.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}figure{margin:0}figcaption{font-size:14px;margin:9px 0}canvas{display:block;width:100%;height:auto;background:white}label{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:14px 0}input[type=range]{width:min(260px,100%)}output{font-variant-numeric:tabular-nums}ul,ol{padding-left:24px}li{margin:8px 0}.formula{font-size:15px;overflow-wrap:anywhere}.pill{color:#8c2940;font-weight:700}.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;background:#278d75}.legend i.alt{background:#cc586f}.source-list li{font-size:14px}footer{border-top:1px solid #d6dfe1;padding-top:20px}
+@media(max-width:650px){main{padding:20px 16px 40px}h1{font-size:24px}h2{font-size:20px}.flow{grid-template-columns:1fr 1fr}.demo-grid{grid-template-columns:1fr}.scroll table{min-width:730px}.demo{padding:14px}pre{padding:12px}}
+@media print{nav,.controls{display:none}main{max-width:none;padding:0}section{break-inside:avoid}a{color:inherit}.demo{background:#fff}}
+</style>
+</head>
+<body><main>
+<p class="meta">2026-10-11 · 고정 화각 조리 영상 · 현재 코드와 OpenCV 4.11 공식 문서·소스 확인</p>
+<h1>OpenCV 연산과 오토라벨링에서의 역할</h1>
+<p><strong>네 연산은 “영상이 얼마나 달라졌는가”를 요약한다.</strong> 재료 이름, 조리 동작, 시작·종료의 의미를 직접 결정하지 않는다. 최종 성공은 사람 정답 대비 라벨 품질, 검수·수정 시간, 전체 처리 비용으로 평가해야 한다.</p>
+<div class="callout"><p><strong>320×180으로 줄여도 디테일 손실이 작다는 결론은 아직 없다.</strong> 이 크기는 처리 속도와 후보 탐색의 첫 설정이다. 작은 재료 투입·짧은 동작을 놓치는지 사람 정답으로 비교하기 전에는 품질이 유지된다고 말할 수 없다.</p></div>
+<nav aria-label="목차"><a href="#pipeline">현재 파이프라인</a><a href="#ops">네 연산</a><a href="#detail">디테일 손실</a><a href="#gpu">GPU 경로</a><a href="#quality">최종 평가</a></nav>
+<section id="pipeline"><h2>현재 코드가 실제로 계산하는 것</h2>
+<div class="flow"><div><strong>1. 영상 해독·선택</strong><span>초당 2장 선택</span></div><div><strong>2. 공간 축소</strong><span>320×180 영상</span></div><div><strong>3. 신호 계산</strong><span>밝기 차분 + 전체·중앙 HS 분포</span></div><div><strong>4. 변화 후보</strong><span>상위 점수와 시간 간격으로 선별</span></div></div>
+<p><a href="../../../methods/baseline/youtube_smoke.py">youtube_smoke.py</a>는 <code>resize → BGR2GRAY → GaussianBlur(5×5, sigma=0) → absdiff → 평균/255</code>를 계산한다. 별도 가지에서 블러 전 축소 BGR 이미지를 HSV로 변환하고 전체 및 고정 중앙 사각형의 H·S 분포를 비교한다. V(밝기)는 히스토그램에 없다.</p>
+<p><a href="../../../experiments/archive/legacy/scripts/benchmark_preprocessing.py">benchmark_preprocessing.py</a>의 CPU 최적화 방식은 전체 HSV 변환 결과를 중앙 영역에도 재사용한다. OpenCL 방식은 회색조·블러·차분을 UMat 경로로 계산하지만, HSV 이미지와 차분 이미지를 <code>.get()</code>으로 내려받고 CPU에서 히스토그램과 평균을 계산한다.</p>
+<p><a href="../../../experiments/archive/legacy/scripts/benchmark_gpu_resident_diff.py">benchmark_gpu_resident_diff.py</a>는 이와 다른 계산이다. 원본 Y 밝기 평면의 <code>[::4, ::4]</code> 픽셀만 선택하고, <strong>블러와 HSV 없이</strong> 차분·평균을 CPU 또는 CUDA로 계산한다. GPU 구현은 PyTorch 연산이며 신경망 추론은 하지 않는다. 두 실험의 속도는 연산 조건이 다르므로 직접 등치할 수 없다.</p>
+<p class="meta">고정 중앙 범위: y=20~90%, x=15~85% → 320×180에서는 <code>[36:162, 48:272]</code>, 224×126. 실제 팬을 검출하거나 분할한 마스크가 아니다. 초당 2장은 프레임 선택 빈도이며 압축영상 해독이 반드시 2장만으로 끝나는 것은 아니다.</p>
+</section>
+<section id="ops"><h2>네 연산을 한눈에 보기</h2>
+<div class="scroll"><table><thead><tr><th>연산</th><th>입력 → 출력</th><th>현재 역할</th><th>조리 의미를 못 정하는 이유</th></tr></thead><tbody>
+<tr><td><code>absdiff</code></td><td>같은 형태·자료형의 두 이미지 → 같은 형태의 절대 차이 이미지</td><td>같은 좌표 픽셀의 밝기 변화</td><td>손, 그림자, 연기, 조명, 카메라 움직임도 변화</td></tr>
+<tr><td><code>GaussianBlur</code></td><td>이미지 + 커널 크기·표준편차 → 같은 크기·자료형의 평활화 이미지</td><td>회색조 차분 전 고주파 변화 완화</td><td>노이즈와 작지만 의미 있는 물체 모두 약화 가능</td></tr>
+<tr><td><code>calcHist</code></td><td>이미지·채널·구간·칸 수·선택 마스크 → 각 칸의 픽셀 수</td><td>H 24칸 × S 16칸의 2차원 분포</td><td>색의 개수만 남아 위치·형태·정체성 소실</td></tr>
+<tr><td><code>compareHist</code></td><td>동일 정의의 두 히스토그램 + 비교 방식 → 숫자 하나</td><td>전체·중앙 색 분포 거리</td><td>분포 변화는 재료 투입이나 갈변의 확정 근거가 아님</td></tr>
+</tbody></table></div>
+<h3>absdiff: 좌표마다 “얼마나 달라졌나”</h3>
+<p class="formula"><code>D(x,y) = |현재(x,y) - 이전(x,y)|</code><br><code>점수 = Σ D(x,y) / (픽셀 수 × 255)</code></p>
+<pre>이전: [10, 20, 30, 40]
+현재: [10, 25, 10, 50]
+차이: [ 0,  5, 20, 10]
+평균: 8.75 → 255로 정규화한 점수: 0.03431</pre>
+<p>차분 이미지에는 위치가 남지만, 전체 평균을 내면 위치가 사라진다. 작은 변화가 넓은 배경에 희석될 수 있다. 움직임 방향이나 어떤 재료인지 알려주지는 않는다. 현재 uint8 이미지의 차분은 0~255이며, 일반 정수 배열을 그대로 빼서 음수 넘침이 생기는 문제를 피한다. <a href="https://docs.opencv.org/4.11.0/d2/de8/group__core__array.html">OpenCV absdiff·mean 정의</a></p>
+<h3>GaussianBlur: 가까운 픽셀을 가중 평균</h3>
+<p class="formula"><code>출력(x,y) = Σ 가우시안 가중치(u,v) × 입력(x-u,y-v)</code></p>
+<p>가까운 픽셀에 큰 가중치를 주어 날카로운 변화와 세부 무늬를 부드럽게 한다. 현재 <code>(5,5), 0</code>은 5×5 커널과 커널 크기에서 자동 결정하는 표준편차를 뜻한다. 밝은 점의 꼭대기는 낮아지고 이웃으로 퍼진다. <a href="https://docs.opencv.org/4.11.0/d4/d86/group__imgproc__filter.html">OpenCV GaussianBlur 정의</a></p>
+<div class="demo"><div class="demo-grid"><figure><canvas id="impulse" width="440" height="200" aria-label="한 픽셀에 모인 밝기와 주변 픽셀"></canvas><figcaption>설명용 밝은 점: 중심 255, 주변 0</figcaption></figure><figure><canvas id="blurred" width="440" height="200" aria-label="밝은 점을 5곱하기5 커널로 평활화한 결과"></canvas><figcaption>5×5 평활화 예시: 중심 약 36, 변화가 주변으로 분산</figcaption></figure></div><p class="meta">실제 조리 영상이 아닌 합성 예시. 가중치 [1,4,6,4,1]/16의 바깥곱, 실수 계산. uint8 반올림·경계 처리는 생략했다.</p></div>
+<p><strong>주의: 블러가 전체 평균 차분을 항상 줄이는 것은 아니다.</strong> 경계에서 떨어진 고립된 양의 변화라면 정규화된 필터는 합을 보존할 수 있다. 물체 이동처럼 양·음 변화가 가까이 있으면 섞여 차분이 줄 수 있고, 윤곽·지역 최대값은 약해진다. 따라서 “블러로 작은 재료가 반드시 사라진다”와 “영향이 없다” 모두 실제 검증 없이 단정할 수 없다. 이 문단은 필터 계산에서 도출한 해석이다.</p>
+<h3>calcHist: 색을 칸에 넣어 개수 세기</h3>
+<pre>cv2.calcHist([hsv], [0, 1], None, [24, 16], [0, 180, 0, 256])
+cv2.normalize(hist, None, norm_type=cv2.NORM_L1)</pre>
+<p>현재 입력의 0번 H, 1번 S 채널을 동시에 센다. H 범위 [0,180)를 24칸, S 범위 [0,256)를 16칸으로 나눠 384개 칸을 만든다. <code>None</code>은 별도 마스크 없음이다. L1 정규화 후 각 칸은 선택 영역에서 그 색 구간이 차지하는 비율이 된다. 팬 마스크를 쓴다면 팬 안의 픽셀만 집계할 수 있다. <a href="https://docs.opencv.org/4.11.0/d6/dc7/group__imgproc__hist.html">OpenCV calcHist 정의</a></p>
+<p>작은 예로 네 픽셀의 색 칸 번호가 [0,0,1,3]이면 개수 [2,1,0,1], 비율 [0.5,0.25,0,0.25]다. 같은 색 픽셀이 위치만 바뀌면 히스토그램은 동일하다. H·S만 쓰므로 같은 H·S를 유지한 밝기 변화는 이 신호에 나타나지 않는다. 실제 HSV 변환에서는 조명과 낮은 채도가 색상값을 흔들 수도 있다. <a href="https://docs.opencv.org/4.11.0/d8/dc8/tutorial_histogram_comparison.html">OpenCV H·S 히스토그램 예제</a></p>
+<h3>compareHist: 두 색 분포 사이 거리</h3>
+<p>현재 비교 방식은 <code>HISTCMP_BHATTACHARYYA</code>다. OpenCV 문서는 실제 계산을 Hellinger 거리로 설명한다. 합이 1인 두 분포 p, q에서는 아래처럼 단순화된다. 비음수 유효 분포에 대해 0은 동일, 1은 겹침 없음이다. 이 값은 라벨의 신뢰도나 확률이 아니다. <a href="https://docs.opencv.org/4.11.0/d6/dc7/group__imgproc__hist.html">OpenCV 거리 정의</a></p>
+<p class="formula"><code>d = √(1 - Σ √(pᵢ × qᵢ))</code></p>
+<div class="demo"><canvas id="histogram" width="880" height="220" aria-label="두 칸 색 분포 비교"></canvas><div class="legend"><span><i></i>이전 [0.50, 0.50]</span><span><i class="alt"></i>현재 분포</span></div><label class="controls">현재 분포의 첫 칸 비율 <input id="ratio" type="range" min="0" max="100" value="100"><output id="ratioValue"></output></label><p id="histScore"></p></div>
+<p>색 분포 이동은 재료가 들어왔거나 음식 표면이 바뀐 후보를 제안할 수 있다. 그러나 손이나 접시가 큰 색 면적을 가리는 것도 원인이다. 반대로 기존 재료와 비슷한 색의 새 재료는 거리가 작을 수 있다. 다른 거리 방식을 쓰면 수치 방향·범위도 달라진다.</p>
+</section>
+<section id="detail"><h2>디테일 손실은 네 가지 효과로 구분</h2>
+<div class="scroll"><table><thead><tr><th>단계</th><th>구체적 영향</th><th>별도 비교할 조건</th></tr></thead><tbody>
+<tr><td>시간 선택: 2fps</td><td>프레임 간 약 0.5초. 그 사이 끝나는 짧은 투입은 표본에 없을 수 있다.</td><td>2·5·10fps 및 후보 전후 조밀 재검사</td></tr>
+<tr><td>공간 축소</td><td>1280→320에서는 길이 1/4, 면적 1/16. 원본 3픽셀 너비 물체는 0.75픽셀 규모다.</td><td>320×180·640×360·원본 및 원본 팬 영역</td></tr>
+<tr><td>블러</td><td>작은 윤곽과 대비 완화. 320 영상의 5픽셀 폭은 원본 약 20픽셀 폭에 대응한다.</td><td>없음·3×3·5×5, 다른 조건 고정</td></tr>
+<tr><td>전체 평균·전체 분포</td><td>배경이 많으면 작은 사건 신호 희석. 공간 위치까지 잃는다.</td><td>팬/손/투입 구역별 점수, 지역 변화 면적</td></tr>
+</tbody></table></div>
+<p><strong>축소 방식도 같지 않다.</strong> 기존 OpenCV <code>resize</code>의 기본 선형 보간, 앞선 FFmpeg <code>scale_cuda</code>의 bilinear, 이번 속도 실험의 <code>[::4,::4]</code> 픽셀 선택은 서로 다른 규칙이다. 픽셀 선택은 중간 값을 집계하지 않아 작은 물체를 통째로 건너뛰거나 위치에 따라 잡을 수 있다. 이번 방식의 정확한 CPU/GPU 점수 일치는 <em>동일 픽셀 계산의 일치</em>를 뜻하며, 원본의 의미 정보 보존을 뜻하지 않는다.</p>
+<div class="demo"><label class="controls">변화한 픽셀 수, 320×180 기준 <input id="area" type="range" min="1" max="1000" value="16"><output id="areaValue"></output></label><p id="areaScore"></p><p class="meta">모든 변화 픽셀의 밝기 차이를 100이라고 가정한 산술 예시. 실제 영상 결과 또는 검출 임계값이 아니다.</p></div>
+<p>권장 구조는 낮은 해상도로 후보를 넓게 찾고, 원본 또는 충분한 크기의 팬 영역으로 의미를 판독하는 것이다. 다만 첫 단계에서 누락된 사건은 고해상도 재검사에도 들어가지 않으므로, 정기적인 원본 표본과 팬 영역 별도 신호를 함께 평가해야 한다. 해상도 선택은 작은 재료 사건의 후보 재현율을 기준으로 결정한다.</p>
+</section>
+<section id="gpu"><h2>GPU에는 잘 맞지만 데이터 경로가 중요</h2>
+<div class="scroll"><table><thead><tr><th>연산</th><th>GPU 특성</th><th>현재 구현의 판단</th></tr></thead><tbody>
+<tr><td>absdiff</td><td>픽셀별 독립 계산. 평균은 병렬 축약.</td><td>프레임을 GPU에 보관하고 숫자만 내려받는 경로가 적합. 작은 이미지 한 장씩은 호출·동기화 비용을 측정해야 함.</td></tr>
+<tr><td>GaussianBlur</td><td>이웃 픽셀 계산을 병렬화 가능. 필터 범위와 자료형에 따른 구현 제한 존재.</td><td>앞선 UMat 파이프라인에 포함. 이번 GPU 차분 실험에서는 제외.</td></tr>
+<tr><td>calcHist</td><td>다수 픽셀이 같은 칸에 더해져 경합 가능. 부분 분포 계산 후 병합 방식 등 필요.</td><td>현재 24×16 HS 분포는 CPU. UMat을 넣었다는 사실만으로 OpenCL 실행을 보장하지 않음.</td></tr>
+<tr><td>compareHist</td><td>384개 칸 계산은 영상보다 작음.</td><td>히스토그램이 CPU에 있으면 CPU 비교가 자연스럽다. GPU 분포를 유지한다면 비교까지 유지하는 경로를 측정.</td></tr>
+</tbody></table></div>
+<p><strong>OpenCV 4.11의 2차원 HS calcHist에는 해당 OpenCL 빠른 경로가 없다.</strong> 공식 소스의 분기 조건은 단일 UMat 영상, 단일 채널 0, 1차원 256칸, [0,256), 마스크 없음, 누적 없음이다. 현재 호출의 [0,1] 채널·[24,16] 칸은 조건을 만족하지 않는다. 이는 해당 OpenCV 구현의 제한이지 2차원 히스토그램이 원리상 GPU에 부적합하다는 뜻이 아니다. <a href="https://github.com/opencv/opencv/blob/4.11.0/modules/imgproc/src/histogram.cpp#L1190-L1220">OpenCV 4.11 calcHist OpenCL 분기 소스</a></p>
+<h3>320×180 이미지 한 장과 점수 한 개</h3>
+<div class="flow"><div><strong>회색조 이미지</strong><span>57,600바이트</span></div><div><strong>BGR 이미지</strong><span>172,800바이트</span></div><div><strong>HS 분포</strong><span>384 × float32 = 1,536바이트</span></div><div><strong>차분 평균</strong><span>float32 = 4바이트</span></div></div>
+<p>회색조 이미지 대신 점수만 보내면 이론적 결과 전송량은 14,400분의 1이다. 전송량 비율이 같은 속도 향상을 뜻하지는 않는다. 해독, 복사, GPU 호출, 배치 구성, 동기화, CPU 검수까지 전체 시간을 재야 한다.</p>
+<pre>앞선 OpenCL 혼합 경로
+CPU 프레임 → GPU 축소·회색조·블러·차분 → 차분 이미지 다운로드 → CPU 평균
+                                  └→ HSV 이미지 다운로드 → CPU 분포·비교
+
+이번 GPU 유지 경로
+NVDEC 장치 프레임 → GPU Y 선택·보관 → CUDA 차분·평균 → 숫자 배열 다운로드</pre>
+<p>OpenCV에는 CUDA <code>absdiff</code>와 GPU 축약 함수가 있지만 CUDA 포함 빌드와 지원 자료형을 확인해야 한다. 현재 설치 환경은 OpenCV CUDA 지원이 없어, 이번 경로는 PyNvVideoCodec + PyTorch CUDA로 구현했다. OpenCL UMat과 CUDA 메모리를 같은 메모리로 취급할 수 없다. <a href="https://docs.opencv.org/4.11.0/d8/d34/group__cudaarithm__elem.html">CUDA 픽셀 연산</a>, <a href="https://docs.opencv.org/4.11.0/d5/de6/group__cudaarithm__reduce.html">CUDA 축약</a></p>
+<p class="meta">이번 32개 샘플 묶음은 2fps 기준 최대 약 16초의 영상 분량이다. 오프라인 처리량과 실시간 응답 지연은 다른 지표다. 비동기 GPU 계산은 완료를 기다린 뒤 시간을 재야 한다.</p>
+</section>
+<section id="quality"><h2>최종 평가는 오토라벨링으로 연결</h2>
+<ol><li><strong>사람 정답부터 확보:</strong> 작은 재료 투입·짧은 동작·가림·갈변을 포함한 표본에 두 사람이 독립적으로 사건 종류와 시간을 기록한다. 불일치를 검토해 기준을 확정한다.</li><li><strong>후보 단계 평가:</strong> 정해진 허용 시간 안의 후보 재현율, 누락 사건 종류, 영상 분당 검토 후보 수를 측정한다. 전처리 속도는 같은 표본·조건에서 함께 기록한다.</li><li><strong>최종 라벨 평가:</strong> 동작·재료·시간 구간의 정확도, 필요한 경우 공간 마스크 품질을 측정한다. 프레임 차분 점수를 모델 confidence로 저장하지 않는다.</li><li><strong>실무 평가:</strong> 최종 라벨 초안의 검수·수정 분/영상 분, 원본에서 수작업으로 만드는 시간, API·GPU·저장 비용을 비교한다. 목표 품질을 만족하는 설정 중 효율을 선택한다.</li></ol>
+<p><strong>AI의 설명·시각 검토·모델 초안은 사람 정답(GT)이 아니다.</strong> 같은 모델이 만든 라벨과 근거를 서로 검증해 정답처럼 취급하면 품질을 과대평가할 수 있다. 회사 요구의 “추론 이유”에는 원본 시점, 관찰 사실, 사용 신호와 값, 판단한 태그, 불확실성, 모델·규칙 버전을 연결하면 좋다. 차분·분포는 변화의 증거이고, 재료와 동작 의미는 별도의 판단이다.</p>
+<p class="meta">예: “12.3초에 밝기 차분이 증가했다”는 관찰. “후추를 넣었다”는 의미 라벨. 후추를 식별할 충분한 원본 프레임과 확인이 없으면 “재료 투입 추정 / 재료 불명”으로 남기는 것이 맞다.</p>
+</section>
+<section><h2>근거와 실험 기록</h2>
+<p>연산 정의는 OpenCV 공식 4.11 문서, OpenCL 제한은 해당 버전 소스를 확인했다. 조리 영상 해석·위험·평가 제안과 합성 예시는 이 프로젝트에 대한 분석이며, 사람 정답으로 검증한 결과가 아니다.</p>
+<ul class="source-list"><li><a href="https://docs.opencv.org/4.11.0/d2/de8/group__core__array.html">OpenCV: 배열 연산, absdiff·mean·normalize</a></li><li><a href="https://docs.opencv.org/4.11.0/d4/d86/group__imgproc__filter.html">OpenCV: GaussianBlur와 필터</a></li><li><a href="https://docs.opencv.org/4.11.0/d6/dc7/group__imgproc__hist.html">OpenCV: calcHist·compareHist 및 거리 공식</a></li><li><a href="https://docs.opencv.org/4.11.0/d8/dc8/tutorial_histogram_comparison.html">OpenCV: H·S 분포 비교 예제</a></li><li><a href="https://github.com/opencv/opencv/blob/4.11.0/modules/imgproc/src/histogram.cpp#L1190-L1220">OpenCV 4.11: calcHist OpenCL 실행 조건</a></li><li><a href="../../../experiments/frame_sampling/fixed_camera_pilot/report.html">고정 화각 첫 실험</a> · <a href="../../../experiments/preprocessing/preprocessing_benchmark/report.html">앞선 전처리 시간 비교</a> · <a href="../../../experiments/preprocessing/gpu_resident_diff/report.html">GPU에 프레임을 유지한 차분 시간 비교</a></li></ul>
+</section><footer><small>핵심 판단: 연산 속도는 수단이다. 디테일 보존, 사건 누락, 최종 라벨과 사람 수정 시간을 함께 검증해야 한다.</small></footer>
+</main>
+<script>
+function drawPixels(id,blur){const c=document.getElementById(id),ctx=c.getContext('2d'),cell=24,n=7,ox=30,oy=16,k=[1,4,6,4,1];ctx.clearRect(0,0,c.width,c.height);for(let y=0;y<n;y++)for(let x=0;x<n;x++){let v=0;if(blur&&x>=1&&x<=5&&y>=1&&y<=5)v=255*k[x-1]*k[y-1]/256;else if(!blur&&x===3&&y===3)v=255;ctx.fillStyle=`rgb(${v},${v},${v})`;ctx.fillRect(ox+x*cell,oy+y*cell,cell-1,cell-1);}ctx.fillStyle='#263238';ctx.font='16px sans-serif';ctx.fillText(blur?'중심 35.86':'중심 255',220,75);ctx.font='14px sans-serif';ctx.fillText(blur?'주변으로 밝기 분산':'한 픽셀에 변화 집중',220,105);}
+function histogram(){const value=Number(document.getElementById('ratio').value)/100,q=[value,1-value],c=document.getElementById('histogram'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.font='15px sans-serif';for(let i=0;i<2;i++){const x=130+i*390;ctx.fillStyle='#278d75';ctx.fillRect(x,180-140*.5,80,140*.5);ctx.fillStyle='#cc586f';ctx.fillRect(x+90,180-140*q[i],80,140*q[i]);ctx.fillStyle='#263238';ctx.fillText('0.50',x+20,180-140*.5-8);ctx.fillText(q[i].toFixed(2),x+110,180-140*q[i]-8);ctx.fillText(`색 칸 ${i+1}`,x+58,208);}const d=Math.sqrt(Math.max(0,1-Math.sqrt(.5*q[0])-Math.sqrt(.5*q[1])));document.getElementById('ratioValue').textContent=(value*100).toFixed(0)+'%';document.getElementById('histScore').textContent=`분포 거리 = ${d.toFixed(5)}. 같은 [0.50, 0.50]이면 0, 현재 [1.00, 0.00]이면 약 0.54120.`;}
+function area(){const n=Number(document.getElementById('area').value);document.getElementById('areaValue').textContent=n+'픽셀';document.getElementById('areaScore').textContent=`전체 ${320*180}픽셀 중 ${(n/(320*180)*100).toFixed(3)}%가 변한다. 전체 평균 정규화 차분은 ${(n*100/(320*180*255)).toFixed(7)}이다.`;}
+drawPixels('impulse',false);drawPixels('blurred',true);document.getElementById('ratio').addEventListener('input',histogram);document.getElementById('area').addEventListener('input',area);histogram();area();
+</script></body></html>

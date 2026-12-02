@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-416",
+  "title": "촬영 준비·요리 이름·나누는 중 화면 정리",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-416",
+  "snapshot": {
+    "head": "699f461ab53d1a6e86b69bcba4da3522c26e64c4",
+    "dirty": false,
+    "digest": "14bcf9dc07f563849d6e273fa7001d88eba79b6a8a07bf1062c44165698a2356",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "habits": {
+      "path": "apps/cooking_app/src/app/capture.tsx",
+      "sha256": "ec3f3967aa914e88fa557ff5aeebfed3547c98a365988c0f6a3823425ae65a18",
+      "start_line": 114,
+      "end_line": 123,
+      "commit": "699f461ab53d1a6e86b69bcba4da3522c26e64c4"
+    },
+    "busy": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "52f1d9d698b775268f27671c04531e4de8bd602a5187b1178ab90518d5cd2d4b",
+      "start_line": 127,
+      "end_line": 147,
+      "commit": "699f461ab53d1a6e86b69bcba4da3522c26e64c4"
+    },
+    "footer": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "52f1d9d698b775268f27671c04531e4de8bd602a5187b1178ab90518d5cd2d4b",
+      "start_line": 156,
+      "end_line": 181,
+      "commit": "699f461ab53d1a6e86b69bcba4da3522c26e64c4"
+    }
+  },
+  "steps": [
+    {
+      "id": "habits",
+      "title": "촬영 준비: 팁 세 줄을 한 줄 세 칸으로",
+      "source_ids": [
+        "habits"
+      ],
+      "explanation": "HABITS 세 문장을 짧게 줄이고(줄바꿈은 문자열 안 \n), 체크 아이콘과 함께 같은 너비 칸 세 개(st.habit)로 나란히 놓았어요. 제목 \"이렇게 찍으면 단계가 정확해져요\"는 화면에서 빼고 접근성 라벨로 남겼어요. 개인정보 안내 한 줄은 가운데 정렬로 그대로 둬요.",
+      "input": "촬영 준비 화면",
+      "output": "팁 칸 3개",
+      "reason": "와이어프레임 v5 05: 화면이 '어디에 둘지' 하나에 집중",
+      "question": "웹에서 이 화면을 볼 수 있나요?",
+      "answer": "아니요. 웹은 녹화를 휴대폰 앱에서만 하도록 안내하는 화면을 대신 보여 줘서, 이 변경은 휴대폰 앱에서 확인해야 해요.",
+      "next": [
+        "busy"
+      ]
+    },
+    {
+      "id": "busy",
+      "title": "나누는 중: 진행 상황만 크게",
+      "source_ids": [
+        "busy"
+      ],
+      "explanation": "stage가 0 이상(busy)이면 제목·이름 입력·칩을 그리지 않고, 셰프(96)·요리 이름과 길이·\"단계를 나누고 있어요\"·남은 시간을 가운데에 보여 줘요. busy가 아닐 때는 예전 이름 입력 화면 그대로예요. ScrollView에 flexGrow:1을 줘서 아래 버튼을 바닥에 둘 수 있게 했어요.",
+      "input": "stage(-1 또는 0..)",
+      "output": "이름 입력 화면 / 진행 화면",
+      "reason": "와이어프레임 v5 08: 나누는 동안 제목이 \"이 요리가 맞나요?\"로 남던 문제",
+      "question": "나누는 중에 입력칸을 누를 수 있었던 예전 동작과 다른가요?",
+      "answer": "예전에도 editable={!busy}와 !busy 조건으로 막혀 있었어요. 이제는 아예 보이지 않아요.",
+      "next": [
+        "footer"
+      ]
+    },
+    {
+      "id": "footer",
+      "title": "단계 카드와 아래 버튼",
+      "source_ids": [
+        "footer"
+      ],
+      "explanation": "진행 카드에서 셰프·제목 줄을 빼고 막대와 단계 목록만 남겼어요. 나누는 중이면 카드 아래에 \"앱을 열어 두면 금방 끝나요\"를, 아니면 빈 View(flex:1) 다음에 한 줄 안내와 단계 나누기 버튼을 둬서 버튼이 화면 아래에 붙어요.",
+      "input": "busy",
+      "output": "안내 문구 / 바닥 버튼",
+      "reason": "다른 화면(05·10·13)처럼 주 버튼 위치를 맞춤",
+      "question": "와이어프레임의 '다른 앱을 써도 돼요, 끝나면 알림'은 왜 안 넣었나요?",
+      "answer": "앱을 닫아도 나누기가 이어지고 알림이 가는지 확인하지 못했어요. 지금 동작대로의 문구를 유지했어요.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "habits",
+      "to": "busy",
+      "kind": "reading_order",
+      "source_ids": [
+        "habits",
+        "busy"
+      ]
+    },
+    {
+      "from": "busy",
+      "to": "footer",
+      "kind": "data_flow",
+      "source_ids": [
+        "busy",
+        "footer"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-416",
+    "walkthrough_id": "S15P31E109-416",
+    "snapshot_digest": "14bcf9dc07f563849d6e273fa7001d88eba79b6a8a07bf1062c44165698a2356"
+  },
+  "limitations": [
+    "웹 390×844에서 07(요리 이름, 버튼 바닥 고정)을 확인했어요. 05는 웹에 나오지 않고, 08은 샘플이 1.5초 안에 끝나 진행 화면을 눈으로 보지 못했어요. 둘 다 휴대폰 앱 확인이 필요해요.",
+    "typecheck·npm test 50개·dead-taps 흐름 7개(실제 영상 나누기 포함) 통과."
+  ]
+}

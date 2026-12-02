@@ -1,0 +1,396 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-283",
+  "title": "로그인 토큰 하나가 어떤 검사를 거쳐 owner_id가 되는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-283",
+  "snapshot": {
+    "head": "8bb7ac9b4b7b0bfd78d390abe0bb61df94a8e672",
+    "dirty": false,
+    "digest": "d6f0c5012a85a3a9471521123e9456422b6f9908dbaec818f8ddca3f232b799c",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "profile": {
+      "path": "services/request-service/src/main/java/com/robotable/service/LocalSecurity.java",
+      "sha256": "79e2991f0d6ec3842c635fe737febd59c2265f2793d32726dd2e00b66e4fa34b",
+      "start_line": 17,
+      "end_line": 20
+    },
+    "chain": {
+      "path": "services/request-service/src/main/java/com/robotable/service/ProdJwtSecurity.java",
+      "sha256": "7d62e872b03516b1fc89f0dc4aaf891c98a15b63db1b7dcbc36a84caa4d5e327",
+      "start_line": 40,
+      "end_line": 50
+    },
+    "decoder": {
+      "path": "services/request-service/src/main/java/com/robotable/service/ProdJwtSecurity.java",
+      "sha256": "7d62e872b03516b1fc89f0dc4aaf891c98a15b63db1b7dcbc36a84caa4d5e327",
+      "start_line": 52,
+      "end_line": 62
+    },
+    "validator": {
+      "path": "services/request-service/src/main/java/com/robotable/service/ProdJwtSecurity.java",
+      "sha256": "7d62e872b03516b1fc89f0dc4aaf891c98a15b63db1b7dcbc36a84caa4d5e327",
+      "start_line": 63,
+      "end_line": 75
+    },
+    "roles": {
+      "path": "services/request-service/src/main/java/com/robotable/service/ProdJwtSecurity.java",
+      "sha256": "7d62e872b03516b1fc89f0dc4aaf891c98a15b63db1b7dcbc36a84caa4d5e327",
+      "start_line": 86,
+      "end_line": 96
+    },
+    "test-owner": {
+      "path": "services/request-service/src/test/java/com/robotable/service/ProdJwtSecurityIntegrationTest.java",
+      "sha256": "5e1af240d14dde9a4f95dc5713ded53c2edddc338d67e46a3ec14b020e785224",
+      "start_line": 102,
+      "end_line": 110
+    },
+    "fixture": {
+      "path": "tools/auth_token_fixture/TestTokens.java",
+      "sha256": "90713aa9e036f9c8f6ffbc2931eb3fccce8c0ff8bb697ce6f5a248a546fe243e",
+      "start_line": 172,
+      "end_line": 205
+    }
+  },
+  "steps": [
+    {
+      "id": "profile",
+      "title": "1. 어떤 프로필에서 어떤 보안 체인이 켜지나",
+      "source_ids": [
+        "profile"
+      ],
+      "explanation": "프로필이 local-fixture면 기존 시험 계정 체인, prod-jwt면 새 ProdJwtSecurity 체인이 켜집니다. 둘 다 아니면 지금처럼 모든 요청을 거절하는 체인이 켜집니다. 바뀐 것은 이 조건 한 줄(!local-fixture → !local-fixture & !prod-jwt)뿐이라, 체인이 두 개 겹쳐 켜지는 일이 없습니다.",
+      "input": "spring.profiles.active",
+      "output": "활성화되는 SecurityFilterChain 하나",
+      "reason": "기존 local-fixture 시험과 기본 거절 동작을 그대로 두고 운영 체인만 더하기 위해서입니다.",
+      "question": "prod-jwt와 local-fixture를 같이 켜면 어떻게 되나요?",
+      "answer": "체인 두 개가 함께 등록됩니다. 운영에서는 prod-jwt만 켜야 하며, 이 조합은 지원하지 않습니다.",
+      "next": [
+        "chain"
+      ]
+    },
+    {
+      "id": "chain",
+      "title": "2. 경로별로 무엇을 열고 닫나",
+      "source_ids": [
+        "chain"
+      ],
+      "explanation": "세션 없이(STATELESS) Bearer 토큰만 받습니다. /api/healthz는 토큰 없이 열고, 워커(/internal/v1)·ops·연구 경로는 denyAll로 항상 닫습니다. 나머지 /api/v1/**는 CUSTOMER 역할이 있어야 열리고, 그 밖은 모두 거절합니다.",
+      "input": "HTTP 요청과 Authorization 헤더",
+      "output": "통과, 401(토큰 문제) 또는 403(권한 없음)",
+      "reason": "사용자 로그인 토큰으로 워커·운영 기능을 쓸 수 없게 하기 위해서입니다. 그 경로들의 인증은 이번 범위 밖입니다.",
+      "question": "역할을 모두 가진 토큰은 워커 경로를 열 수 있나요?",
+      "answer": "아닙니다. denyAll이라 어떤 역할이어도 403입니다. 시험 rolesAndClosedPathsGive403이 확인합니다.",
+      "next": [
+        "decoder"
+      ]
+    },
+    {
+      "id": "decoder",
+      "title": "3. 서명 검사: RS256과 JWKS",
+      "source_ids": [
+        "decoder"
+      ],
+      "explanation": "service.auth.jwks-uri가 비어 있으면 서비스가 시작하지 않습니다. 디코더는 JWKS에서 kid로 공개키를 찾고, 알고리즘을 RS256으로 고정합니다. 그래서 alg:none이나 HS256 토큰은 claim을 읽기 전에 거절됩니다.",
+      "input": "jwks-uri, issuer, audience, allow-local-test-keys 설정",
+      "output": "NimbusJwtDecoder",
+      "reason": "공개키만 가진 서비스가 토큰을 위조할 수 없게, 비대칭 서명만 받기 위해서입니다.",
+      "question": "JWKS에 없는 kid의 토큰은?",
+      "answer": "공개키를 찾지 못해 401입니다. 같은 kid라도 다른 개인키로 서명하면 서명 검사에서 401입니다.",
+      "next": [
+        "validator"
+      ]
+    },
+    {
+      "id": "validator",
+      "title": "4. claim 검사: 시각·iss·aud·sub·kid",
+      "source_ids": [
+        "validator"
+      ],
+      "explanation": "만료·발급 시각을 60초 오차로 검사하고, iss가 설정값과 같은지, aud에 robotable-request가 있는지 봅니다. sub는 UUID여야 하고(owner_id 약속), kid가 local-test-로 시작하는 시험 도구 키는 설정에서 허용하지 않으면 거절합니다.",
+      "input": "서명이 맞는 Jwt",
+      "output": "성공 또는 invalid_token 오류(→ 401)",
+      "reason": "약속 초안 v0.1의 규칙을 한곳에 모아, 약속이 바뀌면 이 함수만 고치면 되게 하기 위해서입니다.",
+      "question": "카카오 회원 번호를 sub에 넣은 토큰은?",
+      "answer": "UUID가 아니므로 401입니다. 로그인 담당이 우리 owner_id UUID를 넣어야 합니다.",
+      "next": [
+        "roles"
+      ]
+    },
+    {
+      "id": "roles",
+      "title": "5. 역할: CUSTOMER만 받아들임",
+      "source_ids": [
+        "roles"
+      ],
+      "explanation": "sub를 Principal 이름으로 정해, 기존 컨트롤러의 actor.getName()이 그대로 owner_id가 됩니다. roles claim에서는 CUSTOMER만 ROLE_CUSTOMER로 바꾸고 나머지는 버립니다.",
+      "input": "검사를 통과한 Jwt",
+      "output": "JwtAuthenticationToken(name=sub, 권한=ROLE_CUSTOMER 또는 없음)",
+      "reason": "컨트롤러를 바꾸지 않고, 사용자 토큰이 다른 역할을 주장해도 권한이 생기지 않게 하기 위해서입니다.",
+      "question": "roles가 비어 있는 정상 서명 토큰은?",
+      "answer": "인증은 되지만 권한이 없어 /api/v1/**에서 403입니다.",
+      "next": [
+        "test-owner"
+      ]
+    },
+    {
+      "id": "test-owner",
+      "title": "6. 시험: sub가 owner_id가 되고 owner가 격리되는가",
+      "source_ids": [
+        "test-owner"
+      ],
+      "explanation": "시험 안에서 RSA 키와 루프백 JWKS 서버를 만들고, prod-jwt 프로필로 실제 서비스와 임시 PostgreSQL 16을 띄웁니다. alice 토큰으로 요청을 만들면 DB의 owner_id가 alice의 sub이고, bob 토큰으로 조회·취소하면 404입니다.",
+      "input": "시험용 키로 서명한 두 owner의 토큰",
+      "output": "HTTP 201/200/404와 DB의 owner_id",
+      "reason": "토큰 검사만이 아니라 실제 저장과 격리까지 이어지는지 보기 위해서입니다.",
+      "question": "이 시험의 키는 어디에서 오나요?",
+      "answer": "시험이 실행될 때마다 메모리에서 새로 만듭니다. 파일이나 저장소에 남지 않습니다.",
+      "next": [
+        "fixture"
+      ]
+    },
+    {
+      "id": "fixture",
+      "title": "7. 시험 토큰 도구의 사례 묶음",
+      "source_ids": [
+        "fixture"
+      ],
+      "explanation": "tools/auth_token_fixture의 cases 명령은 로컬 키로 정상 2개와 거절 10개 토큰을 만들고, 서비스가 돌려줘야 할 상태를 함께 적습니다. 이 12개를 allow-local-test-keys=true로 띄운 prod-jwt 서비스에 보내 모두 기대 상태가 나오는 것을 확인했습니다(저장소 밖 일회성 교차 확인).",
+      "input": "로컬 키, owner UUID 두 개",
+      "output": "{사례: token, expect_status, why} JSON",
+      "reason": "사람이 curl로 직접 시험하거나 다른 서비스(app-service)가 같은 규칙을 시험할 때 쓰기 위해서입니다.",
+      "question": "alg_hs256_confusion은 어떤 공격인가요?",
+      "answer": "공개키를 HMAC 비밀키로 써서 서명한 토큰입니다. 알고리즘을 RS256으로 고정하지 않은 검사기는 이를 통과시킬 수 있습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "profile",
+      "to": "chain",
+      "kind": "reading_order",
+      "source_ids": [
+        "profile",
+        "chain"
+      ],
+      "explanation": "prod-jwt일 때 ProdJwtSecurity의 체인이 켜집니다."
+    },
+    {
+      "from": "chain",
+      "to": "decoder",
+      "kind": "data_flow",
+      "source_ids": [
+        "chain",
+        "decoder"
+      ],
+      "explanation": "체인이 Bearer 토큰을 이 디코더로 검사합니다."
+    },
+    {
+      "from": "decoder",
+      "to": "validator",
+      "kind": "calls",
+      "source_ids": [
+        "decoder"
+      ],
+      "explanation": "디코더에 validator를 설정해 서명 뒤 claim을 검사합니다."
+    },
+    {
+      "from": "chain",
+      "to": "roles",
+      "kind": "calls",
+      "source_ids": [
+        "chain"
+      ],
+      "explanation": "체인이 customerOnly 변환기로 권한과 Principal 이름을 만듭니다."
+    },
+    {
+      "from": "test-owner",
+      "to": "chain",
+      "kind": "http",
+      "source_ids": [
+        "test-owner"
+      ],
+      "explanation": "시험이 루프백 HTTP로 실제 체인을 호출합니다."
+    },
+    {
+      "from": "fixture",
+      "to": "decoder",
+      "kind": "data_flow",
+      "source_ids": [
+        "fixture",
+        "decoder"
+      ],
+      "explanation": "도구가 만든 JWKS와 토큰을 같은 디코더가 검사합니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-283",
+    "walkthrough_id": "S15P31E109-283",
+    "snapshot_digest": "d6f0c5012a85a3a9471521123e9456422b6f9908dbaec818f8ddca3f232b799c"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ],
+  "story": {
+    "lede": "휴대폰 앱이 보낸 로그인 토큰 하나가 request-service 안에서 어떤 검사를 거쳐 `owner_id`가 될까요? 이 글은 운영용 `prod-jwt` 프로필을 문제 → 설계 → 코드 → 효과 순서로 따라갑니다. 밑줄 친 말에 마우스를 올리면 그 문장의 근거 코드가 뜹니다.",
+    "checks": [
+      {
+        "id": "healthz-open",
+        "kinds": [
+          "security"
+        ],
+        "reason": "토큰 없이 열리는 유일한 경로입니다. 이 줄의 경로 패턴이 넓어지면 고객 자료가 토큰 없이 열립니다."
+      },
+      {
+        "id": "internal-denied-first",
+        "kinds": [
+          "security"
+        ],
+        "reason": "/api/v1/research는 /api/v1/** 안에 있으므로 이 줄이 46행보다 앞서야 고객 토큰으로 연구 경로가 열리지 않습니다."
+      },
+      {
+        "id": "jwks-required",
+        "kinds": [
+          "failure"
+        ],
+        "reason": "JWKS 주소가 비면 조용히 열리지 않고 시작부터 멈춰야 합니다. 이 검사가 빠지면 설정 누락이 실행 중 오류로 늦게 드러납니다."
+      },
+      {
+        "id": "rs256-only",
+        "kinds": [
+          "security"
+        ],
+        "reason": "알고리즘을 고정하지 않으면 alg none이나 HS256 혼동 토큰이 서명 검사를 통과할 수 있습니다."
+      },
+      {
+        "id": "sub-uuid",
+        "kinds": [
+          "security"
+        ],
+        "reason": "sub가 그대로 owner_id가 됩니다. 형식 검사가 빠지면 소유자 격리의 기준이 로그인 공급자의 ID로 바뀝니다."
+      },
+      {
+        "id": "local-test-keys",
+        "kinds": [
+          "security"
+        ],
+        "reason": "운영 설정에서 이 허용이 켜지면 시험 도구로 만든 토큰이 운영 서비스를 통과합니다."
+      },
+      {
+        "id": "customer-role-only",
+        "kinds": [
+          "security"
+        ],
+        "reason": "토큰의 roles를 그대로 권한으로 옮기면 사용자 토큰이 WORKER 권한을 얻습니다. CUSTOMER 하나만 바꾸는지 봅니다."
+      }
+    ],
+    "chapters": [
+      {
+        "id": "problem",
+        "kicker": "문제",
+        "title": "시험 계정으로는 서버에 올릴 수 없다",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "지금까지 서비스는 alice·bob 같은 시험 계정(`local-fixture`)으로만 열렸고, 그 밖의 프로필에서는 [[모든 요청을 거절|profile:17-19]]했습니다. 서버에 올리려면 로그인 담당이 서명한 실제 토큰으로 고객을 확인해야 합니다."
+          },
+          {
+            "type": "p",
+            "text": "조건이 두 가지 있었습니다. 기존 시험 계정 동작과 기본 거절은 그대로 둘 것, 그리고 사용자 토큰으로 워커·운영 기능을 열 수 없을 것."
+          }
+        ]
+      },
+      {
+        "id": "design",
+        "kicker": "설계",
+        "title": "프로필 하나를 더하고, 토큰의 sub를 owner_id로",
+        "blocks": [
+          {
+            "type": "flow",
+            "items": [
+              "`prod-jwt` 프로필이면 새 보안 체인이 켜집니다. 기본 거절 체인의 조건은 [[!local-fixture & !prod-jwt|profile:17]]로 한 줄만 바뀝니다.",
+              "서명은 [[RS256만, JWKS의 공개키로|decoder:58]] 확인합니다.",
+              "iss·aud·시각·sub·kid를 [[한 함수에서|validator:63-73]] 검사합니다.",
+              "토큰의 `sub`가 [[Principal 이름|roles:88]]이 되어, 기존 컨트롤러가 그대로 `owner_id`로 씁니다."
+            ]
+          },
+          {
+            "type": "callout",
+            "text": "토큰 약속은 초안 v0.1(팀 합의 전)입니다. 약속이 바뀌면 검사 함수와 시험 도구를 함께 고칩니다."
+          }
+        ]
+      },
+      {
+        "id": "chain",
+        "kicker": "코드 ①",
+        "title": "경로마다 무엇을 열고 닫나",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "이 체인은 [[세션 없이|chain:42]] Bearer 토큰만 받습니다. [[/api/healthz는 토큰 없이|chain:44|!healthz-open]] 열고, 워커·운영·연구 경로는 [[항상 닫습니다|chain:45|!internal-denied-first]]. 나머지 `/api/v1/**`는 [[CUSTOMER 역할이 있어야|chain:46]] 열리고, 그 밖은 [[모두 거절|chain:47]]합니다."
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "text": "워커·운영 경로의 인증은 이번 범위 밖입니다. 그래서 이 프로필에서는 그 경로들이 늘 403입니다."
+          }
+        ]
+      },
+      {
+        "id": "signature",
+        "kicker": "코드 ②",
+        "title": "서명: 공개키로만 확인한다",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "JWKS 주소가 [[비어 있으면 서비스가 시작하지 않습니다|decoder:56|!jwks-required]]. 디코더는 kid로 공개키를 찾고 알고리즘을 [[RS256으로 고정|decoder:57-58|!rs256-only]]합니다. 그래서 `alg: none`이나 HS256 토큰은 claim을 읽기 전에 거절됩니다."
+          }
+        ]
+      },
+      {
+        "id": "claims",
+        "kicker": "코드 ③",
+        "title": "claim 검사와 역할",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "만료·발급 시각은 [[60초 오차|validator:65]]까지 허용합니다.",
+              "`iss`는 [[설정값과 같아야|validator:66]] 하고, `aud`에는 [[robotable-request가 있어야|validator:67]] 합니다.",
+              "`sub`는 [[우리 owner_id UUID여야|validator:68-69|!sub-uuid]] 합니다. 카카오·구글 ID를 그대로 넣은 토큰은 거절합니다.",
+              "시험 도구 키(`local-test-`)는 [[설정에서 허용할 때만|validator:70-72|!local-test-keys]] 받습니다."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "역할은 [[CUSTOMER만 ROLE_CUSTOMER로|roles:91-92|!customer-role-only]] 바꾸고 나머지는 버립니다. 토큰이 WORKER를 주장해도 권한이 생기지 않습니다."
+          }
+        ]
+      },
+      {
+        "id": "effect",
+        "kicker": "효과",
+        "title": "토큰의 sub가 DB의 owner_id로, 다른 owner는 404",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "통합 시험은 시험 안에서 RSA 키와 루프백 JWKS 서버를 만들고, `prod-jwt`로 실제 서비스와 임시 PostgreSQL 16을 띄웁니다. [[alice 토큰으로 만든 요청|test-owner:103-105]]을 [[bob 토큰으로 조회·취소하면 404|test-owner:106-107]]이고, [[DB의 owner_id는 alice의 sub|test-owner:108-109]]입니다."
+          },
+          {
+            "type": "p",
+            "text": "시험 토큰 도구는 [[정상 2개와 거절 10개 사례|fixture:178-189]]를 만들고, 서비스가 돌려줘야 할 상태를 함께 적습니다. 예를 들어 [[같은 kid를 다른 키로 서명한 토큰|fixture:186]]과 [[HS256 혼동 토큰|fixture:189]]은 401이어야 합니다."
+          },
+          {
+            "type": "qa",
+            "question": "roles에 WORKER만 있는 토큰으로 /api/v1/requests를 부르면?",
+            "answer": "403입니다. 서명과 claim은 통과해 로그인은 되지만, CUSTOMER가 없어 ROLE_CUSTOMER 권한이 생기지 않습니다."
+          }
+        ]
+      }
+    ]
+  }
+}

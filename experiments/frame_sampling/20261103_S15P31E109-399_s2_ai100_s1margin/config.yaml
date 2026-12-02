@@ -1,0 +1,24 @@
+# S15P31E109-399 설정. 1단계(coverage.py)는 모델 호출 없음. 2단계 판독 설정은 사전 등록 때 채운다.
+data:
+  manifest: data/ai_training_100_20261021/manifest.json      # 129클립
+  reference: labels.ai.csv                                    # 미검수 Gemini 3.8 Flash 참조(AI100 입력 정책, reviewed:false 유지)
+  mask: data/ai_training_100_20261021/boundary-supervision.json  # unknown_boundary_intervals_closed_s, 120초 넘는 클립은 [119,120] 추가
+  cap_s: 120                                                  # -314 config_v2 와 같은 사용 길이
+  split: {by: source_key, seed: 20261102, dev: 59, test: 70}  # -376 sim.py ai100_split 과 같은 분할
+s1:
+  source: experiments/boundary_detection/20261029_S15P31E109-314_s1_ai100_confirm/runs/ai100_v2/candidates
+  method: gemma__kts
+  rates_per_min: [2, 4, 8]
+selection:
+  margins_s: [1, 3, 5]
+  safety: [none, "10", "15", mid]      # mid = 이웃 S1 경계(와 클립 양 끝) 사이 중간점 1장
+  controls: [C0_full, C1_uniform_same_count, C2_random_same_count_x5, C3_random_anchor_same_margin_x5, C4_gt_oracle, C5_m2_n8_r4, C6_safety_only]
+coverage_metrics:
+  boundary_observed_tol_s: [1, 3, 5]   # 경계 앞뒤 모두 tol초 안에 읽은 초가 있으면 관측
+  short_segment_s: 5
+reading:                                # 2단계(실제 판독) — 사전 등록 전 초안
+  model: gpt-6-luna                     # Codex 헤드리스, CLI 0.166.0. Gemini 3.8 Flash는 결제 403으로 미사용(사용자 결정 2026-11-03)
+  reasoning_effort: medium
+  prompt: recipe-stage-events-v1 (정답 labels.ai.csv 생성 지시문, segment 단계만)
+  resolution: [720p, 480p]
+  frames_per_call: [9, 25, 64]

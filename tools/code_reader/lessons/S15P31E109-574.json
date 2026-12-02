@@ -1,0 +1,714 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-574",
+  "title": "모집 참여 동의와 구간·라벨 별점 및 직접 수정 이력",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-574",
+  "issues": [
+    {
+      "key": "S15P31E109-574",
+      "relation": "implements"
+    }
+  ],
+  "snapshot": {
+    "head": "83800ffefd5127eeadaa5e619ba73b4c3db2748a",
+    "dirty": false,
+    "digest": "1375f345163033b7952bcee25e83b6a2afa93b97f856642c9d38a1c460907515",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "draft-replace": {
+      "path": "apps/cooking_app/src/lib/state.tsx",
+      "commit": "764eec324cc29211de5f905252b022330b559362",
+      "sha256": "cf1899293ac087ce14007aab57118a27c76e51f9aae9a5eee973ea50b8ac928c",
+      "start_line": 58,
+      "end_line": 123
+    },
+    "camera-permission": {
+      "path": "apps/cooking_app/src/app/capture.tsx",
+      "commit": "764eec324cc29211de5f905252b022330b559362",
+      "sha256": "f7fb16428ead708856f5416aa5e8ec76326de2e385cb822cac61ee2e13dfe189",
+      "start_line": 39,
+      "end_line": 104
+    },
+    "preparation": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "commit": "764eec324cc29211de5f905252b022330b559362",
+      "sha256": "5a26d762cf66a44c4979b326a8a3a98ad2efadd6cc876133f59972152f080401",
+      "start_line": 54,
+      "end_line": 119
+    },
+    "name-undo": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "commit": "764eec324cc29211de5f905252b022330b559362",
+      "sha256": "5a3de1a3b8cb5fc9aad70f6b5eeb9daafae2acd5555c3a6b6a6749d1a19a5202",
+      "start_line": 177,
+      "end_line": 242
+    },
+    "consent": {
+      "path": "apps/cooking_app/src/components/UsageConsent.tsx",
+      "commit": "764eec324cc29211de5f905252b022330b559362",
+      "sha256": "82d7e5c0fba6206b1bb16c14471a63d6f9f759a3f3d560126b72581118070870",
+      "start_line": 15,
+      "end_line": 54
+    },
+    "email": {
+      "path": "apps/cooking_app/src/app/email-action.tsx",
+      "commit": "764eec324cc29211de5f905252b022330b559362",
+      "sha256": "2069684b884cc5fd887c253b2abc0362b1b0c3cf826de66ace6bf17b7378c732",
+      "start_line": 11,
+      "end_line": 58
+    },
+    "result": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "commit": "764eec324cc29211de5f905252b022330b559362",
+      "sha256": "5a3de1a3b8cb5fc9aad70f6b5eeb9daafae2acd5555c3a6b6a6749d1a19a5202",
+      "start_line": 22,
+      "end_line": 87
+    },
+    "feedback": {
+      "path": "apps/cooking_app/src/components/ReviewFeedback.tsx",
+      "commit": "764eec324cc29211de5f905252b022330b559362",
+      "sha256": "034c4cf32c91f43588c6f7fb1058fd1bec82a234cdd85532ef6fe2c2a05de3a4",
+      "start_line": 10,
+      "end_line": 69
+    },
+    "record-delete": {
+      "path": "apps/cooking_app/src/lib/deleted.ts",
+      "commit": "764eec324cc29211de5f905252b022330b559362",
+      "sha256": "a3147c876165076f179041c7d0cf23332473e5191123794adead94d4c34458bf",
+      "start_line": 28,
+      "end_line": 62
+    },
+    "record-sync": {
+      "path": "apps/cooking_app/src/lib/syncqueue.ts",
+      "commit": "764eec324cc29211de5f905252b022330b559362",
+      "sha256": "284dd13f216e9dcd360e5886201cfa201eaf9c0e1f22cf81a24310d1d4f2e6b8",
+      "start_line": 76,
+      "end_line": 93
+    },
+    "queue": {
+      "path": "apps/cooking_app/src/lib/reviewqueue.ts",
+      "commit": "764eec324cc29211de5f905252b022330b559362",
+      "sha256": "3760c37115c824208aee600b768bfda08116bfb7aa5fe2d9bc947409e8cd848f",
+      "start_line": 13,
+      "end_line": 78
+    },
+    "decision": {
+      "path": "apps/cooking_app/src/lib/reviewdecision.ts",
+      "commit": "764eec324cc29211de5f905252b022330b559362",
+      "sha256": "eaee903f76f226dbdffa769dee85a144c4bb4629b6e007b222bf1295d50e22d4",
+      "start_line": 2,
+      "end_line": 15
+    },
+    "evidence": {
+      "path": "docs/handoffs/S15P31E109-574/progress.md",
+      "commit": "764eec324cc29211de5f905252b022330b559362",
+      "sha256": "075d2fac1018c348c43ce702154c35f5eff1bd6704159104f07f9ef38acc5e0a",
+      "start_line": 1,
+      "end_line": 66
+    },
+    "edit-journal": {
+      "path": "apps/cooking_app/src/lib/reviewqueue.ts",
+      "commit": "f6e72a60ad5d51f5f8a5c22ba315cc5b066a50cd",
+      "sha256": "9a6f53fb8510e102ab42e5cf17eae8d4009948edbd0fe565bb09254db8e20592",
+      "start_line": 58,
+      "end_line": 91
+    },
+    "edit-send": {
+      "path": "apps/cooking_app/src/lib/reviewqueue.ts",
+      "commit": "f6e72a60ad5d51f5f8a5c22ba315cc5b066a50cd",
+      "sha256": "9a6f53fb8510e102ab42e5cf17eae8d4009948edbd0fe565bb09254db8e20592",
+      "start_line": 267,
+      "end_line": 308
+    },
+    "edit-screen": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "commit": "f6e72a60ad5d51f5f8a5c22ba315cc5b066a50cd",
+      "sha256": "285c97fc15ee24e12a6ce5b704fff341d68776e573d6ce75dee740c9e396045f",
+      "start_line": 91,
+      "end_line": 113
+    },
+    "retry-screen": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "commit": "b60862f7eb247cfd74106cadfef791d12fca3c12",
+      "sha256": "5c6d7a778b1f280e719ba2833b3c81f4e4b62d7540c360c3bab3d66ef4911e90",
+      "start_line": 151,
+      "end_line": 188
+    },
+    "retry-queue": {
+      "path": "apps/cooking_app/src/lib/reviewqueue.ts",
+      "commit": "b60862f7eb247cfd74106cadfef791d12fca3c12",
+      "sha256": "dbc6fc26b281d88828ec4c86c255ce783acb5daff065d8829e456aafea43af0b",
+      "start_line": 158,
+      "end_line": 237
+    },
+    "retry-test": {
+      "path": "apps/cooking_app/tests/repeatrequest.integration.test.cjs",
+      "commit": "b60862f7eb247cfd74106cadfef791d12fca3c12",
+      "sha256": "f0c6003dc9579bad4b59425fac510bd9d6412b6c0fb1827f5e699a9e9844d78a",
+      "start_line": 32,
+      "end_line": 63
+    },
+    "current-participation": {
+      "path": "apps/cooking_app/src/app/participation.tsx",
+      "commit": "83800ffefd5127eeadaa5e619ba73b4c3db2748a",
+      "sha256": "7898ee3b16c34dd8d34db24563ee316517c8cdb29feadd0ba9814aeaf37ff4bd",
+      "start_line": 15,
+      "end_line": 71
+    },
+    "current-usage": {
+      "path": "apps/cooking_app/src/app/usage-consent.tsx",
+      "commit": "83800ffefd5127eeadaa5e619ba73b4c3db2748a",
+      "sha256": "536bc9708132c62b818950df7197d796afbec7decc5b37c936b135da5b89c3c5",
+      "start_line": 16,
+      "end_line": 81
+    },
+    "current-quality-ui": {
+      "path": "apps/cooking_app/src/components/RateSheet.tsx",
+      "commit": "83800ffefd5127eeadaa5e619ba73b4c3db2748a",
+      "sha256": "5163463fc97d6705d30b95c5c4d4d292f513780c80a4ec0ee24fd434458d1a27",
+      "start_line": 10,
+      "end_line": 38
+    },
+    "current-quality-queue": {
+      "path": "apps/cooking_app/src/lib/rating.ts",
+      "commit": "83800ffefd5127eeadaa5e619ba73b4c3db2748a",
+      "sha256": "3973a515f5d58bffce694e8509ebef4b71bcbc9cea52d217e8a7cab6b221c3ad",
+      "start_line": 13,
+      "end_line": 79
+    },
+    "current-quality-wire": {
+      "path": "apps/cooking_app/src/lib/readtrail.ts",
+      "commit": "83800ffefd5127eeadaa5e619ba73b4c3db2748a",
+      "sha256": "2743b9b7bf4cc4b8344a05b1fe3360f9d8dfff850137f3f13148d5547f782735",
+      "start_line": 30,
+      "end_line": 56
+    },
+    "current-quality-api": {
+      "path": "services/app-service/src/main/java/com/robotable/app/RatingApi.java",
+      "commit": "83800ffefd5127eeadaa5e619ba73b4c3db2748a",
+      "sha256": "28dfe729d8388d9d2f970ec204264cfc33a66a90fec552e8073661d56c5fa425",
+      "start_line": 45,
+      "end_line": 134
+    },
+    "current-edit-clock": {
+      "path": "apps/cooking_app/src/lib/reviewqueue.ts",
+      "commit": "83800ffefd5127eeadaa5e619ba73b4c3db2748a",
+      "sha256": "ec1f5d75ab88ba3d5fe5b443ef6cea200c2153d134719ad83fc3e6d6e4f6229f",
+      "start_line": 64,
+      "end_line": 92
+    },
+    "current-edit-send": {
+      "path": "apps/cooking_app/src/lib/reviewqueue.ts",
+      "commit": "83800ffefd5127eeadaa5e619ba73b4c3db2748a",
+      "sha256": "ec1f5d75ab88ba3d5fe5b443ef6cea200c2153d134719ad83fc3e6d6e4f6229f",
+      "start_line": 324,
+      "end_line": 355
+    },
+    "current-qa": {
+      "path": "docs/handoffs/S15P31E109-574/qa-consent-quality-20261113/README.md",
+      "commit": "83800ffefd5127eeadaa5e619ba73b4c3db2748a",
+      "sha256": "644589519ac842b5ac508eab3cee8b078eb0b47bad1a6a558d46a1f48bda2408",
+      "start_line": 22,
+      "end_line": 45
+    }
+  },
+  "steps": [
+    {
+      "id": "current-consent",
+      "title": "가입 뒤 참여 원문과 소개 활용 동의를 따로 저장하고 다시 읽는다",
+      "source_ids": [
+        "current-participation",
+        "current-usage"
+      ],
+      "explanation": "로그인 뒤 participation 화면은 서버가 준 문서 버전·해시·항목을 읽는다. 사용자의 확인을 제출하고 participation/me를 다시 읽어 같은 버전의 기록이 생겼는지 확인한다. 후기 소개와 영상 소개는 별도 usage-consent 화면에서 각각 동의하거나 거절한다. 이전 종이 모드 표기만으로 개인 동의를 대신하지 않는다. 확정 운영 원문이 없으면 오류로 남기며 합성 시험 문서를 운영 동의로 사용하지 않는다.",
+      "input": "현재 로그인 계정과 서버의 문서 원문·버전·해시, 사용자의 항목별 선택",
+      "output": "서버에서 재조회한 참여 동의와 두 소개 목적별 현재 선택",
+      "reason": "서비스 가입·모집 참여·학습 활용·소개 활용의 서로 다른 선택을 한 동의로 섞지 않는다.",
+      "question": "체크 화면이나 POST 성공만으로 실제 저장 완료라고 표시하나요?",
+      "answer": "아니다. 같은 계정의 서버 기록을 다시 조회하여 문서 버전과 선택을 확인한다. 읽지 못하면 동의한 것으로 처리하지 않는다.",
+      "next": [
+        "current-quality"
+      ]
+    },
+    {
+      "id": "current-quality",
+      "title": "이번 AI 결과의 구간 품질과 라벨링 품질을 각각 평가한다",
+      "source_ids": [
+        "current-quality-ui",
+        "current-quality-wire",
+        "current-quality-api"
+      ],
+      "explanation": "결과 화면은 별도의 사유 설문 대신 두 품질의 1~5점 별점을 보여 준다. qualityInput은 두 원점수만 새 스키마로 만들고 기존 단일 score를 생성하지 않는다. 서버는 read_id로 원래 초안과 실제 모델 정보를 찾는다. 평가를 건너뛰어도 계속 쓸 수 있고 건너뛰기를 만족으로 저장하지 않는다.",
+      "input": "사용자가 고른 구간 점수·라벨링 점수와 이번 read_id",
+      "output": "segment_score·label_score·scale5·segment_label_v1과 원래 분석 결과 연결",
+      "reason": "구간은 잘 나뉘었지만 이름이 틀린 경험처럼 서로 다른 품질을 각각 남긴다.",
+      "question": "구간 2점·라벨링 4점을 기존 만족도 3점으로 바꾸나요?",
+      "answer": "아니다. 두 원점수를 따로 보존하고 기존 단일 score는 null로 둔다. 합성 화면과 실제 격리 DB에서 2점·4점을 확인했다.",
+      "next": [
+        "current-retry"
+      ]
+    },
+    {
+      "id": "current-retry",
+      "title": "별점은 원래 계정과 분석 결과·당시 판을 고정하여 재시도한다",
+      "source_ids": [
+        "current-quality-queue",
+        "current-quality-wire"
+      ],
+      "explanation": "answer는 평가 시각과 식별자를 한 번 만들어 기기에 먼저 쓴다. 큐는 분석 요청 때의 계정과 당시 read_id·초안·stepRev를 보존하고 현재 다른 분석 결과의 판을 덧붙이지 않는다. 같은 계정으로 돌아오면 같은 식별자로 보내며 권한 거절이나 저장 손상을 임의 삭제로 처리하지 않는다. 아직 레시피 기록을 저장하지 않았다면 서버 전송은 기다린다.",
+      "input": "기기에 보관한 원점수와 원래 분석 결과·계정·요청 식별자",
+      "output": "원계정에서 같은 평가의 재전송 또는 원본을 보존한 로컬 대기",
+      "reason": "오프라인 뒤 계정을 바꾸거나 새 결과를 열어도 이전 평가를 다른 자료에 붙이지 않는다.",
+      "question": "현재 레시피의 최신 stepRev를 이전 대기 평가에 넣나요?",
+      "answer": "아니다. 평가 당시 보관한 판만 보내고 그때 판을 몰랐다면 생략한다. 계정이 다르면 보내지 않으며 기기에 남긴다.",
+      "next": [
+        "current-edit"
+      ]
+    },
+    {
+      "id": "current-edit",
+      "title": "직접 고친 라벨과 구간의 전후·조작 시각을 수정 버전으로 남긴다",
+      "source_ids": [
+        "current-edit-clock",
+        "current-edit-send",
+        "current-qa"
+      ],
+      "explanation": "recordReviewChange는 사용자 조작 시각과 변경 전후 전체 단계 목록을 먼저 기기에 보관한다. 라벨 이름·경계 이동·전체 구간 이동·나누기·합치기·삭제를 구분한다. 전송 전 revision_audit_version과 timestamp_audit_version을 확인하고 지원하지 않으면 원본을 기기에 남긴다. 실제 격리 화면에서 이름 변경과 0.5초 구간 이동의 전후·시각을 DB까지 확인했다. 아래 이전 단계들은 각 고정 커밋의 과거 구현과 시험 범위다.",
+      "input": "직접 확정한 단계 이름과 시작·끝, 이전 단계 목록, 조작 시각",
+      "output": "기기 저널과 서버 수정 버전·분석 결과 연결, 서버 수신 시각",
+      "reason": "추가 의견 설문을 요구하지 않고 실제 수정한 행동을 근거로 삼는다.",
+      "question": "시각을 이해하지 못하는 옛 서버가 성공을 답하면 전송 완료로 보나요?",
+      "answer": "새 시각 이력이 있으면 timestamp_audit_version 1을 먼저 확인한다. 지원이 없으면 새 이력을 보내지 않고 기기에 보존한다.",
+      "next": [
+        "repeat-request"
+      ]
+    },
+    {
+      "id": "repeat-request",
+      "title": "결과마다 답변하고 같은 요청을 안전하게 재전송한다",
+      "explanation": "최근 요청과 결과를 reference_event_id로 연결한다. 사용자가 사유와 함께 다시 요청하면 결과별 의견 ID와 요청 ID를 먼저 기기에 저장한다. 응답이 끊겨도 같은 본문으로 다시 보내고 이전 결과는 목록에 남긴다. 만족 답변 자체는 자동 재판독을 실행하지 않는다.",
+      "input": "원래 검수와 결과 사건 ID, 명시적으로 입력한 사유",
+      "output": "요청별 연결, 이전 결과 목록과 전송 대기 상태",
+      "reason": "단일 followup 저장소가 두 번째 결과 답변을 막던 문제를 결과별 배열로 해결한다.",
+      "source_ids": [
+        "retry-screen",
+        "retry-queue",
+        "retry-test"
+      ],
+      "question": "다시 요청을 누르면 운영 모델을 자동 호출하나요?",
+      "answer": "아니요. 요청 사건을 접수하며 결과 생성이나 영상 동일성은 확인되지 않았다.",
+      "next": [
+        "unified-edit"
+      ]
+    },
+    {
+      "id": "unified-edit",
+      "title": "라벨과 구간 편집을 저장하고 실패하면 같은 요청으로 재전송합니다",
+      "source_ids": [
+        "edit-screen",
+        "edit-journal",
+        "edit-send"
+      ],
+      "explanation": "결과 화면에서 이름이나 구간을 확정하면 recordReviewChange가 전체 단계의 이전·이후 상태를 기기 저널에 먼저 저장합니다. 초안을 바꾸기 전에 종료돼도 recoverReviewDraft가 마지막 이력으로 복구합니다. flushReview는 100개씩 버전을 연결하고 응답 유실 때 같은 식별자로 재전송합니다. 아래 기존 단계는 각 source.commit에 고정한 과거 구현 설명입니다.",
+      "input": "사용자가 확정한 라벨 이름·시간 구간·삭제와 이전 단계 목록",
+      "output": "기기 편집 이력과 서버 수정 버전의 부모 연결",
+      "reason": "수락 여부뿐 아니라 무엇을 어떻게 고쳤는지 보존하고 네트워크 실패를 완료로 표시하지 않습니다.",
+      "question": "모의 큐 시험 통과가 실제 서버와 실기기 성공을 뜻하나요?",
+      "answer": "아닙니다. 큐 시험 7개와 관련 단위시험 30개는 통과했지만 실제 서버 연결과 물리 기기는 별도 검증 중입니다.",
+      "next": [
+        "draft-replace"
+      ]
+    },
+    {
+      "id": "draft-replace",
+      "title": "작성 중인 단계를 다른 영상으로 바꾸기 전에 명시적으로 확인합니다",
+      "source_ids": [
+        "draft-replace"
+      ],
+      "explanation": "작성 중인 단계를 다른 영상으로 바꾸기 전에 명시적으로 확인합니다. 취소·동시 요청·확인 대기 중 초안 변경은 교체 승인으로 처리하지 않습니다.",
+      "input": "사용자가 선택한 영상·판독·검수 상태",
+      "output": "기존 초안 보존 또는 현재 초안에 대한 명시 교체",
+      "reason": "명시적 응답과 아직 확인하지 않은 상태를 구분하고 변경 근거를 남깁니다.",
+      "question": "이 자료가 운영 배포와 전체 QA 완료를 뜻하나요?",
+      "answer": "아니요. 고정된 구현 체크포인트이며 아래 미검증 항목을 확인해야 합니다.",
+      "next": [
+        "camera-permission"
+      ]
+    },
+    {
+      "id": "camera-permission",
+      "title": "카메라 권한을 반복 거부해 OS 요청창을 열 수 없으면 설정으로 안내합니다",
+      "source_ids": [
+        "camera-permission"
+      ],
+      "explanation": "카메라 권한을 반복 거부해 OS 요청창을 열 수 없으면 설정으로 안내합니다. 설정에서 돌아왔을 때 실제 권한을 다시 조회해 촬영 화면을 복구합니다.",
+      "input": "사용자가 선택한 영상·판독·검수 상태",
+      "output": "거부·설정 복귀·조회 실패를 구분한 화면",
+      "reason": "명시적 응답과 아직 확인하지 않은 상태를 구분하고 변경 근거를 남깁니다.",
+      "question": "이 자료가 운영 배포와 전체 QA 완료를 뜻하나요?",
+      "answer": "아니요. 고정된 구현 체크포인트이며 아래 미검증 항목을 확인해야 합니다.",
+      "next": [
+        "preparation"
+      ]
+    },
+    {
+      "id": "preparation",
+      "title": "자동 판독과 직접 나누기의 준비 안내를 구분합니다",
+      "source_ids": [
+        "preparation"
+      ],
+      "explanation": "자동 판독과 직접 나누기의 준비 안내를 구분합니다. 실측하지 않은 남은 초와 수동 경로의 정확도 향상 주장을 표시하지 않습니다.",
+      "input": "사용자가 선택한 영상·판독·검수 상태",
+      "output": "실제 준비 상태에 맞는 안내",
+      "reason": "명시적 응답과 아직 확인하지 않은 상태를 구분하고 변경 근거를 남깁니다.",
+      "question": "이 자료가 운영 배포와 전체 QA 완료를 뜻하나요?",
+      "answer": "아니요. 고정된 구현 체크포인트이며 아래 미검증 항목을 확인해야 합니다.",
+      "next": [
+        "name-undo"
+      ]
+    },
+    {
+      "id": "name-undo",
+      "title": "열려 있는 수정 패널에서 이름만 열기 전으로 되돌립니다",
+      "source_ids": [
+        "name-undo"
+      ],
+      "explanation": "열려 있는 수정 패널에서 이름만 열기 전으로 되돌립니다. 구간 구조가 달라지면 되돌리기를 제한하며 복구해도 확인 상태를 자동 수락으로 바꾸지 않습니다.",
+      "input": "사용자가 선택한 영상·판독·검수 상태",
+      "output": "이름 복구와 미확인 상태 유지",
+      "reason": "명시적 응답과 아직 확인하지 않은 상태를 구분하고 변경 근거를 남깁니다.",
+      "question": "이 자료가 운영 배포와 전체 QA 완료를 뜻하나요?",
+      "answer": "아니요. 고정된 구현 체크포인트이며 아래 미검증 항목을 확인해야 합니다.",
+      "next": [
+        "consent"
+      ]
+    },
+    {
+      "id": "consent",
+      "title": "만족 응답과 별개로 후기 및 영상 활용 여부를 선택하고 철회합니다",
+      "source_ids": [
+        "consent"
+      ],
+      "explanation": "만족 응답과 별개로 후기 및 영상 활용 여부를 선택하고 철회합니다. 실패나 응답 유실을 동의 완료로 표시하지 않습니다.",
+      "input": "사용자가 선택한 영상·판독·검수 상태",
+      "output": "별도 선택과 확인 가능한 서버 접수 상태",
+      "reason": "명시적 응답과 아직 확인하지 않은 상태를 구분하고 변경 근거를 남깁니다.",
+      "question": "이 자료가 운영 배포와 전체 QA 완료를 뜻하나요?",
+      "answer": "아니요. 고정된 구현 체크포인트이며 아래 미검증 항목을 확인해야 합니다.",
+      "next": [
+        "email"
+      ]
+    },
+    {
+      "id": "email",
+      "title": "메일 링크의 확인·암호 변경을 처리합니다",
+      "source_ids": [
+        "email"
+      ],
+      "explanation": "메일 링크의 확인·암호 변경을 처리합니다. 토큰 누락과 암호 불일치를 안내하고 성공 응답 후에만 완료를 표시합니다.",
+      "input": "사용자가 선택한 영상·판독·검수 상태",
+      "output": "확인 또는 복구 결과와 로그인 안내",
+      "reason": "명시적 응답과 아직 확인하지 않은 상태를 구분하고 변경 근거를 남깁니다.",
+      "question": "이 자료가 운영 배포와 전체 QA 완료를 뜻하나요?",
+      "answer": "아니요. 고정된 구현 체크포인트이며 아래 미검증 항목을 확인해야 합니다.",
+      "next": [
+        "result"
+      ]
+    },
+    {
+      "id": "result",
+      "title": "결과에서 검수하고 카드 저장 없이 마칠 수 있습니다",
+      "source_ids": [
+        "result"
+      ],
+      "explanation": "결과에서 검수하고 카드 저장 없이 마칠 수 있습니다. 무수정 수락과 수정 후 완료, 미확인 건너뛰기를 구분합니다.",
+      "input": "사용자가 선택한 영상·판독·검수 상태",
+      "output": "명시적인 완료와 수정 내용",
+      "reason": "명시적 응답과 아직 확인하지 않은 상태를 구분하고 변경 근거를 남깁니다.",
+      "question": "이 자료가 운영 배포와 전체 QA 완료를 뜻하나요?",
+      "answer": "아니요. 고정된 구현 체크포인트이며 아래 미검증 항목을 확인해야 합니다.",
+      "next": [
+        "feedback"
+      ]
+    },
+    {
+      "id": "feedback",
+      "title": "재생 중인 장면에서 문제 구간과 자유 의견을 남깁니다",
+      "source_ids": [
+        "feedback"
+      ],
+      "explanation": "재생 중인 장면에서 문제 구간과 자유 의견을 남깁니다. 재라벨 요청 접수와 실제 실행을 구분합니다.",
+      "input": "사용자가 선택한 영상·판독·검수 상태",
+      "output": "겹칠 수 있는 초 구간·의견·요청",
+      "reason": "명시적 응답과 아직 확인하지 않은 상태를 구분하고 변경 근거를 남깁니다.",
+      "question": "이 자료가 운영 배포와 전체 QA 완료를 뜻하나요?",
+      "answer": "아니요. 고정된 구현 체크포인트이며 아래 미검증 항목을 확인해야 합니다.",
+      "next": [
+        "record-delete"
+      ]
+    },
+    {
+      "id": "record-delete",
+      "title": "기록 삭제를 다른 기기에도 알리도록 보낼 목록에 보존하고 서버의 삭제 표시를 복원에 반영합니다",
+      "source_ids": [
+        "record-delete"
+      ],
+      "explanation": "기록 삭제를 다른 기기에도 알리도록 보낼 목록에 보존하고 서버의 삭제 표시를 복원에 반영합니다. 기기 전체 지우기와 계정 기록 하나 삭제를 구분합니다.",
+      "input": "사용자가 선택한 영상·판독·검수 상태",
+      "output": "재전송 대기와 삭제된 기록의 재등장 방지",
+      "reason": "명시적 응답과 아직 확인하지 않은 상태를 구분하고 변경 근거를 남깁니다.",
+      "question": "이 자료가 운영 배포와 전체 QA 완료를 뜻하나요?",
+      "answer": "아니요. 고정된 구현 체크포인트이며 아래 미검증 항목을 확인해야 합니다.",
+      "next": [
+        "record-sync"
+      ]
+    },
+    {
+      "id": "record-sync",
+      "title": "전송 시작 때와 끝날 때의 내용을 비교합니다",
+      "source_ids": [
+        "record-sync"
+      ],
+      "explanation": "전송 시작 때와 끝날 때의 내용을 비교합니다. 전송 중 바뀐 이름과 동의는 다시 보내며 이미 삭제된 기록은 대기열에 되살리지 않습니다.",
+      "input": "사용자가 선택한 영상·판독·검수 상태",
+      "output": "전송 중 사용자 수정 보존",
+      "reason": "명시적 응답과 아직 확인하지 않은 상태를 구분하고 변경 근거를 남깁니다.",
+      "question": "이 자료가 운영 배포와 전체 QA 완료를 뜻하나요?",
+      "answer": "아니요. 고정된 구현 체크포인트이며 아래 미검증 항목을 확인해야 합니다.",
+      "next": [
+        "queue"
+      ]
+    },
+    {
+      "id": "queue",
+      "title": "검수 요청 식별자와 대기 내용을 기기에 보관합니다",
+      "source_ids": [
+        "queue"
+      ],
+      "explanation": "검수 요청 식별자와 대기 내용을 기기에 보관합니다. 실제 계정 소유권을 확인하고 실패한 요청을 같은 ID로 재시도합니다.",
+      "input": "사용자가 선택한 영상·판독·검수 상태",
+      "output": "서버 접수 또는 기기 보관 상태",
+      "reason": "명시적 응답과 아직 확인하지 않은 상태를 구분하고 변경 근거를 남깁니다.",
+      "question": "이 자료가 운영 배포와 전체 QA 완료를 뜻하나요?",
+      "answer": "아니요. 고정된 구현 체크포인트이며 아래 미검증 항목을 확인해야 합니다.",
+      "next": [
+        "decision"
+      ]
+    },
+    {
+      "id": "decision",
+      "title": "내용 동일성과 단계 확인 상태를 따로 판정합니다",
+      "source_ids": [
+        "decision"
+      ],
+      "explanation": "내용 동일성과 단계 확인 상태를 따로 판정합니다. 수정 후에는 확인을 다시 요구합니다.",
+      "input": "사용자가 선택한 영상·판독·검수 상태",
+      "output": "무수정과 수정 완료를 분리하는 판정",
+      "reason": "명시적 응답과 아직 확인하지 않은 상태를 구분하고 변경 근거를 남깁니다.",
+      "question": "이 자료가 운영 배포와 전체 QA 완료를 뜻하나요?",
+      "answer": "아니요. 고정된 구현 체크포인트이며 아래 미검증 항목을 확인해야 합니다.",
+      "next": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "evidence",
+      "title": "앱 시험의 입력과 실제 HTTP 접수를 기록합니다",
+      "source_ids": [
+        "evidence"
+      ],
+      "explanation": "앱 시험의 입력과 실제 HTTP 접수를 기록합니다. 합성 판독과 실제 사용자 영상, CSS 모사와 실기기를 구분합니다.",
+      "input": "사용자가 선택한 영상·판독·검수 상태",
+      "output": "타입·회귀 검사 및 화면 시험 기록",
+      "reason": "명시적 응답과 아직 확인하지 않은 상태를 구분하고 변경 근거를 남깁니다.",
+      "question": "이 자료가 운영 배포와 전체 QA 완료를 뜻하나요?",
+      "answer": "아니요. 고정된 구현 체크포인트이며 아래 미검증 항목을 확인해야 합니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "current-consent",
+      "to": "current-quality",
+      "kind": "reading_order",
+      "source_ids": [
+        "current-participation",
+        "current-usage",
+        "current-quality-ui",
+        "current-quality-wire",
+        "current-quality-api"
+      ],
+      "explanation": "사용자 선택에서 원본 저장과 재전송으로 읽는 순서이며 함수 직접 호출을 뜻하지 않는다."
+    },
+    {
+      "from": "current-quality",
+      "to": "current-retry",
+      "kind": "reading_order",
+      "source_ids": [
+        "current-quality-ui",
+        "current-quality-wire",
+        "current-quality-api",
+        "current-quality-queue",
+        "current-quality-wire"
+      ],
+      "explanation": "사용자 선택에서 원본 저장과 재전송으로 읽는 순서이며 함수 직접 호출을 뜻하지 않는다."
+    },
+    {
+      "from": "current-retry",
+      "to": "current-edit",
+      "kind": "reading_order",
+      "source_ids": [
+        "current-quality-queue",
+        "current-quality-wire",
+        "current-edit-clock",
+        "current-edit-send",
+        "current-qa"
+      ],
+      "explanation": "사용자 선택에서 원본 저장과 재전송으로 읽는 순서이며 함수 직접 호출을 뜻하지 않는다."
+    },
+    {
+      "from": "repeat-request",
+      "to": "unified-edit",
+      "kind": "reading_order",
+      "source_ids": [
+        "retry-queue"
+      ],
+      "explanation": "결과별 재요청 저장 뒤 기존 직접 수정 이력 흐름을 읽는다."
+    },
+    {
+      "to": "camera-permission",
+      "kind": "reading_order",
+      "source_ids": [
+        "draft-replace",
+        "camera-permission"
+      ],
+      "explanation": "동작의 저장 구조와 검증을 이어 읽습니다.",
+      "from": "draft-replace"
+    },
+    {
+      "to": "preparation",
+      "kind": "reading_order",
+      "source_ids": [
+        "camera-permission",
+        "preparation"
+      ],
+      "explanation": "동작의 저장 구조와 검증을 이어 읽습니다.",
+      "from": "camera-permission"
+    },
+    {
+      "to": "name-undo",
+      "kind": "reading_order",
+      "source_ids": [
+        "preparation",
+        "name-undo"
+      ],
+      "explanation": "동작의 저장 구조와 검증을 이어 읽습니다.",
+      "from": "preparation"
+    },
+    {
+      "to": "consent",
+      "kind": "reading_order",
+      "source_ids": [
+        "name-undo",
+        "consent"
+      ],
+      "explanation": "동작의 저장 구조와 검증을 이어 읽습니다.",
+      "from": "name-undo"
+    },
+    {
+      "to": "email",
+      "kind": "reading_order",
+      "source_ids": [
+        "consent",
+        "email"
+      ],
+      "explanation": "동작의 저장 구조와 검증을 이어 읽습니다.",
+      "from": "consent"
+    },
+    {
+      "to": "result",
+      "kind": "reading_order",
+      "source_ids": [
+        "email",
+        "result"
+      ],
+      "explanation": "동작의 저장 구조와 검증을 이어 읽습니다.",
+      "from": "email"
+    },
+    {
+      "to": "feedback",
+      "kind": "reading_order",
+      "source_ids": [
+        "result",
+        "feedback"
+      ],
+      "explanation": "동작의 저장 구조와 검증을 이어 읽습니다.",
+      "from": "result"
+    },
+    {
+      "to": "record-delete",
+      "kind": "reading_order",
+      "source_ids": [
+        "feedback",
+        "record-delete"
+      ],
+      "explanation": "동작의 저장 구조와 검증을 이어 읽습니다.",
+      "from": "feedback"
+    },
+    {
+      "to": "record-sync",
+      "kind": "reading_order",
+      "source_ids": [
+        "record-delete",
+        "record-sync"
+      ],
+      "explanation": "동작의 저장 구조와 검증을 이어 읽습니다.",
+      "from": "record-delete"
+    },
+    {
+      "to": "queue",
+      "kind": "reading_order",
+      "source_ids": [
+        "record-sync",
+        "queue"
+      ],
+      "explanation": "동작의 저장 구조와 검증을 이어 읽습니다.",
+      "from": "record-sync"
+    },
+    {
+      "to": "decision",
+      "kind": "reading_order",
+      "source_ids": [
+        "queue",
+        "decision"
+      ],
+      "explanation": "동작의 저장 구조와 검증을 이어 읽습니다.",
+      "from": "queue"
+    },
+    {
+      "to": "evidence",
+      "kind": "reading_order",
+      "source_ids": [
+        "decision",
+        "evidence"
+      ],
+      "explanation": "동작의 저장 구조와 검증을 이어 읽습니다.",
+      "from": "decision"
+    }
+  ],
+  "limitations": [
+    "2026-11-13 현재 새 네 단계는 83800ffefd 고정 소스다. 합성 앱 화면→격리 HTTP→DB와 단위 391개·타입·웹 빌드를 확인했다. 운영·실제 신규 가입·새 APK·실기기는 별도이며 이전 JAR 단독 복귀는 새 NULL score 집계와 비호환이다.",
+    "이 소스는 커밋 스냅샷이며 작업 중 후속 변경이 있을 수 있습니다.",
+    "실기기·최신 APK 설치·개인영상 운영 판독은 별도 검증입니다.",
+    "Luna 관측은 실제 5060 사용자의 만족도를 증명하지 않습니다.",
+    "낮 구현은 신규 단계로 설명하며 기존 단계는 과거 고정 코드이다. 반복 요청은 모의 큐와 V35 격리 HTTP 시험, 전체 앱 210개 시험 및 타입 검사가 통과했다. 실제 버튼·기기·운영은 미검증이며 Pretendard도 후속이다."
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-574",
+    "walkthrough_id": "S15P31E109-574",
+    "snapshot_digest": "1375f345163033b7952bcee25e83b6a2afa93b97f856642c9d38a1c460907515"
+  }
+}

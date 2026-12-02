@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>로보터블 관리자</title>
+<meta name="description" content="로보터블 팀 전용 관리자 대시보드: Runpod 비용·작업 선점·영역별 변경·실험 기록">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preload" href="assets/fonts/LINESeedKR-Rg.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/GoogleSansFlex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="server.css">
+<link rel="stylesheet" href="widgets.css">
+<link rel="stylesheet" href="jobs.css">
+<link rel="stylesheet" href="progress_kit.css">
+<link rel="stylesheet" href="overview.css">
+<link rel="stylesheet" href="flow_diagram.css">
+<link rel="stylesheet" href="method_cards.css">
+<link rel="stylesheet" href="labeling.css">
+<link rel="stylesheet" href="claims_view.css">
+<link rel="stylesheet" href="feedback.css">
+<link rel="stylesheet" href="errors.css">
+<link rel="stylesheet" href="tree.css">
+<link rel="stylesheet" href="recruitment.css">
+<link rel="stylesheet" href="rewards.css">
+<link rel="stylesheet" href="stats_view.css">
+<script src="theme.js"></script>
+<script src="data.js" defer></script>
+<script src="widgets.js" defer></script>
+<script src="server_view.js" defer></script>
+<script src="jobs_view.js" defer></script>
+<script src="overview_view.js" defer></script>
+<script src="flow_diagram.js" defer></script>
+<script src="improvement_loop.js" defer></script>
+<script src="method_cards.js" defer></script>
+<script src="story_methods.js" defer></script>
+<script src="story.js" defer></script>
+<script src="labeling_view.js" defer></script>
+<script src="claims_view.js" defer></script>
+<script src="feedback_view.js" defer></script>
+<script src="errors_view.js" defer></script>
+<script src="tree_data.js" defer></script>
+<script src="tree_view.js" defer></script>
+<script src="recruitment.js" defer></script>
+<script src="rewards.js" defer></script>
+<script src="stats_view.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="app">
+  <!-- Material 홈페이지처럼 왼쪽 내비게이션 레일. 항목에 올리면 옆에 그 화면의 세부 메뉴가 펼쳐진다 -->
+  <nav class="rail" id="rail" aria-label="화면 메뉴"><div class="rail-items" id="steps"></div></nav>
+  <div class="flyout" id="flyout" aria-hidden="true">
+    <p class="flyout-title" id="flyout-title"></p>
+    <nav class="flyout-list" id="flyout-list" aria-label="세부 메뉴"></nav>
+  </div>
+  <main id="main" tabindex="-1"></main>
+  <!-- 밝기와 데이터 기준은 오른쪽 아래 구석에 작게 -->
+  <aside class="corner" aria-label="화면 설정">
+    <p class="stamp" id="stamp"></p>
+    <div class="segmented" role="radiogroup" aria-label="화면 밝기" id="theme-switch">
+      <button role="radio" data-theme-choice="auto">자동</button>
+      <button role="radio" data-theme-choice="light">밝게</button>
+      <button role="radio" data-theme-choice="dark">어둡게</button>
+    </div>
+  </aside>
+</div>
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+<div class="snackbar" id="snackbar" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

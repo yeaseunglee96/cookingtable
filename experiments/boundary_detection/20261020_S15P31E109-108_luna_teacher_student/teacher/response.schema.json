@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "s15p31e109-108-luna-teacher-response-v1",
+  "title": "S15P31E109-108 Luna Teacher response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "job_id", "requested_model", "actual_model", "actual_model_source", "segments", "boundaries", "quality_notes", "created_utc"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "job_id": {"type": "string", "minLength": 1},
+    "requested_model": {"const": "gpt-6-luna"},
+    "actual_model": {"type": ["string", "null"], "minLength": 1},
+    "actual_model_source": {"type": "string", "enum": ["provider_response", "runtime_metadata", "unknown"]},
+    "segments": {
+      "type": "array", "minItems": 1,
+      "items": {"type": "object", "additionalProperties": false,
+        "required": ["start_s", "end_s", "description", "reviewed"],
+        "properties": {
+          "start_s": {"type": "number", "minimum": 0},
+          "end_s": {"type": "number", "exclusiveMinimum": 0},
+          "description": {"type": "string", "minLength": 1},
+          "reviewed": {"const": false}
+        }
+      }
+    },
+    "boundaries": {
+      "type": "array",
+      "items": {"type": "object", "additionalProperties": false,
+        "required": ["time_s", "kind", "confidence", "uncertain"],
+        "properties": {
+          "time_s": {"type": "number", "minimum": 0},
+          "kind": {"type": "string", "enum": ["cooking_event", "shot_change", "both", "uncertain"]},
+          "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+          "uncertain": {"type": "boolean"}
+        }
+      }
+    },
+    "quality_notes": {"type": "array", "items": {"type": "string"}},
+    "created_utc": {"type": "string", "format": "date-time"}
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-358",
+  "title": "공유 화면 뒤로 바 통일",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-358",
+  "snapshot": {
+    "head": "32ddbfe6d593ddd17095d686d346bd21a74667ff",
+    "dirty": false,
+    "digest": "07b1a206c752012350342eaf03fdb7dfc7c7ac067524dabb8ccddbba8d6effc4",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "back": {
+      "path": "apps/cooking_app/src/app/share/[kind].tsx",
+      "sha256": "df246e626696a8b2f78171e3a8166f3f37525978d3c125045175ea64b894fcec",
+      "start_line": 108,
+      "end_line": 108
+    }
+  },
+  "steps": [
+    {
+      "id": "back",
+      "title": "← 공유 글 만들기",
+      "source_ids": [
+        "back"
+      ],
+      "explanation": "다른 화면과 같은 BackBar를 씁니다. 이전 화면이 없으면 그 레시피 카드로 갑니다.",
+      "input": "누름",
+      "output": "이동",
+      "reason": "진미리 뒤로가기 문구 통일",
+      "question": "다른 화면은?",
+      "answer": "랭킹·카드·촬영 준비도 같은 BackBar."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open"
+  },
+  "limitations": []
+}

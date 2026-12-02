@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-422",
+  "title": "SSH 접속 계정을 ubuntu 하나로",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-422",
+  "snapshot": {
+    "head": "e0eb095f165bdf1235baa2bb5aa9a9a6fe426608",
+    "dirty": false,
+    "digest": "d9dd38156cb36f66cd78b47e13fb7ae8a2390949a24443d77138ab37a8cd15ee",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "allowusers": {
+      "path": "infra/network/server/ssh/sshd_config.d/60-k15e109-hardening.conf",
+      "sha256": "835a9634c2285949f2dc578b71a72f714ff4844b312fcd1211ad758b0f647c4a",
+      "start_line": 14,
+      "end_line": 17,
+      "commit": "e0eb095f165bdf1235baa2bb5aa9a9a6fe426608"
+    }
+  },
+  "steps": [
+    {
+      "id": "allowusers",
+      "title": "AllowUsers ubuntu",
+      "source_ids": [
+        "allowusers"
+      ],
+      "explanation": "sshd는 AllowUsers에 적힌 계정만 받습니다. 셸이 있는 계정은 root·ubuntu·postgres·deploy 넷이었고 실제로 SSH를 쓰는 것은 ubuntu뿐입니다. 키가 맞아도 다른 이름이면 \"invalid user\"로 끊깁니다. 서버에 바꿀 때는 3분 뒤 이전 설정으로 돌아가는 타이머를 먼저 걸고, 새 접속이 된 뒤에 타이머를 껐습니다.",
+      "input": "SSH 접속",
+      "output": "ubuntu만 허용",
+      "reason": "보안 점검 B에서 접속 계정 제한이 없었습니다.",
+      "question": "새 팀원 계정을 만들면요?",
+      "answer": "계정을 만들기 전에 이 줄에 이름을 더하고 sshd -t, reload, 새 접속 시험 순서로 반영합니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-422",
+    "walkthrough_id": "S15P31E109-422",
+    "snapshot_digest": "d9dd38156cb36f66cd78b47e13fb7ae8a2390949a24443d77138ab37a8cd15ee"
+  },
+  "limitations": []
+}

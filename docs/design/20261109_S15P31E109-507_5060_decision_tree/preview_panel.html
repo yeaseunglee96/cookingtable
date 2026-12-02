@@ -1,0 +1,79 @@
+<aside id="pv">
+<div class="pvh"><b>고른 대로 보기</b><span id="pvnote">아직 안 고른 결정은 권장안으로 보여 줍니다</span></div>
+<div class="pvc">
+ <select id="pvdev" aria-label="기기">
+  <option value="360x780">갤럭시 S26 (360)</option><option value="402x874" selected>아이폰 17 (402)</option><option value="440x956">아이폰 17 Pro Max (440)</option><option value="475x751">폴드8 커버 (약 475)</option><option value="320x690">좁은 폭 320</option>
+ </select>
+ <label class="big"><input type="checkbox" id="pvbig"> 휴대폰 글자 크게(1.3배)</label>
+</div>
+<div class="pvtabs" id="pvtabs"><button data-s="home" class="on">홈</button><button data-s="explore">둘러보기</button><button data-s="me">기록장</button><button data-s="points">포인트</button><button data-s="fold">폴드 펼침(세로)</button><button data-s="foldl">폴드 펼침(가로)</button></div>
+<div class="pvframe" id="pvframe"></div>
+<p class="pvcap" id="pvcap"></p>
+</aside>
+<style>
+main{max-width:1560px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:22px;align-items:start}
+#pv{position:sticky;top:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;max-height:calc(100vh - 24px);overflow:auto}
+.pvh{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}.pvh b{font-size:18px}.pvh span{font-size:13px;color:var(--ink2)}
+.pvc{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+#pvdev{height:40px;border-radius:10px;border:1px solid var(--line);font:inherit;font-size:14px;padding:0 8px}
+.big{font-size:14px;display:flex;gap:6px;align-items:center}
+.pvtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.pvtabs button{height:38px;border-radius:19px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14px;font-weight:700;padding:0 12px;cursor:pointer}
+.pvtabs button.on{background:#2b1d14;color:#fff;border-color:#2b1d14}
+.pvframe{display:flex;justify-content:center;background:#efe7df;border-radius:14px;padding:12px;overflow:hidden}
+.phone{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 0 0 6px #2b1d14;background:#fbf7f3}
+.phone iframe,.phone img{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+.pvcap{font-size:13px;color:var(--ink2);margin:8px 2px 0}
+.flash{animation:fl .7s}@keyframes fl{from{box-shadow:0 0 0 6px #c9440d}to{box-shadow:0 0 0 6px #2b1d14}}
+@media(max-width:1100px){.wrap{grid-template-columns:1fr}#pv{position:static;max-height:none}}
+</style>
+<script>
+(function(){
+const KEY='cookingtable-tree-picks-v1';
+const REC={D1:'B',D2:'A',D3:'B',D4:'B',D5:'B',D6:'B',D7:'B',D8:'B',D9:'B',D10:'B',D11:'B'};
+const SCREEN_OF={D1:'home',D2:'home',D3:'home',D4:'home',D5:'fold',D6:'foldl',D7:'explore',D8:'me',D9:'points',D10:'points',D11:'home'};
+const RANK={home:'홈 한 줄',me:'기록장',none:'없음'};
+let screen='home';
+const picks=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}};
+const big=()=>document.getElementById('pvbig').checked;
+function params(p){const g=k=>p[k]||REC[k];const o={};
+ o.tabs=g('D3')==='A'?'4':'3';
+ o.rank=g('D1')==='C'?'home':({A:'me',B:'home',C:'none'})[g('D2')];
+ o.ink=g('D11')==='A'?'a':'b';
+ o.pt=({A:'cash',B:'split',C:'same'})[g('D10')];
+ if(g('D4')==='C')o.bigbtn='1';
+ if(big())o.scale='1.3';
+ return o;}
+function render(flash){
+ const p=picks(), o=params(p), g=k=>p[k]||REC[k];
+ let [w,h]=document.getElementById('pvdev').value.split('x').map(Number);
+ let src=null, img=null, cap='';
+ const qs=x=>'?'+new URLSearchParams(Object.assign({},o,x)).toString();
+ if(screen==='home'){
+   if(g('D1')==='A'){ img=big()?'devices/iphone_17_home_x13.jpg':'shots/after_home_r.jpg'; w=big()?402:390; h=big()?874:844;
+     cap='D1-A: 지금 앱(11/6) 실제 화면이라 D2·D3·D10·D11은 적용되지 않습니다.'+(big()?' 글자 크게에서는 아래 탭 글자가 잘립니다(둘러...).':''); }
+   else { src='mock/home_5060_r.html'+qs({}); cap='홈 · D1-'+g('D1')+' · 랭킹 '+RANK[o.rank]+' · 탭 '+o.tabs+'개+찍기 · 글자색 '+(o.ink==='a'?'지금(#6b564a)':'진하게(#5e4a3f)')+(o.bigbtn?' · 큰 글씨 버튼':''); } }
+ if(screen==='explore'){ src='mock/explore_5060.html'+qs({v:g('D7')==='A'?'grid':'list'}); cap='둘러보기 · D7-'+g('D7')+(g('D7')==='A'?' 2열':' 1열 큰 줄'); }
+ if(screen==='me'){ src='mock/me_5060.html'+qs({v:g('D8')==='A'?'cal':'list'}); cap='기록장 · D8-'+g('D8')+(g('D8')==='A'?' 달력 먼저':' 목록 먼저')+' · 랭킹 '+RANK[o.rank]; }
+ if(screen==='points'){ src='mock/points_5060.html'+qs({v:g('D9')==='A'?'one':'steps'}); cap='포인트 · D9-'+g('D9')+(g('D9')==='A'?' 합계 하나':' 단계별')+' · D10-'+g('D10')+' · 금액은 예시'; }
+ if(screen==='fold'||screen==='foldl'){ const land=screen==='foldl'; w=land?933:704; h=land?704:933;
+   src='mock/home_5060_r.html'+qs({wide:g('D5')==='A'?'one':'two',nav:(land&&g('D6')==='B')?'rail':'bottom'});
+   cap='폴드8 안쪽 '+(land?'가로 933×704':'세로 704×933')+'(계산값) · D5-'+g('D5')+(g('D5')==='A'?' 가운데 한 칸':' 두 칸')+(land?' · D6-'+g('D6')+(g('D6')==='B'?' 왼쪽 세로 탭':' 아래 탭'):''); }
+ const box=document.getElementById('pvframe'); const maxW=(box.clientWidth||404)-24, maxH=Math.max(360,Math.min(innerHeight-250,760));
+ const s=Math.min(maxW/w,maxH/h,1); box.innerHTML='';
+ const ph=document.createElement('div'); ph.className='phone'+(flash?' flash':''); ph.style.width=Math.round(w*s)+'px'; ph.style.height=Math.round(h*s)+'px';
+ const el=document.createElement(img?'img':'iframe'); el.style.width=w+'px'; el.style.height=img?'auto':h+'px'; el.style.transform='scale('+s+')';
+ if(img){el.src=img; el.alt='지금 앱 화면';} else { el.src=src; el.title='미리보기'; el.setAttribute('scrolling','no'); }
+ ph.appendChild(el); box.appendChild(ph);
+ document.getElementById('pvcap').textContent=cap;
+ const n=Object.keys(p).length; document.getElementById('pvnote').textContent=n?('고른 결정 '+n+'개 반영 · 나머지는 권장안(보라 테두리)'):'아직 안 고른 결정은 권장안으로 보여 줍니다';
+ document.querySelectorAll('#pvtabs button').forEach(b=>b.classList.toggle('on',b.dataset.s===screen));
+}
+document.querySelectorAll('#pvtabs button').forEach(b=>b.onclick=()=>{screen=b.dataset.s;render();});
+document.getElementById('pvdev').onchange=()=>render(); document.getElementById('pvbig').onchange=()=>render();
+document.querySelectorAll('.node[id^=D] .opt').forEach(o=>o.addEventListener('click',()=>{screen=SCREEN_OF[o.closest('.node').id]||screen; setTimeout(()=>render(true),0);}));
+document.getElementById('reset').addEventListener('click',()=>setTimeout(()=>render(),0));
+addEventListener('resize',()=>render()); render();
+})();
+</script>

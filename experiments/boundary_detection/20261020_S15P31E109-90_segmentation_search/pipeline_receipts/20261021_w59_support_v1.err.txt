@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "C:\Users\rlead\Desktop\git\robotable_hj_workspace\S15P31E109\experiments\boundary_detection\20261020_S15P31E109-90_segmentation_search\audit_gated_appearance_support.py", line 72, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\rlead\Desktop\git\robotable_hj_workspace\S15P31E109\experiments\boundary_detection\20261020_S15P31E109-90_segmentation_search\audit_gated_appearance_support.py", line 26, in main
+    protocol=json.loads((root/'protocol.json').read_text(encoding='utf-8'));archive=QueryScoreArchive(protocol['config']['score_archive_run'])
+                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rlead\Desktop\git\robotable_hj_workspace\S15P31E109\experiments\boundary_detection\20261020_S15P31E109-90_segmentation_search\query_score_archive.py", line 11, in __init__
+    self.protocol=json.loads((self.folder/'protocol.json').read_text())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rlead\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1028, in read_text
+    return f.read()
+           ^^^^^^^^
+UnicodeDecodeError: 'cp949' codec can't decode byte 0xed in position 3136: illegal multibyte sequence

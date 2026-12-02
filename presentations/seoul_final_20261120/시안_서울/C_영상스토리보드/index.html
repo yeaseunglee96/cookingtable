@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영상 스토리보드 시안</title>
+<style>
+@font-face{font-family:"Pretendard";src:url("PretendardVariable.woff2") format("woff2");font-weight:100 900}
+:root{
+  --bg:#0f1420; --panel:#171e2d; --line:#2a3447; --ink:#eef2f8; --sub:#9aa6ba; --dim:#6b778c;
+  --acc:#ff9a3c;
+  --m-real:#d9a441; --m-3d:#5b8def; --m-shoot:#e0675a; --m-rec:#4fb88a; --m-2d:#a98bdb;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard",system-ui,sans-serif;line-height:1.55;word-break:keep-all}
+.wrap{max-width:1280px;margin:0 auto;padding:48px 24px 96px}
+h1{font-size:36px;margin:0 0 8px;letter-spacing:-.02em}
+h2{font-size:24px;margin:64px 0 6px;letter-spacing:-.01em}
+.lead{color:var(--sub);font-size:17px;max-width:880px;margin:0}
+.lead b{color:var(--ink)}
+.note{color:var(--sub);font-size:14px;margin:4px 0 18px}
+
+/* 범례 */
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:28px 0 14px;font-size:14px;color:var(--sub)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+
+/* 시간 띠 */
+.tl{margin:10px 0 22px}
+.tl .hd{display:flex;justify-content:space-between;font-size:14px;color:var(--sub);margin-bottom:6px}
+.tl .hd b{color:var(--ink);font-size:16px}
+.bar{display:flex;height:54px;border-radius:8px;overflow:hidden;gap:2px;background:var(--line)}
+.bar a{display:flex;flex-direction:column;justify-content:center;padding:0 8px;color:#0d1118;text-decoration:none;font-size:12px;font-weight:600;line-height:1.2;min-width:0;overflow:hidden;white-space:nowrap}
+.bar a b{font-size:15px}
+.bar a:hover{filter:brightness(1.12)}
+.scale{position:relative;height:18px;font-size:11px;color:var(--dim)}
+.scale span{position:absolute;transform:translateX(-50%)}
+
+/* 컷 카드 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:22px;margin-top:18px}
+.cut{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;scroll-margin-top:20px}
+.cut.wide{grid-column:1/-1}
+.pic{position:relative;aspect-ratio:16/9;background:#05070c;overflow:hidden}
+.pic>img{width:100%;height:100%;object-fit:cover;display:block}
+.pic svg{width:100%;height:100%;display:block}
+.cap{position:absolute;left:0;right:0;bottom:7%;text-align:center;font-weight:700;font-size:clamp(13px,1.6vw,19px);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.85)}
+.tag{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:3px 8px;border-radius:5px}
+.fix{position:absolute;right:10px;top:10px;background:var(--acc);color:#1a1004;font-size:12px;font-weight:700;padding:3px 8px;border-radius:5px}
+.body{padding:16px 18px 18px}
+.top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{font-size:26px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums}
+.ttl{font-size:18px;font-weight:700}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px}
+.chip{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;color:#0d1118}
+.time{font-size:13px;color:var(--sub);margin-left:auto;font-variant-numeric:tabular-nums}
+dl{display:grid;grid-template-columns:76px 1fr;gap:5px 10px;margin:0;font-size:14px}
+dt{color:var(--dim)}
+dd{margin:0;color:var(--ink)}
+.short{display:inline-block;font-size:11px;font-weight:700;border:1px solid var(--acc);color:var(--acc);border-radius:4px;padding:0 5px;margin-left:4px}
+
+/* 화면 나눔 두 안 */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:18px}
+.pair h4{margin:0 0 8px;font-size:16px}
+.pair p{margin:8px 0 0;font-size:14px;color:var(--sub)}
+.split{display:grid;grid-template-columns:1fr 1fr;height:100%;gap:3px;background:var(--acc)}
+.side{position:relative;background:#0b1019;overflow:hidden}
+.side .lab{position:absolute;left:0;right:0;top:6%;text-align:center;font-weight:800;font-size:clamp(11px,1.15vw,15px);color:#fff;z-index:2}
+.side .lab small{display:block;font-weight:500;color:#c9d3e3;font-size:.8em}
+.co img.rb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.co table{position:absolute;left:8%;right:8%;bottom:9%;border-collapse:collapse;font-size:clamp(8px,.85vw,11px);background:rgba(10,14,22,.88);font-variant-numeric:tabular-nums;z-index:2}
+.co td,.co th{border:1px solid #3a475e;padding:2px 5px;text-align:left;color:#e7edf6}
+.co th{color:var(--acc);font-weight:700}
+.pe{display:flex;align-items:center;justify-content:center;gap:6%}
+.pe img{height:72%;border-radius:8px;border:3px solid #222;margin-top:10%}
+.pe .pt{position:absolute;right:7%;bottom:10%;background:var(--acc);color:#1a1004;font-weight:800;border-radius:99px;padding:3px 10px;font-size:clamp(10px,1vw,14px)}
+
+/* 촬영 */
+.shoot{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}
+.shoot .cut ol{margin:8px 0 0;padding-left:20px;font-size:14px}
+.shoot .cut li{margin:3px 0}
+
+.decide{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:18px 22px;margin-top:18px}
+.decide ol{margin:0;padding-left:20px}
+.decide li{margin:6px 0}
+.src{margin-top:56px;font-size:13px;color:var(--dim)}
+.src code{color:var(--sub)}
+@media (max-width:760px){
+  .pair,.shoot{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  h1{font-size:28px}
+  .bar a{padding:0 3px;font-size:10px}
+  .bar a span{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>요리 한 번이, 두 곳의 데이터로</h1>
+<p class="lead">서울 본선 발표 영상 스토리보드 시안입니다(2026-11-20). <b>가스 불을 켜는 로보터블 주방</b>에서 시작해, 휴대폰으로 찍은 요리 영상이 서버와 AI를 지나 <b>단계 라벨</b>이 되고, 그 라벨이 <b>사람에게는 레시피와 포인트로, 로보터블에는 로봇 학습 데이터로</b> 돌아가는 흐름입니다. 그림은 이미 있는 자료에서 뽑은 장면과 구도 스케치이며, 새로 렌더링한 것은 없습니다.</p>
+
+<div class="legend">
+  <span><i style="background:var(--m-real)"></i>있는 요리 영상(로보터블 파스타)</span>
+  <span><i style="background:var(--m-3d)"></i>블렌더 3D</span>
+  <span><i style="background:var(--m-shoot)"></i>새로 촬영</span>
+  <span><i style="background:var(--m-rec)"></i>앱 화면 녹화</span>
+  <span><i style="background:var(--m-2d)"></i>평면 그림</span>
+</div>
+
+<div class="tl">
+  <div class="hd"><b>긴 판 · 약 56초 · 10컷</b><span>전시 부스, 제출용 소개 영상</span></div>
+  <div class="bar">
+    <a href="#c1" style="flex:4;background:var(--m-real)"><b>1</b><span>점화</span></a>
+    <a href="#c2" style="flex:5;background:var(--m-real)"><b>2</b><span>요리</span></a>
+    <a href="#c3" style="flex:6;background:linear-gradient(90deg,var(--m-real),var(--m-3d))"><b>3</b><span>줌아웃</span></a>
+    <a href="#c4" style="flex:4;background:var(--m-shoot)"><b>4</b><span>사람</span></a>
+    <a href="#c5" style="flex:2;background:var(--m-rec)"><b>5</b><span>터치</span></a>
+    <a href="#c6" style="flex:6;background:var(--m-3d)"><b>6</b><span>서버로</span></a>
+    <a href="#c7" style="flex:7;background:var(--m-3d)"><b>7</b><span>AI 판독</span></a>
+    <a href="#c8" style="flex:7;background:var(--m-3d)"><b>8</b><span>라벨</span></a>
+    <a href="#c9" style="flex:9;background:linear-gradient(90deg,var(--m-3d),var(--m-rec),var(--m-real))"><b>9</b><span>화면 나눔</span></a>
+    <a href="#c10" style="flex:6;background:var(--m-2d)"><b>10</b><span>마무리</span></a>
+  </div>
+  <div class="scale"><span style="left:0%;transform:none">0초</span><span style="left:16%">9</span><span style="left:34%">19</span><span style="left:48.2%">27</span><span style="left:73.2%">41</span><span style="left:89.3%">50</span><span style="right:0;transform:none">56초</span></div>
+</div>
+
+<div class="tl">
+  <div class="hd"><b>짧은 판 · 약 28초 · 7컷</b><span>발표 오프닝(추천). 긴 판의 장면을 잘라 씀, 새로 그리는 것 없음</span></div>
+  <div class="bar">
+    <a href="#c1" style="flex:3;background:var(--m-real)"><b>1</b><span>점화</span></a>
+    <a href="#c3" style="flex:4;background:linear-gradient(90deg,var(--m-real),var(--m-3d))"><b>3</b><span>줌아웃</span></a>
+    <a href="#c5" style="flex:2;background:var(--m-rec)"><b>5</b></a>
+    <a href="#c6" style="flex:6;background:var(--m-3d)"><b>6+7</b><span>서버·AI 빠르게</span></a>
+    <a href="#c8" style="flex:5;background:var(--m-3d)"><b>8</b><span>라벨</span></a>
+    <a href="#c9" style="flex:6;background:linear-gradient(90deg,var(--m-3d),var(--m-rec),var(--m-real))"><b>9</b><span>화면 나눔</span></a>
+    <a href="#c10" style="flex:2;background:var(--m-2d)"><b>10</b></a>
+  </div>
+  <div class="scale"><span style="left:0%;transform:none">0초</span><span style="left:32%">9</span><span style="left:53.6%">15</span><span style="left:71.4%">20</span><span style="right:0;transform:none">28초</span></div>
+</div>
+<p class="note">짧은 판에서는 컷 2(요리 진행)와 컷 4(사람이 휴대폰을 드는 장면)를 뺍니다. 번호는 긴 판 기준입니다. 막대를 누르면 해당 컷으로 갑니다.</p>
+
+<h2>컷별 장면</h2>
+<p class="note">화면 아래 흰 글자가 실제 영상에 올라갈 글자입니다. 소리 없이 틀어도 이 글자만으로 뜻이 통하게 했습니다.</p>
+
+<div class="grid">
+
+<!-- 1 -->
+<article class="cut" id="c1">
+  <div class="pic"><img src="img/c1b.jpg" alt="위에서 본 가스레인지, 팬 밑에 불꽃이 켜짐"><span class="tag">로보터블 파스타 영상 0~4초</span></div>
+  <div class="body">
+    <div class="top"><span class="num">01</span><span class="ttl">가스 불 켜기</span><span class="time">0~4초 · 4초 <span class="short">짧은 판 3초</span></span></div>
+    <div class="chips"><span class="chip" style="background:var(--m-real)">있는 요리 영상</span></div>
+    <dl><dt>화면</dt><dd>손이 손잡이를 돌리고 팬 밑에 파란 불꽃이 켜짐</dd>
+    <dt>카메라</dt><dd>원본 고정 시점. 불꽃 쪽으로 아주 천천히 확대</dd>
+    <dt>글자</dt><dd>없음</dd>
+    <dt>소리</dt><dd>"딸깍" 점화음, 불꽃 소리</dd></dl>
+  </div>
+</article>
+
+<!-- 2 -->
+<article class="cut" id="c2">
+  <div class="pic">
+    <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;height:100%;gap:2px">
+      <img src="img/c2_5.jpg" alt="" style="width:100%;height:100%;object-fit:cover">
+      <img src="img/c2_7.jpg" alt="" style="width:100%;height:100%;object-fit:cover">
+      <img src="img/c2_12.jpg" alt="" style="width:100%;height:100%;object-fit:cover">
+      <img src="img/c2_15.jpg" alt="" style="width:100%;height:100%;object-fit:cover">
+    </div>
+    <span class="tag">빨리 감기 네 장면</span><span class="cap">로보터블 주방, 파스타 4분 30초</span>
+  </div>
+  <div class="body">
+    <div class="top"><span class="num">02</span><span class="ttl">요리가 빠르게 진행</span><span class="time">4~9초 · 5초</span></div>
+    <div class="chips"><span class="chip" style="background:var(--m-real)">있는 요리 영상</span></div>
+    <dl><dt>화면</dt><dd>같은 시점에서 양파 → 베이컨 → 소스 → 면 섞기</dd>
+    <dt>카메라</dt><dd>고정</dd>
+    <dt>소리</dt><dd>지글거림, 주걱 소리</dd>
+    <dt>다음</dt><dd>화면이 끊김 없이 작아지며 컷 3으로</dd></dl>
+  </div>
+</article>
+
+<!-- 3 -->
+<article class="cut" id="c3">
+  <div class="pic">
+    <svg viewBox="0 0 1600 900" aria-label="가스레인지 위 거치대에 가로로 매달린 휴대폰, 화면에 요리 영상">
+      <defs>
+        <radialGradient id="g3" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#3a2f25"/><stop offset="1" stop-color="#0d0f14"/></radialGradient>
+        <filter id="bl"><feGaussianBlur stdDeviation="9"/></filter>
+        <clipPath id="scr"><rect x="440" y="200" width="720" height="405" rx="12"/></clipPath>
+      </defs>
+      <rect width="1600" height="900" fill="url(#g3)"/>
+      <g filter="url(#bl)" opacity=".85">
+        <rect x="220" y="640" width="1160" height="200" rx="12" fill="#8d939c"/>
+        <ellipse cx="600" cy="700" rx="150" ry="38" fill="#2a2c31"/>
+        <ellipse cx="1000" cy="700" rx="150" ry="38" fill="#2a2c31"/>
+        <ellipse cx="600" cy="712" rx="90" ry="14" fill="#3f7bff" opacity=".8"/>
+        <circle cx="1300" cy="690" r="22" fill="#222"/><circle cx="1300" cy="760" r="22" fill="#222"/>
+        <rect x="0" y="560" width="1600" height="90" fill="#cfc6b8" opacity=".35"/>
+      </g>
+      <!-- 거치대 -->
+      <path d="M1420 900 L1420 130 Q1420 90 1380 90 L1200 90 L1200 180" fill="none" stroke="#3a3f48" stroke-width="26" stroke-linecap="round"/>
+      <rect x="1160" y="170" width="70" height="50" rx="8" fill="#3a3f48"/>
+      <!-- 가로 휴대폰 -->
+      <rect x="414" y="176" width="772" height="453" rx="44" fill="#0b0c0f" stroke="#555a63" stroke-width="5"/>
+      <image href="img/screen.jpg" x="440" y="200" width="720" height="405" preserveAspectRatio="xMidYMid slice" clip-path="url(#scr)"/>
+      <rect x="440" y="200" width="720" height="405" fill="none" stroke="#ff9a3c" stroke-width="5" stroke-dasharray="18 12"/>
+      <text x="800" y="160" fill="#ff9a3c" font-size="40" font-weight="700" text-anchor="middle">시작: 이 화면이 꽉 찬 상태</text>
+      <path d="M440 200 L40 30 M1160 200 L1560 30 M440 605 L40 870 M1160 605 L1560 870" stroke="#ff9a3c" stroke-width="3" opacity=".7"/>
+      <text x="60" y="80" fill="#ff9a3c" font-size="38" font-weight="700">끝: 뒤로 빠져 거치대·주방이 보임</text>
+    </svg>
+    <span class="cap">휴대폰 한 대로 찍은 요리 영상</span>
+  </div>
+  <div class="body">
+    <div class="top"><span class="num">03</span><span class="ttl">줌아웃: 휴대폰 화면이었다</span><span class="time">9~15초 · 6초 <span class="short">짧은 판 4초</span></span></div>
+    <div class="chips"><span class="chip" style="background:var(--m-3d)">블렌더 3D</span><span class="chip" style="background:var(--m-real)">화면 속은 요리 영상</span></div>
+    <dl><dt>화면</dt><dd>요리 화면이 작아지며 가스레인지 위 거치대에 가로로 매달린 휴대폰의 화면이었음이 드러남. 주방은 흐릿하게</dd>
+    <dt>카메라</dt><dd>휴대폰 화면에 꽉 붙어 있다가 뒤로 쭉 빠지며 살짝 옆으로 돎</dd>
+    <dt>만들기</dt><dd>3D 휴대폰 화면에 파스타 영상을 입힘. 첫 프레임이 컷 2의 마지막과 똑같아 이음새가 없음. 실패하면 평면 편집으로 휴대폰 테두리 그림 안에 영상을 줄여 넣음</dd>
+    <dt>다음</dt><dd>화면이 옆으로 밀려 나가며 컷 4로</dd></dl>
+  </div>
+</article>
+
+<!-- 4 -->
+<article class="cut" id="c4">
+  <div class="pic">
+    <svg viewBox="0 0 1600 900" aria-label="어깨 너머로 본, 손에 든 휴대폰">
+      <defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9e1d4"/><stop offset="1" stop-color="#b9ab95"/></linearGradient>
+      <clipPath id="ps"><rect x="742" y="168" width="296" height="470" rx="18"/></clipPath></defs>
+      <rect width="1600" height="900" fill="url(#g4)"/>
+      <rect x="0" y="560" width="1600" height="340" fill="#9b7b5a" opacity=".55"/>
+      <!-- 어깨 -->
+      <path d="M0 900 L0 380 Q120 300 300 330 Q420 360 470 520 L520 900 Z" fill="#33404f"/>
+      <!-- 팔·손 -->
+      <path d="M380 900 Q520 760 700 660 L760 700 Q640 800 560 900 Z" fill="#d7a98a"/>
+      <rect x="722" y="148" width="336" height="510" rx="34" fill="#111" transform="rotate(8 890 400)"/>
+      <g transform="rotate(8 890 400)"><image href="img/app_analyze.jpg" x="742" y="168" width="296" height="470" preserveAspectRatio="xMidYMin slice" clip-path="url(#ps)"/></g>
+      <path d="M690 640 Q700 560 760 560 Q800 600 790 680 Z" fill="#d7a98a"/>
+      <path d="M1000 700 Q1050 600 1000 520 Q960 540 960 640 Z" fill="#d7a98a"/>
+      <text x="1330" y="140" fill="#5a4630" font-size="44" font-weight="700" text-anchor="middle">얼굴은 화면 밖</text>
+    </svg>
+    <span class="tag">구도 스케치</span><span class="cap">쿠킹테이블 앱</span>
+  </div>
+  <div class="body">
+    <div class="top"><span class="num">04</span><span class="ttl">찍은 사람이 앱을 엶</span><span class="time">15~19초 · 4초 <span class="short">짧은 판 없음</span></span></div>
+    <div class="chips"><span class="chip" style="background:var(--m-shoot)">새로 촬영 · 장효준 님</span></div>
+    <dl><dt>화면</dt><dd>식탁 앞, 어깨 너머로 휴대폰을 든 손과 앱 화면</dd>
+    <dt>카메라</dt><dd>손 쪽으로 천천히 다가감</dd>
+    <dt>다음</dt><dd>엄지가 버튼에 닿는 순간 컷 5로</dd></dl>
+  </div>
+</article>
+
+<!-- 5 -->
+<article class="cut" id="c5">
+  <div class="pic" style="background:#11151d;display:flex;align-items:center;justify-content:center">
+    <div style="position:relative;height:92%;aspect-ratio:1248/1972;border-radius:14px;overflow:hidden;border:4px solid #000">
+      <img src="img/app_analyze.jpg" alt="앱의 요리 이름 입력과 단계 나누기 버튼 화면" style="width:100%;height:100%;object-fit:cover;display:block">
+      <span style="position:absolute;left:50%;bottom:7%;width:34%;aspect-ratio:1;transform:translate(-50%,35%);border:4px solid var(--acc);border-radius:50%;box-shadow:0 0 18px var(--acc)"></span>
+    </div>
+    <span class="tag">앱 화면 v2 (11/18 실제 화면)</span>
+  </div>
+  <div class="body">
+    <div class="top"><span class="num">05</span><span class="ttl">"단계 나누기" 터치</span><span class="time">19~21초 · 2초</span></div>
+    <div class="chips"><span class="chip" style="background:var(--m-rec)">앱 화면 녹화 · 장효준 님</span></div>
+    <dl><dt>화면</dt><dd>영상 고른 화면에서 버튼을 누르면 주황 고리가 퍼짐</dd>
+    <dt>소리</dt><dd>"톡"</dd>
+    <dt>다음</dt><dd>고리가 퍼지며 3D 휴대폰으로 바뀜</dd></dl>
+  </div>
+</article>
+
+<!-- 6 -->
+<article class="cut" id="c6">
+  <div class="pic"><img src="img/t_f120.jpg" alt="빛이 전선을 타고 서버로 들어감"><span class="tag">시험 영상 test01 장면</span><span class="fix">고칠 것: "서버" 글자 잘림</span><span class="cap">영상이 서버로</span></div>
+  <div class="body">
+    <div class="top"><span class="num">06</span><span class="ttl">빛이 전선을 타고 서버로</span><span class="time">21~27초 · 6초 <span class="short">짧은 판 2초</span></span></div>
+    <div class="chips"><span class="chip" style="background:var(--m-3d)">블렌더 3D · test01 고쳐 쓰기</span></div>
+    <dl><dt>화면</dt><dd>휴대폰에서 나온 빛 알갱이가 서버에 들어가자 불빛이 깜빡임</dd>
+    <dt>카메라</dt><dd>빛을 따라 옆으로 이동, 서버 앞에서 멈춤</dd>
+    <dt>고칠 것</dt><dd>상자 서버 → 무료 서버 랙 모델(Spellkaze, CC-BY). 글자를 서버 앞면 아래로</dd></dl>
+  </div>
+</article>
+
+<!-- 7 -->
+<article class="cut" id="c7">
+  <div class="pic">
+    <img src="img/t_f200.jpg" alt="빛나는 AI 구체">
+    <img src="img/step2.jpg" alt="" style="position:absolute;width:20%;left:4%;top:12%;border:2px solid #9cc2ff;transform:rotate(-6deg)">
+    <img src="img/step5.jpg" alt="" style="position:absolute;width:20%;right:5%;top:10%;border:2px solid #9cc2ff;transform:rotate(5deg)">
+    <img src="img/step6.jpg" alt="" style="position:absolute;width:18%;right:9%;top:52%;border:2px solid #ff9a3c;transform:rotate(-3deg)">
+    <span style="position:absolute;right:9%;top:46%;font-size:clamp(10px,1vw,14px);background:#ff9a3c;color:#1a1004;font-weight:700;padding:1px 6px;border-radius:4px">면을 섞음</span>
+    <span class="tag" style="top:auto;bottom:10px">test01 장면 + 추가할 사진 판</span><span class="cap" style="bottom:auto;top:4%">AI가 장면을 읽고 단계를 나눔</span>
+  </div>
+  <div class="body">
+    <div class="top"><span class="num">07</span><span class="ttl">AI가 장면을 읽음</span><span class="time">27~34초 · 7초 <span class="short">짧은 판 4초</span></span></div>
+    <div class="chips"><span class="chip" style="background:var(--m-3d)">블렌더 3D</span></div>
+    <dl><dt>화면</dt><dd>구체 둘레에 요리 장면 사진이 떠올라 하나씩 읽히고, 짧은 설명이 잠깐 떴다 사라짐</dd>
+    <dt>카메라</dt><dd>구체 둘레를 반 바퀴</dd>
+    <dt>쉬운 대안</dt><dd>사진 판 없이 구체만 빛나고 글자 한 줄</dd></dl>
+  </div>
+</article>
+
+<!-- 8 -->
+<article class="cut" id="c8">
+  <div class="pic"><img src="img/t_f296.jpg" alt="단계 사진 7장 아래 단계 이름 막대"><span class="tag">test01 마지막 장면</span><span class="fix">고칠 것: 검은 사각형</span></div>
+  <div class="body">
+    <div class="top"><span class="num">08</span><span class="ttl">라벨이 착착 붙음</span><span class="time">34~41초 · 7초 <span class="short">짧은 판 5초</span></span></div>
+    <div class="chips"><span class="chip" style="background:var(--m-3d)">블렌더 3D · test01 고쳐 쓰기</span></div>
+    <dl><dt>화면</dt><dd>단계 사진이 줄지어 놓이고 이름 막대가 왼쪽부터 7개 붙음. 맨 앞에 시간(0:00, 0:42 …)</dd>
+    <dt>글자</dt><dd>"자동 라벨링" + 막대마다 단계 이름</dd>
+    <dt>고칠 것</dt><dd>나오기 전 사진이 검게 보이는 문제. 단계 이름은 지금 앱이 실제로 나눈 결과로 바꾸기(추천)</dd>
+    <dt>다음</dt><dd>띠가 두 갈래로 복사되며 화면이 좌우로 갈라짐</dd></dl>
+  </div>
+</article>
+
+<!-- 9 -->
+<article class="cut wide" id="c9">
+  <div class="body" style="padding-bottom:0">
+    <div class="top"><span class="num">09</span><span class="ttl">화면 나눔: 같은 라벨이 두 곳으로</span><span class="time">41~50초 · 9초 <span class="short">짧은 판 6초</span></span></div>
+    <div class="chips"><span class="chip" style="background:var(--m-3d)">블렌더 3D</span><span class="chip" style="background:var(--m-rec)">앱 화면</span><span class="chip" style="background:var(--m-real)">로보터블 로봇 영상</span></div>
+    <p class="note" style="margin:0">좌우 방향을 골라 주세요. 덱의 기준 그림, 컷 10과 같은 방향으로 맞춥니다.</p>
+  </div>
+  <div class="pair">
+    <div>
+      <h4>안 A · 왼쪽 기업, 오른쪽 사람</h4>
+      <div class="pic" style="border-radius:8px">
+        <div class="split">
+          <div class="side co"><img class="rb" src="img/robot.jpg" alt="로보터블 로봇 팔"><div class="lab">로보터블<small>로봇 학습 데이터</small></div>
+            <table><tr><th>시작</th><th>끝</th><th>단계</th></tr><tr><td>0:00</td><td>0:42</td><td>기름 두르기</td></tr><tr><td>0:42</td><td>1:08</td><td>양파 볶기</td></tr><tr><td>…</td><td>…</td><td>…</td></tr></table></div>
+          <div class="side pe"><div class="lab">사람<small>레시피 + 리워드</small></div><img src="img/app_card.jpg" alt="레시피 카드"><img src="img/app_me.jpg" alt="내 정보 포인트"><span class="pt">+ 포인트</span></div>
+        </div>
+      </div>
+      <p>재기획 문서의 기준 그림과 같은 방향. 기업이 먼저 읽혀 "기업 중심" 발표와 맞습니다.</p>
+    </div>
+    <div>
+      <h4>안 B · 왼쪽 사람, 오른쪽 기업</h4>
+      <div class="pic" style="border-radius:8px">
+        <div class="split">
+          <div class="side pe"><div class="lab">사람<small>레시피 + 리워드</small></div><img src="img/app_card.jpg" alt="레시피 카드"><img src="img/app_me.jpg" alt="내 정보 포인트"><span class="pt">+ 포인트</span></div>
+          <div class="side co"><img class="rb" src="img/robot.jpg" alt="로보터블 로봇 팔"><div class="lab">로보터블<small>로봇 학습 데이터</small></div>
+            <table><tr><th>시작</th><th>끝</th><th>단계</th></tr><tr><td>0:00</td><td>0:42</td><td>기름 두르기</td></tr><tr><td>0:42</td><td>1:08</td><td>양파 볶기</td></tr><tr><td>…</td><td>…</td><td>…</td></tr></table></div>
+        </div>
+      </div>
+      <p>영상 흐름(휴대폰 → 서버 → 다시 휴대폰)과 같은 방향. 앞 컷에서 휴대폰이 왼쪽에 있어 눈이 덜 움직입니다.</p>
+    </div>
+  </div>
+  <div class="body" style="padding-top:0">
+    <dl><dt>사람 쪽</dt><dd>라벨 띠가 전선을 거꾸로 타고 휴대폰으로 돌아가 레시피 카드가 되고, 내 정보 탭의 포인트 숫자가 올라감</dd>
+    <dt>기업 쪽</dt><dd>같은 라벨이 표(시작 초, 끝 초, 단계 이름)로 바뀌어 로보터블의 실제 로봇 영상 위에 겹침</dd>
+    <dt>만들기</dt><dd>두 쪽을 따로 그린 뒤 편집에서 좌우로 붙임. 쉬운 대안은 3D 없이 앱 화면 녹화와 로봇 영상, 표 그림을 나란히</dd>
+    <dt>표 숫자</dt><dd>그림 속 시간은 자리 채움용 예시이며, 실제로는 컷 8과 같은 결과를 씀</dd></dl>
+  </div>
+</article>
+
+<!-- 10 -->
+<article class="cut" id="c10">
+  <div class="pic">
+    <svg viewBox="0 0 1600 900" aria-label="기업, 파이프라인, 사람을 잇는 한 줄 그림">
+      <rect width="1600" height="900" fill="#0f1420"/>
+      <line x1="330" y1="400" x2="1270" y2="400" stroke="#ff9a3c" stroke-width="6"/>
+      <circle cx="800" cy="400" r="12" fill="#ff9a3c"/><circle cx="640" cy="400" r="8" fill="#ff9a3c"/><circle cx="960" cy="400" r="8" fill="#ff9a3c"/>
+      <rect x="130" y="290" width="220" height="220" rx="24" fill="#1c2638" stroke="#5b8def" stroke-width="3"/>
+      <text x="240" y="390" fill="#eef2f8" font-size="36" font-weight="700" text-anchor="middle">로보터블</text>
+      <text x="240" y="440" fill="#9aa6ba" font-size="26" text-anchor="middle">로봇 · 데이터</text>
+      <rect x="640" y="330" width="320" height="140" rx="70" fill="#2a1d10" stroke="#ff9a3c" stroke-width="3"/>
+      <text x="800" y="412" fill="#ff9a3c" font-size="34" font-weight="700" text-anchor="middle">파이프라인</text>
+      <rect x="1250" y="290" width="220" height="220" rx="24" fill="#1c2638" stroke="#4fb88a" stroke-width="3"/>
+      <text x="1360" y="390" fill="#eef2f8" font-size="36" font-weight="700" text-anchor="middle">사람</text>
+      <text x="1360" y="440" fill="#9aa6ba" font-size="26" text-anchor="middle">레시피 · 리워드</text>
+      <text x="800" y="650" fill="#eef2f8" font-size="52" font-weight="800" text-anchor="middle">요리 한 번이, 두 곳의 데이터로</text>
+      <text x="800" y="720" fill="#9aa6ba" font-size="32" text-anchor="middle">쿠킹테이블 × 로보터블</text>
+    </svg>
+    <span class="tag">안 A 방향으로 그림</span>
+  </div>
+  <div class="body">
+    <div class="top"><span class="num">10</span><span class="ttl">두 화면이 한 줄로</span><span class="time">50~56초 · 6초 <span class="short">짧은 판 2초</span></span></div>
+    <div class="chips"><span class="chip" style="background:var(--m-2d)">평면 그림</span></div>
+    <dl><dt>화면</dt><dd>두 화면이 작아지며 기업 · 파이프라인 · 사람을 잇는 한 줄 그림이 됨</dd>
+    <dt>만들기</dt><dd>디자인 시안(작업 D)의 기준 그림과 색이 정해지면 그것으로 바꿈</dd>
+    <dt>다음</dt><dd>덱 첫 장으로 이어짐</dd></dl>
+  </div>
+</article>
+
+</div>
+
+<h2>장효준 님이 찍을 것</h2>
+<p class="note">이 두 가지 말고는 모두 이미 있는 자료와 3D로 만듭니다. 가스불 장면은 로보터블 파스타 영상을 쓰므로 주방 촬영은 필요 없습니다.</p>
+<div class="shoot">
+  <article class="cut">
+    <div class="pic">
+      <svg viewBox="0 0 1600 900" aria-label="위에서 본 촬영 배치: 앉은 사람 뒤 비스듬히 선 촬영 휴대폰">
+        <rect width="1600" height="900" fill="#141a26"/>
+        <text x="60" y="80" fill="#9aa6ba" font-size="32">위에서 본 배치</text>
+        <rect x="420" y="160" width="760" height="360" rx="20" fill="#2c3445" stroke="#4a5670" stroke-width="3"/>
+        <text x="800" y="210" fill="#9aa6ba" font-size="30" text-anchor="middle">식탁</text>
+        <circle cx="800" cy="610" r="90" fill="#3b4a60"/><text x="800" y="622" fill="#eef2f8" font-size="34" text-anchor="middle">앉은 사람</text>
+        <rect x="760" y="440" width="80" height="120" rx="12" fill="#ff9a3c"/><text x="900" y="470" fill="#ff9a3c" font-size="28">손에 든 휴대폰</text>
+        <rect x="1040" y="740" width="110" height="64" rx="10" fill="#e0675a" transform="rotate(-35 1095 772)"/>
+        <path d="M1060 730 L820 480 M1130 740 L880 470" stroke="#e0675a" stroke-width="4" stroke-dasharray="14 10"/>
+        <text x="1180" y="860" fill="#e0675a" font-size="30" text-anchor="middle">촬영 휴대폰 · 오른쪽 어깨 뒤</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="top"><span class="num" style="color:var(--m-shoot)">촬영 1</span><span class="ttl">어깨 너머 손 장면 (컷 4)</span></div>
+      <ol><li>다른 휴대폰을 오른쪽 어깨 뒤, 눈높이보다 조금 위에 둠. 가로로, 1080p 이상</li>
+      <li>앱에서 찍어 둔 요리 영상을 고른 화면을 띄우고, 엄지로 "단계 나누기"를 누름</li>
+      <li>얼굴은 안 나오게. 낮의 밝은 자리, 화면 반사가 적은 각도</li>
+      <li>5~10초씩 3번. 마지막 번은 촬영 휴대폰을 손 쪽으로 천천히 밀며</li></ol>
+    </div>
+  </article>
+  <article class="cut">
+    <div class="pic" style="background:#11151d;display:flex;align-items:center;justify-content:center;gap:4%">
+      <div style="height:84%;aspect-ratio:1248/1972;border-radius:12px;overflow:hidden;border:4px solid #000"><img src="img/app_analyze.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></div>
+      <span style="color:#ff9a3c;font-size:clamp(16px,2vw,30px)">→</span>
+      <div style="height:84%;aspect-ratio:1248/1972;border-radius:12px;overflow:hidden;border:4px solid #000"><img src="img/app_card.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></div>
+      <span style="color:#ff9a3c;font-size:clamp(16px,2vw,30px)">→</span>
+      <div style="height:84%;aspect-ratio:780/1688;border-radius:12px;overflow:hidden;border:4px solid #000"><img src="img/app_me.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></div>
+    </div>
+    <div class="body">
+      <div class="top"><span class="num" style="color:var(--m-rec)">녹화 2</span><span class="ttl">앱 화면 녹화 (컷 5, 9)</span></div>
+      <ol><li>촬영 1에서 손에 든 그 휴대폰의 화면 녹화 기능으로</li>
+      <li>영상 고르기 → 요리 이름 → "단계 나누기" 누르기 (컷 5)</li>
+      <li>레시피 카드 화면을 천천히 내려 보기, 로그인한 상태로 내 정보 탭의 포인트 (컷 9)</li>
+      <li>포인트가 오르는 장면이 실제로 없으면 정지 화면 + 편집 숫자로 대신</li></ol>
+    </div>
+  </article>
+</div>
+
+<h2>정해 주셔야 할 것</h2>
+<div class="decide"><ol>
+  <li><b>화면 나눔 방향</b>: 안 A(왼쪽 기업) / 안 B(왼쪽 사람). 덱의 기준 그림과 함께 정합니다.</li>
+  <li><b>라벨 이름</b>: 지금 앱이 파스타 영상을 실제로 나눈 결과를 쓰기(추천, "자동 라벨링"이라는 글자가 사실이 됨) / 로보터블 사람 검수 라벨 7개에 "예시" 표시.</li>
+  <li><b>영상 속 휴대폰</b>: 실제로 쓰는 기기(Galaxy Z Fold 접은 화면)로 할지, 일반 휴대폰 모양으로 할지.</li>
+  <li><b>기존 "프로젝트 영상(약 2분)" 자리</b>: 지금 덱 2번 장에 있는 자리를 이 영상이 대신하는지, 따로 가는지.</li>
+  <li><b>로보터블 확인</b>: 파스타 주방 영상과 로봇 영상을 본선 영상 맨 앞에 쓰는 것(멘토 인터뷰 때 같이 여쭤보기).</li>
+</ol></div>
+
+<p class="src">근거와 자세한 내용: <code>발표\기획\C_영상스토리보드.md</code> (제작 방법, 무료 3D 모델 주소와 라이선스, 렌더 시간 추정, 발표 안에서의 자리). 그림 출처: 로보터블 파스타 영상 작은 사본(<code>assets\video\clips\pasta_0.mp4</code>, <code>pasta_fast.mp4</code>), 시험 영상 test01 정지 장면, 앱 화면 v2(11/18 운영 웹에서 찍은 것), 로보터블 로봇 영상(<code>assets\robotable\hero_a.mp4</code>). 컷 3·4·10과 촬영 배치는 구도 스케치입니다.</p>
+</div>
+</body>
+</html>

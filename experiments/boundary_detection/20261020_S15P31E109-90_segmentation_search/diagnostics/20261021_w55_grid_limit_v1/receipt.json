@@ -1,0 +1,75 @@
+{
+  "status": "passed_oracle_diagnostic_only",
+  "created_utc": "2026-10-20T15:11:45.870900+00:00",
+  "execution_code_commit": "4254c423c92804dabda611247f62171d5996624e",
+  "source_hashes": {
+    "diagnose_w55_grid_limit.py": "4c5b05b91db498a0f80fe2ea2f8170979affa58e38c70bb5b403d2a4f06f44fc",
+    "hybrid_routing_bounds.py": "b3f8d42c49775d7f706c7807eb2491e68dcf2948fc764d555bee05b97fdfec80",
+    "selected_tolerance_diagnostic.py": "048af202eff015828c59a8e1345097011dc92011e8818dc64af17af538d3c9d4"
+  },
+  "input_hashes": {
+    "protocol.json": "9836fa8554d92f148063ceeee759c81d2ee2d29ec78040362820dc7a1f45a017",
+    "validation.json": "94101d4082930993c8070658752e9aa3608c3d75df1300df4b59e5d605c2f087",
+    "configurations.json": "89162d8a52509b1e7f579b27adc4e526b5d4f07aa9f8cae1725d510570d23b1c",
+    "per_video_scores.csv": "4ea2f3c6948c22f8fe55d1f324a554db7a8c8eafcc552115532b20178c1dd2c8",
+    "predictions.jsonl.gz": "74b24b516a9a77a87258e21e3a3f060d648f1d7545c232f739cb17848c391582"
+  },
+  "all_boundary_rows_independently_checked": 19072,
+  "matching": "Independent Hopcroft-Karp plus sorted1Dgreedy for every saved output",
+  "oracle_f1": 0.6634499396863691,
+  "exact_f1_fraction": [
+    550,
+    829
+  ],
+  "oracle_tp": 275,
+  "oracle_n_pred": 410,
+  "n_ref": 419,
+  "fractional_history": [
+    {
+      "numerator": 0,
+      "denominator": 1,
+      "tp": 402,
+      "n_pred": 3485,
+      "integer_residual": 804
+    },
+    {
+      "numerator": 201,
+      "denominator": 976,
+      "tp": 352,
+      "n_pred": 863,
+      "integer_residual": 429422
+    },
+    {
+      "numerator": 352,
+      "denominator": 641,
+      "tp": 284,
+      "n_pred": 440,
+      "integer_residual": 61720
+    },
+    {
+      "numerator": 568,
+      "denominator": 859,
+      "tp": 275,
+      "n_pred": 410,
+      "integer_residual": 1578
+    },
+    {
+      "numerator": 550,
+      "denominator": 829,
+      "tp": 275,
+      "n_pred": 410,
+      "integer_residual": 0
+    }
+  ],
+  "target85_maximum_coefficient": 4280,
+  "target85_required_coefficient": 7123,
+  "target85_deficit": 2843,
+  "outputs": {
+    "all_boundary_counts.csv": "963d8d469290ed6ed868174c5ff9b8dab169865aba643b4292cba027d1f5c387",
+    "routing_witness.json": "afa18dc107ecd84863063f4b376790c1cc4dc495a3ad5897ae561422bfbc1e5c",
+    "target85_witness.json": "44ae540a0ac4bd7030e8a87953d9ab0c2bf6858c666052bf7d9fd166b0164163"
+  },
+  "detector_benchmark_run": false,
+  "paid_calls": 0,
+  "scope": "GT-assisted choice of one whole saved W55 configuration per video. Not detector performance or a learned routing rule. Limits only these596saved outputs,not new timestamps,boundary-wise combinations or new score/config families. No oracle choices/counts may enter inference."
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18장 다섯 안 비교</title>
+<style>
+@font-face{font-family:P;src:url(../assets/PretendardVariable.woff2) format("woff2");font-weight:100 900}
+:root{--paper:#FBF6EC;--ink:#2E1F14;--accent:#c9440d;--muted:#7a6656;--line:#e4d9c8}
+html,body{margin:0;height:100%;background:#111;overflow:hidden;font-family:P,sans-serif;color:var(--ink);word-break:keep-all}
+#deck{position:absolute;width:1920px;height:1080px;left:50%;top:50%;transform-origin:0 0;background:var(--paper);padding:44px 70px;box-sizing:border-box}
+h1{font-size:44px;margin:0;font-weight:800}
+.msg{font-size:32px;color:var(--muted);font-weight:600;margin:10px 0 22px;line-height:1.4}
+.msg b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 30px;width:1600px;margin:0 auto}
+figure{margin:0}
+figure img{width:100%;display:block;border-radius:12px;border:3px solid var(--line);aspect-ratio:16/9;object-fit:cover}
+figure.pick img{border:6px solid var(--accent)}
+figcaption{font-size:32px;font-weight:800;margin-top:8px;line-height:1.3}
+figcaption small{display:block;font-size:32px;font-weight:600;color:var(--muted)}
+.tag{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:0 16px;font-size:28px;margin-left:10px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div id="deck">
+  <h1>18장(색 히스토그램) 다섯 안 · 넘겨 보기는 18_다섯안.html (→ 키)</h1>
+  <p class="msg">전할 한 문장: <b>장면마다 색을 세어 옆 장면과 비교하고, 색 차이가 확 튄 곳(주황)을 단계가 바뀐 후보로 본다.</b> 곡선은 지금 18장의 실제 곡선, 색 비율은 파스타 영상 실측. 시안의 주황 = 색으로 찾은 봉우리(지금 18장의 주황 = 사람이 나눈 경계).</p>
+  <div class="grid">
+    <figure><img src="captures/18_지금_v2.jpg" alt="지금 18장"><figcaption>지금 18장<small>곡선이 처음부터, 만드는 과정 없음</small></figcaption></figure>
+    <figure class="pick"><img src="captures/18_안1.jpg" alt="①"><figcaption>① 영상→색별→섞기→찰칵<span class="tag">추천</span><small>장효준 흐름 그대로, 약 15초</small></figcaption></figure>
+    <figure><img src="captures/18_안2.jpg" alt="②"><figcaption>② 재생 헤드가 지나가며 찰칵<small>봉우리마다 그 장면 사진이 튀어나옴</small></figcaption></figure>
+    <figure><img src="captures/18_안3.jpg" alt="③"><figcaption>③ 필름 띠 아래 차이 막대<small>문턱을 넘는 막대만 주황</small></figcaption></figure>
+    <figure><img src="captures/18_안4.jpg" alt="④"><figcaption>④ 이웃 두 장면 + 차이 눈금<small>2:15→2:18 소스에서 문턱을 넘음</small></figcaption></figure>
+    <figure><img src="captures/18_안5.jpg" alt="⑤"><figcaption>⑤ 봉우리 하나만 확대<small>빨강 6→30%, 주황 7→34%</small></figcaption></figure>
+  </div>
+</div>
+<script>
+(() => { const d = document.getElementById('deck'); const fit = () => { const s = Math.min(innerWidth / 1920, innerHeight / 1080); d.style.transform = `scale(${s}) translate(-50%,-50%)`; }; addEventListener('resize', fit); fit(); })();
+</script>
+</body>
+</html>

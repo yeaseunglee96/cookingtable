@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-264",
+  "title": "업로드 규격 검사 도구는 영상을 어떻게 판정하는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-264",
+  "snapshot": {
+    "head": "654f2ddab6b1dd4534e0081d084e7a9ab9d08168",
+    "dirty": true,
+    "digest": "408e6e0d8050d8d21f96c20b9e31a0861e6af1ac0c10653ea28161999e72b50d",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "rules": {
+      "path": "apps/cooking_app/tools/check_upload_spec.py",
+      "sha256": "367c9b33bc918ffd7b0656ca43ba52f92fe8d8636a625b767ce81c10b451a656",
+      "start_line": 43,
+      "end_line": 51
+    },
+    "boxes": {
+      "path": "apps/cooking_app/tools/check_upload_spec.py",
+      "sha256": "367c9b33bc918ffd7b0656ca43ba52f92fe8d8636a625b767ce81c10b451a656",
+      "start_line": 7,
+      "end_line": 23
+    }
+  },
+  "steps": [
+    {
+      "id": "rules",
+      "title": "업로드 규격 7가지 판정",
+      "source_ids": [
+        "rules"
+      ],
+      "explanation": "ffprobe로 읽은 코덱·해상도·fps·비트레이트, MP4 상자 순서(moov가 mdat보다 앞인지 = faststart), 키프레임 사이 최대 간격, 파일 크기를 장효준 규격(720p·30fps·H.264·2.5Mbps·faststart·2초 키프레임·400MB)과 비교합니다. 하나라도 어기면 failed에 이름을 넣고 종료 코드 1을 냅니다.",
+      "input": "영상 파일",
+      "output": "JSON 한 줄(측정값·pass·failed)",
+      "reason": "휴대폰·웹·서버 어디서 만든 파일이든 같은 기준으로 확인하기 위해서입니다.",
+      "question": "비트레이트 기준이 3.0인 이유는?",
+      "answer": "목표 2.5Mbps에서 인코더 오차를 허용한 상한입니다. 너무 낮은 쪽은 검사하지 않습니다.",
+      "next": [
+        "boxes"
+      ]
+    },
+    {
+      "id": "boxes",
+      "title": "faststart 확인: MP4 상자 순서",
+      "source_ids": [
+        "boxes"
+      ],
+      "explanation": "파일 앞에서부터 MP4 최상위 상자(크기 4바이트 + 이름 4바이트)를 건너뛰며 이름 순서를 모읍니다. moov(목차)가 mdat(영상 데이터)보다 앞에 있으면 faststart입니다. 큰 파일도 상자 머리만 읽어 빠릅니다.",
+      "input": "MP4 파일",
+      "output": "상자 이름 순서",
+      "reason": "faststart여야 서버가 Range로 일부만 보내거나 조각으로 나눠 보낼 수 있습니다.",
+      "question": "64비트 크기 상자는?",
+      "answer": "크기 값이 1이면 다음 8바이트를 실제 크기로 읽습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "boxes",
+      "to": "rules",
+      "kind": "data_flow",
+      "source_ids": [
+        "boxes",
+        "rules"
+      ],
+      "explanation": "상자 순서가 faststart 판정에 쓰입니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-264",
+    "walkthrough_id": "S15P31E109-264",
+    "snapshot_digest": "408e6e0d8050d8d21f96c20b9e31a0861e6af1ac0c10653ea28161999e72b50d"
+  },
+  "limitations": [
+    "검증: 원본 60초(1080p 16.7Mbps) 실패 3건 판정, PC ffmpeg 출력 통과(18.7MB·3.3초), 웹 WebCodecs 출력 통과(17.1MB·5.7초). 휴대폰 실측 없음.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

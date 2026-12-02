@@ -1,0 +1,43 @@
+/* 오류 리포트 화면(S15P31E109-537). 색은 처리 상태 배지에만 쓰고 나머지는 글자 크기와 농도로 나눈다. */
+.er-lead { margin-top: 12px; max-width: 720px; }
+.er-list { display: flex; flex-direction: column; border-top: 1px solid var(--outline-variant); }
+.er-group { border-bottom: 1px solid var(--outline-variant); }
+.er-group > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: start; padding: 16px 8px; cursor: pointer; list-style: none; border-radius: var(--r-m); }
+.er-group > summary::-webkit-details-marker { display: none; }
+.er-group > summary:hover { background: var(--sc); }
+.er-group > summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.er-main { display: block; min-width: 0; }
+.er-title { display: block; font-size: 17px; line-height: 1.4; overflow-wrap: anywhere; }
+.er-sub { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--on-surface-variant); overflow-wrap: anywhere; }
+.er-where { font-family: var(--mono); font-size: 13px; }
+.er-side { display: grid; grid-template-columns: auto 64px 96px; gap: 16px; align-items: center; justify-items: end; white-space: nowrap; }
+.er-count b { font-size: 20px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.er-count small { margin-left: 2px; font-size: 13px; color: var(--on-surface-variant); }
+.er-last { font-size: 14px; color: var(--on-surface-variant); }
+.er-body { padding: 4px 8px 28px; max-width: 760px; }
+.er-body h3 { margin: 24px 0 8px; font-size: 16px; font-weight: 700; }
+.er-facts { display: flex; flex-wrap: wrap; gap: 8px 40px; margin: 8px 0 0; }
+.er-facts dt { font-size: 13px; color: var(--on-surface-variant); }
+.er-facts dd { margin: 2px 0 0; font-size: 16px; }
+.er-recent { margin: 0; padding: 0; list-style: none; }
+.er-recent li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 2px 16px; padding: 8px 0; font-size: 15px; line-height: 1.45; }
+.er-recent li + li { border-top: 1px solid var(--outline-variant); }
+.er-time { color: var(--on-surface-variant); font-variant-numeric: tabular-nums; }
+.er-msg { overflow-wrap: anywhere; }
+.er-ctx { grid-column: 2; font-size: 14px; color: var(--on-surface-variant); overflow-wrap: anywhere; }
+.er-label { display: block; margin: 24px 0 6px; font-size: 14px; color: var(--on-surface-variant); }
+.er-input { width: 100%; padding: 12px 14px; border: 1px solid var(--outline); border-radius: var(--r-s); background: var(--surface); color: var(--on-surface); font: inherit; font-size: 16px; line-height: 1.5; }
+.er-input:focus { outline: 2px solid var(--primary); outline-offset: -1px; border-color: transparent; }
+.er-note { resize: vertical; min-height: 72px; }
+.er-actions { margin-top: 16px; }
+.er-key { max-width: 480px; }
+.er-key .er-label { margin-top: 0; }
+.er-key-row { display: flex; gap: 12px; align-items: center; }
+.er-link { padding: 0; border: 0; background: none; color: var(--primary); font: inherit; cursor: pointer; text-decoration: underline; }
+@media (max-width: 720px) {
+  .er-group > summary { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .er-side { grid-template-columns: auto auto 1fr; justify-items: start; }
+  .er-last { justify-self: end; }
+  .er-recent li { grid-template-columns: minmax(0, 1fr); }
+  .er-ctx { grid-column: 1; }
+}

@@ -1,0 +1,55 @@
+{
+ "declared_at": "2026-11-08 06:15 KST, 7사이클 잠금 계산 전",
+ "rule": "추가 등록 12",
+ "methods": {
+  "base": {
+   "role": "출발점 S1",
+   "dev_main": 0.5331,
+   "d_action": 15,
+   "d_object": 10
+  },
+  "lfuse:luna_r3": {
+   "role": "Luna 3초 장면을 보고 읽음(호출당 40장=2분)",
+   "dev_main": 0.5749,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:t5ep2_e3": {
+   "role": "주 후보(개발 최고): EK+AI100 섞어 2바퀴",
+   "dev_main": 0.5658,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:b120f": {
+   "role": "Luna 1초 결합(375 잠금 0.623의 같은 식)",
+   "dev_main": 0.5769,
+   "d_action": 12,
+   "d_object": 8
+  },
+  "lfuse:t6ep1_e1": {
+   "role": "주 후보(개발 최고): 1초 학생, 1초 판독",
+   "dev_main": 0.568,
+   "d_action": 12,
+   "d_object": 8
+  },
+  "lfuse:t6ep1_e3": {
+   "role": "부: 1초 학생, 3초 판독",
+   "dev_main": 0.5598,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:t5ep2_e1": {
+   "role": "대조: 6사이클 T5 ep2를 학습 없이 1초 판독",
+   "dev_main": 0.5631,
+   "d_action": 12,
+   "d_object": 8
+  }
+ },
+ "compare_to": [
+  "base",
+  "lfuse:t5ep2_e3",
+  "lfuse:t5ep2_e1",
+  "lfuse:luna_r3",
+  "lfuse:b120f"
+ ]
+}

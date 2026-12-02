@@ -1,0 +1,19 @@
+{
+  "context": "14 prior search rounds confirmed 1D differenceTCN baseline is strong. Frozen validation16 audit showed drop to P=0.5303, R=0.6242, F1=0.5735 at +/-3s (exploratory P>=0.6 gate missed); test4/final remain sealed. Cascade framework established: Stage1 fixed differenceTCN (threshold 0.10, NMS 1s); train22 original-level 4-fold OOF proposals feed verifier; tune8 separate. Verifiers evaluate compact multi-scale (2s/4s/8s) before/after mean contrast, variance, cosine, plus stage1 score/motion via MLP32, avoiding raw embedding bloat and respecting zero new API/encoder constraints.",
+  "criticisms": [
+    "Cascade selection bias: evaluating verifier only on preserved candidates masks false negatives; all stage1 proposal misses must strictly count as FNs.",
+    "Proposal recall ceiling: if stage1 differenceTCN fails to detect a true boundary at threshold 0.10, the verifier cannot recover it.",
+    "OOF score distribution shift and label ambiguity: fold-level train22 scores drift from inference, while unreviewed AI pseudo-labels exhibit temporal jitter (+/-1-3s).",
+    "Short-event suppression: coarse 4s/8s temporal contrast windows smooth over brief transitions, compromising rapid boundary intervals."
+  ],
+  "next_hypotheses": [
+    "Proposed hypothesis: Compact multi-scale contrast on cheap 45-dim difference features with MLP32 verifier probability ranking improves boundary precision without embedding cache overhead (inspired by arXiv:2111.14799, arXiv:2407.12622 abstracts; not paper reproduction).",
+    "Proposed hypothesis: Cached Gemma embedding cosine/variance contrast with focal loss (cap=1) and stage1*verifier product scoring suppresses background proposals (inspired by arXiv:2203.15336, arXiv:1708.02002 abstracts; not paper reproduction).",
+    "Proposed hypothesis: Fusing difference, motion, and embedding contrast vectors into MLP32 under product scoring balances structural and motion cues against noisy references."
+  ],
+  "stop_or_switch_rules": [
+    "Exploratory gate: P >= 0.60 and R >= 0.40 at +/-3s on tune8 originals with cached head RTF <= 0.1; continue method discovery until explicit user stop.",
+    "Switch rule: If no verifier improves end-to-end P by >= +0.03 over stage1 on tune8 without dropping R below 0.50, abandon cascade in favor of unified multi-scale single-stage regression.",
+    "Integrity rule: Keep test4 and final sets sealed; never relabel AI references or fit on validation16."
+  ]
+}

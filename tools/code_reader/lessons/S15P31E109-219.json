@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-219",
+  "title": "How should an MR connect pinned source, pipeline and actual scoped evidence?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-219",
+  "sources": {
+    "template": {
+      "path": "docs/handoffs/S15P31E109-219/Research_work.review.md",
+      "sha256": "5ebc227c3c58049709eadb7e85deeec17d5651c4fd95e1483150b7505a791ec4",
+      "start_line": 1,
+      "end_line": 60
+    },
+    "convention": {
+      "path": "docs/team-convention.md",
+      "sha256": "88134b398ebee5674eda4b958761e9337de7a3ef7196086644323f044973b7ec",
+      "start_line": 246,
+      "end_line": 254
+    },
+    "jira": {
+      "path": "docs/jira-merge-integration.md",
+      "sha256": "8ae343e7c64ed5bbfb4796b6527ea94fa44df877a58f91df3a854f38ca7deeca",
+      "start_line": 109,
+      "end_line": 113
+    },
+    "encoding": {
+      "path": "docs/handoffs/S15P31E109-219/utf8-repairs.json",
+      "sha256": "5cec097edb348889414df060a3fc20fe0a245187f75fcbe1a956dd72bb549797",
+      "start_line": 1,
+      "end_line": 24
+    },
+    "verification": {
+      "path": "docs/handoffs/S15P31E109-219/verification.json",
+      "sha256": "d37e3df694210fb7f3b9bb8f732ff59fe05df019ec4eaf8ba0ed667382a59c8e",
+      "start_line": 1,
+      "end_line": 15
+    }
+  },
+  "steps": [
+    {
+      "id": "template",
+      "title": "1. Read the byte-identical public template snapshot",
+      "source_ids": [
+        "template"
+      ],
+      "explanation": "Read the byte-identical public template snapshot. Documentation review adds no pipeline, forced reviewer or runtime deployment.",
+      "question": "Why not serve the hidden .gitlab path directly?",
+      "answer": "Reader hidden-path rules remain unchanged; this public reviewed copy has the same SHA as the committed template.",
+      "input": "Pinned documentation and byte evidence",
+      "output": "Reviewable scoped MR preparation",
+      "reason": "Preserve existing ordinary-task/authority rules and honest unknowns",
+      "next": [
+        "convention"
+      ]
+    },
+    {
+      "id": "convention",
+      "title": "2. Separate measured evidence, scope and user authority",
+      "source_ids": [
+        "convention"
+      ],
+      "explanation": "Separate measured evidence, scope and user authority. Documentation review adds no pipeline, forced reviewer or runtime deployment.",
+      "question": "Does a source hash or reader marker grant merge permission?",
+      "answer": "No. The latest user authorized selective commit/push/MR only; deployment/EC2/CI remain outside scope.",
+      "input": "Pinned documentation and byte evidence",
+      "output": "Reviewable scoped MR preparation",
+      "reason": "Preserve existing ordinary-task/authority rules and honest unknowns",
+      "next": [
+        "jira"
+      ]
+    },
+    {
+      "id": "jira",
+      "title": "3. Keep incomplete tasks out of automatic completion",
+      "source_ids": [
+        "jira"
+      ],
+      "explanation": "Keep incomplete tasks out of automatic completion. Documentation review adds no pipeline, forced reviewer or runtime deployment.",
+      "question": "Can an intermediate MR close a parent Story or unfinished task?",
+      "answer": "No. Preserve the existing one completed ordinary Task rule and no closing directive in intermediate MRs.",
+      "input": "Pinned documentation and byte evidence",
+      "output": "Reviewable scoped MR preparation",
+      "reason": "Preserve existing ordinary-task/authority rules and honest unknowns",
+      "next": [
+        "encoding"
+      ]
+    },
+    {
+      "id": "encoding",
+      "title": "4. Inspect actual209/210 UTF-8 repairs and unchanged source pins",
+      "source_ids": [
+        "encoding"
+      ],
+      "explanation": "Inspect actual209/210 UTF-8 repairs and unchanged source pins. Documentation review adds no pipeline, forced reviewer or runtime deployment.",
+      "question": "Were the original tests rerun to repair text?",
+      "answer": "No. Only handoff/lesson metadata and MR descriptions changed; source SHA/digests stayed identical.",
+      "input": "Pinned documentation and byte evidence",
+      "output": "Reviewable scoped MR preparation",
+      "reason": "Preserve existing ordinary-task/authority rules and honest unknowns",
+      "next": [
+        "verification"
+      ]
+    },
+    {
+      "id": "verification",
+      "title": "5. Read exact verification and authentication limits",
+      "source_ids": [
+        "verification"
+      ],
+      "explanation": "Read exact verification and authentication limits. Documentation review adds no pipeline, forced reviewer or runtime deployment.",
+      "question": "Was GitLab Mermaid rendering or all server CI settings proven?",
+      "answer": "No. Authentication limited those observations; safe SVG/reader fallback exists and no CI/auth setting changed.",
+      "input": "Pinned documentation and byte evidence",
+      "output": "Reviewable scoped MR preparation",
+      "reason": "Preserve existing ordinary-task/authority rules and honest unknowns",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "limitations": [
+    "Documentation only; no forced review/CI/auth/merge/deployment change.",
+    "Actual GitLab Mermaid renderer and server CI configuration remain unverified behind authentication.",
+    "Public template snapshot is byte-identical; hidden-path reader policy is unchanged."
+  ],
+  "snapshot": {
+    "head": "fac4701e0f7e1a3870caed7698525784a12c13c6",
+    "dirty": false,
+    "digest": "3c6caa11c9a6d6e75824a13906fb15bb064c17ee5d994cf67c3cc5685f29536a",
+    "mode": "worktree-file-hashes"
+  },
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-219",
+    "walkthrough_id": "S15P31E109-219",
+    "snapshot_digest": "3c6caa11c9a6d6e75824a13906fb15bb064c17ee5d994cf67c3cc5685f29536a"
+  }
+}

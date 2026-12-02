@@ -1,0 +1,607 @@
+{
+  "updated_at": "2026-11-12T16:11:23.543620+09:00",
+  "session_id": "01a1cd15-f9c7-7950-a6b4-1fe462248451",
+  "deadline": "2026-11-12T18:00:00+09:00",
+  "remote": "https://lab.ssafy.com/s15-final/S15P31E109.git",
+  "branch": "feat/S15P31E109-573-review-ir-qa",
+  "base_commit": "70f84489a77d054617732ca3ab4c4f175477cdbc",
+  "purpose": "11월 12일 예정된 100명 APK 참여를 위한 라벨 검수와 실제 QA, IR 근거 준비. 100명은 목표 모집 인원이며 관측한 참여자 수가 아니다.",
+  "owners": {
+    "backend": {
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "jira": "S15P31E109-573",
+      "paths": [
+        "services/app-service",
+        "docs/handoffs/S15P31E109-573/backend"
+      ]
+    },
+    "app": {
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "jira": "S15P31E109-574",
+      "paths": [
+        "apps/cooking_app",
+        "docs/handoffs/S15P31E109-574"
+      ]
+    },
+    "coordinator": {
+      "paths": [
+        "docs/handoffs/S15P31E109-573/coordination",
+        "tools/code_reader/lessons/S15P31E109-573.json",
+        "tools/code_reader/lessons/S15P31E109-574.json"
+      ],
+      "sole_git_index_writer": true
+    }
+  },
+  "state": "16:10: 앱280/서버20 및 원본 고정 계약 게시. 실제 로컬HTTP 연결 통과 인수. CPU·스토리지 조사와 바탕화면 APK 빌드 진행.",
+  "verified": [
+    "원본 저장소는 exp/S15P31E109-524-labels-janghyojoon, 미추적 park 폴더 보존",
+    "원격 fetch 후 별도 관리 worktree 생성",
+    "566/567/568/569/570/572 브랜치가 기준 master에 미병합임을 조사",
+    "Jira 573/574의 담당자·에픽·대표 스토리 Relates·5점·진행 중 상태 확인",
+    "백엔드 담당이 운영 서비스 active와 PostgreSQL 16.15 SELECT 접속 확인: 기능·무결성 검증 완료 아님",
+    "앱 담당이 미확인 진행 문구 변경 후 타입 검사와 기존 테스트 168개 통과 보고",
+    "첫 backend API·V26·HTTP시험 및 앱 미확인 문구와 두 reader를 원격46830f252c에 공유",
+    "reader 8768 두 페이지 및 source해시 응답200",
+    "실제 운영DB는 V20이며 V21~V25와 새검수기능 미적용",
+    "앱 네 CSS뷰포트 모사에서 미확인계속→카드 이동 및 가로넘침없음 관측",
+    "운영 Flyway 성공 19개(V1~V18,V20)의 checksum과 현재 소스 일치; V19 이력 없음, 스키마 전체 동등성 검증 아님",
+    "격리 합성 판독에서 앱 무수정 수락 201, 수정 revision 및 corrected 201 실제 HTTP 관측",
+    "앱 d6ccb8000e: 타입검사와 170개 테스트, 합성 판독 HTTP 수락/수정/의견/재시도 확인",
+    "프레임 315681c7c1: 합성 원본 decode·PTS, 겹친 구간 7/10; 실제 모델입력 동일성은 unverified",
+    "복구 323b26beba: 동시 생성 201/200 단일행, 응답유실 재전송과 서비스 재시작 GET 복구",
+    "운영 248초 판독 1건의 3단계 rawusage 집계; 공개 기본단가 구성요소 환산 0.061754USD, 청구/완전원가 null"
+  ],
+  "measurement_rules": [
+    "명시 무수정 수락과 수정 후 완료를 분리; 미응답과 이탈을 만족으로 처리하지 않음",
+    "평가는 영상·라벨 버전에 고정; 문제 프레임은 0-based 반열린 구간 합집합",
+    "검증된 원본 프레임 수/매핑이 없으면 프레임 비율 null; 시간 비율을 프레임 비율로 대체하지 않음",
+    "응답률·표본 수·분모·기간 동시 제공; 비용 미측정은 null",
+    "Luna 사용성 관측은 실제 5060 사용자 검증과 다름",
+    "기기 물리 픽셀·CSS 뷰포트·실기기 검증 구분"
+  ],
+  "out_of_scope": [
+    "리워드 지급 알고리즘",
+    "모델/파이프라인 개선",
+    "병합",
+    "파괴적 DB 변경",
+    "타 세션 실험 변경"
+  ],
+  "next": [
+    "실제 로컬 서버 연결 QA 결과를 검토하고 Git/Jira에 보존",
+    "회원가입 공통 동의와 기존계정 첫참여 진입 연결",
+    "재라벨 결과 반복 수정의 앱 진입 연결",
+    "실기기·실제OAuth·운영검수·운영100명은 미검증 유지"
+  ],
+  "hourly_context": {
+    "next_due": "2026-11-12T17:10:00+09:00",
+    "last_report": "2026-11-12T16:11:23.543620+09:00",
+    "actual_compaction": "강제 compact 도구 실행 없음. Git/Jira 재개 기록으로 인수."
+  },
+  "resume": [
+    "git fetch origin",
+    "git worktree add ../app-review-ir-qa origin/feat/S15P31E109-573-review-ir-qa",
+    "이 checkpoint와 backend/app 증거를 읽고 미완료 항목부터 계속. 비밀은 각 PC의 기존 인증을 사용하며 복사/커밋하지 않음."
+  ],
+  "published_checkpoint": "b94cb44c07",
+  "remote_publication": "기존 Chrome 로그인으로 제목·Open/Draft·본문 렌더링·Mentions issues 확인. closing directive 관측 없음. docs574/mr494-read-before.md",
+  "git_index_protocol": "현재 PC의 Git index/add/commit/push는 root만 수행; 다른 담당은 선점한 파일 수정 후 인수",
+  "blockers": [
+    "실제 OAuth 로그인",
+    "운영 검수 제출",
+    "물리 기기 설치·편집",
+    "운영 100명 수용",
+    "메일 공급자·발신 인증·실제 전달",
+    "원본과 재라벨 모델입력 동일성",
+    "신규 수정버전 계약 구현 및 앱 연동"
+  ],
+  "latest_backend": {
+    "full_suite": "269f33573e 고정본 50클래스236시험 실패0 오류0 제외8. 이후 코호트·동의 문안·휴먼에러는 별도 표적 회귀이며 최신 전체 실행으로 합치지 않음",
+    "schema": "격리V32·운영V20. V21 기존 리워드함수 변경 포함 운영 적용 미승인",
+    "jar_candidates": "2f6c100935 고정본 app/auth 실제 실행JAR 패키징 및 별도DB V32/V5 부팅 확인. backend/service-jar-candidates.md",
+    "pending": "운영 배포·실메일·실사용자 판독·물리기기 E2E",
+    "fixtures": "18975 기존 격리서버,18977 앱 소유4b9 fixture,18978 별도 동의 fixture"
+  },
+  "latest_app": {
+    "commit": "4b9e4838c3a5a76fd2976e466761ce1e7f52eb29",
+    "verified": "174시험·타입 검사. native a787 카메라 반복거부→설정안내→복귀 자동갱신. native4b9 뒤로가기 이어하기·교체취소·확인창 강제종료 복원. 상세 native-qa/*-results.json 및 permission-after-fix.json",
+    "pending": "빠른 동시교체 추가QA, ARM64 물리기기·운영로그인·메일·개인영상판독 미검증"
+  },
+  "latest_apk": {
+    "source": "4b9e4838c3a5a76fd2976e466761ce1e7f52eb29",
+    "abi": "arm64-v8a",
+    "state": "Gradle4m11 성공, 서명·ZIP/ELF16KB 정적검사 통과, 바탕화면 복사해시 일치",
+    "manifest": "apk-desktop-20261112.json",
+    "distribution_ready": false,
+    "pending": "물리기기·운영새API·실제SMTP·OAuth·판독예산/상한"
+  },
+  "apk_final_observation": {
+    "observed_at_kst": "2026-11-11T21:37:29+09:00",
+    "build": "root-source-build-20261111-212214",
+    "exit_code": 0,
+    "gradle": "9.4.1",
+    "duration": "14m5s",
+    "tasks": {
+      "executed": 524,
+      "up_to_date": 119
+    },
+    "source_commit": "f6c8b50177577def124bdeac1bdf195dad35a5f1",
+    "apk": "docs/handoffs/S15P31E109-573/coordination/artifacts/TEST-ONLY-f6c8b50177-arm64.apk",
+    "bytes": 112419100,
+    "sha256": "8d37d65e55e5bccbd994b3c62975e2b0973335fd8629093f502e4259bc1610d1",
+    "package": "com.robotable.cooking",
+    "version_name": "0.4.0",
+    "version_code": 1,
+    "min_sdk": 24,
+    "target_sdk": 36,
+    "compile_sdk": 37,
+    "abi": [
+      "arm64-v8a"
+    ],
+    "signing": "Android Debug test certificate; apksigner verify succeeded",
+    "certificate_sha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+    "distribution_ready": false,
+    "limitations": [
+      "Older than final app e7b8014953; final source rebuild required",
+      "No physical device installation, native runtime, OAuth or user video analysis verified",
+      "Production V20 lacks new review API; no deployment performed",
+      "Only arm64-v8a; iPhone cannot install APK"
+    ],
+    "disk_free_at_exit": 21606035456
+  },
+  "publication_verified": "b94cb44c07까지 push 확인. 최신 시간별 인수 기록 hourly-20261112-0135.json",
+  "jira_comments": {
+    "S15P31E109-573": "325246",
+    "S15P31E109-574": "325248",
+    "S15P31E109-604": "325214",
+    "S15P31E109-614": "325188",
+    "S15P31E109-622": "325238",
+    "S15P31E109-617": "325237",
+    "S15P31E109-636": "325250"
+  },
+  "latest_user_decisions": {
+    "ir_usage": "후기·영상 활용 동의는 리워드 모집 단계에서 사전 수집. 현재 동의 자료가 없는 사람을 자동 동의 처리하지 않음",
+    "market_research_thread": "01a1cac4-483e-7542-a48a-56e8149220d9",
+    "authentication": "카카오·Google·회원가입",
+    "model_route": "Gemini 사용가능성은 agy headless 경로로 제한된다고 사용자 설명; Claude 기존 API 경로 조사 요청. API 키·과금 한도 미확인",
+    "cache_delete": "C:/r573g만 명시 승인. 자동정책 재거절되어 agent 삭제 미실행. 사용자가 직접 삭제했다고 말했으나 직후 경로존재 관측.",
+    "resume": "2026-11-12 현재 PC에서18:00KST까지 작업. 과거09시종료 지시 무효",
+    "production": "운영백업·실제격리복원확인후후보반영승인. email실발송전비활성",
+    "review_flow": "재라벨·문제구간·수정내용을 하나의 기존→수정 흐름으로 통합. 라벨·경계·구간 이동/삭제 및 반복 수정 이력 보존"
+  },
+  "session_coordination_id": "4f2648c5-d92e-425f-a18b-bdb7d96c3ae3",
+  "latest_auth": {
+    "state": "가입/확인/복구 구현 및 격리 시험 완료; 운영 auth V1~V3 성공 checksum 일치, V4/V5 및 이메일 API 미배포",
+    "external_blockers": "SMTP 공급자·발신주소 미결정, 실제 메일 전달·OAuth 로그인 미검증",
+    "scope_correction": "이전 격리DB 지침을 auth 조회 금지로 해석한 기록은 production-auth-observation.md에서 정정. 프로젝트 운영 메타데이터를 읽기 전용 확인함."
+  },
+  "latest_market": {
+    "thread": "01a1cac4-483e-7542-a48a-56e8149220d9",
+    "state": "completed17evidenceitems; copied under coordination/market",
+    "limits": "public vendor list prices not matching quote/actualdeal; no saleprice/allin-cost claim"
+  },
+  "latest_verified_2328": {
+    "app_service_full_suite": "269f33573e 고정본 50클래스 236시험 실패0 오류0 skip8. 후속 2ca 코호트는 별도 회귀 통과.",
+    "native_apk": "a37 x86_64 SHA256 2e7d30422c8d0923071ebd2832d90c0dec5bb88dfd6f56d120f374b90d5d2bae 설치 및 키보드 수정/복원, 3화면 크기 시험 통과. 실기기 아님.",
+    "web_accessibility": "4d2d20528c 웹 aria 선택/펼침상태 수정, 타입 및 174시험 통과.",
+    "synthetic_capacity": "검수100개·계정100개 성공. 로컬 격리 조건, 실제 참가자·운영성능 아님.",
+    "jira_comments": [
+      "324884",
+      "324885"
+    ],
+    "running_build": "4d2d20528c ARM64, root-source-build-20261111-232408, session4441. 완료 미확인.",
+    "migration_dependency": "운영 V20→V32 중 V21 리워드 함수 변경 포함. 검수 전용 배포라고 할 수 없음. 영향 검토 중·미적용."
+  },
+  "qa_traceability": {
+    "task": "S15P31E109-575",
+    "branch": "docs/S15P31E109-575-qa-traceability",
+    "mr": 500,
+    "target": "feat/S15P31E109-573-review-ir-qa",
+    "state": "별도54사례. 기존실행이관·새시험·미실행분리,640/641실패미수정"
+  },
+  "historical_observation_note": "apk_final_observation 및 latest_verified_2328 등 시각이 포함된 이전 관측은 당시 기록이다. 현재 상태는 latest_app/latest_apk/latest_auth를 우선한다.",
+  "new_qa_failures": [
+    {
+      "jira": "S15P31E109-640",
+      "state": "실패·미수정",
+      "observation": "고정572 격리수집기의 최근12건범위밖 실제존재업로드가없음으로표시"
+    },
+    {
+      "jira": "S15P31E109-641",
+      "state": "실패·미수정",
+      "observation": "generated_at 무효/누락/10분미래가녹색실시간으로표시"
+    }
+  ],
+  "pending_user_answers": [
+    "유료API판독예산/상한은미결정. RunPod전환질문은무제한/현재API과금승인이아님"
+  ],
+  "shutdown_delivery": {
+    "deadline": "2026-11-12T09:00:00+09:00",
+    "destination": "Mattermost 본인 DM @rleaderjoon",
+    "method": "Windows Computer Use",
+    "ui_preflight": "07:47 로그인된 본인 DM과 첨부 문서 관측",
+    "report": "morning-report",
+    "uploaded": false,
+    "shutdown_requested": false
+  },
+  "latest_app_commit": "764eec324cc29211de5f905252b022330b559362",
+  "production_deployment": {
+    "status": "applied",
+    "source": "e298db0241",
+    "integration_commit": "92ca64635feae0a070ce321d56df3bf5d16d307e",
+    "service_tree_diff": "none",
+    "app_schema": "V33",
+    "auth_schema": "V5",
+    "email_enabled": false,
+    "read_total_day": 10,
+    "evidence": "production-deployment-20261112.md",
+    "independent_public_smoke": "production-public-smoke-20261112.json"
+  },
+  "hourly_checkpoint_0835": "자동 대화 축약 후 재개 확인, 08:35 현황 재조회 및 원격 인수 기록 갱신. 수동 강제 compact 실행 기능은 없음.",
+  "shutdown_handoff": "전송 완료 https://meeting.ssafy.com/s15p30s1/pl/duaqismm37gmmqkz5iumqcxgec; 종료 명령은 이 체크포인트 커밋·푸시 확인 후 실행. 물리 전원 종료 확인과 구분.",
+  "qa_final_handoff": "ef97bddc45 원본 docs/qa와575코드읽기를3a883c8e3a 통합·원격확인. 54사례는 전체통과의미아님.",
+  "delivery_prepared": "Desktop 보고서 SHA1c21cf8a664ae5060e9b5c9dd3e303bfd8e480f67b2a9fc8b47ee3b7f6110cdb 및 재개명령 TXT 복사 해시일치.09시 본인MM 전송대기.",
+  "current_resume": "resume-20261112-daytime.json",
+  "current_state_precedence": "home_handoff_20261112를 우선한다. 이전 시간별 기록은 당시 증거다.",
+  "historical_fields_notice": "verified 등 과거 관측 배열과 하단 이전 PC 기록은 당시 근거다. 현재 운영 V33/V5와 18시 기한·낮 최신 상태는 current_resume을 먼저 읽는다.",
+  "next_checkpoint_due": "새 세션에서 현재 시각과 새 기한을 확인",
+  "checkpoint_1238": {
+    "remote_head": "73112a82db2d82f5fbced0682c7e2def28f5ac53",
+    "completed": [
+      "MR !512/!513/!475 병합 상태와 원격 source 보존 확인",
+      "MR !500 내용 62파일 보존 확인 후 병합 없이 closed",
+      "V36 및 기존 이력 이행 QA Jira591 댓글326372 본문 재조회 확인",
+      "고지혁 axMap 쪽지 전송 확인, 읽음 미확인"
+    ],
+    "active": "V37 평가 영상 등록·보관·삭제·학습 내보내기 분리와 회귀 시험 진행 중",
+    "remaining": [
+      "V37 검증/게시",
+      "IR 모집 코호트 분모 정리",
+      "최신 소스 APK 후보 빌드",
+      "실제 OAuth·운영 제출·실기기·100명 수용 미검증"
+    ],
+    "next_hourly_report": "2026-11-12T13:10:00+09:00",
+    "message_id": "20261112T033437Z-Joon Jang-2b-선정-이유와-학습-방식-토큰-생성-속도-실측-공유-d6e7e34e",
+    "current_action_boundary": "추가 병합·운영 배포·유료 호출·상한 변경 없이 구현·QA·인수 게시 진행"
+  },
+  "hourly_checkpoint_1310": {
+    "reported_at": "2026-11-12T13:11:05.617754+09:00",
+    "server_commit": "13732b46ea3c03174713be7a53de2270551552bb",
+    "integration_previous_remote": "ac4db2dce1cf02b8b160e260000867c06ab4d0bf",
+    "ir_remote": "128f5ed69b5555b0e517023b3dffc395d289b899",
+    "server": "V37 서버 계약 소스8파일 해시 대조·최신HTTP평가통합1개 통과, push 확인",
+    "app": "223건 통과 이후 계정전환 추가수정; 고정소스 웹UI격리시험 준비중",
+    "ir": "모집캠페인 혼합감사 게시, Jira679 진행중. 캠페인별 구현은 남음",
+    "jira_comments": {
+      "591": "326434",
+      "575": "326449",
+      "679": "326411"
+    },
+    "remaining": [
+      "앱 복구/계정전환 UI검증·게시",
+      "캠페인별 IR집계",
+      "최신APK후보",
+      "실제OAuth·운영제출·실기기·100명수용 미검증"
+    ],
+    "restrictions": "추가배포·병합·유료호출·한도변경 없음; 강제compact 실행안함"
+  },
+  "checkpoint_1335": {
+    "at": "2026-11-12T13:35:22.769454+09:00",
+    "published_app": "b50945a24dfbc6f59525cd169d60396807bf8c7b",
+    "app_validation": "최신 앱 단위231건 및 타입 검사 통과. 소스9개 인수 SHA 대조 완료.",
+    "published_ui_qa": "1470523e2bb3433cdf1d94aea51147690a517e14",
+    "published_resume_correction": "d508cd119d77ab88316726b4c07e76b4e15d31df",
+    "jira_evidence": {
+      "574": "326505",
+      "573": "326513"
+    },
+    "new_boundary": "평가 기록의 설정 학습 동의 켜기 및 개별·일괄 학습 전송이 남아 있음. 신규 학습 등록은 서버에서도 후속 차단 필요. 과거 동의·사본 및 철회 경로 보존.",
+    "active_lanes": [
+      "Terra: 최신 앱 실제 화면 QA 및 평가 기록 학습 전송 경계 보강",
+      "Terra: 별도 IR 브랜치 캠페인별 분모와 제출 revision 연결 집계"
+    ],
+    "remaining": "기기 저장소 영구 정지의 화면 전체 대기, 최신 앱 실제 화면, 제출 당시 원본 영상·판독 내용 불변 증명, 실제 OAuth·운영 제출·물리기기·100명 수용 미완료",
+    "restrictions": "운영 배포·병합·유료 호출·상한 변경 없음",
+    "next_hourly_report": "2026-11-12T14:10:00+09:00"
+  },
+  "hourly_checkpoint_1410": {
+    "reported_at": "2026-11-12T14:10:59.048016+09:00",
+    "deadline": "2026-11-12T18:00:00+09:00",
+    "published_integration": "996f932e21490d66ea10d74e0bde774ed3f82b77",
+    "published_server_guard": "db271d47e9a4862b9d1853f294b10c3d3bd4f47d",
+    "published_ir": "c1e9dd28f437d45b58883f3102f080d3cb00ce07",
+    "ir_dependency": "e46e6bee0cd98d3e3ccdddc2ccac435bc5dfd430",
+    "evidence": {
+      "app": "233개 및 타입 검사 통과. 고정 스냅샷198파일 모두 대조. 격리 Expo웹11시나리오·스크롤 PNG 보존. 실제 서버·실기기 아님.",
+      "server": "평가HTTP1, 영상전달9통과1skip, 모집정책/업그레이드각1통과. 과거true보존·새true거절·false철회 허용.",
+      "ir": "직접 판독 연결의 캠페인·신청전후·평점분포 합성HTTP1개 77.28초 통과. 전체 재라벨 체인은 후속 작업.",
+      "remote_mrs": "!494와 !518 Draft, 원격 제목·본문 대조와 closes_issues 0 확인.",
+      "qa_origin": "원본QA브랜치 ef97bddc45d32d56d7ba012566ad32092572e8e7 유지, !500 closed·추가변경없음 재확인."
+    },
+    "jira_comments": {
+      "S15P31E109-574": "326660",
+      "S15P31E109-591": "326656",
+      "S15P31E109-679": "326626",
+      "S15P31E109-575": "326581"
+    },
+    "current_failures": [
+      "평가 기록이 delivery 표시가 없으면 기존 withdraw가 서버 확인 없이 로컬 false로 표시할 수 있어 수정 중. 성공한 재시험으로 결함을 감추지 않음.",
+      "설정·카드·분석의 신규 학습 동의와 과거기본값 상속은 모집용 모드에서 후속 차단 중. 과거동의·철회·사람평가 유지."
+    ],
+    "active_lanes": [
+      {
+        "agent": "/root/reward_ir_without_hitl",
+        "task": "모집평가모드와 서버응답확인 철회",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "unpublished": "앱 설정/card/analyze, appsvc/delivery/upload, 모집모드상수·시험·QA"
+      },
+      {
+        "agent": "/root/app_retry_flow",
+        "task": "재라벨 연결 성분별 IR 집계와 모호성",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "unpublished": "db271의3서버파일복사, IR API/시험,679읽기·체인QA"
+      }
+    ],
+    "remaining": [
+      "최신 모집모드 웹검증과 APK 고정 빌드",
+      "재라벨 반복체인·명시적불만/linked_rating·삭제/만료 등 후속 회귀",
+      "실제 OAuth·운영 검수 제출·물리기기·100명수용 미검증",
+      "기기저장소 영구정지의 화면전체대기와 저장중계정전환원자성 미완료",
+      "캠페인별실제지급·응답자격분모·영상바이트동일성·비용 미확인"
+    ],
+    "restrictions": "로컬Git/기존인증. 추가배포·병합·유료호출·상한변경없음. 모델파이프라인/리워드알고리즘범위밖. 강제compact호출없음.",
+    "next_checkpoint_due": "2026-11-12T15:10:00+09:00"
+  },
+  "checkpoint_1440": {
+    "at": "2026-11-12T14:40:14.885418+09:00",
+    "integration_remote": "ebd1f6ce03b94c42ca148fd8cf8f8216591fc2ba",
+    "ir_remote": "64ad21c1bbc0eb6a76b9deb178b146ba28e0ac3c",
+    "app_evidence": "docs/handoffs/S15P31E109-591/qa-recruitment-mode-20261112/README.md",
+    "verified": [
+      "앱 시험240개·타입 검사·200파일 해시·격리 웹9시나리오",
+      "Jira591 댓글326828,574 댓글326829,679 댓글326854 본문 확인",
+      "MR494/518 최신 본문·Draft·종료 이슈0 원격 재조회"
+    ],
+    "remaining": [
+      "고정 ebd1f6ce03 APK 빌드·증거",
+      "관리자 IR 화면 계정 변경 응답/기간 변경 표시 보완·기본 시험 등록",
+      "관리자 IR 실화면 검증: CUA 현재 URL 판별 중단으로 미검증",
+      "물리기기·OAuth·운영 제출·100명 수용·저장소 영구 정지 미완료"
+    ],
+    "next_hourly_report": "2026-11-12T15:10:00+09:00",
+    "constraints": "운영 배포·병합·유료 호출·한도 변경 없음. 강제 compact 실행하지 않음."
+  },
+  "hourly_checkpoint_1510": {
+    "observed_at": "2026-11-12T15:09:12.769404+09:00",
+    "deadline": "2026-11-12T18:00:00+09:00",
+    "integration_remote": "82efe3e23c6f4a9effc66f5049b6b382f82e995f",
+    "ir_remote": "157a43aac859c542cc515dc1ced27acd172fedd8",
+    "evidence": {
+      "participant_app": "ebd1 신규 학습 차단·평가 철회: 240시험/격리웹9. 저장장벽82efe 후 앱244/typecheck 통과. 최신 전체 화면 조합은 미검증.",
+      "apk": "ebd1 ARM64 QA 후보 104988166bytes SHA256 05b5890e6fbe0d88050d638d5f612778b354ea94eb2dce12c2a4356ab81a730f. Debugv2·16KB정렬·입력200/LFS26/번들8 검증. 이후 저장장벽 미포함.",
+      "ir": "체인2153/관리자876b. 별도 앱214시험/typecheck, IR HTTP1개. 웹고정입력194/LFS26/맵6/출력84 검증. 실제UI는 CUA URL판별오류로 미검증.",
+      "qa_origin": "15:02 fetch ef97bddc45d32d56d7ba012566ad32092572e8e7 동일. !500 closed/unmerged, !494/518 Draft."
+    },
+    "jira_comments": {
+      "574": "326938",
+      "591": "326939",
+      "679": "326973"
+    },
+    "active_lanes": [
+      {
+        "agent": "/root/app_retry_flow",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "task": "저장 기한·늦은 실행 차단·미확정 신청 복구",
+        "state": "미게시 구현 중"
+      },
+      {
+        "agent": "/root/reward_ir_without_hitl",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "task": "선택 submission_id 기반 서버 재시도 보호",
+        "state": "검토 후 구현 승인, migration/계산식 변경 금지"
+      }
+    ],
+    "remaining": [
+      "저장장벽 후 RewardApply 전체 연결·복구·회귀",
+      "screened_out 응답 유실 재시도 계약·동시성 검증",
+      "관리자 IR 실화면·큰글씨·실제인증",
+      "실기기·운영 검수 제출·100명 수용 미완료",
+      "캠페인 실제 지급·응답자격·영상동일성 미측정"
+    ],
+    "constraints": "운영배포·병합·유료호출·한도변경 없음. V33/authV5/메일비활성/하루10 유지. 모델·파이프라인/보상계산 범위밖. 강제compact 실행하지 않음.",
+    "next_checkpoint_due": "2026-11-12T16:10:00+09:00"
+  },
+  "checkpoint_1540": {
+    "observed_at": "2026-11-12T15:42:48.640545+09:00",
+    "integration_remote": "63d432a912a31983166a022b5d8870ff2954d69e",
+    "server_contract": "fb72ca45ab: 선택 UUID 재시도19개 통과, 운영 미반영",
+    "app_guard": "f86a2eb54: 앱264/typecheck, 화면 로직12개는 React/네트워크 모사",
+    "extra_regression": "63d432a912: 기존 리워드14/평가영상1 통과. 실패·오류·건너뜀0. 격리DB/가짜HTTP. 기존19개와 별도 회차",
+    "jira_591_comment": "327093",
+    "mr494_note": "3055998",
+    "remaining": [
+      "앱 v1 지원 확인·동일 키 복구·수정 후 새 신청 및 points/card 진입 미게시 구현 중",
+      "고정 fb72/f86 코드 읽기 갱신 중",
+      "실제 화면·인증·물리기기·운영 제출·100명 수용 미검증"
+    ],
+    "next_hourly_report": "2026-11-12T16:10:00+09:00",
+    "constraints": "배포·병합·유료호출·한도변경 없음. 강제 compact 실행 없음."
+  },
+  "team_messages_followup_1600": {
+    "source": "사용자가 직접 전달한 axMap 쪽지 요약. 도구의 쪽지 없음 응답은 전체 수신 부재 근거가 아니며 이전 단정을 정정함.",
+    "email": "진미리 14:35/15:08 보고: 네이버 SMTP 설정/로그인 시험 완료, 발송비활성·0건, 발신 cooking__table@naver.com. 사용자 전달이며 운영 설정 직접 확인 아님. 하루 약200통은 비공식·미확인.",
+    "email_route": "통합 d3b199ba의 apps/cooking_app/src/app/email-action.tsx 존재 확인; 신규 중복구현 대신 운영 /app/email-action 정적경로 포함 여부 조사. 발송활성·배포 승인 없음.",
+    "account_switch": "Jira690 직접 조회: 모진성 앱·서버 수정/에뮬레이터 재확인 기록, MR527 Ready 보고. 새 APK 포함·통합 상태는 별도확인. 중복수정하지 않음.",
+    "accessibility": "이예승 실기기QA 보고: 아이콘 버튼 읽기 이름 앞 쉼표, QA리스트11장. 본인담당이므로 근거·반영상태 확인, 원인 추정이며 미확정."
+  },
+  "hourly_checkpoint_1610": {
+    "observed_at": "2026-11-12T16:11:23.543620+09:00",
+    "integration_remote": "99f0d1463582a9a45a7cc135b2b8d3a48e97e196",
+    "ir_remote": "df9126efbb452cf5592a77e1552fefeff4749db6",
+    "published_commits_since_handoff_4059": "60 (두 브랜치 합집합, 기능 개수 아님)",
+    "app": "d3b199ba 앱280/typecheck. 동일원본 복구/종료모집 검색오류/명시재신청. 실제UI·기기 미검증",
+    "server": "99f0d146 v2원본고정20시험. Jackson2/3 실패수정후 재검증",
+    "http": "고정99f0d146의 실제앱어댑터→격리Spring/DB 연결 통과. fakeauth/loopback영상, 실제인증 미검증. 증거 동반 게시",
+    "jira591": "327228",
+    "ir": "df9126efbb 최종초안일치 설명. 상세전후이력 화면 미완료",
+    "team": "메일화면 통합존재/master없음. 진미리 쪽지 보냄 20261112T070530Z-Joon Jang-메일-확인-암호-재설정-화면은-통합-브랜치에-있으며-운영-경로-검증이-남-6640b488. 690 모진성 MR527 보존, APK 미포함. 아이콘접근성 이예승담당",
+    "resources": "C사용862.1GiB/여유91.0GiB. CPU순간97%, Defender23.3%, Git여러개4~5%. Docker19.44GiB backing은17.4GB컨테이너 포함. 전체폴더조사중. 삭제없음",
+    "active": [
+      "Terra medium: 최신99f0d146 ARM64 APK를 CPU제한 빌드 후 Desktop 새파일 복사",
+      "Terra medium: 원본Git/LFS/영상 및 worktrees 저장용량 읽기전용조사"
+    ],
+    "remaining": [
+      "IR 상세 전후이력 조회",
+      "메일 운영경로·실메일·실인증",
+      "690및접근성수정 후보반영 확인",
+      "실기기 설치·폴드접힘·운영제출·100명 수용"
+    ],
+    "constraints": "배포·병합·유료호출·한도변경없음. 강제compact없음. 추가SMTP설정은팀보고/발송비활성 유지.",
+    "next_checkpoint_due": "2026-11-12T17:10:00+09:00"
+  },
+  "public_email_route_observation_1627": {
+    "method": "인증/토큰 없는 공개 GET만. 메일/비번POST 없음",
+    "url": "https://k15e109.p.ssafy.io/app/email-action?purpose=verify",
+    "status": 200,
+    "html_bytes": 1472,
+    "bundles": [
+      {
+        "file": "index-cc88a33ea7ffc50c8f35597c559f5169.js",
+        "bytes": 1116812
+      },
+      {
+        "file": "__common-a64335a5f7aa777bf37a280b1147260b.js",
+        "bytes": 832789
+      }
+    ],
+    "observation": "두 주요 번들에서 email-action,email/verify,email/reset 문자열0. 동적다른청크/렌더검증아니므로 부재확정이 아님. 200은SPA껍데기접근만 증명; 운영메일화면완료로보지않음."
+  },
+  "review_followup_1634": {
+    "source": "axMap 전체 목록과 ID 본문 직접조회. 기본 inbox는 없음 반환했지만 실제수신존재 확인; 부재단정금지",
+    "review_note": "20261112T072934Z-ahwlstjd57-리뷰-518-494-리워드-쪽-동시성-시험-통과-병합-전-고칠-점-3가지-59c84579",
+    "master": "8133a1b855 fetch 확인. 690은팀쪽지상master반영, 통합99f0 APK미포함",
+    "migration": "master V34record_cover와 분기V34audit충돌. 두worktree에서 미적용V34~37을V35~38로재배치, masterV34정확바이트인수. 기존V1~33변경금지. 격리회귀진행중/미게시",
+    "gate_label": "OpenAPI G1_recruitment_basis enum보완중, 앱/관리자문구후속",
+    "policy": "train=false를모집지급차단으로재도입하지않음. 사용자결정대로학습동의와평가철회분리. 보상조건임의수정없음",
+    "reply_note": "20261112T073343Z-Joon Jang-리워드-리뷰-반영-미적용-번호-검사-문구-수정-학습-동의와-평가-철회는--05634e1b",
+    "accessibility_correction": "이예승13:33 원문에서 C-02는장효준담당임을확인. 이전이예승담당분류정정. APK완료후아이콘접근성이름수정/회귀진행예정",
+    "remaining": "master충돌17곳은리뷰보고, 해결/병합했다고주장하지않음. IR상세이력은후속대기."
+  },
+  "resource_audit_1617": {
+    "disk_used_gib": 862.1,
+    "disk_free_gib": 91.0,
+    "cpu_samples": "Defender23~31%, Mattermost합12.5%, Git합변동4~18%, DockerWSL6.6%, SearchIndexer약5%;순간값/유일원인단정금지",
+    "original_git": "103GiB(그중LFS98GiB/objects1.8GiB/git-worktrees2.7GiB 포함)",
+    "original_video": "9.6GiB",
+    "dataset": "24MiB",
+    "docker_vhdx": "19.44GiB(컨테이너쓰기레이어17.4GB 포함)",
+    "android_bytes": 5138130944,
+    "temp_bytes": 4770237440,
+    "npm_cache_bytes": 569541632,
+    "downloads_bytes": 1233242112,
+    "m2_bytes": 255766528,
+    "gradle_bytes": 9434112,
+    "remaining": "codexworktrees 단일du 진행중, Desktop부모추가스캔미시작. 하드링크/할당공유미검증, 임의합산금지. 삭제없음",
+    "apk_resources": "DockerCPU2, Gradleworkers2/parallelfalse. Ninja22프로세스가별도생겨최대메모리약9.1GiB. 후속명령네이티브병렬도제한필요. 현재재시작없음"
+  },
+  "naver_email_limit_evidence": {
+    "checked_date": "2026-11-12",
+    "url": "https://help.naver.com/service/30029/contents/21159",
+    "finding": "공식안내는 구체적발송제한정책 비공개. 공개1회수신인100명은하루SMTP발송량이아님. 비공식200통을확정상한으로사용하지않음.",
+    "smtp_errors_url": "https://help.naver.com/service/30029/contents/21289?lang=ko&osType=COMMONOS",
+    "smtp_errors": "452 4.7.1은발송한도초과안내. 실제설정변경/발송없음."
+  },
+  "browser_qa_policy_1708": {
+    "observed_at": "2026-11-12T17:08:40.217194+09:00",
+    "user_direction": "이 컴퓨터에서 앞으로 APK 빌드를 하지 않고 휴대폰 화면 비율의 브라우저 또는 동등한 로컬 화면으로 QA한다. 관련 빌드 산출물 정리 요청.",
+    "cleanup_state": "자동 승인 검사에서 삭제 명령 실행 전 blocked by policy. 파일·컨테이너 미삭제. 우회하지 않음.",
+    "targets": "전용 robotable-apk-20261112 컨테이너(20.5GB 쓰기층), 통합 dist-native/apk-20261112/source/.candidate* 확인된 5폴더, output APK4개, Desktop QA APK1개",
+    "preserve": "Git 소스·Jira/QA 증거·웹 QA 산출물·공유 호스트SDK·DB",
+    "known_files_bytes": 892165544,
+    "c_free_before_attempt_bytes": 133646438400,
+    "browser_qa": "Terra 앱 담당이 IR 상세 화면을 휴대폰 비율로 준비. 실제 CUA 화면 검증은 진행 중이며 성공 미확정.",
+    "apk_delivery": "기존 Desktop 99f0 APK는 아직 존재하나 앞으로 QA수단으로 사용하지 않음."
+  },
+  "hourly_checkpoint_1710": {
+    "observed_at": "2026-11-12T17:11:05.967487+09:00",
+    "deadline": "2026-11-12T18:00:00+09:00",
+    "integration_remote": "b44a04a5b89c7e7a4b5bdf301cb4784620b398d1",
+    "ir_pushed": "deaa017c8b38486bcf21f0093e698abe51a6a80d",
+    "completed": [
+      "99f0 ARM64 빌드 증거 dce44aa3ff 및 Jira574 327424 보존. 이후 사용자 지시로 추가 APK빌드 중단.",
+      "V34 master 사진 저장과 V35~V38 재번호: 통합 fa594931b5/IR 7ecc37aee0. 격리 시험 4개, Jira591 327476 및 MR494 3057083/MR518 3057128.",
+      "C-02 장식아이콘 및 상태 의미 보존, G1 문구 b44a04a5b8. 앱283개·타입 검사 통과; 실제 TalkBack 미검증.",
+      "reader591 0ed9f4ef5a: 고정소스30개·17단계 해시/줄범위 검증.",
+      "IR 상세API deaa017c8b: 상세·기존집계 HTTP2개 통과. 라벨/구간 전후·가명 연결·권한·413 경계."
+    ],
+    "in_progress": [
+      "IR 상세 화면 및 실제클라이언트→격리HTTP 합격 근거 인수·게시 대기",
+      "휴대폰비율 브라우저QA 준비, 실제 화면 미확정",
+      "reader679 및 상세fixture 증거 미커밋"
+    ],
+    "cleanup": "사용자 요청 삭제는 실행전 정책 거절. 정확한 수동 삭제 경로 안내. 파일/컨테이너 미삭제.",
+    "remaining": [
+      "실제 OAuth·운영 제출·실기기·100명 수용 미완료",
+      "메일 운영화면·실메일 검증 미완료/발송 활성화 안함",
+      "690 계정전환 통합 후보 반영 미완료",
+      "master 충돌 미해결·추가병합/배포 없음"
+    ],
+    "constraints": "운영배포·병합·유료호출·한도변경 없음. 강제compact 기능 실행 안함.",
+    "next_checkpoint_due": "2026-11-12T18:00:00+09:00"
+  },
+  "policy_update_1722": {
+    "at": "2026-11-12T17:23:16.856820+09:00",
+    "notice": "20261112T080819Z-Joon Jang-공지-테스트-기간-앱-동의-정책-전원-동의-영구-보관으로-가정하고-11--f8a87392",
+    "review": "20261112T072934Z-ahwlstjd57-리뷰-518-494-리워드-쪽-동시성-시험-통과-병합-전-고칠-점-3가지-59c84579",
+    "user_authorized": "테스트빌드 동의UI/스위치 제거, 모든항목정책상동의/근거 모집때종이로받음, 모집자동만료·철회삭제비활성/무기한보관, 리워드동의검사통과. 공개배포전복구문서.",
+    "implementation": "일반기본off, 명시테스트빌드·캠페인·서버flag와 공개capability. 실제개인동의이력생성X/individual_confirmation unknown. 실제계정·기록삭제기존유지. 모델학습export제외유지. V39작업중/미게시.",
+    "already_published": "재번호두분기/G1세곳완료. IR상세화면 c80797c59b 원격확인/Jira679327557. MR494/518본문재조회/Draft/closes0.",
+    "master": "43af96654ee2b09eb17e9b7c9af004f55fd10277 fetch. 최대V34. 690필수함수·두409·시험존재읽기확인. master병합/충돌해소미실행.",
+    "remaining": "690소스인수/등록시험·새정책회귀·모바일화면·공개배포복원체크. 운영등미검증경계유지"
+  },
+  "home_handoff_20261112": {
+    "written_at": "2026-11-12T17:47:35.400378+09:00",
+    "stop_reason": "사용자가 퇴근/컴퓨터종료를 위해 현재 마디까지만 끝내고 집에서 새 세션으로 재개하도록 지시함. 새 작업 중단.",
+    "integration_source_head": "d34e464cba74f4bb64281a2f7079afbdd91bc5c8",
+    "integration_branch": "feat/S15P31E109-573-review-ir-qa",
+    "ir_remote": "c80797c59be705ebac10dbdfdf66ef359e56e33d",
+    "ir_branch": "feat/S15P31E109-679-reward-ir",
+    "latest_master_observed": "43af96654ee2b09eb17e9b7c9af004f55fd10277",
+    "latest_work": [
+      "91e43c5f64 종이모집 서버/보관4개회귀",
+      "a30dd016aa 앱동의UI/정책gate289개/typecheck 및360x780합성Chrome",
+      "d34e464cba 목소리근거V40/격리MockMvc1개회귀",
+      "c80797c59b 별도IR상세UI/217개/typecheck/실제adapterloopback/360x780합성Chrome"
+    ],
+    "remaining": [
+      "통합 !494와 IR !518의 의존정렬·재검증; 병합 안함",
+      "master 충돌 및690 signUp/refusal/connect401, POST users 두409, accountswitch npm등록·시험 보존",
+      "실제 앱 multipart→서버 목소리 연결·ffmpeg/실음성 미검증",
+      "130%확대·TalkBack·Fold물리기기·실제OAuth·운영제출·100명수용 미검증",
+      "운영 이메일 /app/email-action 실제렌더·링크·실메일 미검증, 네이버일한도공식비공개",
+      "새정책명시모집/서버설정/운영배포는미실행, 공개전flag복구·일반흐름회귀필요"
+    ],
+    "qa_evidence": [
+      "docs/handoffs/S15P31E109-574/qa-paper-recruitment-20261112/README.md",
+      "docs/handoffs/S15P31E109-591/qa-paper-recruitment-20261112/README.md",
+      "docs/handoffs/S15P31E109-591/qa-paper-voice-20261112/README.md",
+      "별도IR: docs/handoffs/S15P31E109-679/qa-ir-detail-ui-20261112/README.md"
+    ],
+    "processes": "두Terra결과인수/선점공식반납. 자체JVM·PG·웹fixture종료 확인. du PID11984 종료. 컴퓨터종료는실행하지않음. 하위agent영구삭제와완료인수는구별하며 영구삭제미실행.",
+    "storage": "삭제명령정책거절로미실행, 사용자에게정확경로안내. 사용자수동삭제여부미확인. du전체합계미완료/admin-operations6.9GiB부분값.",
+    "original_unrelated_changes": [
+      "LabelingStudio.exe",
+      "tools/admin_dashboard/index.html",
+      "tools/labeling_desktop/README.md",
+      "tools/labeling_desktop/app.py",
+      "tools/labeling_desktop/test_enter_flow.py (untracked)"
+    ],
+    "original_changes_note": "원본 Desktop checkout의 기존별도변경을건드리거나이작업커밋에넣지않음. 이파일/실행DB/비밀설정/인증은Git으로자동동기화되지않음.",
+    "resume_prompt": "로보터블 QA·라벨/구간 검수·IR 작업을 로컬 Git과 이 PC의 기존 인증으로 이어가자. 원격은 https://lab.ssafy.com/s15-final/S15P31E109.git 이다. 현재 변경을 보존하고 fetch한 뒤 통합 feat/S15P31E109-573-review-ir-qa(Draft !494)와 별도 feat/S15P31E109-679-reward-ir(Draft !518)의 최신 원격을 확인해라. 이전 PC 절대 경로를 재사용하지 말고 적절한 로컬 작업 트리를 찾아라.\nAGENTS.md, docs/handoffs/S15P31E109-573/coordination/README.md와 checkpoint.json의 home_handoff_20261112, docs/qa/index.md를 먼저 읽고 새 종료 기한을 확인해라. 지난 09시/18시 종료 지시를 그대로 실행하지 마라.\n종이 동의 테스트 정책은 일반 기본 off의 명시 빌드·서버 flag·새 모집에서만 적용한다. 개인 클릭 동의 이력은 만들지 않고 개인 종이 확인은 unknown으로 둔다. 평가 자료는 학습에 넣지 않는다. 공개 전 복구 체크를 읽고 기존 무기한 보관 자료·DB 이력을 임의로 삭제/repair하지 마라.\nAPK를 다시 빌드하지 말고 휴대폰 비율의 로컬 브라우저 QA를 이어가라. 통합/IR은 아직 합쳐지지 않았고 master690 계정 전환 수정 인수·충돌 해소도 남아 있다. 새 병합·운영 배포·유료 호출·한도 변경은 하지 마라. 모델/파이프라인과 리워드 계산식은 범위 밖이다.\n구현은 Terra medium 최대 두 세션. 각 QA의 절차·환경·실행 결과·증거를 기존 Jira와 Git에 이어 기록하고 한국어 제목 검사 후 마디별 commit/push, 매시간 인수 기록을 남겨라. 실제 OAuth·운영 제출·물리 기기·100명 수용·음성 multipart 실연동·메일 실발송은 완료로 간주하지 마라. 강제 compact를 실행했다고 말하지 마라."
+  }
+}

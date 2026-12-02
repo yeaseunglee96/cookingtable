@@ -1,0 +1,257 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-766",
+  "title": "오프라인 로그아웃 마무리",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-766",
+  "issues": [
+    {
+      "key": "S15P31E109-766",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-766",
+      "relation": "implements"
+    }
+  ],
+  "snapshot": {
+    "head": "a6147aad840d2dd6e1776759b7221659558127b2",
+    "dirty": false,
+    "digest": "2565789b99d334c186c9068df65d8da5d582a07b5d5456ef7f2f646f0f860af4",
+    "mode": "commit-blob-hashes"
+  },
+  "sources": {
+    "core": {
+      "path": "apps/cooking_app/src/lib/logoutcore.ts",
+      "sha256": "4a0085f6580af39b2ac4c34e82c4d4a27effe07d4608a3135fec70f28cfefb79",
+      "start_line": 16,
+      "end_line": 44,
+      "commit": "a6147aad840d2dd6e1776759b7221659558127b2"
+    },
+    "logout": {
+      "path": "apps/cooking_app/src/lib/auth.native.ts",
+      "sha256": "31751f1926143dcb9433c7e81d4b4740c9327f07470a5df7d334dead0cd1c579",
+      "start_line": 122,
+      "end_line": 138,
+      "commit": "a6147aad840d2dd6e1776759b7221659558127b2"
+    },
+    "pending": {
+      "path": "apps/cooking_app/src/lib/auth.native.ts",
+      "sha256": "31751f1926143dcb9433c7e81d4b4740c9327f07470a5df7d334dead0cd1c579",
+      "start_line": 143,
+      "end_line": 187,
+      "commit": "a6147aad840d2dd6e1776759b7221659558127b2"
+    },
+    "web": {
+      "path": "apps/cooking_app/src/lib/auth.ts",
+      "sha256": "f420dcc29102f6fba9c2d62251c64ea4cf256e2ce165165b24d9c60742040c02",
+      "start_line": 103,
+      "end_line": 141,
+      "commit": "a6147aad840d2dd6e1776759b7221659558127b2"
+    },
+    "settings": {
+      "path": "apps/cooking_app/src/app/(tabs)/settings.tsx",
+      "sha256": "4e2258308477020db0394c564a4d5258ee4a23f1dceaa360ebdbaee87fca8c04",
+      "start_line": 139,
+      "end_line": 144,
+      "commit": "a6147aad840d2dd6e1776759b7221659558127b2"
+    },
+    "tests": {
+      "path": "apps/cooking_app/tests/logoutcore.test.ts",
+      "sha256": "177b15c80a6889bb3f8b6f4192ed48d8cde2a12db49da08ec2e1d53d458f9c81",
+      "start_line": 11,
+      "end_line": 20,
+      "commit": "a6147aad840d2dd6e1776759b7221659558127b2"
+    },
+    "flow": {
+      "path": "apps/cooking_app/tests/logoutflow.test.ts",
+      "sha256": "8c06e3813d27c9918e145fb246602c63fddb906d622157b2b3d2ac950d19bd39",
+      "start_line": 58,
+      "end_line": 71,
+      "commit": "a6147aad840d2dd6e1776759b7221659558127b2"
+    }
+  },
+  "steps": [
+    {
+      "id": "core",
+      "title": "다시 보낼지 정하는 규칙",
+      "source_ids": [
+        "core"
+      ],
+      "explanation": "finished는 로그인 서비스가 답을 줬으면(429와 5xx 제외) 더 보낼 것이 없다고 봅니다. 서버는 모르는 토큰이나 이미 끝난 토큰에도 204를 주므로 다시 보내도 안전합니다. finishAll은 남긴 로그아웃을 차례로 보내다가 답이 없는 첫 번째에서 멈춥니다. stillPending은 보내는 동안 새로 남긴 것을 지키고, logoutLine은 설정 화면 문구를 고릅니다.",
+      "input": "HTTP 상태(답이 없으면 0)",
+      "output": "끝남 / 나중에",
+      "reason": "비행기 모드에서는 상태 0이라 나중에로 갑니다.",
+      "question": "오프라인에서 남긴 것이 많으면 하나씩 기다리나요?",
+      "answer": "아니요. 첫 번째가 답이 없으면 바로 멈춥니다.",
+      "next": [
+        "logout"
+      ]
+    },
+    {
+      "id": "logout",
+      "title": "휴대폰 로그아웃",
+      "source_ids": [
+        "logout"
+      ],
+      "explanation": "휴대폰의 로그인(갱신 토큰)을 먼저 지우고 서버에 로그아웃을 5초 제한으로 보냅니다. 답이 없으면 그 토큰을 보안 저장소의 남긴 목록에 넣고 1분 뒤 다시 보낼 예약을 걸고 \"later\"를 돌려줍니다. 앞의 분석 알림 해제도 같은 5초 제한을 둬 답 없는 네트워크에서 로그아웃 전체가 멈추지 않게 했습니다.",
+      "input": "로그아웃 버튼",
+      "output": "done / later",
+      "reason": "예전에는 실패를 무시하고 다시 보내지 않아 서버 로그인이 만료(14일)까지 남았습니다.",
+      "question": "오프라인에서도 휴대폰은 바로 로그아웃되나요?",
+      "answer": "네. 토큰을 먼저 지우므로 휴대폰을 넘겨줘도 로그인이 남지 않습니다.",
+      "next": [
+        "pending"
+      ]
+    },
+    {
+      "id": "pending",
+      "title": "남긴 로그아웃 보내기",
+      "source_ids": [
+        "pending"
+      ],
+      "explanation": "sendLogout은 토큰 하나를 보내고 상태를 돌려줍니다. 남긴 목록은 editPending으로 한 번에 하나씩만 고쳐, 보내는 도중 새 로그아웃이 더해져도 잃지 않습니다. finishLogouts는 앱 시작, 화면 복귀(AppState active), 로그인 시작, 그리고 남은 것이 있는 동안 1분마다 돕니다.",
+      "input": "보안 저장소의 남긴 토큰",
+      "output": "서버 로그아웃, 끝난 토큰 삭제",
+      "reason": "연결이 돌아오면 사용자가 아무것도 안 해도 서버 로그인이 끝납니다.",
+      "question": "다음 사람이 로그인하면 그 로그인이 끊기나요?",
+      "answer": "아니요. 남긴 것은 이전 로그인의 토큰이라 새 로그인과 상관없습니다.",
+      "next": [
+        "web"
+      ]
+    },
+    {
+      "id": "web",
+      "title": "웹 로그아웃",
+      "source_ids": [
+        "web"
+      ],
+      "explanation": "웹은 갱신 토큰이 HttpOnly 쿠키라 페이지가 볼 수 없습니다. 서버 로그아웃이 답을 못 받으면 표시만 남기고, 페이지가 열리거나 다시 보이거나 온라인이 되면 쿠키와 함께 다시 보냅니다. 그 사이 새 로그인이 시작됐으면(hint) 쿠키가 새 로그인의 것이라 보내지 않고, 새 로그인 전에는 beforeLogin이 먼저 마무리합니다.",
+      "input": "로그아웃 버튼, 온라인 이벤트",
+      "output": "done / later",
+      "reason": "새 로그인이 쿠키를 바꾸면 이전 로그인을 끝낼 길이 없어서입니다.",
+      "question": "새 로그인을 실수로 끊을 수 있나요?",
+      "answer": "hint가 켜져 있으면 보내지 않으므로 끊지 않습니다.",
+      "next": [
+        "settings"
+      ]
+    },
+    {
+      "id": "settings",
+      "title": "설정 화면 안내",
+      "source_ids": [
+        "settings"
+      ],
+      "explanation": "서버 로그아웃이 미뤄졌으면 화면 알림(toast)으로 \"로그아웃했어요\"와 \"인터넷에 연결되면 서버에서도 로그인을 끝낼게요\"를 띄웁니다. 설정 화면의 안내 줄(svcMsg)은 접혀 있는 시험 기능 칸 안에서만 보여서, 에뮬레이터에서 비행기 모드로 로그아웃했을 때 화면에는 아무 안내가 없었습니다.",
+      "input": "로그아웃 결과",
+      "output": "화면 알림과 안내 줄",
+      "reason": "예전에는 오프라인에서도 정상처럼만 보였습니다.",
+      "question": "온라인 로그아웃도 알림이 뜨나요?",
+      "answer": "아니요. 온라인은 예전처럼 프로필이 '로그인하지 않았어요'로 바뀌는 것으로 끝납니다.",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "시험",
+      "source_ids": [
+        "tests"
+      ],
+      "explanation": "응답별 판단, QA 순서(오프라인에서 남김 → 연결 뒤 204 → 남은 것 없음), 첫 무응답에서 멈춤, 예외와 503, 보내는 중 더해진 것 보존, 중복과 개수 제한, 문구를 봅니다.",
+      "input": "tsx --test tests/logoutcore.test.ts",
+      "output": "7개 통과",
+      "reason": "React Native 없이 돕니다.",
+      "question": "실제 로그인 코드도 시험하나요?",
+      "answer": "다음 단계의 통합 시험이 auth.native.ts를 그대로 돌립니다.",
+      "next": [
+        "flow"
+      ]
+    },
+    {
+      "id": "flow",
+      "title": "실제 휴대폰 로그인 코드 통합 시험",
+      "source_ids": [
+        "flow"
+      ],
+      "explanation": "auth.native.ts를 그대로 묶고 보안 저장소, 네트워크, 타이머, 앱 상태만 바꿔 끼웁니다. 비행기 모드 로그아웃은 바로 later를 돌려주고 휴대폰 로그인을 지운 뒤 토큰을 남깁니다. 연결 뒤 앱으로 돌아오면 그 토큰으로 /logout을 보내고 남긴 것을 지웁니다. 온라인, 503 뒤 자동 재전송, 앱 시작 때 전송, 답 없는 네트워크, 두 번 남긴 경우도 봅니다.",
+      "input": "tsx --test tests/logoutflow.test.ts",
+      "output": "6개 통과, 고치기 전 코드에서는 6개 모두 실패",
+      "reason": "운영 서버에 요청하지 않고 실제 코드의 순서를 확인합니다.",
+      "question": "타이머는 진짜인가요?",
+      "answer": "1/100로 줄인 진짜 타이머라 60초 재전송도 0.6초에 확인됩니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "core",
+      "to": "logout",
+      "kind": "calls",
+      "source_ids": [
+        "core",
+        "logout"
+      ],
+      "explanation": "logout이 finished와 addPending을 씀"
+    },
+    {
+      "from": "logout",
+      "to": "pending",
+      "kind": "calls",
+      "source_ids": [
+        "logout",
+        "pending"
+      ],
+      "explanation": "남기고 다시 보냄"
+    },
+    {
+      "from": "pending",
+      "to": "web",
+      "kind": "reading_order",
+      "source_ids": [
+        "pending",
+        "web"
+      ],
+      "explanation": "같은 일을 웹에서"
+    },
+    {
+      "from": "web",
+      "to": "settings",
+      "kind": "reading_order",
+      "source_ids": [
+        "web",
+        "settings"
+      ],
+      "explanation": "화면 안내"
+    },
+    {
+      "from": "settings",
+      "to": "tests",
+      "kind": "reading_order",
+      "source_ids": [
+        "settings",
+        "tests"
+      ],
+      "explanation": "시험"
+    },
+    {
+      "from": "tests",
+      "to": "flow",
+      "kind": "reading_order",
+      "source_ids": [
+        "tests",
+        "flow"
+      ],
+      "explanation": "통합 시험"
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-766",
+    "walkthrough_id": "S15P31E109-766",
+    "snapshot_digest": "2565789b99d334c186c9068df65d8da5d582a07b5d5456ef7f2f646f0f860af4"
+  },
+  "limitations": [
+    "분석 알림 기기 해제는 오프라인이면 다시 보내지 않습니다. 그 로그인의 접근 토큰이 필요해서이며, 이 휴대폰이 이전 계정의 분석 알림을 받을 수 있습니다.",
+    "웹에서 새 로그인 직전에 서버가 5xx로 답하면 새 로그인이 쿠키를 바꿔 이전 로그인은 만료까지 남습니다.",
+    "휴대폰에 남기는 로그아웃은 최근 5개까지입니다.",
+    "tests/logoutcore.test.ts는 package.json의 npm test 목록에 아직 없습니다(이예승 760 선점 중). 따로 실행했습니다."
+  ]
+}

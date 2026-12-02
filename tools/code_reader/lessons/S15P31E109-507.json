@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-507",
+  "title": "5060 화면 개선 결정 트리의 선택과 미리보기 읽기",
+  "issues": [
+    {
+      "key": "S15P31E109-507",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-507"
+    }
+  ],
+  "snapshot": {
+    "head": "2600e8b3d5d0972114339d7ce7850e476592f10c",
+    "dirty": false,
+    "digest": "63b5d7655673652ca03ec2f37adce9fedda595458a359697a79847899710c6df",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "tree": {
+      "path": "docs/design/20261109_S15P31E109-507_5060_decision_tree/decision_tree.html",
+      "sha256": "524b3cdcaf9be81291516cdf03e8d666dd4a2de16b25ea66636ec60dcca1f946",
+      "start_line": 1,
+      "end_line": 146,
+      "commit": "2600e8b3d5d0972114339d7ce7850e476592f10c"
+    },
+    "preview": {
+      "path": "docs/design/20261109_S15P31E109-507_5060_decision_tree/preview_panel.html",
+      "sha256": "834f25efcd202566247299de617d72904be65c17c31871939dbfde21ad66ad1c",
+      "start_line": 1,
+      "end_line": 79,
+      "commit": "2600e8b3d5d0972114339d7ce7850e476592f10c"
+    },
+    "options": {
+      "path": "docs/design/20261109_S15P31E109-507_5060_decision_tree/mock/opts.js",
+      "sha256": "d86c47c274540410515982dacf7619bbca178188190b8153bfc608981603dddf",
+      "start_line": 1,
+      "end_line": 57,
+      "commit": "2600e8b3d5d0972114339d7ce7850e476592f10c"
+    },
+    "generator": {
+      "path": "docs/design/20261109_S15P31E109-507_5060_decision_tree/build_tree.py",
+      "sha256": "79e18d640dd01a6c85b178986088951aaaa772dbe74ce8c125810c22f4e2f84d",
+      "start_line": 1,
+      "end_line": 177,
+      "commit": "2600e8b3d5d0972114339d7ce7850e476592f10c"
+    },
+    "guide": {
+      "path": "docs/design/20261109_S15P31E109-507_5060_decision_tree/README.md",
+      "sha256": "266db91a32688e1fa9294b0d771c75db78825d93c2fb0a44431fd08adc33f7eb",
+      "start_line": 1,
+      "end_line": 87,
+      "commit": "2600e8b3d5d0972114339d7ce7850e476592f10c"
+    }
+  },
+  "steps": [
+    {
+      "id": "open",
+      "title": "화면 결정 트리를 열고 선택하기",
+      "explanation": "decision_tree.html은 D1~D11 선택지를 보여 줍니다. 선택값은 현재 브라우저의 localStorage에 저장하며 앱이나 Jira에 보내지 않습니다.",
+      "input": "사용자가 누른 선택지",
+      "output": "브라우저에 저장된 선택 목록",
+      "reason": "공유 자료와 실제 앱 변경을 구분하기 위해 확인합니다.",
+      "source_ids": [
+        "tree"
+      ],
+      "question": "선택하면 실제 앱 설정이 바뀌나요?",
+      "answer": "아닙니다. 현재 브라우저의 선택 목록과 목업 미리보기만 바뀝니다.",
+      "next": [
+        "preview"
+      ]
+    },
+    {
+      "id": "preview",
+      "title": "선택값을 미리보기 화면에 전달하기",
+      "explanation": "preview_panel.html의 params가 선택값을 URL 매개변수로 바꾸고 render가 화면별 iframe이나 원래 앱 캡처를 표시합니다. 고르지 않은 항목에는 권장안을 사용합니다.",
+      "input": "저장된 선택과 기기 폭·큰 글자 옵션",
+      "output": "선택을 반영한 목업 URL 또는 기존 화면 이미지",
+      "reason": "권장 미리보기를 사용자의 최종 선택으로 오해하지 않도록 확인합니다.",
+      "source_ids": [
+        "preview",
+        "options"
+      ],
+      "question": "아직 선택하지 않은 항목은 어떻게 보이나요?",
+      "answer": "REC의 권장값으로 미리 보여 주며 선택 완료로 저장하지는 않습니다.",
+      "next": [
+        "build"
+      ]
+    },
+    {
+      "id": "build",
+      "title": "기존 측정값에서 트리 설명을 생성하기",
+      "explanation": "build_tree.py의 NODES가 선택지를 정의합니다. tree_svg와 node_html이 도식과 선택 카드를 만들고 기존 측정 JSON을 읽어 decision_tree.html에 씁니다. 재생성은 별도 사본에서 실행합니다.",
+      "input": "기존 JSON 측정값과 NODES 선택지 정의",
+      "output": "이 폴더의 decision_tree.html 갱신",
+      "reason": "생성 스크립트가 파일을 덮어쓰는 점과 새 기기 측정이 아니라는 점을 확인합니다.",
+      "source_ids": [
+        "generator",
+        "guide"
+      ],
+      "question": "ZIP을 열기 위해 생성 스크립트를 실행해야 하나요?",
+      "answer": "아닙니다. HTML은 이미 생성돼 있습니다. 스크립트는 자료 편집용이며 기존 파일을 수정합니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "open",
+      "to": "preview",
+      "kind": "data_flow",
+      "source_ids": [
+        "tree",
+        "preview"
+      ],
+      "explanation": "브라우저에 저장한 선택을 읽어 미리보기 설정으로 변환합니다."
+    },
+    {
+      "from": "build",
+      "to": "open",
+      "kind": "data_flow",
+      "source_ids": [
+        "generator",
+        "tree"
+      ],
+      "explanation": "생성 스크립트가 결정 트리 HTML을 갱신합니다."
+    }
+  ],
+  "limitations": [
+    "기존 자료 공유이며 앱 구현·사용자 선택 확정·새 사용자 평가를 포함하지 않습니다.",
+    "클립보드 복사 동작은 이번 확인 범위에 포함하지 않았습니다."
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-507",
+    "walkthrough_id": "S15P31E109-507",
+    "snapshot_digest": "63b5d7655673652ca03ec2f37adce9fedda595458a359697a79847899710c6df"
+  }
+}

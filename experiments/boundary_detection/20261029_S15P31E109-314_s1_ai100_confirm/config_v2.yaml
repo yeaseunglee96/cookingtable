@@ -1,0 +1,53 @@
+# AI100 확인 평가 — 사전 고정 설정 v2(2026-10-29, 채점·정답 읽기 전). 원 설정 config.yaml 은 그대로 보존.
+# 변경은 사용 길이 하나: 클립마다 앞 300초 → 앞 120초.
+# 이유: 이 PC(RTX 4050 Laptop)에서 IVN 이 영상 1초당 약 1.1초(이전 4070 측정 0.755초)로 300초 기준 남은 추출이 10시간 안팎이었고,
+#       첫 실행(Gemma 15/129, IVN 0/129)이 시스템 메모리 부족으로 자동 중단됐다. 사용자가 '앞 2분으로 줄여 재시작'을 선택했다.
+# 이미 앞 300초로 뽑은 Gemma 15클립·PE-Core 129클립은 앞 120행만 잘라 쓴다(프레임별 인코딩이라 같은 프레임. 배치 구성 차이로 BF16/FP16 반올림만 다를 수 있음).
+
+jira: S15P31E109-314
+data:
+  manifest: data/ai_training_100_20261021/manifest.json      # 최신 clips 129개(원본 100개). 폴더 glob 금지
+  mask: data/ai_training_100_20261021/boundary-supervision.json
+  reference: "각 클립 labels.ai.csv 의 구간 시작(첫 구간 제외) = boundary-supervision boundary_candidates.at_s"
+  reference_status: "미검수 AI 참조(reviewed:false). 사람 정답·팀 합의 아님. 2026-10-26 사용자 AI100 입력 승인(ai100_input_policy.json)"
+  media: "Git LFS 원본(메인 작업 트리). 추출 전 각 영상 sha256 == clip_sha256 확인"
+  human_overlap: "S15P31E109-200 메타데이터 감사에서 Dataset 16편과 일치 0건(URL 없는 11편은 독립 증명 아님)"
+  cap_s: 120                     # v2: 클립마다 앞 120초(188분). 클립·원본 수는 그대로. v1 은 300초
+  cluster: original_sha256       # 같은 원본의 여러 클립은 한 묶음
+
+mask:
+  unknown: "boundary-supervision unknown_boundary_intervals_closed_s(30초 계산 이음매 ±1초, 클립 양 끝 ±1초)"
+  cap_edge: "클립이 120초보다 길면 [119, 120]도 알 수 없음 구간으로 추가(잘린 끝)"
+  rule: "알 수 없음 구간 안의 정답 경계와 예측 후보를 모두 채점에서 뺀다. 후보 개수(예산)는 마스크 전에 정한다"
+
+features:                        # 모두 1초에 벡터 하나, 앞 120초
+  gemma:  {model: google/embeddinggemma-2, revision: 914f7f89142e33e77833254d9c9b90c3cef7303b, impl: "sentence-transformers 6.2.0 공식 구현, max_soft_tokens 280",
+           input: "원본 해상도 전체 프레임, ffmpeg fps=4 후 4장마다 1장(s1bench full 경로와 같은 표본)", dtype: "BF16 계산·FP32 저장(S15P31E109-134와 같음. s1bench 기준 특징은 FP32)"}
+  ivn:    {model: revliter/internvideo_next_large_p14_res224_f16, revision: b14495944fe821fbc2fbdd7f01404508ba0d5a6f,
+           impl: "20261021_nokey_internvideo_next_features/extract.py 의 load_model·features 그대로", vector: "clip(4초 16장 창 토큰 평균)", input: "fps=4, 짧은 변 224, 중앙 224"}
+  pecore: {model: timm vit_pe_core_large_patch14_336.fb, impl: "S15P31E109-302 extract_encoders.py run_image 와 같은 전처리(fps=1, 짧은 변 384, timm 기본 변환), FP16"}
+
+decoders: "S15P31E109-302 run_enc.decode 그대로(L2 정규화 후 KTS min_len 3 / 창 변화 wc2·wc3 + ranked_peaks gap 3초). 조합은 combo_enc 처럼 인코더별 정규화 후 이어 붙이고 다시 정규화"
+budgets_per_min: [2, 4, 8]       # 개수 = round(분당 개수 × 사용 길이(분))
+tolerances_s: [0.5, 1, 2, 3, 5]
+matching: "s1bench.evaluate.match(일대일), S15P31E109-301 run.py counts_for·prf·boot_delta 재사용"
+
+methods:
+  reference: gemma__kts          # S1 기준(Gemma · KTS)
+  hypotheses:                    # 판정 대상은 이 두 개뿐
+    H1: gemma+ivn+pecore__wc3
+    H2: ivn__wc2
+  context: [uniform, gemma__wc3, ivn__kts, ivn__wc3, pecore__kts, pecore__wc3, gemma+ivn+pecore__kts]   # 해석용, 판정하지 않음
+
+primary: {metric: pooled F1, budget: 4, tolerance: 3}
+secondary:
+  - {metric: pooled F1, budget: 4, tolerance: 1}
+  - {metric: pooled F1, budget: 4, tolerance: 5}
+  - {metric: pooled F1, budget: 2, tolerance: 3}
+  - {metric: pooled recall, budget: 8, tolerance: 3}
+comparison:
+  bootstrap: {resamples: 2000, seed: 20261029, cluster: original_sha256}
+  claim_rule: "주 지표에서 차이 95% 구간 하한 > 0 앞섬, 상한 < 0 뒤짐, 그 외 차이 확인 안 됨. 두 가설을 따로 판정하고 다중 비교 보정은 하지 않음(보고서에 명시)"
+  decision_note: "앞섬이어도 정답이 AI 참조이므로 S1 기본값 교체는 팀 결정 사항으로 남긴다"
+
+failure_policy: "추출 실패 클립은 사유를 남기고 세 인코더가 모두 있는 클립만 채점. 재시도는 같은 설정으로 한 번, 결과는 별도 기록"

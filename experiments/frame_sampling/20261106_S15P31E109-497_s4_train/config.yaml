@@ -1,0 +1,80 @@
+jira: S15P31E109-497
+model: Qwen/Qwen3.5-2B
+revision: 15852e8c16360a2fea060d615a32b45270f8a8fc
+reference_status: model_agreement_not_accuracy
+human_reviewed: false
+input_policy: AI100_user_authorized_AI_pseudo_labels
+runs:
+  student_s3: v4
+  training: v5
+  comparison: v6
+s3:
+  adapter: s15p31e109-435/day9/out/pod/train/ckpt_ep2
+  interval_seconds: 3
+  images_per_window: 8
+  partial_windows: true
+  train_clips: 36
+  frames: 9561
+  windows: 1210
+  width_px: 448
+  resampling: Pillow_default_BICUBIC
+s4:
+  core_seconds: 240
+  context_each_side_seconds: 12
+  max_additional_boundaries_per_core: 15
+  max_chars_per_chunk_step: 120
+  input_fields: [verb, object, state, visibility, times]
+  compression: lossless_run_length_with_all_timestamps
+training:
+  cores: 137
+  epochs: 2
+  micro_batch: 1
+  accumulation: 4
+  optimizer: AdamW
+  lr: 0.0001
+  weight_decay: 0.01
+  weight_decay_note: Torch_AdamW_default_not_overridden
+  scheduler: none_constant_lr
+  gradient_clip_norm: 1.0
+  gradient_checkpointing: true
+  use_reentrant: false
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  dtype: bfloat16
+  seed: 0
+  max_tokens: 4096
+  max_train_seconds: 1080
+  loss: exact_generation_prefix_masked_answer_plus_EOS
+inference:
+  temperature: 0
+  max_output_tokens: 1200
+  max_model_len: 6144
+  max_num_seqs: 8
+  max_num_batched_tokens: 4096
+  kv_cache_gib: 2
+  enforce_eager: true
+  enable_flashinfer_autotune: false
+  image_limit: 0
+  video_limit: 0
+  thinking: false
+postprocess:
+  order: sort_by_observed_timestamp
+  duplicate_time: keep_first_wording_and_report_raw
+  continuation_summary: preserve_summary_parts_and_unique_clauses
+  metric_boundaries_unchanged_by_summary_fix: true
+evaluation:
+  select: first_6_macro_F1_at_5s_then_2s_then_ep1
+  confirm: last_4_previously_exposed_clips
+  final18_used: false
+  tolerances_seconds: [2, 5]
+  boundary: start_minus_0.5_first_omitted
+  failed_clip: F1_zero_never_excluded
+budget:
+  cap_usd: 20
+  reserve_usd: 2
+  do_not_reset_at_UTC_midnight: true
+  reserved_hourly_usd: 0.65
+  allocated_hourly_usd: 0.57
+  final_run_max_minutes: 30
+  final_absolute_cutoff_utc: 2026-11-07T01:00:00Z

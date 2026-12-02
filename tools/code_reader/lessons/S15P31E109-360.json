@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-360",
+  "title": "기록 되살리기 보완(배지·영상 없는 기록 안내)",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-360",
+  "snapshot": {
+    "head": "32ddbfe6d593ddd17095d686d346bd21a74667ff",
+    "dirty": false,
+    "digest": "132f253d5c8f7b623de0d70cfaba9019bc0a8a14d79037498abbf14a68e78c37",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "standing": {
+      "path": "apps/cooking_app/src/lib/appsvc.ts",
+      "sha256": "23b9ff423adcb24d3859bcdef0b13f31eb86b9303f18259f371a223d6f0364eb",
+      "start_line": 66,
+      "end_line": 66
+    }
+  },
+  "steps": [
+    {
+      "id": "standing",
+      "title": "점수와 배지",
+      "source_ids": [
+        "standing"
+      ],
+      "explanation": "/me의 점수와 배지 id를 함께 받아 되살리기 때 배지도 합칩니다.",
+      "input": "/me",
+      "output": "points·badges",
+      "reason": "갤럭시 시험에서 배지가 잠겨 있었음",
+      "question": "기록이 이미 있으면?",
+      "answer": "새 배지만 있어도 합칩니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open"
+  },
+  "limitations": []
+}

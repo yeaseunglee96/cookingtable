@@ -1,0 +1,262 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-780",
+  "title": "별점 창은 언제 뜨고, '단계 고치기' 화면은 시작·끝 미세 조정을 어떻게 맨 위에 올리는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-780",
+  "issues": [
+    {
+      "key": "S15P31E109-780",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-780",
+      "relation": "implements"
+    },
+    {
+      "key": "S15P31E109-760",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-760",
+      "relation": "relates"
+    },
+    {
+      "key": "S15P31E109-743",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-743",
+      "relation": "relates"
+    },
+    {
+      "key": "S15P31E109-268",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-268",
+      "relation": "relates"
+    }
+  ],
+  "snapshot": {
+    "head": "7c061e27351cc4989e03bbbbbbc2ef9d5e7596d3",
+    "dirty": false,
+    "digest": "fd75d8d38d96321c2cd21069cf242cb5ae99c5772eedee0f78809a9cb4b72820",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "rating-due": {
+      "path": "apps/cooking_app/src/lib/ratingcore.ts",
+      "sha256": "6d52ed66d4494ddb28aed596ea769ec7917889e83f0ff96a361e58804a025d4f",
+      "start_line": 91,
+      "end_line": 100
+    },
+    "rated-fn": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "sha256": "ac809dbcf65f3998e2243ef1a29e78e7e548c9ab847caa1a79303d845edffe35",
+      "start_line": 108,
+      "end_line": 119
+    },
+    "to-card": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "sha256": "ac809dbcf65f3998e2243ef1a29e78e7e548c9ab847caa1a79303d845edffe35",
+      "start_line": 408,
+      "end_line": 420
+    },
+    "rating-button": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "sha256": "ac809dbcf65f3998e2243ef1a29e78e7e548c9ab847caa1a79303d845edffe35",
+      "start_line": 648,
+      "end_line": 648
+    },
+    "editor-order": {
+      "path": "apps/cooking_app/src/components/StepEditor.tsx",
+      "sha256": "60a8971ca8f144feca0fc98d5179c7b191697e7a6d72cdc9c29239ee339c3469",
+      "start_line": 58,
+      "end_line": 84
+    },
+    "end-row": {
+      "path": "apps/cooking_app/src/components/StepEditor.tsx",
+      "sha256": "60a8971ca8f144feca0fc98d5179c7b191697e7a6d72cdc9c29239ee339c3469",
+      "start_line": 21,
+      "end_line": 34
+    },
+    "pinned-bar": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "sha256": "ac809dbcf65f3998e2243ef1a29e78e7e548c9ab847caa1a79303d845edffe35",
+      "start_line": 501,
+      "end_line": 513
+    },
+    "scroll-head": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "sha256": "ac809dbcf65f3998e2243ef1a29e78e7e548c9ab847caa1a79303d845edffe35",
+      "start_line": 514,
+      "end_line": 517
+    },
+    "timeline-card": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "sha256": "ac809dbcf65f3998e2243ef1a29e78e7e548c9ab847caa1a79303d845edffe35",
+      "start_line": 476,
+      "end_line": 478
+    },
+    "timeline-hint": {
+      "path": "apps/cooking_app/src/components/Timeline.tsx",
+      "sha256": "7a4f3a9c26a3fb5f858054c548ef6a9de2a4ee0753d092ee570e8a36b0b677fe",
+      "start_line": 153,
+      "end_line": 153
+    },
+    "test-rating": {
+      "path": "apps/cooking_app/tests/reviewlayout.test.ts",
+      "sha256": "59d0ae3323a278c31080771e45739f9a6c15baf2758040125e73efded4321d1b",
+      "start_line": 19,
+      "end_line": 37
+    },
+    "test-layout": {
+      "path": "apps/cooking_app/tests/reviewlayout.test.ts",
+      "sha256": "59d0ae3323a278c31080771e45739f9a6c15baf2758040125e73efded4321d1b",
+      "start_line": 39,
+      "end_line": 68
+    }
+  },
+  "steps": [
+    {
+      "id": "when",
+      "title": "1. 별점 창은 언제 뜨는가: 도착했을 때가 아니라, 단계를 본 뒤 카드로 넘어갈 때",
+      "source_ids": [
+        "rating-due",
+        "to-card",
+        "rating-button",
+        "rated-fn"
+      ],
+      "explanation": "ratingcore.ts 의 ratingDue(moment, ...)가 창을 열어도 되는 때를 한곳에서 정합니다. 'arrive'(도착)는 늘 false, 'card'(레시피 카드로 넘어갈 때)는 사람이 단계를 하나라도 확인·수정·표시했고 이 결과를 아직 답하거나 건너뛰지 않았을 때만 true, 'button'(화면 아래 버튼)은 AI 가 읽은 기록이면 언제나 true 입니다. result.tsx 의 toCard 가 카드로 가기 전에 이것을 묻고, true 이면 '카드로 가기'를 afterRating 에 맡겨 두고 창을 엽니다. 답하거나 건너뛰면(rated) 맡겨 둔 일을 이어서 하고, 별점은 기기에 보관해 뒤에 서버로 보냅니다. 이 동작은 S15P31E109-760(11-13)에서 이미 들어 있었습니다. 이번 작업은 그것을 웹 화면에서 다시 확인하고 시험으로 고정했을 뿐 값(segment_score·label_score)과 저장 방식(MR !494)은 바꾸지 않았습니다.",
+      "input": "카드로 넘어가려는 누름(toCard), 지금 기록·이미 답한 결과 목록·단계를 봤는지",
+      "output": "창을 열고 카드는 뒤로 미룸, 또는 바로 카드로 이동",
+      "reason": "AI 가 나눈 직후, 단계를 하나도 보기 전에 '결과가 어떠셨나요?'를 묻지 않으려고(제품 책임자 피드백)",
+      "question": "단계를 하나도 안 보고 '카드 만들기로 건너뛰기'를 누르면 어떻게 되나요?",
+      "answer": "looked 가 false 라서 ratingDue('card')가 false 이고 창 없이 바로 카드로 갑니다. 단계를 하나 고친 뒤에는 창이 뜨고 '평가하지 않고 계속하기'로 건너뛸 수 있습니다(웹 화면에서 둘 다 확인).",
+      "next": [
+        "order"
+      ]
+    },
+    {
+      "id": "order",
+      "title": "2. 고치기 화면의 새 순서: 단계 카드 → 타임라인 → 시작·끝 → 이름 → 더 보기",
+      "source_ids": [
+        "editor-order",
+        "end-row"
+      ],
+      "explanation": "StepEditor.tsx 는 한 단계의 고치기 화면입니다. 위에서부터 '2단계 고치기 · 12초'와 이름만 보이는 짧은 카드, 끌어서 옮기는 타임라인(result.tsx 가 만들어 timeline 으로 넘김), 그 바로 아래 시작 줄과 끝 줄(한 카드, 줄마다 시각과 −1/−0.5/+0.5/+1초 버튼), 이름 입력, 접힌 '더 보기'(나누기·합치기·옮기기·삭제)입니다. 이전에는 시작·끝 카드가 타임라인보다 위에 따로 있었고 이름이 그 사이에 끼어 있어 버튼이 접힌 곳 아래로 밀렸습니다. 버튼의 동작(onNudge → result.tsx 의 nudge)은 그대로입니다.",
+      "input": "단계(steps, i), 영상 길이, 편집 콜백들, timeline 요소",
+      "output": "화면 순서와 같은 한 줄기의 카드들",
+      "reason": "버튼을 누르는 자리와 영상을 보는 자리를 가깝게 두고, 이름·옮기기 같은 드문 일은 아래로 보내려고",
+      "question": "시작 줄의 −1초 버튼을 누르면 어디가 바뀌나요?",
+      "answer": "EndRow 가 onNudge('start', -1)을 부르고 result.tsx 의 nudge 가 그 단계의 시작 시각을 1초 앞으로 옮깁니다(웹에서 +1초로 0:08.0 → 0:09.0 확인). 이 파일은 그리기만 합니다.",
+      "next": [
+        "pin"
+      ]
+    },
+    {
+      "id": "pin",
+      "title": "3. 완료는 스크롤하는 부분 위에 고정",
+      "source_ids": [
+        "pinned-bar",
+        "scroll-head"
+      ],
+      "explanation": "고치기 중에는 result.tsx 가 '목록으로'와 '완료'가 있는 줄을 ScrollView 밖(위)에 둡니다. 페이지를 끝까지 내려도 이 줄은 그대로라서 완료를 언제든 누를 수 있습니다(웹에서 y 229 → 229 확인). 끝에 있는 큰 완료 버튼은 그대로 두었습니다. 고치는 내용을 저장하는 중(busy)에는 스크롤하는 부분처럼 이 줄도 눌리지 않게 pointerEvents 를 같이 막습니다(전에는 줄이 ScrollView 안에 있어 저절로 막혔습니다). 되돌리기·다시 하기 줄은 스크롤하는 부분의 맨 위에 남았습니다.",
+      "input": "editing 상태, busy 상태",
+      "output": "고정된 줄(목록으로·완료)과 그 아래 스크롤 영역",
+      "reason": "키보드가 없는 평소에도 완료가 화면 아래로 사라지지 않게 하려고",
+      "question": "저장 중에 '목록으로'를 누르면요?",
+      "answer": "pointerEvents 가 'none'이라 눌리지 않습니다. 줄을 ScrollView 밖으로 옮기면서 생길 수 있었던 틈을 이 한 줄로 막았습니다.",
+      "next": [
+        "fit"
+      ]
+    },
+    {
+      "id": "fit",
+      "title": "4. 한 화면에 들어오게 줄인 곳",
+      "source_ids": [
+        "timeline-card",
+        "timeline-hint",
+        "editor-order"
+      ],
+      "explanation": "360x780(갤럭시 S22 크기) 화면에서 영상 아래에 타임라인과 시작·끝 두 줄이 모두 보이도록 줄였습니다. ① 단계 카드에서 시간 범위 줄을 뺐습니다(시작·끝 줄에 같은 시각이 있고 길이는 '고치기 · 12초'에 남김). ② 고치는 중에는 타임라인 아래 안내 두 줄 중 하나를 '색 막대를 끌면 이 단계가 통째로 움직여요.'로 줄였습니다(Timeline.tsx, focus 가 숫자일 때만). ③ 타임라인 카드와 단계 카드·시작·끝 카드의 안쪽 여백과 카드 사이 간격을 줄였습니다. 그 결과 끝 버튼의 아래쪽이 y 768(화면 780)이 되었습니다.",
+      "input": "화면 높이",
+      "output": "첫 화면에 보이는 요소의 위치",
+      "reason": "버튼이 접힌 곳 아래에 있다는 불편을 실제로 없애려고(순서만 바꾸면 끝 줄이 접힌 곳 아래에 남았음)",
+      "question": "아래쪽 여유가 12px 뿐이면 큰 글씨 설정에서는요?",
+      "answer": "끝 줄이 접힌 곳 아래로 내려갈 수 있습니다. 큰 글씨 기기는 확인하지 못했습니다(한계에 적음).",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "5. 시험이 지키는 것",
+      "source_ids": [
+        "test-rating",
+        "test-layout"
+      ],
+      "explanation": "reviewlayout.test.ts 는 화면 원본을 읽어 세 가지를 지킵니다. 첫째, 평가 창을 여는 setRatingOpen(true)는 정확히 두 군데(카드로 가는 길, 버튼)뿐이고 화면이 뜰 때 도는 효과 안에 없으며 분석 화면과 카드 화면에는 RateSheet 가 없습니다. 둘째, StepEditor 의 순서(단계 카드 < 타임라인 < 시작 < 끝 < 이름 < 더 보기)와 타임라인과 이름 사이에 이름·드문 동작이 없음. 셋째, 완료 버튼이 ScrollView 위에 하나·끝에 하나이고 저장 중에는 막힘. 일부러 효과로 창을 열게 하거나 이름을 앞으로 옮기거나 완료를 ScrollView 안으로 넣어 보니 시험이 모두 깨졌습니다.",
+      "input": "화면 원본 파일",
+      "output": "통과/실패",
+      "reason": "순서가 다시 조용히 바뀌지 않게 하려고",
+      "question": "이 시험은 화면이 실제로 그렇게 보인다는 증거인가요?",
+      "answer": "아닙니다. 원본의 순서만 봅니다. 실제 모양은 웹(Edge 헤드리스 360x780·390x844·1100x800)에서 위치를 재어 확인했고 실기기는 아닙니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "when",
+      "to": "order",
+      "kind": "reading_order",
+      "source_ids": [
+        "to-card",
+        "editor-order"
+      ],
+      "explanation": "별점 창을 본 뒤 같은 화면의 다음 일인 고치기 화면으로 넘어갑니다. 두 코드는 서로 부르지 않습니다."
+    },
+    {
+      "from": "order",
+      "to": "pin",
+      "kind": "data_flow",
+      "source_ids": [
+        "editor-order",
+        "pinned-bar"
+      ],
+      "explanation": "result.tsx 가 timeline 요소와 콜백을 StepEditor 에 넘기고, 고치는 동안 완료 줄을 ScrollView 위에 둡니다."
+    },
+    {
+      "from": "pin",
+      "to": "fit",
+      "kind": "reading_order",
+      "source_ids": [
+        "pinned-bar",
+        "timeline-card"
+      ],
+      "explanation": "고정한 줄을 본 뒤 한 화면에 들어오게 줄인 곳을 봅니다."
+    },
+    {
+      "from": "fit",
+      "to": "tests",
+      "kind": "reading_order",
+      "source_ids": [
+        "timeline-hint",
+        "test-layout"
+      ],
+      "explanation": "마지막으로 이 순서를 지키는 시험을 봅니다."
+    },
+    {
+      "from": "when",
+      "to": "tests",
+      "kind": "data_flow",
+      "source_ids": [
+        "rating-due",
+        "test-rating"
+      ],
+      "explanation": "시험이 ratingDue 규칙과 setRatingOpen(true) 의 위치를 함께 확인합니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-780",
+    "walkthrough_id": "S15P31E109-780",
+    "snapshot_digest": "fd75d8d38d96321c2cd21069cf242cb5ae99c5772eedee0f78809a9cb4b72820"
+  },
+  "limitations": [
+    "검증: npm test 516개 통과(새 시험 3개, 기준선 513개)·tsc 오류 0. 웹(expo export, Edge 헤드리스 360x780·390x844·1100x800, 40초 합성 영상과 서버가 읽은 것처럼 만든 4단계 초안, 외부로 나가는 요청은 모두 막음)에서 도착 때 창 없음, 단계를 하나도 안 보고 건너뛰기 → 창 없이 카드, 고친 뒤 건너뛰기 → 창 → '평가하지 않고 계속하기' → 카드, 시작·끝 버튼 위치, 완료 고정, 시작 +1초(0:08.0 → 0:09.0)를 확인했습니다.",
+    "Android·iPhone 실기기, 키보드가 열린 상태, 큰 글씨 설정은 확인하지 않았습니다(새 APK 필요). 360x780 에서 끝 버튼 아래쪽이 화면 안에 12px 여유로 들어와 큰 글씨 기기에서는 끝 줄이 접힌 곳 아래로 내려갈 수 있습니다.",
+    "별점 창의 때(도착 때 안 뜨고 카드로 갈 때 뜸)는 S15P31E109-760 에서 이미 바뀌어 있었고 이번 변경에는 그 동작을 바꾼 코드가 없습니다. 이 점을 웹에서 다시 확인하고 시험으로 고정했습니다. 별점 값·저장·서버 전송은 건드리지 않았습니다.",
+    "고치기 화면에서 시간 범위 줄(0:08.0 – 0:20.0)을 없앴습니다. 같은 시각이 시작·끝 줄에 있고 길이는 단계 카드 위쪽에 남습니다(rangeText 함수와 시험은 그대로 둠).",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

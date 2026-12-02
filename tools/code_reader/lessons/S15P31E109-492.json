@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-492",
+  "title": "이미지를 못 본 판독 응답 거르기",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-492",
+  "snapshot": {
+    "head": "d04652f2908423c9846603dbd937c68a9c9fd7b7",
+    "dirty": false,
+    "digest": "10cb15bcc7b63d409c434c71b7aded8378d0aeaa811da2186ce258c47acb58a5",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "rule": {
+      "path": "apps/cooking_app/src/lib/readsteps.ts",
+      "sha256": "cd67da3edb9daf83e1a25009301f0515f9903ac265d2ccf997f62730a7c7c901",
+      "start_line": 43,
+      "end_line": 52,
+      "commit": "d04652f2908423c9846603dbd937c68a9c9fd7b7"
+    },
+    "steps": {
+      "path": "apps/cooking_app/src/lib/readsteps.ts",
+      "sha256": "cd67da3edb9daf83e1a25009301f0515f9903ac265d2ccf997f62730a7c7c901",
+      "start_line": 109,
+      "end_line": 110,
+      "commit": "d04652f2908423c9846603dbd937c68a9c9fd7b7"
+    },
+    "judge": {
+      "path": "apps/cooking_app/src/lib/readsteps.ts",
+      "sha256": "cd67da3edb9daf83e1a25009301f0515f9903ac265d2ccf997f62730a7c7c901",
+      "start_line": 143,
+      "end_line": 145,
+      "commit": "d04652f2908423c9846603dbd937c68a9c9fd7b7"
+    },
+    "test": {
+      "path": "apps/cooking_app/tests/readsteps.test.ts",
+      "sha256": "d383b9537995cb0d2935975821549331690239d07158d44f6d43cfad506980bd",
+      "start_line": 94,
+      "end_line": 111,
+      "commit": "d04652f2908423c9846603dbd937c68a9c9fd7b7"
+    }
+  },
+  "steps": [
+    {
+      "id": "rule",
+      "title": "못 본 행 알아보기",
+      "source_ids": [
+        "rule"
+      ],
+      "explanation": "동작 칸이 unknown·unlabeled·not visible 같은 자리 표시 말이거나, 설명이 \"이미지가 안 보인다·첨부되지 않았다·라벨을 붙일 수 없다\"(영어·한국어)라고 하면 그 행은 모델이 프레임을 보지 못한 것으로 봅니다. \"손이 안 보인다\"(none)나 \"음식이 익는 중\"(idle) 같은 정상 판독은 건드리지 않습니다.",
+      "input": "판독 행",
+      "output": "본 행만",
+      "reason": "-470 2차에서 Sonnet 응답 69개 중 18개가 이런 거절이었고, 앱은 이를 판독으로 믿었습니다.",
+      "question": "-470 기록에서 잘못 걸린 행은요?",
+      "answer": "1·2·3차 전체에서 정상 판독은 0행이 걸렸고, 거절 응답 3건은 모든 행(36/36, 90/90, 10/10)이 걸렸습니다."
+    },
+    {
+      "id": "judge",
+      "title": "요리 아님 판정 전에 빼기",
+      "source_ids": [
+        "judge",
+        "steps"
+      ],
+      "explanation": "judgeReading은 판독이 영상 대부분을 덮을 때만 주방 동작 비율로 \"요리 아님\"을 냅니다. 못 본 행을 먼저 빼니 거절 응답은 덮는 비율이 모자라 \"요리 아님\"이 아니라 unread(failed)로 갑니다. stepsFromReading도 같은 규칙을 써서 묶기 모델이 빈 기록으로 지은 단계를 믿지 않습니다.",
+      "input": "판독·묶기 결과",
+      "output": "steps / not_cooking / unread",
+      "reason": "고치기 전에는 거절 응답이 비율 0이라 진짜 요리 영상에 \"요리 영상이 아닌 것 같아요\"가 떴습니다.",
+      "question": "unread면 사용자는 무엇을 보나요?",
+      "answer": "\"영상을 읽지 못했어요. 직접 나눠 주세요.\" -486은 이때 조용히 1단계로 넘기지 않고 선택 화면을 띄우도록 바꾸는 중입니다."
+    },
+    {
+      "id": "test",
+      "title": "시험",
+      "source_ids": [
+        "test"
+      ],
+      "explanation": "-470에서 실제로 온 세 꼴(unknown + \"image not visible\", not visible + \"No image was attached\", 한국어 \"첨부된 이미지가 보이지 않아\")이 모두 unread가 되고, 손 없음·대기·프랙털 그래픽 같은 정상 판독은 남으며 그래픽 대조 영상은 여전히 not_cooking인지 봅니다.",
+      "input": "시험용 판독",
+      "output": "65/65 통과",
+      "reason": "정상 판독을 잘못 거르지 않는지가 더 중요합니다.",
+      "question": "처음 보는 거절 문구는요?",
+      "answer": "놓칠 수 있습니다. 그때는 이전처럼 단계 1개나 요리 아님으로 갈 수 있어, 새 문구가 보이면 규칙에 더합니다."
+    }
+  ],
+  "edges": [
+    {
+      "from": "rule",
+      "to": "judge",
+      "kind": "reading_order",
+      "source_ids": [
+        "rule",
+        "judge"
+      ]
+    },
+    {
+      "from": "judge",
+      "to": "test",
+      "kind": "reading_order",
+      "source_ids": [
+        "judge",
+        "test"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-492",
+    "walkthrough_id": "S15P31E109-492",
+    "snapshot_digest": "10cb15bcc7b63d409c434c71b7aded8378d0aeaa811da2186ce258c47acb58a5"
+  },
+  "limitations": [
+    "서버 판독(이미지를 API로 직접 첨부)에서 같은 거절이 실제로 온 기록은 아직 없습니다. -470은 Claude Code가 파일을 여는 방식이었습니다.",
+    "휴대폰 실기기에서 확인하지 않았습니다."
+  ]
+}

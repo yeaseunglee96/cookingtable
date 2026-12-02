@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-351",
+  "title": "기록 되살리기·계정 삭제·닉네임 바꾸기",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-351",
+  "snapshot": {
+    "head": "32ddbfe6d593ddd17095d686d346bd21a74667ff",
+    "dirty": false,
+    "digest": "6327289b311984ac405b976f0080dcd04833e82520b1a66cadcf10a1d447aee6",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "records": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "ae54f9005efa53846acca3b0958cbf3fbc2b4e8540d8dc59526215e3a34d526c",
+      "start_line": 171,
+      "end_line": 180
+    },
+    "delete": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "ae54f9005efa53846acca3b0958cbf3fbc2b4e8540d8dc59526215e3a34d526c",
+      "start_line": 211,
+      "end_line": 222
+    },
+    "restore": {
+      "path": "apps/cooking_app/src/lib/state.tsx",
+      "sha256": "97e6d68942bbf168f5cdf3b6ff18692d92608edb48bc0d53b0b7f6bd9e588665",
+      "start_line": 63,
+      "end_line": 78
+    }
+  },
+  "steps": [
+    {
+      "id": "records",
+      "title": "내 기록 돌려주기",
+      "source_ids": [
+        "records"
+      ],
+      "explanation": "기록마다 최신 단계 버전·단계·학습 동의를 돌려줘 새 휴대폰이 기록장을 다시 만들 수 있게 합니다.",
+      "input": "로그인한 사용자",
+      "output": "records 목록",
+      "reason": "'휴대폰을 바꿔도 기록장이 남아요' 약속",
+      "question": "영상도 오나요?",
+      "answer": "아니요. 영상은 휴대폰을 떠나지 않습니다.",
+      "next": [
+        "delete"
+      ]
+    },
+    {
+      "id": "delete",
+      "title": "계정 삭제",
+      "source_ids": [
+        "delete"
+      ],
+      "explanation": "동의 이력·단계 버전·점수·기록·팔로우·친구(양쪽)·친구 코드·사용자 행을 한 트랜잭션으로 지웁니다.",
+      "input": "로그인한 사용자",
+      "output": "204",
+      "reason": "개인정보 원칙·스토어 요건",
+      "question": "다시 로그인하면?",
+      "answer": "새 빈 계정으로 시작합니다.",
+      "next": [
+        "restore"
+      ]
+    },
+    {
+      "id": "restore",
+      "title": "앱에서 되살리기",
+      "source_ids": [
+        "restore"
+      ],
+      "explanation": "서버에만 있는 기록을 영상 없는 레시피(restored)로 기록장에 더합니다. 이 휴대폰 기록이 우선이고 점수는 줄지 않습니다.",
+      "input": "서버 기록",
+      "output": "기록장",
+      "reason": "앱 시작·로그인·연결 때 실행",
+      "question": "배지도 오나요?",
+      "answer": "-360부터 함께 옵니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open"
+  },
+  "limitations": []
+}

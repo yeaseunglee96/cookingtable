@@ -1,0 +1,261 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-757",
+  "title": "계정별 휴대폰 기록",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-757",
+  "issues": [
+    {
+      "key": "S15P31E109-757",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-757",
+      "relation": "implements"
+    },
+    {
+      "key": "S15P31E109-765",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-765",
+      "relation": "implements"
+    }
+  ],
+  "snapshot": {
+    "head": "2f92dbaf788490c5a113f3d8d0e6a3364f3a3b30",
+    "dirty": false,
+    "digest": "23af5e7b1e548d426241dd889a53c839641e1bf9d5f61a669c85df9187c8f22c",
+    "mode": "commit-blob-hashes"
+  },
+  "sources": {
+    "sort": {
+      "path": "apps/cooking_app/src/lib/ownercore.ts",
+      "sha256": "144f1db619515e13de3f74b28e95dbb8127a11ee6870be3f866d76060e951775",
+      "start_line": 31,
+      "end_line": 68,
+      "commit": "2f92dbaf788490c5a113f3d8d0e6a3364f3a3b30"
+    },
+    "detach": {
+      "path": "apps/cooking_app/src/lib/ownercore.ts",
+      "sha256": "144f1db619515e13de3f74b28e95dbb8127a11ee6870be3f866d76060e951775",
+      "start_line": 73,
+      "end_line": 74,
+      "commit": "2f92dbaf788490c5a113f3d8d0e6a3364f3a3b30"
+    },
+    "restore": {
+      "path": "apps/cooking_app/src/lib/state.tsx",
+      "sha256": "93d9767e50ef8f4a998e74b7564666a0e331f7fb50a5726b4cbc7a881351ab8d",
+      "start_line": 316,
+      "end_line": 353,
+      "commit": "2f92dbaf788490c5a113f3d8d0e6a3364f3a3b30"
+    },
+    "gate": {
+      "path": "apps/cooking_app/src/lib/state.tsx",
+      "sha256": "93d9767e50ef8f4a998e74b7564666a0e331f7fb50a5726b4cbc7a881351ab8d",
+      "start_line": 364,
+      "end_line": 368,
+      "commit": "2f92dbaf788490c5a113f3d8d0e6a3364f3a3b30"
+    },
+    "score": {
+      "path": "apps/cooking_app/src/lib/scorecore.ts",
+      "sha256": "bce660955a7f916cad8a88d6ace9152f9abe6000b943da91ac41e4f80d36241c",
+      "start_line": 13,
+      "end_line": 22,
+      "commit": "2f92dbaf788490c5a113f3d8d0e6a3364f3a3b30"
+    },
+    "delete": {
+      "path": "apps/cooking_app/src/app/(tabs)/settings.tsx",
+      "sha256": "78014840a984f07a3689357092284ff340fa70bdc9bc45ee77dfc63cc41c1d37",
+      "start_line": 159,
+      "end_line": 169,
+      "commit": "2f92dbaf788490c5a113f3d8d0e6a3364f3a3b30"
+    },
+    "tests": {
+      "path": "apps/cooking_app/tests/ownercore.test.ts",
+      "sha256": "e725333877b63026a7fc72d419eee0a577dd12d4968a3a2a312da69188a0b600",
+      "start_line": 10,
+      "end_line": 16,
+      "commit": "2f92dbaf788490c5a113f3d8d0e6a3364f3a3b30"
+    }
+  },
+  "steps": [
+    {
+      "id": "sort",
+      "title": "누구의 기록인지 가르기",
+      "source_ids": [
+        "sort"
+      ],
+      "explanation": "sortByAccount는 로그인한 계정(me)과 그 계정의 서버 기록 목록으로 휴대폰 기록을 가릅니다. 이 계정 표시가 있거나 서버 목록에 있거나 한 번도 서버에 가지 않은 기록은 이 계정 것이고, 서버에 갔었는데 목록에 없는 기록은 다른 계정 것입니다. 다른 계정 기록은 대기 전송과 함께 others에 보관하고, 그 계정이 다시 로그인하면 돌려줍니다.",
+      "input": "휴대폰 기록, 대기 전송, 보관함, me, 서버 목록",
+      "output": "보일 기록, 대기 전송, 보관함, 바뀐 수",
+      "reason": "예전에는 계정 표시가 없어 이전 계정 기록이 새 계정 기록장에 보이고 고치면 새 계정으로 올라갔습니다(C-10).",
+      "question": "업데이트 전 기록은 표시가 없는데요?",
+      "answer": "서버 목록으로 가르므로 표시 없이도 가릅니다. 모르는 계정 것은 빈 이름(\"\") 칸에 둡니다.",
+      "next": [
+        "detach"
+      ]
+    },
+    {
+      "id": "detach",
+      "title": "계정 삭제 뒤 남는 기록",
+      "source_ids": [
+        "detach"
+      ],
+      "explanation": "계정을 지우면 휴대폰 기록을 주인 없는 기록(guest)으로 바꾸고 서버 단계 버전을 지웁니다. 다음 로그인 계정이 로그인 없이 만든 기록처럼 이어받습니다.",
+      "input": "휴대폰 기록",
+      "output": "주인 없는 기록",
+      "reason": "안내 문구 \"이 휴대폰의 기록은 남아요\"대로 남게 하려는 것입니다. 이것이 없으면 지운 계정의 기록으로 보여 다음 로그인 때 숨겨집니다.",
+      "question": "단계 버전은 왜 지우나요?",
+      "answer": "새 계정 서버에는 그 기록이 없어 버전 0부터 올라가야 하기 때문입니다.",
+      "next": [
+        "restore"
+      ]
+    },
+    {
+      "id": "restore",
+      "title": "되살리기에 연결",
+      "source_ids": [
+        "restore"
+      ],
+      "explanation": "restore()가 /me의 user_id와 서버 기록 목록(이 계정이 지운 기록 포함)으로 먼저 가르고, 그 위에서 지운 기록 반영, 서버 기록 추가, 점수 맞추기를 합니다. 다른 계정 기록을 숨겼으면 점수도 새 계정의 서버 점수를 따르고(765) 안내를 한 번 띄웁니다.",
+      "input": "서버 목록, /me",
+      "output": "가른 휴대폰 상태",
+      "reason": "앱 시작과 로그인 뒤에 불립니다.",
+      "question": "서버가 user_id를 안 주면요?",
+      "answer": "가르지 않고 예전과 같습니다.",
+      "next": [
+        "gate"
+      ]
+    },
+    {
+      "id": "gate",
+      "title": "가르기 전에는 보내지 않기",
+      "source_ids": [
+        "gate"
+      ],
+      "explanation": "retryOnce()는 보내기 전에 /me로 지금 계정을 묻고, 휴대폰이 그 계정으로 가르기 전이면 되살리기를 먼저 합니다. 그래도 맞지 않으면 보내지 않습니다. 설정 화면은 로그인 직후 재전송을 되살리기보다 먼저 부르기 때문에 필요합니다.",
+      "input": "대기 전송",
+      "output": "보냄 / 다음으로 미룸",
+      "reason": "이전 계정의 대기 전송이 새 계정 토큰으로 나가는 경합을 막습니다.",
+      "question": "오프라인이면요?",
+      "answer": "/me가 답하지 않으면 이번에는 보내지 않고 다음에 다시 합니다.",
+      "next": [
+        "score"
+      ]
+    },
+    {
+      "id": "score",
+      "title": "점수 맞추기(765)",
+      "source_ids": [
+        "score"
+      ],
+      "explanation": "meetServer는 점수의 주인이 다르거나 switched(다른 계정 기록을 숨김)이면 그 계정의 서버 점수로 바꿉니다. 업데이트 전부터 쓰던 휴대폰은 주인이 없어도 switched로 알 수 있습니다.",
+      "input": "휴대폰 점수, 서버 점수, switched",
+      "output": "새 점수",
+      "reason": "예전에는 주인이 없으면 비회원 첫 로그인으로 보고 큰 쪽을 남겼습니다.",
+      "question": "로그인 없이만 쓰던 휴대폰은요?",
+      "answer": "숨길 기록이 없어 switched가 아니므로 비회원 점수를 지킵니다.",
+      "next": [
+        "delete"
+      ]
+    },
+    {
+      "id": "delete",
+      "title": "설정의 계정 삭제",
+      "source_ids": [
+        "delete"
+      ],
+      "explanation": "계정 삭제 뒤 점수를 비우고(744), 휴대폰 기록을 주인 없는 기록으로 바꿉니다(detachRecords).",
+      "input": "계정 삭제 확인",
+      "output": "점수 0, 주인 없는 기록",
+      "reason": "다음 로그인에서 기록이 사라진 것처럼 보이지 않게 합니다.",
+      "question": "이 기기의 기록 모두 지우기는요?",
+      "answer": "보관한 다른 계정 기록까지 지웁니다.",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "시험",
+      "source_ids": [
+        "tests"
+      ],
+      "explanation": "QA 순서(X 기록이 Y 로그인 때 보관됨), X 재로그인 때 돌아옴, 표시 있는 기록의 칸, 로그인 없이 만든 기록 이어받기, 같은 계정 재로그인, 대기 전송이 기록을 따라감, 계정 삭제 뒤 이어받기, 바뀐 것 없음 판정, 보내기 문을 봅니다. 점수 시험 9개도 함께 돕니다.",
+      "input": "tsx --test tests/ownercore.test.ts tests/scorecore.test.ts",
+      "output": "18개 통과",
+      "reason": "React Native 없이 돕니다.",
+      "question": "실제 화면은요?",
+      "answer": "에뮬레이터 두 계정으로 C-10 순서를 다시 확인합니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "sort",
+      "to": "detach",
+      "kind": "reading_order",
+      "source_ids": [
+        "sort",
+        "detach"
+      ],
+      "explanation": "주인 없는 기록"
+    },
+    {
+      "from": "detach",
+      "to": "restore",
+      "kind": "reading_order",
+      "source_ids": [
+        "detach",
+        "restore"
+      ],
+      "explanation": "연결"
+    },
+    {
+      "from": "restore",
+      "to": "gate",
+      "kind": "calls",
+      "source_ids": [
+        "restore",
+        "gate"
+      ],
+      "explanation": "재전송이 되살리기를 먼저 부름"
+    },
+    {
+      "from": "gate",
+      "to": "score",
+      "kind": "reading_order",
+      "source_ids": [
+        "gate",
+        "score"
+      ],
+      "explanation": "점수"
+    },
+    {
+      "from": "score",
+      "to": "delete",
+      "kind": "reading_order",
+      "source_ids": [
+        "score",
+        "delete"
+      ],
+      "explanation": "계정 삭제"
+    },
+    {
+      "from": "delete",
+      "to": "tests",
+      "kind": "reading_order",
+      "source_ids": [
+        "delete",
+        "tests"
+      ],
+      "explanation": "시험"
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-757",
+    "walkthrough_id": "S15P31E109-757",
+    "snapshot_digest": "23af5e7b1e548d426241dd889a53c839641e1bf9d5f61a669c85df9187c8f22c"
+  },
+  "limitations": [
+    "이 수정 전에 이미 새 계정 서버로 올라간 이전 계정 기록은 그 계정의 서버 기록이라 그대로 보입니다(운영 데이터 정리 필요).",
+    "보내기 문은 재전송 대기열에만 있습니다. 로그인 직후 가르기 전에 사람이 직접 누르는 영상 보내기(로보터블)는 막지 않습니다.",
+    "tests/ownercore.test.ts와 tests/scorecore.test.ts는 package.json의 npm test 목록 밖입니다(이예승 747 선점 중)."
+  ]
+}

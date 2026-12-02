@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-317",
+  "title": "PC 결과 나란히 보기, 시험 칸 숨기기",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-317",
+  "snapshot": {
+    "head": "561055b010da2acc55d01363ef0e2fd02bd738b6",
+    "dirty": true,
+    "digest": "f665a4c052f0ee0364b0bba523c7d2eb9e5bcb8c79a7a98074499a6a00855bda",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "wide": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "sha256": "421d224031b66a81e910081933854650581c5a96a4fc0b4c2f666273badc6156",
+      "start_line": 23,
+      "end_line": 23
+    },
+    "adv": {
+      "path": "apps/cooking_app/src/app/(tabs)/settings.tsx",
+      "sha256": "0e1182d0a2577cd35ea91591e7f6457bc1b50bd449039ce9bf551cd42d3ecc2e",
+      "start_line": 38,
+      "end_line": 38
+    }
+  },
+  "steps": [
+    {
+      "id": "wide",
+      "title": "넓은 화면이면 나란히",
+      "source_ids": [
+        "wide"
+      ],
+      "explanation": "창 너비가 900 이상이면 화면을 가로로 나눠 왼쪽 검은 칸에 영상을 창 높이만큼, 오른쪽 560 폭에 타임라인과 단계 목록을 둡니다. 좁은 화면은 예전처럼 위 영상(창 높이 45% 상한) + 아래 목록입니다.",
+      "input": "창 크기",
+      "output": "배치",
+      "reason": "PC에서 세로 영상이 위를 다 차지해 단계를 보기 어려웠음(10-29)",
+      "question": "왜 900인가요?",
+      "answer": "오른쪽 560 + 영상 칸이 최소 300은 되어야 나란히 둘 의미가 있어서입니다.",
+      "next": [
+        "adv"
+      ]
+    },
+    {
+      "id": "adv",
+      "title": "시험 서버 칸 숨기기",
+      "source_ids": [
+        "adv"
+      ],
+      "explanation": "서버 주소, 시험 계정·비밀번호, 시험용 사용자 ID는 adv가 켜졌을 때만 보입니다. 맨 아래 약관 링크 옆 '시험 서버 설정'으로 켭니다.",
+      "input": "adv",
+      "output": "입력 칸 표시",
+      "reason": "일반 사용자에게 개발용 칸이 보여 헷갈렸음",
+      "question": "로그인한 사람은요?",
+      "answer": "로그인 토큰으로 서버에 붙으므로 시험 칸이 필요 없습니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-317",
+    "walkthrough_id": "S15P31E109-317",
+    "snapshot_digest": "f665a4c052f0ee0364b0bba523c7d2eb9e5bcb8c79a7a98074499a6a00855bda"
+  },
+  "limitations": [
+    "카드·공유 화면의 넓은 배치는 아직 한 줄",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

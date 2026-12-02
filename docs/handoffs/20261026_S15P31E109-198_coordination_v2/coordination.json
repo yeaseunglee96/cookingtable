@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "task": "S15P31E109-198",
+  "baseline_commit": "6fb8d4ed3d28f5dd03a6e5895f0fd7e2eefd46c1",
+  "status": "roles_connected_instructions_sent",
+  "coordinator_thread": "01a1758d-9fae-7992-8e72-18f9e2c192ce",
+  "roles": {
+    "model_research": {
+      "thread_id": "01a17590-6392-7eb2-b420-2a3af7e7926c",
+      "task_candidate": "S15P31E109-193",
+      "accepted": true,
+      "scope": "Resume local model improvement in new immutable runs; explicitly reviewed segments only for current S1 inputs; preserve historical AI runs separately."
+    },
+    "spring_db": {
+      "thread_id": "01a17590-3167-7951-a8f8-b785e2f8c457",
+      "task_candidate": "S15P31E109-194",
+      "accepted": true,
+      "scope": "Observe actual research lifecycle and prepare Spring/DB contracts, fixtures and implementation stages."
+    },
+    "git_jira": {
+      "thread_id": "01a1758d-9fae-7992-8e72-18f9e2c192ce",
+      "task": "S15P31E109-198",
+      "accepted": true,
+      "scope": "Coordinate evidence, path ownership, Git/Jira boundaries and independently reviewable decisions."
+    }
+  },
+  "handoff_required_fields": [
+    "event_id", "occurred_at", "producer_thread", "jira_key", "kind",
+    "run_id", "attempt_id", "code_identity", "artifact_path", "artifact_sha256",
+    "observed", "interpretation", "validation_scope", "open_question", "recipient_role"
+  ],
+  "null_policy": "Unknown or not-applicable fields remain null with an explicit reason; never fabricate IDs, usage, hashes, review or acceptance.",
+  "restrictions": [
+    "No branch checkout, reset, bulk stash or merge in another session's active checkout.",
+    "No new paid infrastructure or external model calls from this coordination request.",
+    "No server changes, DB migration, push, MR, merge, deployment or model promotion implied.",
+    "Do not reuse a completed Jira Task for a new deliverable.",
+    "Do not modify reviewed flags or treat unreviewed AI drafts as human references."
+  ],
+  "events": [
+    {
+      "event_id": "coordination-001",
+      "date": "2026-10-26",
+      "kind": "user_scope",
+      "observed": "User requested two newly opened blank Codex conversations, with this conversation coordinating Git/Jira strategy.",
+      "status": "worker_ids_pending",
+      "reason": "Blank conversations have not appeared in the app-server task inventory; user asked to send role markers."
+    },
+    {
+      "event_id": "coordination-002",
+      "date": "2026-10-26",
+      "kind": "roles_connected",
+      "observed": "Both role-marker conversations identified and prior role acceptance read. Direct Codex prompts delivered to both; both became active. Research role replied with reviewed-input validation, fixed baseline FP/FN diagnosis and bounded candidate comparisons.",
+      "status": "both_roles_acknowledged",
+      "reason": "Spring acknowledged -194 restart and claimed docs/handoffs/20261026_S15P31E109-194_spring_db_contracts. Actual new run execution and completed contracts remain separately verified."
+    }
+  ]
+}

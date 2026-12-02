@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "methods": [
+    "rbf_pelt",
+    "every_interior_boundary",
+    "kmeans_temporal_tree",
+    "rbf_temporal_tree",
+    "l2_temporal_tree"
+  ],
+  "temporal_tree_status": "reconstruction; original PDF implementation/hyperparameters unavailable",
+  "full_video_scan_fps": 1,
+  "candidate_budgets_per_minute": [
+    3,
+    6,
+    12
+  ],
+  "primary_budget": 6,
+  "tolerance_seconds": [
+    1,
+    2,
+    5
+  ],
+  "primary_tolerance_s": 2,
+  "seed": 17,
+  "minimum_segment_samples": 1,
+  "tree_growth": "best-first gain; stop on zero gain",
+  "rbf_gamma": "inverse median of exact pairwise squared distances within each video",
+  "pelt_penalty": "count-only calibration, then optional fixed penalties 1/3/10; no reference labels used",
+  "kmeans": "local 2-means; n_init3 max_iter100 seed17; L2 best split among temporal label switches",
+  "reference": "frozen transition_events_corrected.json; machine proposal/correction, not human GT",
+  "eligibility": "both integer frames s-1,s labelled; no cross-gap matching",
+  "matching": "sorted maximum-cardinality one-to-one within tolerance; deduplicate same-second events",
+  "candidate_timestamp": "right-hand frame integer second s",
+  "external_model_calls": 0,
+  "s2_s3_s4_run": false,
+  "source_videos": [
+    {
+      "video_id": "db3XAh7dIDw",
+      "sha256": "589a2e4c0165ff48c6150a8fa17c6b8567e60f1b35208d5ab7c47d3b4070cf08",
+      "duration_s": 3889.333
+    },
+    {
+      "video_id": "xokD75rCBT0",
+      "sha256": "8625f744d441929dbfc26e4deb148dec6ac1008b53fca76f5d45f7dd1ad3fd94",
+      "duration_s": 3213.467
+    },
+    {
+      "video_id": "8jWUHMSqRaw",
+      "sha256": "8c450b1cceb0a0ac4acdd59f8b70ed76877573cfbc7ed950ed14e662570746b7",
+      "duration_s": 3063.733
+    },
+    {
+      "video_id": "v1YPMTSLHr4",
+      "sha256": "7aa82804dd0c79226ac693967b303dea1d453112636983df4fca9e5ffb0ecfd6",
+      "duration_s": 4892.2
+    },
+    {
+      "video_id": "U84grB8u_-k",
+      "sha256": "10b48d988190f2dfa0b690a297aaf4f5542f68e6fea658b6804312f710887850",
+      "duration_s": 137.28
+    },
+    {
+      "video_id": "MpesAnPF4R8",
+      "sha256": "1bef31d0b0876971da72c1b0e1bb96c64a71c7aa528f15a1df488ecf03d262f9",
+      "duration_s": 4708.6
+    },
+    {
+      "video_id": "f1n3Zd_7jDo",
+      "sha256": "a28ea69727c07e7b777b8b82c998754692d608608cce94cf05179fd66bc25986",
+      "duration_s": 6400.333
+    },
+    {
+      "video_id": "OsF1iIOmOUU",
+      "sha256": "22aa9992f15c6a58b2f4668fa42a15bfa8d2ac6a579c0293c4b0d8bac9bbef85",
+      "duration_s": 6339.933
+    },
+    {
+      "video_id": "4FBVjxG6X48",
+      "sha256": "c294b16198fb659ca3c8bed3f5491af3b01bfe0b8c101313b18e690989d78e6e",
+      "duration_s": 5251.2
+    },
+    {
+      "video_id": "U13KS54MEGM",
+      "sha256": "3255b269667e756e5caa12faf4916e99f42c05464a9aebd3eef5bfa287a01720",
+      "duration_s": 6105.4
+    }
+  ],
+  "script_sha256": "82e0a57558f87123f5e214a3bad10f31af5ab30e01a283ecd073caad50882849"
+}

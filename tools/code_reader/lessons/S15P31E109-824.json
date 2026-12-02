@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-824",
+  "title": "E안 따뜻한 팬을 상태바 알림에 적용한다",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-824",
+  "snapshot": {
+    "head": "47d4ddba040df0a314f0f347a10973d2a422b901",
+    "dirty": false,
+    "digest": "22f3088fccfbae444bbad5c3675f28927f67e07040bdd2d5480950f3706a7153",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "asset": {
+      "path": "apps/cooking_app/modules/split-keepalive/android/src/main/res/drawable/ic_status_warm_pan.xml",
+      "sha256": "84c7e922e08f32008c882965ee8a50f672d8619e317538f658330b7f258ed5d7",
+      "start_line": 1,
+      "end_line": 5
+    },
+    "notice": {
+      "path": "apps/cooking_app/modules/split-keepalive/android/src/main/java/expo/modules/splitkeepalive/SplitKeepAliveService.kt",
+      "sha256": "6d3385fe492dc4a7077b962b034342b8ca399dcb8a0217b62637b3d1cd792261",
+      "start_line": 193,
+      "end_line": 207
+    }
+  },
+  "steps": [
+    {
+      "id": "asset",
+      "title": "E안 따뜻한 팬 벡터",
+      "explanation": "선택한 팬과 김 모양을 24dp 흰색 벡터로 저장한다. 작은 상태바에는 시스템이 알파 마스크로 표시한다.",
+      "source_ids": [
+        "asset"
+      ],
+      "question": "이 파일은 선택한 아이콘을 어떻게 표시하는가?",
+      "answer": "선택한 팬과 김 모양을 24dp 흰색 벡터로 저장한다. 작은 상태바에는 시스템이 알파 마스크로 표시한다.",
+      "next": [
+        "notice"
+      ]
+    },
+    {
+      "id": "notice",
+      "title": "진행·완료 알림에서 같은 자산을 사용한다",
+      "explanation": "공통 build 함수가 모듈의 drawable을 smallIcon으로 설정한다. ongoing 조건은 알림 동작에만 사용하고 아이콘은 진행·완료 모두 같은 팬을 사용한다.",
+      "source_ids": [
+        "notice"
+      ],
+      "question": "이 파일은 선택한 아이콘을 어떻게 표시하는가?",
+      "answer": "공통 build 함수가 모듈의 drawable을 smallIcon으로 설정한다. ongoing 조건은 알림 동작에만 사용하고 아이콘은 진행·완료 모두 같은 팬을 사용한다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "asset",
+      "to": "notice",
+      "kind": "reading_order",
+      "source_ids": [
+        "asset",
+        "notice"
+      ],
+      "explanation": "벡터 자산을 공통 알림 생성 함수에서 참조한다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-824",
+    "walkthrough_id": "S15P31E109-824",
+    "snapshot_digest": "22f3088fccfbae444bbad5c3675f28927f67e07040bdd2d5480950f3706a7153"
+  },
+  "limitations": [
+    "앱 런처 아이콘은 변경하지 않는다. 실제 표시 검증은 서버 요청 없는 별도 QA 앱의 합성 진행을 사용한다."
+  ]
+}

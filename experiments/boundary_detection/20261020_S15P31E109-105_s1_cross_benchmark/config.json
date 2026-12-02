@@ -1,0 +1,23 @@
+{
+  "jira": "S15P31E109-105",
+  "contract_path": "contract/protocol.json",
+  "contract_sha256": "3f973359c6ed3ac04f7ce0cbc94a3c0c47f9d794b80cf84452ffae0e234edb93",
+  "cohort_sha256": "b49790280f4fd94d48171542b0c41d4281e70079a0ebaf5d420773d1db3ec02d",
+  "baseline_commit": "8f56c35ac5c3144a8aba0f30c47fa789c78356b0",
+  "rates_per_minute": [2, 4, 8],
+  "tolerances_s": [0.5, 1, 3, 5],
+  "selectors": ["native_observation_times", "center_adapter"],
+  "primary_selector": "native_observation_times",
+  "baseline_methods": ["egemma_kts_1fps", "clip_rbf_pelt_budget", "e109_lab_tw5", "frame_difference_4fps", "uniform"],
+  "models": [
+    {"label": "mobile_fusion_tcn", "run": "20261020_full41_mobile_v2", "method": "fusion_tcn"},
+    {"label": "mobile_diff_tcn", "run": "20261020_full41_mobile_v2", "method": "diff_tcn"},
+    {"label": "mobile_vector_tcn", "run": "20261020_full41_mobile_v2", "method": "vector_tcn"},
+    {"label": "mobile_fusion_mlp", "run": "20261020_full41_mobile_v2", "method": "fusion_mlp"},
+    {"label": "dino_fusion_tcn", "run": "20261020_full41_dino_v2", "method": "fusion_tcn"}
+  ],
+  "evaluation_status": "Existing development group-OOF; not untouched final test",
+  "inference": false,
+  "training": false,
+  "downloads": false
+}

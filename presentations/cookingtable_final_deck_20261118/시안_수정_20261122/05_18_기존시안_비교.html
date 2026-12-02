@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·18장 기존 시안</title>
+<style>
+@font-face{font-family:P;src:url(../assets/PretendardVariable.woff2) format("woff2");font-weight:100 900}
+:root{--paper:#FBF6EC;--ink:#2E1F14;--accent:#c9440d;--muted:#7a6656;--line:#e4d9c8}
+html,body{margin:0;height:100%;background:#111;overflow:hidden;font-family:P,sans-serif;color:var(--ink);word-break:keep-all}
+#deck{position:absolute;width:1920px;height:1080px;left:50%;top:50%;transform-origin:0 0;background:var(--paper)}
+.pg{position:absolute;inset:0;padding:70px 90px;display:none;background:var(--paper)}
+.pg.on{display:block}
+h1{font-size:64px;margin:0 0 10px;font-weight:800}
+h1 .hl{color:var(--accent)}
+.sub{font-size:36px;color:var(--muted);margin:0 0 36px;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.five{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+figure{margin:0}
+figure img{width:100%;display:block;border-radius:14px;border:3px solid var(--line);aspect-ratio:16/9;object-fit:cover;background:#fff}
+figure.pick img{border:6px solid var(--accent)}
+figcaption{font-size:36px;font-weight:800;margin-top:14px}
+figcaption small{display:block;font-size:32px;font-weight:600;color:var(--muted);margin-top:4px}
+.tag{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:2px 18px;font-size:30px;margin-left:12px;vertical-align:middle}
+.no{position:absolute;right:50px;bottom:30px;font-size:30px;color:var(--muted);font-weight:700}
+#help{position:fixed;left:12px;bottom:10px;color:#bbb;font:14px sans-serif}
+</style>
+</head>
+<body>
+<div id="deck">
+
+<section class="pg on">
+  <h1>5장: 따로 만든 <span class="hl">개선안은 없습니다</span></h1>
+  <p class="sub">가장 가까운 것은 서울 시안 I_09(잡지 지면)의 3쪽입니다. 같은 내용을 글자 넷으로만 줄였습니다.</p>
+  <div class="two">
+    <figure><img src="captures/05_지금.jpg" alt="지금 5장"><figcaption>지금 5장<small>S1~S4를 같은 파스타 영상 위에 한 겹씩 쌓음</small></figcaption></figure>
+    <figure class="pick"><img src="captures/05_기존시안_I09_3쪽.jpg" alt="I_09 3쪽"><figcaption>기존 시안: 시안_서울/I_09 3쪽<small>"단계가 바뀌는 순간을 찾는 일", 01~04 네 칸</small></figcaption></figure>
+  </div>
+  <p class="no">1 / 3</p>
+</section>
+
+<section class="pg">
+  <h1>18장: 11/20에 만든 다섯 안 중 <span class="hl">③ 추천</span></h1>
+  <p class="sub">출처: 시안_수정의견_20261120/비교.html (아직 고르지 않음). 한 장 그대로라 시간이 늘지 않습니다.</p>
+  <div class="two">
+    <figure><img src="captures/18_지금.jpg" alt="지금 18장"><figcaption>지금 18장<small>계단 카드 셋 + 작은 그림·설명</small></figcaption></figure>
+    <figure class="pick"><img src="../시안_수정의견_20261120/캡처/안_18.jpg" alt="③안"><figcaption>③ 질문 세 개<span class="tag">추천</span><small>색이 바뀌었나? / 하는 일이 바뀌었나? / 지금 무엇을 하나?</small></figcaption></figure>
+  </div>
+  <p class="no">2 / 3</p>
+</section>
+
+<section class="pg">
+  <h1>18장: 나머지 안</h1>
+  <p class="sub">① 세 장으로 나누기(+약 7초) · ② 작은 글자만 빼기 · ④ 내놓는 것 비교 · ⑤ 한 장면, 세 가지 읽기</p>
+  <div class="five">
+    <figure><img src="../시안_수정의견_20261120/캡처/안_14.jpg" alt="①안 1"><figcaption>① 세 장으로 (1/3)</figcaption></figure>
+    <figure><img src="../시안_수정의견_20261120/캡처/안_15.jpg" alt="①안 2"><figcaption>① 세 장으로 (2/3)</figcaption></figure>
+    <figure><img src="../시안_수정의견_20261120/캡처/안_16.jpg" alt="①안 3"><figcaption>① 세 장으로 (3/3)</figcaption></figure>
+    <figure><img src="../시안_수정의견_20261120/캡처/안_17.jpg" alt="②안"><figcaption>② 작은 글자만 빼기</figcaption></figure>
+    <figure><img src="../시안_수정의견_20261120/캡처/안_19.jpg" alt="④안"><figcaption>④ 내놓는 것 비교</figcaption></figure>
+    <figure><img src="../시안_수정의견_20261120/캡처/안_20.jpg" alt="⑤안"><figcaption>⑤ 한 장면, 세 가지 읽기</figcaption></figure>
+  </div>
+  <p class="no">3 / 3</p>
+</section>
+
+</div>
+<div id="help">→ ← 스페이스로 넘김. 안을 실제로 넘겨 보려면 ../시안_수정의견_20261120/안모음.html</div>
+<script>
+(() => {
+  const deck = document.getElementById('deck');
+  const fit = () => { const s = Math.min(innerWidth / 1920, innerHeight / 1080); deck.style.transform = `scale(${s}) translate(-50%,-50%)`; };
+  addEventListener('resize', fit); fit();
+  const pgs = [...deck.querySelectorAll('.pg')]; let i = 0;
+  const show = n => { i = Math.max(0, Math.min(pgs.length - 1, n)); pgs.forEach((p, k) => p.classList.toggle('on', k === i)); };
+  addEventListener('keydown', e => { if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); show(i + 1); } else if (['ArrowLeft', 'PageUp'].includes(e.key)) show(i - 1); });
+  deck.addEventListener('click', () => show(i + 1));
+})();
+</script>
+</body>
+</html>

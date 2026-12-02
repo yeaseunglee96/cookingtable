@@ -1,0 +1,249 @@
+{
+  "schema_version": "1.0",
+  "scope": "research-observation",
+  "observed_at": "2026-10-26T17:39:44.318580Z",
+  "source_updated_at": "2026-10-26T17:10:08.015087Z",
+  "current": {
+    "task_key": "S15P31E109-193",
+    "question": "Can explicit event-versus-stage labeling retain brief transfers without asserting inferred ingredient identities?",
+    "why": "TRAIN38 persistent-context draft removed30s seam but also merged16s transfer; actual12image audit recovered distinction. HSV3 fixed comparison did not improve +/-3s.",
+    "stage": "Same existing AGY event-first corrective pilot, 12/38 validated",
+    "status": "running",
+    "hypothesis": "Separate current visible event from ongoing stage and mark appearance-only material identity before choosing each primary label.",
+    "latest_result": "HSV3: mobile18TP34FP14FN/F1.428571 versus HSV17/35/15/F1.404762, independent27 graph checksPASS. Not adopted.",
+    "next_attempt": "Finish bounded4batch event-first pilot in same conversation; compare draft structure and uncertainty, preserve prior drafts; no human-accuracy claim."
+  },
+  "groups": [
+    {
+      "comparison_group_id": "human-dev3-softwareRGB64-PTS1fps-HSV-fixed-v1",
+      "conditions": {
+        "sources": null,
+        "clips": null,
+        "label_trust": null,
+        "split": "human-development3; no fresh holdout/final use",
+        "sampling_fps": null,
+        "core_seconds": null,
+        "context_seconds": null,
+        "quality_comparable_to_contextual107": null,
+        "labels": null,
+        "provider_actual_model": null,
+        "requested_model": null,
+        "requested_thinking": null,
+        "source_sha256s": null,
+        "versions": null,
+        "metric_scope": null,
+        "population_id": null,
+        "dataset_version": "source-sha-set:ff088ea28f82a13bedfb4f47c2faa9f074779f2cb230a72fc9ee1c8d87987a21",
+        "label_version": "personal-human-dev-frozen-result:709a01ebd1ba5a270dd012d933d7341e77bb4f933e213a710bccddd292a147cb",
+        "exposure": "Previously exposed, consistency-selected human development; exact3source subset selected earlier by duration without viewing labels/outputs",
+        "sampling": "HSV originalPTS at/after1s targets, software RGB64; frozen neural cached input preprocessing documented separately",
+        "model": "local non-generative boundary algorithm variants per run.method; semantic provider model not applicable",
+        "thinking_level": "not applicable: no provider inference in this comparison",
+        "metric_version": "frozen-earliest-feasible-one-to-one:e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b",
+        "code_version": "comparison-protocol:fa66a1e1d98c830e480acfacbf39c807f5bf62b7bb72812f77b80f4bdf8225f9",
+        "timing_scope": "Quality diagnostic group; newHSV stages only, no same-clock latency/cost delta across methods"
+      },
+      "runs": [
+        {
+          "run_id": "hsv3-fixed-v1/baseline",
+          "state": "completed",
+          "updated_at": "2026-10-26T17:10:08.015087Z",
+          "method": "baseline",
+          "quality": {
+            "name": null,
+            "value": 0.41818181818181815,
+            "unit": "fraction",
+            "scope": "boundary-location F1, one-to-one +/-3seconds",
+            "population_size": null,
+            "denominator": "3 exposed development videos /32 personal-human-reviewed boundaries",
+            "source": "sha256:8a7b6791135a4d5a37c9b5871b58547781c8aece31f98f22a1ed18ab267bd58e"
+          },
+          "latency": null,
+          "cost": null,
+          "label_trust": "Personal human-reviewed exposed development references; not an independent final test",
+          "resources": null,
+          "source_refs": [
+            {
+              "kind": "result",
+              "sha256": "8a7b6791135a4d5a37c9b5871b58547781c8aece31f98f22a1ed18ab267bd58e"
+            },
+            {
+              "kind": "protocol",
+              "sha256": "fa66a1e1d98c830e480acfacbf39c807f5bf62b7bb72812f77b80f4bdf8225f9"
+            },
+            {
+              "kind": "independent-verification",
+              "sha256": "7339fa75219753cfbdfeadbbc4b993dda81c4e23a6a3eaa98421f6063e243df6"
+            }
+          ],
+          "versions": null,
+          "config": null,
+          "metrics": null
+        },
+        {
+          "run_id": "hsv3-fixed-v1/mobile",
+          "state": "completed",
+          "updated_at": "2026-10-26T17:10:08.015087Z",
+          "method": "mobile",
+          "quality": {
+            "name": null,
+            "value": 0.42857142857142855,
+            "unit": "fraction",
+            "scope": "boundary-location F1, one-to-one +/-3seconds",
+            "population_size": null,
+            "denominator": "3 exposed development videos /32 personal-human-reviewed boundaries",
+            "source": "sha256:8a7b6791135a4d5a37c9b5871b58547781c8aece31f98f22a1ed18ab267bd58e"
+          },
+          "latency": null,
+          "cost": null,
+          "label_trust": "Personal human-reviewed exposed development references; not an independent final test",
+          "resources": null,
+          "source_refs": [
+            {
+              "kind": "result",
+              "sha256": "8a7b6791135a4d5a37c9b5871b58547781c8aece31f98f22a1ed18ab267bd58e"
+            },
+            {
+              "kind": "protocol",
+              "sha256": "fa66a1e1d98c830e480acfacbf39c807f5bf62b7bb72812f77b80f4bdf8225f9"
+            },
+            {
+              "kind": "independent-verification",
+              "sha256": "7339fa75219753cfbdfeadbbc4b993dda81c4e23a6a3eaa98421f6063e243df6"
+            }
+          ],
+          "versions": null,
+          "config": null,
+          "metrics": null
+        },
+        {
+          "run_id": "hsv3-fixed-v1/hsv_topK",
+          "state": "completed",
+          "updated_at": "2026-10-26T17:10:08.015087Z",
+          "method": "hsv_topK",
+          "quality": {
+            "name": null,
+            "value": 0.40476190476190477,
+            "unit": "fraction",
+            "scope": "boundary-location F1, one-to-one +/-3seconds",
+            "population_size": null,
+            "denominator": "3 exposed development videos /32 personal-human-reviewed boundaries",
+            "source": "sha256:8a7b6791135a4d5a37c9b5871b58547781c8aece31f98f22a1ed18ab267bd58e"
+          },
+          "latency": {
+            "name": null,
+            "value": 57.36473950000436,
+            "unit": "seconds",
+            "scope": "software decode+RGB64 resize+rawcapture only; excludes separate probe/model/queue/publication",
+            "population_size": null,
+            "denominator": "432 input-seconds /432 sampled frames",
+            "source": "sha256:8a7b6791135a4d5a37c9b5871b58547781c8aece31f98f22a1ed18ab267bd58e"
+          },
+          "cost": null,
+          "label_trust": "Personal human-reviewed exposed development references; not an independent final test",
+          "resources": null,
+          "source_refs": [
+            {
+              "kind": "result",
+              "sha256": "8a7b6791135a4d5a37c9b5871b58547781c8aece31f98f22a1ed18ab267bd58e"
+            },
+            {
+              "kind": "protocol",
+              "sha256": "fa66a1e1d98c830e480acfacbf39c807f5bf62b7bb72812f77b80f4bdf8225f9"
+            },
+            {
+              "kind": "independent-verification",
+              "sha256": "7339fa75219753cfbdfeadbbc4b993dda81c4e23a6a3eaa98421f6063e243df6"
+            }
+          ],
+          "versions": null,
+          "config": null,
+          "metrics": null
+        }
+      ],
+      "condition_fingerprint": "14e49bf6b8fcc28667ecebd0098721948d8a01621e8af4d46d489df5e990aff0",
+      "comparison_eligible": false
+    },
+    {
+      "comparison_group_id": "ai100-TRAIN-ab09-context-policy-drafts",
+      "conditions": {
+        "sources": null,
+        "clips": null,
+        "label_trust": null,
+        "split": "Already-exposed train",
+        "sampling_fps": null,
+        "core_seconds": null,
+        "context_seconds": null,
+        "quality_comparable_to_contextual107": null,
+        "labels": null,
+        "provider_actual_model": null,
+        "requested_model": null,
+        "requested_thinking": null,
+        "source_sha256s": null,
+        "versions": null,
+        "metric_scope": null,
+        "population_id": null,
+        "dataset_version": "clipsha256:ab09b7ac840699431b48904af147027add2d71ee3b44cebf2c77082312c4869e",
+        "label_version": "AI unreviewed draft versions retained separately",
+        "exposure": "Same already-seen TRAINvideo and conversation; policyv2 has prior draft/audit exposure, not blind or causal prompt ablation",
+        "sampling": "38 originalPTS-aligned1fps frames; exact SHA frame reuse, no label cache",
+        "model": "provider_actual_unknown; requested gemini-3.8-flash",
+        "thinking_level": "provider_actual_unknown; requested medium",
+        "metric_version": "no human semantic accuracy metric",
+        "code_version": "event-first-v2:bfc0bdc307372167913d3b47d087f95a81dfdd72fa90ffe06928b11f30dcbe9d",
+        "timing_scope": "No normalized provider/billing/model E2E clock"
+      },
+      "runs": [
+        {
+          "run_id": "ai100-train-ab09-context-v1",
+          "state": "completed",
+          "updated_at": "2026-10-26T16:45:42.934169Z",
+          "method": "persistent existing-conversation recipe-stage-events-v1",
+          "quality": null,
+          "latency": null,
+          "cost": null,
+          "label_trust": "Unreviewed AI draft;38 actual image receipts;4segments with short-event ambiguity",
+          "resources": null,
+          "source_refs": [
+            {
+              "kind": "draft",
+              "sha256": "cf7bec4c1430a4e81977802bcc7da66b15e748ad1336527dd1b7984b1bb11895"
+            }
+          ],
+          "versions": null,
+          "config": null,
+          "metrics": null
+        },
+        {
+          "run_id": "ai100-train-ab09-event-first-v2",
+          "state": "running",
+          "updated_at": "2026-10-26T17:20:07.618951Z",
+          "method": "event-first-v2 bounded corrective policy; prior-context exposure retained",
+          "quality": null,
+          "latency": null,
+          "cost": null,
+          "label_trust": "Unreviewed AI only; structural guards do not establish semantic truth",
+          "resources": null,
+          "source_refs": [
+            {
+              "kind": "protocol",
+              "sha256": "c5723c70c2e1d0ac3f16804b26080557540c897b8ed439077078d510960da8c4"
+            }
+          ],
+          "versions": null,
+          "config": null,
+          "metrics": null
+        }
+      ],
+      "condition_fingerprint": "78403596375eedecfe6147d9e927e33d9709a08bfcdab215ff0cc63ce721d52a",
+      "comparison_eligible": false
+    }
+  ],
+  "verification": "producer-reported; typed schema/hash validated, not model identity/quality/human review",
+  "comparison_policy": "No delta unless explicit complete condition fingerprint plus matching metric unit/scope/population; unknown never zero",
+  "campaign_id": "dc5c448e-537f-4c9e-a253-9bb034c90ee8",
+  "observation_id": "8a787bf2-7791-499b-a597-eef194e121cd",
+  "producer_observed_at": "2026-10-26T17:20:07.618951Z",
+  "source_received_at": "2026-10-26T17:39:05.701336Z",
+  "feedback": []
+}

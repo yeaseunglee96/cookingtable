@@ -1,0 +1,21 @@
+{
+  "vocabulary_id": "cooking_visible_mvp",
+  "version": "0.1.0-draft",
+  "status": "proposal_not_company_approved",
+  "mandatory_tag_count": 5,
+  "optional_tag_count": 4,
+  "terms": [
+    {"id": "ingredient_addition", "ko": "재료 투입", "en": "Ingredient addition", "tier": "mvp", "allowed_tracks": ["event", "segment"], "aliases_ko": ["넣기", "붓기", "투입"], "include": "재료가 실제로 팬 안으로 들어오는 시간", "exclude": "그릇 접근만으로 투입을 판정하지 않음", "boundary_rule": "첫 재료가 들어오면 시작, 마지막 재료가 들어오면 종료"},
+    {"id": "stir_mix", "ko": "젓기·혼합", "en": "Stir or mix", "tier": "mvp", "allowed_tracks": ["segment"], "aliases_ko": ["젓기", "섞기", "뒤섞기"], "include": "도구가 팬 내용물을 반복 이동·혼합", "exclude": "팬 자체 흔들기와 재료 투입은 별도", "boundary_rule": "내용물을 움직이는 첫 동작부터 마지막 동작까지"},
+    {"id": "transfer_out", "ko": "배출", "en": "Transfer out", "tier": "mvp", "allowed_tracks": ["event", "segment"], "aliases_ko": ["덜기", "옮겨 담기", "배출"], "include": "팬 내용물이 외부 용기로 이동", "exclude": "팬 안에서만 위치 이동", "boundary_rule": "첫 외부 이동부터 마지막 외부 이동까지"},
+    {"id": "idle_observe", "ko": "조작 없음", "en": "No visible manipulation", "tier": "mvp", "allowed_tracks": ["segment"], "aliases_ko": ["대기"], "include": "가시 영역에서 조리자가 내용물을 조작하지 않음", "exclude": "가림·화면 밖 조작·모호한 상황에는 unknown", "boundary_rule": "전체 영상 검토 후 가시 구간에서만 선언; 가열 없음이라는 뜻은 아님"},
+    {"id": "unknown", "ko": "판단 불가", "en": "Unknown", "tier": "mvp", "allowed_tracks": ["segment", "event", "state"], "aliases_ko": [], "include": "관측 근거 부족, 가림 또는 동작 구별 불가", "exclude": "아무 변화가 없는 것으로 해석하지 않음", "boundary_rule": "불확실성 원인과 구간을 함께 기록"},
+    {"id": "pan_move", "ko": "팬 흔들기·이동", "en": "Pan movement", "tier": "optional", "allowed_tracks": ["segment"], "aliases_ko": ["팬 흔들기"], "include": "팬 위치 또는 자세가 실제로 바뀜", "exclude": "도구로만 젓기", "boundary_rule": "팬 움직임 시작부터 안정될 때까지"},
+    {"id": "visible_bubbling", "ko": "기포 관찰", "en": "Visible bubbling", "tier": "optional", "allowed_tracks": ["state"], "aliases_ko": ["기포"], "include": "내용물에 기포가 보임", "exclude": "온도·끓음·조리 완료를 단독 확정하지 않음", "boundary_rule": "관측이 지원하는 구간; 연속성이 확인되지 않으면 구간을 이어 붙이지 않음"},
+    {"id": "visible_steam", "ko": "증기 같은 흐림 관찰", "en": "Visible steam-like plume", "tier": "optional", "allowed_tracks": ["state"], "aliases_ko": ["증기"], "include": "팬 위에 흐림 또는 기류 같은 구조가 보임", "exclude": "연기·증기 구별 및 가열 온도 확정", "boundary_rule": "관측된 시간 범위만 기록"},
+    {"id": "visible_browning", "ko": "표면 갈색 변화 관찰", "en": "Visible surface browning", "tier": "optional", "allowed_tracks": ["state"], "aliases_ko": ["갈변"], "include": "같은 표면의 색이 갈색 방향으로 변하는 것이 관측됨", "exclude": "조명·노출 변화 또는 가려진 표면 비교로 확정하지 않음", "boundary_rule": "비교할 원본·전후 프레임을 연결; 익음 정도로 치환하지 않음"}
+  ],
+  "alias_policy": "별칭은 입력 정규화용이다. 자유문장을 문자열 포함 검사로 자동 확정하지 않고, 관찰 근거와 포함·제외 규칙을 함께 적용한다.",
+  "version_policy": "의미·경계 규칙 변경은 새 사전 버전. 기존 결과를 덮어쓰지 않고 run별 사전 버전을 고정한다.",
+  "expansion_policy": "회사 업무 필요와 서로 독립된 사람 라벨의 구별 가능성을 먼저 확인. 희소 태그는 수집·평가 표본을 확보한 뒤 도입한다."
+}

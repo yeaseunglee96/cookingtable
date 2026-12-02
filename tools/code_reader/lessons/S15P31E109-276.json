@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-276",
+  "title": "팀 서버 저장이 실패한 기록은 어떻게 다시 보내지는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-276",
+  "snapshot": {
+    "head": "438bc6a28e6f113d32aa41155d626afd749215c3",
+    "dirty": true,
+    "digest": "73cf3f4da736700ca9add83b545b431821e6e2607e5b316d5adc584ecf3818d1",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "flush": {
+      "path": "apps/cooking_app/src/lib/syncqueue.ts",
+      "sha256": "cefa381e490fab68a1b7638f67585a6838541b7840556d2029b0e548cdfd4d3b",
+      "start_line": 16,
+      "end_line": 32
+    },
+    "retry": {
+      "path": "apps/cooking_app/src/lib/state.tsx",
+      "sha256": "76b29174b72d9e6548ab8e475b60bc578e28914e7be26761dc344f16eec004f8",
+      "start_line": 49,
+      "end_line": 60
+    }
+  },
+  "steps": [
+    {
+      "id": "flush",
+      "title": "대기열 한 번 비우기(순수 함수)",
+      "source_ids": [
+        "flush"
+      ],
+      "explanation": "대기 중인 기록을 오래된 순서로 한 번씩 보냅니다. 성공하면 sent, 다른 기기가 더 새 단계를 이미 보낸 409(conflict)·지워진 기록·10번 넘게 실패한 기록은 대기열에서 빼고, 네트워크 오류는 시도 횟수를 늘려 남겨 둡니다.",
+      "input": "대기열, 보내기 함수, 기록 존재 확인",
+      "output": "새 대기열, 보낸 것, 뺀 것",
+      "reason": "사용자가 고친 단계 데이터가 잠깐의 연결 끊김으로 사라지지 않게 합니다.",
+      "question": "언제 다시 보내나요?",
+      "answer": "앱을 열 때, 설정에서 연결할 때, 다음 기록을 저장할 때입니다(state.tsx retry).",
+      "next": [
+        "retry"
+      ]
+    },
+    {
+      "id": "retry",
+      "title": "앱 상태에서 다시 보내기",
+      "source_ids": [
+        "retry"
+      ],
+      "explanation": "연결이 켜져 있고 대기 기록이 있으면 flush를 부르고, 성공한 기록에는 서버가 돌려준 단계 버전(stepRev)을 저장합니다. 남은 대기열은 기기 저장소(pending)에 두어 앱을 껐다 켜도 유지됩니다.",
+      "input": "기기 데이터",
+      "output": "갱신된 pending, stepRev",
+      "reason": "대기열을 앱 데이터와 함께 저장해 다음 실행 때도 이어갑니다.",
+      "question": "카드 화면 문구는?",
+      "answer": "보내졌으면 '팀 서버에도 저장했어요', 남았으면 '연결되면 자동으로 다시 보낼게요'입니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "retry",
+      "to": "flush",
+      "kind": "calls",
+      "source_ids": [
+        "retry",
+        "flush"
+      ],
+      "explanation": "retry가 flush를 호출합니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-276",
+    "walkthrough_id": "S15P31E109-276",
+    "snapshot_digest": "73cf3f4da736700ca9add83b545b431821e6e2607e5b316d5adc584ecf3818d1"
+  },
+  "limitations": [
+    "검증: 앱 단위 시험 31/31(대기열 4건 추가), tsc 0. 종단 확인: 서버 꺼진 상태에서 웹 앱으로 저장 → pending 1('Failed to fetch') → 일회용 DB와 앱 서비스 켜고 같은 브라우저에서 설정 '연결하기' → pending 0, 서버 DB에 기록·단계 버전 1. 휴대폰 실기기 미확인.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-573-participation-contact",
+  "title": "신청자 정보 수정과 정해진 시각의 다운로드를 연결한다",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-573",
+  "snapshot": {
+    "head": "96e07315e9a57eea61bc9ffadee8df01911eb500",
+    "dirty": false,
+    "digest": "cb0b0b0851ad795873cf75cd08d282fcabc53550c90e238b108f71c86b59da89",
+    "mode": "commit-blob-hashes"
+  },
+  "sources": {
+    "screen": {
+      "path": "apps/participant-guide-preview/a-participation.js",
+      "commit": "96e07315e9a57eea61bc9ffadee8df01911eb500",
+      "sha256": "c05ca3ef10a7ee1e91d3cf3d344262abaa917418adb22cd6139c3f5d5e35f91b",
+      "start_line": 1,
+      "end_line": 454
+    },
+    "api": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ParticipationApi.java",
+      "commit": "96e07315e9a57eea61bc9ffadee8df01911eb500",
+      "sha256": "3db870de04faa7627c78d465abd560392c50f0c20a4f6fd83ebcafb342ad94c8",
+      "start_line": 1,
+      "end_line": 188
+    }
+  },
+  "steps": [
+    {
+      "id": "screen",
+      "title": "신청 완료 화면에서 연락처와 다운로드를 관리한다",
+      "source_ids": [
+        "screen"
+      ],
+      "explanation": "신청한 사람에게 개인정보 수정과 앱 다운로드 버튼을 표시한다. 서버 Date를 기준으로 2026년11월14일08시한국시간이 되어야 다운로드 링크를 설정한다. 서버시간을 모르면 비활성을 유지한다.",
+      "input": "본인 신청 내역과 서버 시각",
+      "output": "연락처 수정 화면 또는 오픈 이후 APK 링크",
+      "reason": "신청 후 다시 가입하지 않고 연락처를 고치고 같은 소셜계정으로 앱을 이용한다.",
+      "question": "PC 시간을 미래로 바꾸면 다운로드가 열리나요?",
+      "answer": "아닙니다. 서버 시간만 사용하며 서버 시각이 없으면 비활성입니다.",
+      "next": [
+        "api"
+      ]
+    },
+    {
+      "id": "api",
+      "title": "예약과 동의는 유지하고 본인 연락처만 갱신한다",
+      "source_ids": [
+        "api"
+      ],
+      "explanation": "인증된 계정의 등록을 잠그고 기존 암호화 연락처가 존재할 때만 UPDATE한다. 폐기된 연락처를 재생성하지 않으며 예약 편수와 동의 기록은 바꾸지 않는다.",
+      "input": "인증된 계정과 이름·전화번호·이메일",
+      "output": "암호화된 연락처 갱신과 no-store 응답",
+      "reason": "다른 사람의 정보를 고치거나 폐기된 정보를 되살리지 않는다.",
+      "question": "수정하면 영상예약이 다시 차감되나요?",
+      "answer": "아닙니다. 연락처행만 갱신합니다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "limitations": [
+    "Chrome 합성 계정/API·시계 시험 7개와 본인 연락처 DB 통합 시험을 수행했다. 운영 실제 계정의 연락처는 이 시험에서 수정하지 않았다.",
+    "APK 파일 자체의 접근 차단은 요청 범위가 아니다. 이 변경은 신청 완료 화면의 링크 활성화 시각을 제어한다."
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-573-participation-contact",
+    "walkthrough_id": "S15P31E109-573-participation-contact",
+    "snapshot_digest": "cb0b0b0851ad795873cf75cd08d282fcabc53550c90e238b108f71c86b59da89"
+  }
+}

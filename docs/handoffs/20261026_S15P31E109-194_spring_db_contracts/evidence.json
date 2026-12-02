@@ -1,0 +1,2838 @@
+{
+  "schema_version": "1.0",
+  "jira_key": "S15P31E109-194",
+  "producer_thread": "01a17590-3167-7951-a8f8-b785e2f8c457",
+  "baseline_commit": "6fb8d4ed3d28f5dd03a6e5895f0fd7e2eefd46c1",
+  "status": "local_uncommitted_unshared_preparation",
+  "captured_at": "2026-10-26T00:42:56.588699+00:00",
+  "source_policy": "Read original bytes and retain observations; no claim of re-execution. Hash drift requires a new observation, not silent evidence replacement.",
+  "sources": [
+    {
+      "id": "E01",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_video_context/runs/global_segments_v1/failure.json",
+      "artifact_sha256": "2f92471bc4b085a89d808d81cbe319aa59f90ad7ef9eb8f52129c9aece21670f",
+      "bytes": 231,
+      "observed_at": "2026-10-26T00:42:56.588699+00:00",
+      "validation_scope": "historical source snapshot failure",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "attempt_status": "FAILED",
+        "phase": "source_snapshot",
+        "reason": "Windows path length exceeded in nested source copy; no trial/evaluation completed",
+        "research_state": "active",
+        "next_run": "global_segments_v2"
+      }
+    },
+    {
+      "id": "E02",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_context_confirm/runs/resume_guard_v2/failure.json",
+      "artifact_sha256": "3bc0576d0649c62d1cc38383bd0e441bc81126f83190da9ced9fdbad2010ba03",
+      "bytes": 215,
+      "observed_at": "2026-10-26T00:42:56.588699+00:00",
+      "validation_scope": "historical introspection failure",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "status": "FAILED",
+        "phase": "guard_source_introspection",
+        "reason": "Dynamically imported model class absent from sys.modules; inspect.getsourcefile(class) TypeError",
+        "next_run": "resume_guard_v3"
+      }
+    },
+    {
+      "id": "E03",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_context_confirm/runs/resume_guard_v3/interrupted/failure.json",
+      "artifact_sha256": "db23c11931467378ded27ad20efb517ad92d0c3238f7046e0a7634a14a76e53b",
+      "bytes": 141,
+      "observed_at": "2026-10-26T00:42:56.588699+00:00",
+      "validation_scope": "controlled stop after durable checkpoint200",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "status": "INTENTIONALLY_INTERRUPTED",
+        "reason": "Controlled interruption immediately after durable checkpoint200",
+        "step": 200
+      }
+    },
+    {
+      "id": "E04",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_context_confirm/runs/resume_guard_v3/result.json",
+      "artifact_sha256": "d5b58a629d590e23eb940d2d65a56cfa3e3c7d952aeb7a099b0a30cf986d8aa5",
+      "bytes": 888,
+      "observed_at": "2026-10-26T00:42:56.588699+00:00",
+      "validation_scope": "synthetic_fitter only; 128samples/400steps/controlled_stop200; no real-video/whole-round/OS-crash verification",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "at": "2026-10-26T08:12:47.399891+09:00",
+        "checks": {
+          "state_dict": true,
+          "optimizer": true,
+          "numpy_rng": true,
+          "torch_rng": true,
+          "cuda_rng": true,
+          "mean": true,
+          "std": true,
+          "step": true,
+          "prediction_bit_exact": true,
+          "changed_target_rejected": true,
+          "changed_config_rejected": true
+        },
+        "pass": true,
+        "scope": "actual verifier_fit function, synthetic128 candidates, 400steps, controlled Python interruption after200; not OS crash/full data-loader/whole-round resume",
+        "source_sha256": "c1e8118bf7bbb510150fb3c7815ae32e7f3b99d44b452de31183b26a481a53b5",
+        "fitter_source_sha256": "776db928f9be707d26407b97a9f1f8e8b309d86272770234264b92717ca7725b",
+        "input_sha256": "4540876df05dbc7678778fb324d9f67384e99f163975018cbceae99cfb90ebf9",
+        "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "torch": "2.11.0+cu128"
+      }
+    },
+    {
+      "id": "E05",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_context_confirm/usage_correction.v3.json",
+      "artifact_sha256": "3515c1cbbaf27ead779c92c9703a456051ca9d3c4db7b65688348b0e1034eff7",
+      "bytes": 20626,
+      "observed_at": "2026-10-26T00:42:56.588699+00:00",
+      "validation_scope": "local adapter normalization, not provider billing or call-attributable spend",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "normalization_status": "local_adapter_contract_verified_not_provider_billing_verified",
+        "transformer_version": "r193_usage_correction_v3_safe_addition",
+        "historical_receipts_modified": false,
+        "unknown_baselines": 3,
+        "totals": {
+          "uncached_input_tokens": 189584,
+          "cached_read_tokens": 170992,
+          "output_tokens": 35382,
+          "thinking_tokens_subset_of_output": 16267,
+          "provider_total_tokens": 224966,
+          "processed_tokens_including_cache": 395958
+        },
+        "totals_scope": "sum of latest observed cumulative counters by known local conversation; not attributable call cost",
+        "dedup_policy": "no global raw-hash dedup; distinct invocations preserved; provider receipt identity unavailable so cross-source dedup ambiguous",
+        "correction": "Prior 244220 was a sum of cumulative snapshots, not actual incremental usage. Never use it as a spend total.",
+        "billing_amount": "unmeasured; token normalization does not establish monetary cost",
+        "cache_semantics": "agy cached reads separate from provider input/total; reasoning subset of output, do not add twice",
+        "cache_example": {
+          "path": "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261026_S15P31E109-193_local_research\\context_probe\\ab09b7ac840699431b48904af147027add2d71ee3b44cebf2c77082312c4869e\\agy\\video\\turn002\\raw.json",
+          "raw_sha256": "efec4c2957e93cd50695d8e399480d79f989cc8666354e499184cfe15649bd56",
+          "local_invocation_identity": "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261026_S15P31E109-193_local_research\\context_probe\\ab09b7ac840699431b48904af147027add2d71ee3b44cebf2c77082312c4869e\\agy\\video\\turn002",
+          "provider_source_receipt_id": null,
+          "observed_file_mtime_ns": 1792944196058961400,
+          "collected_at_proxy": "2026-10-25T16:03:16.058961+00:00",
+          "collected_at_status": "filesystem write-time proxy, not original provider event time or dedup key",
+          "conversation_id": "408b604c-6efc-4e48-a085-04a00559f06e",
+          "num_turns": 2,
+          "duration_seconds_cumulative": 104.3457877,
+          "usage_raw": {
+            "input_tokens": 39549,
+            "output_tokens": 9087,
+            "thinking_tokens": 4566,
+            "cache_read_tokens": 40661,
+            "total_tokens": 48636
+          },
+          "normalized": {
+            "uncached_input_tokens": 39549,
+            "cached_read_tokens": 40661,
+            "output_tokens": 9087,
+            "thinking_tokens_subset_of_output": 4566,
+            "provider_total_tokens": 48636,
+            "processed_tokens_including_cache": 89297
+          },
+          "delta_since_previous_recorded_snapshot": {
+            "uncached_input_tokens": 11061,
+            "cached_read_tokens": 40661,
+            "output_tokens": 3832,
+            "thinking_tokens_subset_of_output": 1560,
+            "provider_total_tokens": 14893,
+            "processed_tokens_including_cache": 55554
+          },
+          "interval_status": "observed_monotonic_interval",
+          "attribution": "interval between recorded snapshots; not guaranteed one provider call if intermediate activity unobserved"
+        }
+      }
+    },
+    {
+      "id": "E06",
+      "artifact_path": "db/migrations/001_model_call_usage.sql",
+      "artifact_sha256": "712ead54c3a03089df693398b2f8ef120ba2628f3fcfd4a2e959ca41dac81b92",
+      "bytes": 4343,
+      "observed_at": "2026-10-26T00:42:56.588699+00:00",
+      "validation_scope": "static SQL, no DB execution",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "selected_source_lines": [
+          {
+            "line": 14,
+            "text": "usage_status text NOT NULL CHECK(usage_status IN ('measured','unavailable')),"
+          },
+          {
+            "line": 29,
+            "text": "CHECK(cached_input_tokens IS NULL OR (input_tokens IS NOT NULL AND cached_input_tokens <= input_tokens)),"
+          },
+          {
+            "line": 38,
+            "text": "COMMENT ON TABLE model_call_usage IS 'Append-only token receipts per actual call attempt. Reused results do not create another charged call. Aggregate historical runs remain explicitly marked.';"
+          },
+          {
+            "line": 42,
+            "text": "BEGIN RAISE EXCEPTION 'model_call_usage is append-only; preserve original receipts'; END $$;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "E07",
+      "artifact_path": "db/schema.sql",
+      "artifact_sha256": "5f6acc36191d1fac2d7aac9818e0b25865451914b6dfd9559e82bf25ada54398",
+      "bytes": 46288,
+      "observed_at": "2026-10-26T00:42:56.588699+00:00",
+      "validation_scope": "static SQL, no DB execution",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "selected_source_lines": [
+          {
+            "line": 59,
+            "text": "CREATE TABLE pipeline_run ("
+          },
+          {
+            "line": 64,
+            "text": "started_at timestamptz NOT NULL, completed_at timestamptz NOT NULL, elapsed_ms numeric(15,3) NOT NULL CHECK(elapsed_ms >= 0),"
+          },
+          {
+            "line": 480,
+            "text": "usage_status text NOT NULL CHECK(usage_status IN ('measured','unavailable')),"
+          },
+          {
+            "line": 495,
+            "text": "CHECK(cached_input_tokens IS NULL OR (input_tokens IS NOT NULL AND cached_input_tokens <= input_tokens)),"
+          },
+          {
+            "line": 504,
+            "text": "COMMENT ON TABLE model_call_usage IS 'Append-only token receipts per actual call attempt. Reused results do not create another charged call. Aggregate historical runs remain explicitly marked.';"
+          },
+          {
+            "line": 508,
+            "text": "BEGIN RAISE EXCEPTION 'model_call_usage is append-only; preserve original receipts'; END $$;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "E08",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v1/failure.json",
+      "artifact_sha256": "ef4ddfa246df1d5b33ff2e0676f2f77556d973dd76ff56ed200032217a266b92",
+      "bytes": 762,
+      "observed_at": "2026-10-26T00:42:56.588699+00:00",
+      "validation_scope": "input_validation failure, restart-only frozen replay",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "at": "2026-10-26T00:40:36.958356+00:00",
+        "stage": "input_validation",
+        "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261026_S15P31E109-193_reviewed_resume\\run.py\", line 238, in main\n    stage='input_validation'; items,protocol=load(out,True)\n  File \"C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261026_S15P31E109-193_reviewed_resume\\run.py\", line 111, in load\n    if verify_media: assert media_sha==row['oid'].removeprefix('sha256:')\nAssertionError\n",
+        "status": "FAILED",
+        "checkpoint": null,
+        "checkpoint_reason": "no new weight training; immutable run restart only"
+      }
+    },
+    {
+      "id": "E09",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v1/events/attempt_failed.json",
+      "artifact_sha256": "76b14785441400616d5fe11058fc6739fe36352f4cd96b7a4c6e3750f95750b2",
+      "bytes": 928,
+      "observed_at": "2026-10-26T00:42:56.588699+00:00",
+      "validation_scope": "producer_thread null preserved; no success claim",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "event_id": "diagnostic_v1-attempt_failed",
+        "occurred_at": "2026-10-26T00:40:36.959862+00:00",
+        "producer_thread": null,
+        "jira_key": "S15P31E109-193",
+        "kind": "attempt_failed",
+        "run_id": "diagnostic_v1",
+        "attempt_id": "attempt001",
+        "code_identity": {
+          "run_py_sha256": "6d3947cd8da8cc27a7d844fe7dc9a18b15d98ff1f81a158685ae863d3e134a8a"
+        },
+        "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v1/failure.json",
+        "artifact_sha256": "ef4ddfa246df1d5b33ff2e0676f2f77556d973dd76ff56ed200032217a266b92",
+        "observed": {
+          "stage": "input_validation"
+        },
+        "interpretation": null,
+        "validation_scope": "failure receipt only; no completion claim",
+        "open_question": null,
+        "recipient_role": [
+          "spring_db",
+          "git_jira"
+        ],
+        "unknown_reason": {
+          "producer_thread": "current thread ID unavailable in environment"
+        }
+      }
+    },
+    {
+      "id": "E10",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v2/environment.json",
+      "artifact_sha256": "51a0b00cebdf834df05e69814c94697e5e02a3c65339cfe0e6ee1e2fb8bab457",
+      "bytes": 2190,
+      "observed_at": "2026-10-26T00:42:56.588699+00:00",
+      "validation_scope": "selected interpreter capability snapshot, not end-to-end verification",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "at": "2026-10-26T00:41:09.817082+00:00",
+        "python": "3.10.20",
+        "executable": "C:\\Users\\SSAFY\\miniforge3\\envs\\ai_env\\python.exe",
+        "platform": "Windows-10-10.0.26200-SP0",
+        "torch": "2.10.0",
+        "numpy": "2.2.6",
+        "cuda_runtime": "13.0",
+        "cuda_available": true,
+        "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "device_memory_bytes": 6438846464,
+        "precision": "FP32, TF32 disabled for replay",
+        "new_packages_installed": 0
+      }
+    },
+    {
+      "id": "E11",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v2/input_checks.json",
+      "artifact_sha256": "6593cf7e9c5996df7a7c5c74f7216da962deff0f0e9943b5b5110f4b32d088ad",
+      "bytes": 8467,
+      "observed_at": "2026-10-26T00:42:56.588699+00:00",
+      "validation_scope": "producer validation report; not independent media rehash or full review audit",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": [
+        {
+          "id": "sha256-03c4a9ca683f",
+          "oid": "sha256:03c4a9ca683fe81a4134a6f30a52eacab1e8b9c3b0543f8ee93acfcf7b6db86a",
+          "author": "고지혁",
+          "review_path": "Dataset/annotations/sha256-03c4a9ca683f/labels_고지혁.json",
+          "reviewed_segments": 13,
+          "feature_sha256": "5fdd388b6ffb297c3cd6dba32f3643178a6c70e92b3055814134569ab186aec3",
+          "media_sha256": "03c4a9ca683fe81a4134a6f30a52eacab1e8b9c3b0543f8ee93acfcf7b6db86a",
+          "media_status": "full_sha256_verified",
+          "group": "url:https://www.youtube.com/watch?v=zsDQ1FKTFqk"
+        },
+        {
+          "id": "sha256-07562391322b",
+          "oid": "sha256:07562391322b05b4b5fa0be99a7f5dd8de5cfcc41a1e0a1d72859c752d010b0f",
+          "author": "진미리",
+          "review_path": "Dataset/annotations/sha256-07562391322b/labels_진미리.json",
+          "reviewed_segments": 19,
+          "feature_sha256": "73f3a34bcf51e8bc017a4e57a3779a8eba810ac36114558684706b012d237625",
+          "media_sha256": "07562391322b05b4b5fa0be99a7f5dd8de5cfcc41a1e0a1d72859c752d010b0f",
+          "media_status": "full_sha256_verified",
+          "group": "unknown_source_all"
+        },
+        {
+          "id": "sha256-237df28acd31",
+          "oid": "sha256:237df28acd313e676c74de0d16fd33226ba29ac8ab1727f1118c146d19151152",
+          "author": "진미리",
+          "review_path": "Dataset/annotations/sha256-237df28acd31/labels_진미리.json",
+          "reviewed_segments": 29,
+          "feature_sha256": "156e3592fe5aa3580c45c02ea96963a0bd418317234abc3c3246c6d6ef2180b0",
+          "media_sha256": "237df28acd313e676c74de0d16fd33226ba29ac8ab1727f1118c146d19151152",
+          "media_status": "full_sha256_verified",
+          "group": "unknown_source_all"
+        },
+        {
+          "id": "sha256-42eb79bb7b8d",
+          "oid": "sha256:42eb79bb7b8dfce838c662cf5adc4da21905272e0bd9e94b31c6c7f0e5d1d503",
+          "author": "진미리",
+          "review_path": "Dataset/annotations/sha256-42eb79bb7b8d/labels_진미리.json",
+          "reviewed_segments": 18,
+          "feature_sha256": "dfe4100bbfb2c98241e95bfca0a9cc8af1a47d8a55fbe952afd033927476c402",
+          "media_sha256": "42eb79bb7b8dfce838c662cf5adc4da21905272e0bd9e94b31c6c7f0e5d1d503",
+          "media_status": "full_sha256_verified",
+          "group": "unknown_source_all"
+        },
+        {
+          "id": "sha256-4dfe8fdaf17a",
+          "oid": "sha256:4dfe8fdaf17a6682abcbec8e413ee2309c13569f12f3048f353b5ae5a2fb2a9d",
+          "author": "진미리",
+          "review_path": "Dataset/annotations/sha256-4dfe8fdaf17a/labels_진미리.json",
+          "reviewed_segments": 20,
+          "feature_sha256": "e874415bbe41c5f299dd5cf0d4a39deb47ac4f7b5d06cdb95ae96905625047ed",
+          "media_sha256": null,
+          "media_status": "lfs_pointer_identity_only_original_bytes_unavailable",
+          "group": "unknown_source_all"
+        },
+        {
+          "id": "sha256-6ab41cfcdba4",
+          "oid": "sha256:6ab41cfcdba4fbfd251d889af624dda57e2c47b0ed3f4f9f996da934cd384c56",
+          "author": "이예승",
+          "review_path": "Dataset/annotations/sha256-6ab41cfcdba4/labels_이예승.json",
+          "reviewed_segments": 12,
+          "feature_sha256": "c52314f607229b037ef81d5a52b96147ea7676880a3bab4b24877e4079255247",
+          "media_sha256": null,
+          "media_status": "lfs_pointer_identity_only_original_bytes_unavailable",
+          "group": "url:https://www.youtube.com/watch?v=db3XAh7dIDw"
+        },
+        {
+          "id": "sha256-714664eea0a8",
+          "oid": "sha256:714664eea0a8de3b8686b6e2877418079753c187d104798cda96c901fe1409a7",
+          "author": "고지혁",
+          "review_path": "Dataset/annotations/sha256-714664eea0a8/labels_고지혁.json",
+          "reviewed_segments": 5,
+          "feature_sha256": "a7140227906b00edac3a75356b5deda247a3c0ca68e9d5ae4e12b6aa6e7bd395",
+          "media_sha256": null,
+          "media_status": "lfs_pointer_identity_only_original_bytes_unavailable",
+          "group": "url:https://www.youtube.com/watch?v=gObtyEHrHuA"
+        },
+        {
+          "id": "sha256-a4662d08597e",
+          "oid": "sha256:a4662d08597e50899023956edbc257d29e84ec06aaed7b4ede75aa18a6ccec28",
+          "author": "진미리",
+          "review_path": "Dataset/annotations/sha256-a4662d08597e/labels_진미리.json",
+          "reviewed_segments": 25,
+          "feature_sha256": "80575e7748055b42930cf24712f568043a643adabd91122dc661b7fd9cb8eb6a",
+          "media_sha256": "a4662d08597e50899023956edbc257d29e84ec06aaed7b4ede75aa18a6ccec28",
+          "media_status": "full_sha256_verified",
+          "group": "unknown_source_all"
+        },
+        {
+          "id": "sha256-aa528944a4a3",
+          "oid": "sha256:aa528944a4a38fcd30aef139b499e7415867c296e12d70b4e9a03e21ed03e891",
+          "author": "진미리",
+          "review_path": "Dataset/annotations/sha256-aa528944a4a3/labels_진미리.json",
+          "reviewed_segments": 33,
+          "feature_sha256": "0712ac45f6c19980a1c6d7db0b1c1bac2e0990bd27f8cd6f3411e49865cf4ae4",
+          "media_sha256": null,
+          "media_status": "lfs_pointer_identity_only_original_bytes_unavailable",
+          "group": "unknown_source_all"
+        },
+        {
+          "id": "sha256-ae125f5dd5b3",
+          "oid": "sha256:ae125f5dd5b32f1aa21948581ccab38826c860652cd6a1b67954f1b757b630d9",
+          "author": "진미리",
+          "review_path": "Dataset/annotations/sha256-ae125f5dd5b3/labels_진미리.json",
+          "reviewed_segments": 28,
+          "feature_sha256": "7a539067bc1864c3ae15a5c0a172c2da6f9f14f775264604a02889016849a034",
+          "media_sha256": "ae125f5dd5b32f1aa21948581ccab38826c860652cd6a1b67954f1b757b630d9",
+          "media_status": "full_sha256_verified",
+          "group": "unknown_source_all"
+        },
+        {
+          "id": "sha256-ca2f567d41c9",
+          "oid": "sha256:ca2f567d41c97157156c29b73a80e6cfca6e22c19fbb15a7d051ac76b56fc144",
+          "author": "진미리",
+          "review_path": "Dataset/annotations/sha256-ca2f567d41c9/labels_진미리.json",
+          "reviewed_segments": 24,
+          "feature_sha256": "f8e841e484ea6f005f1d02cf5a39d062abf3fe4bd962bdea26b8007f77642e57",
+          "media_sha256": null,
+          "media_status": "lfs_pointer_identity_only_original_bytes_unavailable",
+          "group": "unknown_source_all"
+        },
+        {
+          "id": "sha256-cb17d5707819",
+          "oid": "sha256:cb17d57078199556b42d54997651baf5c552dbcb3128ee2725cc48ec12653cf3",
+          "author": "이예승",
+          "review_path": "Dataset/annotations/sha256-cb17d5707819/labels_이예승.json",
+          "reviewed_segments": 10,
+          "feature_sha256": "1fdb45d1fa8abdd2910d66564cbad958d1ffe0471e637e3db6f3b445067dc6fe",
+          "media_sha256": null,
+          "media_status": "lfs_pointer_identity_only_original_bytes_unavailable",
+          "group": "url:https://www.youtube.com/watch?v=OsF1iIOmOUU"
+        },
+        {
+          "id": "sha256-d9d173a08b13",
+          "oid": "sha256:d9d173a08b13c39eefcc5441db23bf0e38eb29ee893da8de2ef88d64a8d04717",
+          "author": "진미리",
+          "review_path": "Dataset/annotations/sha256-d9d173a08b13/labels_진미리.json",
+          "reviewed_segments": 19,
+          "feature_sha256": "dc04c266aa302dcb6c1da8de05bd01a1340bf0642dbfb738387a9e90a24a736a",
+          "media_sha256": "d9d173a08b13c39eefcc5441db23bf0e38eb29ee893da8de2ef88d64a8d04717",
+          "media_status": "full_sha256_verified",
+          "group": "unknown_source_all"
+        },
+        {
+          "id": "sha256-dccab305e722",
+          "oid": "sha256:dccab305e72263ca36ae199678d724c01479f15d16bdd54a573a3b112bdd0f46",
+          "author": "진미리",
+          "review_path": "Dataset/annotations/sha256-dccab305e722/labels_진미리.json",
+          "reviewed_segments": 20,
+          "feature_sha256": "ca4a370717d4e3c11d946bcaeb8c12521a01cb862c4162f8b4d07c86f4141980",
+          "media_sha256": "dccab305e72263ca36ae199678d724c01479f15d16bdd54a573a3b112bdd0f46",
+          "media_status": "full_sha256_verified",
+          "group": "url:https://www.youtube.com/watch?v=5qbePpD4MsI"
+        },
+        {
+          "id": "sha256-e278c5b57242",
+          "oid": "sha256:e278c5b572428bc325fed2231cf7f8faa7dedf3d450113aa5808789ee6f02cc2",
+          "author": "진미리",
+          "review_path": "Dataset/annotations/sha256-e278c5b57242/labels_진미리.json",
+          "reviewed_segments": 16,
+          "feature_sha256": "c02a3429b20c317e43b287b15e86f71477cec92e3fcc5636aaa6f00b8ba9f404",
+          "media_sha256": null,
+          "media_status": "lfs_pointer_identity_only_original_bytes_unavailable",
+          "group": "unknown_source_all"
+        },
+        {
+          "id": "sha256-e65db103d9c6",
+          "oid": "sha256:e65db103d9c68fe26cfdf4455432ee160ce279153f1b209bbbd9718ee661a2fe",
+          "author": "이예승",
+          "review_path": "Dataset/annotations/sha256-e65db103d9c6/labels_이예승.json",
+          "reviewed_segments": 11,
+          "feature_sha256": "af99746713026437a85508932cb1345216f3072b3c61c8f7774bbf5d2fb69f63",
+          "media_sha256": null,
+          "media_status": "lfs_pointer_identity_only_original_bytes_unavailable",
+          "group": "unknown_source_all"
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v2/protocol.json",
+      "artifact_sha256": "d97a77e1c070665dff90bbb9ba4aeebb4d6072195d25bc526fac968662a12314",
+      "bytes": 2657,
+      "observed_at": "2026-10-26T00:42:56.588699+00:00",
+      "validation_scope": "v2 supersedes_failed_run v1; media validation policy changed; parent_run remains null",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "at": "2026-10-26T00:41:09.987967+00:00",
+        "phase": "diagnose",
+        "jira": "S15P31E109-193",
+        "git_head": "6fb8d4ed3d28f5dd03a6e5895f0fd7e2eefd46c1",
+        "source_sha256": {
+          "experiments\\boundary_detection\\20261026_S15P31E109-193_reviewed_resume\\run.py": "b30467c5eecb675fa4924565c966e78073288490046ef43b0afd964ad7a2f5e0",
+          "experiments\\boundary_detection\\20261022_S15P31E109-134_ai50_best_embedding_signals\\ai50_model.py": "082c296ba3559b5da329ed3f5a136b7728376ab4b2fa31b7be81fe949159e9bf",
+          "experiments\\boundary_detection\\20261022_S15P31E109-134_ai50_best_embedding_signals\\ai50_evaluate.py": "e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b",
+          "experiments\\boundary_detection\\20261026_S15P31E109-193_local_research\\run.py": "e4a7749ce64bb827b0df5c86f43a4398c3ebf7646dca3c54cd90a2d02f890139"
+        },
+        "resume_from": {
+          "path": "experiments\\boundary_detection\\20261026_S15P31E109-193_human_dev\\research_stop.json",
+          "sha256": "1b970c5d2bccff10079853af5e4097e2a6302158ec6204ca0de6987f74dd2d3a",
+          "state": {
+            "at": "2026-10-25T23:41:20.046273+00:00",
+            "research_state": "paused_by_explicit_user_request",
+            "reason": "Stop research here; coordinate all related sessions and upload work to Git",
+            "new_experiments_allowed": false
+          }
+        },
+        "parent_run": null,
+        "supersedes_failed_run": "diagnostic_v1",
+        "media_validation": "actual media SHA when hydrated; LFS pointer oid/size only otherwise, no decode claim",
+        "authorization": "2026-10-26 coordinator relayed explicit user local research resume",
+        "budget": "16 development clips; one frozen TCN replay; at most 16 calibration configurations per observed-source fold; no training",
+        "reference_policy": "explicit segment reviewed:true only; author-separated; original files read-only",
+        "direct_api_calls": 0,
+        "agy_calls": 0,
+        "runpod_calls": 0,
+        "final_test_opened": false,
+        "promotion_allowed": false
+      }
+    },
+    {
+      "id": "E13",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v2/baseline_replay.json",
+      "artifact_sha256": "0f5b6281851bfe84e9c70e818056a921266de7eb236eae9061fd7f16f52f2ef0",
+      "bytes": 83539,
+      "observed_at": "2026-10-26T00:42:56.588699+00:00",
+      "validation_scope": "producer cached replay output; no independent metric rerun",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "baseline": {
+          "micro": {
+            "1": {
+              "tp": 122,
+              "fp": 401,
+              "fn": 164,
+              "precision": 0.2332695984703633,
+              "recall": 0.42657342657342656,
+              "f1": 0.3016069221260816
+            },
+            "3": {
+              "tp": 190,
+              "fp": 333,
+              "fn": 96,
+              "precision": 0.3632887189292543,
+              "recall": 0.6643356643356644,
+              "f1": 0.46971569839307786
+            },
+            "5": {
+              "tp": 222,
+              "fp": 301,
+              "fn": 64,
+              "precision": 0.42447418738049714,
+              "recall": 0.7762237762237763,
+              "f1": 0.5488257107540173
+            }
+          },
+          "per_clip_count": 16
+        },
+        "mobile": {
+          "micro": {
+            "1": {
+              "tp": 121,
+              "fp": 349,
+              "fn": 165,
+              "precision": 0.2574468085106383,
+              "recall": 0.4230769230769231,
+              "f1": 0.3201058201058201
+            },
+            "3": {
+              "tp": 190,
+              "fp": 280,
+              "fn": 96,
+              "precision": 0.40425531914893614,
+              "recall": 0.6643356643356644,
+              "f1": 0.5026455026455027
+            },
+            "5": {
+              "tp": 217,
+              "fp": 253,
+              "fn": 69,
+              "precision": 0.46170212765957447,
+              "recall": 0.7587412587412588,
+              "f1": 0.5740740740740741
+            }
+          },
+          "per_clip_count": 16
+        }
+      }
+    },
+    {
+      "id": "E14",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v1/events/resume_started.json",
+      "artifact_sha256": "834bb6aca81d12ad204833288d9c69967149a59d5167c3fe9f68e6d19ba81834",
+      "bytes": 920,
+      "observed_at": "2026-10-26T00:42:56.588699+00:00",
+      "validation_scope": "research continuation event; not checkpoint resume",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "event_id": "diagnostic_v1-resume_started",
+        "occurred_at": "2026-10-26T00:40:34.967282+00:00",
+        "producer_thread": null,
+        "jira_key": "S15P31E109-193",
+        "kind": "resume_started",
+        "run_id": "diagnostic_v1",
+        "attempt_id": "attempt001",
+        "code_identity": {
+          "run_py_sha256": "6d3947cd8da8cc27a7d844fe7dc9a18b15d98ff1f81a158685ae863d3e134a8a"
+        },
+        "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v1/protocol.json",
+        "artifact_sha256": "3d304d5131e0645fcdb92f7465bcf3d334a7d1838f7ea5c13e5ed8ad2ca701be",
+        "observed": {
+          "phase": "diagnose",
+          "previous_stop_preserved": true
+        },
+        "interpretation": null,
+        "validation_scope": null,
+        "open_question": null,
+        "recipient_role": [
+          "spring_db",
+          "git_jira"
+        ],
+        "unknown_reason": {
+          "producer_thread": "current thread ID unavailable in environment"
+        }
+      }
+    },
+    {
+      "id": "E15",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_human_dev/research_stop.json",
+      "artifact_sha256": "1b970c5d2bccff10079853af5e4097e2a6302158ec6204ca0de6987f74dd2d3a",
+      "bytes": 232,
+      "observed_at": "2026-10-26T00:42:56.588699+00:00",
+      "validation_scope": "original historical user stop retained",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "at": "2026-10-25T23:41:20.046273+00:00",
+        "research_state": "paused_by_explicit_user_request",
+        "reason": "Stop research here; coordinate all related sessions and upload work to Git",
+        "new_experiments_allowed": false
+      }
+    },
+    {
+      "id": "E16",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v2/external_failure_receipt.json",
+      "artifact_sha256": "32c93774395dc1dd2edfa9b81584684f4123433e52226c305ed4afce86e3cfc6",
+      "bytes": 504,
+      "observed_at": "2026-10-26T00:44:18.768466+00:00",
+      "validation_scope": "producer post-exit receipt; not independent stderr recapture",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "recorded_at": "2026-10-26T00:42:08.009533+00:00",
+        "exit_code": 1,
+        "observed_stderr": "Invalid handle. Cannot load symbol cudnnGetVersion",
+        "stage": "frozen_cuda_replay",
+        "baseline_replay_present": true,
+        "completion_present": false,
+        "native_exit_no_python_exception": true,
+        "evidence": "exec session81613 captured stderr and exit code; written after process exit",
+        "next_attempt": "diagnostic_v3 on existing computer_vision torch2.7.1+cu128; no global environment changes"
+      }
+    },
+    {
+      "id": "E17",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v3/process_receipt.json",
+      "artifact_sha256": "aa73671959cc60a90b4480106fa9321a1c42a396993339830b61251c61caad0e",
+      "bytes": 616,
+      "observed_at": "2026-10-26T00:44:18.768466+00:00",
+      "validation_scope": "supervisor exit0; not research completion",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "at": "2026-10-26T00:42:23.035284+00:00",
+        "command": [
+          "C:/Users/SSAFY/miniforge3/envs/computer_vision/python.exe",
+          "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261026_S15P31E109-193_reviewed_resume\\run.py",
+          "--phase",
+          "diagnose",
+          "--run",
+          "diagnostic_v3",
+          "--supersedes",
+          "diagnostic_v2"
+        ],
+        "exit_code": 0,
+        "supervisor": "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261026_S15P31E109-193_reviewed_resume\\launch.py",
+        "status": "EXITED_SUCCESS"
+      }
+    },
+    {
+      "id": "E18",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v3/completion.json",
+      "artifact_sha256": "593ce28fe0a47783b6562156d217cbdd67f948cbb858c1d50298e6aef5b9426b",
+      "bytes": 159,
+      "observed_at": "2026-10-26T00:44:18.768466+00:00",
+      "validation_scope": "diagnose COMPLETE, research_complete false",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "at": "2026-10-26T00:42:22.560612+00:00",
+        "status": "COMPLETE",
+        "phase": "diagnose",
+        "promotion_allowed": false,
+        "research_complete": false
+      }
+    },
+    {
+      "id": "E19",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v3/cuda_replay.json",
+      "artifact_sha256": "bc5ca97cccd6d5ad18b8eef58e3c3ae4b87b10e6e2dddb6016261153e4b8d23f",
+      "bytes": 3790,
+      "observed_at": "2026-10-26T00:44:18.768466+00:00",
+      "validation_scope": "16 cached head replay records; excludes decode/encoder/cache IO/startup",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "records": [
+          {
+            "id": "sha256-03c4a9ca683f",
+            "max_abs_score_error": 3.5762786865234375e-07,
+            "prediction_times_equal": true,
+            "head_s": 0.0247204000002057,
+            "peak_allocated_bytes": 8687104
+          },
+          {
+            "id": "sha256-07562391322b",
+            "max_abs_score_error": 1.1920928955078125e-07,
+            "prediction_times_equal": true,
+            "head_s": 0.009165200000097684,
+            "peak_allocated_bytes": 8717824
+          },
+          {
+            "id": "sha256-237df28acd31",
+            "max_abs_score_error": 1.7881393432617188e-07,
+            "prediction_times_equal": true,
+            "head_s": 0.0036823999998887302,
+            "peak_allocated_bytes": 8788480
+          },
+          {
+            "id": "sha256-42eb79bb7b8d",
+            "max_abs_score_error": 1.7881393432617188e-07,
+            "prediction_times_equal": true,
+            "head_s": 0.004752000000280532,
+            "peak_allocated_bytes": 8763392
+          },
+          {
+            "id": "sha256-4dfe8fdaf17a",
+            "max_abs_score_error": 1.7881393432617188e-07,
+            "prediction_times_equal": true,
+            "head_s": 0.0032256999998026004,
+            "peak_allocated_bytes": 8729600
+          },
+          {
+            "id": "sha256-6ab41cfcdba4",
+            "max_abs_score_error": 3.5762786865234375e-07,
+            "prediction_times_equal": true,
+            "head_s": 0.0032120999999278865,
+            "peak_allocated_bytes": 8718848
+          },
+          {
+            "id": "sha256-714664eea0a8",
+            "max_abs_score_error": 2.980232238769531e-07,
+            "prediction_times_equal": true,
+            "head_s": 0.002887099999952625,
+            "peak_allocated_bytes": 8663552
+          },
+          {
+            "id": "sha256-a4662d08597e",
+            "max_abs_score_error": 1.7881393432617188e-07,
+            "prediction_times_equal": true,
+            "head_s": 0.002980400000069494,
+            "peak_allocated_bytes": 8827904
+          },
+          {
+            "id": "sha256-aa528944a4a3",
+            "max_abs_score_error": 1.7881393432617188e-07,
+            "prediction_times_equal": true,
+            "head_s": 0.0029034999997747946,
+            "peak_allocated_bytes": 8838656
+          },
+          {
+            "id": "sha256-ae125f5dd5b3",
+            "max_abs_score_error": 1.7881393432617188e-07,
+            "prediction_times_equal": true,
+            "head_s": 0.004531200000201352,
+            "peak_allocated_bytes": 8798720
+          },
+          {
+            "id": "sha256-ca2f567d41c9",
+            "max_abs_score_error": 1.4901161193847656e-07,
+            "prediction_times_equal": true,
+            "head_s": 0.0033231000002160727,
+            "peak_allocated_bytes": 8835072
+          },
+          {
+            "id": "sha256-cb17d5707819",
+            "max_abs_score_error": 2.980232238769531e-07,
+            "prediction_times_equal": true,
+            "head_s": 0.002891000000090571,
+            "peak_allocated_bytes": 8772608
+          },
+          {
+            "id": "sha256-d9d173a08b13",
+            "max_abs_score_error": 1.4901161193847656e-07,
+            "prediction_times_equal": true,
+            "head_s": 0.004346000000168715,
+            "peak_allocated_bytes": 8789504
+          },
+          {
+            "id": "sha256-dccab305e722",
+            "max_abs_score_error": 1.4901161193847656e-07,
+            "prediction_times_equal": true,
+            "head_s": 0.00343990000010308,
+            "peak_allocated_bytes": 8711680
+          },
+          {
+            "id": "sha256-e278c5b57242",
+            "max_abs_score_error": 1.7881393432617188e-07,
+            "prediction_times_equal": true,
+            "head_s": 0.0032919999998739513,
+            "peak_allocated_bytes": 8712704
+          },
+          {
+            "id": "sha256-e65db103d9c6",
+            "max_abs_score_error": 1.7881393432617188e-07,
+            "prediction_times_equal": true,
+            "head_s": 0.003117800000381976,
+            "peak_allocated_bytes": 8716800
+          }
+        ],
+        "scope": "cached difference -> normalize -> transfer -> frozen TCN -> sigmoid -> CPU; excludes decode/encoder/cache I/O/startup",
+        "all_predictions_equal": true,
+        "max_score_error": 3.5762786865234375e-07
+      }
+    },
+    {
+      "id": "E20",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v3/protocol.json",
+      "artifact_sha256": "ed49634d5c77ec5b343bbd37ea2fecc11f54b74a1abec5202b14ce9f670f0250",
+      "bytes": 2657,
+      "observed_at": "2026-10-26T00:44:18.768466+00:00",
+      "validation_scope": "immutable v3 protocol supersedes_failed_run v2",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "at": "2026-10-26T00:42:17.608951+00:00",
+        "phase": "diagnose",
+        "jira": "S15P31E109-193",
+        "git_head": "6fb8d4ed3d28f5dd03a6e5895f0fd7e2eefd46c1",
+        "source_sha256": {
+          "experiments\\boundary_detection\\20261026_S15P31E109-193_reviewed_resume\\run.py": "b30467c5eecb675fa4924565c966e78073288490046ef43b0afd964ad7a2f5e0",
+          "experiments\\boundary_detection\\20261022_S15P31E109-134_ai50_best_embedding_signals\\ai50_model.py": "082c296ba3559b5da329ed3f5a136b7728376ab4b2fa31b7be81fe949159e9bf",
+          "experiments\\boundary_detection\\20261022_S15P31E109-134_ai50_best_embedding_signals\\ai50_evaluate.py": "e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b",
+          "experiments\\boundary_detection\\20261026_S15P31E109-193_local_research\\run.py": "e4a7749ce64bb827b0df5c86f43a4398c3ebf7646dca3c54cd90a2d02f890139"
+        },
+        "resume_from": {
+          "path": "experiments\\boundary_detection\\20261026_S15P31E109-193_human_dev\\research_stop.json",
+          "sha256": "1b970c5d2bccff10079853af5e4097e2a6302158ec6204ca0de6987f74dd2d3a",
+          "state": {
+            "at": "2026-10-25T23:41:20.046273+00:00",
+            "research_state": "paused_by_explicit_user_request",
+            "reason": "Stop research here; coordinate all related sessions and upload work to Git",
+            "new_experiments_allowed": false
+          }
+        },
+        "parent_run": null,
+        "supersedes_failed_run": "diagnostic_v2",
+        "media_validation": "actual media SHA when hydrated; LFS pointer oid/size only otherwise, no decode claim",
+        "authorization": "2026-10-26 coordinator relayed explicit user local research resume",
+        "budget": "16 development clips; one frozen TCN replay; at most 16 calibration configurations per observed-source fold; no training",
+        "reference_policy": "explicit segment reviewed:true only; author-separated; original files read-only",
+        "direct_api_calls": 0,
+        "agy_calls": 0,
+        "runpod_calls": 0,
+        "final_test_opened": false,
+        "promotion_allowed": false
+      }
+    },
+    {
+      "id": "E21",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/launch.py",
+      "artifact_sha256": "53d6e92b84d076021b87a7ef6c7843ac8efa79c43958862523c4387822fc04f9",
+      "bytes": 1343,
+      "observed_at": "2026-10-26T00:44:18.768466+00:00",
+      "validation_scope": "static supervisor code; writes logs after child exit; no OS crash guarantee",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "source_text": "\"\"\"External supervisor captures native process exits that Python cannot catch.\"\"\"\nimport argparse\nfrom datetime import datetime, timezone\nimport json\nfrom pathlib import Path\nimport subprocess\nimport sys\n\nH=Path(__file__).resolve().parent\nap=argparse.ArgumentParser(); ap.add_argument('--python',required=True); a,run_args=ap.parse_known_args()\nrun=run_args[run_args.index('--run')+1]; out=H/'runs'/run\nassert not out.exists(), 'immutable run already exists'\ncmd=[a.python,str(H/'run.py'),*run_args]\np=subprocess.run(cmd,capture_output=True,text=True,encoding='utf-8',errors='replace')\nout.mkdir(parents=True,exist_ok=True)\n(out/'process_stdout.log').write_text(p.stdout,'utf-8'); (out/'process_stderr.log').write_text(p.stderr,'utf-8')\n(out/'process_receipt.json').write_text(json.dumps({'at':datetime.now(timezone.utc).isoformat(),'command':cmd,'exit_code':p.returncode,'supervisor':str(Path(__file__).resolve()),'status':'EXITED_SUCCESS' if p.returncode==0 else 'EXITED_FAILURE'},indent=2),'utf-8')\nif p.returncode and not (out/'failure.json').exists():\n    (out/'native_failure.json').write_text(json.dumps({'exit_code':p.returncode,'stderr':p.stderr,'python_exception_receipt_present':False,'completion_present':(out/'completion.json').exists()},indent=2),'utf-8')\nprint(p.stdout); print(p.stderr,file=sys.stderr); sys.exit(p.returncode)\n"
+      }
+    },
+    {
+      "id": "E22",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/calibration_v1/failure.json",
+      "artifact_sha256": "046b88cc38498c2f8d0eac8a4732216ebcd09b852b4094b93d1af6658c58ac21",
+      "bytes": 791,
+      "observed_at": "2026-10-26T00:47:27.889559+00:00",
+      "validation_scope": "compare adapter error, not model quality",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "at": "2026-10-26T00:43:08.452354+00:00",
+        "stage": "compare",
+        "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261026_S15P31E109-193_reviewed_resume\\run.py\", line 254, in main\n    else: compare(out,items,protocol,H/'runs'/args.parent)\n  File \"C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261026_S15P31E109-193_reviewed_resume\\run.py\", line 222, in compare\n    m=metric(fit,**cfg)['micro']['3']; scored.append((cfg,m))\nTypeError: metric() got an unexpected keyword argument 'nms_s'\n",
+        "status": "FAILED",
+        "checkpoint": null,
+        "checkpoint_reason": "no new weight training; immutable run restart only"
+      }
+    },
+    {
+      "id": "E23",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/calibration_v2/selection_protocol.json",
+      "artifact_sha256": "a9db54b5cdb883a5c71fb3980320579664bdec605e9082ef1acc65af851c8f2d",
+      "bytes": 3136,
+      "observed_at": "2026-10-26T00:47:27.889559+00:00",
+      "validation_scope": "fixed16 configs, exposed development internal group CV",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "parent_diagnostic": "experiments\\boundary_detection\\20261026_S15P31E109-193_reviewed_resume\\runs\\diagnostic_v3",
+        "parent_diagnostic_sha256": "6d049d5b4beb53c109f337cf02583f726dd4a75d1f4a315aca07419b83d1135b",
+        "configs": [
+          {
+            "method": "baseline",
+            "threshold": 0.45,
+            "nms_s": 2.0,
+            "prominence": 0.0
+          },
+          {
+            "method": "baseline",
+            "threshold": 0.45,
+            "nms_s": 3.0,
+            "prominence": 0.0
+          },
+          {
+            "method": "baseline",
+            "threshold": 0.55,
+            "nms_s": 2.0,
+            "prominence": 0.0
+          },
+          {
+            "method": "baseline",
+            "threshold": 0.55,
+            "nms_s": 3.0,
+            "prominence": 0.0
+          },
+          {
+            "method": "baseline",
+            "threshold": 0.65,
+            "nms_s": 2.0,
+            "prominence": 0.0
+          },
+          {
+            "method": "baseline",
+            "threshold": 0.65,
+            "nms_s": 3.0,
+            "prominence": 0.0
+          },
+          {
+            "method": "baseline",
+            "threshold": 0.75,
+            "nms_s": 2.0,
+            "prominence": 0.0
+          },
+          {
+            "method": "baseline",
+            "threshold": 0.75,
+            "nms_s": 3.0,
+            "prominence": 0.0
+          },
+          {
+            "method": "mobile",
+            "threshold": 0.15,
+            "nms_s": 2.0,
+            "prominence": 0.0
+          },
+          {
+            "method": "mobile",
+            "threshold": 0.15,
+            "nms_s": 3.0,
+            "prominence": 0.0
+          },
+          {
+            "method": "mobile",
+            "threshold": 0.25,
+            "nms_s": 2.0,
+            "prominence": 0.0
+          },
+          {
+            "method": "mobile",
+            "threshold": 0.25,
+            "nms_s": 3.0,
+            "prominence": 0.0
+          },
+          {
+            "method": "mobile",
+            "threshold": 0.35,
+            "nms_s": 2.0,
+            "prominence": 0.0
+          },
+          {
+            "method": "mobile",
+            "threshold": 0.35,
+            "nms_s": 3.0,
+            "prominence": 0.0
+          },
+          {
+            "method": "mobile",
+            "threshold": 0.45,
+            "nms_s": 2.0,
+            "prominence": 0.0
+          },
+          {
+            "method": "mobile",
+            "threshold": 0.45,
+            "nms_s": 3.0,
+            "prominence": 0.0
+          }
+        ],
+        "groups": [
+          "unknown_source_all",
+          "url:https://www.youtube.com/watch?v=5qbePpD4MsI",
+          "url:https://www.youtube.com/watch?v=OsF1iIOmOUU",
+          "url:https://www.youtube.com/watch?v=db3XAh7dIDw",
+          "url:https://www.youtube.com/watch?v=gObtyEHrHuA",
+          "url:https://www.youtube.com/watch?v=zsDQ1FKTFqk"
+        ],
+        "split": "leave-one-observed-source-group-out; unknown source clips form one group",
+        "selection": "maximize fit micro F1 at ±3s, then precision, recall, higher threshold; fixed 16-config family; stable family order breaks remaining ties",
+        "rationale": "FP333/280 but FN96/96; low-prominence FP only4/0 so prominence filtering rejected. Test limited score calibration; NMS2 vs frozen3 measures short-boundary tradeoff, never expand suppression beyond3s.",
+        "exposure": "all development references previously exposed; group-CV is internal robustness only, not an independent final test",
+        "training": "no new encoder/head weights; calibration only",
+        "same_masks_matching": true,
+        "final_test_opened": false
+      }
+    },
+    {
+      "id": "E24",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/calibration_v2/events/comparison_complete.json",
+      "artifact_sha256": "31a3a5dd93cd8a02c7e82b1cb2bf81eee6a9e8f62203d67e0490112c1be7f148",
+      "bytes": 1632,
+      "observed_at": "2026-10-26T00:47:27.889559+00:00",
+      "validation_scope": "producer comparison result, no independent final evaluation",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "event_id": "calibration_v2-comparison_complete",
+        "occurred_at": "2026-10-26T00:43:23.227562+00:00",
+        "producer_thread": null,
+        "jira_key": "S15P31E109-193",
+        "kind": "comparison_complete",
+        "run_id": "calibration_v2",
+        "attempt_id": "attempt001",
+        "code_identity": {
+          "run_py_sha256": "9474c85d1a850918821807d040b3243fac82e3b5de2d5ba5c5dca5e3dd4f14f2"
+        },
+        "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/calibration_v2/group_cv.json",
+        "artifact_sha256": "797c80eb3d2b9cde89eb43781ff55e882f8f7e11adf4bb9de0793b3292332018",
+        "observed": {
+          "micro": {
+            "1": {
+              "tp": 125,
+              "fp": 387,
+              "fn": 161,
+              "precision": 0.244140625,
+              "recall": 0.4370629370629371,
+              "f1": 0.3132832080200501
+            },
+            "3": {
+              "tp": 198,
+              "fp": 314,
+              "fn": 88,
+              "precision": 0.38671875,
+              "recall": 0.6923076923076923,
+              "f1": 0.49624060150375937
+            },
+            "5": {
+              "tp": 228,
+              "fp": 284,
+              "fn": 58,
+              "precision": 0.4453125,
+              "recall": 0.7972027972027972,
+              "f1": 0.5714285714285714
+            }
+          },
+          "fold_count": 6,
+          "promotion_allowed": false
+        },
+        "interpretation": null,
+        "validation_scope": "internal source-group heldout calibration on already exposed development cohort; no new fitting or final evaluation",
+        "open_question": null,
+        "recipient_role": [
+          "spring_db",
+          "git_jira"
+        ],
+        "unknown_reason": {
+          "producer_thread": "current thread ID unavailable in environment"
+        }
+      }
+    },
+    {
+      "id": "E25",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/trained_v1/training_protocol.json",
+      "artifact_sha256": "7ecbc48e46717cd005cfc84b786af955c60564239714b775f8efd2e67d66a245",
+      "bytes": 1561,
+      "observed_at": "2026-10-26T00:47:27.889559+00:00",
+      "validation_scope": "declared training/selection protocol, not recovery evidence",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "declared_at": "2026-10-26T00:44:55.953727+00:00",
+        "source_sha256": "217a81f60cedb2e9c505f3419df6d41ea8a278d45f0dfbee4f1a6e3a76fcb39d",
+        "parent": "experiments\\boundary_detection\\20261026_S15P31E109-193_reviewed_resume\\runs\\calibration_v2",
+        "parent_sha256": "797c80eb3d2b9cde89eb43781ff55e882f8f7e11adf4bb9de0793b3292332018",
+        "candidates": [
+          {
+            "sigma_s": 1.0,
+            "seed": 193,
+            "steps_per_fold": 300
+          },
+          {
+            "sigma_s": 1.5,
+            "seed": 193,
+            "steps_per_fold": 300
+          }
+        ],
+        "hypothesis": "fixed AI-trained scores fail reviewed boundaries; limited human-supervised TCN with two soft target widths may reduce mismatch",
+        "architecture": {
+          "features": "92-dimensional spatial difference plus temporal first difference",
+          "width": 16,
+          "dilations": [
+            1,
+            2,
+            4
+          ],
+          "parameters": 3857
+        },
+        "optimizer": "AdamW lr.001 weight_decay.001; gradclip5; weighted BCE positive weight fit-only cap8",
+        "split": "leave-one-observed-source-group-out, unknown11 clips grouped together; fit-only normalization/targets/threshold selection",
+        "selection": "fit-only thresholds .15/.25/.35/.45/.55/.65/.75 x NMS2/3; feasible P>=.6 R>=.4 then F1; fallback precision*min(1,R/.4), recall, smaller NMS,higher threshold; do not select model by held scores",
+        "evaluation": "report both complete OOF predictions, ±1/3/5s, FP/min and short omissions, not independent final evaluation",
+        "direct_api_calls": 0,
+        "runpod_calls": 0,
+        "promotion_allowed": false
+      }
+    },
+    {
+      "id": "E26",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/trained_v1/sigma1.0/fold00/receipt.json",
+      "artifact_sha256": "02ed3040035128484d8109e121c431da72c3b0b26f11cef73ceda0205e20a48c",
+      "bytes": 35187,
+      "observed_at": "2026-10-26T00:47:27.889559+00:00",
+      "validation_scope": "one completed fold identity; not resume verification",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "sigma": 1.0,
+        "seed": 193,
+        "steps": 300,
+        "fit_ids": [
+          "sha256-03c4a9ca683f",
+          "sha256-6ab41cfcdba4",
+          "sha256-714664eea0a8",
+          "sha256-cb17d5707819",
+          "sha256-dccab305e722"
+        ],
+        "held_ids": [
+          "sha256-07562391322b",
+          "sha256-237df28acd31",
+          "sha256-42eb79bb7b8d",
+          "sha256-4dfe8fdaf17a",
+          "sha256-a4662d08597e",
+          "sha256-aa528944a4a3",
+          "sha256-ae125f5dd5b3",
+          "sha256-ca2f567d41c9",
+          "sha256-d9d173a08b13",
+          "sha256-e278c5b57242",
+          "sha256-e65db103d9c6"
+        ],
+        "normalization_fit_only": true,
+        "positive_weight": 6.2268517135974975,
+        "train_s": 1.9821332000001348,
+        "peak_allocated_bytes": 17741312,
+        "history": [
+          {
+            "step": 100,
+            "loss": 0.5999844670295715
+          },
+          {
+            "step": 200,
+            "loss": 0.48845118284225464
+          },
+          {
+            "step": 300,
+            "loss": 0.4238142669200897
+          }
+        ],
+        "checkpoint_sha256": "47c58ca2d5d0fa588e6b90302ccc0fb05295b0de59ad458e1b6e4d6850e0242a",
+        "scores_sha256": "f735629942c270a4a86616668d94309f88714110aa3454d6247acbee9a0cbf39",
+        "selected": {
+          "threshold": 0.75,
+          "nms_s": 2.0
+        },
+        "fit_micro": {
+          "1": {
+            "tp": 45,
+            "fp": 5,
+            "fn": 10,
+            "precision": 0.9,
+            "recall": 0.8181818181818182,
+            "f1": 0.8571428571428571
+          },
+          "3": {
+            "tp": 46,
+            "fp": 4,
+            "fn": 9,
+            "precision": 0.92,
+            "recall": 0.8363636363636363,
+            "f1": 0.8761904761904762
+          },
+          "5": {
+            "tp": 46,
+            "fp": 4,
+            "fn": 9,
+            "precision": 0.92,
+            "recall": 0.8363636363636363,
+            "f1": 0.8761904761904762
+          }
+        },
+        "fit_candidate_table": [
+          {
+            "threshold": 0.15,
+            "nms_s": 2.0,
+            "micro": {
+              "1": {
+                "tp": 45,
+                "fp": 27,
+                "fn": 10,
+                "precision": 0.625,
+                "recall": 0.8181818181818182,
+                "f1": 0.7086614173228346
+              },
+              "3": {
+                "tp": 46,
+                "fp": 26,
+                "fn": 9,
+                "precision": 0.6388888888888888,
+                "recall": 0.8363636363636363,
+                "f1": 0.7244094488188977
+              },
+              "5": {
+                "tp": 46,
+                "fp": 26,
+                "fn": 9,
+                "precision": 0.6388888888888888,
+                "recall": 0.8363636363636363,
+                "f1": 0.7244094488188977
+              }
+            }
+          },
+          {
+            "threshold": 0.15,
+            "nms_s": 3.0,
+            "micro": {
+              "1": {
+                "tp": 40,
+                "fp": 21,
+                "fn": 15,
+                "precision": 0.6557377049180327,
+                "recall": 0.7272727272727273,
+                "f1": 0.6896551724137931
+              },
+              "3": {
+                "tp": 41,
+                "fp": 20,
+                "fn": 14,
+                "precision": 0.6721311475409836,
+                "recall": 0.7454545454545455,
+                "f1": 0.7068965517241379
+              },
+              "5": {
+                "tp": 42,
+                "fp": 19,
+                "fn": 13,
+                "precision": 0.6885245901639344,
+                "recall": 0.7636363636363637,
+                "f1": 0.7241379310344828
+              }
+            }
+          },
+          {
+            "threshold": 0.25,
+            "nms_s": 2.0,
+            "micro": {
+              "1": {
+                "tp": 45,
+                "fp": 16,
+                "fn": 10,
+                "precision": 0.7377049180327869,
+                "recall": 0.8181818181818182,
+                "f1": 0.7758620689655172
+              },
+              "3": {
+                "tp": 46,
+                "fp": 15,
+                "fn": 9,
+                "precision": 0.7540983606557377,
+                "recall": 0.8363636363636363,
+                "f1": 0.7931034482758621
+              },
+              "5": {
+                "tp": 46,
+                "fp": 15,
+                "fn": 9,
+                "precision": 0.7540983606557377,
+                "recall": 0.8363636363636363,
+                "f1": 0.7931034482758621
+              }
+            }
+          },
+          {
+            "threshold": 0.25,
+            "nms_s": 3.0,
+            "micro": {
+              "1": {
+                "tp": 40,
+                "fp": 13,
+                "fn": 15,
+                "precision": 0.7547169811320755,
+                "recall": 0.7272727272727273,
+                "f1": 0.7407407407407407
+              },
+              "3": {
+                "tp": 41,
+                "fp": 12,
+                "fn": 14,
+                "precision": 0.7735849056603774,
+                "recall": 0.7454545454545455,
+                "f1": 0.7592592592592593
+              },
+              "5": {
+                "tp": 41,
+                "fp": 12,
+                "fn": 14,
+                "precision": 0.7735849056603774,
+                "recall": 0.7454545454545455,
+                "f1": 0.7592592592592593
+              }
+            }
+          },
+          {
+            "threshold": 0.35,
+            "nms_s": 2.0,
+            "micro": {
+              "1": {
+                "tp": 45,
+                "fp": 13,
+                "fn": 10,
+                "precision": 0.7758620689655172,
+                "recall": 0.8181818181818182,
+                "f1": 0.7964601769911505
+              },
+              "3": {
+                "tp": 46,
+                "fp": 12,
+                "fn": 9,
+                "precision": 0.7931034482758621,
+                "recall": 0.8363636363636363,
+                "f1": 0.8141592920353983
+              },
+              "5": {
+                "tp": 46,
+                "fp": 12,
+                "fn": 9,
+                "precision": 0.7931034482758621,
+                "recall": 0.8363636363636363,
+                "f1": 0.8141592920353983
+              }
+            }
+          },
+          {
+            "threshold": 0.35,
+            "nms_s": 3.0,
+            "micro": {
+              "1": {
+                "tp": 40,
+                "fp": 10,
+                "fn": 15,
+                "precision": 0.8,
+                "recall": 0.7272727272727273,
+                "f1": 0.7619047619047619
+              },
+              "3": {
+                "tp": 41,
+                "fp": 9,
+                "fn": 14,
+                "precision": 0.82,
+                "recall": 0.7454545454545455,
+                "f1": 0.780952380952381
+              },
+              "5": {
+                "tp": 41,
+                "fp": 9,
+                "fn": 14,
+                "precision": 0.82,
+                "recall": 0.7454545454545455,
+                "f1": 0.780952380952381
+              }
+            }
+          },
+          {
+            "threshold": 0.45,
+            "nms_s": 2.0,
+            "micro": {
+              "1": {
+                "tp": 45,
+                "fp": 9,
+                "fn": 10,
+                "precision": 0.8333333333333334,
+                "recall": 0.8181818181818182,
+                "f1": 0.8256880733944955
+              },
+              "3": {
+                "tp": 46,
+                "fp": 8,
+                "fn": 9,
+                "precision": 0.8518518518518519,
+                "recall": 0.8363636363636363,
+                "f1": 0.8440366972477065
+              },
+              "5": {
+                "tp": 46,
+                "fp": 8,
+                "fn": 9,
+                "precision": 0.8518518518518519,
+                "recall": 0.8363636363636363,
+                "f1": 0.8440366972477065
+              }
+            }
+          },
+          {
+            "threshold": 0.45,
+            "nms_s": 3.0,
+            "micro": {
+              "1": {
+                "tp": 40,
+                "fp": 7,
+                "fn": 15,
+                "precision": 0.851063829787234,
+                "recall": 0.7272727272727273,
+                "f1": 0.7843137254901961
+              },
+              "3": {
+                "tp": 41,
+                "fp": 6,
+                "fn": 14,
+                "precision": 0.8723404255319149,
+                "recall": 0.7454545454545455,
+                "f1": 0.803921568627451
+              },
+              "5": {
+                "tp": 41,
+                "fp": 6,
+                "fn": 14,
+                "precision": 0.8723404255319149,
+                "recall": 0.7454545454545455,
+                "f1": 0.803921568627451
+              }
+            }
+          },
+          {
+            "threshold": 0.55,
+            "nms_s": 2.0,
+            "micro": {
+              "1": {
+                "tp": 45,
+                "fp": 7,
+                "fn": 10,
+                "precision": 0.8653846153846154,
+                "recall": 0.8181818181818182,
+                "f1": 0.8411214953271028
+              },
+              "3": {
+                "tp": 46,
+                "fp": 6,
+                "fn": 9,
+                "precision": 0.8846153846153846,
+                "recall": 0.8363636363636363,
+                "f1": 0.8598130841121495
+              },
+              "5": {
+                "tp": 46,
+                "fp": 6,
+                "fn": 9,
+                "precision": 0.8846153846153846,
+                "recall": 0.8363636363636363,
+                "f1": 0.8598130841121495
+              }
+            }
+          },
+          {
+            "threshold": 0.55,
+            "nms_s": 3.0,
+            "micro": {
+              "1": {
+                "tp": 40,
+                "fp": 5,
+                "fn": 15,
+                "precision": 0.8888888888888888,
+                "recall": 0.7272727272727273,
+                "f1": 0.8
+              },
+              "3": {
+                "tp": 41,
+                "fp": 4,
+                "fn": 14,
+                "precision": 0.9111111111111111,
+                "recall": 0.7454545454545455,
+                "f1": 0.82
+              },
+              "5": {
+                "tp": 41,
+                "fp": 4,
+                "fn": 14,
+                "precision": 0.9111111111111111,
+                "recall": 0.7454545454545455,
+                "f1": 0.82
+              }
+            }
+          },
+          {
+            "threshold": 0.65,
+            "nms_s": 2.0,
+            "micro": {
+              "1": {
+                "tp": 45,
+                "fp": 5,
+                "fn": 10,
+                "precision": 0.9,
+                "recall": 0.8181818181818182,
+                "f1": 0.8571428571428571
+              },
+              "3": {
+                "tp": 46,
+                "fp": 4,
+                "fn": 9,
+                "precision": 0.92,
+                "recall": 0.8363636363636363,
+                "f1": 0.8761904761904762
+              },
+              "5": {
+                "tp": 46,
+                "fp": 4,
+                "fn": 9,
+                "precision": 0.92,
+                "recall": 0.8363636363636363,
+                "f1": 0.8761904761904762
+              }
+            }
+          },
+          {
+            "threshold": 0.65,
+            "nms_s": 3.0,
+            "micro": {
+              "1": {
+                "tp": 40,
+                "fp": 3,
+                "fn": 15,
+                "precision": 0.9302325581395349,
+                "recall": 0.7272727272727273,
+                "f1": 0.8163265306122449
+              },
+              "3": {
+                "tp": 41,
+                "fp": 2,
+                "fn": 14,
+                "precision": 0.9534883720930233,
+                "recall": 0.7454545454545455,
+                "f1": 0.8367346938775511
+              },
+              "5": {
+                "tp": 41,
+                "fp": 2,
+                "fn": 14,
+                "precision": 0.9534883720930233,
+                "recall": 0.7454545454545455,
+                "f1": 0.8367346938775511
+              }
+            }
+          },
+          {
+            "threshold": 0.75,
+            "nms_s": 2.0,
+            "micro": {
+              "1": {
+                "tp": 45,
+                "fp": 5,
+                "fn": 10,
+                "precision": 0.9,
+                "recall": 0.8181818181818182,
+                "f1": 0.8571428571428571
+              },
+              "3": {
+                "tp": 46,
+                "fp": 4,
+                "fn": 9,
+                "precision": 0.92,
+                "recall": 0.8363636363636363,
+                "f1": 0.8761904761904762
+              },
+              "5": {
+                "tp": 46,
+                "fp": 4,
+                "fn": 9,
+                "precision": 0.92,
+                "recall": 0.8363636363636363,
+                "f1": 0.8761904761904762
+              }
+            }
+          },
+          {
+            "threshold": 0.75,
+            "nms_s": 3.0,
+            "micro": {
+              "1": {
+                "tp": 40,
+                "fp": 3,
+                "fn": 15,
+                "precision": 0.9302325581395349,
+                "recall": 0.7272727272727273,
+                "f1": 0.8163265306122449
+              },
+              "3": {
+                "tp": 41,
+                "fp": 2,
+                "fn": 14,
+                "precision": 0.9534883720930233,
+                "recall": 0.7454545454545455,
+                "f1": 0.8367346938775511
+              },
+              "5": {
+                "tp": 41,
+                "fp": 2,
+                "fn": 14,
+                "precision": 0.9534883720930233,
+                "recall": 0.7454545454545455,
+                "f1": 0.8367346938775511
+              }
+            }
+          }
+        ],
+        "held_result": {
+          "micro": {
+            "1": {
+              "tp": 19,
+              "fp": 71,
+              "fn": 212,
+              "precision": 0.2111111111111111,
+              "recall": 0.08225108225108226,
+              "f1": 0.11838006230529595
+            },
+            "3": {
+              "tp": 32,
+              "fp": 58,
+              "fn": 199,
+              "precision": 0.35555555555555557,
+              "recall": 0.13852813852813853,
+              "f1": 0.19937694704049844
+            },
+            "5": {
+              "tp": 39,
+              "fp": 51,
+              "fn": 192,
+              "precision": 0.43333333333333335,
+              "recall": 0.16883116883116883,
+              "f1": 0.24299065420560748
+            }
+          },
+          "per_clip": [
+            {
+              "id": "sha256-07562391322b",
+              "oid": "sha256:07562391322b05b4b5fa0be99a7f5dd8de5cfcc41a1e0a1d72859c752d010b0f",
+              "review_path": "Dataset/annotations/sha256-07562391322b/labels_진미리.json",
+              "predictions_s": [],
+              "references_s": [
+                5.0,
+                8.0,
+                10.0,
+                35.0,
+                41.0,
+                47.0,
+                50.25,
+                70.0,
+                71.0,
+                79.061,
+                126.0,
+                127.0,
+                182.016,
+                193.0,
+                195.0,
+                238.954,
+                250.0,
+                253.0
+              ],
+              "metrics": {
+                "1": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 18,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "3": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 18,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "5": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 18,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                }
+              },
+              "false_positives_s": [],
+              "missed_s": [
+                5.0,
+                8.0,
+                10.0,
+                35.0,
+                41.0,
+                47.0,
+                50.25,
+                70.0,
+                71.0,
+                79.061,
+                126.0,
+                127.0,
+                182.016,
+                193.0,
+                195.0,
+                238.954,
+                250.0,
+                253.0
+              ]
+            },
+            {
+              "id": "sha256-237df28acd31",
+              "oid": "sha256:237df28acd313e676c74de0d16fd33226ba29ac8ab1727f1118c146d19151152",
+              "review_path": "Dataset/annotations/sha256-237df28acd31/labels_진미리.json",
+              "predictions_s": [
+                76.009267,
+                78.011267,
+                81.014267,
+                83.016267,
+                131.0309,
+                145.011533,
+                171.004167,
+                174.007167,
+                183.016167,
+                231.0308,
+                238.004433,
+                242.008433,
+                274.007067
+              ],
+              "references_s": [
+                1.0,
+                3.0,
+                8.0,
+                12.0,
+                35.0,
+                36.0,
+                76.0,
+                78.0,
+                131.0,
+                139.0,
+                144.0,
+                146.0,
+                155.0,
+                156.0,
+                160.0,
+                161.0,
+                169.0,
+                172.0,
+                183.249,
+                219.264,
+                225.216,
+                257.49,
+                287.637,
+                324.501,
+                333.9,
+                341.407,
+                356.0,
+                359.0
+              ],
+              "metrics": {
+                "1": {
+                  "tp": 6,
+                  "fp": 7,
+                  "fn": 22,
+                  "precision": 0.46153846153846156,
+                  "recall": 0.21428571428571427,
+                  "f1": 0.2926829268292683
+                },
+                "3": {
+                  "tp": 7,
+                  "fp": 6,
+                  "fn": 21,
+                  "precision": 0.5384615384615384,
+                  "recall": 0.25,
+                  "f1": 0.34146341463414637
+                },
+                "5": {
+                  "tp": 7,
+                  "fp": 6,
+                  "fn": 21,
+                  "precision": 0.5384615384615384,
+                  "recall": 0.25,
+                  "f1": 0.34146341463414637
+                }
+              },
+              "false_positives_s": [
+                81.014267,
+                83.016267,
+                231.0308,
+                238.004433,
+                242.008433,
+                274.007067
+              ],
+              "missed_s": [
+                1.0,
+                3.0,
+                8.0,
+                12.0,
+                35.0,
+                36.0,
+                139.0,
+                146.0,
+                155.0,
+                156.0,
+                160.0,
+                161.0,
+                219.264,
+                225.216,
+                257.49,
+                287.637,
+                324.501,
+                333.9,
+                341.407,
+                356.0,
+                359.0
+              ]
+            },
+            {
+              "id": "sha256-42eb79bb7b8d",
+              "oid": "sha256:42eb79bb7b8dfce838c662cf5adc4da21905272e0bd9e94b31c6c7f0e5d1d503",
+              "review_path": "Dataset/annotations/sha256-42eb79bb7b8d/labels_진미리.json",
+              "predictions_s": [],
+              "references_s": [
+                1.0,
+                3.0,
+                7.0,
+                9.0,
+                41.0,
+                42.0,
+                48.0,
+                49.0,
+                111.0,
+                113.0,
+                181.681,
+                187.0,
+                209.0,
+                218.851,
+                234.334,
+                245.0,
+                246.0
+              ],
+              "metrics": {
+                "1": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 17,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "3": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 17,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "5": {
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 17,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                }
+              },
+              "false_positives_s": [],
+              "missed_s": [
+                1.0,
+                3.0,
+                7.0,
+                9.0,
+                41.0,
+                42.0,
+                48.0,
+                49.0,
+                111.0,
+                113.0,
+                181.681,
+                187.0,
+                209.0,
+                218.851,
+                234.334,
+                245.0,
+                246.0
+              ]
+            },
+            {
+              "id": "sha256-4dfe8fdaf17a",
+              "oid": "sha256:4dfe8fdaf17a6682abcbec8e413ee2309c13569f12f3048f353b5ae5a2fb2a9d",
+              "review_path": "Dataset/annotations/sha256-4dfe8fdaf17a/labels_진미리.json",
+              "predictions_s": [
+                69.002267,
+                143.009533,
+                153.019533,
+                198.031167,
+                200.033167
+              ],
+              "references_s": [
+                1.0,
+                4.0,
+                7.0,
+                11.0,
+                42.0,
+                43.0,
+                68.0,
+                71.0,
+                120.0,
+                121.0,
+                136.0,
+                143.0,
+                153.0,
+                154.0,
+                197.0,
+                200.0,
+                257.0,
+                264.0,
+                268.0
+              ],
+              "metrics": {
+                "1": {
+                  "tp": 3,
+                  "fp": 2,
+                  "fn": 16,
+                  "precision": 0.6,
+                  "recall": 0.15789473684210525,
+                  "f1": 0.25
+                },
+                "3": {
+                  "tp": 5,
+                  "fp": 0,
+                  "fn": 14,
+                  "precision": 1.0,
+                  "recall": 0.2631578947368421,
+                  "f1": 0.4166666666666667
+                },
+                "5": {
+                  "tp": 5,
+                  "fp": 0,
+                  "fn": 14,
+                  "precision": 1.0,
+                  "recall": 0.2631578947368421,
+                  "f1": 0.4166666666666667
+                }
+              },
+              "false_positives_s": [],
+              "missed_s": [
+                1.0,
+                4.0,
+                7.0,
+                11.0,
+                42.0,
+                43.0,
+                71.0,
+                120.0,
+                121.0,
+                136.0,
+                154.0,
+                257.0,
+                264.0,
+                268.0
+              ]
+            },
+            {
+              "id": "sha256-a4662d08597e",
+              "oid": "sha256:a4662d08597e50899023956edbc257d29e84ec06aaed7b4ede75aa18a6ccec28",
+              "review_path": "Dataset/annotations/sha256-a4662d08597e/labels_진미리.json",
+              "predictions_s": [
+                53.019633,
+                98.031267,
+                146.012533,
+                151.017533,
+                192.025167,
+                375.007967,
+                377.009967
+              ],
+              "references_s": [
+                3.47,
+                7.34,
+                9.175,
+                40.841,
+                45.979,
+                59.059,
+                79.658,
+                105.408,
+                111.111,
+                119.104,
+                136.002,
+                161.461,
+                169.302,
+                174.848,
+                184.017,
+                196.329,
+                198.131,
+                212.117,
+                366.634,
+                380.079,
+                398.064,
+                404.07,
+                413.346,
+                418.118
+              ],
+              "metrics": {
+                "1": {
+                  "tp": 0,
+                  "fp": 7,
+                  "fn": 24,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "3": {
+                  "tp": 0,
+                  "fp": 7,
+                  "fn": 24,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "5": {
+                  "tp": 2,
+                  "fp": 5,
+                  "fn": 22,
+                  "precision": 0.2857142857142857,
+                  "recall": 0.08333333333333333,
+                  "f1": 0.12903225806451613
+                }
+              },
+              "false_positives_s": [
+                53.019633,
+                98.031267,
+                146.012533,
+                151.017533,
+                192.025167,
+                375.007967,
+                377.009967
+              ],
+              "missed_s": [
+                3.47,
+                7.34,
+                9.175,
+                40.841,
+                45.979,
+                59.059,
+                79.658,
+                105.408,
+                111.111,
+                119.104,
+                136.002,
+                161.461,
+                169.302,
+                174.848,
+                184.017,
+                196.329,
+                198.131,
+                212.117,
+                366.634,
+                380.079,
+                398.064,
+                404.07,
+                413.346,
+                418.118
+              ]
+            },
+            {
+              "id": "sha256-aa528944a4a3",
+              "oid": "sha256:aa528944a4a38fcd30aef139b499e7415867c296e12d70b4e9a03e21ed03e891",
+              "review_path": "Dataset/annotations/sha256-aa528944a4a3/labels_진미리.json",
+              "predictions_s": [
+                80.013267,
+                82.015267,
+                201.0008,
+                205.0048,
+                208.0078,
+                219.0188,
+                221.0208,
+                249.015433,
+                323.0227,
+                325.0247,
+                331.0307,
+                364.030333,
+                373.005967
+              ],
+              "references_s": [
+                3.326,
+                6.732,
+                11.544,
+                45.508,
+                51.515,
+                57.959,
+                62.332,
+                71.508,
+                76.426,
+                79.309,
+                85.738,
+                93.269,
+                118.13,
+                132.285,
+                144.224,
+                149.307,
+                159.817,
+                167.887,
+                176.004,
+                182.834,
+                221.659,
+                227.861,
+                236.104,
+                250.559,
+                281.797,
+                294.546,
+                323.128,
+                333.258,
+                359.352,
+                383.909,
+                387.463,
+                392.874
+              ],
+              "metrics": {
+                "1": {
+                  "tp": 3,
+                  "fp": 10,
+                  "fn": 29,
+                  "precision": 0.23076923076923078,
+                  "recall": 0.09375,
+                  "f1": 0.13333333333333333
+                },
+                "3": {
+                  "tp": 5,
+                  "fp": 8,
+                  "fn": 27,
+                  "precision": 0.38461538461538464,
+                  "recall": 0.15625,
+                  "f1": 0.2222222222222222
+                },
+                "5": {
+                  "tp": 7,
+                  "fp": 6,
+                  "fn": 25,
+                  "precision": 0.5384615384615384,
+                  "recall": 0.21875,
+                  "f1": 0.3111111111111111
+                }
+              },
+              "false_positives_s": [
+                82.015267,
+                201.0008,
+                205.0048,
+                208.0078,
+                221.0208,
+                325.0247,
+                364.030333,
+                373.005967
+              ],
+              "missed_s": [
+                3.326,
+                6.732,
+                11.544,
+                45.508,
+                51.515,
+                57.959,
+                62.332,
+                71.508,
+                76.426,
+                85.738,
+                93.269,
+                118.13,
+                132.285,
+                144.224,
+                149.307,
+                159.817,
+                167.887,
+                176.004,
+                182.834,
+                227.861,
+                236.104,
+                281.797,
+                294.546,
+                359.352,
+                383.909,
+                387.463,
+                392.874
+              ]
+            },
+            {
+              "id": "sha256-ae125f5dd5b3",
+              "oid": "sha256:ae125f5dd5b32f1aa21948581ccab38826c860652cd6a1b67954f1b757b630d9",
+              "review_path": "Dataset/annotations/sha256-ae125f5dd5b3/labels_진미리.json",
+              "predictions_s": [
+                9.009,
+                92.025267,
+                160.026533,
+                162.028533,
+                168.001167,
+                195.028167,
+                198.031167,
+                200.033167,
+                222.0218,
+                241.007433,
+                274.007067,
+                280.013067,
+                298.031067
+              ],
+              "references_s": [
+                6.062,
+                10.329,
+                15.643,
+                53.054,
+                69.406,
+                91.637,
+                102.046,
+                109.699,
+                139.305,
+                144.948,
+                149.533,
+                152.585,
+                154.954,
+                159.288,
+                164.11,
+                175.28,
+                178.412,
+                184.084,
+                225.185,
+                229.717,
+                232.332,
+                244.41,
+                264.664,
+                286.897,
+                295.486,
+                302.575,
+                306.139
+              ],
+              "metrics": {
+                "1": {
+                  "tp": 2,
+                  "fp": 11,
+                  "fn": 25,
+                  "precision": 0.15384615384615385,
+                  "recall": 0.07407407407407407,
+                  "f1": 0.1
+                },
+                "3": {
+                  "tp": 5,
+                  "fp": 8,
+                  "fn": 22,
+                  "precision": 0.38461538461538464,
+                  "recall": 0.18518518518518517,
+                  "f1": 0.25
+                },
+                "5": {
+                  "tp": 7,
+                  "fp": 6,
+                  "fn": 20,
+                  "precision": 0.5384615384615384,
+                  "recall": 0.25925925925925924,
+                  "f1": 0.35
+                }
+              },
+              "false_positives_s": [
+                168.001167,
+                195.028167,
+                198.031167,
+                200.033167,
+                222.0218,
+                241.007433,
+                274.007067,
+                280.013067
+              ],
+              "missed_s": [
+                10.329,
+                15.643,
+                53.054,
+                69.406,
+                102.046,
+                109.699,
+                139.305,
+                144.948,
+                149.533,
+                152.585,
+                154.954,
+                175.28,
+                178.412,
+                184.084,
+                225.185,
+                229.717,
+                232.332,
+                244.41,
+                264.664,
+                286.897,
+                302.575,
+                306.139
+              ]
+            },
+            {
+              "id": "sha256-ca2f567d41c9",
+              "oid": "sha256:ca2f567d41c97157156c29b73a80e6cfca6e22c19fbb15a7d051ac76b56fc144",
+              "review_path": "Dataset/annotations/sha256-ca2f567d41c9/labels_진미리.json",
+              "predictions_s": [
+                6.006,
+                11.011,
+                48.014633,
+                201.0008,
+                397.029967,
+                403.0026,
+                405.0046,
+                409.0086,
+                413.0126,
+                415.0146,
+                419.0186,
+                425.0246
+              ],
+              "references_s": [
+                4.279,
+                13.069,
+                44.727,
+                53.934,
+                75.697,
+                79.552,
+                110.474,
+                113.652,
+                123.157,
+                127.683,
+                134.067,
+                136.938,
+                142.266,
+                145.926,
+                168.384,
+                202.008,
+                231.551,
+                259.076,
+                272.338,
+                327.669,
+                344.644,
+                395.581,
+                423.594
+              ],
+              "metrics": {
+                "1": {
+                  "tp": 0,
+                  "fp": 12,
+                  "fn": 23,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "3": {
+                  "tp": 5,
+                  "fp": 7,
+                  "fn": 18,
+                  "precision": 0.4166666666666667,
+                  "recall": 0.21739130434782608,
+                  "f1": 0.2857142857142857
+                },
+                "5": {
+                  "tp": 6,
+                  "fp": 6,
+                  "fn": 17,
+                  "precision": 0.5,
+                  "recall": 0.2608695652173913,
+                  "f1": 0.34285714285714286
+                }
+              },
+              "false_positives_s": [
+                48.014633,
+                403.0026,
+                405.0046,
+                409.0086,
+                413.0126,
+                415.0146,
+                419.0186
+              ],
+              "missed_s": [
+                44.727,
+                53.934,
+                75.697,
+                79.552,
+                110.474,
+                113.652,
+                123.157,
+                127.683,
+                134.067,
+                136.938,
+                142.266,
+                145.926,
+                168.384,
+                231.551,
+                259.076,
+                272.338,
+                327.669,
+                344.644
+              ]
+            },
+            {
+              "id": "sha256-d9d173a08b13",
+              "oid": "sha256:d9d173a08b13c39eefcc5441db23bf0e38eb29ee893da8de2ef88d64a8d04717",
+              "review_path": "Dataset/annotations/sha256-d9d173a08b13/labels_진미리.json",
+              "predictions_s": [
+                4.004,
+                6.006,
+                8.008,
+                10.01,
+                114.0139,
+                118.0179,
+                124.0239,
+                174.007167,
+                187.020167,
+                285.018067,
+                311.0107
+              ],
+              "references_s": [
+                7.0,
+                11.0,
+                43.009,
+                44.0,
+                52.0,
+                53.0,
+                55.0,
+                124.0,
+                125.0,
+                128.0,
+                131.0,
+                137.0,
+                138.0,
+                171.0,
+                174.0,
+                341.0,
+                356.0,
+                362.0
+              ],
+              "metrics": {
+                "1": {
+                  "tp": 4,
+                  "fp": 7,
+                  "fn": 14,
+                  "precision": 0.36363636363636365,
+                  "recall": 0.2222222222222222,
+                  "f1": 0.27586206896551724
+                },
+                "3": {
+                  "tp": 4,
+                  "fp": 7,
+                  "fn": 14,
+                  "precision": 0.36363636363636365,
+                  "recall": 0.2222222222222222,
+                  "f1": 0.27586206896551724
+                },
+                "5": {
+                  "tp": 4,
+                  "fp": 7,
+                  "fn": 14,
+                  "precision": 0.36363636363636365,
+                  "recall": 0.2222222222222222,
+                  "f1": 0.27586206896551724
+                }
+              },
+              "false_positives_s": [
+                6.006,
+                10.01,
+                114.0139,
+                118.0179,
+                187.020167,
+                285.018067,
+                311.0107
+              ],
+              "missed_s": [
+                43.009,
+                44.0,
+                52.0,
+                53.0,
+                55.0,
+                125.0,
+                128.0,
+                131.0,
+                137.0,
+                138.0,
+                171.0,
+                341.0,
+                356.0,
+                362.0
+              ]
+            },
+            {
+              "id": "sha256-e278c5b57242",
+              "oid": "sha256:e278c5b572428bc325fed2231cf7f8faa7dedf3d450113aa5808789ee6f02cc2",
+              "review_path": "Dataset/annotations/sha256-e278c5b57242/labels_진미리.json",
+              "predictions_s": [
+                247.013433
+              ],
+              "references_s": [
+                1.0,
+                4.0,
+                6.0,
+                41.0,
+                42.0,
+                48.0,
+                49.0,
+                116.0,
+                118.0,
+                145.378,
+                172.0,
+                173.0,
+                246.0,
+                248.0,
+                251.0
+              ],
+              "metrics": {
+                "1": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 14,
+                  "precision": 1.0,
+                  "recall": 0.06666666666666667,
+                  "f1": 0.125
+                },
+                "3": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 14,
+                  "precision": 1.0,
+                  "recall": 0.06666666666666667,
+                  "f1": 0.125
+                },
+                "5": {
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 14,
+                  "precision": 1.0,
+                  "recall": 0.06666666666666667,
+                  "f1": 0.125
+                }
+              },
+              "false_positives_s": [],
+              "missed_s": [
+                1.0,
+                4.0,
+                6.0,
+                41.0,
+                42.0,
+                48.0,
+                49.0,
+                116.0,
+                118.0,
+                145.378,
+                172.0,
+                173.0,
+                248.0,
+                251.0
+              ]
+            },
+            {
+              "id": "sha256-e65db103d9c6",
+              "oid": "sha256:e65db103d9c68fe26cfdf4455432ee160ce279153f1b209bbbd9718ee661a2fe",
+              "review_path": "Dataset/annotations/sha256-e65db103d9c6/labels_이예승.json",
+              "predictions_s": [
+                130.0299,
+                133.0329,
+                136.002533,
+                140.006533,
+                143.009533,
+                150.016533,
+                155.021533,
+                163.029533,
+                167.000167,
+                175.008167,
+                177.010167,
+                181.014167,
+                191.024167,
+                195.028167,
+                197.030167
+              ],
+              "references_s": [
+                8.0,
+                13.0,
+                42.0,
+                73.0,
+                78.678,
+                113.0,
+                115.0,
+                121.154,
+                125.024,
+                226.24
+              ],
+              "metrics": {
+                "1": {
+                  "tp": 0,
+                  "fp": 15,
+                  "fn": 10,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "3": {
+                  "tp": 0,
+                  "fp": 15,
+                  "fn": 10,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "5": {
+                  "tp": 0,
+                  "fp": 15,
+                  "fn": 10,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                }
+              },
+              "false_positives_s": [
+                130.0299,
+                133.0329,
+                136.002533,
+                140.006533,
+                143.009533,
+                150.016533,
+                155.021533,
+                163.029533,
+                167.000167,
+                175.008167,
+                177.010167,
+                181.014167,
+                191.024167,
+                195.028167,
+                197.030167
+              ],
+              "missed_s": [
+                8.0,
+                13.0,
+                42.0,
+                73.0,
+                78.678,
+                113.0,
+                115.0,
+                121.154,
+                125.024,
+                226.24
+              ]
+            }
+          ],
+          "fp_per_eligible_minute": 0.9838846480067853,
+          "short_reference_count": 97,
+          "short_missed": 84,
+          "short_omission_rate": 0.865979381443299,
+          "threshold": 0.75,
+          "nms_s": 2.0,
+          "prominence": 0.0
+        },
+        "checkpoint_resume_validated": false,
+        "checkpoint_purpose": "completed-fold evidence; no RNG/dataloader resume contract claimed"
+      }
+    },
+    {
+      "id": "E27",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/trained_v1/completion.json",
+      "artifact_sha256": "b4126c999addf78aa22c6177ea20f47a30105bba5d64b52f8a4977cb1366a578",
+      "bytes": 156,
+      "observed_at": "2026-10-26T00:47:27.889559+00:00",
+      "validation_scope": "phase train complete, research incomplete",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "at": "2026-10-26T00:45:17.967064+00:00",
+        "status": "COMPLETE",
+        "phase": "train",
+        "promotion_allowed": false,
+        "research_complete": false
+      }
+    },
+    {
+      "id": "E28",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/trained_v1/process_receipt.json",
+      "artifact_sha256": "9172897a32dbce07ad6334206895e66fc43ee40b80a86cf04a8319801a920af4",
+      "bytes": 607,
+      "observed_at": "2026-10-26T00:47:27.889559+00:00",
+      "validation_scope": "process exit, distinct from research and adoption",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "at": "2026-10-26T00:45:18.827847+00:00",
+        "command": [
+          "C:/Users/SSAFY/miniforge3/envs/computer_vision/python.exe",
+          "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261026_S15P31E109-193_reviewed_resume\\run.py",
+          "--phase",
+          "train",
+          "--run",
+          "trained_v1",
+          "--parent",
+          "calibration_v2"
+        ],
+        "exit_code": 0,
+        "supervisor": "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261026_S15P31E109-193_reviewed_resume\\launch.py",
+        "status": "EXITED_SUCCESS"
+      }
+    },
+    {
+      "id": "E29",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/trained_v1/progress.json",
+      "artifact_sha256": "64c79c4dce03bf507876e89039d5b7a337689cafd97f487c8daa7c8cf00cdb4e",
+      "bytes": 134,
+      "observed_at": "2026-10-26T00:47:27.889559+00:00",
+      "validation_scope": "stale RUNNING progress retained",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "at": "2026-10-26T00:45:17.928814+00:00",
+        "sigma": 1.5,
+        "fold_completed": 6,
+        "total_folds": 6,
+        "status": "RUNNING"
+      }
+    },
+    {
+      "id": "E30",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/trained_v1/events/training_comparison_complete.json",
+      "artifact_sha256": "834afb6d0aade7538159b2d06036cf54929ef3626cce22fcd615795987c4df6c",
+      "bytes": 1514,
+      "observed_at": "2026-10-26T00:47:27.889559+00:00",
+      "validation_scope": "producer reviewed-development comparison; no promotion",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "event_id": "trained_v1-training_comparison_complete",
+        "occurred_at": "2026-10-26T00:45:17.948090+00:00",
+        "producer_thread": null,
+        "jira_key": "S15P31E109-193",
+        "kind": "training_comparison_complete",
+        "run_id": "trained_v1",
+        "attempt_id": "attempt001",
+        "code_identity": {
+          "run_py_sha256": "0f3529ebf1f7687a931848037ee210790bc91c99fb4ad9b381bc43b8408dfa4c"
+        },
+        "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/trained_v1/trained_comparison.json",
+        "artifact_sha256": "ce28c3c50d956d691fe3f73f34790cfed2258e8d6c7728b20cef63267ea47440",
+        "observed": {
+          "candidates": {
+            "1.0": {
+              "tp": 51,
+              "fp": 84,
+              "fn": 235,
+              "precision": 0.37777777777777777,
+              "recall": 0.17832167832167833,
+              "f1": 0.24228028503562946
+            },
+            "1.5": {
+              "tp": 66,
+              "fp": 118,
+              "fn": 220,
+              "precision": 0.358695652173913,
+              "recall": 0.23076923076923078,
+              "f1": 0.28085106382978725
+            }
+          },
+          "promotion_allowed": false
+        },
+        "interpretation": null,
+        "validation_scope": "reviewed-only development group-CV, one seed per candidate; local CUDA fit on cached difference features; no independent final evaluation/full decode/resume validation",
+        "open_question": null,
+        "recipient_role": [
+          "spring_db",
+          "git_jira"
+        ],
+        "unknown_reason": {
+          "producer_thread": "current thread ID unavailable in environment"
+        }
+      }
+    },
+    {
+      "id": "E31",
+      "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/verification.json",
+      "artifact_sha256": "981304c1271b552d41a7f3b161807ab65693c8b5e9914ced66b8348f5773b311",
+      "bytes": 1310,
+      "observed_at": "2026-10-26T00:47:27.889559+00:00",
+      "validation_scope": "producer verification file: saved matching/split/hash only, not rerun by Spring session",
+      "observation_type": "source_bytes_read_not_reexecuted",
+      "observed": {
+        "status": "PASS",
+        "independent_matching": "scipy Hungarian with invalid-pair penalty; maximum admissible cardinality",
+        "checked": [
+          "frozen_baseline",
+          "frozen_mobile",
+          "calibration_LOGO",
+          "trained_sigma1.0",
+          "trained_sigma1.5"
+        ],
+        "tolerances_s": [
+          1,
+          3,
+          5
+        ],
+        "trained_fold_hash_and_group_checks": [
+          "runs\\trained_v1\\sigma1.0\\fold00\\receipt.json",
+          "runs\\trained_v1\\sigma1.0\\fold01\\receipt.json",
+          "runs\\trained_v1\\sigma1.0\\fold02\\receipt.json",
+          "runs\\trained_v1\\sigma1.0\\fold03\\receipt.json",
+          "runs\\trained_v1\\sigma1.0\\fold04\\receipt.json",
+          "runs\\trained_v1\\sigma1.0\\fold05\\receipt.json",
+          "runs\\trained_v1\\sigma1.5\\fold00\\receipt.json",
+          "runs\\trained_v1\\sigma1.5\\fold01\\receipt.json",
+          "runs\\trained_v1\\sigma1.5\\fold02\\receipt.json",
+          "runs\\trained_v1\\sigma1.5\\fold03\\receipt.json",
+          "runs\\trained_v1\\sigma1.5\\fold04\\receipt.json",
+          "runs\\trained_v1\\sigma1.5\\fold05\\receipt.json"
+        ],
+        "reference_count_each": 286,
+        "source_hash": "9eaa81f38fccc6ac59a9f8a73dd59f7d02b0af2450f50291e5a059f13f6ee3ca",
+        "scope": "saved prediction metrics, clip/group split and checkpoint/scores identity; no checkpoint recovery or fresh decode validation"
+      }
+    }
+  ]
+}

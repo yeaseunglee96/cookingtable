@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-361",
+  "title": "팀 서버 점검 보고서 넓히기",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-361",
+  "snapshot": {
+    "head": "ae08fc2c2a6ba076537ab8318b7abd50a05bcfad",
+    "dirty": false,
+    "digest": "faa1da1b140a58cf347a2082c116976c7aba2fbcfa8c293412c3a2aad6bb7caa",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "map": {
+      "path": "infra/network/server_report.sh",
+      "sha256": "dbbd630479a6b5ea979a3b20dfff092e72e66316af1b9ed632db8e6e4b7c1f3d",
+      "start_line": 16,
+      "end_line": 52,
+      "commit": "ae08fc2c2a6ba076537ab8318b7abd50a05bcfad"
+    },
+    "backup": {
+      "path": "infra/network/server_report.sh",
+      "sha256": "dbbd630479a6b5ea979a3b20dfff092e72e66316af1b9ed632db8e6e4b7c1f3d",
+      "start_line": 95,
+      "end_line": 104,
+      "commit": "ae08fc2c2a6ba076537ab8318b7abd50a05bcfad"
+    },
+    "blocking": {
+      "path": "infra/network/server_report.sh",
+      "sha256": "dbbd630479a6b5ea979a3b20dfff092e72e66316af1b9ed632db8e6e4b7c1f3d",
+      "start_line": 106,
+      "end_line": 111,
+      "commit": "ae08fc2c2a6ba076537ab8318b7abd50a05bcfad"
+    },
+    "compare": {
+      "path": "infra/network/server_report.sh",
+      "sha256": "dbbd630479a6b5ea979a3b20dfff092e72e66316af1b9ed632db8e6e4b7c1f3d",
+      "start_line": 133,
+      "end_line": 144,
+      "commit": "ae08fc2c2a6ba076537ab8318b7abd50a05bcfad"
+    },
+    "summary": {
+      "path": "infra/network/server_report.sh",
+      "sha256": "dbbd630479a6b5ea979a3b20dfff092e72e66316af1b9ed632db8e6e4b7c1f3d",
+      "start_line": 145,
+      "end_line": 158,
+      "commit": "ae08fc2c2a6ba076537ab8318b7abd50a05bcfad"
+    }
+  },
+  "steps": [
+    {
+      "id": "map",
+      "title": "비교할 파일 목록과 기대값",
+      "source_ids": [
+        "map"
+      ],
+      "explanation": "저장소 파일과 서버 경로 19쌍(MAP)을 PC에서 읽어, 주석·빈 줄·CRLF를 뺀 내용의 md5를 \"md5:서버경로\" 낱말로 만듭니다. 이 낱말들을 ssh 인자로 넘겨 서버 쪽 스크립트가 받습니다. certbot이 고치는 sites-available/default는 일부러 뺐습니다.",
+      "input": "이 체크아웃의 설정·스크립트·법률 문서",
+      "output": "EXPECT(19개 기대 md5)",
+      "reason": "저장소와 서버가 몰래 갈라지면 다음 수정 때 덮어쓰기 사고가 남",
+      "question": "왜 주석은 무시하나요?",
+      "answer": "저장소에만 설명 주석을 더한 경우(security-headers.conf)가 실제로 있었고, 동작에는 영향이 없기 때문입니다. HTML은 글자 하나도 공개 내용이라 그대로 비교합니다."
+    },
+    {
+      "id": "backup",
+      "title": "서버 밖 백업과 복구 연습",
+      "source_ids": [
+        "backup"
+      ],
+      "explanation": "PC가 가져갈 암호화 파일(.tar.age)이 36시간 안에 생겼는지, 주간 복구 연습 서비스의 마지막 종료 코드와 다음 실행 시각을 systemctl show로 읽습니다.",
+      "input": "/var/backups/k15e109-db-offsite, k15e109-db-restore-drill 유닛",
+      "output": "ok 또는 WARNING 줄",
+      "reason": "백업은 실패해도 조용해서 사람이 따로 봐야 함",
+      "question": "복구 연습을 이 스크립트가 돌리나요?",
+      "answer": "아니요. 결과만 읽습니다. 서버에는 읽기 명령만 보냅니다."
+    },
+    {
+      "id": "blocking",
+      "title": "fail2ban 감옥 전부",
+      "source_ids": [
+        "blocking"
+      ],
+      "explanation": "예전엔 sshd만 봤는데 -347에서 nginx-http-auth가 생겨, 감옥 목록을 서버에서 읽어 각각의 실패·차단 수를 한 줄씩 보여 줍니다. Nginx 오늘 줄에는 429(요청 제한) 수를 더했습니다.",
+      "input": "fail2ban-client status",
+      "output": "감옥별 한 줄",
+      "reason": "새 감옥이 생겨도 스크립트를 고치지 않게",
+      "question": "감옥이 하나도 없으면?",
+      "answer": "WARNING으로 알립니다."
+    },
+    {
+      "id": "compare",
+      "title": "서버 쪽 비교",
+      "source_ids": [
+        "compare"
+      ],
+      "explanation": "서버에서 각 파일을 같은 규칙(body)으로 걸러 md5를 내고 기대값과 비교합니다. 없으면 \"not on the server\", 다르면 \"differs\" 경고입니다.",
+      "input": "\"md5:경로\" 인자들",
+      "output": "파일마다 ok/WARNING",
+      "reason": "누가 서버만 고쳤는지, 저장소만 고쳤는지 바로 보이게",
+      "question": "어느 쪽이 맞는지도 알려 주나요?",
+      "answer": "아니요. 다르다는 것만 알립니다. 고치기 전에 두 쪽을 비교하라는 신호입니다."
+    },
+    {
+      "id": "summary",
+      "title": "PC 백업 가져오기와 요약",
+      "source_ids": [
+        "summary"
+      ],
+      "explanation": "윈도 PC에서 돌리면 예약 작업 k15e109-backup-pull의 마지막 결과를 읽습니다. 마지막에 WARNING 줄만 모아 다시 보여 주고, 하나라도 있으면 종료 코드 1을 냅니다.",
+      "input": "전체 출력",
+      "output": "요약과 종료 코드",
+      "reason": "긴 보고서에서 문제만 빨리 보게",
+      "question": "처음 실제로 돌렸을 때 결과는?",
+      "answer": "경고 2건이 나왔습니다. 하나는 주석만 다른 파일이었고, 하나는 비교 경로를 잘못 고른 것이었습니다. 둘을 고친 뒤 19개 모두 일치(경고 0)입니다. 로컬 사본 한 줄을 바꾸면 경고 1·종료 코드 1이 나는 것도 확인했습니다."
+    }
+  ],
+  "edges": [
+    {
+      "from": "map",
+      "to": "backup",
+      "kind": "reading_order",
+      "source_ids": [
+        "map",
+        "backup"
+      ]
+    },
+    {
+      "from": "backup",
+      "to": "blocking",
+      "kind": "reading_order",
+      "source_ids": [
+        "backup",
+        "blocking"
+      ]
+    },
+    {
+      "from": "blocking",
+      "to": "compare",
+      "kind": "reading_order",
+      "source_ids": [
+        "blocking",
+        "compare"
+      ]
+    },
+    {
+      "from": "compare",
+      "to": "summary",
+      "kind": "reading_order",
+      "source_ids": [
+        "compare",
+        "summary"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-361",
+    "walkthrough_id": "S15P31E109-361",
+    "snapshot_digest": "faa1da1b140a58cf347a2082c116976c7aba2fbcfa8c293412c3a2aad6bb7caa"
+  },
+  "limitations": [
+    "알림 채널(메일·메신저)로 보내는 것은 아직 없습니다. 사람이 돌려서 봅니다."
+  ]
+}

@@ -1,0 +1,15 @@
+You read frames from ONE home cooking video. The frames were taken every {EVERY} seconds and are in time order. The camera may be fixed or worn on the cook's head; the video has no cuts.
+The attached images are in this order:
+{LAYOUT}
+
+For EVERY image return:
+- "id": the image id.
+- "verb": the main hand action or food change you can see, in your own words, 1-3 English words (for example "slice", "pour in", "stir", "wipe counter"). "" if nothing is happening.
+- "object": the main food or tool acted on, 1-3 lowercase words, or "".
+- "state": the visible state of the main food, a few words (for example "onion browning", "water boiling"), or "".
+- "visibility": "observed" if the action is clearly visible in this frame; "uncertain" if you cannot tell clearly (blur, blocked view, too small);
+  "not_visible" if no hands or food work are in view.
+
+Describe only what the frames show. Do not guess what happens between frames or outside the view.
+Return ONLY this JSON, one row per image, in order:
+{"frames": [{"id": number, "verb": string, "object": string, "state": string, "visibility": "observed" | "uncertain" | "not_visible"}]}

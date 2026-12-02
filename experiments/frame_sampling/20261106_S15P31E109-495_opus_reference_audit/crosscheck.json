@@ -1,0 +1,111 @@
+{
+  "scope": "posthoc cross-teacher diagnostic on six pre-exposed shared development clips; no confirmation/final scoring",
+  "clips": [
+    "ai100-28fc50c99abf",
+    "ai100-58f1dc67930d",
+    "ai100-8284ba8a664c",
+    "ai100-886cc7d97a57",
+    "ai100-adef4ef8b4ba",
+    "ai100-d4fdd2125c99"
+  ],
+  "input_hashes": {
+    "dev_base.jsonl": "385bf6f51fe8e141bed79115b06e6b82a1ddc9792e583a11e4cd649ab6dc65ea",
+    "dev_ckpt_ep2.jsonl": "45d2d872b591b1d8f3b36714cef61b3c616f0485e03a0bb0f6141d880ef3d4ee"
+  },
+  "metrics": {
+    "raw": {
+      "base": {
+        "tol2": {
+          "precision": 0.43520309477756286,
+          "recall": 0.4658385093167702,
+          "f1": 0.45,
+          "matched": 225,
+          "pred": 517,
+          "ref": 483,
+          "same_count_random_mean_f1": 0.31652
+        },
+        "tol5": {
+          "precision": 0.5531914893617021,
+          "recall": 0.5921325051759835,
+          "f1": 0.572,
+          "matched": 286,
+          "pred": 517,
+          "ref": 483,
+          "same_count_random_mean_f1": 0.49475
+        }
+      },
+      "lora": {
+        "tol2": {
+          "precision": 0.4510250569476082,
+          "recall": 0.8198757763975155,
+          "f1": 0.5819250551065394,
+          "matched": 396,
+          "pred": 878,
+          "ref": 483,
+          "same_count_random_mean_f1": 0.36003673769287287
+        },
+        "tol5": {
+          "precision": 0.5136674259681093,
+          "recall": 0.9337474120082816,
+          "f1": 0.662747979426892,
+          "matched": 451,
+          "pred": 878,
+          "ref": 483,
+          "same_count_random_mean_f1": 0.5231741366642175
+        }
+      }
+    },
+    "caution_masked": {
+      "base": {
+        "tol2": {
+          "precision": 0.34527687296416937,
+          "recall": 0.44537815126050423,
+          "f1": 0.3889908256880734,
+          "matched": 106,
+          "pred": 307,
+          "ref": 238,
+          "same_count_random_mean_f1": 0.28154128440366977
+        },
+        "tol5": {
+          "precision": 0.44625407166123776,
+          "recall": 0.5756302521008403,
+          "f1": 0.5027522935779817,
+          "matched": 137,
+          "pred": 307,
+          "ref": 238,
+          "same_count_random_mean_f1": 0.4376146788990826
+        }
+      },
+      "lora": {
+        "tol2": {
+          "precision": 0.3815789473684211,
+          "recall": 0.8529411764705882,
+          "f1": 0.5272727272727272,
+          "matched": 203,
+          "pred": 532,
+          "ref": 238,
+          "same_count_random_mean_f1": 0.31118181818181817
+        },
+        "tol5": {
+          "precision": 0.42105263157894735,
+          "recall": 0.9411764705882353,
+          "f1": 0.5818181818181818,
+          "matched": 224,
+          "pred": 532,
+          "ref": 238,
+          "same_count_random_mean_f1": 0.44887012987012986
+        }
+      }
+    }
+  },
+  "candidate_selection_performed": false,
+  "new_model_calls": 0,
+  "human_reviewed": false,
+  "limitations": [
+    "Opus is an unverified AI action-segment reference, not recipe-stage GT.",
+    "Model verb/object changes and Opus whole-activity segments have different granularity.",
+    "Caution ranges are author uncertainty and job seams; remaining times are not verified.",
+    "Strict failed-row reset; common first-visible-second minus0.5 coordinates.",
+    "Same-count random control matches boundary count, not semantic correctness."
+  ]
+}

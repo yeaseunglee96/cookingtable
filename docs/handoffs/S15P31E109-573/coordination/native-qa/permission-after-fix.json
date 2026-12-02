@@ -1,0 +1,24 @@
+{
+  "observed_at_kst": "2026-11-12T00:48:00+09:00",
+  "jira": "S15P31E109-614",
+  "plan": "permission-plan.json",
+  "before": "permission-before-fix.json",
+  "source": "a7870c573f78f4487306d1c6f9c586a0ddbd7de3",
+  "apk_sha256": "2aaa557917d90aa2e74782d7a94ed7e322f69b289c127040aa6bcb0eae317b10",
+  "environment": "Android API36 x86_64,1080×2340,density480,airplane1,후면 emulated 카메라. 기존 앱 데이터 유지 설치",
+  "setup": "테스트 앱의 CAMERA만 revoke 및 user-set/user-fixed 초기화 후 실제 OS 요청에서 두 번 거절. 개인 앱·다른 데이터는 변경하지 않음",
+  "status": "시험한 범위 통과",
+  "observations": [
+    {"step":"첫·두 번째 거절","result":"OS 요청을 두 번 실제 거절. 두 번째 뒤에는 설정에서 카메라 켜기로 버튼과 설명 전환","evidence":["105-fixed-first-request.xml","106-fixed-first-denial.xml","107-fixed-second-request.xml","108-fixed-second-denial.xml"]},
+    {"step":"설정 이동·미허용 복귀","result":"앱 버튼이 실제 Android 앱 설정을 열고, 변경 없이 돌아오면 아직 카메라가 허용되지 않았다고 안내","evidence":["109-fixed-open-settings.xml","110-fixed-return-denied.xml"]},
+    {"step":"갤러리 대안","result":"미허용 상태에서 picker 열기·선택 취소 후 권한 안내로 복귀","evidence":["111-fixed-gallery.xml","112-fixed-gallery-cancel.xml"]},
+    {"step":"설정 허용 후 자동 반영","result":"앱 버튼으로 설정을 열어 Camera 허용 후 뒤로 복귀. 추가 카메라 켜기 클릭 없이 촬영 화면·녹화 시작 버튼으로 전환. OS CAMERA granted=true 확인","evidence":["113-fixed-settings-second.xml","114-fixed-settings-list.xml","115-fixed-settings-camera.xml","116-fixed-return-granted.xml"]},
+    {"step":"영상 저장·전송 안내","result":"촬영 준비와 카메라 설명에 우선 휴대폰 저장 및 자동 나누기 시 일부 장면 서버 전송 문구 표시","evidence":["103-fixed-prepare.xml","104-fixed-explanation.xml"]}
+  ],
+  "limitations": [
+    "실제 녹화 품질·물리 기기·운영 API 미검증",
+    "설정 앱 자체 열기 실패와 권한 조회 예외는 강제로 주입하지 않음",
+    "마이크 권한은 요청하지 않는 무음 설계로 별도 허용·거절 시험 비적용",
+    "100의 부팅 System UI ANR은 Wait 후 복구. 앱 오류와 구분"
+  ]
+}

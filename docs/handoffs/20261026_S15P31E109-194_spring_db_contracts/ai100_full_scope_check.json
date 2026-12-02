@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "recorded_at": "2026-10-26T02:56:39.126998+00:00",
+  "jira_key": "S15P31E109-194",
+  "research_jira_key": "S15P31E109-200",
+  "kind": "completed_scope_and_exposure_identity_check",
+  "status": "PASS",
+  "source_artifacts": [
+    {
+      "path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/runs/full_coverage_verification_v1/verification.json",
+      "sha256": "9c6fd32e4941c74c637c950d2f14e599f847b614919fdd8b65c410a8cda8163d"
+    },
+    {
+      "path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/runs/historical4_confirm_v1/protocol.json",
+      "sha256": "e924c00b717f4d846b2c2a22b3f6ce969876ce6227a2d53a2a31b47c2a6fd34a"
+    },
+    {
+      "path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/runs/historical4_confirm_v1/completion.json",
+      "sha256": "1707aae6c3b097edfe480d95ac4bfb5aa1074f843a038e29a4011b068e09b3b0"
+    },
+    {
+      "path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/runs/historical4_verification_v1/verification.json",
+      "sha256": "379e411849d1d9b406b3bebd60ac9f9eecf30e2b9f07dcc93a7b039fa002a541"
+    },
+    {
+      "path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/historical4_freeze.json",
+      "sha256": "c4c8bb33cdfe270eda3a85e01bbef412232b359992bd3e5a8dfe73ab4b2d030b"
+    }
+  ],
+  "counts": {
+    "primary_clips": 125,
+    "primary_originals": 96,
+    "historical_exposed_clips": 4,
+    "historical_originals": 4,
+    "all_clips": 129,
+    "all_originals": 100,
+    "primary_references": 5008,
+    "historical_references": 92,
+    "all_references": 5100
+  },
+  "prior125_results_hash_unchanged": true,
+  "pooled_descriptive_arithmetic_checked": true,
+  "producer_full_verification": {
+    "status": "PASS",
+    "scope": "129clips/100originals evaluated successfully; initial125 primary unchanged and historical exposed4 separately confirmed; pooled descriptive arithmetic only, not independent test/generalization evidence",
+    "clip_quality_failures": 0,
+    "temporary_exclusions_remaining": 0,
+    "attempt_failure_history": "frozen_compare_v1 status IO failed after82/125; preserved and same-policy v2 complete; not a model-quality failure or a permanently excluded clip"
+  },
+  "exposure_policy": "primary125 development and historically exposed4 remain separate; no independent holdout, no official final6 claim; no selection/training after primary125",
+  "spring_scope": "artifact hashes and saved descriptive arithmetic only; no inference/Hungarian/mask/quality rerun",
+  "promotion_allowed": false,
+  "server_db_application": false,
+  "historical_scope_key": "historical_exposed_confirmation",
+  "compatibility_alias": {
+    "key": "test",
+    "same_payload_verified": true,
+    "count_once": true,
+    "independent_holdout": false
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-254",
+  "title": "SNS 카드는 어떻게 1080×1350 이미지 파일이 되는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-254",
+  "snapshot": {
+    "head": "0bb9684473a961485b69522e7bb6cf08f6d59f95",
+    "dirty": true,
+    "digest": "2459c422c5ca04e1be0c438590e7face7096604903739e3dad7a1583ed7ab973",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "web": {
+      "path": "apps/cooking_app/src/lib/snscards.web.ts",
+      "sha256": "450517677461449213f69666bd03045cf5975b892fa705fe67e5f2d6aa25ab9e",
+      "start_line": 78,
+      "end_line": 95
+    },
+    "panel": {
+      "path": "apps/cooking_app/src/components/SnsCards.tsx",
+      "sha256": "149f27dabb01241d88a4733d2cf1b6cce8b2e33a1145dbc8bf9cefbbc2ee0a49",
+      "start_line": 33,
+      "end_line": 55
+    },
+    "sentence": {
+      "path": "apps/cooking_app/src/lib/domain.ts",
+      "sha256": "4e169bea6f2348c5348f80813f2c97168c4595359593dbab77f4ec5439d4baea",
+      "start_line": 83,
+      "end_line": 96
+    }
+  },
+  "steps": [
+    {
+      "id": "web",
+      "title": "웹: 원본 영상 프레임으로 canvas에 그리기",
+      "source_ids": [
+        "web"
+      ],
+      "explanation": "grabFrames가 원본 영상을 각 단계의 대표 시점(60%)으로 옮겨 원본 해상도 프레임을 뜨고, 1080×1350 canvas에 ① 표지(완성 장면·시간·난이도·인분·요리 이름) ② 재료(입력했을 때만) ③ 단계마다 사진 위·글 아래 카드 ④ 한 장 레시피를 그려 JPEG(품질 0.9) blob URL로 돌려줍니다. 이전 PWA 디자인을 TypeScript로 옮겼습니다.",
+      "input": "기록, 원본 영상 주소",
+      "output": "[{uri, name}] 카드 이미지 목록",
+      "reason": "앱 화면 썸네일(480px)이 아니라 원본 프레임을 써서 인스타그램 해상도에 맞춥니다.",
+      "question": "폰트는?",
+      "answer": "document.fonts.ready를 기다린 뒤 Pretendard(없으면 시스템 한글 글꼴)로 그립니다.",
+      "next": [
+        "panel"
+      ]
+    },
+    {
+      "id": "panel",
+      "title": "카드 미리보기와 저장(웹·휴대폰)",
+      "source_ids": [
+        "panel"
+      ],
+      "explanation": "웹은 만들어 둔 이미지를 순서대로 내려받습니다. 휴대폰은 화면에 그린 4:5 카드 View를 react-native-view-shot captureRef로 1080×1350 JPEG로 찍고 expo-media-library로 사진 보관함에 저장합니다(쓰기 권한 요청). drawsCards 값으로 어느 쪽인지 정합니다(snscards.web.ts는 true, snscards.ts는 false).",
+      "input": "카드 이미지 또는 카드 View",
+      "output": "내려받은 파일 / 사진 보관함 사진",
+      "reason": "같은 버튼이 두 플랫폼에서 각자 가능한 방법으로 동작합니다.",
+      "question": "휴대폰 카드와 웹 카드는 같은가요?",
+      "answer": "구성(표지·재료·단계·한 장 레시피)은 같고, 휴대폰은 화면 레이아웃을 그대로 찍으므로 글자 배치가 조금 다를 수 있습니다.",
+      "next": [
+        "sentence"
+      ]
+    },
+    {
+      "id": "sentence",
+      "title": "단계 문장 다듬기",
+      "source_ids": [
+        "sentence"
+      ],
+      "explanation": "카드 아래 설명문을 만드는 sentence가 '볶기·섞기'처럼 동사 두 개가 붙은 이름을 '볶고 섞어 줍니다'로 바꾸도록 고쳤습니다. '재료 손질·넣기'처럼 앞이 명사면 그대로 두고 가운뎃점 뒤에 공백을 넣지 않습니다.",
+      "input": "단계 이름",
+      "output": "한 문장",
+      "reason": "카드에 '볶기· 섞어 줍니다' 같은 어색한 문장이 나오던 것을 고칩니다(단위 시험 2개 추가).",
+      "question": "다른 화면도 바뀌나요?",
+      "answer": "네. 블로그 글의 단계 설명도 같은 함수를 씁니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "panel",
+      "to": "web",
+      "kind": "calls",
+      "source_ids": [
+        "panel",
+        "web"
+      ],
+      "explanation": "웹에서 SnsCards가 makeCards(rec, videoUri)를 호출합니다."
+    },
+    {
+      "from": "web",
+      "to": "sentence",
+      "kind": "calls",
+      "source_ids": [
+        "web",
+        "sentence"
+      ],
+      "explanation": "단계 카드 설명문은 describer()→sentence로 만듭니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-254",
+    "walkthrough_id": "S15P31E109-254",
+    "snapshot_digest": "2459c422c5ca04e1be0c438590e7face7096604903739e3dad7a1583ed7ab973"
+  },
+  "limitations": [
+    "검증: tsc 오류 0, 단위 시험 8/8(문장 2건 추가), 웹 내보내기를 Edge 헤드리스로 불고기 영상(4분 18초) 선택→분석→카드 저장→SNS 카드: 1080×1350 이미지 7장 생성·7개 파일 내려받기, 오류 0. Android·iOS 번들 내보내기 성공. 휴대폰 캡처·사진 보관함 저장은 실기기 미검증.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

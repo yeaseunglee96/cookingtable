@@ -1,0 +1,375 @@
+{
+  "generated_at_utc": "2026-10-11T21:48:28.304Z",
+  "validator": "Ajv2020 8.17.1",
+  "draft": "2020-12",
+  "schema_sha256": "79a13a81142447caa7ebe2e21e79fc9e743a713edc2bf2200df163c680e38e93",
+  "example_sha256": "223495cb7385f29e35d088cfaf0f6be318db024d0bc28e180c207d5067891390",
+  "checks": [
+    {
+      "id": "actual_example",
+      "expected": "accept",
+      "shapeAccepted": true,
+      "semanticErrors": [],
+      "shapeErrors": [],
+      "passed": true
+    },
+    {
+      "id": "exact_native_pts_decimal_text",
+      "expected": "accept",
+      "shapeAccepted": true,
+      "semanticErrors": [],
+      "shapeErrors": [],
+      "passed": true
+    },
+    {
+      "id": "fractional_native_pts_rejected",
+      "expected": "reject",
+      "shapeAccepted": false,
+      "semanticErrors": [],
+      "shapeErrors": [
+        {
+          "instancePath": "/samples/0/native_pts",
+          "schemaPath": "#/properties/samples/items/properties/native_pts/pattern",
+          "keyword": "pattern",
+          "params": {
+            "pattern": "^-?[0-9]+$"
+          },
+          "message": "must match pattern \"^-?[0-9]+$\""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "unaccepted_training_target",
+      "expected": "reject",
+      "shapeAccepted": true,
+      "semanticErrors": [
+        "training export-fixture: explicit acceptance of this annotation version required"
+      ],
+      "shapeErrors": [],
+      "passed": true
+    },
+    {
+      "id": "rejected_training_target",
+      "expected": "reject",
+      "shapeAccepted": true,
+      "semanticErrors": [
+        "training export-fixture: explicit acceptance of this annotation version required"
+      ],
+      "shapeErrors": [],
+      "passed": true
+    },
+    {
+      "id": "human_revision_action_not_supported",
+      "expected": "reject",
+      "shapeAccepted": false,
+      "semanticErrors": [],
+      "shapeErrors": [
+        {
+          "instancePath": "/review_decisions/0/decision",
+          "schemaPath": "#/properties/review_decisions/items/properties/decision/enum",
+          "keyword": "enum",
+          "params": {
+            "allowedValues": [
+              "accept",
+              "reject"
+            ]
+          },
+          "message": "must be equal to one of the allowed values"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "review_targets_another_annotation_set",
+      "expected": "reject",
+      "shapeAccepted": true,
+      "semanticErrors": [
+        "review accept-h-add: missing target or wrong set",
+        "training export-fixture: explicit acceptance of this annotation version required"
+      ],
+      "shapeErrors": [],
+      "passed": true
+    },
+    {
+      "id": "review_timestamp_invalid",
+      "expected": "reject",
+      "shapeAccepted": true,
+      "semanticErrors": [
+        "review accept-h-add: invalid decision timestamp"
+      ],
+      "shapeErrors": [],
+      "passed": true
+    },
+    {
+      "id": "later_rejection_blocks_training_target",
+      "expected": "reject",
+      "shapeAccepted": true,
+      "semanticErrors": [
+        "training export-fixture: explicit acceptance of this annotation version required"
+      ],
+      "shapeErrors": [],
+      "passed": true
+    },
+    {
+      "id": "partial_native_pts",
+      "expected": "reject",
+      "shapeAccepted": false,
+      "semanticErrors": [],
+      "shapeErrors": [
+        {
+          "instancePath": "/samples/0/native_pts",
+          "schemaPath": "#/properties/samples/items/oneOf/0/properties/native_pts/type",
+          "keyword": "type",
+          "params": {
+            "type": "null"
+          },
+          "message": "must be null"
+        },
+        {
+          "instancePath": "/samples/0/native_pts",
+          "schemaPath": "#/properties/samples/items/oneOf/1/properties/native_pts/type",
+          "keyword": "type",
+          "params": {
+            "type": "string"
+          },
+          "message": "must be string"
+        },
+        {
+          "instancePath": "/samples/0/time_base_num",
+          "schemaPath": "#/properties/samples/items/oneOf/1/properties/time_base_num/type",
+          "keyword": "type",
+          "params": {
+            "type": "integer"
+          },
+          "message": "must be integer"
+        },
+        {
+          "instancePath": "/samples/0/time_base_den",
+          "schemaPath": "#/properties/samples/items/oneOf/1/properties/time_base_den/type",
+          "keyword": "type",
+          "params": {
+            "type": "integer"
+          },
+          "message": "must be integer"
+        },
+        {
+          "instancePath": "/samples/0",
+          "schemaPath": "#/properties/samples/items/oneOf",
+          "keyword": "oneOf",
+          "params": {
+            "passingSchemas": null
+          },
+          "message": "must match exactly one schema in oneOf"
+        },
+        {
+          "instancePath": "/samples/0/native_pts",
+          "schemaPath": "#/properties/samples/items/properties/native_pts/type",
+          "keyword": "type",
+          "params": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "message": "must be string,null"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "observed_without_evidence",
+      "expected": "reject",
+      "shapeAccepted": false,
+      "semanticErrors": [],
+      "shapeErrors": [
+        {
+          "instancePath": "/annotations/0/evidence_observation_ids",
+          "schemaPath": "#/allOf/0/then/properties/evidence_observation_ids/minItems",
+          "keyword": "minItems",
+          "params": {
+            "limit": 1
+          },
+          "message": "must NOT have fewer than 1 items"
+        },
+        {
+          "instancePath": "/annotations/0",
+          "schemaPath": "#/allOf/0/if",
+          "keyword": "if",
+          "params": {
+            "failingKeyword": "then"
+          },
+          "message": "must match \"then\" schema"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "unknown_with_populated_action",
+      "expected": "reject",
+      "shapeAccepted": false,
+      "semanticErrors": [],
+      "shapeErrors": [
+        {
+          "instancePath": "/annotations/0/term_code",
+          "schemaPath": "#/allOf/0/else/properties/term_code/type",
+          "keyword": "type",
+          "params": {
+            "type": "null"
+          },
+          "message": "must be null"
+        },
+        {
+          "instancePath": "/annotations/0/unknown_reason",
+          "schemaPath": "#/allOf/0/else/properties/unknown_reason/type",
+          "keyword": "type",
+          "params": {
+            "type": "string"
+          },
+          "message": "must be string"
+        },
+        {
+          "instancePath": "/annotations/0",
+          "schemaPath": "#/allOf/0/if",
+          "keyword": "if",
+          "params": {
+            "failingKeyword": "else"
+          },
+          "message": "must match \"else\" schema"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "dangling_observation",
+      "expected": "reject",
+      "shapeAccepted": true,
+      "semanticErrors": [
+        "annotation c-add: missing observation missing",
+        "annotation c-add: no visual support"
+      ],
+      "shapeErrors": [],
+      "passed": true
+    },
+    {
+      "id": "backwards_uncertainty",
+      "expected": "reject",
+      "shapeAccepted": true,
+      "semanticErrors": [
+        "annotation c-add: invalid start boundary",
+        "annotation c-add: reversed segment"
+      ],
+      "shapeErrors": [],
+      "passed": true
+    },
+    {
+      "id": "sample_outside_video",
+      "expected": "reject",
+      "shapeAccepted": true,
+      "semanticErrors": [
+        "sample f20: outside clip",
+        "training export-fixture: missing sample or future leakage"
+      ],
+      "shapeErrors": [],
+      "passed": true
+    },
+    {
+      "id": "model_as_independent_gt",
+      "expected": "reject",
+      "shapeAccepted": true,
+      "semanticErrors": [
+        "set proposal-fixture: ineligible independent GT",
+        "annotation p-add: machine-derived independent GT",
+        "annotation p-add-segment: machine-derived independent GT",
+        "annotation p-mix: machine-derived independent GT"
+      ],
+      "shapeErrors": [],
+      "passed": true
+    },
+    {
+      "id": "correction_as_independent_gt",
+      "expected": "reject",
+      "shapeAccepted": true,
+      "semanticErrors": [
+        "set correction-fixture: ineligible independent GT",
+        "annotation c-add: machine-derived independent GT"
+      ],
+      "shapeErrors": [],
+      "passed": true
+    },
+    {
+      "id": "duplicate_fact_new_id",
+      "expected": "reject",
+      "shapeAccepted": true,
+      "semanticErrors": [
+        "annotation duplicate: exact duplicate fact"
+      ],
+      "shapeErrors": [],
+      "passed": true
+    },
+    {
+      "id": "same_fact_double_occurrence",
+      "expected": "reject",
+      "shapeAccepted": true,
+      "semanticErrors": [
+        "alignment duplicate-alignment: same fact counted as another occurrence"
+      ],
+      "shapeErrors": [],
+      "passed": true
+    },
+    {
+      "id": "future_input_sample",
+      "expected": "reject",
+      "shapeAccepted": true,
+      "semanticErrors": [
+        "training export-fixture: missing sample or future leakage"
+      ],
+      "shapeErrors": [],
+      "passed": true
+    },
+    {
+      "id": "cutoff_equals_action_start",
+      "expected": "reject",
+      "shapeAccepted": true,
+      "semanticErrors": [
+        "training export-fixture: cutoff is not before target start"
+      ],
+      "shapeErrors": [],
+      "passed": true
+    },
+    {
+      "id": "unknown_target_is_not_next_action",
+      "expected": "reject",
+      "shapeAccepted": true,
+      "semanticErrors": [
+        "training export-fixture: target is not an observed upcoming action"
+      ],
+      "shapeErrors": [],
+      "passed": true
+    },
+    {
+      "id": "state_is_not_next_action",
+      "expected": "reject",
+      "shapeAccepted": true,
+      "semanticErrors": [
+        "training export-fixture: target is not an observed upcoming action"
+      ],
+      "shapeErrors": [],
+      "passed": true
+    },
+    {
+      "id": "internal_truncation",
+      "expected": "reject",
+      "shapeAccepted": true,
+      "semanticErrors": [
+        "annotation c-add: internal truncation"
+      ],
+      "shapeErrors": [],
+      "passed": true
+    }
+  ],
+  "unverified_external_contracts": [
+    "Recipe definitions, vocabulary definitions, ROI and coverage intervals are not in this partial packet",
+    "Run snapshots are not in this packet; JSON validation alone does not prove reproducibility or evidence truth"
+  ]
+}

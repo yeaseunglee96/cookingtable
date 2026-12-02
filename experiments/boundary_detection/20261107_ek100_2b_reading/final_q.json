@@ -1,0 +1,61 @@
+{
+ "declared_at": "2026-11-08 03:47 KST, FP8 잠금 계산 전(바로 앞 커밋에 선언 파일이 빠져 따로 커밋)",
+ "rule": "추가 등록 10",
+ "methods": {
+  "base": {
+   "role": "출발점 S1",
+   "dev_main": 0.5331,
+   "d_action": 15,
+   "d_object": 10
+  },
+  "lfuse:lora_e3": {
+   "role": "2B LoRA 3초 결합(앱 설정, 개발 2B 최고)",
+   "dev_main": 0.5558,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:t3ep2_e3": {
+   "role": "주 후보(개발 최고): 시각+언어 LoRA 2바퀴",
+   "dev_main": 0.5631,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:t4ep4_e3": {
+   "role": "부: 4바퀴",
+   "dev_main": 0.5615,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:q_t3ep2_fp8_e3": {
+   "role": "T3 ep2 재구성 FP8(서빙 설정)",
+   "dev_main": 0.5645,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:q_t3ep2_bf16_e3": {
+   "role": "T3 ep2 재구성 BF16",
+   "dev_main": 0.5655,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:q_t4ep4_fp8_e3": {
+   "role": "T4 ep4 어댑터 + FP8",
+   "dev_main": 0.5627,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:q_lora_fp8_e3": {
+   "role": "지금 LoRA + FP8",
+   "dev_main": 0.5591,
+   "d_action": 12,
+   "d_object": 10
+  }
+ },
+ "compare_to": [
+  "base",
+  "lfuse:q_t3ep2_bf16_e3",
+  "lfuse:t3ep2_e3",
+  "lfuse:t4ep4_e3",
+  "lfuse:lora_e3"
+ ]
+}

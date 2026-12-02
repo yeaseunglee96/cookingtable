@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-573-contact",
+  "title": "공개 신청 화면의 연락처 입력과 최종 접수",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-573",
+  "issues": [
+    {
+      "key": "S15P31E109-573",
+      "relation": "연락처 입력 UX 후속 변경"
+    }
+  ],
+  "snapshot": {
+    "head": "cbd033efda698be7eefbc3bb10ad52ad665a9a29",
+    "dirty": true,
+    "mode": "worktree-file-hashes",
+    "digest": "f431cb18ecfb291e1235275254dae4d5ef67f7e38434adad079529ba6119e856"
+  },
+  "sources": {
+    "entry": {
+      "path": "apps/participant-guide-preview/a.html",
+      "sha256": "c27900fcc0230aa5a57a608b3d0cbbcf3c8688770fb930b49b850427e462ce8d",
+      "start_line": 1,
+      "end_line": 1
+    },
+    "form": {
+      "path": "apps/participant-guide-preview/a-participation.js",
+      "sha256": "09c8ab0a76e064251cb7fcae396723aa830ff72b382a9d8ddc7f121e5a268c47",
+      "start_line": 144,
+      "end_line": 177
+    },
+    "phone": {
+      "path": "apps/participant-guide-preview/a-participation.js",
+      "sha256": "09c8ab0a76e064251cb7fcae396723aa830ff72b382a9d8ddc7f121e5a268c47",
+      "start_line": 178,
+      "end_line": 187
+    },
+    "email": {
+      "path": "apps/participant-guide-preview/a-participation.js",
+      "sha256": "09c8ab0a76e064251cb7fcae396723aa830ff72b382a9d8ddc7f121e5a268c47",
+      "start_line": 189,
+      "end_line": 230
+    },
+    "submit": {
+      "path": "apps/participant-guide-preview/a-participation.js",
+      "sha256": "09c8ab0a76e064251cb7fcae396723aa830ff72b382a9d8ddc7f121e5a268c47",
+      "start_line": 231,
+      "end_line": 253
+    },
+    "style": {
+      "path": "apps/participant-guide-preview/site.css",
+      "sha256": "4c58987389ae65a05e926784240c6c594ecdb30c6e51fbf440d2b7f7fca186e4",
+      "start_line": 11,
+      "end_line": 11
+    }
+  },
+  "steps": [
+    {
+      "id": "entry",
+      "title": "1. 공개 안내에서 신청 화면을 연다",
+      "explanation": "a.html이 같은 출처의 신청 스크립트와 스타일을 불러옵니다. 화면 하단의 참여 버튼은 신청 구역으로 이동하고, 실제 접수는 이 단계에서 일어나지 않습니다.",
+      "input": "방문자가 /participate/를 엽니다.",
+      "output": "신청 안내와 참여 버튼이 보입니다.",
+      "reason": "입력 전부터 신청 경로와 자료 보관 안내를 확인할 수 있게 합니다.",
+      "question": "참여하기를 누르면 바로 예약되나요?",
+      "answer": "아니요. 버튼은 신청 구역으로 이동하며 접수는 별도의 최종 버튼에서 수행합니다.",
+      "next": [
+        "form"
+      ],
+      "source_ids": [
+        "entry"
+      ]
+    },
+    {
+      "id": "form",
+      "title": "2. 서버 문서를 읽고 연락처 필드를 만든다",
+      "explanation": "renderForm은 서버가 보낸 동의 항목을 체크박스로 만들고 이름·전화번호·이메일, 앞으로 제출할 편수를 배치합니다. 신규 계정이면 최종 버튼에 가입·신청을 함께 표시합니다.",
+      "input": "서버의 동의 문서와 남은 편수, 계정 생성 대기 여부입니다.",
+      "output": "체크되지 않은 동의 항목과 비어 있는 입력 필드입니다.",
+      "reason": "서버의 동의 원문과 정원 정보를 사용하고 사용자의 선택을 자동으로 채우지 않기 위해서입니다.",
+      "question": "동의 항목이 미리 선택되나요?",
+      "answer": "아니요. 각 체크박스는 선택되지 않은 상태로 만들어집니다.",
+      "next": [
+        "phone"
+      ],
+      "source_ids": [
+        "form"
+      ]
+    },
+    {
+      "id": "phone",
+      "title": "3. 전화번호에 대시를 자동으로 붙인다",
+      "explanation": "input 이벤트에서 숫자 이외 문자를 제거하고 02는 앞 2자리, 그 외는 앞 3자리 뒤에 대시를 붙입니다. 숫자만 입력하라는 도움말과 커서 위치도 함께 다룹니다.",
+      "input": "사용자가 입력하거나 붙여 넣은 전화번호 문자열입니다.",
+      "output": "형식을 맞춘 입력값과 이동한 커서 위치입니다.",
+      "reason": "사용자가 구분 기호를 직접 맞추는 부담을 줄이면서 숫자 길이를 제한하기 위해서입니다.",
+      "question": "02 번호와 010 번호는 같은 위치에서 나뉘나요?",
+      "answer": "아니요. 02는 앞 2자리, 그 외는 앞 3자리 뒤에서 나뉩니다.",
+      "next": [
+        "email"
+      ],
+      "source_ids": [
+        "phone"
+      ]
+    },
+    {
+      "id": "email",
+      "title": "4. 이메일 오류를 바로 표시하고 복구한다",
+      "explanation": "입력·포커스 이탈 때 브라우저 유효성과 이메일 패턴을 확인합니다. 틀리면 aria-invalid와 경고 문구를 설정하고, 올바르게 고치면 둘 다 해제합니다. 스타일은 오류 테두리를 빨갛게 표시합니다.",
+      "input": "사용자가 적은 이메일 문자열입니다.",
+      "output": "오류 여부, 경고 문구, 테두리 상태입니다.",
+      "reason": "잘못된 리워드 연락처를 제출 전에 알아차리게 하기 위해서입니다.",
+      "question": "유효한 이메일로 고쳐도 경고가 남나요?",
+      "answer": "아니요. 경고 문구가 비워지고 기본 테두리로 돌아갑니다.",
+      "next": [
+        "submit"
+      ],
+      "source_ids": [
+        "email",
+        "style"
+      ]
+    },
+    {
+      "id": "submit",
+      "title": "5. 최종 버튼에서만 가입·동의·예약을 보낸다",
+      "explanation": "모든 동의와 연락처·편수가 유효할 때만 버튼을 활성화합니다. 클릭하면 고유 client_event_id와 서버 문서 버전·해시, 연락처, 선택 편수를 같은 신청 요청에 넣습니다.",
+      "input": "체크한 동의 항목, 이름·전화번호·이메일, 선택한 편수입니다.",
+      "output": "서버로 보내는 한 건의 신청 본문입니다.",
+      "reason": "재시도와 문서 변경 검증에 필요한 값을 한 요청에 고정하기 위해서입니다.",
+      "question": "입력만 해도 서버에 신청이 저장되나요?",
+      "answer": "아니요. 최종 버튼을 누를 때만 POST 신청을 보냅니다.",
+      "next": [],
+      "source_ids": [
+        "submit"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "entry",
+      "to": "form",
+      "kind": "embeds",
+      "source_ids": [
+        "entry",
+        "form"
+      ],
+      "explanation": "HTML이 신청 스크립트를 불러와 화면에 폼을 만듭니다."
+    },
+    {
+      "from": "form",
+      "to": "phone",
+      "kind": "reading_order",
+      "source_ids": [
+        "form",
+        "phone"
+      ],
+      "explanation": "사용자가 신청하는 순서로 다음 코드를 읽습니다."
+    },
+    {
+      "from": "phone",
+      "to": "email",
+      "kind": "reading_order",
+      "source_ids": [
+        "phone",
+        "email"
+      ],
+      "explanation": "사용자가 신청하는 순서로 다음 코드를 읽습니다."
+    },
+    {
+      "from": "email",
+      "to": "submit",
+      "kind": "reading_order",
+      "source_ids": [
+        "email",
+        "submit"
+      ],
+      "explanation": "사용자가 신청하는 순서로 다음 코드를 읽습니다."
+    }
+  ],
+  "limitations": [
+    "현재 작업 트리의 미커밋 파일 바이트에 고정했습니다. 부모가 HTML·CSS·스크립트를 더 고치면 해시를 갱신해야 합니다.",
+    "전화 input 이벤트 핸들러를 합성 입력값으로 실행해 010 번호, 기존 대시 붙여 넣기, 02 번호 변환을 각각 확인했습니다. 브라우저 자동화 계층의 연락처 가림 때문에 실제 브라우저 입력값은 별도로 읽지 못했습니다.",
+    "합성 인증 GET 화면에서 이메일 오류·복구와 390/1920 폭을 확인했습니다. 신청 POST나 운영 접수는 실행하지 않았습니다."
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-573-contact",
+    "walkthrough_id": "S15P31E109-573-contact",
+    "snapshot_digest": "f431cb18ecfb291e1235275254dae4d5ef67f7e38434adad079529ba6119e856"
+  }
+}

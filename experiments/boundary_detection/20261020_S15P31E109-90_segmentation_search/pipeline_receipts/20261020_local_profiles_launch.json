@@ -1,0 +1,39 @@
+{
+  "status": "started_not_complete",
+  "created_utc": "2026-10-20T04:03:35.435142+00:00",
+  "run_id": "20261020_wave45_local_profiles32",
+  "processes": {
+    "producer": {
+      "pid": 33044,
+      "create_time": 1792469011.3928835,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "local_profile_search.py",
+        "--run-id",
+        "20261020_wave45_local_profiles32"
+      ]
+    },
+    "postprocess": {
+      "pid": 14376,
+      "create_time": 1792469015.424352,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "postprocess_proposal_job.py",
+        "20261020_wave45_local_profiles32",
+        "--producer-pid",
+        "33044"
+      ]
+    }
+  },
+  "immutable_protocol_sha256": "7b72dacef3bc380af3f9e48b85bb375501d524ce511e558d202fdaeb94cd4f73",
+  "execution_code_commit": "5a93c44696655dafce6be397f56b2df2f6aa619c",
+  "unit_tests_passed": 150,
+  "loader_validation_sha256": "ede912f0f549999f4d54e8117753fa81420f8af10dad7809d18bec3a366826b1",
+  "expected_configurations": 4036,
+  "expected_saved_predictions": 129152,
+  "expected_curves": 3072,
+  "source_local_feature_publication_sha256": "c4a102200746d23ad032a95904ee3e03a290ec30a0fc060ff8a54184f75e6c57",
+  "new_model_forwards_in_benchmark": 0,
+  "paid_calls": 0,
+  "scope": "Actual W45 launch only;not completed detector accuracy. Uses previously audited frozen cropped DINO local pools."
+}

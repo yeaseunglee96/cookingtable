@@ -1,0 +1,88 @@
+{
+  "status": "passed_remaining_steps_only_agent_review_pending",
+  "started_utc": "2026-10-20T11:23:00.109557+00:00",
+  "pid": 30560,
+  "create_time": 1792495379.2366345,
+  "command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "recover_occupancy_postprocess.py",
+    "20261020_wave52_occupancy_motifs32"
+  ],
+  "original_failure_sha256": "eca8b0f708afdeab756cbe1f6c9c70fc15dc84c670bbd817267d56fc0d0261d4",
+  "source_sha256": "2f7c40cf9bc9f2df1d1860342b499801d172154846bcbb601665467542e60898",
+  "source_hashes": {
+    "evaluate_occupancy_motif_tolerances.py": "3c4bce4100fd8ceaf88d99ffe1ed753a56662373751b91c3e30d256ead7a0241",
+    "report_occupancy_motif_conditions.py": "f124f79de5539918566f3538c36b199f2e9148e88300f68cf6572e0018f1f26b",
+    "export_occupancy_motif_condition.py": "938f9bfb6b52b82d295180f5fcd0de4a0896df33f3c86c3d7e0c89c484e5ed05",
+    "verify_interval_matching.py": "3c26d71ead35274bb0eae8ec9a8770c9e984ed3dba3464dfcb5007079ae6d7d4",
+    "analyze_run.py": "3eb682bb5219873fb5bb7d5db2a0b4be42a7fd857fbb3396cdc8efb2b060b45c",
+    "make_viewer.py": "1be6d18b7d22297e518e8ca386eca29e7322ec3ad0a3b32f0e365579410ac6f8",
+    "verify_viewer.cjs": "97ec6240c914c1bc9ef0919664a211f578773a8adeb265c1c5240d166215a398",
+    "extract_unmatched_predictions.py": "6d7a8c64c8086e80a7a911895fb5f6166fb0c00985d02e2c1e2e326d61c0da83",
+    "compare_runs.py": "ff3dbb9bfb431298caab0aea38d29236b768bc2851208c5931389b03b9f262e2",
+    "postprocess_occupancy_motifs.py": "681fbcaf7238b9b5b6f2a26483bf78478a3170b616abc02cd53e10669511cd2a"
+  },
+  "completed_original_steps": 18,
+  "remaining_steps": [
+    "background_signed_false_positive_frames",
+    "background_signed_comparison"
+  ],
+  "completed_steps": [
+    {
+      "name": "background_signed_false_positive_frames",
+      "number": 19,
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\extract_unmatched_predictions.py",
+        "20261020_wave52_occupancy_motifs32/b"
+      ],
+      "pid": 25960,
+      "create_time": 1792495380.122446,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\extract_unmatched_predictions.py",
+        "20261020_wave52_occupancy_motifs32/b"
+      ],
+      "stdout": "pipeline_receipts/20261020_wave52_occupancy_motifs32_recovery/19.out.txt",
+      "stderr": "pipeline_receipts/20261020_wave52_occupancy_motifs32_recovery/19.err.txt",
+      "exit_code": 0,
+      "seconds": 33.279822099997546,
+      "stdout_sha256": "c270d5967838367eafe46da9fa21ee0b5584e92dae166f00c4c391905861c791",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "background_signed_comparison",
+      "number": 20,
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave42_joint_profiles32\\j",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave52_occupancy_motifs32\\b"
+      ],
+      "pid": 17464,
+      "create_time": 1792495413.4322915,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave42_joint_profiles32\\j",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave52_occupancy_motifs32\\b"
+      ],
+      "stdout": "pipeline_receipts/20261020_wave52_occupancy_motifs32_recovery/20.out.txt",
+      "stderr": "pipeline_receipts/20261020_wave52_occupancy_motifs32_recovery/20.err.txt",
+      "exit_code": 0,
+      "seconds": 1.1766157999954885,
+      "stdout_sha256": "77ef33918da9ff8065fcd8b4c1fd0ac855107831bd10a36f4edd610387fa2d5b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "current_step": null,
+  "reason": "Original existing log directory plus260-character filename fails Windows legacy path limit before child19 starts. Short filenames;run only steps19/20.",
+  "paid_calls": 0,
+  "seconds": 34.473291000002064,
+  "completed_utc": "2026-10-20T11:23:34.583106+00:00"
+}

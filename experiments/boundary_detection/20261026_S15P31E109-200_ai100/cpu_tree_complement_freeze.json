@@ -1,0 +1,100 @@
+{
+  "at": "2026-10-26T05:38:40.055366+00:00",
+  "jira": "S15P31E109-200",
+  "question": "Although CPUtree replacement failed its precision gate, can frozen tree scores recover complementary events while preserving all selectedlinear native predictions?",
+  "rule": "Protect every priorlinear native prediction (common+1818native additions). For each frozenCPUtree score,find peaks/NMS3 under same native mask,discard commoncenters,and add only >3sec fromALLprotectednative predictions. No prediction deletion/reweighting/newfitting/support change.",
+  "configs": [
+    {
+      "max_leaf_nodes": 7,
+      "threshold": 0.2
+    },
+    {
+      "max_leaf_nodes": 7,
+      "threshold": 0.35
+    },
+    {
+      "max_leaf_nodes": 7,
+      "threshold": 0.5
+    },
+    {
+      "max_leaf_nodes": 7,
+      "threshold": 0.65
+    },
+    {
+      "max_leaf_nodes": 7,
+      "threshold": 0.8
+    },
+    {
+      "max_leaf_nodes": 15,
+      "threshold": 0.2
+    },
+    {
+      "max_leaf_nodes": 15,
+      "threshold": 0.35
+    },
+    {
+      "max_leaf_nodes": 15,
+      "threshold": 0.5
+    },
+    {
+      "max_leaf_nodes": 15,
+      "threshold": 0.65
+    },
+    {
+      "max_leaf_nodes": 15,
+      "threshold": 0.8
+    },
+    {
+      "max_leaf_nodes": 31,
+      "threshold": 0.2
+    },
+    {
+      "max_leaf_nodes": 31,
+      "threshold": 0.35
+    },
+    {
+      "max_leaf_nodes": 31,
+      "threshold": 0.5
+    },
+    {
+      "max_leaf_nodes": 31,
+      "threshold": 0.65
+    },
+    {
+      "max_leaf_nodes": 31,
+      "threshold": 0.8
+    }
+  ],
+  "selection": "validation19 only,P>=priorlinear nativeP,R>=itsR,F1>itsF1;highestF1,lowerFP,feweradded,fewerleaves,higherthreshold. None=>keep priorresearch/operatingMobile. Freeze before train/all125descriptive metrics.",
+  "scope": "Initial125/96originals,refs5008/validation581;historical4 feature/target/score/selection/evaluationexcluded;AI100userauthorizedpseudo-label provenance/flags unchanged;officialfinal6unknown.",
+  "budget": "15fixed existingCPUscore policies;zero newfit/modelpredict/encoder/decode/download/API/paid/server/environment;STOPbetweenconfigs;do not widen after outcome.",
+  "exposure": "eighthfamily15plusprior105=120plannedconfig evaluations,notdeduplicatedunique policies/wholeprojectcount;repeatedvalidation19,notindependent evaluation.",
+  "source_sha256": {
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/cpu_tree_complement.py": "792af8a39a91707aea015993bb3721786c70e4f85a728e627f0005fbbac033d1",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/native_extension_union.py": "ef6d92453121b0ea4d0aee010428b3a2b306e597ba9a82af34d48236e326c32f",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/short_linear.py": "fae5f822d84cc44fea3fc38be14aa8114070eb859112c50370cb13099685c6c3",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/linear_union.py": "86ff87a71c699d5eee547e60b579ba360333ecf85409fc92d5b336fa30c6decb",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/compare.py": "c62be325ecb7acc255695406586dfaea6745578317ef05dab22d41a7d79a4b5c",
+    "experiments/boundary_detection/20261022_S15P31E109-134_ai50_best_embedding_signals/ai50_model.py": "082c296ba3559b5da329ed3f5a136b7728376ab4b2fa31b7be81fe949159e9bf",
+    "experiments/boundary_detection/20261022_S15P31E109-134_ai50_best_embedding_signals/ai50_evaluate.py": "e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b"
+  },
+  "parent_predictions_sha256": "d36517be44f281cc090f0b80c8b52205de9af258aae2b42554000ec07a1d8fb9",
+  "parent_results_sha256": "3f4a32828b149163d1c203430131c3d1ce991e21f9e1f1d76c07d21feea6d46a",
+  "cpu_tree_verification_sha256": "23ec76b01c06edd668f484bb1bd408841f223b75dabcd83d2540d792496fc803",
+  "score_files": {
+    "7": {
+      "path": "runs/cpu_tree_native_union_v1/leaves7_scores.npz",
+      "sha256": "d2f1ca2f5b6bf63de1a1da66e32378067c25a6e01343b1ed5da6068057acedb3"
+    },
+    "15": {
+      "path": "runs/cpu_tree_native_union_v1/leaves15_scores.npz",
+      "sha256": "71bb17e0e9311f3f3d1bb9e0c417b07b1814b7d0bfbdab054ecbf45a53861d43"
+    },
+    "31": {
+      "path": "runs/cpu_tree_native_union_v1/leaves31_scores.npz",
+      "sha256": "e776a6dd74a800df26acb15b30a24eaa3d03125fd5557576a29a102900b7473b"
+    }
+  },
+  "paid_calls": 0,
+  "promotion_allowed": false
+}

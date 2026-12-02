@@ -1,0 +1,239 @@
+{
+ "schema_version": "1.0",
+ "id": "S15P31E109-406",
+ "title": "기본 파이프라인 기준선은 어떻게 쟀고, AI100 정답 초안은 어떻게 만들었나?",
+ "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-406",
+ "issues": [
+  {
+   "key": "S15P31E109-406",
+   "url": "https://ssafy.atlassian.net/browse/S15P31E109-406",
+   "relation": "implements"
+  }
+ ],
+ "snapshot": {
+  "head": "4e9c1ebb0917ae2d3a23e059138792794e5bea20",
+  "dirty": false,
+  "mode": "worktree-file-hashes",
+  "digest": "67a177b6c449baab7a59d85f742d74585e9b1dbcb0381e958d8733ecc511849c"
+ },
+ "sources": {
+  "job-prep": {
+   "path": "experiments/boundary_detection/20261104_S15P31E109-406_baseline_pipeline/answer_draft/blind_tool.py",
+   "sha256": "dc895a965c47a442cea2c9191410e0b99366f68777b432720a074d97d2c1ec9e",
+   "start_line": 57,
+   "end_line": 109
+  },
+  "job-done": {
+   "path": "experiments/boundary_detection/20261104_S15P31E109-406_baseline_pipeline/answer_draft/blind_tool.py",
+   "sha256": "dc895a965c47a442cea2c9191410e0b99366f68777b432720a074d97d2c1ec9e",
+   "start_line": 146,
+   "end_line": 167
+  },
+  "job-merge": {
+   "path": "experiments/boundary_detection/20261104_S15P31E109-406_baseline_pipeline/answer_draft/blind_tool.py",
+   "sha256": "dc895a965c47a442cea2c9191410e0b99366f68777b432720a074d97d2c1ec9e",
+   "start_line": 170,
+   "end_line": 190
+  },
+  "kts": {
+   "path": "experiments/boundary_detection/20261104_S15P31E109-406_baseline_pipeline/run.py",
+   "sha256": "4d779150ed48876f47036381364bcf9c54c2544926a7b5435315be93a1c5635d",
+   "start_line": 60,
+   "end_line": 94
+  },
+  "score": {
+   "path": "experiments/boundary_detection/20261104_S15P31E109-406_baseline_pipeline/run.py",
+   "sha256": "4d779150ed48876f47036381364bcf9c54c2544926a7b5435315be93a1c5635d",
+   "start_line": 188,
+   "end_line": 201
+  },
+  "score-cmd": {
+   "path": "experiments/boundary_detection/20261104_S15P31E109-406_baseline_pipeline/run.py",
+   "sha256": "4d779150ed48876f47036381364bcf9c54c2544926a7b5435315be93a1c5635d",
+   "start_line": 250,
+   "end_line": 279
+  },
+  "tokens": {
+   "path": "experiments/boundary_detection/20261104_S15P31E109-406_baseline_pipeline/run.py",
+   "sha256": "4d779150ed48876f47036381364bcf9c54c2544926a7b5435315be93a1c5635d",
+   "start_line": 316,
+   "end_line": 358
+  },
+  "ref-pick": {
+   "path": "experiments/boundary_detection/20261104_S15P31E109-406_baseline_pipeline/label_ref.py",
+   "sha256": "5b1cf8c9559873d7dd25ce99e9f01201b5ab2662dc729a2e1dc8d6f86c7bd68f",
+   "start_line": 67,
+   "end_line": 79
+  },
+  "ref-luna": {
+   "path": "experiments/boundary_detection/20261104_S15P31E109-406_baseline_pipeline/label_ref.py",
+   "sha256": "5b1cf8c9559873d7dd25ce99e9f01201b5ab2662dc729a2e1dc8d6f86c7bd68f",
+   "start_line": 116,
+   "end_line": 127
+  }
+ },
+ "steps": [
+  {
+   "id": "kts",
+   "title": "1. 기본 파이프라인 분할: KTS로 n개 경계 고르기",
+   "source_ids": [
+    "kts"
+   ],
+   "explanation": "k_of(d, n)는 1분당 d개 경계를 기준으로 경계 수 k = max(1, round(d·n/60))를 정합니다. kts()는 EmbeddingGemma-2 1초 임베딩(n×768)의 코사인 Gram 행렬을 누적합으로 만들고, 동적 계획으로 '구간 안 평균 유사도'의 합이 가장 큰 k개 경계를 고릅니다. min_len=2라 2초보다 짧은 구간은 만들지 않습니다.",
+   "input": "clip별 임베딩 .npy(초당 1행), 밀도 d",
+   "output": "경계 초 목록(새 구간의 첫 초)",
+   "reason": "402 기본 파이프라인과 같은 분할을 AI100 전체에 다시 돌려 이후 방법의 비교 기준으로 쓰기 위해서입니다.",
+   "question": "밀도 d를 4에서 8로 올리면 무엇이 바뀌나요?",
+   "answer": "경계 수 k만 두 배가 됩니다. 같은 동적 계획이 더 잘게 자를 뿐 임베딩이나 기준은 바뀌지 않습니다.",
+   "next": [
+    "score"
+   ]
+  },
+  {
+   "id": "score",
+   "title": "2. 채점: ±2초 일대일 매칭과 무작위 기준선",
+   "source_ids": [
+    "score",
+    "score-cmd"
+   ],
+   "explanation": "counts()는 예측 경계와 기준 경계를 tools/boundary_eval의 match_boundaries로 ±2초(TOL) 안에서 일대일로 짝지어 맞은 수·예측 수·기준 수를 셉니다. random_counts()는 같은 개수의 경계를 SEED로 고정한 난수로 뽑아 같은 방식으로 채점합니다. cmd_score()는 이를 test 20·dev 101·전체 121클립으로 묶어 P·R·F1과 부트스트랩 구간을 냅니다.",
+   "input": "KTS 경계, refs/f5_reference_boundaries.json, refs/f5_split.json",
+   "output": "runs/<run>/score.json, score.csv",
+   "reason": "376 f5 기준과 같은 채점 규칙이어야 이전 결과와 수치를 나란히 둘 수 있습니다.",
+   "question": "예측과 기준의 경계 수가 같으면 왜 P와 R이 같나요?",
+   "answer": "P=맞은 수/예측 수, R=맞은 수/기준 수인데 두 분모가 같기 때문입니다.",
+   "next": [
+    "tokens"
+   ]
+  },
+  {
+   "id": "tokens",
+   "title": "3. Luna 라벨 토큰 추정(호출 없음)",
+   "source_ids": [
+    "tokens"
+   ],
+   "explanation": "cmd_tokens()는 402 dev10 실제 호출 기록에서 라벨 호출의 이미지 수→입력·출력 토큰·대기 시간, 맥락 호출의 구간 수→토큰을 직선으로 맞춥니다. 그 식에 segments.json의 AI100 구간·이미지 수를 넣어 밀도 2·4·8별 총 토큰을 추정합니다. 모델은 호출하지 않습니다.",
+   "input": "refs/r402_dev10_v1_base_calls.json, runs/<run>/segments.json",
+   "output": "runs/<run>/tokens.json",
+   "reason": "Luna 라벨링을 실제로 돌리기 전에 비용을 가늠하기 위해서입니다.",
+   "question": "이 추정이 빠뜨린 호출은 무엇인가요?",
+   "answer": "assumptions에 적은 대로 형식 재요청과 피드백 루프(재분할·재라벨) 호출은 넣지 않았습니다.",
+   "next": [
+    "ref"
+   ]
+  },
+  {
+   "id": "ref",
+   "title": "4. 라벨에서 기준 경계 만들기(f5 방식)",
+   "source_ids": [
+    "ref-luna",
+    "ref-pick"
+   ],
+   "explanation": "luna_strength()는 초당 라벨의 대상 변화·동사|대상 변화를 매끄럽게 한 값에 글 인코더(CLIP 또는 EmbeddingGemma-2) 코사인 변화량을 더해 초마다 '변화 강도'를 만듭니다. pick()은 강도가 큰 순서로 k개를 고르되 서로 2초 안이면 건너뛰고 영상 앞뒤 1초는 뺍니다. Gemini 라벨에도 같은 절차를 씁니다.",
+   "input": "Luna v4f labels.json(커밋 8b3f178698) 또는 Gemini 라벨",
+   "output": "밀도별 기준 경계(runs/gemini_ref_v1/refs.json)",
+   "reason": "f5 기준을 우리 코드로 재현(98.99% 같은 경계)하고, 같은 방식으로 Gemini 기준을 만들어 비교하기 위해서입니다.",
+   "question": "왜 경계 위치가 i-0.5초인가요?",
+   "answer": "변화 강도 i는 i-1초와 i초 사이의 변화이므로 그 사이 시점으로 둡니다.",
+   "next": [
+    "prep"
+   ]
+  },
+  {
+   "id": "prep",
+   "title": "5. 블라인드 정답 초안: job 나누기와 시트 만들기",
+   "source_ids": [
+    "job-prep"
+   ],
+   "explanation": "job은 '<clip>@<시작>-<끝>'이고 10분 이하입니다. cmd_prep()는 ffmpeg로 그 범위를 1초 1장(256px)으로 뽑아 6x6 시트(36초)에 초 번호를 찍어 붙입니다. 라벨 파일은 열지 않고 영상만 읽습니다.",
+   "input": "AI100 clips/<sha>/video.mp4, job 문자열",
+   "output": "_work/<job>/sheet_*.jpg, runs/<job>.log.jsonl의 prep 기록",
+   "reason": "에이전트가 이미지를 30장 넘게 열면 앞 이미지가 지워져 안 본 초를 라벨한 일이 있어 job을 17장 이하로 제한했습니다.",
+   "question": "왜 확대는 job당 8번까지인가요?",
+   "answer": "시트 17장 + 확대 8장이 한 에이전트의 이미지 한도 안에 들어가게 하려는 것입니다.",
+   "next": [
+    "done"
+   ]
+  },
+  {
+   "id": "done",
+   "title": "6. job 끝 검사와 병합",
+   "source_ids": [
+    "job-done",
+    "job-merge"
+   ],
+   "explanation": "cmd_done()은 parts/<job>.csv가 job 시작부터 끝까지 빈틈 없이 정수 초로 이어지는지, 끝이 1초 안인지 확인하고 처리 기록 runs/<job>.json을 씁니다. cmd_merge()는 한 클립의 job들을 시작 순서로 잇고, 이음매에서 같은 라벨이면 한 구간으로 합쳐 <clip>.claude.csv와 joins.json을 씁니다.",
+   "input": "parts/<clip>@*.csv",
+   "output": "<clip>.claude.csv, runs/<clip>.joins.json, finished_clips.csv(별도 정리)",
+   "reason": "job 단위로 나눈 라벨을 클립 정답 하나로 만들고, 이음매를 기록해 채점에서 따로 볼 수 있게 하기 위해서입니다.",
+   "question": "done 기록이 있는데 parts 파일이 덜 차 있으면 어떻게 되나요?",
+   "answer": "merge가 '구간이 비어 있음'으로 멈춥니다. 실제로 bfb2511bda67@0-600이 다른 에이전트에게 덮어써져 이렇게 멈췄고, 그 job을 rejected/로 옮겼습니다.",
+   "next": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "kts",
+   "to": "score",
+   "kind": "data_flow",
+   "source_ids": [
+    "kts",
+    "score-cmd"
+   ],
+   "explanation": "KTS 경계가 채점 입력이 됩니다."
+  },
+  {
+   "from": "score",
+   "to": "tokens",
+   "kind": "reading_order",
+   "source_ids": [
+    "score-cmd",
+    "tokens"
+   ],
+   "explanation": "정확도를 본 뒤 비용 추정으로 갑니다."
+  },
+  {
+   "from": "ref",
+   "to": "score",
+   "kind": "data_flow",
+   "source_ids": [
+    "ref-pick",
+    "score"
+   ],
+   "explanation": "라벨에서 만든 기준 경계를 같은 매칭 규칙으로 채점합니다."
+  },
+  {
+   "from": "prep",
+   "to": "done",
+   "kind": "data_flow",
+   "source_ids": [
+    "job-prep",
+    "job-done"
+   ],
+   "explanation": "시트를 보고 쓴 parts 파일을 done이 검사합니다."
+  },
+  {
+   "from": "tokens",
+   "to": "ref",
+   "kind": "reading_order",
+   "source_ids": [
+    "tokens",
+    "ref-luna"
+   ],
+   "explanation": "기준선 다음으로 정답·기준 쪽 코드를 읽습니다."
+  }
+ ],
+ "action": {
+  "type": "code_reading.open",
+  "method": "GET",
+  "href": "/read/S15P31E109-406",
+  "walkthrough_id": "S15P31E109-406",
+  "snapshot_digest": "67a177b6c449baab7a59d85f742d74585e9b1dbcb0381e958d8733ecc511849c"
+ },
+ "limitations": [
+  "설명과 관계는 에이전트가 코드를 보고 쓴 읽기 지도입니다. 자동 호출 그래프가 아닙니다.",
+  "정답 초안 라벨 자체(66클립)는 사람 검수 전 AI 초안이며 이 지도는 라벨의 정확도를 보증하지 않습니다.",
+  "run.py segments·check·embed-log 하위 명령과 label_ref.py의 Gemini 처리·채점 함수는 단계로 넣지 않았습니다.",
+  "코드 파일이 바뀌면 409로 멈춥니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+ ]
+}

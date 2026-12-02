@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-228",
+  "title": "How can OPS observe a contextual publication without receiving customer labels or consent data?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-228",
+  "sources": {
+    "api": {
+      "path": "services/request-service/src/main/java/com/robotable/service/Api.java",
+      "sha256": "7731a299db9a37f59c225b350c3a0d4b4f0ac9d2fbe1c52eb48e8dfca9106c9c",
+      "start_line": 1,
+      "end_line": 82
+    },
+    "observer": {
+      "path": "services/request-service/src/main/java/com/robotable/service/CustomerDrafts.java",
+      "sha256": "2ce5b63beadc4191a6fd518e55a1f7114e3f369130808219dd279ba0048063dd",
+      "start_line": 1,
+      "end_line": 127
+    },
+    "validation": {
+      "path": "services/request-service/src/main/java/com/robotable/service/CustomerDraftDto.java",
+      "sha256": "e6b9d18c4e07bcaf975e3c1cd99eef471256d2055cf8d4ae3d91d4e385f76acb",
+      "start_line": 1,
+      "end_line": 45
+    },
+    "tests": {
+      "path": "services/request-service/src/test/java/com/robotable/service/OpsContextualPublicationIntegrationTest.java",
+      "sha256": "b26917ee822b83d8b4c5e473bb71d030b687e8bd9d5574acf7dceb76be85bc7c",
+      "start_line": 1,
+      "end_line": 47
+    },
+    "schema": {
+      "path": "services/request-service/openapi.json",
+      "sha256": "8d8349641a4b6e6fc9dbfadfb5419fd0dc929b48aab6de492b892b2327c40d1a",
+      "start_line": 4578,
+      "end_line": 4790
+    },
+    "contract": {
+      "path": "docs/handoffs/S15P31E109-228/CONTRACT.md",
+      "sha256": "f48c607f9feda4f4b95cda3498b371fb43f50b20a82ab7857c8ee873703c5ad8",
+      "start_line": 1,
+      "end_line": 19
+    },
+    "actual": {
+      "path": "docs/handoffs/S15P31E109-228/RUNTIME_EVIDENCE.json",
+      "sha256": "8bdf9ad689f9efcd652f5e479f954768df765fc7ba9a5d1f5633a354730c4df2",
+      "start_line": 1,
+      "end_line": 43
+    }
+  },
+  "steps": [
+    {
+      "id": "api",
+      "title": "1. Follow existing OPS GET and explicit metadata attachment",
+      "source_ids": [
+        "api"
+      ],
+      "explanation": "Follow existing OPS GET and explicit metadata attachment. No customer label content, consent identity or private worker data is projected to OPS.",
+      "question": "Does a media success revision or provider clock establish contextual publication?",
+      "answer": "No. Publication has a separate validated revision, canonical document hash and DB published_at; unknown and invalid states retain null details.",
+      "input": "Existing bounded OPS runtime GET and canonical public document",
+      "output": "Closed metadata only or unavailable/null",
+      "reason": "Observe integration without borrowing customer credentials or mixing media/model/consent clocks",
+      "next": [
+        "observer"
+      ]
+    },
+    {
+      "id": "observer",
+      "title": "2. Follow validated canonical document to closed13key metadata",
+      "source_ids": [
+        "observer"
+      ],
+      "explanation": "Follow validated canonical document to closed13key metadata. No customer label content, consent identity or private worker data is projected to OPS.",
+      "question": "Does a media success revision or provider clock establish contextual publication?",
+      "answer": "No. Publication has a separate validated revision, canonical document hash and DB published_at; unknown and invalid states retain null details.",
+      "input": "Existing bounded OPS runtime GET and canonical public document",
+      "output": "Closed metadata only or unavailable/null",
+      "reason": "Observe integration without borrowing customer credentials or mixing media/model/consent clocks",
+      "next": [
+        "validation"
+      ]
+    },
+    {
+      "id": "validation",
+      "title": "3. Review recursive domain and privacy validation",
+      "source_ids": [
+        "validation"
+      ],
+      "explanation": "Review recursive domain and privacy validation. No customer label content, consent identity or private worker data is projected to OPS.",
+      "question": "Does a media success revision or provider clock establish contextual publication?",
+      "answer": "No. Publication has a separate validated revision, canonical document hash and DB published_at; unknown and invalid states retain null details.",
+      "input": "Existing bounded OPS runtime GET and canonical public document",
+      "output": "Closed metadata only or unavailable/null",
+      "reason": "Observe integration without borrowing customer credentials or mixing media/model/consent clocks",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "4. Verify roles, hash bytes, independent revision, corruption and recovery",
+      "source_ids": [
+        "tests"
+      ],
+      "explanation": "Verify roles, hash bytes, independent revision, corruption and recovery. No customer label content, consent identity or private worker data is projected to OPS.",
+      "question": "Does a media success revision or provider clock establish contextual publication?",
+      "answer": "No. Publication has a separate validated revision, canonical document hash and DB published_at; unknown and invalid states retain null details.",
+      "input": "Existing bounded OPS runtime GET and canonical public document",
+      "output": "Closed metadata only or unavailable/null",
+      "reason": "Observe integration without borrowing customer credentials or mixing media/model/consent clocks",
+      "next": [
+        "schema"
+      ]
+    },
+    {
+      "id": "schema",
+      "title": "5. Inspect the closed versioned metadata schema",
+      "source_ids": [
+        "schema"
+      ],
+      "explanation": "Inspect the closed versioned metadata schema. No customer label content, consent identity or private worker data is projected to OPS.",
+      "question": "Does a media success revision or provider clock establish contextual publication?",
+      "answer": "No. Publication has a separate validated revision, canonical document hash and DB published_at; unknown and invalid states retain null details.",
+      "input": "Existing bounded OPS runtime GET and canonical public document",
+      "output": "Closed metadata only or unavailable/null",
+      "reason": "Observe integration without borrowing customer credentials or mixing media/model/consent clocks",
+      "next": [
+        "contract"
+      ]
+    },
+    {
+      "id": "contract",
+      "title": "6. Read null and clock semantics at the original implementation checkpoint",
+      "source_ids": [
+        "contract"
+      ],
+      "explanation": "Read null and clock semantics at the original implementation checkpoint. No customer label content, consent identity or private worker data is projected to OPS.",
+      "question": "Does a media success revision or provider clock establish contextual publication?",
+      "answer": "No. Publication has a separate validated revision, canonical document hash and DB published_at; unknown and invalid states retain null details.",
+      "input": "Existing bounded OPS runtime GET and canonical public document",
+      "output": "Closed metadata only or unavailable/null",
+      "reason": "Observe integration without borrowing customer credentials or mixing media/model/consent clocks",
+      "next": [
+        "actual"
+      ]
+    },
+    {
+      "id": "actual",
+      "title": "7. Read timestamped actual same-UUID adoption and preserved publication evidence",
+      "source_ids": [
+        "actual"
+      ],
+      "explanation": "Read timestamped actual same-UUID adoption and preserved publication evidence. No customer label content, consent identity or private worker data is projected to OPS.",
+      "question": "Does a media success revision or provider clock establish contextual publication?",
+      "answer": "No. Publication has a separate validated revision, canonical document hash and DB published_at; unknown and invalid states retain null details.",
+      "input": "Existing bounded OPS runtime GET and canonical public document",
+      "output": "Closed metadata only or unavailable/null",
+      "reason": "Observe integration without borrowing customer credentials or mixing media/model/consent clocks",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "limitations": [
+    "Timestamped local runtime evidence, not a continuously live status or production deployment. CONTRACT.md retains the original pre-adoption checkpoint; RUNTIME_EVIDENCE.json records subsequent adoption.",
+    "Three focused actual PG/HTTP tests use synthetic labels; actual native35 publication separately verifies integration, not fresh model inference or semantic quality.",
+    "Recent50 rows do not establish global contextual publication throughput or accepted-to-AI latency.",
+    "No new migration, proxy, authentication, merge, EC2, deployment or CI authority."
+  ],
+  "snapshot": {
+    "head": "99bf3db28107a0c6a98c9fa30e667b6b1fb12539",
+    "dirty": false,
+    "digest": "c08e7c0b0e012eddc531684890878fd6cf44b2c48b40c7b2d943c1d44791d9dc",
+    "mode": "worktree-file-hashes"
+  },
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-228",
+    "walkthrough_id": "S15P31E109-228",
+    "snapshot_digest": "c08e7c0b0e012eddc531684890878fd6cf44b2c48b40c7b2d943c1d44791d9dc"
+  }
+}

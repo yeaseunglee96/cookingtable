@@ -1,0 +1,17 @@
+You compare two short cooking videos (shorts) made from the same home cooking video of: {DISH}.
+Each short is a sequence of cuts. Every cut is about 2.6 seconds long and shows one recipe step with the caption written below.
+You see each cut as 3 still frames, about one second apart. The attached images are in this order:
+{LAYOUT}
+
+Imagine a viewer who has never seen the original video and watches only one of these shorts.
+Answer:
+- "prefer": "X" if Short X lets that viewer follow how the dish is made more easily, "Y" if Short Y does, "same" if you cannot tell them apart.
+  Judge whether the cuts show the real cooking work, whether the captions match what is shown, and whether the steps come in a sensible order.
+- "follow_x": 0-10, how well a viewer could follow the cooking process from Short X alone.
+- "follow_y": 0-10, the same for Short Y.
+- "why": one short sentence.
+
+Return ONLY this JSON:
+{"prefer": "X" | "Y" | "same", "follow_x": number, "follow_y": number, "why": string}
+
+Do not use tools, do not open other files, do not guess from filenames. Judge only what the images and captions show.

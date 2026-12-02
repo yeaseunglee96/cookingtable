@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-302",
+  "title": "논문 인코더와 ASOT 분할기는 어떤 코드를 거쳐 후보와 점수가 되는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-302",
+  "snapshot": {
+    "head": "e2da1a266b381c7b2fb596894f613b30e15acce7",
+    "dirty": false,
+    "digest": "089b1534850cb46f021bdb71bb13fc96ed3f7a6378a02f517e172cfa5ea9b6fe",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "extract": {
+      "path": "experiments/boundary_detection/20261028_S15P31E109-302_s1_paper_encoders/extract_encoders.py",
+      "sha256": "dce5aa3f6febda6017b0a35bca14e7a46323da2511f224b893d885269bba149d",
+      "start_line": 61,
+      "end_line": 126
+    },
+    "load": {
+      "path": "experiments/boundary_detection/20261028_S15P31E109-302_s1_paper_encoders/run_enc.py",
+      "sha256": "669074e96334de36c35d19f5d78bb48ae92fba91f288b0090bed88e3be8ab56b",
+      "start_line": 34,
+      "end_line": 73
+    },
+    "evaluate": {
+      "path": "experiments/boundary_detection/20261028_S15P31E109-302_s1_paper_encoders/run_enc.py",
+      "sha256": "669074e96334de36c35d19f5d78bb48ae92fba91f288b0090bed88e3be8ab56b",
+      "start_line": 114,
+      "end_line": 157
+    },
+    "asot": {
+      "path": "experiments/boundary_detection/20261028_S15P31E109-302_s1_paper_encoders/asot_own.py",
+      "sha256": "c5998605ea5ef7a72697dd35457472492884e551da313ba571196a9963478601",
+      "start_line": 23,
+      "end_line": 67
+    },
+    "asotrun": {
+      "path": "experiments/boundary_detection/20261028_S15P31E109-302_s1_paper_encoders/run_asot.py",
+      "sha256": "b5da031f98da88f31fd3989142377e9a0cf71a35f011f82c16ab451f6bd297ad",
+      "start_line": 20,
+      "end_line": 45
+    }
+  },
+  "steps": [
+    {
+      "id": "extract",
+      "title": "1. 논문 인코더 특징 추출",
+      "source_ids": [
+        "extract"
+      ],
+      "explanation": "python extract_encoders.py siglip2 pecore vjepa2 는 영상마다 1fps 프레임(SigLIP 2·PE-Core) 또는 초마다 그 초를 가운데 둔 4초 16장 창(V-JEPA 2)을 만들어 모델 출력 벡터를 cache/<key>/<encoder>.npz(초×차원)에 저장합니다. 라벨은 읽지 않고 모델 API도 부르지 않습니다(로컬 GPU).",
+      "input": "원본 영상, Hugging Face·timm 공개 가중치",
+      "output": "cache/<key>/{siglip2,pecore,vjepa2}.npz (Git 제외), runs/extract_log.jsonl(시간)",
+      "reason": "모든 인코더를 '1초에 벡터 하나'로 맞춰야 같은 분할기로 비교할 수 있습니다.",
+      "question": "V-JEPA 2 경계가 0.5초 이른 이유와 관련된 곳은?",
+      "answer": "run_vjepa2가 4초 창 전체 토큰을 평균합니다. 창 안에 곧 바뀔 장면이 섞여 변화가 일찍 나타납니다(보고서 5.1).",
+      "next": [
+        "load"
+      ]
+    },
+    {
+      "id": "load",
+      "title": "2. 인코더별 특징 불러오기",
+      "source_ids": [
+        "load"
+      ],
+      "explanation": "load는 Gemma(s1bench 특징), IVN(고지혁 실험의 두 실행 폴더), 새 인코더(cache)를 같은 (초×차원) 행렬로 돌려줍니다. norm은 L2 정규화, window_change는 앞뒤 w초 평균의 코사인 거리, decode는 kts/wc2/wc3로 예산 후보를 만듭니다.",
+      "input": "인코더 이름, 영상 키",
+      "output": "후보 시각 목록",
+      "reason": "IVN 특징이 두 폴더에 나뉘어 있어 첫 실행(enc_v1)에서 일부 영상이 빠졌고, 두 폴더를 모두 보도록 고쳤습니다.",
+      "question": "특징이 없는 영상·인코더 조합은?",
+      "answer": "load가 None을 돌려 그 조합을 건너뜁니다. 채점은 기준과 겹치는 영상만 짝짓습니다(deltas.csv의 videos 열).",
+      "next": [
+        "evaluate"
+      ]
+    },
+    {
+      "id": "evaluate",
+      "title": "3. 후보 생성·채점",
+      "source_ids": [
+        "evaluate"
+      ],
+      "explanation": "cmd_candidates가 인코더×분할기 후보를 runs/<run>/candidates에 쓰고, cmd_evaluate는 S15P31E109-301의 counts_for·prf·boot_delta를 그대로 써서 s1bench 저장 Gemma · KTS(ref_egemma_kts_1fps)와 짝지어 비교합니다.",
+      "input": "후보 + 기준 후보 + 정답",
+      "output": "metrics.csv, deltas.csv, events.csv",
+      "reason": "채점 함수를 공유해야 두 실험 수치가 같은 기준이 됩니다.",
+      "question": "다른 run(combo_v2, asot_v2)도 같은 채점을 쓰나요?",
+      "answer": "네. 후보 폴더만 다르고 python run_enc.py evaluate --run <run>으로 같은 함수를 씁니다.",
+      "next": [
+        "asot"
+      ]
+    },
+    {
+      "id": "asot",
+      "title": "4. ASOT 풀이(논문 식 재구현)",
+      "source_ids": [
+        "asot"
+      ],
+      "explanation": "asot는 프레임×원형 비용에서 수송 계획을 거울 하강으로 25번 갱신합니다. 기울기는 시간상 가까운 프레임이 다른 원형으로 갈리면 벌점(FGW), 원형 쪽 불균형 KL, 엔트로피의 합입니다. prototypes는 k-평균 중심과 0~1로 재조정한 1 − cos 비용을 만들고, change_score는 앞뒤 2초 평균 배정의 전체 변동 거리를 점수로 냅니다.",
+      "input": "L2 정규화 특징, K, rho",
+      "output": "행 합 1인 소프트 배정(N×K) → 점수 곡선",
+      "reason": "공식 코드는 외부 코드 실행 권한 검사에서 막혀, 논문 식을 직접 구현했습니다.",
+      "question": "걸음 크기를 공식 코드와 다르게 둔 이유는?",
+      "answer": "원시 비용이 매우 작으면 g.max()가 작아 걸음이 커지고 NaN이 났습니다(asot_v1). 채점 전 절댓값 최댓값으로 바꿨습니다(config_asot.yaml).",
+      "next": [
+        "asotrun"
+      ]
+    },
+    {
+      "id": "asotrun",
+      "title": "5. ASOT 후보 생성",
+      "source_ids": [
+        "asotrun"
+      ],
+      "explanation": "python run_asot.py --run asot_v2 는 인코더 5종 × 설정 3개(K8, K16, K8+순서 사전)마다 asot → change_score → ranked 순서로 예산 후보를 만들고, run.json에 두 설정 파일과 코드 SHA-256, external_code_run=false를 남깁니다. 채점은 3단계와 같습니다.",
+      "input": "cache·기존 특징, config_asot.yaml",
+      "output": "runs/asot_v2/candidates/*.json, run.json",
+      "reason": "사전 고정한 설정만 돌려 결과를 본 뒤 고르지 않도록 했습니다.",
+      "question": "asot_v1 폴더는 왜 남겨 두나요?",
+      "answer": "수치 오류를 고치기 전 후보를 보존하기 위해서입니다. 채점하지 않았고 보고서 10절에 이유를 적었습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "extract",
+      "to": "load",
+      "kind": "data_flow",
+      "source_ids": [
+        "extract",
+        "load"
+      ],
+      "explanation": "extract_encoders.py가 쓴 cache/<key>/<encoder>.npz를 load가 읽습니다."
+    },
+    {
+      "from": "asotrun",
+      "to": "asot",
+      "kind": "calls",
+      "source_ids": [
+        "asotrun"
+      ],
+      "explanation": "main이 asot(prototypes(x, k, rho, SEED))와 change_score를 호출합니다."
+    },
+    {
+      "from": "asotrun",
+      "to": "evaluate",
+      "kind": "reading_order",
+      "source_ids": [
+        "asotrun",
+        "evaluate"
+      ],
+      "explanation": "ASOT 후보도 run_enc.py evaluate --run asot_v2로 같은 채점을 거칩니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-302",
+    "walkthrough_id": "S15P31E109-302",
+    "snapshot_digest": "089b1534850cb46f021bdb71bb13fc96ed3f7a6378a02f517e172cfa5ea9b6fe"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

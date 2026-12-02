@@ -1,0 +1,100 @@
+{
+  "at": "2026-10-26T05:00:55.619882+00:00",
+  "jira": "S15P31E109-200",
+  "question": "Can already trained18D scores outside the old common envelope recover otherwise unobservable references while preserving prior18D common predictions and validation precision?",
+  "distinction": "Explicit SUPPORT EXPANSION experiment,not a pure classifier/architecture improvement. Oldcommonmask i-11..i+8 remains a stratum; addedcenters must be native i-4..i+3 AND NOT common. All point-valid refs remain sameFN denominator; never compare as equal-support model quality.",
+  "rule": "Preserve ALL previously selected18D common union predictions (includes originalMobile). Obtain rawscore peaks/NMS3 under full native mask,then discard commoncenter peaks,then add only >3sec from every prior common union prediction. No baseline deletion/reweighting.",
+  "configs": [
+    {
+      "lambda": 0.001,
+      "threshold": 0.2
+    },
+    {
+      "lambda": 0.001,
+      "threshold": 0.35
+    },
+    {
+      "lambda": 0.001,
+      "threshold": 0.5
+    },
+    {
+      "lambda": 0.001,
+      "threshold": 0.65
+    },
+    {
+      "lambda": 0.001,
+      "threshold": 0.8
+    },
+    {
+      "lambda": 0.01,
+      "threshold": 0.2
+    },
+    {
+      "lambda": 0.01,
+      "threshold": 0.35
+    },
+    {
+      "lambda": 0.01,
+      "threshold": 0.5
+    },
+    {
+      "lambda": 0.01,
+      "threshold": 0.65
+    },
+    {
+      "lambda": 0.01,
+      "threshold": 0.8
+    },
+    {
+      "lambda": 0.1,
+      "threshold": 0.2
+    },
+    {
+      "lambda": 0.1,
+      "threshold": 0.35
+    },
+    {
+      "lambda": 0.1,
+      "threshold": 0.5
+    },
+    {
+      "lambda": 0.1,
+      "threshold": 0.65
+    },
+    {
+      "lambda": 0.1,
+      "threshold": 0.8
+    }
+  ],
+  "selection": "validation19 only;P>=prior18DcommonunionP,R>=itsR,F1>itsF1;highestF1,lowerFP,feweradded,strongerL2,higherthreshold. None feasible=>no selected extension;keep prior research and operatingMobile. Selectionfreeze precedes train/all125descriptive results.",
+  "scope": "125development/96originals only,train106/77 assigned (native-loss88/71 was used by frozen parentmodels),validation19/19; historical4 feature/target/score/normalization/selection/evaluation excluded;sharedguardJSONparsedwhole;officialfinal6unknown;AIreviewed:false unchanged.",
+  "coverage_reporting": "Report common/native/new-only counts and relaxed3sec opportunity ceilings separately from model quality; record matched added candidates only as AI agreement,not humanGT; parentcommon rawSHA unchanged.",
+  "budget": "15fixed reusepolicies;zero optimizer/encoder/decode/download/API/paid/environment/serverchange;STOPbetweenconfig;no native thresholds widened after outcome.",
+  "exposure": "fifthfamily15 plus priorfour60=75policies for these5families only;validation19 repeatedly exposed,not independent evaluation or wholeprojectsearchcount.",
+  "source_sha256": {
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/native_extension_union.py": "ef6d92453121b0ea4d0aee010428b3a2b306e597ba9a82af34d48236e326c32f",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/short_linear.py": "fae5f822d84cc44fea3fc38be14aa8114070eb859112c50370cb13099685c6c3",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/linear_union.py": "86ff87a71c699d5eee547e60b579ba360333ecf85409fc92d5b336fa30c6decb",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/compare.py": "c62be325ecb7acc255695406586dfaea6745578317ef05dab22d41a7d79a4b5c",
+    "experiments/boundary_detection/20261022_S15P31E109-134_ai50_best_embedding_signals/ai50_model.py": "082c296ba3559b5da329ed3f5a136b7728376ab4b2fa31b7be81fe949159e9bf",
+    "experiments/boundary_detection/20261022_S15P31E109-134_ai50_best_embedding_signals/ai50_evaluate.py": "e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b"
+  },
+  "parent_predictions_sha256": "dd467479a94df7c0e7d5e67b341918e9b2207c6235d9d49c1491f8d54e3c61f3",
+  "parent_results_sha256": "39f64354cea447f2e4280cf8695178ac654ee164aa61abe30f278de55a3b43ae",
+  "score_files": {
+    "0.001": {
+      "path": "runs/short_linear_v1/l2_0p001_scores.npz",
+      "sha256": "57fb29db26c4c64bed6fbf0ff5f121f4e93e2ef66116080ec30a464c8cc7254f"
+    },
+    "0.01": {
+      "path": "runs/short_linear_v1/l2_0p01_scores.npz",
+      "sha256": "b44a06e4880dca662b7975f3ed8c798d3270c728ca7b7ded03f5f381e2369cab"
+    },
+    "0.1": {
+      "path": "runs/short_linear_v1/l2_0p1_scores.npz",
+      "sha256": "67cc3eda79fed671ee549e3877ad3f3587b73dff62309dcc67ae58430ce6c3b4"
+    }
+  },
+  "paid_calls": 0,
+  "promotion_allowed": false
+}

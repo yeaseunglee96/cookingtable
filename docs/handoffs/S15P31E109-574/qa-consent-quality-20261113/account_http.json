@@ -1,0 +1,473 @@
+[
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18975/api/app/v1/me",
+    "status": 200,
+    "body": null,
+    "response": {
+      "user_id": "00000000-0000-4000-8000-000000000575",
+      "badges": [],
+      "records": 0,
+      "points": 0,
+      "nickname": "다른시험자"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18975/api/app/v1/me",
+    "status": 200,
+    "body": null,
+    "response": {
+      "user_id": "00000000-0000-4000-8000-000000000575",
+      "badges": [],
+      "records": 0,
+      "points": 0,
+      "nickname": "다른시험자"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18975/api/app/v1/records",
+    "status": 200,
+    "body": null,
+    "response": {
+      "deleted": [],
+      "records": []
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18975/api/app/v1/client-errors",
+    "status": 202,
+    "body": {
+      "where": "draft.reopen",
+      "message": "scheme=http exists=true steps=2",
+      "app_version": "0.4.0",
+      "platform": "web"
+    },
+    "response": {
+      "logged": true
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18975/api/app/v1/missions/current",
+    "status": 200,
+    "body": null,
+    "response": [
+      {
+        "hint": "라면·파스타·우동 등 면 요리 찍기",
+        "my_progress": 0,
+        "points": 200,
+        "participants": 0,
+        "goal": 1,
+        "title": "면 요리",
+        "id": "noodle"
+      },
+      {
+        "hint": "볶음밥·필라프·리조또를 두 번 기록하기",
+        "my_progress": 0,
+        "points": 250,
+        "participants": 0,
+        "goal": 2,
+        "title": "볶음밥 두 번",
+        "id": "rice"
+      },
+      {
+        "hint": "국·탕·수프를 찍기",
+        "my_progress": 0,
+        "points": 300,
+        "participants": 0,
+        "goal": 1,
+        "title": "국물 요리",
+        "id": "soup"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18975/api/app/v1/me",
+    "status": 200,
+    "body": null,
+    "response": {
+      "user_id": "00000000-0000-4000-8000-000000000575",
+      "badges": [],
+      "records": 0,
+      "points": 0,
+      "nickname": "다른시험자"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18975/api/app/v1/me",
+    "status": 200,
+    "body": null,
+    "response": {
+      "user_id": "00000000-0000-4000-8000-000000000574",
+      "badges": [],
+      "records": 1,
+      "points": 0,
+      "nickname": "검수시험"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18975/api/app/v1/me",
+    "status": 200,
+    "body": null,
+    "response": {
+      "user_id": "00000000-0000-4000-8000-000000000574",
+      "badges": [],
+      "records": 1,
+      "points": 0,
+      "nickname": "검수시험"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18975/api/app/v1/reads/00000000-0000-4000-8000-000000000573/draft",
+    "status": 200,
+    "body": {
+      "steps": [
+        {
+          "label": "재료 손질",
+          "start_s": 0,
+          "end_s": 5
+        },
+        {
+          "label": "볶기",
+          "start_s": 5,
+          "end_s": 10
+        }
+      ],
+      "postprocess_version": "fixture",
+      "record_id": "review-fixture-record",
+      "shown_at": "2026-11-13T00:00:00Z"
+    },
+    "response": {
+      "read_id": "00000000-0000-4000-8000-000000000573",
+      "steps_sha256": "70d39ce79cf5c8f4657f8136b1fa0df9055457cc5e24035642c7cf79a8f0b4a0",
+      "registered_at": "2026-11-13T00:02:48.409Z",
+      "duplicate": true
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18975/api/app/v1/records",
+    "status": 200,
+    "body": null,
+    "response": {
+      "deleted": [],
+      "records": [
+        {
+          "client_id": "review-fixture-record",
+          "dish": "합성 요리",
+          "recorded_on": "2026-11-13",
+          "duration_s": 10.0,
+          "share_mark": true,
+          "train": false,
+          "step_revision": 1,
+          "steps": [
+            {
+              "end_s": 5,
+              "label": "재료 손질",
+              "start_s": 0
+            },
+            {
+              "end_s": 10,
+              "label": "볶기",
+              "start_s": 5
+            }
+          ],
+          "confirm_mode": "all",
+          "read_id": "00000000-0000-4000-8000-000000000573",
+          "evaluation_campaign_id": null,
+          "has_cover": false
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18975/api/app/v1/records/review-fixture-record/ratings",
+    "status": 201,
+    "body": {
+      "client_rating_id": "rate-review-fixture-record-mwe7s8v2-919c45rk",
+      "scale": 5,
+      "rating_schema": "segment_label_v1",
+      "segment_score": 2,
+      "label_score": 4,
+      "reasons": [],
+      "rated_at": "2026-11-13T00:04:06.494Z",
+      "rated_revision": 1,
+      "app_version": "0.4.0",
+      "read_id": "00000000-0000-4000-8000-000000000573"
+    },
+    "response": {
+      "rating_id": "a58a83ef-25ff-41ba-9ed1-76dd56784b19",
+      "received_at": "2026-11-13T00:06:08.983Z",
+      "train_consent_at_rating": false,
+      "score": null,
+      "scale": 5,
+      "segment_score": 2,
+      "label_score": 4,
+      "rating_schema": "segment_label_v1",
+      "read_id": "00000000-0000-4000-8000-000000000573",
+      "rated_revision": 1,
+      "duplicate": false
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18975/api/app/v1/client-errors",
+    "status": 202,
+    "body": {
+      "where": "draft.reopen",
+      "message": "scheme=http exists=true steps=2",
+      "app_version": "0.4.0",
+      "platform": "web"
+    },
+    "response": {
+      "logged": true
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18975/api/app/v1/missions/current",
+    "status": 200,
+    "body": null,
+    "response": [
+      {
+        "hint": "라면·파스타·우동 등 면 요리 찍기",
+        "my_progress": 0,
+        "points": 200,
+        "participants": 0,
+        "goal": 1,
+        "title": "면 요리",
+        "id": "noodle"
+      },
+      {
+        "hint": "볶음밥·필라프·리조또를 두 번 기록하기",
+        "my_progress": 0,
+        "points": 250,
+        "participants": 0,
+        "goal": 2,
+        "title": "볶음밥 두 번",
+        "id": "rice"
+      },
+      {
+        "hint": "국·탕·수프를 찍기",
+        "my_progress": 0,
+        "points": 300,
+        "participants": 0,
+        "goal": 1,
+        "title": "국물 요리",
+        "id": "soup"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18975/api/app/v1/me",
+    "status": 200,
+    "body": null,
+    "response": {
+      "user_id": "00000000-0000-4000-8000-000000000574",
+      "badges": [],
+      "records": 1,
+      "points": 0,
+      "nickname": "검수시험"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18975/api/app/v1/me",
+    "status": 200,
+    "body": null,
+    "response": {
+      "user_id": "00000000-0000-4000-8000-000000000574",
+      "badges": [],
+      "records": 1,
+      "points": 0,
+      "nickname": "검수시험"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18975/api/app/v1/me",
+    "status": 200,
+    "body": null,
+    "response": {
+      "user_id": "00000000-0000-4000-8000-000000000574",
+      "badges": [],
+      "records": 1,
+      "points": 0,
+      "nickname": "검수시험"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18975/api/app/v1/records",
+    "status": 200,
+    "body": null,
+    "response": {
+      "deleted": [],
+      "records": [
+        {
+          "client_id": "review-fixture-record",
+          "dish": "합성 요리",
+          "recorded_on": "2026-11-13",
+          "duration_s": 10.0,
+          "share_mark": true,
+          "train": false,
+          "step_revision": 1,
+          "steps": [
+            {
+              "end_s": 5,
+              "label": "재료 손질",
+              "start_s": 0
+            },
+            {
+              "end_s": 10,
+              "label": "볶기",
+              "start_s": 5
+            }
+          ],
+          "confirm_mode": "all",
+          "read_id": "00000000-0000-4000-8000-000000000573",
+          "evaluation_campaign_id": null,
+          "has_cover": false
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18975/api/app/v1/reads/00000000-0000-4000-8000-000000000574/draft",
+    "status": 200,
+    "body": {
+      "steps": [
+        {
+          "label": "재료 손질",
+          "start_s": 0,
+          "end_s": 5
+        },
+        {
+          "label": "볶기",
+          "start_s": 5,
+          "end_s": 10
+        }
+      ],
+      "postprocess_version": "fixture",
+      "record_id": "review-fixture-record",
+      "shown_at": "2026-11-13T00:00:00Z"
+    },
+    "response": {
+      "read_id": "00000000-0000-4000-8000-000000000574",
+      "steps_sha256": "70d39ce79cf5c8f4657f8136b1fa0df9055457cc5e24035642c7cf79a8f0b4a0",
+      "registered_at": "2026-11-13T00:02:48.419Z",
+      "duplicate": true
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18975/api/app/v1/client-errors",
+    "status": 202,
+    "body": {
+      "where": "draft.reopen",
+      "message": "scheme=http exists=true steps=2",
+      "app_version": "0.4.0",
+      "platform": "web"
+    },
+    "response": {
+      "logged": true
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18975/api/app/v1/me",
+    "status": 200,
+    "body": null,
+    "response": {
+      "user_id": "00000000-0000-4000-8000-000000000574",
+      "badges": [],
+      "records": 1,
+      "points": 0,
+      "nickname": "검수시험"
+    }
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:18975/api/app/v1/reads/00000000-0000-4000-8000-000000000574/reviews",
+    "status": 201,
+    "body": {
+      "client_review_id": "review-73f067ff-0952-4df6-8f54-3322a874ba50",
+      "read_id": "00000000-0000-4000-8000-000000000574",
+      "video_duration_s": 10,
+      "client_observed_at": "2026-11-13T00:06:10.246Z"
+    },
+    "response": {
+      "duration_source": "client_reported",
+      "video_identity_source": "unknown",
+      "review_id": "8ec712b9-b1db-4466-9cb2-18436e5bcae0",
+      "duplicate": false
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18975/api/app/v1/rewards/me",
+    "status": 503,
+    "body": null,
+    "response": {
+      "error": "rewards_closed"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18975/api/app/v1/missions/current",
+    "status": 200,
+    "body": null,
+    "response": [
+      {
+        "hint": "라면·파스타·우동 등 면 요리 찍기",
+        "my_progress": 0,
+        "points": 200,
+        "participants": 0,
+        "goal": 1,
+        "title": "면 요리",
+        "id": "noodle"
+      },
+      {
+        "hint": "볶음밥·필라프·리조또를 두 번 기록하기",
+        "my_progress": 0,
+        "points": 250,
+        "participants": 0,
+        "goal": 2,
+        "title": "볶음밥 두 번",
+        "id": "rice"
+      },
+      {
+        "hint": "국·탕·수프를 찍기",
+        "my_progress": 0,
+        "points": 300,
+        "participants": 0,
+        "goal": 1,
+        "title": "국물 요리",
+        "id": "soup"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:18975/api/app/v1/me",
+    "status": 200,
+    "body": null,
+    "response": {
+      "user_id": "00000000-0000-4000-8000-000000000574",
+      "badges": [],
+      "records": 1,
+      "points": 0,
+      "nickname": "검수시험"
+    }
+  }
+]

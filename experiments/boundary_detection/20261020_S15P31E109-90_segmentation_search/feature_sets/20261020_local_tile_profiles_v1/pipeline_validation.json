@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "completed_steps": [
+    {
+      "name": "producer",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "local_tile_features.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 94.6137200000012,
+      "stdout_sha256": "ef66cdd5d9ff48c3429cff8d4a023de77bd24c33db2721439a06cd9c0c4cef9e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "verify",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "verify_local_tiles.py",
+        "20261020_local_tile_profiles_v1"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 53.686109000002034,
+      "stdout_sha256": "a9814803ac413c301bd2295f8cfd2848c2e6f23eacf30b6033a840d3ab6140e2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "inspect",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "inspect_local_tiles.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.792294500002754,
+      "stdout_sha256": "0b0558501782fc6115ad750af81c6f0c215848a9a9bd1d964d11350a1b4f1e72",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "source_hashes": {
+    "local_tile_features.py": "0a2ec25dc64544d93f2cdbb53730b3d217450ee8b74178aa5fb5fd50b2e4f5b6",
+    "verify_local_tiles.py": "80f442f1dc5f3b778fe645db3abc025bf9e33f45727e163be0e0c78939a8d782",
+    "inspect_local_tiles.py": "45d5e1b5f6dc65eb2676b946a475f7935321e6e6a50c44d3cfa3de105957cfc2",
+    "config_local_tiles.json": "69639f93961b1b054dfc0c5159137b79640e4f8bda4cf6f097066a61843a8fae",
+    "LOCAL_TILE_PROTOCOL.md": "75575089c42372e8da9a842fadb8a5df4f4760ba17d07ec5f35055590f0104e3"
+  },
+  "unit_tests_passed": 137,
+  "scope": "Feature derivation,independent numerical audit and fixed-case graph generation only;agent graph inspection separate. No detector benchmark.",
+  "new_model_forwards": 0,
+  "paid_calls": 0
+}

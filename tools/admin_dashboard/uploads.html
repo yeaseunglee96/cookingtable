@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>영상 업로드 실시간 확인</title>
+<link rel="stylesheet" href="uploads.css">
+</head>
+<body>
+<!-- S15P31E109-572: 휴대폰에서 올린 요리 영상이 영상 서버 DB와 앱 DB에 저장되는 것을 실시간으로 보여 준다.
+     값은 서버의 수집기(tools/upload_monitor)가 5초마다 쓰는 live/uploads.json이며, 이 화면은 3초마다 다시 읽는다. -->
+<div class="page">
+  <header>
+    <div class="live"><span class="dot" id="dot"></span><span id="liveText">불러오는 중</span></div>
+    <h1>요리 영상 업로드 실시간 확인</h1>
+    <p class="muted">휴대폰에서 "로보터블에 보내기"를 누르면, 영상이 조각으로 나뉘어 영상 서버에 저장되고 앱 DB의 요리 기록에 연결됩니다. 이 화면은 그 과정을 서버 DB에서 직접 읽어 보여 줍니다.</p>
+    <div class="totals" id="totals"></div>
+  </header>
+
+  <main id="latest"></main>
+
+  <section>
+    <h2>최근 업로드</h2>
+    <div id="list"></div>
+  </section>
+
+  <footer class="muted">영상 서버 DB(robotable_service_prod)와 앱 DB(robotable_app_prod)를 읽기 전용 계정으로 읽습니다. 닉네임과 로그인 계정은 읽지 않습니다.</footer>
+</div>
+<script src="uploads.js"></script>
+</body>
+</html>

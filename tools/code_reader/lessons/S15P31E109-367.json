@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-367",
+  "title": "UI 교과서 기준 토큰",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-367",
+  "snapshot": {
+    "head": "9734a18a5ab94c93da77b0e83619cff87f769222",
+    "dirty": false,
+    "digest": "e5f4d8a63a77e5e59fc66819990f830388aa77d74ff5f4185f68815e7a9df8d2",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "tokens": {
+      "path": "apps/cooking_app/src/lib/theme.ts",
+      "sha256": "7477b6719af1af3fb0894f16b7e347892af11988d2ae74ce21b3a2e72395e6b1",
+      "start_line": 1,
+      "end_line": 18,
+      "commit": "9734a18a5ab94c93da77b0e83619cff87f769222"
+    },
+    "tabs": {
+      "path": "apps/cooking_app/src/app/(tabs)/_layout.tsx",
+      "sha256": "f3734179d5f6158b295f07985adf21f72d3e487d956fa71ed16ce7b41cdeba18",
+      "start_line": 10,
+      "end_line": 24,
+      "commit": "9734a18a5ab94c93da77b0e83619cff87f769222"
+    },
+    "home": {
+      "path": "apps/cooking_app/src/app/(tabs)/index.tsx",
+      "sha256": "4f22308065791bae7af9066443beb97371e19a7bde0137d3781b60a8ef54a3b2",
+      "start_line": 64,
+      "end_line": 70,
+      "commit": "9734a18a5ab94c93da77b0e83619cff87f769222"
+    },
+    "rules": {
+      "path": "apps/cooking_app/README.md",
+      "sha256": "a34150f3bd0ccedcfdd017fb1419ccb5fd86503b342f8081196379376aae9927",
+      "start_line": 56,
+      "end_line": 66,
+      "commit": "9734a18a5ab94c93da77b0e83619cff87f769222"
+    }
+  },
+  "steps": [
+    {
+      "id": "tokens",
+      "title": "공용 색·글자 토큰",
+      "source_ids": [
+        "tokens"
+      ],
+      "explanation": "보조 글자색 ink3를 #9a877b에서 #776458로 진하게 했습니다. 크림 배경 대비가 3.2:1에서 5.3:1이 됩니다. 주황 brand는 #c9440d로 조금 진하게 해 버튼 위 흰 글자가 4.3:1에서 4.9:1이 됩니다. 보조 글자 s.small은 12에서 13, 제목 굵기는 800에서 700입니다.",
+      "input": "팀 UI 교과서 5.1절(대비 4.5:1), 4.1·4.4절(크기·굵기)",
+      "output": "모든 화면이 쓰는 C·s 값",
+      "reason": "ink3가 115곳에서 쓰이는데 기준 미달",
+      "question": "왜 화면마다 고치지 않고 토큰을 바꾸나요?",
+      "answer": "교과서 1장 \"기준을 만들고 깨지 마라\" — 같은 역할은 같은 값이라 한 곳을 바꾸면 전 화면이 같이 맞습니다."
+    },
+    {
+      "id": "tabs",
+      "title": "하단 탭",
+      "source_ids": [
+        "tabs"
+      ],
+      "explanation": "탭 글자를 11에서 12로 올렸습니다(11은 배지 전용). 선택 아이콘 밑 연한 주황도 새 brand 값으로 맞췄습니다.",
+      "input": "탭 라벨·선택 표시",
+      "output": "12px 라벨, 새 brand 틴트",
+      "reason": "예전 brand rgba가 하드코딩돼 있어 토큰을 바꿔도 남음",
+      "question": "굵기는요?",
+      "answer": "앱 전체에서 800·900을 700으로 바꿔 굵기가 400·600·700 세 가지만 남았습니다(공유 이미지 SnsCards 제외)."
+    },
+    {
+      "id": "home",
+      "title": "잘리던 버튼 문구",
+      "source_ids": [
+        "home"
+      ],
+      "explanation": "홈의 반쪽 버튼 \"갤러리 영상\"이 375px에서 \"갤러리 ...\"로 잘렸습니다. 아이콘이 영상·사진을 말해 주니 \"갤러리\"로 줄였습니다.",
+      "input": "375px 홈 화면",
+      "output": "잘림 없음",
+      "reason": "교과서 11장: 버튼은 짧게",
+      "question": "글자를 줄이는 대신 폰트를 줄이면?",
+      "answer": "교과서 4.1절 순서상 폰트는 마지막 수단입니다."
+    },
+    {
+      "id": "rules",
+      "title": "앱 README의 UI 기준",
+      "source_ids": [
+        "rules"
+      ],
+      "explanation": "바꾼 값과 이유를 앱 README에 적어 새 화면도 같은 값을 쓰게 했습니다.",
+      "input": "이번 변경",
+      "output": "README \"UI 기준\" 절",
+      "reason": "다음 사람이 다시 #9a877b 같은 값을 쓰지 않게",
+      "question": "카드 줄이기는요?",
+      "answer": "화면 구조가 바뀌는 일이라 예승님과 화면별로 따로 합니다."
+    }
+  ],
+  "edges": [
+    {
+      "from": "tokens",
+      "to": "tabs",
+      "kind": "reading_order",
+      "source_ids": [
+        "tokens",
+        "tabs"
+      ]
+    },
+    {
+      "from": "tabs",
+      "to": "home",
+      "kind": "reading_order",
+      "source_ids": [
+        "tabs",
+        "home"
+      ]
+    },
+    {
+      "from": "home",
+      "to": "rules",
+      "kind": "reading_order",
+      "source_ids": [
+        "home",
+        "rules"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-367",
+    "walkthrough_id": "S15P31E109-367",
+    "snapshot_digest": "e5f4d8a63a77e5e59fc66819990f830388aa77d74ff5f4185f68815e7a9df8d2"
+  },
+  "limitations": [
+    "휴대폰 실기기 확인은 아직 안 했습니다. 웹 375px로만 봤습니다."
+  ]
+}

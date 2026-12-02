@@ -1,0 +1,119 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "analyses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "candidate_id": {
+            "type": "string"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "state_change",
+              "same_state_motion",
+              "occlusion",
+              "camera_change",
+              "uncertain"
+            ]
+          },
+          "change_kind": {
+            "type": "string",
+            "enum": [
+              "ingredient_added",
+              "ingredient_removed",
+              "heat_change",
+              "gradual_cooking_change",
+              "none",
+              "unknown"
+            ]
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "state_before": {
+            "type": "string"
+          },
+          "state_after": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "uncertainty": {
+            "type": "string"
+          },
+          "recommendation": {
+            "type": "string",
+            "enum": [
+              "keep",
+              "reject",
+              "review"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "frame_index": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9
+                },
+                "observation": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "frame_index",
+                "observation"
+              ]
+            }
+          },
+          "boundary_interval_offset_s": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            ]
+          }
+        },
+        "required": [
+          "candidate_id",
+          "decision",
+          "change_kind",
+          "confidence",
+          "state_before",
+          "state_after",
+          "reason",
+          "uncertainty",
+          "recommendation",
+          "evidence",
+          "boundary_interval_offset_s"
+        ]
+      }
+    }
+  },
+  "required": [
+    "analyses"
+  ]
+}

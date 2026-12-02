@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-291",
+  "title": "AI200 클립은 어떤 코드를 거쳐 만들어지나?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-291",
+  "snapshot": {
+    "head": "ec0a0ea1e67a70433d1093fe92fc1d908640f190",
+    "dirty": false,
+    "digest": "32040af5637a26653bf35f040f98ec3aa3caeefb587b2372e28399ae5d20beef",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "search": {
+      "path": "data/ai_training_200_20261028/collection/search.py",
+      "sha256": "73ab70f5ef6d0b6857842725a81f13ed7a0282814ef69cd45c8623dba4b30ca1",
+      "start_line": 16,
+      "end_line": 37
+    },
+    "download": {
+      "path": "data/ai_training_200_20261028/collection/screen.py",
+      "sha256": "fff53347a36d39ddf9246eae73552d1fadd85387d59c15021ae7d86e133376cc",
+      "start_line": 28,
+      "end_line": 47
+    },
+    "shots": {
+      "path": "data/ai_training_200_20261028/collection/screen.py",
+      "sha256": "fff53347a36d39ddf9246eae73552d1fadd85387d59c15021ae7d86e133376cc",
+      "start_line": 67,
+      "end_line": 95
+    },
+    "jump": {
+      "path": "data/ai_training_200_20261028/collection/screen.py",
+      "sha256": "fff53347a36d39ddf9246eae73552d1fadd85387d59c15021ae7d86e133376cc",
+      "start_line": 96,
+      "end_line": 107
+    },
+    "main": {
+      "path": "data/ai_training_200_20261028/collection/cut.py",
+      "sha256": "4367c48f1b936915bd4a088b0e00d019d5734a864b0620f21f8947d00d125965",
+      "start_line": 49,
+      "end_line": 89
+    },
+    "clip": {
+      "path": "data/ai_training_200_20261028/collection/cut.py",
+      "sha256": "4367c48f1b936915bd4a088b0e00d019d5734a864b0620f21f8947d00d125965",
+      "start_line": 34,
+      "end_line": 46
+    }
+  },
+  "steps": [
+    {
+      "id": "search",
+      "title": "1. 후보 검색과 AI100 중복 표시",
+      "source_ids": [
+        "search"
+      ],
+      "explanation": "검색어마다 yt-dlp의 공개 검색 메타데이터(제목·채널·길이)만 받아 candidates.jsonl에 한 줄씩 붙입니다. AI100 manifest의 source_key와 같으면 in_ai100을 표시합니다. 영상은 아직 받지 않습니다.",
+      "input": "검색어 목록, AI100 manifest.json",
+      "output": "candidates.jsonl(영상 ID·채널·길이)",
+      "reason": "사람이 고를 후보를 싸게 먼저 모으고, AI100과 겹치는 원본을 처음부터 걸러 냅니다.",
+      "question": "여기서 in_ai100이 false면 중복이 없다고 확정되나요?",
+      "answer": "아니요. ID만 본 것입니다. 원본 SHA-256 중복은 cut.py에서 다시 막습니다.",
+      "next": [
+        "download"
+      ]
+    },
+    {
+      "id": "download",
+      "title": "2. 원본 받기와 메타데이터 고정",
+      "source_ids": [
+        "download"
+      ],
+      "explanation": "영상마다 yt-dlp -J로 제목·채널 ID·라이선스 표시를 저장하고, 720p 이하 영상 스트림만 originals/<id>.mp4로 받습니다. .part로 받은 뒤 이름을 바꿔 중간 실패 파일을 원본으로 쓰지 않습니다.",
+      "input": "YouTube 영상 ID",
+      "output": "originals/<id>.mp4, screen/<id>.meta.json",
+      "reason": "나중에 같은 형식으로 다시 받아 SHA로 대조할 수 있게 받은 형식을 고정합니다.",
+      "question": "원본은 Git에 올라가나요?",
+      "answer": "아니요. 작업자 PC에만 두고 manifest에 SHA와 받은 형식만 남깁니다.",
+      "next": [
+        "shots"
+      ]
+    },
+    {
+      "id": "shots",
+      "title": "3. 연속 구간 찾기(장면 전환·카메라 이동)",
+      "source_ids": [
+        "shots"
+      ],
+      "explanation": "모든 프레임을 읽으며 160×90 회색 차이를 쌓고, 0.5초마다 HSV 히스토그램 상관(장면 전환)과 ORB 전역 변환(줌·이동)을 봅니다. 이동 후보는 다음 표본에서도 유지될 때만 인정해 칼질 한 번의 흔들림을 버립니다.",
+      "input": "originals/<id>.mp4",
+      "output": "cuts·camera_moves 시각과 프레임 차이 배열",
+      "reason": "고정 카메라 구간만 남기려면 전환과 카메라 움직임을 둘 다 경계로 써야 합니다.",
+      "question": "손이 화면을 크게 가리면 카메라 이동으로 잡히지 않나요?",
+      "answer": "한 표본만 튀면 다음 표본 확인에서 버려집니다. 그래도 남는 오검출은 4단계에서 눈으로 거릅니다.",
+      "next": [
+        "jump"
+      ]
+    },
+    {
+      "id": "jump",
+      "title": "4. 고정 카메라 점프컷 잡기",
+      "source_ids": [
+        "jump"
+      ],
+      "explanation": "프레임 차이가 주변 2초 중앙값의 6배·12 이상인데 앞뒤 프레임은 그 절반 미만이면 한 프레임에서만 화면이 바뀐 것이라 점프컷으로 봅니다. 손 움직임은 여러 프레임에 걸쳐 커져서 이 조건에 덜 걸립니다. 컷·이동 시각으로 구간(shots)을 나눕니다.",
+      "input": "프레임 차이 배열",
+      "output": "cuts에 점프컷 시각 추가, shots 목록",
+      "reason": "마늘·새우 ASMR처럼 카메라는 고정인데 몇 초마다 이어 붙인 편집을 첫 검사에서 걸러 냅니다.",
+      "question": "이 규칙만 통과하면 채택되나요?",
+      "answer": "아니요. 후보 구간일 뿐입니다. verify.py 8장과 jumpscan.py 결과를 보고 decisions.jsonl에 채택·crop을 적어야 클립이 됩니다.",
+      "next": [
+        "main"
+      ]
+    },
+    {
+      "id": "main",
+      "title": "5. 채택 구간 → 중복 검사 → 클립",
+      "source_ids": [
+        "main"
+      ],
+      "explanation": "decisions.jsonl을 읽어 rejected는 excluded로, accepted는 source_key가 AI100에 있거나 같은 원본 SHA가 이미 있으면 멈춥니다. 통과한 구간마다 make_clip을 호출하고 결과를 sources·clips·excluded와 summary로 manifest.json에 다시 씁니다.",
+      "input": "decisions.jsonl, screen/<id>.json(원본 SHA·메타)",
+      "output": "manifest.json",
+      "reason": "사람이 정한 판정 파일 하나에서 manifest 전체를 재생성해, 판정을 고치면 manifest가 같이 맞춰지게 합니다.",
+      "question": "같은 구간을 다시 실행하면 클립을 또 인코딩하나요?",
+      "answer": "이전 manifest에 같은 source_key·구간·crop이 있고 파일이 있으면 그대로 재사용합니다.",
+      "next": [
+        "clip"
+      ]
+    },
+    {
+      "id": "clip",
+      "title": "6. ffmpeg로 자르기·crop",
+      "source_ids": [
+        "clip"
+      ],
+      "explanation": "구간 시작·끝과 crop 좌표로 ffmpeg를 실행해 H.264 CRF18·무음·yuv420p 클립을 만듭니다. crop 폭·높이는 짝수로 맞춥니다. 결과 파일의 SHA-256을 폴더 이름으로 쓰고, 경로를 자리표시자로 바꾼 명령을 manifest에 남깁니다.",
+      "input": "원본 경로, original_keep, crop_xywh",
+      "output": "clips/<클립 SHA>/video.mp4, 기록용 ffmpeg 명령",
+      "reason": "같은 내용이면 같은 경로가 되어 중복 클립이 생기지 않고, 명령을 보고 다시 만들 수 있습니다.",
+      "question": "기록된 ffmpeg 명령을 그대로 붙여 넣으면 실행되나요?",
+      "answer": "<original>, <clip>을 실제 경로로 바꿔야 합니다. 경로는 PC마다 달라서 자리표시자로 남겼습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "search",
+      "to": "download",
+      "kind": "data_flow",
+      "source_ids": [
+        "search",
+        "download"
+      ],
+      "explanation": "candidates.jsonl에서 고른 영상 ID를 screen.py 인자로 넘깁니다(사람이 고름)."
+    },
+    {
+      "from": "download",
+      "to": "shots",
+      "kind": "data_flow",
+      "source_ids": [
+        "download",
+        "shots"
+      ],
+      "explanation": "main이 download로 받은 원본 경로를 shots에 넘깁니다."
+    },
+    {
+      "from": "shots",
+      "to": "jump",
+      "kind": "reading_order",
+      "source_ids": [
+        "shots",
+        "jump"
+      ],
+      "explanation": "점프컷 규칙은 shots 함수 뒷부분에서 같은 프레임 차이 배열로 계산합니다."
+    },
+    {
+      "from": "jump",
+      "to": "main",
+      "kind": "data_flow",
+      "source_ids": [
+        "jump",
+        "main"
+      ],
+      "explanation": "screen/<id>.json의 구간을 보고 사람이 decisions.jsonl을 쓰면 cut.py가 읽습니다(직접 호출 아님)."
+    },
+    {
+      "from": "main",
+      "to": "clip",
+      "kind": "calls",
+      "source_ids": [
+        "main"
+      ],
+      "explanation": "main이 채택 구간마다 make_clip을 호출합니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-291",
+    "walkthrough_id": "S15P31E109-291",
+    "snapshot_digest": "32040af5637a26653bf35f040f98ec3aa3caeefb587b2372e28399ae5d20beef"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

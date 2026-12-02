@@ -1,0 +1,466 @@
+{
+  "schema_version": "1.0",
+  "jira_key": "S15P31E109-194",
+  "status": "proposed_contract_fixtures_not_implementation",
+  "cases": [
+    {
+      "case_id": "C01",
+      "title": "preflight failure",
+      "source_artifacts": [
+        {
+          "evidence_id": "E01",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_video_context/runs/global_segments_v1/failure.json",
+          "sha256": "2f92471bc4b085a89d808d81cbe319aa59f90ad7ef9eb8f52129c9aece21670f"
+        },
+        {
+          "evidence_id": "E02",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_context_confirm/runs/resume_guard_v2/failure.json",
+          "sha256": "3bc0576d0649c62d1cc38383bd0e441bc81126f83190da9ced9fdbad2010ba03"
+        },
+        {
+          "evidence_id": "E08",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v1/failure.json",
+          "sha256": "ef4ddfa246df1d5b33ff2e0676f2f77556d973dd76ff56ed200032217a266b92"
+        }
+      ],
+      "source_absence_reason": null,
+      "observed_failure": "source_snapshot or input_validation fails before predictions",
+      "observed_scope": "source_snapshot or input_validation fails before predictions",
+      "synthetic_scenario": "source_snapshot or input_validation fails before predictions",
+      "expected_invariant": "attempt terminates failed; no fabricated evaluation or job success",
+      "proposed_test": "Replay preflight failure through future adapter; assert failure_stage, source receipt and evaluation=null",
+      "acceptance_evidence": null,
+      "acceptance_evidence_reason": "Spring/API/DB/fault-injection test not executed",
+      "execution_status": "proposed_test_not_executed",
+      "schema_version": "1.0"
+    },
+    {
+      "case_id": "C02",
+      "title": "idempotency",
+      "source_artifacts": [],
+      "source_absence_reason": "No actual production incident observed; proposed scenario only",
+      "observed_failure": null,
+      "observed_scope": null,
+      "synthetic_scenario": "same actor/key with same or changed canonical payload",
+      "expected_invariant": "same payload returns same job; changed payload409",
+      "proposed_test": "Submit duplicate requests and compare job/spec identity",
+      "acceptance_evidence": null,
+      "acceptance_evidence_reason": "Spring/API/DB/fault-injection test not executed",
+      "execution_status": "proposed_test_not_executed",
+      "schema_version": "1.0"
+    },
+    {
+      "case_id": "C03",
+      "title": "claim race",
+      "source_artifacts": [],
+      "source_absence_reason": "No actual production incident observed; proposed scenario only",
+      "observed_failure": null,
+      "observed_scope": null,
+      "synthetic_scenario": "two workers claim the same queued job concurrently",
+      "expected_invariant": "one active attempt/epoch; losing claim cannot own the job",
+      "proposed_test": "Concurrent DB claim transactions and response-loss retry",
+      "acceptance_evidence": null,
+      "acceptance_evidence_reason": "Spring/API/DB/fault-injection test not executed",
+      "execution_status": "proposed_test_not_executed",
+      "schema_version": "1.0"
+    },
+    {
+      "case_id": "C04",
+      "title": "stale lease",
+      "source_artifacts": [],
+      "source_absence_reason": "No actual production incident observed; proposed scenario only",
+      "observed_failure": null,
+      "observed_scope": null,
+      "synthetic_scenario": "epoch1 expires; epoch2 claimed; old worker publishes/completes",
+      "expected_invariant": "old epoch cannot update job/checkpoint/current result; late receipt retained",
+      "proposed_test": "Delay worker1, claim worker2, submit heartbeat/artifact/complete for both",
+      "acceptance_evidence": null,
+      "acceptance_evidence_reason": "Spring/API/DB/fault-injection test not executed",
+      "execution_status": "proposed_test_not_executed",
+      "schema_version": "1.0"
+    },
+    {
+      "case_id": "C05",
+      "title": "checkpoint is not completion",
+      "source_artifacts": [
+        {
+          "evidence_id": "E03",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_context_confirm/runs/resume_guard_v3/interrupted/failure.json",
+          "sha256": "db23c11931467378ded27ad20efb517ad92d0c3238f7046e0a7634a14a76e53b"
+        }
+      ],
+      "source_absence_reason": null,
+      "observed_failure": "checkpoint200 exists and controlled interruption occurs",
+      "observed_scope": "checkpoint200 exists and controlled interruption occurs",
+      "synthetic_scenario": "checkpoint200 exists and controlled interruption occurs",
+      "expected_invariant": "checkpoint published fact does not set succeeded",
+      "proposed_test": "Ingest interrupted receipt with checkpoint but without completion manifest",
+      "acceptance_evidence": null,
+      "acceptance_evidence_reason": "Spring/API/DB/fault-injection test not executed",
+      "execution_status": "proposed_test_not_executed",
+      "schema_version": "1.0"
+    },
+    {
+      "case_id": "C06",
+      "title": "resume scope",
+      "source_artifacts": [
+        {
+          "evidence_id": "E04",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_context_confirm/runs/resume_guard_v3/result.json",
+          "sha256": "d5b58a629d590e23eb940d2d65a56cfa3e3c7d952aeb7a099b0a30cf986d8aa5"
+        }
+      ],
+      "source_absence_reason": null,
+      "observed_failure": null,
+      "observed_scope": "same checkpoint, then changed target or config",
+      "synthetic_scenario": "same checkpoint, then changed target or config",
+      "expected_invariant": "same-compatible resume permitted; mismatches rejected; verified_scope retained",
+      "proposed_test": "Use captured synthetic scope as a fixture; future worker integration must test real inputs independently",
+      "acceptance_evidence": null,
+      "acceptance_evidence_reason": "Spring/API/DB/fault-injection test not executed",
+      "execution_status": "proposed_test_not_executed",
+      "schema_version": "1.0"
+    },
+    {
+      "case_id": "C07",
+      "title": "file/DB gap",
+      "source_artifacts": [],
+      "source_absence_reason": "No actual production incident observed; proposed scenario only",
+      "observed_failure": null,
+      "observed_scope": null,
+      "synthetic_scenario": "file durably published then DB transaction fails",
+      "expected_invariant": "no success; published file reconciled once by manifest; no active file garbage collection",
+      "proposed_test": "Inject transaction failure after file publish; retry and reconcile manifest",
+      "acceptance_evidence": null,
+      "acceptance_evidence_reason": "Spring/API/DB/fault-injection test not executed",
+      "execution_status": "proposed_test_not_executed",
+      "schema_version": "1.0"
+    },
+    {
+      "case_id": "C08",
+      "title": "commit response lost",
+      "source_artifacts": [],
+      "source_absence_reason": "No actual production incident observed; proposed scenario only",
+      "observed_failure": null,
+      "observed_scope": null,
+      "synthetic_scenario": "DB completion committed then response lost",
+      "expected_invariant": "same completion event+manifest returns existing result; changed manifest409",
+      "proposed_test": "Drop response after commit, resubmit same and conflicting manifest",
+      "acceptance_evidence": null,
+      "acceptance_evidence_reason": "Spring/API/DB/fault-injection test not executed",
+      "execution_status": "proposed_test_not_executed",
+      "schema_version": "1.0"
+    },
+    {
+      "case_id": "C09",
+      "title": "raw usage semantics",
+      "source_artifacts": [
+        {
+          "evidence_id": "E05",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_context_confirm/usage_correction.v3.json",
+          "sha256": "3515c1cbbaf27ead779c92c9703a456051ca9d3c4db7b65688348b0e1034eff7"
+        },
+        {
+          "evidence_id": "E06",
+          "path": "db/migrations/001_model_call_usage.sql",
+          "sha256": "712ead54c3a03089df693398b2f8ef120ba2628f3fcfd4a2e959ca41dac81b92"
+        }
+      ],
+      "source_absence_reason": null,
+      "observed_failure": "raw input39549/cache40661/output9087/provider total48636",
+      "observed_scope": "raw input39549/cache40661/output9087/provider total48636",
+      "synthetic_scenario": "raw input39549/cache40661/output9087/provider total48636",
+      "expected_invariant": "raw preserved; no clipping or direct incompatible SQL insert; billing=null",
+      "proposed_test": "Ingest captured usage snapshot through versioned normalization adapter",
+      "acceptance_evidence": null,
+      "acceptance_evidence_reason": "Spring/API/DB/fault-injection test not executed",
+      "execution_status": "proposed_test_not_executed",
+      "schema_version": "1.0"
+    },
+    {
+      "case_id": "C10",
+      "title": "unknown baseline",
+      "source_artifacts": [
+        {
+          "evidence_id": "E05",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_context_confirm/usage_correction.v3.json",
+          "sha256": "3515c1cbbaf27ead779c92c9703a456051ca9d3c4db7b65688348b0e1034eff7"
+        }
+      ],
+      "source_absence_reason": null,
+      "observed_failure": null,
+      "observed_scope": "first cumulative snapshot baseline unavailable",
+      "synthetic_scenario": "first cumulative snapshot baseline unavailable",
+      "expected_invariant": "no first-call attribution; unknown remains null with reason",
+      "proposed_test": "Ingest first snapshot then monotonic interval/reset/out-of-order snapshots",
+      "acceptance_evidence": null,
+      "acceptance_evidence_reason": "Spring/API/DB/fault-injection test not executed",
+      "execution_status": "proposed_test_not_executed",
+      "schema_version": "1.0"
+    },
+    {
+      "case_id": "C11",
+      "title": "correction lineage",
+      "source_artifacts": [
+        {
+          "evidence_id": "E05",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_context_confirm/usage_correction.v3.json",
+          "sha256": "3515c1cbbaf27ead779c92c9703a456051ca9d3c4db7b65688348b0e1034eff7"
+        },
+        {
+          "evidence_id": "E06",
+          "path": "db/migrations/001_model_call_usage.sql",
+          "sha256": "712ead54c3a03089df693398b2f8ef120ba2628f3fcfd4a2e959ca41dac81b92"
+        }
+      ],
+      "source_absence_reason": null,
+      "observed_failure": null,
+      "observed_scope": "same raw hash in independent calls, duplicated ingestion, conflicting corrections",
+      "synthetic_scenario": "same raw hash in independent calls, duplicated ingestion, conflicting corrections",
+      "expected_invariant": "independent calls retained; ingestion dedup scoped; append-only corrections with conflict/cycle handling",
+      "proposed_test": "Inject same body/different source identities, replay same ingestion, append competing/cyclic supersedes",
+      "acceptance_evidence": null,
+      "acceptance_evidence_reason": "Spring/API/DB/fault-injection test not executed",
+      "execution_status": "proposed_test_not_executed",
+      "schema_version": "1.0"
+    },
+    {
+      "case_id": "C12",
+      "title": "changed validation policy",
+      "source_artifacts": [
+        {
+          "evidence_id": "E08",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v1/failure.json",
+          "sha256": "ef4ddfa246df1d5b33ff2e0676f2f77556d973dd76ff56ed200032217a266b92"
+        },
+        {
+          "evidence_id": "E09",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v1/events/attempt_failed.json",
+          "sha256": "76b14785441400616d5fe11058fc6739fe36352f4cd96b7a4c6e3750f95750b2"
+        },
+        {
+          "evidence_id": "E12",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v2/protocol.json",
+          "sha256": "d97a77e1c070665dff90bbb9ba4aeebb4d6072195d25bc526fac968662a12314"
+        }
+      ],
+      "source_absence_reason": null,
+      "observed_failure": "v1 fails media SHA; v2 permits declared cache-only replay",
+      "observed_scope": "v1 fails media SHA; v2 permits declared cache-only replay",
+      "synthetic_scenario": "v1 fails media SHA; v2 permits declared cache-only replay",
+      "expected_invariant": "v1 preserved; changed validation policy creates new spec/run; no checkpoint resume claim",
+      "proposed_test": "Map v1/v2 immutable protocols and assert supersedes relation and restart_only",
+      "acceptance_evidence": null,
+      "acceptance_evidence_reason": "Spring/API/DB/fault-injection test not executed",
+      "execution_status": "proposed_test_not_executed",
+      "schema_version": "1.0"
+    },
+    {
+      "case_id": "C13",
+      "title": "capability scope",
+      "source_artifacts": [
+        {
+          "evidence_id": "E10",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v2/environment.json",
+          "sha256": "51a0b00cebdf834df05e69814c94697e5e02a3c65339cfe0e6ee1e2fb8bab457"
+        }
+      ],
+      "source_absence_reason": null,
+      "observed_failure": null,
+      "observed_scope": "default Python CPU; selected ai_env CUDA smoke succeeds",
+      "synthetic_scenario": "default Python CPU; selected ai_env CUDA smoke succeeds",
+      "expected_invariant": "requested/observed capability, actual backend and validation scope remain distinct",
+      "proposed_test": "Claim decode/GPU jobs with environment-specific capability and explicit fallback policy",
+      "acceptance_evidence": null,
+      "acceptance_evidence_reason": "Spring/API/DB/fault-injection test not executed",
+      "execution_status": "proposed_test_not_executed",
+      "schema_version": "1.0"
+    },
+    {
+      "case_id": "C14",
+      "title": "media availability",
+      "source_artifacts": [
+        {
+          "evidence_id": "E11",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v2/input_checks.json",
+          "sha256": "6593cf7e9c5996df7a7c5c74f7216da962deff0f0e9943b5b5110f4b32d088ad"
+        },
+        {
+          "evidence_id": "E12",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v2/protocol.json",
+          "sha256": "d97a77e1c070665dff90bbb9ba4aeebb4d6072195d25bc526fac968662a12314"
+        }
+      ],
+      "source_absence_reason": null,
+      "observed_failure": null,
+      "observed_scope": "8 hydrated media and8 LFS pointers;16 feature caches available",
+      "synthetic_scenario": "8 hydrated media and8 LFS pointers;16 feature caches available",
+      "expected_invariant": "pointer identity is not verified original bytes; cache-only success cannot satisfy full-decode request",
+      "proposed_test": "Submit full-decode versus cache-only requests using same media availability fixture",
+      "acceptance_evidence": null,
+      "acceptance_evidence_reason": "Spring/API/DB/fault-injection test not executed",
+      "execution_status": "proposed_test_not_executed",
+      "schema_version": "1.0"
+    },
+    {
+      "case_id": "C15",
+      "title": "native exit without Python receipt",
+      "source_artifacts": [
+        {
+          "evidence_id": "E16",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v2/external_failure_receipt.json",
+          "sha256": "32c93774395dc1dd2edfa9b81584684f4123433e52226c305ed4afce86e3cfc6"
+        },
+        {
+          "evidence_id": "E21",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/launch.py",
+          "sha256": "53d6e92b84d076021b87a7ef6c7843ac8efa79c43958862523c4387822fc04f9"
+        }
+      ],
+      "source_absence_reason": null,
+      "observed_failure": "v2 has baseline artifact, native exit1, no completion",
+      "observed_scope": "v2 has baseline artifact, native exit1, no completion",
+      "synthetic_scenario": "v2 has baseline artifact, native exit1, no completion",
+      "expected_invariant": "partial artifact is not success; post-exit receipt time not source event time; absent evidence stays unknown",
+      "proposed_test": "Inject native abort before Python handler and separately kill supervisor; inspect stdout/stderr/exit receipt availability",
+      "acceptance_evidence": null,
+      "acceptance_evidence_reason": "Spring/API/DB/fault-injection test not executed",
+      "execution_status": "proposed_test_not_executed",
+      "schema_version": "1.0"
+    },
+    {
+      "case_id": "C16",
+      "title": "process versus research completion",
+      "source_artifacts": [
+        {
+          "evidence_id": "E17",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v3/process_receipt.json",
+          "sha256": "aa73671959cc60a90b4480106fa9321a1c42a396993339830b61251c61caad0e"
+        },
+        {
+          "evidence_id": "E18",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v3/completion.json",
+          "sha256": "593ce28fe0a47783b6562156d217cbdd67f948cbb858c1d50298e6aef5b9426b"
+        },
+        {
+          "evidence_id": "E19",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v3/cuda_replay.json",
+          "sha256": "bc5ca97cccd6d5ad18b8eef58e3c3ae4b87b10e6e2dddb6016261153e4b8d23f"
+        },
+        {
+          "evidence_id": "E20",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v3/protocol.json",
+          "sha256": "ed49634d5c77ec5b343bbd37ea2fecc11f54b74a1abec5202b14ce9f670f0250"
+        }
+      ],
+      "source_absence_reason": null,
+      "observed_failure": null,
+      "observed_scope": "v3 exit0 and diagnose complete; research_complete false;16 cached predictions equal",
+      "synthetic_scenario": "v3 exit0 and diagnose complete; research_complete false;16 cached predictions equal",
+      "expected_invariant": "execution/phase/research/adoption states and scope remain distinct; exit0 without required manifest stays incomplete",
+      "proposed_test": "Ingest cached-head success; reject full-decode claim; repeat with completion manifest missing",
+      "acceptance_evidence": null,
+      "acceptance_evidence_reason": "Spring/API/DB/fault-injection test not executed",
+      "execution_status": "proposed_test_not_executed",
+      "schema_version": "1.0"
+    },
+    {
+      "case_id": "C17",
+      "title": "phase and exposure",
+      "source_artifacts": [
+        {
+          "evidence_id": "E22",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/calibration_v1/failure.json",
+          "sha256": "046b88cc38498c2f8d0eac8a4732216ebcd09b852b4094b93d1af6658c58ac21"
+        },
+        {
+          "evidence_id": "E23",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/calibration_v2/selection_protocol.json",
+          "sha256": "a9db54b5cdb883a5c71fb3980320579664bdec605e9082ef1acc65af851c8f2d"
+        },
+        {
+          "evidence_id": "E24",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/calibration_v2/events/comparison_complete.json",
+          "sha256": "31a3a5dd93cd8a02c7e82b1cb2bf81eee6a9e8f62203d67e0490112c1be7f148"
+        }
+      ],
+      "source_absence_reason": null,
+      "observed_failure": "frozen replay followed by calibration; adapter fails then corrected comparison completes",
+      "observed_scope": "frozen replay followed by calibration; adapter fails then corrected comparison completes",
+      "synthetic_scenario": "frozen replay followed by calibration; adapter fails then corrected comparison completes",
+      "expected_invariant": "phase/code/selection/exposure pinned; adapter error not quality failure; no independent final-test claim",
+      "proposed_test": "Ingest separate frozen/calibration phases and reject silent overwrite of frozen policy",
+      "acceptance_evidence": null,
+      "acceptance_evidence_reason": "Spring/API/DB/fault-injection test not executed",
+      "execution_status": "proposed_test_not_executed",
+      "schema_version": "1.0"
+    },
+    {
+      "case_id": "C18",
+      "title": "completed fold checkpoint",
+      "source_artifacts": [
+        {
+          "evidence_id": "E25",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/trained_v1/training_protocol.json",
+          "sha256": "7ecbc48e46717cd005cfc84b786af955c60564239714b775f8efd2e67d66a245"
+        },
+        {
+          "evidence_id": "E26",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/trained_v1/sigma1.0/fold00/receipt.json",
+          "sha256": "02ed3040035128484d8109e121c431da72c3b0b26f11cef73ceda0205e20a48c"
+        }
+      ],
+      "source_absence_reason": null,
+      "observed_failure": null,
+      "observed_scope": "fold receipt has checkpoint/scores hash; STOP between folds reported",
+      "synthetic_scenario": "fold receipt has checkpoint/scores hash; STOP between folds reported",
+      "expected_invariant": "completed_fold artifact not verified whole-round resume; cancellation acknowledgment distinct from request",
+      "proposed_test": "Request stop mid-fold; verify acknowledgment boundary; incompatible resume rejected until recovery contract implemented",
+      "acceptance_evidence": null,
+      "acceptance_evidence_reason": "Spring/API/DB/fault-injection test not executed",
+      "execution_status": "proposed_test_not_executed",
+      "schema_version": "1.0"
+    },
+    {
+      "case_id": "C19",
+      "title": "stale progress after completion",
+      "source_artifacts": [
+        {
+          "evidence_id": "E27",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/trained_v1/completion.json",
+          "sha256": "b4126c999addf78aa22c6177ea20f47a30105bba5d64b52f8a4977cb1366a578"
+        },
+        {
+          "evidence_id": "E28",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/trained_v1/process_receipt.json",
+          "sha256": "9172897a32dbce07ad6334206895e66fc43ee40b80a86cf04a8319801a920af4"
+        },
+        {
+          "evidence_id": "E29",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/trained_v1/progress.json",
+          "sha256": "64c79c4dce03bf507876e89039d5b7a337689cafd97f487c8daa7c8cf00cdb4e"
+        },
+        {
+          "evidence_id": "E30",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/trained_v1/events/training_comparison_complete.json",
+          "sha256": "834afb6d0aade7538159b2d06036cf54929ef3626cce22fcd615795987c4df6c"
+        },
+        {
+          "evidence_id": "E31",
+          "path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/verification.json",
+          "sha256": "981304c1271b552d41a7f3b161807ab65693c8b5e9914ced66b8348f5773b311"
+        }
+      ],
+      "source_absence_reason": null,
+      "observed_failure": "same trained run progress RUNNING precedes terminal COMPLETE; no promotion",
+      "observed_scope": "same trained run progress RUNNING precedes terminal COMPLETE; no promotion",
+      "synthetic_scenario": "same trained run progress RUNNING precedes terminal COMPLETE; no promotion",
+      "expected_invariant": "authenticated terminal with manifest/identity controls state; retain stale progress; conflict requires reconciliation",
+      "proposed_test": "Ingest heartbeat then valid terminal, stale heartbeat after terminal, conflicting terminal from different attempt",
+      "acceptance_evidence": null,
+      "acceptance_evidence_reason": "Spring/API/DB/fault-injection test not executed",
+      "execution_status": "proposed_test_not_executed",
+      "schema_version": "1.0"
+    }
+  ]
+}

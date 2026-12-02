@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-330",
+  "title": "친구 끊기",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-330",
+  "snapshot": {
+    "head": "9461532e5f9e19873a1dd905544400d0eb69a096",
+    "dirty": true,
+    "digest": "3079585aaa86b619dd279b8727c0a669b8293f9968bcbdfe6435e6a8fc292123",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "del": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "9164053c380ba6d8d1dbfb6fcf10e7e3f7dca8ae262d75d31107cc06a4bb0a5a",
+      "start_line": 282,
+      "end_line": 282
+    }
+  },
+  "steps": [
+    {
+      "id": "del",
+      "title": "친구 끊기",
+      "source_ids": [
+        "del"
+      ],
+      "explanation": "닉네임으로 상대를 찾아 나→상대, 상대→나 두 행을 함께 지웁니다. 없는 닉네임이면 지울 것이 없어 removed=false입니다.",
+      "input": "닉네임",
+      "output": "removed",
+      "reason": "친구가 된 뒤 되돌릴 방법이 없었음",
+      "question": "상대에게 알림이 가나요?",
+      "answer": "아니요. 상대의 친구 탭에서도 조용히 사라집니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-330",
+    "walkthrough_id": "S15P31E109-330",
+    "snapshot_digest": "3079585aaa86b619dd279b8727c0a669b8293f9968bcbdfe6435e6a8fc292123"
+  },
+  "limitations": [
+    "상대에게 알림 없음",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-208",
+  "title": "실제 영상 업로드·확정·처리 결과: B2C 공용 앱",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-208",
+  "snapshot": {
+    "head": "46e386e23121a90e3eb46debb5f66ce586a504b6",
+    "dirty": true,
+    "digest": "1919b3bfd45b1d93778d293f2358a4ec74c4b11813da7e2aa2781fd164916e0c",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "routing": {
+      "path": "apps/b2c-mobile/src/app/index.tsx",
+      "sha256": "bcb0acc13c600790af554550e03f0b80d304ef3b45858d50c24e2737554974ea",
+      "start_line": 4,
+      "end_line": 7
+    },
+    "modes": {
+      "path": "apps/b2c-mobile/App.tsx",
+      "sha256": "836079612422d5c1609700204bce76b66c5e5137af6129d8a93f1247348e1d5b",
+      "start_line": 6,
+      "end_line": 50
+    },
+    "limits": {
+      "path": "apps/b2c-mobile/src/MediaScreen.tsx",
+      "sha256": "e40770b43cad333d17f909b138d4f62b94f9da1ce7ed38200154cd6a296b030b",
+      "start_line": 173,
+      "end_line": 226
+    },
+    "upload": {
+      "path": "apps/b2c-mobile/src/mediaClient.ts",
+      "sha256": "04a7b9e3685581cebd051c783cf656f2b2768469f14094f4607c6381d2a6eaf4",
+      "start_line": 51,
+      "end_line": 127
+    },
+    "finalize": {
+      "path": "apps/b2c-mobile/src/MediaScreen.tsx",
+      "sha256": "e40770b43cad333d17f909b138d4f62b94f9da1ce7ed38200154cd6a296b030b",
+      "start_line": 265,
+      "end_line": 313
+    },
+    "poll": {
+      "path": "apps/b2c-mobile/src/MediaScreen.tsx",
+      "sha256": "e40770b43cad333d17f909b138d4f62b94f9da1ce7ed38200154cd6a296b030b",
+      "start_line": 120,
+      "end_line": 179
+    },
+    "projection": {
+      "path": "apps/b2c-mobile/src/mediaTypes.ts",
+      "sha256": "077615ff120fda59a2373785a3e6da2878617a3a558f2975e68c7f8862fe81cc",
+      "start_line": 278,
+      "end_line": 339
+    },
+    "actions": {
+      "path": "apps/b2c-mobile/src/MediaScreen.tsx",
+      "sha256": "e40770b43cad333d17f909b138d4f62b94f9da1ce7ed38200154cd6a296b030b",
+      "start_line": 336,
+      "end_line": 377
+    }
+  },
+  "steps": [
+    {
+      "id": "routing",
+      "title": "0. 공용 경로 진입과 모드",
+      "explanation": "Expo Router의 루트 경로와 examples 질의 매개변수로 실제 영상 화면과 고정 Examples를 구분합니다. 브라우저 뒤로/앞으로도 경로 상태를 따르며 인증은 각 화면 메모리에만 있습니다.",
+      "source_ids": [
+        "routing"
+      ],
+      "input": "공용 경로와 examples 모드",
+      "output": "실제 영상 화면 또는 Examples",
+      "reason": "고객 흐름과 실제 데이터 출처를 분리하고 검증 범위를 정확히 전달합니다.",
+      "question": "실제 영상과 Examples는 같은 결과인가요?",
+      "answer": "아니요. 별도 모드이며 고정 레시피를 실제 분석 결과로 승격하지 않습니다.",
+      "next": [
+        "modes"
+      ]
+    },
+    {
+      "id": "modes",
+      "title": "1. 실제 처리와 Examples 분리",
+      "explanation": "기본 화면은 실제 영상 처리입니다. 고정 레시피는 Examples 탭에만 남깁니다. 실제 미디어 점검 결과를 레시피로 변환하지 않습니다.",
+      "source_ids": [
+        "modes"
+      ],
+      "input": "사용자가 선택한 모드",
+      "output": "별도 화면",
+      "reason": "고객 흐름과 실제 데이터 출처를 분리하고 검증 범위를 정확히 전달합니다.",
+      "question": "예시 레시피가 선택한 영상의 분석인가요?",
+      "answer": "아니요. 실제 결과와 분리된 고정 UI 예시입니다.",
+      "next": [
+        "limits"
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "2. 서버 기능과 파일 선택",
+      "explanation": "런타임에 입력한 고객 인증으로 기능과 한도를 읽습니다. 지원하지 않는 업로드는 비활성화합니다. 파일은 시스템 선택기로 받고 base64로 변환하지 않습니다.",
+      "source_ids": [
+        "limits"
+      ],
+      "input": "고객 인증과 서버 capabilities",
+      "output": "허용된 파일 선택",
+      "reason": "고객 흐름과 실제 데이터 출처를 분리하고 검증 범위를 정확히 전달합니다.",
+      "question": "파일 선택만으로 서버에 전송되나요?",
+      "answer": "아니요. 별도 업로드 동작이 필요합니다. 서버가 크기·시간·코덱 등을 최종 판단합니다.",
+      "next": [
+        "upload"
+      ]
+    },
+    {
+      "id": "upload",
+      "title": "3. 실제 multipart 전송과 취소",
+      "explanation": "브라우저 File 또는 native URI를 multipart file로 전송합니다. XHR 전송 바이트를 표시하고 AbortSignal로 전송을 중단합니다. 중단은 서버 임시 파일 삭제를 보장하지 않습니다.",
+      "source_ids": [
+        "upload"
+      ],
+      "input": "선택 파일과 전송 취소 신호",
+      "output": "업로드 영수증 또는 취소",
+      "reason": "고객 흐름과 실제 데이터 출처를 분리하고 검증 범위를 정확히 전달합니다.",
+      "question": "전송 취소는 처리 요청 취소와 같은가요?",
+      "answer": "아니요. 입력 확정과 작업 생성 전의 전송 중단이며 서버 잔존 파일 삭제는 주장하지 않습니다.",
+      "next": [
+        "finalize"
+      ]
+    },
+    {
+      "id": "finalize",
+      "title": "4. 입력 확정과 멱등 요청 생성",
+      "explanation": "업로드 영수증의 SHA256/크기로 서버 입력을 확정합니다. 확정 input_ref만 요청 생성에 사용하고 응답 손실 후에도 동일 생성 키를 보존합니다.",
+      "source_ids": [
+        "finalize"
+      ],
+      "input": "업로드 영수증",
+      "output": "확정 input_ref와 요청",
+      "reason": "고객 흐름과 실제 데이터 출처를 분리하고 검증 범위를 정확히 전달합니다.",
+      "question": "입력 확정이 영상 처리 시작인가요?",
+      "answer": "아니요. 사용자가 별도 처리 요청을 등록해야 합니다.",
+      "next": [
+        "poll"
+      ]
+    },
+    {
+      "id": "poll",
+      "title": "5. 상태 조회·연결 복구",
+      "explanation": "진행 중 요청을 조회하고 revision 역행과 이전 세대 응답을 막습니다. 연결 오류는 서버 실패와 구분하며 마지막 상태를 유지합니다. 게시 결과는 별도 owner API로 읽습니다.",
+      "source_ids": [
+        "poll"
+      ],
+      "input": "요청 ID와 서버 상태",
+      "output": "새 상태 또는 유지된 마지막 상태",
+      "reason": "고객 흐름과 실제 데이터 출처를 분리하고 검증 범위를 정확히 전달합니다.",
+      "question": "네트워크 단절을 실패 처리하나요?",
+      "answer": "아니요. 다시 연결로 서버 상태를 재조회합니다. 진행률/ETA 미측정은 null입니다.",
+      "next": [
+        "projection"
+      ]
+    },
+    {
+      "id": "projection",
+      "title": "6. 공개 결과 허용 목록",
+      "explanation": "media-analysis-only v1의 출처·probe·decode·측정치만 재구성합니다. 의미 분석이나 재료·수량·단계를 발명하지 않습니다. 모델 호출 수 0인 범위만 허용합니다.",
+      "source_ids": [
+        "projection"
+      ],
+      "input": "소유자에게 게시된 JSON",
+      "output": "허용된 실제 미디어 측정치",
+      "reason": "고객 흐름과 실제 데이터 출처를 분리하고 검증 범위를 정확히 전달합니다.",
+      "question": "succeeded가 레시피 생성 성공인가요?",
+      "answer": "아니요. 현재는 제한된 CPU probe/decode 결과의 게시 성공입니다.",
+      "next": [
+        "actions"
+      ]
+    },
+    {
+      "id": "actions",
+      "title": "7. 명시적 취소와 재시도",
+      "explanation": "서버 allowed_actions에 따라 버튼을 허용합니다. 응답 손실 시 동일 동작 키를 유지하고 성공 확인 후에만 새 키를 만듭니다. 제품은 내부 worker API를 호출하지 않습니다.",
+      "source_ids": [
+        "actions"
+      ],
+      "input": "사용자 취소/재시도",
+      "output": "서버 권한과 상태에 따른 응답",
+      "reason": "고객 흐름과 실제 데이터 출처를 분리하고 검증 범위를 정확히 전달합니다.",
+      "question": "재시도가 새 요청을 만드나요?",
+      "answer": "아니요. 서버의 안정된 요청 ID와 새 attempt 계약을 따릅니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "routing",
+      "to": "modes",
+      "kind": "reading_order",
+      "source_ids": [
+        "routing",
+        "modes"
+      ],
+      "explanation": "기능을 이해하기 위한 읽기 순서이며 직접 호출 그래프를 주장하지 않습니다."
+    },
+    {
+      "from": "modes",
+      "to": "limits",
+      "kind": "reading_order",
+      "source_ids": [
+        "modes",
+        "limits"
+      ],
+      "explanation": "기능을 이해하기 위한 읽기 순서이며 직접 호출 그래프를 주장하지 않습니다."
+    },
+    {
+      "from": "limits",
+      "to": "upload",
+      "kind": "reading_order",
+      "source_ids": [
+        "limits",
+        "upload"
+      ],
+      "explanation": "기능을 이해하기 위한 읽기 순서이며 직접 호출 그래프를 주장하지 않습니다."
+    },
+    {
+      "from": "upload",
+      "to": "finalize",
+      "kind": "reading_order",
+      "source_ids": [
+        "upload",
+        "finalize"
+      ],
+      "explanation": "기능을 이해하기 위한 읽기 순서이며 직접 호출 그래프를 주장하지 않습니다."
+    },
+    {
+      "from": "finalize",
+      "to": "poll",
+      "kind": "reading_order",
+      "source_ids": [
+        "finalize",
+        "poll"
+      ],
+      "explanation": "기능을 이해하기 위한 읽기 순서이며 직접 호출 그래프를 주장하지 않습니다."
+    },
+    {
+      "from": "poll",
+      "to": "projection",
+      "kind": "reading_order",
+      "source_ids": [
+        "poll",
+        "projection"
+      ],
+      "explanation": "기능을 이해하기 위한 읽기 순서이며 직접 호출 그래프를 주장하지 않습니다."
+    },
+    {
+      "from": "projection",
+      "to": "actions",
+      "kind": "reading_order",
+      "source_ids": [
+        "projection",
+        "actions"
+      ],
+      "explanation": "기능을 이해하기 위한 읽기 순서이며 직접 호출 그래프를 주장하지 않습니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-208",
+    "walkthrough_id": "S15P31E109-208",
+    "snapshot_digest": "1919b3bfd45b1d93778d293f2358a4ec74c4b11813da7e2aa2781fd164916e0c"
+  },
+  "limitations": [
+    "Task208 중간 MR 공유 대상 코드입니다. source 파일 해시로 고정하며 merge/배포/실기기 완료는 의미하지 않습니다.",
+    "기기 실물과 의미 분석 모델은 검증하지 않았습니다. 실제 Spring 연동과 intercepted 회귀 근거를 별도 verification 파일로 기록합니다.",
+    "Task209 공용 reader의 명시적 worktree 등록으로 TS/TSX를 열람합니다. 설명과 소스는 파일 해시로 검증합니다.",
+    "읽음 표시는 이해·Jira 완료·MR 승인과 별개입니다."
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-274",
+  "title": "앱은 앱 서비스와 어떻게 기록·랭킹·미션을 주고받는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-274",
+  "snapshot": {
+    "head": "80ca2f6e42b4d8cf6440e8d802db6c940cb46c94",
+    "dirty": true,
+    "digest": "f44a8353daac2e88d2bfd942d25eaf31dd711428ebea65497ca3f55365115a1d",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "client": {
+      "path": "apps/cooking_app/src/lib/appsvc.ts",
+      "sha256": "a53b11d5216151c09ab79d3e8d79ac5363fb02a787c1fa06928e4c76587a5b97",
+      "start_line": 45,
+      "end_line": 58
+    },
+    "rank": {
+      "path": "apps/cooking_app/src/app/ranking.tsx",
+      "sha256": "a60a879e3aa26b19db91ac14c232165294c1b87b5c54c00270a3ff4e40ab6231",
+      "start_line": 19,
+      "end_line": 35
+    },
+    "cors": {
+      "path": "services/app-service/src/main/java/com/robotable/app/Cors.java",
+      "sha256": "585959fd00ef8a63f8877ff7208c4e0e8dd80a235b38cecb9747b1a9419b0002",
+      "start_line": 18,
+      "end_line": 22
+    }
+  },
+  "steps": [
+    {
+      "id": "client",
+      "title": "앱 서비스 클라이언트와 동기화",
+      "source_ids": [
+        "client"
+      ],
+      "explanation": "카드를 저장하면 기록(PUT /records/{id}), 확정한 단계(POST …/steps, 앱이 알고 있는 stepRev를 base_revision으로), 학습 동의(PUT …/consent)를 차례로 보냅니다. 서버가 돌려준 새 단계 버전을 기록의 stepRev에 저장해 다음 수정이 409 없이 이어지게 합니다. 꺼져 있으면 아무것도 보내지 않습니다.",
+      "input": "저장한 기록",
+      "output": "서버 awarded, stepRev",
+      "reason": "팀에 필요한 사용자 수정 데이터를 서버에 쌓되, 서버가 없거나 실패해도 휴대폰 기록은 그대로 둡니다.",
+      "question": "실패하면?",
+      "answer": "카드 화면에 '나중에 다시 시도할게요'만 보여 주고 저장은 끝난 상태로 둡니다(자동 재시도는 다음 단계).",
+      "next": [
+        "rank"
+      ]
+    },
+    {
+      "id": "rank",
+      "title": "랭킹: 서버 값, 없으면 기기 계산",
+      "source_ids": [
+        "rank"
+      ],
+      "explanation": "앱 서비스가 연결되어 있으면 GET /ranking/weekly의 실제 참가자 순위를 쓰고, 꺼져 있거나 연결 실패면 이전처럼 휴대폰 기록으로 계산한 점수와 '예시' 참가자를 보여 줍니다. 화면 아래 문구로 어느 쪽인지 알려 줍니다.",
+      "input": "연결 설정, 서버 응답",
+      "output": "순위 목록",
+      "reason": "서버 배포 전후 모두 같은 화면을 씁니다.",
+      "question": "내 행은 어떻게 찾나요?",
+      "answer": "닉네임이 같은 행을 '나'로 표시하고, 상위 목록에 없으면 서버가 준 내 순위로 덧붙입니다.",
+      "next": [
+        "cors"
+      ]
+    },
+    {
+      "id": "cors",
+      "title": "로컬 시험용 CORS",
+      "source_ids": [
+        "cors"
+      ],
+      "explanation": "APP_CORS_ORIGINS에 적힌 주소에서만 /api/app/v1을 다른 포트에서 부를 수 있게 합니다. 기본은 비어 있어 아무것도 허용하지 않습니다(팀 서버에서는 nginx로 같은 주소라 필요 없음).",
+      "input": "설정값",
+      "output": "허용 주소",
+      "reason": "PC에서 웹 빌드(8091)와 서버(8010)를 함께 시험하기 위해서입니다.",
+      "question": "운영에서도 켜나요?",
+      "answer": "아니요. 같은 출처라 필요 없습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "rank",
+      "kind": "data_flow",
+      "source_ids": [
+        "client",
+        "rank"
+      ],
+      "explanation": "동기화한 기록 점수가 서버 랭킹에 반영됩니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-274",
+    "walkthrough_id": "S15P31E109-274",
+    "snapshot_digest": "f44a8353daac2e88d2bfd942d25eaf31dd711428ebea65497ca3f55365115a1d"
+  },
+  "limitations": [
+    "검증: 앱 단위 시험 27/27·tsc 0, 앱 서비스 mvnw package(통합 6/6), 로컬 종단 확인 — 일회용 PostgreSQL + app-service jar + 웹 빌드: 설정에서 연결 → 계란말이 저장 → 서버 DB에 기록·단계 버전 1·동의 저장, 랭킹 화면이 실제 참가자(집밥러 490P, 요리왕 270P) 표시. 팀 서버 배포·운영 인증 전, 휴대폰 실기기 미확인.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

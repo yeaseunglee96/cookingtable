@@ -1,0 +1,83 @@
+{
+  "task": "S15P31E109-237",
+  "branch": "feat/S15P31E109-237-pc-integration",
+  "base": "ef4e6bfb8bbbcc87d5f82c49626f5f431831f2ea",
+  "inputs": {
+    "service": {
+      "commit": "755ded4f908271babe2b3ae0edff9b623bc812a6",
+      "branch": "checkpoint/S15P31E109-209-local-service-portable-20261027",
+      "paths": [
+        "services/request-service/src/main",
+        "services/request-service/pom.xml",
+        "services/request-service/.mvn",
+        "services/request-service/mvnw",
+        "services/request-service/mvnw.cmd",
+        "services/request-service/recovery",
+        "tools/media_worker"
+      ]
+    },
+    "model": {
+      "commit": "13d4ed68d4321b8971260adea856722f7f53c75f",
+      "branch": "work/S15P31E109-193-resume-decode-20261026",
+      "paths": [
+        "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance",
+        "experiments/boundary_detection/20261026_S15P31E109-193_human_dev"
+      ]
+    },
+    "b2c": {
+      "commit": "f1206450af441059e5491285ce27f5337325dbaf",
+      "branch": "feat/S15P31E109-225-b2c-permission-revoke",
+      "paths": [
+        "apps/b2c-mobile"
+      ]
+    },
+    "operations": {
+      "commit": "f80216eef79c88579a405d1d798ee8e9a4f05c7c",
+      "branch": "feat/S15P31E109-235-research-reading-clarity",
+      "paths": [
+        "tools/admin_dashboard"
+      ]
+    },
+    "reader": {
+      "commit": "50100f4237926862f705b942e2ced1657f043ed9",
+      "branch": "feat/S15P31E109-215-code-reader-editor",
+      "paths": [
+        "tools/code_reader/server.py",
+        "tools/code_reader/web"
+      ]
+    },
+    "handoff": {
+      "commit": "384ae5e9092911c61eeca7c3c019d61902e88eed",
+      "branch": "docs/S15P31E109-236-pc-handoff",
+      "paths": [
+        "docs/handoffs/S15P31E109-236"
+      ]
+    }
+  },
+  "excluded_from_adoption": [
+    "feat/S15P31E109-234-reader-workbench",
+    "checkpoint/S15P31E109-209-legacy-local-source-20261027"
+  ],
+  "preserved_model_state": {
+    "validated": 96,
+    "total": 205,
+    "next_unvalidated_sample": 96,
+    "automatic_resume": false
+  },
+  "recovery_bundles": {
+    "services/request-service/recovery/local-service-20261027.tar.gz": "d56db9c4e807f7a46d65cc962ccf5ba0d42e42b5998a6bd605cf03ce9e28bf8d",
+    "services/request-service/recovery/reader-snapshots-all-20261027.tar.gz": "bac2ecde6c102f531cf8f8a3fedae63ec1aa7a0c60d20125da8ffd4b8a29e953",
+    "docs/handoffs/S15P31E109-236/coordination-public-snapshot.zip": "58592167f3be43a33a828eca67abd5376ff09c11a52030d64fe9f9f3e306d4d0"
+  },
+  "runtime": {
+    "database_restored_on_this_pc": false,
+    "service_started": false,
+    "worker_enabled": false,
+    "new_model_calls": 0
+  },
+  "conflict_resolution": "tools/code_reader/test_reader.py: retain complete enumeration and required191/192 subset; verify explicit frozen roots when registered, matching server behavior. Historical lesson pins remain unchanged.",
+  "integration_test_adjustments": [
+    "tools/code_reader/test_reader.py: verify registered frozen roots and complete enumeration",
+    "services/request-service/src/test/java/com/robotable/service/MediaIntegrationTest.java: expect five additive V2..V6 migrations from V1"
+  ]
+}

@@ -1,0 +1,229 @@
+{
+ "schema_version": "1.0",
+ "id": "S15P31E109-560",
+ "title": "리워드 장부 동시 요청 시험과 경합 수정",
+ "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-560",
+ "issues": [
+  {
+   "key": "S15P31E109-560",
+   "url": "https://ssafy.atlassian.net/browse/S15P31E109-560",
+   "relation": "implements"
+  }
+ ],
+ "snapshot": {
+  "head": "d49ae56b61a6c330d15d646a273b0e42de179952",
+  "dirty": false,
+  "digest": "664693ff123a6bd07b5bf5ec716424264d52f0feb808d0c8ab0cd81419514686",
+  "mode": "commit-blob-hashes"
+ },
+ "sources": {
+  "harness": {
+   "path": "services/app-service/src/test/java/com/robotable/app/RewardConcurrencyTest.java",
+   "sha256": "3e3f45f4cb6153b1bbaf09e3864f97e6ecaaefb0124f6853f69d9d4642a96c40",
+   "start_line": 47,
+   "end_line": 90
+  },
+  "books": {
+   "path": "services/app-service/src/test/java/com/robotable/app/RewardConcurrencyTest.java",
+   "sha256": "3e3f45f4cb6153b1bbaf09e3864f97e6ecaaefb0124f6853f69d9d4642a96c40",
+   "start_line": 121,
+   "end_line": 131
+  },
+  "release": {
+   "path": "services/app-service/src/main/resources/db/migration/V21__reward_races.sql",
+   "sha256": "86c892091520670ab6e03e8ff9840dfcb34dd1f7211df9181f93cf9e72301c55",
+   "start_line": 86,
+   "end_line": 116
+  },
+  "deadlock": {
+   "path": "services/app-service/src/test/java/com/robotable/app/RewardConcurrencyTest.java",
+   "sha256": "3e3f45f4cb6153b1bbaf09e3864f97e6ecaaefb0124f6853f69d9d4642a96c40",
+   "start_line": 300,
+   "end_line": 338
+  },
+  "bonus": {
+   "path": "services/app-service/src/main/resources/db/migration/V21__reward_races.sql",
+   "sha256": "86c892091520670ab6e03e8ff9840dfcb34dd1f7211df9181f93cf9e72301c55",
+   "start_line": 44,
+   "end_line": 84
+  },
+  "submit": {
+   "path": "services/app-service/src/main/resources/db/migration/V21__reward_races.sql",
+   "sha256": "86c892091520670ab6e03e8ff9840dfcb34dd1f7211df9181f93cf9e72301c55",
+   "start_line": 10,
+   "end_line": 42
+  },
+  "payout": {
+   "path": "services/app-service/src/test/java/com/robotable/app/RewardConcurrencyTest.java",
+   "sha256": "3e3f45f4cb6153b1bbaf09e3864f97e6ecaaefb0124f6853f69d9d4642a96c40",
+   "start_line": 132,
+   "end_line": 188
+  }
+ },
+ "steps": [
+  {
+   "id": "harness",
+   "title": "시험 틀: 동시에 부르기와 잠금 뒤 줄 세우기",
+   "source_ids": [
+    "harness"
+   ],
+   "explanation": "together는 여러 호출을 준비시킨 뒤 한 번에 출발시킵니다. queuedBehind는 다른 연결이 행 잠금을 쥔 채 호출들을 차례로 그 잠금 뒤에 줄 세운 다음 풀어 줘서, 겹침을 운이 아니라 확실하게 만듭니다. call은 결과를 ok:값 또는 err:SQLSTATE:문구로 돌려줍니다.",
+   "input": "DB 함수 SQL, 동시 개수",
+   "output": "호출마다 ok/err 문자열",
+   "reason": "처음에는 동시 출발만 썼더니 같은 결함이 어떤 실행에서는 보이고 어떤 실행에서는 안 보였습니다.",
+   "question": "서버(HTTP)를 거치지 않는 이유는?",
+   "answer": "돈의 규칙은 DB 함수에 있고 API는 그 함수를 한 번 부를 뿐이라서, 함수를 직접 여러 연결에서 불러야 경합을 가장 좁게 볼 수 있습니다. Spring은 Flyway를 돌리고 연결 풀을 주는 데만 씁니다.",
+   "next": [
+    "books"
+   ]
+  },
+  {
+   "id": "books",
+   "title": "매 시험 뒤 장부 맞추기",
+   "source_ids": [
+    "books"
+   ],
+   "explanation": "시험이 끝날 때마다 대사 뷰가 비었는지, 음수 잔액이 없는지, 예산을 넘은 캠페인이 없는지, 출금으로 나간 포인트가 살아 있는 출금 합계와 같은지, 한 출금이 두 번 반환되지 않았는지 확인합니다.",
+   "input": "reward 스키마 전체",
+   "output": "불변식 5개",
+   "reason": "각 시험의 기대값만 보면 다른 곳에서 돈이 새는 것을 놓칠 수 있습니다.",
+   "question": "돈이 잘못 움직인 경우가 있었나요?",
+   "answer": "없었습니다. 고치기 전에도 이 확인은 모두 통과했습니다. 결함은 교착과 틀린 응답이었습니다.",
+   "next": [
+    "payout"
+   ]
+  },
+  {
+   "id": "payout",
+   "title": "출금 경합: 잔액, 멱등키, 결과 다툼",
+   "source_ids": [
+    "payout"
+   ],
+   "explanation": "잔액 10,000에 5,000씩 8건을 동시에 요청하면 2건만 됩니다. 같은 멱등키 8건은 출금 하나입니다. paid와 failed가 동시에 오면 한쪽만 이기고, failed가 이겼을 때만 한 번 반환됩니다. 취소와 보내기 선점(claim_payout)이 동시에 오면 하나만 됩니다.",
+   "input": "request_payout, set_payout_state, claim_payout",
+   "output": "모두 기존 코드로 통과",
+   "reason": "출금 쪽은 558이 고친 선점까지 포함해 이미 맞게 잠그고 있음을 확인했습니다.",
+   "question": "20번씩 반복하는 이유는?",
+   "answer": "어느 쪽이 먼저 잠금을 얻는지에 따라 두 갈래가 모두 나오게 하려는 것입니다.",
+   "next": [
+    "deadlock"
+   ]
+  },
+  {
+   "id": "deadlock",
+   "title": "결함 1: 해제 작업과 승인의 교착",
+   "source_ids": [
+    "deadlock"
+   ],
+   "explanation": "매일 도는 release_due가 A의 잔액 행을 잡고 동의 철회 건을 회수하러 캠페인을 기다립니다. 같은 순간 운영자 승인은 캠페인을 잡고 A의 새 영상 적립을 위해 A의 잔액을 기다립니다. 무작위 동시 실행에서 10~15회에 2~4번, 줄 세운 시험에서는 매번 40P01이 났습니다.",
+   "input": "release_due 1 + approve 6, 10회 / 줄 세운 1회",
+   "output": "고치기 전 교착, 고친 뒤 0",
+   "reason": "PostgreSQL이 하나를 강제로 실패시킵니다. 승인은 500을 받고, 해제는 그날 처리분 전체가 되돌려집니다.",
+   "question": "줄 세운 시험이 처음에 왜 가끔 통과했나요?",
+   "answer": "Java의 UUID.compareTo는 부호 있는 비교라서 DB의 uuid 순서와 다를 수 있었습니다. 순서를 DB에 묻도록 고친 뒤 고치기 전 코드에서 3/3 재현했습니다.",
+   "next": [
+    "release"
+   ]
+  },
+  {
+   "id": "release",
+   "title": "수정 1: 해제가 캠페인을 먼저 잠근다",
+   "source_ids": [
+    "release"
+   ],
+   "explanation": "release_due 맨 앞에서 해제할 건이 걸린 캠페인을 id 순서로 잠근 뒤 기존 반복을 돕니다. 승인·회수와 같은 순서(campaign → account)가 됩니다.",
+   "input": "V21 CREATE OR REPLACE",
+   "output": "교착 0",
+   "reason": "함수 본문만 바꿔 표와 이미 적용된 V11·V17은 그대로 둡니다.",
+   "question": "해제가 도는 동안 승인이 멈추나요?",
+   "answer": "해제가 끝날 때까지(같은 트랜잭션) 그 캠페인의 승인이 기다립니다. 하루 한 번 짧게 도는 작업이라 교착으로 실패하는 것보다 낫다고 봤습니다.",
+   "next": [
+    "bonus"
+   ]
+  },
+  {
+   "id": "bonus",
+   "title": "수정 2: 같은 보너스 id 동시 재시도",
+   "source_ids": [
+    "bonus"
+   ],
+   "explanation": "사용액 증가와 보너스 행 넣기를 예외 블록으로 묶었습니다. 고유 제약에 걸리면 둘 다 되돌리고, 같은 id면 처음 결과를, 다른 id면 평소 문구 'bonus already granted'를 냅니다. 같은 달성 확인에서도 id를 다시 봅니다. master와 합친 첫 시험에서 그 사이에 앞 요청이 커밋되는 경우가 한 번 나왔기 때문입니다.",
+   "input": "grant_bonus 같은 id 3~8번, 10회 반복",
+   "output": "모두 처음 결과(1000)",
+   "reason": "운영자 화면의 재시도는 같은 bonus_id를 보내고, API 주석도 처음 결과를 돌려준다고 약속합니다. 전에는 409 bonus_already_granted가 나갔습니다.",
+   "question": "다른 캠페인에서 같은 id가 오면?",
+   "answer": "캠페인 잠금이 달라 줄 서지 않지만, 예외 블록이 고유 제약을 잡아 같은 답을 줍니다.",
+   "next": [
+    "submit"
+   ]
+  },
+  {
+   "id": "submit",
+   "title": "수정 3: 같은 제출 id 동시 재시도",
+   "source_ids": [
+    "submit"
+   ],
+   "explanation": "기록 잠금을 얻은 뒤 같은 id가 이미 있는지 한 번 더 봅니다.",
+   "input": "submit 같은 id",
+   "output": "모두 in_review",
+   "reason": "지금 API는 매번 새 id를 만들어 실제로는 생기지 않지만, 함수가 같은 id면 같은 답을 준다고 약속하므로 맞췄습니다. 실제로 생기는 '같은 기록 동시 두 번'은 하나만 in_review, 나머지는 G3로 걸러짐을 따로 확인했습니다.",
+   "question": "전체 시험은?",
+   "answer": "app-service 185개 통과, 5개 건너뜀(기존과 같은 외부 도구 시험).",
+   "next": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "harness",
+   "to": "books",
+   "kind": "reading_order",
+   "source_ids": [
+    "harness",
+    "books"
+   ],
+   "explanation": "시험 틀 다음 공통 확인입니다."
+  },
+  {
+   "from": "deadlock",
+   "to": "release",
+   "kind": "calls",
+   "source_ids": [
+    "deadlock",
+    "release"
+   ],
+   "explanation": "시험이 release_due를 부릅니다."
+  },
+  {
+   "from": "release",
+   "to": "bonus",
+   "kind": "reading_order",
+   "source_ids": [
+    "release",
+    "bonus"
+   ],
+   "explanation": "같은 V21 안에서 이어 읽습니다."
+  },
+  {
+   "from": "bonus",
+   "to": "submit",
+   "kind": "reading_order",
+   "source_ids": [
+    "bonus",
+    "submit"
+   ],
+   "explanation": "같은 V21 안에서 이어 읽습니다."
+  }
+ ],
+ "action": {
+  "type": "code_reading.open",
+  "method": "GET",
+  "href": "/read/S15P31E109-560",
+  "walkthrough_id": "S15P31E109-560",
+  "snapshot_digest": "664693ff123a6bd07b5bf5ec716424264d52f0feb808d0c8ab0cd81419514686"
+ },
+ "limitations": [
+  "DB 함수를 직접 불렀고 HTTP 경로는 기존 시험에 맡겼습니다.",
+  "실제 지급사·운영 서버에서는 실행하지 않았습니다.",
+  "V21은 562의 V20 뒤에 들어갑니다(V19는 비워 둠)."
+ ]
+}

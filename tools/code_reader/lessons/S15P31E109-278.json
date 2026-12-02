@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-278",
+  "title": "학습 동의한 사용자 단계 수정은 어떻게 검수 후보 파일이 되는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-278",
+  "snapshot": {
+    "head": "438bc6a28e6f113d32aa41155d626afd749215c3",
+    "dirty": true,
+    "digest": "49b2a9e9743c6fc9e02f31171c1b11191d567ad7d29aad5c69e4aa38c384ae63",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "query": {
+      "path": "services/app-service/src/main/java/com/robotable/app/CandidateExport.java",
+      "sha256": "42ae9fd054514723b50d8cada12207402f743bc5a55603aba12d6101ad74c590",
+      "start_line": 58,
+      "end_line": 68
+    },
+    "write": {
+      "path": "services/app-service/src/main/java/com/robotable/app/CandidateExport.java",
+      "sha256": "42ae9fd054514723b50d8cada12207402f743bc5a55603aba12d6101ad74c590",
+      "start_line": 69,
+      "end_line": 87
+    }
+  },
+  "steps": [
+    {
+      "id": "query",
+      "title": "내보낼 기록 고르기",
+      "source_ids": [
+        "query"
+      ],
+      "explanation": "동의 이력에서 기록마다 마지막 순번 행(DISTINCT ON … ORDER BY seq DESC)이 train=true인 기록만, 단계 이력에서 기록마다 마지막 버전만 고릅니다. 동의를 철회한 기록과 확정 단계가 없는 기록은 빠집니다.",
+      "input": "DB",
+      "output": "내보낼 행 목록",
+      "reason": "동의 범위를 지키고 가장 최근의 사용자 확정만 쓰기 위해서입니다.",
+      "question": "예전 버전은?",
+      "answer": "DB에는 남아 있지만 내보내지 않습니다.",
+      "next": [
+        "write"
+      ]
+    },
+    {
+      "id": "write",
+      "title": "팀 라벨 형식 CSV와 출처 manifest",
+      "source_ids": [
+        "write"
+      ],
+      "explanation": "기록마다 헤더가 정확히 start_s,end_s,label인 CSV(초 3자리, 쉼표 있는 이름은 따옴표)를 쓰고, manifest.csv에 출처(앱 사용자 id, 단계 버전, analyzer, 고친·틀린 단계 수, 동의 순번)와 성격 app_user_edit_candidate, 파일 sha256을 남깁니다.",
+      "input": "행 목록, 빈 폴더",
+      "output": "CSV 파일들, manifest.csv",
+      "reason": "팀 규칙의 공유 헤더를 지키되 작성자·메모 열은 CSV에 넣지 않고 manifest로 분리합니다.",
+      "question": "정식 라벨이 되나요?",
+      "answer": "아니요. 사람 검수 후보이며 labels_<작성자>.csv·labels.csv로 자동 승격하지 않습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "query",
+      "to": "write",
+      "kind": "data_flow",
+      "source_ids": [
+        "query",
+        "write"
+      ],
+      "explanation": "고른 행을 파일로 씁니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-278",
+    "walkthrough_id": "S15P31E109-278",
+    "snapshot_digest": "49b2a9e9743c6fc9e02f31171c1b11191d567ad7d29aad5c69e4aa38c384ae63"
+  },
+  "limitations": [
+    "검증: mvnw test 통합 8/8 — 동의 철회 상태 0건, 다시 켠 뒤 1건, 확정 단계 없는 기록 제외, CSV 내용(최신 버전 2, 헤더·초 3자리), manifest 성격·버전·고친 수, 사용 중인 폴더 거부. 실제 운영 DB 미사용.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

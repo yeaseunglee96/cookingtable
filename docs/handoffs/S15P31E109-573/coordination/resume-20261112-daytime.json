@@ -1,0 +1,455 @@
+{
+  "updated_at": "2026-11-12T15:09:12.769404+09:00",
+  "deadline": "2026-11-12T18:00:00+09:00",
+  "session_id": "01a1cd15-f9c7-7950-a6b4-1fe462248451",
+  "source_commit": "b60862f7eb247cfd74106cadfef791d12fca3c12",
+  "branch": "feat/S15P31E109-573-review-ir-qa",
+  "local_git_preservation": {
+    "modified": 4,
+    "untracked": 1,
+    "method": "기존 checkout 그대로 유지, 별도 로컬 사본 SHA-256 일치 확인",
+    "backup_relative_to_workspace": "local-data/qa-resume-backup-20261112-0911",
+    "new_worktree": "Codex 공식 create_worktree로 현재 PC에 생성. 예전 PC 절대 경로 재사용 없음",
+    "lfs": "skip 유지, 신규/변경 포인터 297개 총 6309893482바이트; LFS 내용 다운로드 미실행"
+  },
+  "remote_verified": {
+    "mr494": "Draft,82efe3e23c 원격 확인",
+    "mr500": "closed, 병합 아님; 원본 ef97bddc45 보존·62파일 통합 확인",
+    "mr512": "merged 5f48811373; 이번 작업의 운영 배포 없음",
+    "mr513": "merged adde74651d; 기존 운영 소스 이력 보존, 재배포 없음",
+    "mr518": "Draft,157a43aac8 원격 확인",
+    "mr475": "merged 9e39f46f7b; 11/11 QA계획 보존, 실제 QA 완료 아님"
+  },
+  "current_production": {
+    "source": "기존 production-deployment-20261112.md 기록 인수, 이번 PC에서 운영 재조회 아님",
+    "app": "V33",
+    "auth": "V5",
+    "email_enabled": false,
+    "read_total_day": 10
+  },
+  "rules": {
+    "tree": "기본 binary tree. 현재 선택지를 모두 소진한 경우만 두 갈래 제한 해제",
+    "implementation": "Terra medium 최대 두 담당",
+    "excluded": [
+      "모델 개선·파이프라인",
+      "리워드 알고리즘"
+    ],
+    "additional_permission": [
+      "유료 호출",
+      "판독 한도 변경",
+      "추가 운영 배포"
+    ],
+    "old_shutdown_instruction": "이전 PC의 09시 종료·메신저 보고 지시 재실행하지 않음",
+    "compaction": "강제 compact 도구 미노출, 실행하지 않음",
+    "hourly_reporting": "매시간 상태보고와 재개 요약을 남긴다. 강제 compact 도구 미노출로 직접 실행하지 않는다.",
+    "qa_publication": "QA 작업마다 절차·환경·실행 결과·증거·실패·미검증을 Git과 기존 Jira에 각각 기록하고 원격 확인한다.",
+    "merge_authorization": "2026-11-12 최신 사용자 명시 승인: Terra medium으로 현재 프로젝트 MR의 의존관계·순서를 확인하고 병합 가능한 MR을 병합한다. 추가 운영 배포·유료 호출·한도 변경은 포함하지 않는다."
+  },
+  "nodes": [
+    {
+      "id": "모집평가모드와 서버응답확인 철회",
+      "agent": "/root/reward_ir_without_hitl",
+      "state": "앱 설정/card/analyze, appsvc/delivery/upload, 모집모드상수·시험·QA",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "재라벨 연결 성분별 IR 집계와 모호성",
+      "agent": "/root/app_retry_flow",
+      "state": "db271의3서버파일복사, IR API/시험,679읽기·체인QA",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    }
+  ],
+  "superseded_node": {
+    "id": "QA-CONSENT-001",
+    "reason": "사용자가 후기·영상 사전 동의를 모집 단계로 변경",
+    "performed": "읽기 조사만; WSL 기동은 ext4.vhdx 누락으로 실패; DB생성·통합시험 없음"
+  },
+  "latest_user_requirements": {
+    "review": "재라벨·문제구간·수정내용을 하나의 기존→수정 흐름으로 통합. 라벨·경계·구간 이동/삭제 및 반복 수정 이력 보존",
+    "acceptance": "원본 무수정 수락과 수정 후 수락 구분. 사용자 수락과 실제 로봇 실행 검증 구분",
+    "consent": "최신: 모집글에서 동의를 미리 확인하며 앱 추가 후기·영상 동의 절차는 제거한다. 모집 동의를 앱의 검증된 grant로 자동 기록하지 않고 과거 이력은 보존한다.",
+    "message": "진미리에게 axMap 쪽지로 메일 설정 안내",
+    "design": "새 페이지는 기존 디자인 교과서와 앱 tone/theme/ui를 따른다. Pretendard, 5060 가독성·큰글씨·충분한 터치영역·명확한 다음행동·오류복구를 검증한다.",
+    "hitl_reward_ir": "확정: 모델 개선·학습 환류 HITL은 제외한다. IR과 모델·파이프라인 평가를 위한 사람 평가는 유지한다. 앱 라벨/구간 수정·재수정·만족도는 평가 근거이며 학습 동의나 reviewed 승격으로 간주하지 않는다."
+  },
+  "message_receipt": {
+    "to": "jinmiri",
+    "id": "20261112T001954Z-Joon Jang-로보터블-가입-확인-암호-복구-메일의-발송-설정을-준비해-주세요-b18e0cc8",
+    "state": "ax_send 보냄 응답 확인, 수신자 읽음 미확인",
+    "mattermost": "대화 창만 열었으며 메시지 전송하지 않음"
+  },
+  "pending": [
+    "실제 OAuth 로그인",
+    "운영 검수 제출",
+    "물리 기기 설치·편집",
+    "운영 100명 수용",
+    "메일 공급자·발신 인증·실제 전달",
+    "원본과 재라벨 모델입력 동일성",
+    "실제 전체원가·동일사양 외주견적·B2B 판매가 미검증",
+    "V34/V35 및 반복요청 운영 미배포",
+    "계정별 가입 약관 버전 이력 API 확인",
+    "모집글 사전동의 방식의 앱/서버 경계 검증",
+    "평가영상 독립등록·보관만료·학습내보내기제외",
+    "최신 모집방식 반영 APK 후보 재빌드"
+  ],
+  "cost": {
+    "external_paid_model_api_calls": 0,
+    "new_runpod_resources": 0,
+    "codex_agent_usage": "모델·토큰 비용 미측정. 외부 유료 API 호출 수와 구분"
+  },
+  "next_checkpoint_due": "2026-11-12T15:10:00+09:00",
+  "qa_voice_result": "09:20KST 임시합성이미지대체웹/Chrome157에서버튼접근; 도구가브라우저주소확신불가로중단. OS취소/재선택미확정; 서버종료확인; 앱원본수정없음",
+  "published_revision_audit": "3c17c7c2524d9977e225b8e77d31b33246ca4298, push 및 원격 ref 확인",
+  "completed_nodes": [
+    {
+      "id": "로컬-Git-인수",
+      "evidence": "3cbd0696bf"
+    },
+    {
+      "id": "서버-수정버전-이력",
+      "evidence": "3c17c7c252",
+      "tests": "표적 3개, 실패/오류/제외 0, 운영 미적용"
+    },
+    {
+      "id": "서버-반복수정-구간이동",
+      "commit": "4daafd8bbb3d55d370bc416b5a1eb5da8476c997",
+      "jira_comment": "325773",
+      "tests": "서로 다른 시험10개 통과; HTTP 재전송 검사추가 후1개 재실행 통과",
+      "remote": "push/ref 확인",
+      "production": "V35 미배포"
+    },
+    {
+      "id": "앱-통합편집-기기이력",
+      "commit": "f6e72a60ad5d51f5f8a5c22ba315cc5b066a50cd",
+      "jira_comment": "325787",
+      "tests": "최종 타입검사, 큐7개 및 관련 단위30개 통과; 합성웹 조작/360px 화면",
+      "remote": "push/ref 확인",
+      "limits": "실기기·실제서버 연동·Pretendard 미확인"
+    },
+    {
+      "id": "실제큐-로컬HTTP-QA",
+      "commit": "04c3c994897ce8cf6d22807658be3b85ea7b3ec7",
+      "jira_comment": "325808",
+      "tests": "최종19HTTP요청; 응답유실재전송/4개편집/후속부모연결확인"
+    },
+    {
+      "id": "가입후-활용동의",
+      "commit": "b8c850e79d3e3b038fbebabbb76d87bee51d773c",
+      "jira_comment": "325845",
+      "tests": "npm test207/tsc/합성화면4개시나리오/360px확인",
+      "pending": "기존계정첫참여·실서버·실제OAuth·실기기"
+    },
+    {
+      "id": "사람평가-반복요청",
+      "commit": "b60862f7eb247cfd74106cadfef791d12fca3c12",
+      "jira_comment": "326009",
+      "tests": "모의 큐10건, 전체앱210건, tsc, 격리V35 HTTP 시험 통과",
+      "pending": "실제 버튼·360px·기기·운영 인증 미검증"
+    },
+    {
+      "id": "기존계정-첫참여-동의",
+      "commit": "d762a86a2b",
+      "tests": "모의정책/타임아웃9건, 전체216건, 타입검사 통과",
+      "pending": "실제 서버/기기 및 계정별가입약관API"
+    },
+    {
+      "id": "공통-Pretendard",
+      "commit": "6bcaee92a9c7b6763de3f2384777cfef52a98870",
+      "jira_comment": "326112",
+      "tests": "타입검사/실제공통UI 360·130%·폰트차단 확인",
+      "pending": "native·전체화면·실패시굵기"
+    },
+    {
+      "id": "확대-하단탭",
+      "commit": "e2efc81dea621d9a502495949c1203e1f705d684",
+      "jira_comment": "326199",
+      "tests": "실제웹 기본/130%/가로rail·클릭이동 및 tsc",
+      "pending": "실기기·스크린리더"
+    },
+    {
+      "id": "모집-앱추가동의분리-V36",
+      "commit": "24a6e7784d",
+      "tests": "앱214/대상20/동시성16/격리통합1/이행1",
+      "pending": "평가영상경로·학습exportguard·운영미배포"
+    }
+  ],
+  "next_nodes": [
+    "기존계정 첫참여와 IR 집계 보강을 게시",
+    "로컬 APK 빌드 환경·5060 실제 컴포넌트 화면 확인"
+  ],
+  "session_cleanup": "완료된 하위 에이전트는 결과 인수 후 턴 종료. 하위 에이전트의 공식 영구 삭제 도구는 없어 삭제했다고 주장하지 않음. 원격 보존 전 삭제한 채팅 없음.",
+  "background_jobs": [
+    {
+      "purpose": "고정 소스 코드 읽기 서버",
+      "url": "http://127.0.0.1:8768/read/S15P31E109-573",
+      "pid": 29012,
+      "scope": "현재 PC loopback 전용, 종료 인수 때 정리"
+    }
+  ],
+  "change_notice": {
+    "to": [
+      "ahwlstjd57",
+      "yeaseung-lee",
+      "jinmiri"
+    ],
+    "message_id": "20261112T012806Z-Joon Jang-hitl을-제외하고-리워드-데이터로-ir-지표를-만드는-변경을-진행합니다-cb1bea43",
+    "status": "axMap 보냄 응답 확인, 읽음 미확인"
+  },
+  "new_worktree_pending": {
+    "operation_id": "e84abb30-355b-4ff5-85f3-053ac34e222e",
+    "name": "reward-ir-without-hitl",
+    "base": "b8c850e79d3e3b038fbebabbb76d87bee51d773c",
+    "status": "공식 생성·등록 완료",
+    "path": "C:/Users/SSAFY/.codex/worktrees/reward-ir-without-hitl/S15P31E109",
+    "branch": "feat/S15P31E109-679-reward-ir",
+    "note": "현재 PC 전용 경로이며 다른 PC에서는 새 작업 트리를 생성한다."
+  },
+  "suspended_retry_node": {
+    "agent": "/root/app_retry_flow",
+    "reason": "사용자 HITL 제외 방향 변경으로 중단; 범위 확인 뒤 재개 여부 결정",
+    "files": [
+      "apps/cooking_app/src/app/result.tsx",
+      "apps/cooking_app/src/lib/reviewqueue.ts",
+      "apps/cooking_app/tests/repeatrequest.integration.test.cjs"
+    ],
+    "verified": "모의 큐2개와 tsc 통과 담당 보고",
+    "pending": "HTTP/화면 QA·최종검토·게시 미완료",
+    "claims": "반납 확인; 미커밋 파일 원위치 보존",
+    "state": "범위 확정 후 재개·구현 게시 완료; 최초 중단 자료는 역사 보존",
+    "preserved_commit": "dd1b033104c08f22b745447743e7e087ecc73e43",
+    "jira_comment": "325911",
+    "resumed_commit": "b60862f7eb247cfd74106cadfef791d12fca3c12"
+  },
+  "qa_jira_comments": {
+    "589": "326010",
+    "593": "326011",
+    "597": "326199",
+    "603": "325808",
+    "591": "326051",
+    "574": "326009",
+    "679": "326058"
+  },
+  "scope_confirmation_notice": {
+    "to": [
+      "ahwlstjd57",
+      "yeaseung-lee",
+      "jinmiri"
+    ],
+    "id": "20261112T014133Z-Joon Jang-hitl-제외-범위를-학습-환류로-한정하고-사람-평가는-유지합니다-4371ff27",
+    "status": "발송 응답 확인, 읽음 미확인"
+  },
+  "reward_ir_jira": {
+    "key": "S15P31E109-679",
+    "parent": "S15P31E109-267",
+    "story": "S15P31E109-269",
+    "type": "작업",
+    "points": 5,
+    "remote_fields_verified": true,
+    "mr": 518,
+    "first_code_commit": "87023cce41e6865b4d77a9da36a4628f8a1a11bb",
+    "reader_commit": "1d3d4439aaaa88d0a0047f40a756645a39ef9928",
+    "api_commit": "ce1a4590c2e426a99087e611d04c748fae39c660",
+    "latest_remote": "53dc2674b8c7de4f758ffab4a0f353f4440b7339"
+  },
+  "last_hourly_report": "2026-11-12T14:10:59.048016+09:00",
+  "hourly_summary": "V37 서버 마디13732b46ea 검증·커밋; 앱 복구와 실제웹QA 진행, IR 모집코호트 후속대기. QA색인ac4db2dce1·IR감사128f5ed69b 원격확인. 운영·실기기 미완료.",
+  "local_build_environment": {
+    "docker": "11:05 서버29.6.2 응답 확인",
+    "physical_device": "adb 연결0, 미검증",
+    "original_apk": "아직 미발견, 기존764 후보를 검증했다고 주장하지 않음"
+  },
+  "recruitment_notice": {
+    "to": [
+      "ahwlstjd57",
+      "yeaseung-lee",
+      "jinmiri"
+    ],
+    "id": "20261112T023030Z-Joon Jang-리워드-모집글-사전-동의-방식으로-앱의-추가-동의-절차를-조정합니다-477f55c7",
+    "status": "보냄 응답 확인, 읽음 미확인"
+  },
+  "merge_cleanup": {
+    "merged": [
+      {
+        "mr": 512,
+        "commit": "5f48811373b197d3178a6b5144ed94e097d86f2e",
+        "source": "5639cf8247782fad0ed91de35f8d589908adbca7",
+        "source_preserved": true,
+        "jira": [
+          "640 해야 할 일",
+          "641 해야 할 일"
+        ],
+        "deployment": "없음"
+      }
+    ],
+    "reviewer": "/root/app_retry_flow Terra medium",
+    "remaining": "13개 중12개; 최신master 기준 의존관계/실제완료범위 재검토 중"
+  },
+  "apk_reference_candidates": [
+    {
+      "source": "6bcaee92a9c7b6763de3f2384777cfef52a98870",
+      "sha256": "b28ca42c332ed546b85a8ae44aa138f6f3c9fd032620e347a317454536b2da78",
+      "bytes": 104952478,
+      "status": "빌드/서명v2/16KB정렬통과; 이전동의흐름 포함, 최종제공후보아님"
+    },
+    {
+      "source": "764eec324cc29211de5f905252b022330b559362",
+      "sha256": "29b31fddf456290bda6add96bb0a9dd9e667b0e9371bc1bc8df10b12a4b6e034",
+      "bytes": 102559970,
+      "status": "이전소스재현참고; 원본APK와동일성미확인; 빌드/서명v2/16KB정렬통과"
+    }
+  ],
+  "checkpoint_1238": {
+    "remote_head": "73112a82db2d82f5fbced0682c7e2def28f5ac53",
+    "completed": [
+      "MR !512/!513/!475 병합 상태와 원격 source 보존 확인",
+      "MR !500 내용 62파일 보존 확인 후 병합 없이 closed",
+      "V36 및 기존 이력 이행 QA Jira591 댓글326372 본문 재조회 확인",
+      "고지혁 axMap 쪽지 전송 확인, 읽음 미확인"
+    ],
+    "active": "V37 평가 영상 등록·보관·삭제·학습 내보내기 분리와 회귀 시험 진행 중",
+    "remaining": [
+      "V37 검증/게시",
+      "IR 모집 코호트 분모 정리",
+      "최신 소스 APK 후보 빌드",
+      "실제 OAuth·운영 제출·실기기·100명 수용 미검증"
+    ],
+    "next_hourly_report": "2026-11-12T13:10:00+09:00",
+    "message_id": "20261112T033437Z-Joon Jang-2b-선정-이유와-학습-방식-토큰-생성-속도-실측-공유-d6e7e34e",
+    "current_action_boundary": "추가 병합·운영 배포·유료 호출·상한 변경 없이 구현·QA·인수 게시 진행"
+  },
+  "hourly_checkpoint_1310": {
+    "reported_at": "2026-11-12T13:11:05.617754+09:00",
+    "server_commit": "13732b46ea3c03174713be7a53de2270551552bb",
+    "integration_previous_remote": "ac4db2dce1cf02b8b160e260000867c06ab4d0bf",
+    "ir_remote": "128f5ed69b5555b0e517023b3dffc395d289b899",
+    "server": "V37 서버 계약 소스8파일 해시 대조·최신HTTP평가통합1개 통과, push 확인",
+    "app": "223건 통과 이후 계정전환 추가수정; 고정소스 웹UI격리시험 준비중",
+    "ir": "모집캠페인 혼합감사 게시, Jira679 진행중. 캠페인별 구현은 남음",
+    "jira_comments": {
+      "591": "326434",
+      "575": "326449",
+      "679": "326411"
+    },
+    "remaining": [
+      "앱 복구/계정전환 UI검증·게시",
+      "캠페인별 IR집계",
+      "최신APK후보",
+      "실제OAuth·운영제출·실기기·100명수용 미검증"
+    ],
+    "restrictions": "추가배포·병합·유료호출·한도변경 없음; 강제compact 실행안함"
+  },
+  "checkpoint_1335": {
+    "at": "2026-11-12T13:35:22.769454+09:00",
+    "published_app": "b50945a24dfbc6f59525cd169d60396807bf8c7b",
+    "app_validation": "최신 앱 단위231건 및 타입 검사 통과. 소스9개 인수 SHA 대조 완료.",
+    "published_ui_qa": "1470523e2bb3433cdf1d94aea51147690a517e14",
+    "published_resume_correction": "d508cd119d77ab88316726b4c07e76b4e15d31df",
+    "jira_evidence": {
+      "574": "326505",
+      "573": "326513"
+    },
+    "new_boundary": "평가 기록의 설정 학습 동의 켜기 및 개별·일괄 학습 전송이 남아 있음. 신규 학습 등록은 서버에서도 후속 차단 필요. 과거 동의·사본 및 철회 경로 보존.",
+    "active_lanes": [
+      "Terra: 최신 앱 실제 화면 QA 및 평가 기록 학습 전송 경계 보강",
+      "Terra: 별도 IR 브랜치 캠페인별 분모와 제출 revision 연결 집계"
+    ],
+    "remaining": "기기 저장소 영구 정지의 화면 전체 대기, 최신 앱 실제 화면, 제출 당시 원본 영상·판독 내용 불변 증명, 실제 OAuth·운영 제출·물리기기·100명 수용 미완료",
+    "restrictions": "운영 배포·병합·유료 호출·상한 변경 없음",
+    "next_hourly_report": "2026-11-12T14:10:00+09:00"
+  },
+  "hourly_checkpoint_1410": {
+    "reported_at": "2026-11-12T14:10:59.048016+09:00",
+    "deadline": "2026-11-12T18:00:00+09:00",
+    "published_integration": "996f932e21490d66ea10d74e0bde774ed3f82b77",
+    "published_server_guard": "db271d47e9a4862b9d1853f294b10c3d3bd4f47d",
+    "published_ir": "c1e9dd28f437d45b58883f3102f080d3cb00ce07",
+    "ir_dependency": "e46e6bee0cd98d3e3ccdddc2ccac435bc5dfd430",
+    "evidence": {
+      "app": "233개 및 타입 검사 통과. 고정 스냅샷198파일 모두 대조. 격리 Expo웹11시나리오·스크롤 PNG 보존. 실제 서버·실기기 아님.",
+      "server": "평가HTTP1, 영상전달9통과1skip, 모집정책/업그레이드각1통과. 과거true보존·새true거절·false철회 허용.",
+      "ir": "직접 판독 연결의 캠페인·신청전후·평점분포 합성HTTP1개 77.28초 통과. 전체 재라벨 체인은 후속 작업.",
+      "remote_mrs": "!494와 !518 Draft, 원격 제목·본문 대조와 closes_issues 0 확인.",
+      "qa_origin": "원본QA브랜치 ef97bddc45d32d56d7ba012566ad32092572e8e7 유지, !500 closed·추가변경없음 재확인."
+    },
+    "jira_comments": {
+      "S15P31E109-574": "326660",
+      "S15P31E109-591": "326656",
+      "S15P31E109-679": "326626",
+      "S15P31E109-575": "326581"
+    },
+    "current_failures": [
+      "평가 기록이 delivery 표시가 없으면 기존 withdraw가 서버 확인 없이 로컬 false로 표시할 수 있어 수정 중. 성공한 재시험으로 결함을 감추지 않음.",
+      "설정·카드·분석의 신규 학습 동의와 과거기본값 상속은 모집용 모드에서 후속 차단 중. 과거동의·철회·사람평가 유지."
+    ],
+    "active_lanes": [
+      {
+        "agent": "/root/reward_ir_without_hitl",
+        "task": "모집평가모드와 서버응답확인 철회",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "unpublished": "앱 설정/card/analyze, appsvc/delivery/upload, 모집모드상수·시험·QA"
+      },
+      {
+        "agent": "/root/app_retry_flow",
+        "task": "재라벨 연결 성분별 IR 집계와 모호성",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "unpublished": "db271의3서버파일복사, IR API/시험,679읽기·체인QA"
+      }
+    ],
+    "remaining": [
+      "최신 모집모드 웹검증과 APK 고정 빌드",
+      "재라벨 반복체인·명시적불만/linked_rating·삭제/만료 등 후속 회귀",
+      "실제 OAuth·운영 검수 제출·물리기기·100명수용 미검증",
+      "기기저장소 영구정지의 화면전체대기와 저장중계정전환원자성 미완료",
+      "캠페인별실제지급·응답자격분모·영상바이트동일성·비용 미확인"
+    ],
+    "restrictions": "로컬Git/기존인증. 추가배포·병합·유료호출·상한변경없음. 모델파이프라인/리워드알고리즘범위밖. 강제compact호출없음.",
+    "next_checkpoint_due": "2026-11-12T15:10:00+09:00"
+  },
+  "hourly_checkpoint_1510": {
+    "observed_at": "2026-11-12T15:09:12.769404+09:00",
+    "deadline": "2026-11-12T18:00:00+09:00",
+    "integration_remote": "82efe3e23c6f4a9effc66f5049b6b382f82e995f",
+    "ir_remote": "157a43aac859c542cc515dc1ced27acd172fedd8",
+    "evidence": {
+      "participant_app": "ebd1 신규 학습 차단·평가 철회: 240시험/격리웹9. 저장장벽82efe 후 앱244/typecheck 통과. 최신 전체 화면 조합은 미검증.",
+      "apk": "ebd1 ARM64 QA 후보 104988166bytes SHA256 05b5890e6fbe0d88050d638d5f612778b354ea94eb2dce12c2a4356ab81a730f. Debugv2·16KB정렬·입력200/LFS26/번들8 검증. 이후 저장장벽 미포함.",
+      "ir": "체인2153/관리자876b. 별도 앱214시험/typecheck, IR HTTP1개. 웹고정입력194/LFS26/맵6/출력84 검증. 실제UI는 CUA URL판별오류로 미검증.",
+      "qa_origin": "15:02 fetch ef97bddc45d32d56d7ba012566ad32092572e8e7 동일. !500 closed/unmerged, !494/518 Draft."
+    },
+    "jira_comments": {
+      "574": "326938",
+      "591": "326939",
+      "679": "326973"
+    },
+    "active_lanes": [
+      {
+        "agent": "/root/app_retry_flow",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "task": "저장 기한·늦은 실행 차단·미확정 신청 복구",
+        "state": "미게시 구현 중"
+      },
+      {
+        "agent": "/root/reward_ir_without_hitl",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "task": "선택 submission_id 기반 서버 재시도 보호",
+        "state": "검토 후 구현 승인, migration/계산식 변경 금지"
+      }
+    ],
+    "remaining": [
+      "저장장벽 후 RewardApply 전체 연결·복구·회귀",
+      "screened_out 응답 유실 재시도 계약·동시성 검증",
+      "관리자 IR 실화면·큰글씨·실제인증",
+      "실기기·운영 검수 제출·100명 수용 미완료",
+      "캠페인 실제 지급·응답자격·영상동일성 미측정"
+    ],
+    "constraints": "운영배포·병합·유료호출·한도변경 없음. V33/authV5/메일비활성/하루10 유지. 모델·파이프라인/보상계산 범위밖. 강제compact 실행하지 않음.",
+    "next_checkpoint_due": "2026-11-12T16:10:00+09:00"
+  },
+  "current_state_precedence": "현재 상태는 hourly_checkpoint_1510을 우선한다. 과거 회차는 이력으로 보존하며 현재 완료로 사용하지 않는다."
+}

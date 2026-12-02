@@ -1,0 +1,98 @@
+{
+  "at": "2026-10-26T03:56:05.510678+00:00",
+  "jira": "S15P31E109-200",
+  "question": "Can the frozen trained18D scores complement unchanged Mobile predictions although the standalone family failed its P/R gate?",
+  "exposure": "New hypothesis after standalone15-policy failure; same repeatedly exposed validation19,not new independent evidence; cumulative family policy count30,do not claim a fresh holdout",
+  "rule": "Keep every frozen Mobile prediction. Add trained18D local-peak/NMS3 candidate only when farther than3s from ALL Mobile predictions; no baseline deletion/reweighting,common support only.",
+  "configs": [
+    {
+      "lambda": 0.001,
+      "threshold": 0.2
+    },
+    {
+      "lambda": 0.001,
+      "threshold": 0.35
+    },
+    {
+      "lambda": 0.001,
+      "threshold": 0.5
+    },
+    {
+      "lambda": 0.001,
+      "threshold": 0.65
+    },
+    {
+      "lambda": 0.001,
+      "threshold": 0.8
+    },
+    {
+      "lambda": 0.01,
+      "threshold": 0.2
+    },
+    {
+      "lambda": 0.01,
+      "threshold": 0.35
+    },
+    {
+      "lambda": 0.01,
+      "threshold": 0.5
+    },
+    {
+      "lambda": 0.01,
+      "threshold": 0.65
+    },
+    {
+      "lambda": 0.01,
+      "threshold": 0.8
+    },
+    {
+      "lambda": 0.1,
+      "threshold": 0.2
+    },
+    {
+      "lambda": 0.1,
+      "threshold": 0.35
+    },
+    {
+      "lambda": 0.1,
+      "threshold": 0.5
+    },
+    {
+      "lambda": 0.1,
+      "threshold": 0.65
+    },
+    {
+      "lambda": 0.1,
+      "threshold": 0.8
+    }
+  ],
+  "selection": "validation19 only; P>=frozenMobileP,R>=frozenMobileR,F1>baselineF1; choose highestF1,lowerFP,feweradded,strongerL2,higherthreshold. None feasible =>frozenMobile fallback.",
+  "scope": "Initial125/96originals only;train106 descriptive evaluation after selection freeze;historical4 excluded from feature/target/score assembly and every fitting/selection/evaluation use;officialfinal6 registryunknown.",
+  "mask": "Exactly same common i-11..i+8 and allpoint-valid refs inFN;no native/point sensitivity tuning;primary3s,report1/3/5s matching",
+  "budget": "15 fixed reuse policies,zero optimizer/encoder/decode/newfeature/modelAPI/paid/server change;stopafterone finitegrid,STOPbetweenclips/configs;no wider thresholds after outcomes",
+  "source_sha256": {
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/linear_union.py": "86ff87a71c699d5eee547e60b579ba360333ecf85409fc92d5b336fa30c6decb",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/compare.py": "c62be325ecb7acc255695406586dfaea6745578317ef05dab22d41a7d79a4b5c",
+    "experiments/boundary_detection/20261022_S15P31E109-134_ai50_best_embedding_signals/ai50_model.py": "082c296ba3559b5da329ed3f5a136b7728376ab4b2fa31b7be81fe949159e9bf",
+    "experiments/boundary_detection/20261022_S15P31E109-134_ai50_best_embedding_signals/ai50_evaluate.py": "e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b"
+  },
+  "baseline_predictions_sha256": "a8dad8a4aac83ec559df4280d8cf922aab5c6eb5bbc17ed4ae57b5249ba8949b",
+  "baseline_results_sha256": "e909d649c52efd0593e9341e581a508808183f28250b71fa58ab2f0417242da0",
+  "parent_standalone_verification_sha256": "1aea51e5f18292008490b6b9334be16857d98417e83e6d54db8422df717b73dc",
+  "score_files": {
+    "0.001": {
+      "path": "runs/short_linear_v1/l2_0p001_scores.npz",
+      "sha256": "57fb29db26c4c64bed6fbf0ff5f121f4e93e2ef66116080ec30a464c8cc7254f"
+    },
+    "0.01": {
+      "path": "runs/short_linear_v1/l2_0p01_scores.npz",
+      "sha256": "b44a06e4880dca662b7975f3ed8c798d3270c728ca7b7ded03f5f381e2369cab"
+    },
+    "0.1": {
+      "path": "runs/short_linear_v1/l2_0p1_scores.npz",
+      "sha256": "67cc3eda79fed671ee549e3877ad3f3587b73dff62309dcc67ae58430ce6c3b4"
+    }
+  },
+  "paid_calls": 0,
+  "promotion_allowed": false
+}

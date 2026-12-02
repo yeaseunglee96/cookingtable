@@ -1,0 +1,71 @@
+{
+ "declared_at": "2026-11-08 03:10 KST, 3사이클 잠금 계산 전",
+ "rule": "추가 등록 9",
+ "methods": {
+  "base": {
+   "role": "출발점 S1",
+   "dev_main": 0.5331,
+   "d_action": 15,
+   "d_object": 10
+  },
+  "lfuse:lora_e3": {
+   "role": "2B LoRA 3초 결합(앱 설정, 개발 2B 최고)",
+   "dev_main": 0.5558,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:luna_r3": {
+   "role": "Luna 3초 장면을 보고 읽음(호출당 40장=2분)",
+   "dev_main": 0.5749,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:t1ep2_e3": {
+   "role": "주 후보(개발 최고): Luna 라벨 학습 2바퀴",
+   "dev_main": 0.5627,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:t3ep2_e3": {
+   "role": "주 후보(개발 최고): 시각+언어 LoRA 2바퀴",
+   "dev_main": 0.5631,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:t3ep1_e3": {
+   "role": "부: 시각+언어 1바퀴",
+   "dev_main": 0.5607,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:t3ep3_e3": {
+   "role": "부: 시각+언어 3바퀴",
+   "dev_main": 0.5573,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:t4ep2_e3": {
+   "role": "부: 언어 4바퀴 일정의 2바퀴",
+   "dev_main": 0.5596,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:t4ep3_e3": {
+   "role": "부: 3바퀴",
+   "dev_main": 0.5616,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:t4ep4_e3": {
+   "role": "부: 4바퀴",
+   "dev_main": 0.5615,
+   "d_action": 12,
+   "d_object": 10
+  }
+ },
+ "compare_to": [
+  "base",
+  "lfuse:t1ep2_e3",
+  "lfuse:luna_r3"
+ ]
+}

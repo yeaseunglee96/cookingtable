@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "test_occupancy_motifs",
+    "test_occupancy_motif_scores",
+    "test_occupancy_motif_grid",
+    "-v"
+  ],
+  "exit_code": 0,
+  "tests_passed": 8,
+  "cli_checks": [
+    {
+      "command": [
+        "python",
+        "occupancy_motif_search.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "usage: occupancy_motif_search.py [-h] --run-id RUN_ID\n\nCompare fixed signed/unordered occupancy motifs with frozen joint75 policies\non original folds.\n\noptions:\n  -h, --help       show this help message and exit\n  --run-id RUN_ID\n"
+    },
+    {
+      "command": [
+        "python",
+        "verify_occupancy_motif_predictions.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "usage: verify_occupancy_motif_predictions.py [-h] run\n\nCheck all output constraints, selected utility optima and graph boundary\ncounts.\n\npositional arguments:\n  run\n\noptions:\n  -h, --help  show this help message and exit\n"
+    },
+    {
+      "command": [
+        "python",
+        "verify_occupancy_motif_selection.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "usage: verify_occupancy_motif_selection.py [-h] run\n\nAudit every saved training rank/tie and all selected aggregate tables.\n\npositional arguments:\n  run\n\noptions:\n  -h, --help  show this help message and exit\n"
+    },
+    {
+      "command": [
+        "python",
+        "run_occupancy_motif_pipeline.py",
+        "--run-id",
+        "20261020_wave52_occupancy_motifs32",
+        "--show-plan"
+      ],
+      "exit_code": 0,
+      "stdout": "[[\"search\", \"occupancy_motif_search.py\", [\"--run-id\", \"20261020_wave52_occupancy_motifs32\"]], [\"predictions\", \"verify_occupancy_motif_predictions.py\", [\"20261020_wave52_occupancy_motifs32\"]], [\"selection\", \"verify_occupancy_motif_selection.py\", [\"20261020_wave52_occupancy_motifs32\"]], [\"intervals\", \"verify_interval_matching.py\", [\"C:\\\\Users\\\\rlead\\\\Desktop\\\\git\\\\robotable_hj_workspace\\\\S15P31E109\\\\experiments\\\\boundary_detection\\\\20261020_S15P31E109-90_segmentation_search\\\\runs\\\\20261020_wave52_occupancy_motifs32\", \"C:\\\\Users\\\\rlead\\\\Desktop\\\\git\\\\robotable_hj_workspace\\\\S15P31E109\\\\experiments\\\\boundary_detection\\\\20261020_S15P31E109-90_segmentation_search\\\\runs\\\\20261020_wave52_occupancy_motifs32\\\\family_conditions\"]]]\n"
+    }
+  ],
+  "seconds": 4.926252999997814,
+  "source_hashes": {
+    "occupancy_motif_model.py": "48094f51b742aa399598b14a177d81773a6a5d218bc05b116c2b349a4917497b",
+    "occupancy_motif_search.py": "036606a7abaa8c15733896026ba01130c03fb4238af97c7950800dd75e0296c7",
+    "run_occupancy_motif_pipeline.py": "a5f5b6a0562293e280816df174abd0bf064d86d8b70354e20c7924ad1b6c8603",
+    "test_occupancy_motif_grid.py": "b2de7d9bf3818dae3c2743b265e273a5c52989db12f3f45470a3223f8877bddf",
+    "verify_occupancy_motif_predictions.py": "5e24486ce32a454f483c9e4f97b17e4a24626390007c7f1dba4fd095b1c983e0",
+    "verify_occupancy_motif_selection.py": "ec76a84ebe8932a6972b428bac78c86058845878e8842072558bcf69e1674b6f",
+    "config_occupancy_motif.json": "3d94f517316dca91e0cee29163a4b7a72caaed20d31c92fcca56f518b98e9575"
+  },
+  "scope": "Kernel,edge support,allowed-reference-only template access and frozen grid budget tests plus4CLI checks. Not execution of benchmark or verification of detector performance."
+}

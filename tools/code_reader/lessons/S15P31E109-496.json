@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-496",
+  "title": "S4 전용 학습 전에 어떤 자료와 분기 관문을 확인하는가",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-496",
+  "snapshot": {
+    "head": "39c1fca167ba5eb305437f5a49b9ecf3234c286b",
+    "dirty": false,
+    "digest": "796a35a56b793f46b8e7eb9a5ca30ef5b5269951ba0ca3b7117577447c6ad022",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "source": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-496_s4_distill_gates/prepare.py",
+      "sha256": "fdab19258639951d565d07514af85483c6b159c2cf34a47d758065b5b4b40e48",
+      "start_line": 14,
+      "end_line": 25
+    },
+    "readiness": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-496_s4_distill_gates/prepare.py",
+      "sha256": "fdab19258639951d565d07514af85483c6b159c2cf34a47d758065b5b4b40e48",
+      "start_line": 28,
+      "end_line": 39
+    },
+    "gate": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-496_s4_distill_gates/gates.py",
+      "sha256": "4f40da8b91422b2bf995760daf52bdd88447b77aa4738b256386a09a14d44d16",
+      "start_line": 16,
+      "end_line": 21
+    }
+  },
+  "steps": [
+    {
+      "id": "source",
+      "title": "1. 목표와 고정 분할의 교집합",
+      "source_ids": [
+        "source"
+      ],
+      "explanation": "고정된404 목표와 기존 S3 분할을 읽고 학습·개발·확인이 겹치지 않음을 확인합니다.",
+      "input": "Luna AI 레시피 목표·분할 원문",
+      "output": "학습36·개발67·확인18 목록",
+      "reason": "확인 목표가 학습 패키지에 들어가지 않도록 합니다.",
+      "question": "Opus 행동 구간을 S4 목표로 쓰나요?",
+      "answer": "아니요. 행동 구간과 레시피 단계는 구분합니다.",
+      "next": [
+        "readiness"
+      ]
+    },
+    {
+      "id": "readiness",
+      "title": "2. 학생 입력의 실제 준비 상태",
+      "source_ids": [
+        "readiness"
+      ],
+      "explanation": "교사 목표는 저장하되 학생 S3 입력이 아직 없음을 null·false로 표시합니다. 목표 문장을 학생 판독으로 위장하지 않습니다.",
+      "input": "학습36의 기존 레시피 목표",
+      "output": "훈련 허용 false인 준비 파일",
+      "reason": "자료가 있다는 사실과 학습을 시작할 수 있다는 사실을 구분합니다.",
+      "question": "train_windows가 있으면 S4를 학습해도 되나요?",
+      "answer": "아니요. 이는 교사 프레임 목표이고 실제 학생 판독은 따로 필요합니다.",
+      "next": [
+        "gate"
+      ]
+    },
+    {
+      "id": "gate",
+      "title": "3. 실패가 난 단계로 되돌리기",
+      "source_ids": [
+        "gate"
+      ],
+      "explanation": "S4 형식·시간·전체 문맥 실패는 S4 쪽에서 복구합니다. 실제 시각 정보 부족일 때만 S3 재판독으로 보냅니다.",
+      "input": "검사된 출력·근거·누락 상태",
+      "output": "S4 복구/요청 거절/S3 재판독/후보 유지",
+      "reason": "새 이미지로 해결되지 않는 실패에 비용을 반복 투입하지 않습니다.",
+      "question": "형식이 맞으면 레시피가 완성됐나요?",
+      "answer": "아니요. 전체 문맥과 근거 보존도 확인해야 합니다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-496",
+    "walkthrough_id": "S15P31E109-496",
+    "snapshot_digest": "796a35a56b793f46b8e7eb9a5ca30ef5b5269951ba0ca3b7117577447c6ad022"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

@@ -1,0 +1,235 @@
+{
+ "version": "svc-20261112-a",
+ "created_at": "2026-11-12T00:38:00+09:00",
+ "note": "처리기가 띄울 때 읽는 '지금 최신' 판. 볼륨 s15p31e109-serving/latest.json이 실제로 쓰이는 파일이고 이 파일은 저장소 사본이다. 근거는 docs/experiment-tree/20261111/node_4-4_serving_prep.md 1절.",
+ "base_model": {
+  "repo": "Qwen/Qwen3.5-2B",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "volume_path": "hf-435/hub/models--Qwen--Qwen3.5-2B/snapshots/15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "weights_sha256": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+  "weights_bytes": 4548221488
+ },
+ "limits": {
+  "max_frames": 200,
+  "parallel_requests": 32
+ },
+ "servers": {
+  "ingr": {
+   "port": 8001,
+   "model_volume_path": "s15p31e109-serving/models/ingr_trainA_ep2_merged",
+   "args": [
+    "--served-model-name",
+    "ingr",
+    "--max-model-len",
+    "16384",
+    "--limit-mm-per-prompt",
+    "{\"image\": 25}",
+    "--gpu-memory-utilization",
+    "0.42",
+    "--seed",
+    "0",
+    "--max-num-seqs",
+    "32",
+    "--generation-config",
+    "vllm"
+   ]
+  },
+  "action": {
+   "port": 8002,
+   "model_volume_path": "hf-435/hub/models--Qwen--Qwen3.5-2B/snapshots/15852e8c16360a2fea060d615a32b45270f8a8fc",
+   "args": [
+    "--served-model-name",
+    "base2b",
+    "--quantization",
+    "fp8",
+    "--enable-lora",
+    "--max-lora-rank",
+    "16",
+    "--max-loras",
+    "1",
+    "--lora-modules",
+    "t4ep4={VOL}/s15p31e109-ektrain3/out/train_t4/ckpt_ep4",
+    "--max-model-len",
+    "4096",
+    "--limit-mm-per-prompt",
+    "{\"image\": 8}",
+    "--gpu-memory-utilization",
+    "0.42",
+    "--seed",
+    "0",
+    "--max-num-seqs",
+    "128",
+    "--generation-config",
+    "vllm"
+   ]
+  }
+ },
+ "stages": {
+  "segmentation": {
+   "status_code": "none",
+   "status": "채택된 방식 없음(빈칸). 처리기는 요청의 segments를 쓰고, 없으면 사진 한 장을 구간 하나로 본다",
+   "enabled": false
+  },
+  "action_read": {
+   "status_code": "candidate",
+   "status": "서비스 후보(제안, 팀 채택 아님): S15P31E109-499 README 4·5사이클 'T4 ep4 어댑터 + FP8 2B', 잠금 35편 주 점수 0.599",
+   "enabled": true,
+   "port": 8002,
+   "served_name": "t4ep4",
+   "model": "Qwen/Qwen3.5-2B@15852e8c FP8(vLLM 동적)",
+   "adapter": {
+    "name": "t4ep4",
+    "volume_path": "s15p31e109-ektrain3/out/train_t4/ckpt_ep4",
+    "sha256": "d1acb0dfc619ef2ac93d49c4f536946ee8741ff032726caab24e1dead3e3f55a",
+    "bytes": 43675104,
+    "kind": "언어 모델만 LoRA r16 a32, 435 ckpt_ep2에서 이어 4바퀴(EK100 Luna 라벨)"
+   },
+   "quantization": "fp8",
+   "prompt": {
+    "file": "prompts/action_read.txt",
+    "sha256": "7d69701cf6d58862cbcfca99de8673e18e568f4c0ab4249c6e8609978cb0e460",
+    "source": "experiments/boundary_detection/20261107_ek100_2b_reading/pod/c435/prompt_read.txt"
+   },
+   "image_width": 448,
+   "window": 8,
+   "max_tokens": 1024,
+   "retries": 1
+  },
+  "ingredient_list": {
+   "status_code": "provisional",
+   "status": "기준은 못 넘었지만 지금까지 잰 것 가운데 가장 나은 재료 읽기(잠정). 공개 요리 영상 11편에서는 기준을 넘었으나(공개 주석 대조 0.706, 없는 재료 영상당 0.36회, Opus 교차 확인 0.833), 처음 보는 채널 35클립(마디 1-잠-1)에서는 못 넘었다(교차 확인 0.750, 없는 재료 클립당 4.74회). 같은 채점의 대조군(학습 전 2B+자기 목록) 0.735, 지금의 2B 서빙 후보 0.638보다는 높다. 채택 취소: 조율 세션 2026-11-12 00:31 판단",
+   "enabled": true,
+   "port": 8001,
+   "served_name": "ingr",
+   "model": {
+    "volume_path": "s15p31e109-serving/models/ingr_trainA_ep2_merged",
+    "merge_report": "s15p31e109-serving/models/ingr_trainA_ep2_merged/merge_report.json",
+    "expected": {
+     "total_bytes": 4446561476,
+     "files": {
+      "chat_template.jinja": {
+       "bytes": 7755,
+       "sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80"
+      },
+      "config.json": {
+       "bytes": 2677,
+       "sha256": "3f94caf51e5a9c4e64bc83694cb6200e9476e0e6de4aa42939e82df3ae5eb07e"
+      },
+      "generation_config.json": {
+       "bytes": 116,
+       "sha256": "e1b6129cc934dbc0a6e8f5fbc279e69cbc50d116a92ceb843db9caa68d40ffd0"
+      },
+      "model.safetensors": {
+       "bytes": 4426558864,
+       "sha256": "57b692171ac1b0640ffa2fdb21a963cfd4eb72f1e8fca57fb9558e940846c843"
+      },
+      "processor_config.json": {
+       "bytes": 1220,
+       "sha256": "bfbc24af59a3e73a9cd0653b8d4ae758dfaec4e3e6c15dfb1c6c8ee8d5683c85"
+      },
+      "tokenizer.json": {
+       "bytes": 19989339,
+       "sha256": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f"
+      },
+      "tokenizer_config.json": {
+       "bytes": 1505,
+       "sha256": "2984c03425a28d242744e234a5003786fd289b3713db79fe0958c65eb59d85b2"
+      }
+     },
+     "merged_at": "2026-11-11T16:18:04Z",
+     "lora_modules": 195,
+     "lora_visual_modules": 99,
+     "where": "볼륨 s15p31e109-serving/models/ingr_trainA_ep2_merged에 저장됨(2026-11-12 01:18, 포드 chkwlirnakn3lj, 볼륨을 200GB로 늘린 뒤). 파일 8개의 크기·SHA-256이 00:42 포드 디스크에서 합친 값과 모두 같다",
+     "on_volume": true
+    }
+   },
+   "adapter": {
+    "name": "trainA_ep2",
+    "volume_path": "s15p31e109-564-lora/out/train_A/ckpt_ep2",
+    "sha256": "5ce16b82fd8b04dbcc981446d970317b5b03b5c56718a82bb5bbfaeeed604c34",
+    "bytes": 69949352
+   },
+   "prompt": {
+    "file": "prompts/ingr_list.txt",
+    "sha256": "fddc3deacd611cb793b5e7c04bd00ec8e0b35ac25ff4db28df08ef0f3e91ae26",
+    "source": "s15p31e109-564-selflist/code/jobs.json LIST"
+   },
+   "image_long_side": 448,
+   "max_images": 25,
+   "max_tokens": 256
+  },
+  "ingredient_pick": {
+   "status_code": "provisional",
+   "status": "기준은 못 넘었지만 지금까지 잰 것 가운데 가장 나은 재료 읽기(잠정). 공개 요리 영상 11편에서는 기준을 넘었으나(공개 주석 대조 0.706, 없는 재료 영상당 0.36회, Opus 교차 확인 0.833), 처음 보는 채널 35클립(마디 1-잠-1)에서는 못 넘었다(교차 확인 0.750, 없는 재료 클립당 4.74회). 같은 채점의 대조군(학습 전 2B+자기 목록) 0.735, 지금의 2B 서빙 후보 0.638보다는 높다. 채택 취소: 조율 세션 2026-11-12 00:31 판단. 사진은 줄이지 않고 넘긴다(마디 4-3 판정)",
+   "enabled": true,
+   "port": 8001,
+   "served_name": "ingr",
+   "model": {
+    "volume_path": "s15p31e109-serving/models/ingr_trainA_ep2_merged",
+    "expected": {
+     "total_bytes": 4446561476,
+     "files": {
+      "chat_template.jinja": {
+       "bytes": 7755,
+       "sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80"
+      },
+      "config.json": {
+       "bytes": 2677,
+       "sha256": "3f94caf51e5a9c4e64bc83694cb6200e9476e0e6de4aa42939e82df3ae5eb07e"
+      },
+      "generation_config.json": {
+       "bytes": 116,
+       "sha256": "e1b6129cc934dbc0a6e8f5fbc279e69cbc50d116a92ceb843db9caa68d40ffd0"
+      },
+      "model.safetensors": {
+       "bytes": 4426558864,
+       "sha256": "57b692171ac1b0640ffa2fdb21a963cfd4eb72f1e8fca57fb9558e940846c843"
+      },
+      "processor_config.json": {
+       "bytes": 1220,
+       "sha256": "bfbc24af59a3e73a9cd0653b8d4ae758dfaec4e3e6c15dfb1c6c8ee8d5683c85"
+      },
+      "tokenizer.json": {
+       "bytes": 19989339,
+       "sha256": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f"
+      },
+      "tokenizer_config.json": {
+       "bytes": 1505,
+       "sha256": "2984c03425a28d242744e234a5003786fd289b3713db79fe0958c65eb59d85b2"
+      }
+     },
+     "merged_at": "2026-11-11T16:18:04Z",
+     "lora_modules": 195,
+     "lora_visual_modules": 99,
+     "where": "볼륨 s15p31e109-serving/models/ingr_trainA_ep2_merged에 저장됨(2026-11-12 01:18, 포드 chkwlirnakn3lj, 볼륨을 200GB로 늘린 뒤). 파일 8개의 크기·SHA-256이 00:42 포드 디스크에서 합친 값과 모두 같다",
+     "on_volume": true
+    }
+   },
+   "adapter": {
+    "name": "trainA_ep2",
+    "volume_path": "s15p31e109-564-lora/out/train_A/ckpt_ep2",
+    "sha256": "5ce16b82fd8b04dbcc981446d970317b5b03b5c56718a82bb5bbfaeeed604c34",
+    "bytes": 69949352
+   },
+   "prompt": {
+    "file": "prompts/ingr_pick.txt",
+    "sha256": "b9a9a3e96c9494d10db2aef4e0a3581fb594e39a240318afb52b0b121a08925b",
+    "source": "s15p31e109-564-selflist/code/jobs.json PICK"
+   },
+   "image": "unresized",
+   "max_tokens": 64
+  },
+  "step_grouping": {
+   "status_code": "service_current",
+   "status": "채택된 재는 자 없음. 지금 서비스 방식(app-service StepReader의 Claude Sonnet recipe 호출) 유지. 이 처리기는 하지 않는다",
+   "enabled": false
+  }
+ },
+ "status_codes": {
+  "adopted": "채택(기준을 넘고 조율 세션이 채택)",
+  "provisional": "잠정(기준 미달이지만 잰 것 가운데 가장 나음)",
+  "candidate": "서비스 후보(제안, 팀 채택 아님)",
+  "none": "채택된 방식 없음(빈칸)",
+  "service_current": "이 처리기 밖, 지금 서비스 방식 유지"
+ }
+}

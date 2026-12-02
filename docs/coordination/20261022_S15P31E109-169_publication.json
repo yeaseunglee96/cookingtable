@@ -1,0 +1,44 @@
+{
+  "jira": "S15P31E109-169",
+  "purpose": "End-of-day publication explicitly requested by user",
+  "prepared_at": "2026-10-22T08:10:49.671500+00:00",
+  "base_commit": "a9e17a73f17840c5ae52927fed74882e3790b3c8",
+  "destination": "origin/master",
+  "scope": [
+    "existing rule updates",
+    "scientific runs 90/91/105/108/109/115/116/121/128/133/134/141",
+    "gallery136",
+    "case report154",
+    "TCN KTS and GELU visualizations",
+    "coordination records",
+    "experiment index incl missing134"
+  ],
+  "validation": {
+    "experiment_index": {
+      "rows": 66,
+      "families": 6,
+      "aliases": 414
+    },
+    "experiment_layout_tests": "5 passed",
+    "control_file_diff_check": "passed"
+  },
+  "publication_policy": {
+    "immutable_historical_evidence": "preserved; local/unshared wording in historical receipts describes time of creation",
+    "large_binaries_and_json": "Git LFS",
+    "excluded_local_only": [
+      "Python environments and downloaded encoder runtime",
+      "__pycache__",
+      "decode-logs",
+      "existing temporary workspace"
+    ],
+    "review_flags": "unchanged; AI50 unreviewed references remain unreviewed",
+    "model_calls_this_publication": 0
+  },
+  "source_notes": [
+    "134 pending index registration reconciled by coordinator",
+    "141 experiment and154 report completed; unsuccessful repeated-addition case preserved",
+    "Task120 ongoing data preparation remains in separately owned paths/branches; not modified",
+    "Latest remote master index merged by three-way row/field union: 55 base / 56 remote / 65 local -> 66 rows; no rows dropped."
+  ],
+  "remote_evidence": "The commit containing this record is the publication receipt. Successful origin/master reachability and LFS transfer are separately verified in Jira169 after push."
+}

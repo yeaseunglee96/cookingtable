@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>고를 안 모음 11/20</title>
+<link rel="stylesheet" href="deck.css">
+<style>
+/* 시안 전용 */
+.draft-flag{position:absolute;right:28px;top:24px;z-index:50;font:800 26px/1 P,sans-serif;padding:12px 20px;border-radius:12px;background:#2b6cb0;color:#fff;opacity:.92}
+.draft-flag.ask{background:#b7791f}.draft-flag.done{background:#2f855a}
+body.clean .draft-flag{display:none}
+.v21 .dumb .dot .t4{font-size:44px;font-weight:800;color:var(--ink)}
+.v21 .dumb .dline{top:238px;height:48px;opacity:1;border-radius:28px 0 0 28px;display:flex;align-items:center;justify-content:center}
+.v21 .dumb .dline::after{content:"";position:absolute;right:-30px;top:-20px;border:44px solid transparent;border-left:40px solid var(--accent);border-right:0}
+.v21 .dumb .dline b{color:#FFFDF8;font:800 40px/1 M,P,sans-serif;letter-spacing:-.02em}
+.v31 .cyc-n{width:470px;padding:26px 30px;text-align:center}
+.v31 .cyc-n p{font-size:44px;margin:6px 0 0}
+.v31 .cyc-n.n2{left:calc(50% + 290px)}.v31 .cyc-n.n4{right:calc(50% + 290px)}
+.fam2{display:flex;flex-direction:column;gap:26px}
+.fam2 .band{display:grid;grid-template-columns:660px 1fr;gap:36px;align-items:center;padding:26px 34px;border-radius:26px;border:3px solid var(--line);background:#FFFDF8}
+.fam2 .band.own{border:5px solid var(--accent);background:rgba(201,68,13,.06)}
+.fam2 .who{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.fam2 .nm{font-size:60px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.fam2 .band.own .nm{color:var(--accent)}
+.fam2 .ds{font-size:34px;font-weight:700;color:var(--muted);margin-top:10px;line-height:1.3}
+.fam2 .vis{width:200px;text-align:center;flex:none}
+.fam2 .vis img,.fam2 .vis svg{display:block;width:200px;height:130px;object-fit:cover;border-radius:14px}
+.fam2 .vis span{display:block;font-size:32px;font-weight:800;margin-top:6px}
+.fam2 .chs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.fam2 .ch{text-align:center;padding:14px 6px;border-radius:18px;background:rgba(46,31,20,.05)}
+.fam2 .ch span{display:block;font-size:32px;font-weight:700;color:var(--muted);white-space:nowrap}
+.fam2 .ch b{display:block;font-size:64px;margin-top:6px;color:var(--ink)}
+.fam2 .ch b.rng{font-size:44px;line-height:64px}
+.fam2 .ch.win{background:var(--accent)}.fam2 .ch.win span,.fam2 .ch.win b{color:#FFFDF8}
+.fam2 .key{font-size:32px;font-weight:700;color:var(--muted);text-align:center}
+.v24 .tcard .nm{font-size:60px}
+.v24 .tcard .ds{font-size:34px}
+.v24 .tcard.ext{border-style:dashed;border-color:rgba(46,31,20,.45)}
+.v24 .grade{font-size:40px}.v24 .grade small{font-size:32px}
+</style>
+<style>
+.draft-flag.opt{background:#6b46c1}
+.defl{text-align:center;font-size:40px;font-weight:700;color:var(--muted)}
+.defl b{color:var(--ink);font-weight:900}
+.hg{display:flex;align-items:flex-end;gap:18px}
+.hg div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.hg i{display:block;width:100%;border-radius:8px 8px 0 0;border:2px solid rgba(46,31,20,.25);border-bottom:0}
+.hg b{font-size:32px;margin-bottom:6px}
+.hg span{font-size:32px;font-weight:800;margin-top:8px;border-top:3px solid var(--ink);width:100%;text-align:center;padding-top:6px}
+.key{font-size:32px;font-weight:700;color:var(--muted);text-align:center}
+.kpairs{display:flex;flex-direction:column;gap:30px}
+.kp .ks{font-size:44px;font-weight:900;margin-bottom:6px}
+.kl{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:center;margin-top:8px}
+.kw{font-size:36px;font-weight:800;color:var(--muted)}
+.kw.own{color:var(--accent)}
+.kb{display:grid;grid-template-columns:1fr 230px;gap:20px;align-items:center}
+.kq{position:relative;height:52px;background:rgba(46,31,20,.07);border-radius:8px;overflow:hidden}
+.kf{position:absolute;left:0;top:0;bottom:0;background:#8a7666}
+.kf.rg{background:repeating-linear-gradient(135deg,#8a7666 0 6px,rgba(138,118,102,.35) 6px 12px)}
+.kb.win .kf{background:var(--accent)}.kb.win .kf.rg{background:repeating-linear-gradient(135deg,var(--accent) 0 6px,rgba(201,68,13,.35) 6px 12px)}
+.kb b{font-size:44px;color:var(--ink)}
+.kb.win b{color:var(--accent)}
+.kpairs.one .kp .ks{font-size:56px}.kpairs.one .kq{height:76px}.kpairs.one .kb b{font-size:56px}.kpairs.one .kb{grid-template-columns:1fr 290px}
+.v22c .fh,.v22c .fr{grid-template-columns:360px 1fr 1fr;gap:48px}
+.v22c .hd b{display:block;font-size:56px;font-weight:900;color:var(--ink)}
+.v22c .hd.own b{color:var(--accent)}
+.v22c .hd span{display:block;font-size:34px;font-weight:700;color:var(--muted)}
+.v22c .famgrid{gap:40px}
+.v22c .fr .t2{font-size:52px}
+.v22c .fb{height:84px}
+.v22c .fb b{font-size:44px;right:auto;left:calc(100% + 16px)}
+.v22c .fb{width:calc(100% - 250px)}
+.v22c .fb.win b{color:var(--accent)}
+</style>
+<style>
+.o18no{font-size:88px;color:var(--muted)}
+.o18nm{font-size:120px;font-weight:900;letter-spacing:-.04em;line-height:1.05}
+.o18say{font-size:62px;font-weight:800;color:var(--muted)}
+.o18curve svg{width:100%;height:100%}
+.o18sim{display:flex;align-items:center;gap:24px}
+.o18sim img{flex:1;height:100%;object-fit:cover;border-radius:18px;min-width:0}
+.o18sim b{font-size:96px;font-weight:900;color:var(--ink)}.o18sim b.ne{color:var(--accent)}
+.o18sheet{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.o18sheet img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;opacity:.75}
+.o18sheet img.hit{opacity:1;outline:6px solid var(--accent);outline-offset:-3px}
+.o18out{font-size:72px;font-weight:900;color:var(--accent);line-height:1.2}
+.o18b .stair .nm{font-size:64px}
+.o18b .stair .sees{font-size:44px;font-weight:800}
+.o18b .stair .viz{margin-top:30px}
+.o18b .stair .viz svg{height:200px}
+.o18b .stair .sim img{height:150px}
+.o18q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.o18q>div{min-width:0;overflow:hidden}
+.o18q .o18sim{gap:10px}.o18q .o18sim img{height:150px}.o18q .o18sim b{font-size:56px}
+.o18q>div{background:#FFFDF8;border:3px solid var(--line);border-radius:24px;padding:28px;text-align:center}
+.o18q>div.hot{border:5px solid var(--accent);background:rgba(201,68,13,.06)}
+.o18q .pic{height:240px;display:flex;align-items:center;justify-content:center}
+.o18q .pic .o18sim{width:100%}
+.o18q .q{font-size:56px;font-weight:900;margin-top:30px;line-height:1.2}
+.o18q .hot .q{color:var(--accent)}
+.o18q .nm{font-size:40px;font-weight:800;color:var(--muted);margin-top:18px}
+.o18tl .row{display:grid;grid-template-columns:400px 1fr;gap:30px;align-items:center;margin-bottom:56px}
+.o18tl .who{font-size:52px;font-weight:900}
+.o18tl .row.hot .who{color:var(--accent)}
+.o18tl .tl .bar{position:relative;height:40px;background:rgba(46,31,20,.1);border-radius:20px}
+.o18tl .tl .bar i{position:absolute;top:-22px;width:10px;height:84px;margin-left:-5px;background:var(--ink);border-radius:5px}
+.o18tl .tl.hot .bar i{background:var(--accent)}
+.o18tl .tl .tag{position:absolute;left:46%;top:-96px;transform:translateX(-50%);white-space:nowrap;background:var(--accent);color:#FFFDF8;font-size:44px;font-weight:900;padding:6px 22px;border-radius:14px}
+.o18tl .tl p{font-size:44px;font-weight:800;color:var(--muted);margin-top:34px}
+.o18tl .tl.hot p{color:var(--accent)}
+.o18tl .row.hot{margin-top:110px}
+.o18cap{font-size:44px;font-weight:800;margin-top:18px}
+.o18read>div{border-bottom:3px solid var(--line);padding:16px 0 22px;display:grid;grid-template-columns:380px 1fr;align-items:center;gap:24px}
+.o18read .nm{font-size:48px;font-weight:900}
+.o18read .hot .nm{color:var(--accent)}
+.o18read .num{font-size:52px;color:var(--muted)}
+.o18read .say{font-size:64px;font-weight:900;color:var(--accent)}
+.o18hg{display:flex;align-items:flex-end;gap:12px;height:160px}
+.o18hg i{flex:1;border:2px solid rgba(46,31,20,.25);border-bottom:0;border-radius:6px 6px 0 0}
+</style>
+<style>
+.ph-mark{position:absolute;left:40px;top:40px;background:#b7791f;color:#fff;font-size:32px;font-weight:800;padding:12px 22px;border-radius:12px;z-index:5}
+.m89 .phone.fold{position:absolute}
+.m89 .swap .phone.fold{position:relative}
+.need img{display:block;width:100%;height:320px;object-fit:cover;border-radius:20px}
+.need .who{font-size:44px;font-weight:900;margin-top:20px}
+.need .say{font-size:44px;font-weight:800;color:var(--accent);margin-top:6px;line-height:1.3}
+.need .src{font-size:32px;font-weight:700;color:var(--muted);margin-top:8px}
+.meet{text-align:center}
+.meet img{width:360px;margin-top:20px}
+.meet i{position:absolute;top:140px;height:8px;width:70px;background:var(--accent)}
+.meet .la{left:-20px}.meet .ra{right:-20px}
+.meet .la::after{content:"";position:absolute;right:-16px;top:-12px;border:16px solid transparent;border-left:20px solid var(--accent);border-right:0}
+.meet .ra::after{content:"";position:absolute;left:-16px;top:-12px;border:16px solid transparent;border-right:20px solid var(--accent);border-left:0}
+.lab{font-size:40px;font-weight:800}
+.swap{border-radius:24px;overflow:hidden}
+.swap .pan{width:100%;height:100%;object-fit:cover}
+.swap .swapcard{position:absolute!important;inset:0;background:var(--bg)!important;z-index:2}
+</style>
+</head>
+<body>
+<div id="deck">
+<section class="slide c19" data-sec="11" data-part="시도① 색 히스토그램" data-name="방법 1 · 색 히스토그램" data-auto="1000">
+  <aside class="script">처음엔 색을 봤습니다. 기름만 있던 팬에 → 양파와 베이컨이 들어가면 색이 확 바뀌죠. 이 순간을 단계가 바뀐 곳으로 봅니다. 재료 넣는 순간은 잘 잡았습니다.</aside>
+  <h2 class="t2 kt">재료가 들어가 색이 확 바뀌면, <span class="mk">단계가 바뀐 것</span></h2>
+  <div class="abs row" style="left:120px;right:120px;top:240px;gap:60px;align-items:flex-start">
+    <div style="flex:1" data-b="0"><div class="photo" style="position:relative;height:330px"><video class="clip" src="../assets/video/clips/pasta_20_hd.mp4" muted playsinline loop preload="auto"></video></div><p class="t2" style="margin-top:12px"><span class="m hl">0:20</span> 기름 데우기</p><div class="hg"><div class="keep"><b class="m">78%</b><i style="height:117px;background:#2E1F14"></i><span>검정</span></div><div class="keep"><b class="m">22%</b><i style="height:33px;background:#efe8dc"></i><span>흰색</span></div><div class="fade"><b class="m">0%</b><i style="height:4px;background:#c0392b"></i><span>빨강</span></div><div class="fade"><b class="m">0%</b><i style="height:4px;background:#e67e22"></i><span>주황</span></div><div class="fade"><b class="m">0%</b><i style="height:4px;background:#f1c40f"></i><span>노랑</span></div></div></div>
+    <p class="m t1 hl" data-b="1" style="margin-top:110px">→</p>
+    <div style="flex:1" data-b="1"><div class="photo" style="position:relative;height:330px"><video class="clip" src="../assets/video/clips/pasta_100_hd.mp4" muted playsinline loop preload="auto"></video></div><p class="t2" style="margin-top:12px"><span class="m hl">1:40</span> 양파·버섯·베이컨 볶기</p><div class="hg"><div class="keep"><b class="m">53%</b><i style="height:80px;background:#2E1F14"></i><span>검정</span></div><div class="keep"><b class="m">34%</b><i style="height:51px;background:#efe8dc"></i><span>흰색</span></div><div class="fade"><b class="m">6%</b><i style="height:8px;background:#c0392b"></i><span>빨강</span></div><div class="fade"><b class="m">4%</b><i style="height:6px;background:#e67e22"></i><span>주황</span></div><div class="fade"><b class="m">3%</b><i style="height:4px;background:#f1c40f"></i><span>노랑</span></div></div></div>
+  </div>
+  <aside class="notes">장면마다 어떤 색이 얼마나 있는지 세서 색 구성이 확 바뀌는 순간을 단계가 바뀐 곳으로 봅니다. 재료 넣는 순간을 잘 잡습니다.
+비유: 옷 색깔로 사람 구분하기. 사진은 실제 파스타 영상 장면.
+영상 아래 막대(2026-11-20 추가): 이 장면이 어떤 색으로 이루어졌는지 센 실제 값. pasta_20_hd.mp4·pasta_100_hd.mp4 가운데 프레임에서 팬 둘레 타원 안 픽셀을 HSV로 나눔(어두움 V&lt;0.3=검정, 채도&lt;0.22=흰색(밝은 회색 포함), 나머지는 색상각으로 빨강 340~15°·주황 15~35°·노랑 35~65°). 검정 78%→53%, 흰색 22%→34%. 움직임(2026-11-20): 장에 들어오고 1초 뒤 막대가 바닥에서 올라오고, 3초 뒤 빨강·주황·노랑 막대(숫자·이름표 포함)가 사라지고 검정·흰색 막대가 넓어져 남는다. 오른쪽 묶음은 클릭으로 나타난 때부터 같은 순서. 말은 '1초 뒤 막대, 3초 뒤 검정·흰색'에 맞춘다. 실험의 색 히스토그램(HSV 색 분포 차이)과 원리는 같고 칸 나누기는 다름.</aside>
+<div class="draft-flag opt">19·20 ①안 지금 그대로 · 19쪽</div>
+</section>
+
+<section class="slide" data-sec="8" data-part="시도① 색 히스토그램" data-name="방법 1 · 한계">
+  <aside class="script">그런데 젓기나 뒤집기는 색이 그대로입니다. → 필라프 영상에서 이런 경계가 23개 있었는데 하나도 못 잡았습니다.</aside>
+  <h2 class="t2 kt">젓기·뒤집기는 색이 그대로라 <span class="mk">못 잡습니다</span></h2>
+  <div class="abs row" style="left:120px;top:300px;gap:24px" data-b="0">
+    <div class="photo" style="position:relative;width:580px;height:470px"><video class="clip" src="../assets/video/clips/pasta_165_hd.mp4" muted playsinline loop preload="auto"></video></div>
+    <div class="photo" style="position:relative;width:580px;height:470px"><video class="clip" src="../assets/video/clips/pasta_190_hd.mp4" muted playsinline loop preload="auto"></video></div>
+  </div>
+  <p class="abs t2" style="left:120px;top:800px;width:1184px" data-b="0">2:45와 3:10, 하는 일은 바뀌어도 색은 거의 같음</p>
+  <p class="abs m giant" style="left:1360px;top:300px" data-b="1"><span class="hl">0</span><span class="t1" style="color:var(--muted)"> / 23</span></p>
+  <p class="abs t3" style="left:1370px;top:580px;width:440px;font-weight:700" data-b="1">뒤집기·젓기 경계 23개 중<br>색으로 찾은 수</p>
+  
+  <aside class="notes">근거 그림: fig5_timeline_2.png (experiments/boundary_detection/20261020_s1bench_unified/report/figures/). 주황 X가 놓친 정답 경계.</aside>
+<div class="draft-flag opt">19·20 ①안 지금 그대로 · 20쪽</div>
+</section>
+
+<section class="slide c19" data-sec="11" data-part="시도① 색 히스토그램" data-name="방법 1 · 색 히스토그램" data-auto="1000">
+  <aside class="script">처음엔 색을 봤습니다. 기름만 있던 팬에 → 양파와 베이컨이 들어가면 색이 확 바뀌죠. 이 순간을 단계가 바뀐 곳으로 봅니다. 재료 넣는 순간은 잘 잡았습니다.</aside>
+  <h2 class="t2 kt">재료가 들어가 색이 확 바뀌면, <span class="mk">단계가 바뀐 것</span></h2>
+  <div class="abs row" style="left:120px;right:120px;top:240px;gap:60px;align-items:flex-start">
+    <div style="flex:1" data-b="0"><div class="photo" style="position:relative;height:330px"><video class="clip" src="../assets/video/clips/pasta_20_hd.mp4" muted playsinline loop preload="auto"></video></div><p class="t2" style="margin-top:12px"><span class="m hl">0:20</span> 기름 데우기</p><div class="hg"><div class="keep"><b class="m">78%</b><i style="height:117px;background:#2E1F14"></i><span>검정</span></div><div class="keep"><b class="m">22%</b><i style="height:33px;background:#efe8dc"></i><span>흰색</span></div><div class="fade"><b class="m">0%</b><i style="height:4px;background:#c0392b"></i><span>빨강</span></div><div class="fade"><b class="m">0%</b><i style="height:4px;background:#e67e22"></i><span>주황</span></div><div class="fade"><b class="m">0%</b><i style="height:4px;background:#f1c40f"></i><span>노랑</span></div></div></div>
+    <p class="m t1 hl" data-b="1" style="margin-top:110px">→</p>
+    <div style="flex:1" data-b="1"><div class="photo" style="position:relative;height:330px"><video class="clip" src="../assets/video/clips/pasta_100_hd.mp4" muted playsinline loop preload="auto"></video></div><p class="t2" style="margin-top:12px"><span class="m hl">1:40</span> 양파·버섯·베이컨 볶기</p><div class="hg"><div class="keep"><b class="m">53%</b><i style="height:80px;background:#2E1F14"></i><span>검정</span></div><div class="keep"><b class="m">34%</b><i style="height:51px;background:#efe8dc"></i><span>흰색</span></div><div class="fade"><b class="m">6%</b><i style="height:8px;background:#c0392b"></i><span>빨강</span></div><div class="fade"><b class="m">4%</b><i style="height:6px;background:#e67e22"></i><span>주황</span></div><div class="fade"><b class="m">3%</b><i style="height:4px;background:#f1c40f"></i><span>노랑</span></div></div></div>
+  </div>
+  <aside class="notes">장면마다 어떤 색이 얼마나 있는지 세서 색 구성이 확 바뀌는 순간을 단계가 바뀐 곳으로 봅니다. 재료 넣는 순간을 잘 잡습니다.
+비유: 옷 색깔로 사람 구분하기. 사진은 실제 파스타 영상 장면.
+영상 아래 막대(2026-11-20 추가): 이 장면이 어떤 색으로 이루어졌는지 센 실제 값. pasta_20_hd.mp4·pasta_100_hd.mp4 가운데 프레임에서 팬 둘레 타원 안 픽셀을 HSV로 나눔(어두움 V&lt;0.3=검정, 채도&lt;0.22=흰색(밝은 회색 포함), 나머지는 색상각으로 빨강 340~15°·주황 15~35°·노랑 35~65°). 검정 78%→53%, 흰색 22%→34%. 움직임(2026-11-20): 장에 들어오고 1초 뒤 막대가 바닥에서 올라오고, 3초 뒤 빨강·주황·노랑 막대(숫자·이름표 포함)가 사라지고 검정·흰색 막대가 넓어져 남는다. 오른쪽 묶음은 클릭으로 나타난 때부터 같은 순서. 말은 '1초 뒤 막대, 3초 뒤 검정·흰색'에 맞춘다. 실험의 색 히스토그램(HSV 색 분포 차이)과 원리는 같고 칸 나누기는 다름.</aside>
+<div class="draft-flag opt">19·20 ②안 풀이 한 줄 · 19쪽 (20쪽은 그대로)</div>
+</section>
+
+<section class="slide" data-sec="12" data-name="방법">
+  <aside class="script">영상을 단계로 나누는 방법을 조사해서 세 가지로 좁혔고, 셋 다 해 봤습니다. → 색을 보는 방법, → 장면의 의미를 보는 방법, → 그리고 장면을 보고 말로 설명하는 방법입니다.</aside>
+  <h2 class="t2 kt">영상을 단계로 나누는 방법, <span class="mk">세 가지</span>를 시도했습니다</h2>
+  <div class="abs stair" style="left:120px;right:120px;top:270px;height:680px">
+    <div class="st" data-b="1" style="--h:78%"><p class="m n">01</p><p class="nm">색 변화</p><p class="sees">색이 바뀌는 순간</p><p class="out">경계 후보</p><div class="viz"><svg viewBox="0 0 440 172" width="100%" height="120" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0,114.3 L2.2,91.9 L4.4,65.0 L6.6,43.5 L8.8,56.1 L11.1,53.5 L13.3,57.4 L15.5,69.7 L17.7,69.3 L19.9,60.6 L22.1,65.9 L24.3,72.8 L26.5,79.4 L28.7,91.1 L31.0,96.1 L33.2,93.5 L35.4,95.3 L37.6,92.8 L39.8,88.2 L42.0,94.6 L44.2,96.6 L46.4,95.1 L48.6,93.5 L50.9,97.1 L53.1,98.0 L55.3,94.7 L57.5,96.0 L59.7,99.9 L61.9,102.0 L64.1,90.0 L66.3,90.6 L68.5,86.3 L70.8,76.7 L73.0,64.3 L75.2,64.8 L77.4,67.7 L79.6,68.7 L81.8,53.8 L84.0,53.1 L86.2,53.4 L88.4,52.7 L90.7,52.5 L92.9,75.6 L95.1,81.5 L97.3,86.9 L99.5,74.4 L101.7,68.9 L103.9,71.1 L106.1,62.2 L108.3,56.6 L110.6,68.4 L112.8,60.9 L115.0,58.3 L117.2,63.9 L119.4,71.1 L121.6,68.9 L123.8,83.7 L126.0,84.9 L128.2,92.4 L130.5,93.8 L132.7,90.6 L134.9,77.4 L137.1,67.0 L139.3,69.8 L141.5,72.2 L143.7,80.7 L145.9,97.6 L148.1,108.5 L150.4,106.0 L152.6,106.7 L154.8,106.3 L157.0,106.8 L159.2,109.5 L161.4,111.1 L163.6,109.6 L165.8,104.7 L168.0,98.9 L170.3,88.1 L172.5,85.1 L174.7,81.8 L176.9,82.3 L179.1,69.1 L181.3,69.6 L183.5,75.0 L185.7,75.5 L187.9,74.9 L190.2,87.6 L192.4,92.0 L194.6,81.6 L196.8,82.7 L199.0,60.8 L201.2,60.7 L203.4,39.7 L205.6,41.7 L207.8,39.8 L210.1,63.1 L212.3,63.5 L214.5,76.6 L216.7,79.6 L218.9,63.4 L221.1,52.5 L223.3,39.7 L225.5,39.0 L227.7,33.0 L229.9,44.8 L232.2,50.6 L234.4,55.7 L236.6,45.6 L238.8,31.3 L241.0,21.1 L243.2,23.7 L245.4,18.0 L247.6,30.6 L249.8,52.2 L252.1,69.6 L254.3,72.3 L256.5,85.5 L258.7,89.1 L260.9,83.5 L263.1,82.7 L265.3,72.8 L267.5,62.6 L269.7,61.0 L272.0,57.1 L274.2,50.3 L276.4,49.4 L278.6,55.9 L280.8,56.4 L283.0,60.3 L285.2,64.9 L287.4,63.8 L289.6,65.0 L291.9,56.8 L294.1,48.5 L296.3,23.8 L298.5,22.6 L300.7,14.8 L302.9,29.0 L305.1,40.6 L307.3,70.1 L309.5,87.0 L311.8,101.5 L314.0,102.3 L316.2,95.9 L318.4,82.8 L320.6,74.6 L322.8,60.3 L325.0,36.9 L327.2,37.3 L329.4,40.4 L331.7,12.0 L333.9,14.3 L336.1,34.8 L338.3,40.9 L340.5,50.7 L342.7,78.3 L344.9,84.7 L347.1,86.0 L349.3,94.2 L351.6,93.0 L353.8,93.3 L356.0,95.1 L358.2,87.1 L360.4,75.8 L362.6,62.9 L364.8,50.2 L367.0,52.2 L369.2,59.0 L371.5,66.2 L373.7,75.0 L375.9,94.5 L378.1,98.4 L380.3,101.0 L382.5,101.7 L384.7,107.9 L386.9,108.0 L389.1,88.9 L391.4,82.2 L393.6,72.3 L395.8,59.1 L398.0,41.5 L400.2,33.9 L402.4,21.4 L404.6,29.4 L406.8,39.7 L409.0,45.4 L411.3,63.3 L413.5,70.6 L415.7,71.0 L417.9,56.7 L420.1,62.2 L422.3,61.5 L424.5,73.6 L426.7,65.7 L428.9,72.7 L431.2,78.2 L433.4,78.1 L435.6,75.2 L437.8,94.0 L440.0,111.3" fill="none" stroke="#2E1F14" stroke-width="3" stroke-linejoin="round"/><line x1="68.4" y1="150" x2="68.4" y2="168" stroke="#c9440d" stroke-width="5"/><line x1="115.7" y1="150" x2="115.7" y2="168" stroke="#c9440d" stroke-width="5"/><line x1="195.6" y1="150" x2="195.6" y2="168" stroke="#c9440d" stroke-width="5"/><line x1="221.6" y1="150" x2="221.6" y2="168" stroke="#c9440d" stroke-width="5"/><line x1="251.0" y1="150" x2="251.0" y2="168" stroke="#c9440d" stroke-width="5"/><line x1="325.9" y1="150" x2="325.9" y2="168" stroke="#c9440d" stroke-width="5"/></svg><p class="cap">실제 색 변화 · <b>주황</b> = 사람 경계</p></div></div>
+    <div class="st" data-b="2" style="--h:90%"><p class="m n">02</p><p class="nm">임베딩</p><p class="sees">하는 일이 바뀌는 순간</p><p class="out">경계 후보</p><div class="viz"><div class="sim"><img src="../assets/frames/step2.jpg" alt=""><span class="eq">≈</span><img src="../assets/frames/step3.jpg" alt=""><span class="ne">≠</span><img src="../assets/frames/step5.jpg" alt=""></div><p class="cap">볶기 ≈ 볶기, 볶기 ≠ 끓이기 (개념도)</p></div></div>
+    <div class="st hot" data-b="3" style="--h:100%"><p class="m n">03</p><p class="nm">VLM 파인튜닝</p><p class="sees">장면을 보고 말로</p><p class="out">단계 이름과 시간</p><div class="viz"><div class="minisheet"><img src="../assets/sheet/f108.jpg" alt=""><img src="../assets/sheet/f111.jpg" alt=""><img src="../assets/sheet/f114.jpg" alt=""><img src="../assets/sheet/f117.jpg" alt="" class="hit"><img src="../assets/sheet/f120.jpg" alt=""><img src="../assets/sheet/f123.jpg" alt=""><img src="../assets/sheet/f126.jpg" alt=""><img src="../assets/sheet/f129.jpg" alt=""><img src="../assets/sheet/f132.jpg" alt=""><img src="../assets/sheet/f135.jpg" alt=""><img src="../assets/sheet/f138.jpg" alt=""><img src="../assets/sheet/f141.jpg" alt=""></div><p class="cap"><b>1:57</b> add · beef → 소고기 넣고 볶기</p></div></div>
+  </div>
+  <aside class="notes">카드 아래 그림: 01은 파스타 영상(로보터블 제공, 4:30)을 1.35초 간격으로 뽑아 HSV 색 분포 차이를 잰 실제 곡선(5칸 평균). 봉우리 125·138·151·185·204·247초가 사람 경계 120·136·154·200초와 가깝고, 색이 비슷한 42·71초는 놓친다 → 다음 장으로. 02는 개념도(실제 임베딩 값 아님). 03은 11/20에 뺀 '학생이 쓴 실제 답' 장과 같은 27B 실제 출력.
+클릭마다 카드가 돌아 하나씩 앞으로 옵니다. 점점 더 잘 보게 되는 순서: 색 → 장면의 의미 → 장면과 언어.
+03 = Qwen3.5-27B에 어댑터 하나를 학습(11/13 팀 결정). 운영 앱은 11/14부터 우리 GPU의 27B로 판독하지만 기본 모델(FP8)이고, 학습한 어댑터는 아직 운영 전(마디 4-23·4-30). '학습한 모델이 앱에 들어갔다'고 말하지 않기.</aside>
+<div class="draft-flag opt">19·20 ③안 단어 빼기 · 18쪽 카드</div>
+</section>
+
+<section class="slide c19" data-sec="11" data-part="시도① 색 변화" data-name="방법 1 · 색 히스토그램" data-auto="1000">
+  <aside class="script">처음엔 색을 봤습니다. 기름만 있던 팬에 → 양파와 베이컨이 들어가면 색이 확 바뀌죠. 이 순간을 단계가 바뀐 곳으로 봅니다. 재료 넣는 순간은 잘 잡았습니다.</aside>
+  <h2 class="t2 kt">재료가 들어가 색이 확 바뀌면, <span class="mk">단계가 바뀐 것</span></h2>
+  <div class="abs row" style="left:120px;right:120px;top:240px;gap:60px;align-items:flex-start">
+    <div style="flex:1" data-b="0"><div class="photo" style="position:relative;height:330px"><video class="clip" src="../assets/video/clips/pasta_20_hd.mp4" muted playsinline loop preload="auto"></video></div><p class="t2" style="margin-top:12px"><span class="m hl">0:20</span> 기름 데우기</p><div class="hg"><div class="keep"><b class="m">78%</b><i style="height:117px;background:#2E1F14"></i><span>검정</span></div><div class="keep"><b class="m">22%</b><i style="height:33px;background:#efe8dc"></i><span>흰색</span></div><div class="fade"><b class="m">0%</b><i style="height:4px;background:#c0392b"></i><span>빨강</span></div><div class="fade"><b class="m">0%</b><i style="height:4px;background:#e67e22"></i><span>주황</span></div><div class="fade"><b class="m">0%</b><i style="height:4px;background:#f1c40f"></i><span>노랑</span></div></div></div>
+    <p class="m t1 hl" data-b="1" style="margin-top:110px">→</p>
+    <div style="flex:1" data-b="1"><div class="photo" style="position:relative;height:330px"><video class="clip" src="../assets/video/clips/pasta_100_hd.mp4" muted playsinline loop preload="auto"></video></div><p class="t2" style="margin-top:12px"><span class="m hl">1:40</span> 양파·버섯·베이컨 볶기</p><div class="hg"><div class="keep"><b class="m">53%</b><i style="height:80px;background:#2E1F14"></i><span>검정</span></div><div class="keep"><b class="m">34%</b><i style="height:51px;background:#efe8dc"></i><span>흰색</span></div><div class="fade"><b class="m">6%</b><i style="height:8px;background:#c0392b"></i><span>빨강</span></div><div class="fade"><b class="m">4%</b><i style="height:6px;background:#e67e22"></i><span>주황</span></div><div class="fade"><b class="m">3%</b><i style="height:4px;background:#f1c40f"></i><span>노랑</span></div></div></div>
+  </div>
+  <aside class="notes">장면마다 어떤 색이 얼마나 있는지 세서 색 구성이 확 바뀌는 순간을 단계가 바뀐 곳으로 봅니다. 재료 넣는 순간을 잘 잡습니다.
+비유: 옷 색깔로 사람 구분하기. 사진은 실제 파스타 영상 장면.
+영상 아래 막대(2026-11-20 추가): 이 장면이 어떤 색으로 이루어졌는지 센 실제 값. pasta_20_hd.mp4·pasta_100_hd.mp4 가운데 프레임에서 팬 둘레 타원 안 픽셀을 HSV로 나눔(어두움 V&lt;0.3=검정, 채도&lt;0.22=흰색(밝은 회색 포함), 나머지는 색상각으로 빨강 340~15°·주황 15~35°·노랑 35~65°). 검정 78%→53%, 흰색 22%→34%. 움직임(2026-11-20): 장에 들어오고 1초 뒤 막대가 바닥에서 올라오고, 3초 뒤 빨강·주황·노랑 막대(숫자·이름표 포함)가 사라지고 검정·흰색 막대가 넓어져 남는다. 오른쪽 묶음은 클릭으로 나타난 때부터 같은 순서. 말은 '1초 뒤 막대, 3초 뒤 검정·흰색'에 맞춘다. 실험의 색 히스토그램(HSV 색 분포 차이)과 원리는 같고 칸 나누기는 다름.</aside>
+<div class="draft-flag opt">19·20 ③안 단어 빼기 · 19쪽 (위 이름표)</div>
+</section>
+
+<section class="slide" data-sec="8" data-part="시도① 색 변화" data-name="방법 1 · 한계">
+  <aside class="script">그런데 젓기나 뒤집기는 색이 그대로입니다. → 필라프 영상에서 이런 경계가 23개 있었는데 하나도 못 잡았습니다.</aside>
+  <h2 class="t2 kt">젓기·뒤집기는 색이 그대로라 <span class="mk">못 잡습니다</span></h2>
+  <div class="abs row" style="left:120px;top:300px;gap:24px" data-b="0">
+    <div class="photo" style="position:relative;width:580px;height:470px"><video class="clip" src="../assets/video/clips/pasta_165_hd.mp4" muted playsinline loop preload="auto"></video></div>
+    <div class="photo" style="position:relative;width:580px;height:470px"><video class="clip" src="../assets/video/clips/pasta_190_hd.mp4" muted playsinline loop preload="auto"></video></div>
+  </div>
+  <p class="abs t2" style="left:120px;top:800px;width:1184px" data-b="0">2:45와 3:10, 하는 일은 바뀌어도 색은 거의 같음</p>
+  <p class="abs m giant" style="left:1360px;top:300px" data-b="1"><span class="hl">0</span><span class="t1" style="color:var(--muted)"> / 23</span></p>
+  <p class="abs t3" style="left:1370px;top:580px;width:440px;font-weight:700" data-b="1">뒤집기·젓기 경계 23개 중<br>색으로 찾은 수</p>
+  
+  <aside class="notes">근거 그림: fig5_timeline_2.png (experiments/boundary_detection/20261020_s1bench_unified/report/figures/). 주황 X가 놓친 정답 경계.</aside>
+<div class="draft-flag opt">19·20 ③안 단어 빼기 · 20쪽 (위 이름표)</div>
+</section>
+
+<section class="slide" data-sec="8" data-part="시도① 색 히스토그램" data-name="방법 1 · 색 히스토그램이란">
+  <aside class="script">색 히스토그램은 장면 속 색을 종류별로 몇 칸인지 세어 놓은 막대그래프입니다. → 이 장면은 검은 팬이 대부분이라 검정 막대가 가장 깁니다.</aside>
+  <h2 class="t2 kt">색 히스토그램 = 장면 속 색을 <span class="mk">종류별로 센 막대</span></h2>
+  <div class="abs row" style="left:120px;right:120px;top:290px;gap:80px;align-items:flex-end">
+    <div style="flex:1"><img src="img/pasta_20.jpg" alt="" style="display:block;width:100%;height:560px;object-fit:cover;border-radius:18px"><p class="t3" style="margin-top:16px;font-weight:700"><span class="m hl">0:20</span> 기름 데우기 장면</p></div>
+    <div style="flex:1" data-b="1"><div class="hg" style="height:460px"><div><b class="m">78%</b><i style="height:331px;background:#2E1F14"></i><span>검정</span></div><div><b class="m">22%</b><i style="height:93px;background:#efe8dc"></i><span>흰색</span></div><div><b class="m">0%</b><i style="height:4px;background:#c0392b"></i><span>빨강</span></div><div><b class="m">0%</b><i style="height:4px;background:#e67e22"></i><span>주황</span></div><div><b class="m">0%</b><i style="height:4px;background:#f1c40f"></i><span>노랑</span></div></div><p class="t3" style="margin-top:16px;font-weight:700;color:var(--muted);text-align:center">팬 부분만 센 비율</p></div>
+  </div>
+  <aside class="notes">[시안] 막대 값은 이 시안을 만들며 직접 잰 값: pasta_20_hd.mp4 가운데 프레임, 팬 둘레 타원 안 픽셀을 HSV로 나눔(어두움 V&lt;0.3=검정, 채도&lt;0.22=흰색(밝은 회색 포함), 나머지는 색상각으로 빨강·주황·노랑). 발표 실험의 색 히스토그램 계산(HSV 색 분포)과 같은 원리지만 칸 나누기는 다름.</aside>
+<div class="draft-flag opt">19·20 ④안 설명 장 1장 추가 · 19쪽 앞에 새 장</div>
+</section>
+
+<section class="slide c19" data-sec="11" data-part="시도① 색 히스토그램" data-name="방법 1 · 색 히스토그램" data-auto="1000">
+  <aside class="script">처음엔 색을 봤습니다. 기름만 있던 팬에 → 양파와 베이컨이 들어가면 색이 확 바뀌죠. 이 순간을 단계가 바뀐 곳으로 봅니다. 재료 넣는 순간은 잘 잡았습니다.</aside>
+  <h2 class="t2 kt">재료가 들어가 색이 확 바뀌면, <span class="mk">단계가 바뀐 것</span></h2>
+  <div class="abs row" style="left:120px;right:120px;top:240px;gap:60px;align-items:flex-start">
+    <div style="flex:1" data-b="0"><div class="photo" style="position:relative;height:330px"><video class="clip" src="../assets/video/clips/pasta_20_hd.mp4" muted playsinline loop preload="auto"></video></div><p class="t2" style="margin-top:12px"><span class="m hl">0:20</span> 기름 데우기</p><div class="hg"><div class="keep"><b class="m">78%</b><i style="height:117px;background:#2E1F14"></i><span>검정</span></div><div class="keep"><b class="m">22%</b><i style="height:33px;background:#efe8dc"></i><span>흰색</span></div><div class="fade"><b class="m">0%</b><i style="height:4px;background:#c0392b"></i><span>빨강</span></div><div class="fade"><b class="m">0%</b><i style="height:4px;background:#e67e22"></i><span>주황</span></div><div class="fade"><b class="m">0%</b><i style="height:4px;background:#f1c40f"></i><span>노랑</span></div></div></div>
+    <p class="m t1 hl" data-b="1" style="margin-top:110px">→</p>
+    <div style="flex:1" data-b="1"><div class="photo" style="position:relative;height:330px"><video class="clip" src="../assets/video/clips/pasta_100_hd.mp4" muted playsinline loop preload="auto"></video></div><p class="t2" style="margin-top:12px"><span class="m hl">1:40</span> 양파·버섯·베이컨 볶기</p><div class="hg"><div class="keep"><b class="m">53%</b><i style="height:80px;background:#2E1F14"></i><span>검정</span></div><div class="keep"><b class="m">34%</b><i style="height:51px;background:#efe8dc"></i><span>흰색</span></div><div class="fade"><b class="m">6%</b><i style="height:8px;background:#c0392b"></i><span>빨강</span></div><div class="fade"><b class="m">4%</b><i style="height:6px;background:#e67e22"></i><span>주황</span></div><div class="fade"><b class="m">3%</b><i style="height:4px;background:#f1c40f"></i><span>노랑</span></div></div></div>
+  </div>
+  <aside class="notes">장면마다 어떤 색이 얼마나 있는지 세서 색 구성이 확 바뀌는 순간을 단계가 바뀐 곳으로 봅니다. 재료 넣는 순간을 잘 잡습니다.
+비유: 옷 색깔로 사람 구분하기. 사진은 실제 파스타 영상 장면.
+영상 아래 막대(2026-11-20 추가): 이 장면이 어떤 색으로 이루어졌는지 센 실제 값. pasta_20_hd.mp4·pasta_100_hd.mp4 가운데 프레임에서 팬 둘레 타원 안 픽셀을 HSV로 나눔(어두움 V&lt;0.3=검정, 채도&lt;0.22=흰색(밝은 회색 포함), 나머지는 색상각으로 빨강 340~15°·주황 15~35°·노랑 35~65°). 검정 78%→53%, 흰색 22%→34%. 움직임(2026-11-20): 장에 들어오고 1초 뒤 막대가 바닥에서 올라오고, 3초 뒤 빨강·주황·노랑 막대(숫자·이름표 포함)가 사라지고 검정·흰색 막대가 넓어져 남는다. 오른쪽 묶음은 클릭으로 나타난 때부터 같은 순서. 말은 '1초 뒤 막대, 3초 뒤 검정·흰색'에 맞춘다. 실험의 색 히스토그램(HSV 색 분포 차이)과 원리는 같고 칸 나누기는 다름.</aside>
+<div class="draft-flag opt">19·20 ④안 · 그다음 19쪽 (그대로)</div>
+</section>
+
+<section class="slide c19" data-sec="11" data-part="시도① 색 히스토그램" data-name="방법 1 · 색 히스토그램" data-auto="1000">
+  <aside class="script">처음엔 색을 봤습니다. 기름만 있던 팬에 → 양파와 베이컨이 들어가면 색이 확 바뀌죠. 이 순간을 단계가 바뀐 곳으로 봅니다. 재료 넣는 순간은 잘 잡았습니다.</aside>
+  <h2 class="t2 kt">재료가 들어가 색이 확 바뀌면, <span class="mk">단계가 바뀐 것</span></h2>
+  <div class="abs row" style="left:120px;right:120px;top:240px;gap:60px;align-items:flex-start">
+    <div style="flex:1" data-b="0"><div class="photo" style="position:relative;height:330px"><video class="clip" src="../assets/video/clips/pasta_20_hd.mp4" muted playsinline loop preload="auto"></video></div><p class="t2" style="margin-top:12px"><span class="m hl">0:20</span> 기름 데우기</p><div class="hg"><div class="keep"><b class="m">78%</b><i style="height:117px;background:#2E1F14"></i><span>검정</span></div><div class="keep"><b class="m">22%</b><i style="height:33px;background:#efe8dc"></i><span>흰색</span></div><div class="fade"><b class="m">0%</b><i style="height:4px;background:#c0392b"></i><span>빨강</span></div><div class="fade"><b class="m">0%</b><i style="height:4px;background:#e67e22"></i><span>주황</span></div><div class="fade"><b class="m">0%</b><i style="height:4px;background:#f1c40f"></i><span>노랑</span></div></div></div>
+    <p class="m t1 hl" data-b="1" style="margin-top:110px">→</p>
+    <div style="flex:1" data-b="1"><div class="photo" style="position:relative;height:330px"><video class="clip" src="../assets/video/clips/pasta_100_hd.mp4" muted playsinline loop preload="auto"></video></div><p class="t2" style="margin-top:12px"><span class="m hl">1:40</span> 양파·버섯·베이컨 볶기</p><div class="hg"><div class="keep"><b class="m">53%</b><i style="height:80px;background:#2E1F14"></i><span>검정</span></div><div class="keep"><b class="m">34%</b><i style="height:51px;background:#efe8dc"></i><span>흰색</span></div><div class="fade"><b class="m">6%</b><i style="height:8px;background:#c0392b"></i><span>빨강</span></div><div class="fade"><b class="m">4%</b><i style="height:6px;background:#e67e22"></i><span>주황</span></div><div class="fade"><b class="m">3%</b><i style="height:4px;background:#f1c40f"></i><span>노랑</span></div></div></div>
+  </div>
+  <aside class="notes">[시안] 영상 아래 막대는 이 시안을 만들며 직접 잰 값(④안 메모와 같은 방법, 팬 부분). 검정 78%→53%, 흰색 22%→34%. 장면마다 어떤 색이 얼마나 있는지 세서 색 구성이 확 바뀌는 순간을 단계가 바뀐 곳으로 봅니다. 재료 넣는 순간을 잘 잡습니다.
+비유: 옷 색깔로 사람 구분하기. 사진은 실제 파스타 영상 장면.
+영상 아래 막대(2026-11-20 추가): 이 장면이 어떤 색으로 이루어졌는지 센 실제 값. pasta_20_hd.mp4·pasta_100_hd.mp4 가운데 프레임에서 팬 둘레 타원 안 픽셀을 HSV로 나눔(어두움 V&lt;0.3=검정, 채도&lt;0.22=흰색(밝은 회색 포함), 나머지는 색상각으로 빨강 340~15°·주황 15~35°·노랑 35~65°). 검정 78%→53%, 흰색 22%→34%. 움직임(2026-11-20): 장에 들어오고 1초 뒤 막대가 바닥에서 올라오고, 3초 뒤 빨강·주황·노랑 막대(숫자·이름표 포함)가 사라지고 검정·흰색 막대가 넓어져 남는다. 오른쪽 묶음은 클릭으로 나타난 때부터 같은 순서. 말은 '1초 뒤 막대, 3초 뒤 검정·흰색'에 맞춘다. 실험의 색 히스토그램(HSV 색 분포 차이)과 원리는 같고 칸 나누기는 다름.</aside>
+<div class="draft-flag opt">19·20 ⑤안 실제 색 막대를 전·후로 · 19쪽 (20쪽은 그대로)</div>
+</section>
+
+<section class="slide v22" data-sec="19" data-name="방법 1·2 · 비교" data-part="시도①② 59가지 비교" data-auto="1000">
+  <aside class="script">색과 임베딩만 해 본 게 아닙니다. 59가지 방법을 사람이 검수한 영상 32편, 경계 419개로 비교했습니다. → 임베딩, 무엇을 하는 장면인지 읽는 방법은 재료 넣기와 소스 붓기를 잘 잡았고, → 색 히스토그램, 화면 색이 얼마나 바뀌었는지만 보는 방법은 그보다 낮았습니다. 뒤집기는 둘 다 잘 못 잡았습니다. 그래서 장면을 직접 읽는 단계가 필요했습니다.</aside>
+  <h2 class="t2 kt">59가지 방법을 사람 라벨로 비교하니, <span class="mk">잡는 장면이 달랐습니다</span></h2>
+  <div class="abs fam2" style="left:120px;right:120px;top:260px">
+    <div class="band own" data-b="1">
+      <div class="who"><div><p class="nm">임베딩</p><p class="ds">무엇을 하는 장면인지<br>읽는 눈</p></div><div class="vis"><img src="../assets/frames/step3.jpg" alt=""><span>“볶는 중”</span></div></div>
+      <div class="chs"><div class="ch win"><span>재료 넣기</span><b class="m">0.79</b></div><div class="ch win"><span>소스·기름 붓기</span><b class="m">0.83</b></div><div class="ch"><span>뒤집기</span><b class="m rng">0.40~0.45</b></div><div class="ch win"><span>불 켜기·예열</span><b class="m rng">0.49~0.55</b></div></div>
+    </div>
+    <div class="band" data-b="2">
+      <div class="who"><div><p class="nm">색 히스토그램</p><p class="ds">화면 색이 얼마나<br>바뀌었는지 보는 눈</p></div><div class="vis"><svg viewBox="0 0 180 120" aria-hidden="true"><rect x="6" y="70" width="22" height="46" fill="#7a4a2a"/><rect x="34" y="40" width="22" height="76" fill="#c9440d"/><rect x="62" y="20" width="22" height="96" fill="#e8a33d"/><rect x="90" y="56" width="22" height="60" fill="#f2d27a"/><rect x="118" y="80" width="22" height="36" fill="#7da35a"/><rect x="146" y="92" width="22" height="24" fill="#4f7a3a"/></svg><span>색 분포</span></div></div>
+      <div class="chs"><div class="ch"><span>재료 넣기</span><b class="m">0.51</b></div><div class="ch"><span>소스·기름 붓기</span><b class="m">0.60</b></div><div class="ch"><span>뒤집기</span><b class="m">0.43</b></div><div class="ch"><span>불 켜기·예열</span><b class="m rng">0.40~0.41</b></div></div>
+    </div>
+    <p class="key">숫자 = 사람이 표시한 경계 ±3초 안에 후보가 있던 비율 (높을수록 좋음)</p>
+  </div>
+  <aside class="notes">화면 출처 줄 원문: 값 = 사람이 표시한 경계 ±3초 안에 후보가 있던 비율(계열 평균, 분당 후보 4개). 사람 검수 영상 32편, 경계 419개. 같은 수를 고르게 뿌린 우연 수준은 사건마다 0.17~0.48
+기본 계열: 기준선 2, Gemma 임베딩 22, CLIP 4, 색·질감 17, 픽셀 움직임 14 = 59개.
+임베딩은 팬 안 내용물이 바뀌는 순간, 움직임은 손동작을 잡는다. 양념 투입은 S1으로 기대할 수 없다 → 그래서 S3에서 직접 읽어야 한다.
+같은 예산에서 섞으면 손해: Gemma·KTS 4개 0.730 vs Gemma 2 + 차분 2 0.635.
+뒤집기 18개 중 17개가 필라프3 한 편(스프레드시트). 출처: experiments/boundary_detection/20261020_s1bench_unified/report/body.md 5절.</aside>
+<div class="draft-flag">고를 것 · 의견 5 A안 (B·C안은 안모음.html)</div>
+<div class="draft-flag opt">22 A안 위아래 두 줄 비교</div>
+</section>
+
+<section class="slide v22b" data-sec="12" data-name="방법 1·2 · 비교" data-part="시도①② 59가지 비교">
+  <aside class="script">59가지 방법을 사람이 검수한 영상 32편, 경계 419개로 비교했습니다. → 재료 넣기, → 소스 붓기, → 불 켜기와 예열은 무엇을 하는 장면인지 읽는 임베딩이 더 잘 잡았습니다.</aside>
+  <h2 class="t2 kt">재료 넣기·붓기는 <span class="hl">임베딩</span>이 더 잘 잡았습니다</h2>
+  <div class="abs kpairs" style="left:120px;right:120px;top:260px">
+    <div data-b="1"><div class="kp"><p class="ks">재료 넣기</p><div class="kl"><span class="kw own">임베딩</span><div class="kb win"><div class="kq"><span class="kf" style="width:79%"></span></div><b class="m">0.79</b></div></div><div class="kl"><span class="kw">색 히스토그램</span><div class="kb"><div class="kq"><span class="kf" style="width:51%"></span></div><b class="m">0.51</b></div></div></div></div>
+    <div data-b="2"><div class="kp"><p class="ks">소스·기름 붓기</p><div class="kl"><span class="kw own">임베딩</span><div class="kb win"><div class="kq"><span class="kf" style="width:83%"></span></div><b class="m">0.83</b></div></div><div class="kl"><span class="kw">색 히스토그램</span><div class="kb"><div class="kq"><span class="kf" style="width:60%"></span></div><b class="m">0.60</b></div></div></div></div>
+    <div data-b="3"><div class="kp"><p class="ks">불 켜기·예열</p><div class="kl"><span class="kw own">임베딩</span><div class="kb win"><div class="kq"><span class="kf" style="width:49%"></span><span class="kf rg" style="left:49%;width:6%"></span></div><b class="m">0.49~0.55</b></div></div><div class="kl"><span class="kw">색 히스토그램</span><div class="kb"><div class="kq"><span class="kf" style="width:40%"></span><span class="kf rg" style="left:40%;width:1%"></span></div><b class="m">0.40~0.41</b></div></div></div></div>
+  </div>
+  <p class="abs key" style="left:0;right:0;top:960px">숫자 = 사람이 표시한 경계 ±3초 안에 후보가 있던 비율 (높을수록 좋음)</p>
+  <aside class="notes">[2026-11-20] 원래 한 장(5행 표)을 두 장으로 나눈 첫째 장. '소금·후추 조금' 행은 뺌(어떤 방법도 0.25~0.41, 우연 수준).
+숫자 = 사람이 표시한 경계 ±3초 안에 후보가 있던 비율(높을수록 좋음, 계열 평균, 분당 후보 4개).
+화면 출처 줄 원문: 값 = 사람이 표시한 경계 ±3초 안에 후보가 있던 비율(계열 평균, 분당 후보 4개). 사람 검수 영상 32편, 경계 419개. 같은 수를 고르게 뿌린 우연 수준은 사건마다 0.17~0.48
+기본 계열: 기준선 2, Gemma 임베딩 22, CLIP 4, 색·질감 17, 픽셀 움직임 14 = 59개.
+임베딩은 팬 안 내용물이 바뀌는 순간, 움직임은 손동작을 잡는다. 양념 투입은 S1으로 기대할 수 없다 → 그래서 S3에서 직접 읽어야 한다.
+같은 예산에서 섞으면 손해: Gemma·KTS 4개 0.730 vs Gemma 2 + 차분 2 0.635.
+뒤집기 18개 중 17개가 필라프3 한 편(스프레드시트). 출처: experiments/boundary_detection/20261020_s1bench_unified/report/body.md 5절.</aside>
+<div class="draft-flag opt">22 B안 두 장으로 · 첫째 장</div>
+</section>
+
+<section class="slide v22b" data-sec="9" data-name="방법 1·2 · 비교" data-part="시도①② 59가지 비교">
+  <aside class="script">하지만 뒤집기는 둘 다 잘 못 잡았습니다. → 그래서 장면을 직접 읽는 단계가 필요했습니다.</aside>
+  <h2 class="t2 kt">뒤집기는 <span class="mk">둘 다 잘 못 잡았습니다</span></h2>
+  <div class="abs kpairs one" style="left:120px;right:120px;top:330px">
+    <div><div class="kp"><p class="ks">뒤집기</p><div class="kl"><span class="kw own">임베딩</span><div class="kb"><div class="kq"><span class="kf" style="width:40%"></span><span class="kf rg" style="left:40%;width:5%"></span></div><b class="m">0.40~0.45</b></div></div><div class="kl"><span class="kw">색 히스토그램</span><div class="kb"><div class="kq"><span class="kf" style="width:43%"></span></div><b class="m">0.43</b></div></div></div></div>
+  </div>
+  <p class="abs t2 ctr" style="left:0;right:0;top:720px" data-b="1">그래서 <span class="hl">장면을 직접 읽는</span> 단계가 필요했습니다</p>
+  <p class="abs key" style="left:0;right:0;top:960px">숫자 = 사람이 표시한 경계 ±3초 안에 후보가 있던 비율 (높을수록 좋음)</p>
+  <aside class="notes">[시안] B안 둘째 장. 뒤집기 경계 18개 중 17개가 필라프 영상 한 편(원래 22장 메모).</aside>
+<div class="draft-flag opt">22 B안 두 장으로 · 둘째 장</div>
+</section>
+
+<section class="slide v22c" data-sec="12" data-name="방법 1·2 · 비교" data-part="시도①② 59가지 비교" data-auto="1000">
+  <aside class="script">색과 임베딩만 해 본 게 아닙니다. 59가지 방법을 사람이 검수한 영상 32편, 경계 419개로 비교했습니다. → 재료 넣기, → 소스 붓기, → 불 켜기와 예열은 무엇을 하는 장면인지 읽는 임베딩이 더 잘 잡았습니다.</aside>
+  <h2 class="t2 kt">재료 넣기·붓기는 <span class="hl">임베딩</span>이 더 잘 잡았습니다</h2>
+  <div class="abs kpairs" style="left:120px;right:120px;top:250px">
+    <div data-b="1"><div class="kp"><p class="ks">재료 넣기</p><div class="kl"><span class="kw own">임베딩</span><div class="kb win"><div class="kq"><span class="kf" style="width:79%"></span></div><b class="m">0.79</b></div></div><div class="kl"><span class="kw">색 히스토그램</span><div class="kb"><div class="kq"><span class="kf" style="width:51%"></span></div><b class="m">0.51</b></div></div></div></div>
+    <div data-b="2"><div class="kp"><p class="ks">소스·기름 붓기</p><div class="kl"><span class="kw own">임베딩</span><div class="kb win"><div class="kq"><span class="kf" style="width:83%"></span></div><b class="m">0.83</b></div></div><div class="kl"><span class="kw">색 히스토그램</span><div class="kb"><div class="kq"><span class="kf" style="width:60%"></span></div><b class="m">0.60</b></div></div></div></div>
+    <div data-b="3"><div class="kp"><p class="ks">불 켜기·예열</p><div class="kl"><span class="kw own">임베딩</span><div class="kb win"><div class="kq"><span class="kf" style="width:49%"></span><span class="kf rg" style="left:49%;width:6%"></span></div><b class="m">0.49~0.55</b></div></div><div class="kl"><span class="kw">색 히스토그램</span><div class="kb"><div class="kq"><span class="kf" style="width:40%"></span><span class="kf rg" style="left:40%;width:1%"></span></div><b class="m">0.40~0.41</b></div></div></div></div>
+  </div>
+  <p class="abs key" style="left:0;right:0;top:900px">숫자 = 사람이 표시한 경계 ±3초 안에 후보가 있던 비율 (높을수록 좋음)</p>
+  <aside class="notes">[2026-11-20] 원래 한 장(5행 표)을 두 장으로 나눈 첫째 장. '소금·후추 조금' 행은 뺌(어떤 방법도 0.25~0.41, 우연 수준).
+숫자 = 사람이 표시한 경계 ±3초 안에 후보가 있던 비율(높을수록 좋음, 계열 평균, 분당 후보 4개).
+화면 출처 줄 원문: 값 = 사람이 표시한 경계 ±3초 안에 후보가 있던 비율(계열 평균, 분당 후보 4개). 사람 검수 영상 32편, 경계 419개. 같은 수를 고르게 뿌린 우연 수준은 사건마다 0.17~0.48
+기본 계열: 기준선 2, Gemma 임베딩 22, CLIP 4, 색·질감 17, 픽셀 움직임 14 = 59개.
+임베딩은 팬 안 내용물이 바뀌는 순간, 움직임은 손동작을 잡는다. 양념 투입은 S1으로 기대할 수 없다 → 그래서 S3에서 직접 읽어야 한다.
+같은 예산에서 섞으면 손해: Gemma·KTS 4개 0.730 vs Gemma 2 + 차분 2 0.635.
+뒤집기 18개 중 17개가 필라프3 한 편(스프레드시트). 출처: experiments/boundary_detection/20261020_s1bench_unified/report/body.md 5절.</aside>
+<div class="draft-flag opt">22 C안 표 유지 · 열 제목 크게 · 3행</div>
+</section>
+
+<section class="slide o18" data-sec="6" data-name="방법 1" data-part="03 기술">
+  <aside class="script">첫 번째는 색을 보는 방법입니다. 색이 확 바뀌는 순간을 단계가 바뀐 곳으로 봅니다.</aside>
+  <p class="abs m o18no" style="left:120px;top:120px">01</p>
+  <h2 class="abs o18nm" style="left:120px;top:250px">색 히스토그램</h2>
+  <p class="abs o18say" style="left:120px;top:400px">색이 바뀌는 순간</p>
+  <div class="abs o18curve" style="left:120px;right:120px;top:560px;height:330px"><svg viewBox="0 0 440 172" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0,114.3 L2.2,91.9 L4.4,65.0 L6.6,43.5 L8.8,56.1 L11.1,53.5 L13.3,57.4 L15.5,69.7 L17.7,69.3 L19.9,60.6 L22.1,65.9 L24.3,72.8 L26.5,79.4 L28.7,91.1 L31.0,96.1 L33.2,93.5 L35.4,95.3 L37.6,92.8 L39.8,88.2 L42.0,94.6 L44.2,96.6 L46.4,95.1 L48.6,93.5 L50.9,97.1 L53.1,98.0 L55.3,94.7 L57.5,96.0 L59.7,99.9 L61.9,102.0 L64.1,90.0 L66.3,90.6 L68.5,86.3 L70.8,76.7 L73.0,64.3 L75.2,64.8 L77.4,67.7 L79.6,68.7 L81.8,53.8 L84.0,53.1 L86.2,53.4 L88.4,52.7 L90.7,52.5 L92.9,75.6 L95.1,81.5 L97.3,86.9 L99.5,74.4 L101.7,68.9 L103.9,71.1 L106.1,62.2 L108.3,56.6 L110.6,68.4 L112.8,60.9 L115.0,58.3 L117.2,63.9 L119.4,71.1 L121.6,68.9 L123.8,83.7 L126.0,84.9 L128.2,92.4 L130.5,93.8 L132.7,90.6 L134.9,77.4 L137.1,67.0 L139.3,69.8 L141.5,72.2 L143.7,80.7 L145.9,97.6 L148.1,108.5 L150.4,106.0 L152.6,106.7 L154.8,106.3 L157.0,106.8 L159.2,109.5 L161.4,111.1 L163.6,109.6 L165.8,104.7 L168.0,98.9 L170.3,88.1 L172.5,85.1 L174.7,81.8 L176.9,82.3 L179.1,69.1 L181.3,69.6 L183.5,75.0 L185.7,75.5 L187.9,74.9 L190.2,87.6 L192.4,92.0 L194.6,81.6 L196.8,82.7 L199.0,60.8 L201.2,60.7 L203.4,39.7 L205.6,41.7 L207.8,39.8 L210.1,63.1 L212.3,63.5 L214.5,76.6 L216.7,79.6 L218.9,63.4 L221.1,52.5 L223.3,39.7 L225.5,39.0 L227.7,33.0 L229.9,44.8 L232.2,50.6 L234.4,55.7 L236.6,45.6 L238.8,31.3 L241.0,21.1 L243.2,23.7 L245.4,18.0 L247.6,30.6 L249.8,52.2 L252.1,69.6 L254.3,72.3 L256.5,85.5 L258.7,89.1 L260.9,83.5 L263.1,82.7 L265.3,72.8 L267.5,62.6 L269.7,61.0 L272.0,57.1 L274.2,50.3 L276.4,49.4 L278.6,55.9 L280.8,56.4 L283.0,60.3 L285.2,64.9 L287.4,63.8 L289.6,65.0 L291.9,56.8 L294.1,48.5 L296.3,23.8 L298.5,22.6 L300.7,14.8 L302.9,29.0 L305.1,40.6 L307.3,70.1 L309.5,87.0 L311.8,101.5 L314.0,102.3 L316.2,95.9 L318.4,82.8 L320.6,74.6 L322.8,60.3 L325.0,36.9 L327.2,37.3 L329.4,40.4 L331.7,12.0 L333.9,14.3 L336.1,34.8 L338.3,40.9 L340.5,50.7 L342.7,78.3 L344.9,84.7 L347.1,86.0 L349.3,94.2 L351.6,93.0 L353.8,93.3 L356.0,95.1 L358.2,87.1 L360.4,75.8 L362.6,62.9 L364.8,50.2 L367.0,52.2 L369.2,59.0 L371.5,66.2 L373.7,75.0 L375.9,94.5 L378.1,98.4 L380.3,101.0 L382.5,101.7 L384.7,107.9 L386.9,108.0 L389.1,88.9 L391.4,82.2 L393.6,72.3 L395.8,59.1 L398.0,41.5 L400.2,33.9 L402.4,21.4 L404.6,29.4 L406.8,39.7 L409.0,45.4 L411.3,63.3 L413.5,70.6 L415.7,71.0 L417.9,56.7 L420.1,62.2 L422.3,61.5 L424.5,73.6 L426.7,65.7 L428.9,72.7 L431.2,78.2 L433.4,78.1 L435.6,75.2 L437.8,94.0 L440.0,111.3" fill="none" stroke="#2E1F14" stroke-width="3" stroke-linejoin="round"/><line x1="68.4" y1="150" x2="68.4" y2="168" stroke="#c9440d" stroke-width="5"/><line x1="115.7" y1="150" x2="115.7" y2="168" stroke="#c9440d" stroke-width="5"/><line x1="195.6" y1="150" x2="195.6" y2="168" stroke="#c9440d" stroke-width="5"/><line x1="221.6" y1="150" x2="221.6" y2="168" stroke="#c9440d" stroke-width="5"/><line x1="251.0" y1="150" x2="251.0" y2="168" stroke="#c9440d" stroke-width="5"/><line x1="325.9" y1="150" x2="325.9" y2="168" stroke="#c9440d" stroke-width="5"/></svg></div>
+  <aside class="notes">[시안 18쪽 ①] 세 방법을 한 장씩. 곡선은 원래 18쪽 카드의 실제 색 변화 곡선(주황 선 = 사람 경계). 카드 아래 그림: 01은 파스타 영상(로보터블 제공, 4:30)을 1.35초 간격으로 뽑아 HSV 색 분포 차이를 잰 실제 곡선(5칸 평균). 봉우리 125·138·151·185·204·247초가 사람 경계 120·136·154·200초와 가깝고, 색이 비슷한 42·71초는 놓친다 → 다음 장으로. 02는 개념도(실제 임베딩 값 아님). 03은 11/20에 뺀 '학생이 쓴 실제 답' 장과 같은 27B 실제 출력.
+클릭마다 카드가 돌아 하나씩 앞으로 옵니다. 점점 더 잘 보게 되는 순서: 색 → 장면의 의미 → 장면과 언어.
+03 = Qwen3.5-27B에 어댑터 하나를 학습(11/13 팀 결정). 운영 앱은 11/14부터 우리 GPU의 27B로 판독하지만 기본 모델(FP8)이고, 학습한 어댑터는 아직 운영 전(마디 4-23·4-30). '학습한 모델이 앱에 들어갔다'고 말하지 않기.</aside>
+<div class="draft-flag opt">18쪽 ①안 세 장으로 나누기 · 1/3</div>
+</section>
+
+<section class="slide o18" data-sec="6" data-name="방법 2" data-part="03 기술">
+  <aside class="script">두 번째는 장면의 의미를 보는 임베딩입니다. 볶기와 볶기는 비슷하고, 볶기와 끓이기는 다르다고 봅니다.</aside>
+  <p class="abs m o18no" style="left:120px;top:120px">02</p>
+  <h2 class="abs o18nm" style="left:120px;top:250px">임베딩</h2>
+  <p class="abs o18say" style="left:120px;top:400px">하는 일이 바뀌는 순간</p>
+  <div class="abs" style="left:120px;right:120px;top:560px"><div class="o18sim" style="height:330px"><img src="../assets/frames/step2.jpg" alt=""><b>≈</b><img src="../assets/frames/step3.jpg" alt=""><b class="ne">≠</b><img src="../assets/frames/step5.jpg" alt=""></div></div>
+  <aside class="notes">[시안 18쪽 ①] 사진 셋은 개념도(실제 임베딩 값 아님): 볶기 ≈ 볶기, 볶기 ≠ 끓이기.</aside>
+<div class="draft-flag opt">18쪽 ①안 세 장으로 나누기 · 2/3</div>
+</section>
+
+<section class="slide o18" data-sec="7" data-name="방법 3" data-part="03 기술">
+  <aside class="script">세 번째는 장면을 보고 말로 설명하는 VLM입니다. 1분 57초, 소고기 넣고 볶기처럼 단계 이름과 시간까지 나옵니다.</aside>
+  <p class="abs m o18no hl" style="left:120px;top:120px">03</p>
+  <h2 class="abs o18nm hl" style="left:120px;top:250px">VLM 파인튜닝</h2>
+  <p class="abs o18say" style="left:120px;top:400px">장면을 보고 말로</p>
+  <div class="abs" style="left:120px;top:540px;width:900px"><div class="o18sheet"><img src="../assets/sheet/f108.jpg" alt=""><img src="../assets/sheet/f111.jpg" alt=""><img src="../assets/sheet/f114.jpg" alt=""><img src="../assets/sheet/f117.jpg" alt="" class="hit"><img src="../assets/sheet/f120.jpg" alt=""><img src="../assets/sheet/f123.jpg" alt=""><img src="../assets/sheet/f126.jpg" alt=""><img src="../assets/sheet/f129.jpg" alt=""><img src="../assets/sheet/f132.jpg" alt=""><img src="../assets/sheet/f135.jpg" alt=""><img src="../assets/sheet/f138.jpg" alt=""><img src="../assets/sheet/f141.jpg" alt=""></div></div>
+  <p class="abs o18out" style="left:1080px;right:120px;top:600px"><span class="m">1:57</span><br>소고기 넣고 볶기</p>
+  <aside class="notes">[시안 18쪽 ①] 1:57 '소고기 넣고 볶기'는 학습한 27B의 실제 출력(불고기 영상, S15P31E109-731 실행 기록, 원래 18쪽 카드와 같은 값).</aside>
+<div class="draft-flag opt">18쪽 ①안 세 장으로 나누기 · 3/3</div>
+</section>
+
+<section class="slide o18b" data-sec="12" data-name="방법">
+  <aside class="script">영상을 단계로 나누는 방법을 조사해서 세 가지로 좁혔고, 셋 다 해 봤습니다. → 색을 보는 방법, → 장면의 의미를 보는 방법, → 그리고 장면을 보고 말로 설명하는 방법입니다.</aside>
+  <h2 class="t2 kt">영상을 단계로 나누는 방법, <span class="mk">세 가지</span>를 시도했습니다</h2>
+  <div class="abs stair" style="left:120px;right:120px;top:270px;height:680px">
+    <div class="st" data-b="1" style="--h:78%"><p class="m n">01</p><p class="nm">색 히스토그램</p><p class="sees">색이 바뀌는 순간</p><div class="viz"><svg viewBox="0 0 440 172" width="100%" height="120" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0,114.3 L2.2,91.9 L4.4,65.0 L6.6,43.5 L8.8,56.1 L11.1,53.5 L13.3,57.4 L15.5,69.7 L17.7,69.3 L19.9,60.6 L22.1,65.9 L24.3,72.8 L26.5,79.4 L28.7,91.1 L31.0,96.1 L33.2,93.5 L35.4,95.3 L37.6,92.8 L39.8,88.2 L42.0,94.6 L44.2,96.6 L46.4,95.1 L48.6,93.5 L50.9,97.1 L53.1,98.0 L55.3,94.7 L57.5,96.0 L59.7,99.9 L61.9,102.0 L64.1,90.0 L66.3,90.6 L68.5,86.3 L70.8,76.7 L73.0,64.3 L75.2,64.8 L77.4,67.7 L79.6,68.7 L81.8,53.8 L84.0,53.1 L86.2,53.4 L88.4,52.7 L90.7,52.5 L92.9,75.6 L95.1,81.5 L97.3,86.9 L99.5,74.4 L101.7,68.9 L103.9,71.1 L106.1,62.2 L108.3,56.6 L110.6,68.4 L112.8,60.9 L115.0,58.3 L117.2,63.9 L119.4,71.1 L121.6,68.9 L123.8,83.7 L126.0,84.9 L128.2,92.4 L130.5,93.8 L132.7,90.6 L134.9,77.4 L137.1,67.0 L139.3,69.8 L141.5,72.2 L143.7,80.7 L145.9,97.6 L148.1,108.5 L150.4,106.0 L152.6,106.7 L154.8,106.3 L157.0,106.8 L159.2,109.5 L161.4,111.1 L163.6,109.6 L165.8,104.7 L168.0,98.9 L170.3,88.1 L172.5,85.1 L174.7,81.8 L176.9,82.3 L179.1,69.1 L181.3,69.6 L183.5,75.0 L185.7,75.5 L187.9,74.9 L190.2,87.6 L192.4,92.0 L194.6,81.6 L196.8,82.7 L199.0,60.8 L201.2,60.7 L203.4,39.7 L205.6,41.7 L207.8,39.8 L210.1,63.1 L212.3,63.5 L214.5,76.6 L216.7,79.6 L218.9,63.4 L221.1,52.5 L223.3,39.7 L225.5,39.0 L227.7,33.0 L229.9,44.8 L232.2,50.6 L234.4,55.7 L236.6,45.6 L238.8,31.3 L241.0,21.1 L243.2,23.7 L245.4,18.0 L247.6,30.6 L249.8,52.2 L252.1,69.6 L254.3,72.3 L256.5,85.5 L258.7,89.1 L260.9,83.5 L263.1,82.7 L265.3,72.8 L267.5,62.6 L269.7,61.0 L272.0,57.1 L274.2,50.3 L276.4,49.4 L278.6,55.9 L280.8,56.4 L283.0,60.3 L285.2,64.9 L287.4,63.8 L289.6,65.0 L291.9,56.8 L294.1,48.5 L296.3,23.8 L298.5,22.6 L300.7,14.8 L302.9,29.0 L305.1,40.6 L307.3,70.1 L309.5,87.0 L311.8,101.5 L314.0,102.3 L316.2,95.9 L318.4,82.8 L320.6,74.6 L322.8,60.3 L325.0,36.9 L327.2,37.3 L329.4,40.4 L331.7,12.0 L333.9,14.3 L336.1,34.8 L338.3,40.9 L340.5,50.7 L342.7,78.3 L344.9,84.7 L347.1,86.0 L349.3,94.2 L351.6,93.0 L353.8,93.3 L356.0,95.1 L358.2,87.1 L360.4,75.8 L362.6,62.9 L364.8,50.2 L367.0,52.2 L369.2,59.0 L371.5,66.2 L373.7,75.0 L375.9,94.5 L378.1,98.4 L380.3,101.0 L382.5,101.7 L384.7,107.9 L386.9,108.0 L389.1,88.9 L391.4,82.2 L393.6,72.3 L395.8,59.1 L398.0,41.5 L400.2,33.9 L402.4,21.4 L404.6,29.4 L406.8,39.7 L409.0,45.4 L411.3,63.3 L413.5,70.6 L415.7,71.0 L417.9,56.7 L420.1,62.2 L422.3,61.5 L424.5,73.6 L426.7,65.7 L428.9,72.7 L431.2,78.2 L433.4,78.1 L435.6,75.2 L437.8,94.0 L440.0,111.3" fill="none" stroke="#2E1F14" stroke-width="3" stroke-linejoin="round"/><line x1="68.4" y1="150" x2="68.4" y2="168" stroke="#c9440d" stroke-width="5"/><line x1="115.7" y1="150" x2="115.7" y2="168" stroke="#c9440d" stroke-width="5"/><line x1="195.6" y1="150" x2="195.6" y2="168" stroke="#c9440d" stroke-width="5"/><line x1="221.6" y1="150" x2="221.6" y2="168" stroke="#c9440d" stroke-width="5"/><line x1="251.0" y1="150" x2="251.0" y2="168" stroke="#c9440d" stroke-width="5"/><line x1="325.9" y1="150" x2="325.9" y2="168" stroke="#c9440d" stroke-width="5"/></svg></div></div>
+    <div class="st" data-b="2" style="--h:90%"><p class="m n">02</p><p class="nm">임베딩</p><p class="sees">하는 일이 바뀌는 순간</p><div class="viz"><div class="sim"><img src="../assets/frames/step2.jpg" alt=""><span class="eq">≈</span><img src="../assets/frames/step3.jpg" alt=""><span class="ne">≠</span><img src="../assets/frames/step5.jpg" alt=""></div></div></div>
+    <div class="st hot" data-b="3" style="--h:100%"><p class="m n">03</p><p class="nm">VLM 파인튜닝</p><p class="sees">장면을 보고 말로</p><div class="viz"><div class="minisheet"><img src="../assets/sheet/f108.jpg" alt=""><img src="../assets/sheet/f111.jpg" alt=""><img src="../assets/sheet/f114.jpg" alt=""><img src="../assets/sheet/f117.jpg" alt="" class="hit"><img src="../assets/sheet/f120.jpg" alt=""><img src="../assets/sheet/f123.jpg" alt=""><img src="../assets/sheet/f126.jpg" alt=""><img src="../assets/sheet/f129.jpg" alt=""><img src="../assets/sheet/f132.jpg" alt=""><img src="../assets/sheet/f135.jpg" alt=""><img src="../assets/sheet/f138.jpg" alt=""><img src="../assets/sheet/f141.jpg" alt=""></div></div></div>
+  </div>
+  <aside class="notes">카드 아래 그림: 01은 파스타 영상(로보터블 제공, 4:30)을 1.35초 간격으로 뽑아 HSV 색 분포 차이를 잰 실제 곡선(5칸 평균). 봉우리 125·138·151·185·204·247초가 사람 경계 120·136·154·200초와 가깝고, 색이 비슷한 42·71초는 놓친다 → 다음 장으로. 02는 개념도(실제 임베딩 값 아님). 03은 11/20에 뺀 '학생이 쓴 실제 답' 장과 같은 27B 실제 출력.
+클릭마다 카드가 돌아 하나씩 앞으로 옵니다. 점점 더 잘 보게 되는 순서: 색 → 장면의 의미 → 장면과 언어.
+03 = Qwen3.5-27B에 어댑터 하나를 학습(11/13 팀 결정). 운영 앱은 11/14부터 우리 GPU의 27B로 판독하지만 기본 모델(FP8)이고, 학습한 어댑터는 아직 운영 전(마디 4-23·4-30). '학습한 모델이 앱에 들어갔다'고 말하지 않기.
+[시안 18쪽 ②] 카드 안 작은 글자(그림 설명·경계 후보 꼬리표)를 모두 빼고, 이름과 '무엇을 보나'를 키우고 그림을 크게.</aside>
+<div class="draft-flag opt">18쪽 ②안 작은 글자 빼고 그림 키우기</div>
+</section>
+
+<section class="slide o18" data-sec="12" data-name="방법" data-part="03 기술">
+  <aside class="script">세 가지 방법은 영상에 서로 다른 질문을 합니다. → 색이 바뀌었나? → 하는 일이 바뀌었나? → 그리고 지금 무엇을 하고 있나?</aside>
+  <h2 class="t2 kt">세 방법은 영상에 <span class="mk">다른 질문</span>을 합니다</h2>
+  <div class="abs o18q" style="left:120px;right:120px;top:260px">
+    <div data-b="1"><div class="pic o18curve"><svg viewBox="0 0 440 172" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0,114.3 L2.2,91.9 L4.4,65.0 L6.6,43.5 L8.8,56.1 L11.1,53.5 L13.3,57.4 L15.5,69.7 L17.7,69.3 L19.9,60.6 L22.1,65.9 L24.3,72.8 L26.5,79.4 L28.7,91.1 L31.0,96.1 L33.2,93.5 L35.4,95.3 L37.6,92.8 L39.8,88.2 L42.0,94.6 L44.2,96.6 L46.4,95.1 L48.6,93.5 L50.9,97.1 L53.1,98.0 L55.3,94.7 L57.5,96.0 L59.7,99.9 L61.9,102.0 L64.1,90.0 L66.3,90.6 L68.5,86.3 L70.8,76.7 L73.0,64.3 L75.2,64.8 L77.4,67.7 L79.6,68.7 L81.8,53.8 L84.0,53.1 L86.2,53.4 L88.4,52.7 L90.7,52.5 L92.9,75.6 L95.1,81.5 L97.3,86.9 L99.5,74.4 L101.7,68.9 L103.9,71.1 L106.1,62.2 L108.3,56.6 L110.6,68.4 L112.8,60.9 L115.0,58.3 L117.2,63.9 L119.4,71.1 L121.6,68.9 L123.8,83.7 L126.0,84.9 L128.2,92.4 L130.5,93.8 L132.7,90.6 L134.9,77.4 L137.1,67.0 L139.3,69.8 L141.5,72.2 L143.7,80.7 L145.9,97.6 L148.1,108.5 L150.4,106.0 L152.6,106.7 L154.8,106.3 L157.0,106.8 L159.2,109.5 L161.4,111.1 L163.6,109.6 L165.8,104.7 L168.0,98.9 L170.3,88.1 L172.5,85.1 L174.7,81.8 L176.9,82.3 L179.1,69.1 L181.3,69.6 L183.5,75.0 L185.7,75.5 L187.9,74.9 L190.2,87.6 L192.4,92.0 L194.6,81.6 L196.8,82.7 L199.0,60.8 L201.2,60.7 L203.4,39.7 L205.6,41.7 L207.8,39.8 L210.1,63.1 L212.3,63.5 L214.5,76.6 L216.7,79.6 L218.9,63.4 L221.1,52.5 L223.3,39.7 L225.5,39.0 L227.7,33.0 L229.9,44.8 L232.2,50.6 L234.4,55.7 L236.6,45.6 L238.8,31.3 L241.0,21.1 L243.2,23.7 L245.4,18.0 L247.6,30.6 L249.8,52.2 L252.1,69.6 L254.3,72.3 L256.5,85.5 L258.7,89.1 L260.9,83.5 L263.1,82.7 L265.3,72.8 L267.5,62.6 L269.7,61.0 L272.0,57.1 L274.2,50.3 L276.4,49.4 L278.6,55.9 L280.8,56.4 L283.0,60.3 L285.2,64.9 L287.4,63.8 L289.6,65.0 L291.9,56.8 L294.1,48.5 L296.3,23.8 L298.5,22.6 L300.7,14.8 L302.9,29.0 L305.1,40.6 L307.3,70.1 L309.5,87.0 L311.8,101.5 L314.0,102.3 L316.2,95.9 L318.4,82.8 L320.6,74.6 L322.8,60.3 L325.0,36.9 L327.2,37.3 L329.4,40.4 L331.7,12.0 L333.9,14.3 L336.1,34.8 L338.3,40.9 L340.5,50.7 L342.7,78.3 L344.9,84.7 L347.1,86.0 L349.3,94.2 L351.6,93.0 L353.8,93.3 L356.0,95.1 L358.2,87.1 L360.4,75.8 L362.6,62.9 L364.8,50.2 L367.0,52.2 L369.2,59.0 L371.5,66.2 L373.7,75.0 L375.9,94.5 L378.1,98.4 L380.3,101.0 L382.5,101.7 L384.7,107.9 L386.9,108.0 L389.1,88.9 L391.4,82.2 L393.6,72.3 L395.8,59.1 L398.0,41.5 L400.2,33.9 L402.4,21.4 L404.6,29.4 L406.8,39.7 L409.0,45.4 L411.3,63.3 L413.5,70.6 L415.7,71.0 L417.9,56.7 L420.1,62.2 L422.3,61.5 L424.5,73.6 L426.7,65.7 L428.9,72.7 L431.2,78.2 L433.4,78.1 L435.6,75.2 L437.8,94.0 L440.0,111.3" fill="none" stroke="#2E1F14" stroke-width="3" stroke-linejoin="round"/><line x1="68.4" y1="150" x2="68.4" y2="168" stroke="#c9440d" stroke-width="5"/><line x1="115.7" y1="150" x2="115.7" y2="168" stroke="#c9440d" stroke-width="5"/><line x1="195.6" y1="150" x2="195.6" y2="168" stroke="#c9440d" stroke-width="5"/><line x1="221.6" y1="150" x2="221.6" y2="168" stroke="#c9440d" stroke-width="5"/><line x1="251.0" y1="150" x2="251.0" y2="168" stroke="#c9440d" stroke-width="5"/><line x1="325.9" y1="150" x2="325.9" y2="168" stroke="#c9440d" stroke-width="5"/></svg></div><p class="q">색이 바뀌었나?</p><p class="nm">색 히스토그램</p></div>
+    <div data-b="2"><div class="pic"><div class="o18sim" style="height:200px"><img src="../assets/frames/step2.jpg" alt=""><b>≈</b><img src="../assets/frames/step3.jpg" alt=""><b class="ne">≠</b><img src="../assets/frames/step5.jpg" alt=""></div></div><p class="q">하는 일이 바뀌었나?</p><p class="nm">임베딩</p></div>
+    <div class="hot" data-b="3"><div class="pic"><img src="../assets/sheet/f117.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:14px"></div><p class="q">지금 무엇을 하나?</p><p class="nm">VLM 파인튜닝</p></div>
+  </div>
+  <aside class="notes">[시안 18쪽 ③] 방법마다 '무엇을 묻는지'를 큰 질문 하나로. 그림: 실제 색 변화 곡선 / 개념도 사진 셋(실제 임베딩 값 아님) / 불고기 1:57 장면.</aside>
+<div class="draft-flag opt">18쪽 ③안 질문 세 개</div>
+</section>
+
+<section class="slide o18" data-sec="12" data-name="방법" data-part="03 기술">
+  <aside class="script">세 방법이 내놓는 것을 보면 차이가 보입니다. → 색과 → 임베딩은 '여기서 바뀐다'는 위치만 알려 줍니다. → VLM은 그 자리에 '소고기 넣고 볶기'라는 이름까지 붙입니다.</aside>
+  <h2 class="t2 kt">위치만 찾느냐, <span class="hl">이름까지</span> 붙이느냐</h2>
+  <div class="abs o18tl" style="left:120px;right:120px;top:270px">
+    <div class="row" data-b="1"><p class="who">색 히스토그램</p><div class="tl"><div class="bar"><i style="left:28%"></i><i style="left:46%"></i><i style="left:63%"></i></div><p>경계 후보</p></div></div>
+    <div class="row" data-b="2"><p class="who">임베딩</p><div class="tl"><div class="bar"><i style="left:28%"></i><i style="left:46%"></i><i style="left:63%"></i></div><p>경계 후보</p></div></div>
+    <div class="row hot" data-b="3"><p class="who">VLM 파인튜닝</p><div class="tl hot"><div class="bar"><i style="left:46%"></i><span class="tag">1:57 소고기 넣고 볶기</span></div><p>단계 이름과 시간</p></div></div>
+  </div>
+  <aside class="notes">[시안 18쪽 ④] 막대 위 표시 위치는 개념도(실제 경계 위치 아님). '1:57 소고기 넣고 볶기'만 27B 실제 출력(불고기 영상).</aside>
+<div class="draft-flag opt">18쪽 ④안 내놓는 것 비교</div>
+</section>
+
+<section class="slide o18" data-sec="14" data-name="방법" data-part="03 기술">
+  <aside class="script">같은 장면 하나를 세 방법이 어떻게 읽는지 보겠습니다. 불고기에 소고기를 넣는 1분 57초입니다. → 색 히스토그램은 이 장면을 색 비율로, → 임베딩은 숫자 묶음으로 읽습니다. 둘 다 앞 장면과 얼마나 다른지만 압니다. → VLM은 '소고기 넣고 볶기'라고 말로 읽습니다.</aside>
+  <h2 class="t2 kt">같은 장면, <span class="mk">세 가지 읽기</span></h2>
+  <div class="abs" style="left:120px;top:270px;width:640px"><img src="../assets/sheet/f117.jpg" alt="" style="display:block;width:640px;height:360px;object-fit:cover;border-radius:20px"><p class="o18cap"><span class="m hl">1:57</span> 불고기, 소고기 넣는 순간</p></div>
+  <div class="abs o18read" style="left:840px;right:120px;top:260px">
+    <div data-b="1"><p class="nm">색 히스토그램</p><div class="o18hg"><i style="height:31px;background:#2E1F14"></i><i style="height:138px;background:#efe8dc"></i><i style="height:33px;background:#c0392b"></i><i style="height:8px;background:#e67e22"></i><i style="height:4px;background:#f1c40f"></i></div></div>
+    <div data-b="2"><p class="nm">임베딩</p><p class="num m">0.12 · −0.80 · 0.33 …</p></div>
+    <div class="hot" data-b="3"><p class="nm">VLM 파인튜닝</p><p class="say">“소고기 넣고 볶기”</p></div>
+  </div>
+  <aside class="notes">[시안 18쪽 ⑤] 장면: 불고기 영상 1:57(assets/sheet/f117.jpg). 색 막대는 이 사진을 직접 잰 값(검정 14%·흰색 64%·빨강 15%·주황 4%·노랑 2%, 19장과 같은 방법, 사진 전체). 임베딩 숫자는 모양을 보여 주는 예시(실제 값 아님, 발표 때 '예시'라고 말하기). '소고기 넣고 볶기'는 27B 실제 출력.</aside>
+<div class="draft-flag opt">18쪽 ⑤안 한 장면, 세 가지 읽기</div>
+</section>
+
+<section class="slide nochrome m89" data-sec="12" data-name="배경 · 빈 팬과 레시피" data-part="01 배경">
+  <aside class="script">많은 요리 영상을 어디서 모을까. 저희는 답을 요리하는 사람에게서 찾았습니다. 지금은 요리가 끝나면 빈 팬만 남지만, → 쿠킹테이블에서는 레시피가 남습니다.</aside>
+  <div class="abs" style="left:0;top:0;width:960px;height:1080px;overflow:hidden"><img src="../assets/hero-pan.jpg" alt="빈 프라이팬" style="width:100%;height:100%;object-fit:cover;filter:grayscale(.6) brightness(.6)"></div>
+  <h2 class="abs t2 ctr" style="left:0;width:960px;top:80px;color:#FBF6EC;text-shadow:0 2px 18px rgba(0,0,0,.5)">요리가 끝나면<br>빈 팬만 남았지만,</h2>
+  <img class="abs" src="../assets/mimi/06_shrug.png" alt="" style="left:80px;top:640px;width:260px">
+  <h2 class="abs t2 ctr" style="left:960px;width:960px;top:80px" data-b="1">이제는<br><span class="hl">레시피가 남습니다</span></h2>
+  <div class="phone fold" style="left:1250px;top:300px;width:420px;height:660px" data-b="1"><div class="scr"><img class="show" src="../assets/app/v2/card.jpg" alt="레시피 카드 화면"></div></div>
+  <img class="abs" src="../assets/mimi/10_thumbsup.png" alt="" style="left:1610px;top:690px;width:250px" data-b="1">
+  <aside class="notes">[시안 8·9 ①안 전후 대비형] 원래 8쪽(빈 팬 한 장)과 9쪽(전에는/이제는)을 한 장으로 합침. 근거: 발표흐름_기획.md 3-2의 처음 계획(왼쪽 빈 팬, 오른쪽 레시피 카드 휴대폰), 15쪽 화면(운영 웹 11/13 캡처). 15쪽 대사 "아까 본 빈 팬과 달리"는 그대로 쓸 수 있음. 빈 팬은 공감용 장면이고 사용자 조사 근거는 없음. 캐릭터는 덱에 이미 있는 미미 그림(06_shrug, 10_thumbsup)을 씀. 앱의 chef-worried/happy는 저장소에 LFS로만 있어 받지 않음. 다음 장은 '쿠킹/테이블' 이름 풀이(주방에서 하는 일 / 식탁에 모이는 일)라, 끝말은 원래 9쪽처럼 '쿠킹테이블에서는 레시피가 남습니다'에서 멈춘다(2026-11-20 수정: 10·11 순서를 바꾸지 않기로 해서 '그리고 이 레시피는, 로봇의 데이터가 됩니다'를 뺌).</aside>
+<div class="draft-flag opt">8·9 ①안 전후 대비형</div>
+</section>
+
+<section class="slide nochrome m89" data-sec="12" data-name="배경 · 지금 이 파스타" data-part="01 배경">
+  <aside class="script">(셰프를 가리키며) 지금 만드는 이 파스타도, 다 먹고 나면 빈 팬만 남겠죠. → 쿠킹테이블에서는 이 요리가 레시피로 남습니다. 잠시 뒤 직접 올려 보겠습니다.</aside>
+  <div class="bleed"><img src="../assets/hero-done.jpg" alt="토마토 파스타가 담긴 팬 (자리 표시 사진)"></div>
+  <div class="shade"></div>
+  <div class="abs ph-mark">자리 표시 사진 · 본선 리허설 사진(무대에서 요리하는 셰프)으로 교체</div>
+  <h2 class="abs kt" style="left:120px;width:1240px;bottom:110px;color:#FBF6EC;font-size:88px;font-weight:900;line-height:1.2;letter-spacing:-.03em">지금 만드는 이 파스타도,<br>쿠킹테이블에선 <span class="hl">레시피로 남습니다</span></h2>
+  <div class="phone fold" style="left:1440px;top:360px;width:380px;height:600px" data-b="1"><div class="scr"><img class="show" src="../assets/app/v2/card.jpg" alt="레시피 카드 화면"></div></div>
+  <aside class="notes">[시안 8·9 ②안 현장 연결형] 서울 본선에서도 셰프가 무대에서 실제로 요리함(사용자 확인, 조율 세션 전달). 배경은 지금 있는 사진(로보터블 제공 토마토 파스타 영상의 완성 장면, assets/hero-done.jpg)을 자리 표시로 씀 → 본선 리허설 때 찍은 셰프 사진으로 교체. 16쪽 '방금 만든 요리, 지금 올려 볼게요'로 이어짐. 빈 팬 그림이 없어지므로 15쪽 대사 "아까 본 빈 팬과 달리"를 "아까 본 그 파스타처럼"으로 손봐야 함. 다음 장은 '쿠킹/테이블' 이름 풀이(주방에서 하는 일 / 식탁에 모이는 일)라, 끝말은 원래 9쪽처럼 '쿠킹테이블에서는 레시피가 남습니다'에서 멈춘다(2026-11-20 수정: 10·11 순서를 바꾸지 않기로 해서 '그리고 이 레시피는, 로봇의 데이터가 됩니다'를 뺌).</aside>
+<div class="draft-flag opt">8·9 ②안 현장 연결형</div>
+</section>
+
+<section class="slide m89" data-sec="14" data-name="배경 · 두 필요" data-part="01 배경">
+  <aside class="script">로보터블은 학습 데이터를 계속 만드는 파이프라인과 레시피 아카이브가 필요하다고 했습니다. → 요리하는 사람에게도, 요리가 끝나면 빈 팬만 남는 아쉬움이 있습니다. → 두 필요가 만나는 곳에 쿠킹테이블을 만들었습니다.</aside>
+  <h2 class="t2 kt">로보터블에도, 요리하는 사람에게도<br><span class="mk">레시피 기록</span>이 필요했습니다</h2>
+  <div class="abs need" style="left:120px;top:330px;width:600px">
+    <img src="../assets/robotable/hero_a.jpg" alt="로보터블 조리 로봇">
+    <p class="who">로보터블</p>
+    <p class="say">“레시피/아카이브 구축이 필요”</p>
+    <p class="src">멘토링 2주차 일지 중 (10/12)</p>
+  </div>
+  <div class="abs need" style="left:1200px;top:330px;width:600px" data-b="1">
+    <img src="../assets/hero-pan.jpg" alt="빈 프라이팬">
+    <p class="who">요리하는 사람</p>
+    <p class="say">끝나면 빈 팬만 남습니다</p>
+  </div>
+  <div class="abs meet" style="left:740px;top:420px;width:440px" data-b="2">
+    <i class="la"></i><i class="ra"></i>
+    <img src="../assets/logo/logo_deck.png" alt="쿠킹테이블">
+  </div>
+  <aside class="notes">[시안 8·9 ③안 기업 요구 연결형] 근거: 멘토링 2주차 일지(10/12, 창원 방문) 원문 "범용적인 인지를 위해서는 단순 모델 학습보다 학습 데이터를 지속적으로 생산하는 자동화 파이프라인과 레시피/아카이브 구축이 필요"(일지 파일에서 문구 확인함). 일지는 서기 요약이라 녹취가 아님 → 화면에는 "일지 중"으로 표시. 함께 쓸 수 있는 기록: 4주차(10/26) 일지 "최소한의 수정만으로 원하는 품질을 얻도록 기본 가이드를 제공하는 것이 앱의 핵심 가치", Jira S15P31E109-240(10/27), 앱 첫 커밋 6420d2380d(10/27). 사람 쪽 아쉬움은 조사 근거 없음. 왼쪽 사진은 3쪽과 같은 로보터블 홈페이지 영상 장면. 다음 장은 '쿠킹/테이블' 이름 풀이(주방에서 하는 일 / 식탁에 모이는 일)라, 끝말은 원래 9쪽처럼 '쿠킹테이블에서는 레시피가 남습니다'에서 멈춘다(2026-11-20 수정: 10·11 순서를 바꾸지 않기로 해서 '그리고 이 레시피는, 로봇의 데이터가 됩니다'를 뺌).</aside>
+<div class="draft-flag opt">8·9 ③안 기업 요구 연결형</div>
+</section>
+
+<section class="slide m89" data-sec="12" data-name="배경 · 한 편에서 셋" data-part="01 배경">
+  <aside class="script">요리가 끝나면 빈 팬 대신, → 영상 한 편에서 레시피 카드와 공유 글, 숏폼이 남습니다.</aside>
+  <h2 class="t2 kt">영상 한 편을 찍으면,<br><span class="hl">레시피와 글과 숏폼</span>이 남습니다</h2>
+  <div class="abs ctr" style="left:100px;top:380px;width:440px">
+    <p class="m hl" style="font-size:340px;line-height:1;font-weight:800">1</p>
+    <p class="t2" style="margin-top:10px">찍은 영상 한 편</p>
+  </div>
+  <p class="abs m hl" style="left:560px;top:520px;font-size:110px" data-b="1">→</p>
+  <div class="phone fold" style="left:720px;top:330px;width:330px;height:520px" data-b="1"><div class="scr"><img class="show" src="../assets/app/v2/card.jpg" alt="레시피 카드 화면"></div></div>
+  <div class="phone fold" style="left:1100px;top:330px;width:330px;height:520px" data-b="1"><div class="scr"><img class="show" src="../assets/app/v2/sns.jpg" alt="공유 글 화면"></div></div>
+  <div class="phone fold" style="left:1480px;top:330px;width:330px;height:520px" data-b="1"><div class="scr"><img class="show" src="../assets/app/v2/short.jpg" alt="숏폼 화면"></div></div>
+  <p class="abs ctr lab" style="left:700px;width:370px;top:880px" data-b="1">레시피 카드</p>
+  <p class="abs ctr lab" style="left:1080px;width:370px;top:880px" data-b="1">공유 글</p>
+  <p class="abs ctr lab" style="left:1460px;width:370px;top:880px" data-b="1">9:16 숏폼</p>
+  <aside class="notes">[시안 8·9 ④안 숫자형] 근거: 15쪽 기능(운영 웹 11/13 캡처). '1'은 영상 편수이고 잰 값이 아님. 사용자의 불편(문제)이 약하고 15쪽과 겹침 → 15쪽을 줄이거나 바꿀 때 함께 고려. 다음 장은 '쿠킹/테이블' 이름 풀이(주방에서 하는 일 / 식탁에 모이는 일)라, 끝말은 원래 9쪽처럼 '쿠킹테이블에서는 레시피가 남습니다'에서 멈춘다(2026-11-20 수정: 10·11 순서를 바꾸지 않기로 해서 '그리고 이 레시피는, 로봇의 데이터가 됩니다'를 뺌).</aside>
+<div class="draft-flag opt">8·9 ④안 숫자형</div>
+</section>
+
+<section class="slide m89" data-sec="12" data-name="배경 · 아깝지 않을까" data-part="01 배경">
+  <aside class="script">그래서 생각했습니다. 영상을 단계로 나누는 이 기술, 로봇만 쓰기엔 아깝지 않을까? 지금은 요리가 끝나면 빈 팬만 남지만, → 쿠킹테이블에서는 레시피가 남습니다.</aside>
+  <h2 class="t2 kt">영상을 단계로 나누는 기술,<br><span class="mk">로봇만 쓰기엔 아깝지 않을까요?</span></h2>
+  <div class="abs swap" style="left:560px;top:330px;width:800px;height:540px">
+    <img class="pan" src="../assets/hero-pan.jpg" alt="빈 프라이팬">
+    <div class="swapcard" data-b="1" style="position:absolute;left:0;top:0;width:800px;height:540px;z-index:2"><div style="position:absolute;inset:0;background:#FBF6EC"></div><div class="phone fold" style="position:relative;width:330px;height:520px;margin:10px auto 0"><div class="scr"><img class="show" src="../assets/app/v2/card.jpg" alt="레시피 카드 화면"></div></div></div>
+  </div>
+  <p class="abs t2 ctr" style="left:0;right:0;top:910px" data-b="1">쿠킹테이블에서는 <span class="hl">레시피가 남습니다</span></p>
+  <aside class="notes">[시안 8·9 ⑤안 질문형] 근거: 원래 9쪽 대본, 발표흐름_기획.md의 "그런데 이걸 로봇만 쓰기엔 아깝지 않을까요?". 클릭 전에는 가운데 빈 팬이 보이고, 클릭하면 같은 자리가 레시피 카드로 바뀌며 아래 문장이 나옴. 제목이 질문이라 답이 클릭 뒤에 나와 한 장에 말이 둘이 되는 약점. 다음 장은 '쿠킹/테이블' 이름 풀이(주방에서 하는 일 / 식탁에 모이는 일)라, 끝말은 원래 9쪽처럼 '쿠킹테이블에서는 레시피가 남습니다'에서 멈춘다(2026-11-20 수정: 10·11 순서를 바꾸지 않기로 해서 '그리고 이 레시피는, 로봇의 데이터가 됩니다'를 뺌).</aside>
+<div class="draft-flag opt">8·9 ⑤안 질문형</div>
+</section>
+</div>
+<script src="deck.js"></script>
+</body>
+</html>

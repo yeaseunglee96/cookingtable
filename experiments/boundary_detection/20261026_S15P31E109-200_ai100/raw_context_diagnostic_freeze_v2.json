@@ -1,0 +1,57 @@
+{
+  "at": "2026-10-26T07:20:36.672654+00:00",
+  "jira": "S15P31E109-200",
+  "source_sha256": {
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/raw_context_diagnostic.py": "9fa834693b62b78e85fae2518f9e408dc7b011ba744e3eabb5666bb0c31a392e",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/compare.py": "c62be325ecb7acc255695406586dfaea6745578317ef05dab22d41a7d79a4b5c",
+    "experiments/boundary_detection/20261022_S15P31E109-134_ai50_best_embedding_signals/ai50_model.py": "082c296ba3559b5da329ed3f5a136b7728376ab4b2fa31b7be81fe949159e9bf",
+    "experiments/boundary_detection/20261022_S15P31E109-134_ai50_best_embedding_signals/ai50_evaluate.py": "e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b",
+    "experiments/boundary_detection/20261026_S15P31E109-193_local_research/run.py": "e4a7749ce64bb827b0df5c86f43a4398c3ebf7646dca3c54cd90a2d02f890139",
+    "experiments/boundary_detection/20261026_S15P31E109-193_context_confirm/run.py": "776db928f9be707d26407b97a9f1f8e8b309d86272770234264b92717ca7725b",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/verify_raw_context_diagnostic.py": "622ac5921688f0b7c12c2d42437830fdd4a0630fabc8bee5f81984a5b21b4671"
+  },
+  "input_sha256": {
+    "experiments/boundary_detection/20261026_S15P31E109-193_local_research/runs/night_v1/trials/trial001/checkpoint.pt": "d8527d092451986a60e714563198dc1ae8f7a885a5124c9936c3b5c264334f90",
+    "experiments/boundary_detection/20261026_S15P31E109-193_mobile_context/runs/mobile_v1/attempts/attempt001/models/mobilenet_short_cap1/step0800.pt": "fced5d485b3a77bf640fddb4a1daf47e9e8cdd14863c01ca368dbc429cb251bb",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/comparison_freeze_v2.json": "1575179d5cd65b3debf5bb2a6d737810d2a6582d98e6b4ad882fb16b50ea8b4a",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/runs/allocation_v2/allocation.json": "8b0c5bc4743e73361d4300a1235299cc74425b68643b893097a40b566eb87d24",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/runs/feature_verification_v1/feature_manifest.json": "f4b285dcf7c573a3fe18bab4248349a723da2ae80e74d2a00f3679b2d2300451",
+    "data/ai_training_100_20261021/boundary-supervision.json": "aa519974ed5f3767fe5c94b33f1dca004c25b425fa6cf023fbeea41fa95deef6",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/runs/frozen_compare_v2/results.json": "e909d649c52efd0593e9341e581a508808183f28250b71fa58ab2f0417242da0",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/runs/frozen_compare_v2/predictions.json": "a8dad8a4aac83ec559df4280d8cf922aab5c6eb5bbc17ed4ae57b5249ba8949b"
+  },
+  "scope": "125 development clips/96 originals; train106/77 + exposed validation19/19; historical test4 arrays/targets/scores excluded; final6 unknown",
+  "label_policy": "AI100 explicitly approved AI references; preserve reviewed:false, labels, source splits, unknown intervals and weights; provenance is not a quality grade",
+  "conditions": {
+    "full_annotation_context": "Unchanged original common i-11..i+8 annotation coverage and closed-unknown guard, all difference_valid, bounds, point support guard.",
+    "known_label_raw_context": "Point-support known-label/closed-unknown guard AND full raw i-11..i+8 bounds/difference_valid/embedding_valid. Long neighbor labels need not be known. Diagnostic only, not primary promotion.",
+    "legacy_point_only": "Unchanged historical point-support guard and current difference_valid; may use padding or invalid neighboring inputs."
+  },
+  "model": "Frozen TCN Head and MobileNet-derived Verifier; CPU eval/inference_mode, no fitting; same cache/checkpoints/normalization across masks",
+  "policy": {
+    "proposal_threshold": 0.1,
+    "proposal_nms_s": 1.0,
+    "verifier_threshold": 0.25,
+    "final_nms_s": 3.0,
+    "threshold_search": false,
+    "selection": false,
+    "promotion": false
+  },
+  "execution": "One base forward/clip; descriptors once; union of three proposal index sets -> one shared verifier forward/clip. Each mask keeps only its own proposal scores. No RGB decode/encoder/GPU/model API.",
+  "metric": "Same 5008 point-valid references incl unsupported FNs; max-cardinality 1-to-1 ±1/3/5s. Opportunity max matches eligible timestamps at3s is support ceiling, not model quality.",
+  "counts": {
+    "previous_tracked_outer_conditions": 121,
+    "novel_mask_condition": 1,
+    "tracked_outer_total_after_run": 122,
+    "archived_mask_CPU_replay_controls": 2,
+    "inner_settings_unchanged": 30
+  },
+  "budget": {
+    "clips": 125,
+    "CPU_threads": 4,
+    "soft_wall_s": 300,
+    "STOP": "between clips",
+    "paid_calls": 0
+  },
+  "control_drift": "Compare strict and point CPU prediction sets/counts to archived GPU/library-version results; report drift without threshold adjustment. Device and torch version confounded."
+}

@@ -1,0 +1,294 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-253",
+  "title": "동영상 조각 판독은 어떤 코드를 거쳐 판독 기록과 순위가 되는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-253",
+  "snapshot": {
+    "head": "7a5635219a40a7bb2ddabb20a66ded7feeb514f4",
+    "dirty": false,
+    "digest": "4b232df9b2e4aeef292a6d3fdd49928eb56d648fc1141f358a2631c91c05a46f",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "loop": {
+      "path": "experiments/frame_sampling/20261027_S15P31E109-253_video_chunk_pipeline/run.py",
+      "sha256": "4f1c130a146201ca9c73316d790fbce112e5d2c2af62bc764051c63b390a627c",
+      "start_line": 353,
+      "end_line": 402
+    },
+    "clip": {
+      "path": "experiments/frame_sampling/20261027_S15P31E109-253_video_chunk_pipeline/run.py",
+      "sha256": "4f1c130a146201ca9c73316d790fbce112e5d2c2af62bc764051c63b390a627c",
+      "start_line": 56,
+      "end_line": 89
+    },
+    "prompt": {
+      "path": "experiments/frame_sampling/20261027_S15P31E109-253_video_chunk_pipeline/run.py",
+      "sha256": "4f1c130a146201ca9c73316d790fbce112e5d2c2af62bc764051c63b390a627c",
+      "start_line": 169,
+      "end_line": 205
+    },
+    "call": {
+      "path": "experiments/frame_sampling/20261027_S15P31E109-253_video_chunk_pipeline/run.py",
+      "sha256": "4f1c130a146201ca9c73316d790fbce112e5d2c2af62bc764051c63b390a627c",
+      "start_line": 240,
+      "end_line": 273
+    },
+    "collect": {
+      "path": "experiments/frame_sampling/20261027_S15P31E109-253_video_chunk_pipeline/run.py",
+      "sha256": "4f1c130a146201ca9c73316d790fbce112e5d2c2af62bc764051c63b390a627c",
+      "start_line": 409,
+      "end_line": 442
+    },
+    "clean": {
+      "path": "experiments/frame_sampling/20261027_S15P31E109-253_video_chunk_pipeline/run.py",
+      "sha256": "4f1c130a146201ca9c73316d790fbce112e5d2c2af62bc764051c63b390a627c",
+      "start_line": 220,
+      "end_line": 237
+    },
+    "score": {
+      "path": "experiments/frame_sampling/20261027_S15P31E109-253_video_chunk_pipeline/run.py",
+      "sha256": "4f1c130a146201ca9c73316d790fbce112e5d2c2af62bc764051c63b390a627c",
+      "start_line": 454,
+      "end_line": 475
+    },
+    "hmm": {
+      "path": "experiments/frame_sampling/20261027_S15P31E109-253_video_chunk_pipeline/motion_hmm.py",
+      "sha256": "0df1227737c3653d6201163ab83485fe002e077ce82ae8e9470d02c030ca47e3",
+      "start_line": 99,
+      "end_line": 113
+    },
+    "hmm-main": {
+      "path": "experiments/frame_sampling/20261027_S15P31E109-253_video_chunk_pipeline/motion_hmm.py",
+      "sha256": "0df1227737c3653d6201163ab83485fe002e077ce82ae8e9470d02c030ca47e3",
+      "start_line": 147,
+      "end_line": 161
+    },
+    "unify": {
+      "path": "experiments/frame_sampling/20261027_S15P31E109-253_video_chunk_pipeline/unify.py",
+      "sha256": "1473fd4e7daaee81b6f7a251fda4a4af69782acac87ba6e3b366dd956cf2dd02",
+      "start_line": 58,
+      "end_line": 71
+    },
+    "rank": {
+      "path": "experiments/frame_sampling/20261027_S15P31E109-253_video_chunk_pipeline/rank.py",
+      "sha256": "34ab768cfd7f94494d6cd62266feb3a8504dcdb5c3b1db22f5b30e4c947a4c44",
+      "start_line": 29,
+      "end_line": 58
+    }
+  },
+  "steps": [
+    {
+      "id": "loop",
+      "title": "1. 영상 하나를 조각으로 나눠 차례로 판독",
+      "source_ids": [
+        "loop"
+      ],
+      "explanation": "python run.py read --run full16 --cond vc_f05_c120 를 실행하면 cmd_read가 영상마다 read_video를 부릅니다. read_video는 config.yaml의 조건(fps·core_s·context_s·edge 등)을 읽고 windows()로 영상을 120초 코어 + 앞뒤 3초 문맥 조각으로 나눕니다. eg 조건이면 영상 첫·마지막 8초 조각만 0.5초 간격 시각을 더합니다(edge_win). 조각마다 make_clip으로 mp4를 만들고 prompt_of로 지시문을 붙입니다.",
+      "input": "config.yaml conditions[cid], -180 inputs/videos.csv의 영상 경로·길이",
+      "output": "조각별 (코어 a,b · 문맥 ca,cb · 프레임 시각 목록 · mp4 바이트 · 프롬프트)",
+      "reason": "호출당 고정비(프롬프트·thinking)를 줄이려면 조각을 길게, 짧은 사건을 놓치지 않으려면 시작·끝만 촘촘히 봐야 했습니다.",
+      "question": "reads/<run>/<cond>/<vid>.csv가 이미 있으면 어떻게 되나요?",
+      "answer": "맨 앞에서 \"이미 있음\"을 반환하고 호출하지 않습니다. 재실행이 기존 판독 기록을 덮어쓰지 않게 한 장치입니다.",
+      "next": [
+        "clip"
+      ]
+    },
+    {
+      "id": "clip",
+      "title": "2. 시각을 새긴 저해상도 mp4 만들기 (S2)",
+      "source_ids": [
+        "clip"
+      ],
+      "explanation": "OpenCV로 원본에서 지정 시각의 프레임을 찾아 긴 변 480px로 줄이고, 왼쪽 위 검은 띠에 원본 시각 \"t=12.5s\"를 새긴 뒤 ffmpeg(libx264, CRF 28)로 mp4를 만듭니다. 시각 목록이 고르지 않아도(edge·adaptive) 각인된 시각으로 위치를 읽게 합니다. 만든 파일은 tmp/video_chunk_pipeline/에 캐시합니다.",
+      "input": "원본 영상 경로, fps, long_side, 코어+문맥 범위 또는 시각 목록",
+      "output": "CACHE/<vid>/<이름>.mp4 (Git 제외, 재생성 가능)",
+      "reason": "사진 대신 동영상을 보내면 Gemini가 LOW 해상도에서 프레임당 약 70토큰으로 처리하고 움직임(젓기)도 보입니다.",
+      "question": "모델은 프레임의 원본 시각을 어떻게 아나요?",
+      "answer": "videoMetadata fps와 함께, 각 프레임에 새긴 t=...s 글자를 읽습니다. 프롬프트도 \"시각은 각인된 값만 쓰라\"고 지시합니다.",
+      "next": [
+        "prompt"
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "3. 조각 판독 지시문과 라벨 이어주기",
+      "source_ids": [
+        "prompt"
+      ],
+      "explanation": "코어 [a,b)를 빈틈없이 덮는 구간 목록을 JSON으로 내라고 지시합니다. 문맥 프레임의 시각은 출력하지 말라고 하고, 팀 정책 PROMPT_POLICY 원문을 붙입니다. carry가 켜져 있으면 앞 조각에서 쓴 라벨 목록과 직전 라벨을 넣어 같은 단계는 같은 이름을 쓰게 합니다. prompt=v2(p2 조건)면 젓기↔그대로 전환을 새 구간으로 보라는 STATE_HINT를 더합니다.",
+      "input": "조건, 코어·문맥 범위, 지금까지 라벨 목록, 직전 라벨",
+      "output": "프롬프트 문자열 (sha256은 영수증에 기록)",
+      "reason": "조각마다 독립 호출이면 같은 단계가 조각 경계에서 다른 이름이 되어 가짜 경계가 생깁니다.",
+      "question": "라벨 이어주기가 다음 조각의 판단을 오염시키지 않나요?",
+      "answer": "\"이 라벨은 표현 참고일 뿐 지금 보이는 근거가 아니다\"라고 명시합니다. 다만 영향이 0이라는 실험은 하지 않았습니다.",
+      "next": [
+        "collect"
+      ]
+    },
+    {
+      "id": "collect",
+      "title": "4. 호출 → 정리 → 판독 기록·영수증 저장 (S3)",
+      "source_ids": [
+        "collect",
+        "clean"
+      ],
+      "explanation": "call()로 Gemini를 부르고, 구간 출력은 clean()으로 코어 범위 밖을 자르고 겹침·빈틈을 정리해 [a,b)를 빈틈없이 덮게 만듭니다. 시도별 usageMetadata에서 prompt·candidates·thoughts 토큰을 더하고, 응답의 modelVersion을 model_reported로 따로 남깁니다. 실패한 조각은 빈 라벨 status=failed 행으로 남겨 0토큰 성공으로 세지 않습니다. 영수증(receipts.jsonl)에는 조각 sha256·프레임 시각·프롬프트 원문을 씁니다.",
+      "input": "모델 JSON 응답, 시도 기록",
+      "output": "reads/<run>/<cond>/<vid>.csv (start_s,end_s,label,status,토큰…) + .receipts.jsonl",
+      "reason": "요청 모델과 실제 모델, 실패와 사용량을 분리해 남겨야 비용·재현 판단이 가능합니다.",
+      "question": "모델이 120.5초처럼 코어 밖까지 구간을 내면요?",
+      "answer": "clean()이 max(a,·)/min(b,·)로 잘라 냅니다. 겹치면 뒤 구간 시작을 앞 구간 끝으로 미루고, 빈틈은 앞 구간을 늘려 메웁니다.",
+      "next": [
+        "call"
+      ]
+    },
+    {
+      "id": "call",
+      "title": "5. Gemini REST 호출과 재시도",
+      "source_ids": [
+        "call"
+      ],
+      "explanation": "generateContent에 responseJsonSchema, temperature 0, thinkingLevel medium, mediaResolution LOW를 넣어 보냅니다. finishReason이 STOP이 아니거나 JSON·모델 error면 형식 오류로 보고 재시도합니다. 4xx(429 제외)는 즉시 포기합니다. 오류 문자열에서 API 키는 [redacted]로 지웁니다.",
+      "input": "mp4 inlineData + 프롬프트, 비공개 .env의 API 키",
+      "output": "파싱된 JSON 또는 None, receipt.attempts[]",
+      "reason": "모델 설정을 코드 한 곳에 고정해 조건 간 차이가 입력 방식에서만 나오게 했습니다.",
+      "question": "재시도로 성공한 조각의 토큰은 어떻게 세나요?",
+      "answer": "모든 시도의 usage를 더합니다(collect 단계). 실패 시도의 토큰도 비용에 포함됩니다.",
+      "next": [
+        "score"
+      ]
+    },
+    {
+      "id": "score",
+      "title": "6. -180 채점 함수로 대조군과 같은 기준 채점",
+      "source_ids": [
+        "score"
+      ],
+      "explanation": "run.py score는 이 폴더 판독 기록과 -180 reads/20261027_v1의 대조군·full_s1batch·m2_n8_b0 기록을 함께 -180 evaluate.evaluate_cond에 넣습니다. 경계는 일대일 매칭 ±5·±2초로 tp/fp/fn을 세고 16편을 합산(micro)합니다. 결과는 runs/<run>/summary.csv·per_video.csv입니다.",
+      "input": "reads/<run>/**.csv, -180 inputs/gt_boundaries.csv, -180 기준선 판독 기록",
+      "output": "조건별 F1±5·정밀도·재현율·F1±2·토큰",
+      "reason": "채점 코드를 새로 쓰지 않고 import해야 대조군 수치와 동일 기준 비교가 됩니다.",
+      "question": "runs/full16/summary.csv에 2·3차 조건이 없는 이유는?",
+      "answer": "1차 실행 직후 저장한 원본을 보존했기 때문입니다. 새 경로에서 재채점하면 그 6조건 행은 그대로 나오고, 2·3차 수치의 원본은 runs/ranking/입니다.",
+      "next": [
+        "hmm"
+      ]
+    },
+    {
+      "id": "hmm",
+      "title": "7. 움직임 HMM으로 단계 안 젓기/그대로 나누기 (S4, 로컬)",
+      "source_ids": [
+        "hmm-main",
+        "hmm"
+      ],
+      "explanation": "motion_hmm.py는 판독 csv를 읽어 같은 라벨 이웃을 합친 뒤, 초당 움직임 특징(회색조 차이 또는 광류)을 영상별 2-군집으로 나눕니다. 8초 이상의 \"단계\" 구간 안에서만 2상태 비터비(전환 벌점 4)를 돌리고 5초 미만 상태는 이웃에 합칩니다. 그대로 상태는 \"Leaving <재료> to cook\"으로 바꿉니다. 토큰은 원 판독 그대로 옮겨 적어 후처리를 무료로 셉니다. 결과는 reads/<run>/<cond>+mh/에 새 조건으로 씁니다.",
+      "input": "reads/<run>/<cond>/<vid>.csv, cv_features.py가 만든 4Hz 움직임 특징",
+      "output": "reads/<run>/<cond>+mh[_flow]/<vid>.csv",
+      "reason": "오류의 주원인이 젓기↔그대로 혼동이었고, 이것은 모델을 다시 부르지 않고도 움직임 크기로 구분할 수 있었습니다.",
+      "question": "사건(넣기·빼기) 구간도 쪼개지나요?",
+      "answer": "아니요. unify.kind()가 event로 분류한 구간, 8초 미만 구간, 이미 Leaving으로 시작하는 구간은 그대로 둡니다.",
+      "next": [
+        "rank"
+      ]
+    },
+    {
+      "id": "rank",
+      "title": "8. 통일 기준(U0/U2)으로 순위와 부트스트랩",
+      "source_ids": [
+        "rank",
+        "unify"
+      ],
+      "explanation": "rank.py는 기준선 3개와 reads/full16·repeat1의 16편 완비 조건을 모두 모아, unify.bounds로 U0(라벨이 바뀌는 모든 곳)과 U2(사건 시작만) 경계를 정답·예측 양쪽에 같은 방식으로 만듭니다. 종합 점수 = (U0 F1±5 + U2 F1±5)/2로 정렬해 runs/ranking/ranking.csv를 쓰고, --boot면 seed 11로 영상 단위 2,000회 재표본을 뽑아 1위와의 차이 CI를 best_vs_others.csv에 씁니다.",
+      "input": "-180 정답 구간, 각 조건 판독 csv",
+      "output": "runs/ranking/ranking.csv, best_vs_others.csv",
+      "reason": "정답 작성자마다 투입 끝·젓기 표시 방식이 달라, 같은 변환을 정답과 예측 모두에 적용해야 방법 차이만 비교됩니다.",
+      "question": "U2 기준은 팀 합의인가요?",
+      "answer": "아니요. 이 실험 안에서 임의로 정한 기준입니다(README A4 한계). EVENT_VERBS도 라벨 첫 단어를 보고 작성했습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "loop",
+      "to": "clip",
+      "kind": "calls",
+      "source_ids": [
+        "loop"
+      ],
+      "explanation": "read_video가 조각마다 make_clip(ROOT / video[\"path\"], CACHE / vid / name, …)을 호출합니다(격자 조건 제외)."
+    },
+    {
+      "from": "loop",
+      "to": "prompt",
+      "kind": "calls",
+      "source_ids": [
+        "loop"
+      ],
+      "explanation": "prompt = prompt_of(cond, a, b, ca, cb, labels, previous, edge_win)."
+    },
+    {
+      "from": "collect",
+      "to": "call",
+      "kind": "calls",
+      "source_ids": [
+        "collect"
+      ],
+      "explanation": "obj = call(key, parts, receipt, …): mp4 parts + 프롬프트를 보냅니다."
+    },
+    {
+      "from": "collect",
+      "to": "prompt",
+      "kind": "data_flow",
+      "source_ids": [
+        "collect",
+        "prompt"
+      ],
+      "explanation": "판독된 라벨이 labels·previous에 쌓여 다음 조각의 prompt_of 입력이 됩니다."
+    },
+    {
+      "from": "collect",
+      "to": "score",
+      "kind": "data_flow",
+      "source_ids": [
+        "collect",
+        "score"
+      ],
+      "explanation": "reads/<run>/<cond>/<vid>.csv가 cmd_score의 입력입니다."
+    },
+    {
+      "from": "collect",
+      "to": "hmm",
+      "kind": "data_flow",
+      "source_ids": [
+        "collect",
+        "hmm-main"
+      ],
+      "explanation": "motion_hmm.main이 같은 판독 csv를 pred_segments로 읽어 +mh 조건 csv를 새로 씁니다."
+    },
+    {
+      "from": "hmm",
+      "to": "rank",
+      "kind": "data_flow",
+      "source_ids": [
+        "hmm-main",
+        "rank"
+      ],
+      "explanation": "+mh 폴더도 16편이 다 있으면 rank.py가 순위 후보로 자동 포함합니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-253",
+    "walkthrough_id": "S15P31E109-253",
+    "snapshot_digest": "4b232df9b2e4aeef292a6d3fdd49928eb56d648fc1141f358a2631c91c05a46f"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "read 단계(실제 Gemini 호출)는 이 walkthrough 작성 중 다시 실행하지 않았습니다. 재실행 확인은 score(1차 6조건 행 동일)와 rank.py --boot(ranking.csv·best_vs_others.csv 바이트 동일)만 했습니다.",
+    "grid·states·adaptive·hybrid 조건 분기, verify.py, cv_features.py, s1_signal.py, audio_signal.py는 단계로 다루지 않았습니다.",
+    "-180의 common.py·evaluate.py 내부는 이 walkthrough 범위 밖입니다(S15P31E109-185 walkthrough 참고).",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

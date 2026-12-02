@@ -1,0 +1,12 @@
+{
+  "_note": "JSON is valid YAML; kept JSON so run.py needs only the standard library.",
+  "jira": "S15P31E109-132",
+  "base_simulator": "experiments/frame_sampling/20261021_S15P31E109-124_s2_confirm_read/run.py (which loads data, oracle and matching from S15P31E109-94)",
+  "tolerances_s": [1, 2, 5],
+  "recommended": {"floor_s": 8, "refine_to_s": 1, "s1_window_s": 2, "s1_step_s": 1},
+  "end_offset_s": 0.5,
+  "confirm_offset_s": 1,
+  "noise": {"independent_misread_rates": [0.0, 0.1, 0.2], "burst_misread_rates": [0.1], "burst_len_s": 3, "seeds": [0, 1, 2]},
+  "timeline_videos": ["4dfe8fdaf17a", "d9d173a08b13"],
+  "timeline_window_s": 40
+}

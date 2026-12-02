@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-324",
+  "title": "와이어프레임 v2 반영",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-324",
+  "snapshot": {
+    "head": "aee557d79fd4ab591ab022859d22d86e899ff9dc",
+    "dirty": true,
+    "digest": "18e035942f0c4a793424ba4b9b69eb0117d0be3b84a5b8a258dadd922d37a80b",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "prev": {
+      "path": "apps/cooking_app/src/app/capture.tsx",
+      "sha256": "81fa5656535a4602fc8101a94d05365b9ea1aa283215caaa39f450985507f3c5",
+      "start_line": 108,
+      "end_line": 108
+    },
+    "words": {
+      "path": "apps/cooking_app/src/app/card.tsx",
+      "sha256": "6f609c616b8b199bb885346e1444eb203f1055fd28d8bbce24047c8cd1bdaac9",
+      "start_line": 123,
+      "end_line": 123
+    }
+  },
+  "steps": [
+    {
+      "id": "prev",
+      "title": "촬영 준비 미리 보기",
+      "source_ids": [
+        "prev"
+      ],
+      "explanation": "고른 위치(위에서·옆에서·도마 앞)에 맞춰 '미리 보기 · 위에서 찍으면'과 점선 상자, '점선 안에 팬과 손이 들어오게' 안내를 보여 줍니다. 버튼 이름은 v2대로 '녹화 시작'입니다.",
+      "input": "고른 위치",
+      "output": "미리 보기 칸",
+      "reason": "와이어프레임 v2 05의 새 칸",
+      "question": "v2처럼 실제 사진은요?",
+      "answer": "위치별 예시 사진이 아직 없어 그림 상자로 대신했습니다. 사진을 받으면 바꿔 넣습니다.",
+      "next": [
+        "words"
+      ]
+    },
+    {
+      "id": "words",
+      "title": "쉬운 말 문구",
+      "source_ids": [
+        "words"
+      ],
+      "explanation": "'우리 분석 학습에 쓰기'→'단계를 더 잘 나누도록 이 영상 쓰기', '공유물에 앱 표시'→'공유할 때 레시픽 표시'처럼 v2의 쉬운 말로 바꿨습니다. 설정·결과·요리 모드·첫 안내·권한 버튼도 같은 방향으로 고쳤습니다.",
+      "input": "없음",
+      "output": "문구",
+      "reason": "무엇에 동의하는지 바로 알 수 있게",
+      "question": "의미가 바뀌었나요?",
+      "answer": "아니요. 저장되는 값(train·mark)과 동작은 그대로입니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-324",
+    "walkthrough_id": "S15P31E109-324",
+    "snapshot_digest": "18e035942f0c4a793424ba4b9b69eb0117d0be3b84a5b8a258dadd922d37a80b"
+  },
+  "limitations": [
+    "v2의 '다른 앱을 써도 계속 분석해요'는 분석이 아직 휴대폰 안에서 돌아 반영하지 않음",
+    "위치별 예시 사진 없음",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-281",
+  "title": "조각 업로드를 확정 방식으로 맞추기",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-281",
+  "snapshot": {
+    "head": "657de374b0c7717d6a2d676dc287577721797162",
+    "dirty": false,
+    "digest": "21b4e2c8063114afae4361e3e47ee405acc3fe2ed9fb297e1aacd3b4abede68a",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "check": {
+      "path": "apps/cooking_app/src/lib/upload.ts",
+      "sha256": "9e8f15be7bc25a6fdd404275c81114b9e2d0440f0a6cbede818709884d309eff",
+      "start_line": 54,
+      "end_line": 61
+    },
+    "send": {
+      "path": "apps/cooking_app/src/lib/upload.ts",
+      "sha256": "9e8f15be7bc25a6fdd404275c81114b9e2d0440f0a6cbede818709884d309eff",
+      "start_line": 72,
+      "end_line": 80
+    },
+    "upload-resumable": {
+      "path": "apps/cooking_app/src/lib/chunkcore.ts",
+      "sha256": "8017bb599a86b5668bb7c3bc3cb4a66eb305329a12edbddfb6dd2bce1336c870",
+      "start_line": 37,
+      "end_line": 69
+    },
+    "hash-source": {
+      "path": "apps/cooking_app/src/lib/chunkcore.ts",
+      "sha256": "8017bb599a86b5668bb7c3bc3cb4a66eb305329a12edbddfb6dd2bce1336c870",
+      "start_line": 26,
+      "end_line": 33
+    },
+    "sha256": {
+      "path": "apps/cooking_app/src/lib/sha256.ts",
+      "sha256": "2d03701bd21ecc582324c9b0628913ee22e5f9719f005bff22aac4a4545bf964",
+      "start_line": 15,
+      "end_line": 26
+    },
+    "http-transport": {
+      "path": "apps/cooking_app/src/lib/chunkhttp.ts",
+      "sha256": "551476538f7fe24142020aa970e43a8b1c80713be5ac062156675c2e161de72e",
+      "start_line": 20,
+      "end_line": 37
+    }
+  },
+  "steps": [
+    {
+      "id": "check",
+      "title": "서버 기능 확인",
+      "source_ids": [
+        "check"
+      ],
+      "explanation": "서버의 capabilities에 resumable_upload가 있으면 조각 업로드를 켜고, chunk_max_bytes를 조각 크기 상한으로 기억합니다. 없으면 기존처럼 한 번에 올립니다.",
+      "input": "/v1/capabilities 응답",
+      "output": "resumable, chunkMax",
+      "reason": "서버가 준비되기 전에는 기존 방식이 그대로 동작하게 합니다.",
+      "question": "예전엔 어떻게 판단했나요?",
+      "answer": "글자에 resumable이나 chunk가 들어 있는지만 봤습니다. 이제 확정된 필드 이름으로 봅니다.",
+      "next": [
+        "send"
+      ]
+    },
+    {
+      "id": "send",
+      "title": "영상 보내기 시작",
+      "source_ids": [
+        "send"
+      ],
+      "explanation": "조각 방식이면 파일을 조각씩 읽는 원본(fileSource)을 만들고 uploadResumable을 부릅니다. 해시 계산 중에는 '영상 확인 중', 보내는 중에는 퍼센트를 보여 줍니다.",
+      "input": "기록, 파일 주소",
+      "output": "input_ref로 처리 요청",
+      "reason": "사용자가 긴 해시 계산 동안 멈춘 것으로 오해하지 않게 합니다.",
+      "question": "끝나면 무엇을 하나요?",
+      "answer": "finalize가 돌려준 input_ref로 기존 처리 요청(request)을 보냅니다.",
+      "next": [
+        "upload-resumable"
+      ]
+    },
+    {
+      "id": "upload-resumable",
+      "title": "번호 조각 반복",
+      "source_ids": [
+        "upload-resumable"
+      ],
+      "explanation": "먼저 전체 파일 sha256을 계산해 세션을 만들고, 서버가 정한 조각 크기를 따릅니다. 아직 서버에 없는 가장 작은 번호의 조각만 읽어 조각 sha256과 함께 보냅니다. 실패하면 1·2·4초 기다린 뒤 서버에 받은 번호 목록을 다시 물어봅니다.",
+      "input": "파일 원본, 전송 방식",
+      "output": "세션 id, 재시도 수, finalize 결과",
+      "reason": "연결이 끊겨도 처음부터 다시 보내지 않고, 이미 저장된 조각은 건너뜁니다.",
+      "question": "답만 잃어버린 조각은요?",
+      "answer": "상태 조회에 그 번호가 있으면 다시 보내지 않습니다(시험: kept).",
+      "next": [
+        "hash-source"
+      ]
+    },
+    {
+      "id": "hash-source",
+      "title": "전체 해시를 조각씩 계산",
+      "source_ids": [
+        "hash-source"
+      ],
+      "explanation": "파일을 16MiB씩 읽으며 Sha256에 이어 붙입니다.",
+      "input": "파일 원본",
+      "output": "64자 hex",
+      "reason": "400MB 영상을 메모리에 통째로 올리지 않습니다.",
+      "question": "왜 직접 만든 해시인가요?",
+      "answer": "휴대폰 Hermes 엔진에는 crypto.subtle이 없고, 새 패키지 없이 쓰기 위해서입니다.",
+      "next": [
+        "sha256"
+      ]
+    },
+    {
+      "id": "sha256",
+      "title": "이어 붙일 수 있는 SHA-256",
+      "source_ids": [
+        "sha256"
+      ],
+      "explanation": "표준 SHA-256을 64바이트 블록 단위로 계산하며 남은 바이트는 다음 update까지 보관합니다.",
+      "input": "바이트 조각들",
+      "output": "hex 문자열",
+      "reason": "조각 경계와 상관없이 같은 결과가 나와야 합니다.",
+      "question": "정확한지 어떻게 아나요?",
+      "answer": "여러 길이와 7바이트씩 끊어 넣은 경우를 node:crypto와 비교합니다.",
+      "next": [
+        "http-transport"
+      ]
+    },
+    {
+      "id": "http-transport",
+      "title": "확정된 HTTP 주소",
+      "source_ids": [
+        "http-transport"
+      ],
+      "explanation": "POST /v1/uploads {size_bytes, sha256}, GET 상태(parts), PUT /parts/{index}, POST finalize를 부릅니다. 조각 해시는 PART_SHA_HEADER 헤더에 넣습니다.",
+      "input": "fetch 함수",
+      "output": "ChunkTransport",
+      "reason": "통신 형식을 한 파일에 모아 서버 문서가 바뀌어도 여기만 고칩니다.",
+      "question": "헤더 이름은 확정인가요?",
+      "answer": "아닙니다. MEDIA_API.md가 나오면 X-Part-Sha256 한 곳만 바꿉니다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-281",
+    "walkthrough_id": "S15P31E109-281",
+    "snapshot_digest": "21b4e2c8063114afae4361e3e47ee405acc3fe2ed9fb297e1aacd3b4abede68a"
+  },
+  "limitations": [
+    "조각 sha256 헤더 이름은 가정값(X-Part-Sha256)이며 MEDIA_API.md로 확인이 필요합니다.",
+    "실제 서버(S15P31E109-280)와는 아직 연결 시험하지 않았고, 가짜 서버로만 검증했습니다.",
+    "휴대폰에서 400MB 해시 계산 시간은 측정하지 않았습니다."
+  ]
+}

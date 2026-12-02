@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.etag
+*.safetensors
+*.pt
+# 공급자 전체 청구 원문은 로컬에만 두고 예산·종료 합계를 공유한다.
+runs/*/billing_before.json
+runs/*/billing_after.json
+
+# 전체 원문은 calls.jsonl에서 SHA-256을 확인해 복원할 수 있다.
+runs/*/pod/out/s3_raw/
+runs/*/pod/out/s4_calls/

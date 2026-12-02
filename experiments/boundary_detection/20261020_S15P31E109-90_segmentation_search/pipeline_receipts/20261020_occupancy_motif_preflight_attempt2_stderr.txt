@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\rlead\Desktop\git\robotable_hj_workspace\S15P31E109\experiments\boundary_detection\20261020_S15P31E109-90_segmentation_search\probe_occupancy_motifs.py", line 113, in <module>
+    main(parser.parse_args().name)
+  File "C:\Users\rlead\Desktop\git\robotable_hj_workspace\S15P31E109\experiments\boundary_detection\20261020_S15P31E109-90_segmentation_search\probe_occupancy_motifs.py", line 81, in main
+    positive, negative = exemplar_indices(actual['times'], actual['valid'], item['boundaries'])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rlead\Desktop\git\robotable_hj_workspace\S15P31E109\experiments\boundary_detection\20261020_S15P31E109-90_segmentation_search\occupancy_motifs.py", line 46, in exemplar_indices
+    truth = np.asarray(boundaries, np.float64)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: float() argument must be a string or a real number, not 'dict'

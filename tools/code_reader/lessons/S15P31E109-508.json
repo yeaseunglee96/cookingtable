@@ -1,0 +1,142 @@
+{
+ "schema_version": "1.0",
+ "id": "S15P31E109-508",
+ "title": "분석 DB 시범용 별도 데이터베이스 준비",
+ "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-508",
+ "issues": [
+  {
+   "key": "S15P31E109-508",
+   "url": "https://ssafy.atlassian.net/browse/S15P31E109-508",
+   "relation": "implements"
+  }
+ ],
+ "snapshot": {
+  "head": "ff84016917",
+  "dirty": false,
+  "digest": "90c3d3d7a807eff5e73952ddf83f88a54c6b0cb2f7ffa9394a0c8b0b7b6299b6",
+  "mode": "commit-blob-hashes"
+ },
+ "sources": {
+  "guard": {
+   "path": "db/prototypes/analysis_pipeline_v1/trial_db.mjs",
+   "sha256": "665fe08a0e27f276b231d9a78275ce4ecd0a2e2cc54612e0cfdd27d95ae6f0c6",
+   "start_line": 1,
+   "end_line": 26
+  },
+  "create": {
+   "path": "db/prototypes/analysis_pipeline_v1/trial_db.mjs",
+   "sha256": "665fe08a0e27f276b231d9a78275ce4ecd0a2e2cc54612e0cfdd27d95ae6f0c6",
+   "start_line": 27,
+   "end_line": 44
+  },
+  "apply": {
+   "path": "db/prototypes/analysis_pipeline_v1/trial_db.mjs",
+   "sha256": "665fe08a0e27f276b231d9a78275ce4ecd0a2e2cc54612e0cfdd27d95ae6f0c6",
+   "start_line": 45,
+   "end_line": 59
+  },
+  "verify": {
+   "path": "db/prototypes/analysis_pipeline_v1/trial_db.mjs",
+   "sha256": "665fe08a0e27f276b231d9a78275ce4ecd0a2e2cc54612e0cfdd27d95ae6f0c6",
+   "start_line": 60,
+   "end_line": 75
+  }
+ },
+ "steps": [
+  {
+   "id": "guard",
+   "title": "운영 DB를 건드리지 못하게 하는 검사",
+   "source_ids": [
+    "guard"
+   ],
+   "explanation": "주소에 비밀번호가 있으면 멈추고(PGPASSWORD로만 받음), DB 이름이 robotable_analysis_trial로 시작하지 않으면 멈춥니다. robotable_service_prod 같은 운영 이름은 여기서 모두 걸립니다. --grant 역할 이름도 SQL에 들어가기 전에 모양을 검사합니다.",
+   "input": "--admin-url, --db, --grant, --verify",
+   "output": "통과하거나 exit 2",
+   "reason": "시범이 운영 request-service DB에 표를 만들면 나중의 V8 마이그레이션이 깨지기 때문입니다.",
+   "question": "DB 이름을 따옴표로 SQL에 넣어도 안전한가요?",
+   "answer": "이름이 [a-z0-9_]만 쓰는 정해진 모양일 때만 여기까지 오므로 따옴표를 깨는 글자가 들어갈 수 없습니다.",
+   "next": [
+    "create"
+   ]
+  },
+  {
+   "id": "create",
+   "title": "있으면 멈추고, 없을 때만 만든다",
+   "source_ids": [
+    "create"
+   ],
+   "explanation": "관리 DB(postgres)에 붙어 같은 이름의 DB가 있는지 봅니다. 있으면 지우지 않고 멈추고, --verify면 확인만 합니다. 없을 때만 CREATE DATABASE 하고 시범 전용이라는 주석을 남깁니다.",
+   "input": "관리 연결",
+   "output": "새 빈 DB와 주석",
+   "reason": "다시 실행해도 시범 데이터를 날리지 않게 하려고 DROP을 두지 않았습니다.",
+   "question": "시범이 끝나면 DB는 어떻게 지우나요?",
+   "answer": "스크립트는 지우지 않습니다. 사람이 결과를 label_export로 내보낸 뒤 직접 DROP DATABASE 합니다(README 시범 절).",
+   "next": [
+    "apply"
+   ]
+  },
+  {
+   "id": "apply",
+   "title": "424에서 검증한 그대로 적용하고 권한은 좁게",
+   "source_ids": [
+    "apply"
+   ],
+   "explanation": "새 DB 주소를 CHECK_PG_URL로 넘기고 lib.mjs의 applySchema를 그대로 씁니다. request-service V1~V7(저장소 원본)과 schema.sql v1.5가 적용됩니다. --grant 계정에는 스키마 사용, 표 읽기·쓰기, 시퀀스, 함수 실행만 주고 CREATE·DROP은 주지 않습니다.",
+   "input": "새 DB",
+   "output": "robotable_service 스키마(표 46, 뷰 8)",
+   "reason": "424의 검증 환경과 똑같이 만들어야 그 검증 결과를 시범에 그대로 믿을 수 있습니다.",
+   "question": "시범 계정이 표를 실수로 지울 수 있나요?",
+   "answer": "아니요. PostgreSQL 16 실측에서 CREATE TABLE은 permission denied, DROP TABLE은 must be owner로 거절됐습니다.",
+   "next": [
+    "verify"
+   ]
+  },
+  {
+   "id": "verify",
+   "title": "만든 뒤 바로 확인",
+   "source_ids": [
+    "verify"
+   ],
+   "explanation": "시범 주석, 표·뷰 수, 핵심 표 9개(pipeline_run, run_file, model_call, run_verdict, file_gc, request 등), purge_run 함수, 실행 수를 읽어 JSON으로 보여 주고 하나라도 빠지면 exit 1입니다.",
+   "input": "시범 DB",
+   "output": "확인 JSON",
+   "reason": "다른 사람이 만든 시범 DB도 --verify로 같은 기준을 확인할 수 있게 했습니다.",
+   "question": "이 확인이 설계안 규칙까지 검사하나요?",
+   "answer": "아니요. 구조가 있는지만 봅니다. 규칙은 check.mjs·ops_check.mjs가 빈 DB에서 검증합니다(424).",
+   "next": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "guard",
+   "to": "create",
+   "kind": "reading_order",
+   "source_ids": [
+    "guard",
+    "create"
+   ],
+   "explanation": "검사를 통과해야 연결합니다."
+  },
+  {
+   "from": "apply",
+   "to": "verify",
+   "kind": "data_flow",
+   "source_ids": [
+    "apply",
+    "verify"
+   ],
+   "explanation": "적용한 DB를 다시 읽어 확인합니다."
+  }
+ ],
+ "action": {
+  "type": "code_reading.open",
+  "method": "GET",
+  "href": "/read/S15P31E109-508",
+  "walkthrough_id": "S15P31E109-508",
+  "snapshot_digest": "90c3d3d7a807eff5e73952ddf83f88a54c6b0cb2f7ffa9394a0c8b0b7b6299b6"
+ },
+ "limitations": [
+  "팀 서버에서는 실행하지 않았습니다. 로컬 Docker postgres:16에서만 확인했습니다.",
+  "장효준 님이 이 방식에 동의하기 전의 제안입니다."
+ ]
+}

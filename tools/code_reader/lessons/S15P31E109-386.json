@@ -1,0 +1,289 @@
+{
+ "schema_version": "1.0",
+ "id": "S15P31E109-386",
+ "title": "IVN 추출을 결과를 바꾸지 않고 빠르게: 어디를 바꿨고 무엇으로 같은지 확인했나?",
+ "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-386",
+ "issues": [
+  {
+   "key": "S15P31E109-386",
+   "url": "https://ssafy.atlassian.net/browse/S15P31E109-386",
+   "relation": "implements"
+  }
+ ],
+ "snapshot": {
+  "head": "60a6ab29d1bcc52fe44fad3ad789c85b05d08cde",
+  "dirty": false,
+  "mode": "worktree-file-hashes",
+  "digest": "a4f1a380c0ea54bb29b61a8da5d075bfcc33857b3276e9c24040b572bdbe1545"
+ },
+ "sources": {
+  "orig-features": {
+   "path": "experiments/boundary_detection/20261021_nokey_internvideo_next_features/extract.py",
+   "sha256": "43d4b54a83825aa68220235ad0428c9e0583747de008f8c57c23b0ab7fd1c20d",
+   "start_line": 87,
+   "end_line": 110
+  },
+  "entry": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-386_ivn_gpu_speedup/run.py",
+   "sha256": "b2a474f962281f2d16ed3c971c79790b77fd95f3c12da2d5000d072eed16ac5f",
+   "start_line": 137,
+   "end_line": 155
+  },
+  "sdpa": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-386_ivn_gpu_speedup/run.py",
+   "sha256": "b2a474f962281f2d16ed3c971c79790b77fd95f3c12da2d5000d072eed16ac5f",
+   "start_line": 56,
+   "end_line": 73
+  },
+  "loop": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-386_ivn_gpu_speedup/run.py",
+   "sha256": "b2a474f962281f2d16ed3c971c79790b77fd95f3c12da2d5000d072eed16ac5f",
+   "start_line": 157,
+   "end_line": 191
+  },
+  "features": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-386_ivn_gpu_speedup/run.py",
+   "sha256": "b2a474f962281f2d16ed3c971c79790b77fd95f3c12da2d5000d072eed16ac5f",
+   "start_line": 91,
+   "end_line": 125
+  },
+  "decode": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-386_ivn_gpu_speedup/run.py",
+   "sha256": "b2a474f962281f2d16ed3c971c79790b77fd95f3c12da2d5000d072eed16ac5f",
+   "start_line": 76,
+   "end_line": 89
+  },
+  "window-change": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-386_ivn_gpu_speedup/run.py",
+   "sha256": "b2a474f962281f2d16ed3c971c79790b77fd95f3c12da2d5000d072eed16ac5f",
+   "start_line": 224,
+   "end_line": 232
+  },
+  "compare": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-386_ivn_gpu_speedup/run.py",
+   "sha256": "b2a474f962281f2d16ed3c971c79790b77fd95f3c12da2d5000d072eed16ac5f",
+   "start_line": 234,
+   "end_line": 276
+  },
+  "f1": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-386_ivn_gpu_speedup/run.py",
+   "sha256": "b2a474f962281f2d16ed3c971c79790b77fd95f3c12da2d5000d072eed16ac5f",
+   "start_line": 279,
+   "end_line": 318
+  }
+ },
+ "steps": [
+  {
+   "id": "before",
+   "title": "1. 바꾸기 전: 원래 features 함수",
+   "source_ids": [
+    "orig-features"
+   ],
+   "explanation": "원래 extract.py의 features는 1초마다 16프레임 창 하나를 만들고 4개씩 묶어 모델에 넣습니다. 창 배열은 CPU에서 float32로 만들고(frames[idx].astype → 정규화 → transpose) GPU로 보낸 뒤 fp16으로 바꿉니다. 모델 안 어텐션은 q·kᵀ 전체 행렬을 만드는 기본 구현입니다.",
+   "input": "4fps uint8 프레임 (n, 224, 224, 3), 초 수 n1",
+   "output": "centre·clip (n1, 1024) float32",
+   "reason": "이 함수가 기준선입니다. 새 코드는 같은 창·같은 출력을 만들되 각 단계를 바꿉니다.",
+   "question": "원래 코드에서 시간의 대부분은 어디에 쓰였나요?",
+   "answer": "모델 계산입니다. 3편 측정에서 27.58초/분 중 25.17초/분(91%)이 forward였고 디코딩은 1.13초/분이었습니다(runs/a1_base).",
+   "next": [
+    "entry"
+   ]
+  },
+  {
+   "id": "entry",
+   "title": "2. 진입점 extract: 모델 적재, SDPA 교체, 커널 고정, 예열",
+   "source_ids": [
+    "entry"
+   ],
+   "explanation": "python run.py extract가 들어오는 곳입니다. X.load_model()로 원래 extract.py의 모델 적재를 그대로 쓰고, --sdpa면 use_sdpa로 어텐션을 바꿉니다. --sdpa-backend가 auto가 아니면 sdpa_kernel 문맥을 실행 내내 열어 커널을 고정합니다. 마지막으로 0으로 채운 배치 하나를 돌려 커널 선택 시간이 첫 영상 시간에 섞이지 않게 합니다.",
+   "input": "명령행 플래그(--sdpa, --gpu-prep, --nvdec, --pipeline, --batch, --sdpa-backend)",
+   "output": "준비된 model, 적재 시간 load_s",
+   "reason": "시간 측정에서 모델 적재·예열을 빼야 설정끼리 공정하게 비교됩니다.",
+   "question": "--sdpa-backend cudnn을 주면 어떤 커널을 쓰고, 없는 커널이면 어떻게 되나요?",
+   "answer": "sdpa_kernel([CUDNN_ATTENTION])로 cuDNN만 허용합니다. 쓸 수 없는 커널만 허용하면 예열 배치에서 바로 오류가 나서 실행이 멈춥니다. FlashAttention은 이 빌드에서 \"No available kernel\"로 실패해 선택지에서 뺐습니다.",
+   "next": [
+    "sdpa"
+   ]
+  },
+  {
+   "id": "sdpa",
+   "title": "3. use_sdpa: 어텐션만 바꾸기",
+   "source_ids": [
+    "sdpa"
+   ],
+   "explanation": "모든 블록의 attn._naive_attn을 같은 이름의 새 함수로 바꿉니다. qkv 투영, q/k 정규화, scale, proj는 원래 코드와 같고 가운데 softmax(q·kᵀ)·v 부분만 F.scaled_dot_product_attention으로 계산합니다. 원래 경로가 flash 경로가 아님을 assert로 확인합니다.",
+   "input": "적재된 IVN 모델(블록 24개)",
+   "output": "바꾼 블록 수 n",
+   "reason": "4,096개 토큰의 4,096×4,096 행렬을 메모리에 만들지 않아 계산이 25.2 → 13.8초/분, 최대 메모리가 4.9 → 1.0 GiB로 줄었습니다(runs/a3_sdpa).",
+   "question": "SDPA 결과는 왜 원래 특징과 비트 단위로 다른가요?",
+   "answer": "fp16에서 합산 순서와 softmax 계산 방식이 달라서입니다. 15편에서 코사인 최솟값은 centre 0.99994, clip 0.999998이었습니다(runs/f1_final_all15/compare_summary.json).",
+   "next": [
+    "loop"
+   ]
+  },
+  {
+   "id": "loop",
+   "title": "4. 영상 루프와 파이프라인",
+   "source_ids": [
+    "loop"
+   ],
+   "explanation": "영상마다 디코딩 → features → npz 저장 → receipts 기록 순서로 갑니다. --pipeline이면 첫 영상 디코딩을 스레드로 시작하고, 루프에서는 th.join()으로 그 결과를 받은 뒤 곧바로 다음 영상 디코딩 스레드를 띄우고 GPU 계산에 들어갑니다. 그래서 다음 영상의 디코딩이 현재 영상의 GPU 계산과 겹칩니다. 디코딩한 프레임 수가 저장 실행과 다르면 assert로 멈춥니다.",
+   "input": "manifest_rows가 고른 영상 행, 저장 실행의 seconds_1fps·frames_4fps",
+   "output": "runs/<id>/features/*.npz, receipts.json(단계별 시간), run_protocol.json",
+   "reason": "디코딩은 원래 시간의 4%라 GPU로 옮기기보다 겹쳐 숨기는 편이 맞았습니다. 디코딩 대기가 1.2 → 0.3초/분이 됐습니다(a4 → a9).",
+   "question": "파이프라인일 때 receipts의 decode_s와 decode_wait_s는 왜 다른가요?",
+   "answer": "decode_s는 스레드 안에서 잰 실제 디코딩 시간이고, decode_wait_s는 메인 루프가 join에서 기다린 시간입니다. 겹쳐 숨겨지면 대기는 0.01초 수준으로 작아집니다(첫 영상은 겹칠 상대가 없어 그대로 기다립니다).",
+   "next": [
+    "features"
+   ]
+  },
+  {
+   "id": "features",
+   "title": "5. features: GPU 전처리와 단계별 시간",
+   "source_ids": [
+    "features"
+   ],
+   "explanation": "--gpu-prep이면 영상의 uint8 프레임 전체를 한 번만 GPU에 올리고, 묶음마다 GPU에서 색인으로 창을 모은 뒤 fp32로 /255·평균·표준편차 정규화를 하고 fp16으로 바꿉니다. 아니면 원래 코드처럼 CPU에서 만듭니다. 각 단계 끝에 torch.cuda.synchronize를 두어 prep·h2d·forward·d2h 시간을 나눠 잽니다.",
+   "input": "프레임, 초 수 n1, 배치 크기, gpu_prep 플래그",
+   "output": "centre, clip, 단계별 시간 사전",
+   "reason": "CPU가 묶음마다 큰 float32 배열을 만드는 시간(1.17초/분)을 없앱니다. 정규화를 같은 fp32로 하므로 결과가 비트 단위로 같았습니다(runs/a2_gpuprep).",
+   "question": "GPU 전처리가 결과를 바꾸지 않는다는 근거는 무엇인가요?",
+   "answer": "a2_gpuprep의 compare_summary에서 bit_identical_all이 true였습니다. 같은 fp32 연산 순서(나누기 → 빼기 → 나누기) 뒤 fp16 변환을 하기 때문입니다.",
+   "next": [
+    "decode"
+   ]
+  },
+  {
+   "id": "decode",
+   "title": "6. decode: NVDEC 경로",
+   "source_ids": [
+    "decode"
+   ],
+   "explanation": "--nvdec이 없으면 원래 X.decode를 그대로 부릅니다. 있으면 같은 ffmpeg 명령에 -hwaccel cuda만 더합니다. 디코딩만 GPU에서 하고, 프레임을 내려받은 뒤 fps=4·크기 조절·중앙 자르기는 CPU에서 원래와 같이 합니다.",
+   "input": "영상 경로, 원본 가로·세로",
+   "output": "4fps 224×224 uint8 프레임",
+   "reason": "프레임이 정말 같은지와 더 빠른지를 따로 확인하려는 경로입니다. 결과: 3편 모두 프레임이 완전히 같았지만(최대 차이 0) 1.9~2.6배 느려 최종 설정에서 뺐습니다(runs/frames_check).",
+   "question": "NVDEC가 더 느린 이유는 무엇으로 보나요?",
+   "answer": "1080p 프레임을 모두 CPU로 내려받은 뒤 CPU 필터를 거치므로 전송 비용이 생기고, 4fps만 쓰는 작업이라 GPU 디코딩의 이점이 작습니다. 이 원인은 측정으로 분리하지 않은 해석입니다.",
+   "next": [
+    "compare"
+   ]
+  },
+  {
+   "id": "compare",
+   "title": "7. compare: 특징과 후보가 같은가",
+   "source_ids": [
+    "window-change",
+    "compare"
+   ],
+   "explanation": "저장 실행(20261021_ivn_large_v1)과 새 실행의 npz를 영상마다 열어 centre·clip별로 비트 일치, 초마다 코사인 최솟값, 최대 절대 오차를 셉니다. 그 다음 두 특징 모두에 같은 창 변화(w 2·3초) → ranked_peaks(간격 3초) → take(분당 2·4·8개)를 적용하고, 후보 목록이 같은지와 바뀐 후보 수를 셉니다. 정답은 읽지 않습니다.",
+   "input": "runs/<id>/receipts.json, 저장 실행 receipts.json",
+   "output": "compare.csv, compare_summary.json",
+   "reason": "특징이 비트 단위로 다를 때 S1 결과(후보)가 실제로 바뀌는지가 중요한 판단 기준입니다. 15편 결과: 3,896개 중 11개.",
+   "question": "window_change는 왜 이 파일에 복사돼 있나요?",
+   "answer": "저장 후보를 만든 window_sweep.py의 함수와 같은 코드를 쓰기 위해서입니다. 그 파일은 import할 때 다른 실행 모듈을 함께 불러오므로 함수만 옮겼고, 출처를 주석에 적었습니다.",
+   "next": [
+    "f1"
+   ]
+  },
+  {
+   "id": "f1",
+   "title": "8. f1: Dataset 정답으로 영향 확인",
+   "source_ids": [
+    "f1"
+   ],
+   "explanation": "compare와 같은 후보 규칙으로 저장 특징과 새 특징의 후보를 만들고, s1bench match로 Dataset 정답(starts)과 일대일 매칭해 15편을 합친 F1을 ±1·3·5초에서 냅니다. 두 F1과 차이를 f1_dataset.csv에 씁니다. 정답은 이 명령에서만 읽습니다.",
+   "input": "runs/<id>/receipts.json, Dataset/manifest.csv 정답(해시 확인)",
+   "output": "f1_dataset.csv",
+   "reason": "후보 11개 변화가 정확도에 영향을 주는지 숫자로 확인합니다. 결과: 36조합 중 9개가 ±1 경계 차이, 최대 ±0.0048.",
+   "question": "이 F1 차이를 성능 개선이나 저하로 볼 수 있나요?",
+   "answer": "아닙니다. 오른 조합과 내린 조합이 섞여 있고 모두 경계 1개 차이이며 1회 비교입니다. 같은 결과로 보는 근거로만 씁니다.",
+   "next": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "before",
+   "to": "entry",
+   "kind": "reading_order",
+   "source_ids": [
+    "orig-features",
+    "entry"
+   ],
+   "explanation": "원래 함수를 본 뒤 새 진입점으로 갑니다."
+  },
+  {
+   "from": "entry",
+   "to": "sdpa",
+   "kind": "calls",
+   "source_ids": [
+    "entry",
+    "sdpa"
+   ],
+   "explanation": "extract가 --sdpa일 때 use_sdpa(model)을 호출합니다."
+  },
+  {
+   "from": "entry",
+   "to": "loop",
+   "kind": "reading_order",
+   "source_ids": [
+    "entry",
+    "loop"
+   ],
+   "explanation": "같은 extract 함수의 뒷부분입니다."
+  },
+  {
+   "from": "loop",
+   "to": "features",
+   "kind": "calls",
+   "source_ids": [
+    "loop",
+    "features"
+   ],
+   "explanation": "루프가 영상마다 features(model, frames, n1, batch, gpu_prep)를 호출합니다."
+  },
+  {
+   "from": "loop",
+   "to": "decode",
+   "kind": "calls",
+   "source_ids": [
+    "loop",
+    "decode"
+   ],
+   "explanation": "dec(r)가 decode(..., args.nvdec)를 호출합니다(파이프라인이면 스레드 안에서)."
+  },
+  {
+   "from": "loop",
+   "to": "compare",
+   "kind": "data_flow",
+   "source_ids": [
+    "loop",
+    "compare"
+   ],
+   "explanation": "extract가 쓴 receipts.json과 npz를 compare가 읽습니다(별도 명령)."
+  },
+  {
+   "from": "compare",
+   "to": "f1",
+   "kind": "reading_order",
+   "source_ids": [
+    "compare",
+    "f1"
+   ],
+   "explanation": "f1은 compare와 같은 후보 규칙에 정답 매칭을 더합니다."
+  }
+ ],
+ "action": {
+  "type": "code_reading.open",
+  "method": "GET",
+  "href": "/read/S15P31E109-386",
+  "walkthrough_id": "S15P31E109-386",
+  "snapshot_digest": "a4f1a380c0ea54bb29b61a8da5d075bfcc33857b3276e9c24040b572bdbe1545"
+ },
+ "limitations": [
+  "설명과 호출 관계는 에이전트가 코드를 보고 작성한 읽기 지도입니다. 자동 호출 그래프가 아닙니다.",
+  "시간·일치 수치는 이 폴더 runs/의 1회 실행 기록입니다. NVDEC가 느린 원인은 측정으로 분리하지 않은 해석입니다.",
+  "파이프라인 스레드 안의 디코딩 오류는 메인 루프에서 pending.pop의 KeyError로 드러납니다. 원래 오류 메시지가 따로 보존되지는 않습니다.",
+  "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+ ]
+}

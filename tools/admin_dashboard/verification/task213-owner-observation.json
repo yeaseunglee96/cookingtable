@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "scope": "research-observation",
+  "observed_at": "2026-10-26T16:34:06.941421+00:00",
+  "source_updated_at": "2026-10-26T16:32:58.933762+00:00",
+  "current": {
+    "task_key": "S15P31E109-193",
+    "question": "Does persistent video context reduce window-induced label inconsistency without hiding brief events?",
+    "why": "Historical AI100 phases use independent conversations/API requests; unchanged aggregate model TP also hid30 lost and30 recovered human-dev boundaries.",
+    "stage": "provenance-audit-complete; fixed-development-comparison preparation",
+    "status": "active",
+    "hypothesis": "Stable chronological context may reduce wording drift at computational windows; quality benefit remains unmeasured.",
+    "latest_result": "129 clips/100originals,2399windows,7197phases audited:558 unique AGY conversation IDs,6639 API phases; all unreviewed. No exact human16 source overlap.",
+    "next_attempt": "Identify exposed AI100 development provenance; quantify frozen local visual alternatives and audit labels without sealed-final tuning."
+  },
+  "groups": [
+    {
+      "comparison_group_id": "ai100-manifest-4f709fed2a376d0b-provenance-only",
+      "conditions": {
+        "sources": 100,
+        "clips": 129,
+        "label_trust": "unreviewed-ai-draft",
+        "split": "historical package did not assign split; downstream development selection still being verified",
+        "sampling_fps": 1,
+        "core_seconds": 30,
+        "context_seconds": 2,
+        "quality_comparable_to_contextual107": false
+      },
+      "runs": [
+        {
+          "run_id": "ai100-provenance-audit-v1",
+          "state": "completed",
+          "updated_at": "2026-10-26T16:32:58.933762+00:00",
+          "method": "read-only JSON/provenance audit",
+          "quality": null,
+          "latency": {
+            "value": 8.020930099999532,
+            "unit": "seconds",
+            "scope": "JSON hash/read/aggregate; not inference or service E2E"
+          },
+          "cost": {
+            "new_model_calls": 0,
+            "amount": null,
+            "raw_historical_usage_available": true,
+            "raw_usage_normalized": false
+          },
+          "label_trust": "AI unreviewed; no human truth",
+          "resources": null,
+          "source_refs": [
+            {
+              "kind": "audit-result",
+              "sha256": "8c6f2fb9625aa9bc6824d871aeb9133b28530239d242926d2c6f70c1537aad79"
+            },
+            {
+              "kind": "manifest",
+              "sha256": "4f709fed2a376d0b822ec33589518dd25b2b98201f0e29a437bfb8e2745eb731"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "comparison_group_id": "human-dev-dccab305e722-contextual107-v1",
+      "conditions": {
+        "sources": 1,
+        "sampling_fps": 1,
+        "split": "already-exposed-human-development",
+        "labels": "new contextual AI draft; no human reference provided to model",
+        "provider_actual_model": null,
+        "requested_model": "gemini-3.8-flash",
+        "requested_thinking": "medium"
+      },
+      "runs": [
+        {
+          "run_id": "agy-1fps-001",
+          "state": "completed-ai-draft-audited",
+          "updated_at": "2026-10-26T15:58:08Z",
+          "method": "same existing agy conversation9chronological batches +1correction",
+          "quality": null,
+          "latency": null,
+          "cost": {
+            "new_direct_api_calls": 0,
+            "billing": null,
+            "cli_raw_counters_preserved": true
+          },
+          "label_trust": "AI draft;107 image-read receipts; not human reviewed",
+          "resources": null,
+          "source_refs": [
+            {
+              "kind": "draft",
+              "sha256": "3d719d46bb1ef5ba8da7d81095c2156426343da6278876cee2908c4a14f6dcb3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

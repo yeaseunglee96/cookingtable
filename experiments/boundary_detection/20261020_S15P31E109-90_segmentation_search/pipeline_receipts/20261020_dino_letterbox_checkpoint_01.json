@@ -1,0 +1,53 @@
+{
+  "status": "one_video_audited_extraction_verified_live_not_complete",
+  "checked_utc": "2026-10-20T02:18:37.512835+00:00",
+  "processes": {
+    "producer": {
+      "pid": 33272,
+      "create_time": 1792462494.140669,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "dino_letterbox_features.py",
+        "--cache-id",
+        "20261020_dino_letterbox_2fps_attempt2",
+        "--retry-of",
+        "20261020_dino_letterbox_2fps_v1"
+      ]
+    },
+    "postprocess": {
+      "pid": 17644,
+      "create_time": 1792462506.9928434,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "postprocess_letterbox_job.py",
+        "20261020_dino_letterbox_2fps_attempt2",
+        "--producer-pid",
+        "33272"
+      ]
+    }
+  },
+  "cache_id": "20261020_dino_letterbox_2fps_attempt2",
+  "protocol_sha256": "908c3e923304014b8a21cfc78cc5ef09bebfe375af332ae1a53230ea4da25f45",
+  "original_crop_control_sha256": "f11b3437c271558783565ec031015944a23f9913ab8bcb0de319c9ad5d6bb14a",
+  "partial_audit_sha256": "7bbf26ed18ce79e78455f7fc9bd7e23b223d0a9a9297e2cc14a60da299929650",
+  "sample_agent_review_sha256": "4fdbdce8f75e6dfab4e793ffb42c344b070bda3350b1b9f77c6ea8e6fa6f76db",
+  "audited_videos": 1,
+  "audited_cached_frames": 432,
+  "usage_snapshot": {
+    "status": "video_cached",
+    "completed_videos": 1,
+    "total_videos": 32,
+    "in_progress_video": "03c4a9ca683f",
+    "completed_cached_frames": 432,
+    "new_letterbox_image_frames": 432,
+    "original_crop_control_image_frames": 16,
+    "total_successful_image_frames": 448,
+    "batch_forward_calls": 28,
+    "attempted_image_frames": 448,
+    "decoded_frames": 432,
+    "elapsed_seconds": 103.08960720000323,
+    "paid_api_calls": 0
+  },
+  "scope": "Immutable first-checkpoint record;live extractor continues. Not32-video completion or detector performance.",
+  "paid_calls": 0
+}

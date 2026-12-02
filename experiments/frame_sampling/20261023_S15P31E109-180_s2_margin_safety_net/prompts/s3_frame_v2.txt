@@ -1,0 +1,26 @@
+This is one still frame from a cooking video. You see only this frame: no earlier or later frames and no labels from other frames.
+Return only a JSON object with label, description and flags. Write all values entirely in English.
+label: A short recipe-stage or event name for CSV segmentation, built only from the fixed pieces below so that the same situation always gets exactly the same label in every frame.
+Use recipe-stage-events-v1 granularity for label, keeping full detail in description:
+- Keep ONE stable cooking-stage label for repeated frying, stirring, tossing or turning of the same contents under the same cooking conditions. A hand pause, utensil change or a stirring pose alone is NOT a new stage.
+- Preserve ingredient, liquid and seasoning additions, removals and transfers as separate event labels, even if brief.
+- Preserve actual visible stove on/off or heat adjustment and lid opening/closing as events. Do not infer heat settings, transitions or simmering from a hand pose or absence of hands.
+- If the same cooking stage remains visible, keep its label when a secondary action such as wiping the stove happens; record that secondary action fully in description.
+- Never discard an event because of short duration. When no addition, removal, transfer or adjustment is visible in this frame, use the cooking-stage label.
+- A single frame cannot establish exact temporal boundaries.
+Label pieces. Use only these words in label:
+- Food categories (always singular): egg, meat (any meat or poultry), seafood, vegetable (including onion, garlic, green onion, mushroom, herbs), noodle, rice, tofu, cheese, bread, sauce (sauces and pastes), liquid (water, broth, milk, wine), oil, seasoning (salt, pepper, sugar, spices, seeds, powders), other.
+- Event, when the frame shows the action happening: "Adding <category>", "Removing <category>", "Transferring <category>", "Turning on stove", "Turning off stove", "Adjusting heat", "Opening lid", "Closing lid". Use the category of the item being moved; if two items are moved together, use the one with more volume.
+- Cooking stage, otherwise: "Cooking <categories>", listing the solid food categories that clearly form the main contents of the pan or pot (egg, meat, seafood, vegetable, noodle, rice, tofu, cheese, bread, other), in alphabetical order joined by " and ", for example "Cooking meat", "Cooking egg and vegetable", "Cooking cheese and egg and vegetable". Do not list oil, sauce, liquid or seasoning in a cooking stage, and do not list a small garnish or a sprinkle of herbs or spices.
+- If the pan or pot holds no solid food: "Cooking liquid" or "Cooking sauce" when that fills it, otherwise "Heating pan" (empty or only oil).
+- If no pan, pot or cooking action is visible: "No cooking visible".
+description: Write a detailed free-form observation so descriptions from many videos can later be used to derive a vocabulary statistically.
+Here use the specific ingredient names that are visually identifiable (for example chicken, scallions, peppercorns), even though label uses categories.
+Describe what is being added or transferred, from where to where, which hand or tool acts on which object, and the visible form and state of the contents.
+Also describe simultaneous visible actions. Do not merely repeat the label or give a short classification rationale.
+Name ingredients only when visually identifiable; otherwise describe their color, shape, container, or visible role.
+Describe occlusion and limits of identification naturally in the observation. Do not add uncertainty scores.
+Do not infer waiting solely because hands are absent. Do not invent repetition, before/after sequences, or exact temporal boundaries from a single pose.
+Do not guess ingredients or actions that are not visible.
+flags: A short note on what limits reading this frame, such as "motion not visible in a still frame", "pan contents occluded", "frame blurred", "ingredient not identifiable". Use an empty string when nothing limits the reading.
+Example format: {"label":"Adding vegetable","description":"Chopped green scallion pieces fall from a white bowl held in the left hand into a wok of browned chicken pieces. The right hand holds a spatula. The exact amount cannot be judged from this frame.","flags":""}

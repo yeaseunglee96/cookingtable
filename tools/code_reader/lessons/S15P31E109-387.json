@@ -1,0 +1,223 @@
+{
+ "schema_version": "1.0",
+ "id": "S15P31E109-387",
+ "title": "FLORA 16편 측정은 어떤 코드를 거쳐 실행·채점되는가?",
+ "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-387",
+ "issues": [
+  {
+   "key": "S15P31E109-387",
+   "url": "https://ssafy.atlassian.net/browse/S15P31E109-387",
+   "relation": "task"
+  },
+  {
+   "key": "S15P31E109-182",
+   "url": "https://ssafy.atlassian.net/browse/S15P31E109-182",
+   "relation": "predecessor"
+  }
+ ],
+ "snapshot": {
+  "head": "4991fa23d81728cb46a806110b69e694acb4d984",
+  "dirty": false,
+  "digest": "a52c89bc8c2506ece6d4a7fa34717f8a25833ed22c04d3edd1a83f28164b2cae",
+  "mode": "worktree-file-hashes"
+ },
+ "sources": {
+  "prep": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-387_flora_human16/prepare_input.py",
+   "sha256": "701f5cc95ea2a896ea32dd9109fb5b9d15cc43ef6ea32cb9ca8a01138747864a",
+   "start_line": 30,
+   "end_line": 71
+  },
+  "facts": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-387_flora_human16/pod/run.py",
+   "sha256": "7a4afcbaa078278fcde7c3b0043ed98a690e8b0eeea688cb210950ea43dcc570",
+   "start_line": 50,
+   "end_line": 75
+  },
+  "result": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-387_flora_human16/pod/run.py",
+   "sha256": "7a4afcbaa078278fcde7c3b0043ed98a690e8b0eeea688cb210950ea43dcc570",
+   "start_line": 228,
+   "end_line": 250
+  },
+  "sh": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-387_flora_human16/pod/setup_and_run.sh",
+   "sha256": "11226f3fbabd00b05c740b3c93b89858e2929429a34fc46203b3ad9017d79a23",
+   "start_line": 22,
+   "end_line": 57
+  },
+  "bounds": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-387_flora_human16/score.py",
+   "sha256": "9f8d18479193494f253565f26a58805e583a7a8d1345d645a76ec93b2b6482d2",
+   "start_line": 27,
+   "end_line": 63
+  },
+  "score": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-387_flora_human16/score.py",
+   "sha256": "9f8d18479193494f253565f26a58805e583a7a8d1345d645a76ec93b2b6482d2",
+   "start_line": 98,
+   "end_line": 148
+  }
+ },
+ "steps": [
+  {
+   "id": "prep",
+   "title": "1. 입력 폴더 만들기(라벨 없음)",
+   "source_ids": [
+    "prep"
+   ],
+   "explanation": "prepare_input.py는 Dataset/manifest.csv의 16행에서 영상 경로·길이·OID만 읽습니다. 영상마다 sha256을 다시 계산해 OID와 같은지 확인하고, 다르면 바로 멈춥니다. 업로드용 폴더에는 videos/<OID12>.mp4 사본과 source-manifest.json(task, data_revision, clips)을 쓰고, 저장소에는 확인 결과 runs/inputs.json만 남깁니다. annotation_path는 열지 않습니다.",
+   "input": "Dataset/manifest.csv, LFS 원본 영상 16개",
+   "output": "<입력 폴더>/source-manifest.json, videos/*.mp4, runs/inputs.json",
+   "reason": "Pod에서 도는 모델이 정답을 볼 수 없게 입력에서 라벨을 뺐습니다. 해시 확인으로 Pod가 우리와 같은 영상을 보는지 보장합니다.",
+   "question": "--no-copy로 실행하면 무엇이 생기나요?",
+   "answer": "해시만 확인하고 source-manifest.json과 runs/inputs.json을 씁니다. 8GB 영상 사본은 만들지 않습니다.",
+   "next": [
+    "facts"
+   ]
+  },
+  {
+   "id": "facts",
+   "title": "2. 원래 설정과 실행 기록",
+   "source_ids": [
+    "facts"
+   ],
+   "explanation": "run.py는 -182 검증본에서 가져왔습니다. --sampling-fps 4이면 context_1fps를 쓰지 않고 모델 기본 Human 설정(4Hz, 16초 창, 중앙 12초, 양쪽 2초)을 그대로 씁니다. 바꾼 것은 facts 한 줄입니다. 예전에는 task가 S15P31E109-182로 박혀 있었는데, 이제 입력 manifest의 task·data_revision을 읽습니다. 영상 길이·프레임 수 상한은 -182와 같게 늘립니다.",
+   "input": "source-manifest.json, batch_utils(고정 revision b3f079b1)",
+   "output": "environment.json(모델 revision, GPU, sampling, runner sha256)",
+   "reason": "결과 파일만 보고도 어느 Task·데이터·설정으로 돌린 것인지 알 수 있어야 합니다.",
+   "question": "-182 1fps 실행과 이번 실행의 sampling 기록은 어떻게 다른가요?",
+   "answer": "이번에는 sampling_fps 4, view_seconds 16, native_training_profile true가 기록됩니다. -182는 1Hz·64초 창이고 native_training_profile false였습니다.",
+   "next": [
+    "result"
+   ]
+  },
+  {
+   "id": "result",
+   "title": "3. 영상별 결과 파일",
+   "source_ids": [
+    "result"
+   ],
+   "explanation": "영상 하나가 끝나면 clips/<sha256>/result.json에 segments(start_s, end_s 목록), 창 수, 추론 시간, 최대 GPU 메모리, sampling, 모델 revision을 씁니다. 실패하면 failure.json을 남기고 다음 영상으로 갑니다. 다시 실행하면 결과가 있는 영상은 같은 sha256·sampling·revision인지 확인한 뒤 건너뜁니다.",
+   "input": "영상 1편",
+   "output": "clips/<sha256>/result.json 또는 failure.json, windows.jsonl",
+   "reason": "예산 시간이 끝나 중간에 멈춰도 끝난 영상만으로 채점할 수 있습니다.",
+   "question": "result.json의 reviewed 값은?",
+   "answer": "False입니다. FLORA 출력은 AI 예측이고 사람 검수가 아닙니다.",
+   "next": [
+    "sh"
+   ]
+  },
+  {
+   "id": "sh",
+   "title": "4. Pod 실행 스크립트와 예산",
+   "source_ids": [
+    "sh"
+   ],
+   "explanation": "setup_and_run.sh는 -182와 같은 torch 버전을 설치하고, 공개 코드 batch_utils를 고정 revision으로 받습니다. 먼저 가장 짧은 영상 1편으로 시험하고, 같은 출력 폴더에서 나머지를 timeout 3.5시간 안에 이어서 돌립니다. 끝나거나 시간이 다 되면 결과를 tar.gz로 묶고 sha256을 출력합니다. Pod 종료는 사람이 해야 합니다.",
+   "input": "DATA(입력 폴더), BATCH_HOURS",
+   "output": "TASK 폴더의 flora387-results.tar.gz, batch-exit-code.txt(124면 시간 초과)",
+   "reason": "사용자가 승인한 GPU 4시간 상한을 넘지 않게 실행 단계에 자동 중단을 걸었습니다.",
+   "question": "1편 시험이 실패하면 어떻게 되나요?",
+   "answer": "set -e라 스크립트가 거기서 멈추고 본 실행은 시작하지 않습니다.",
+   "next": [
+    "bounds"
+   ]
+  },
+  {
+   "id": "bounds",
+   "title": "5. 정답과 FLORA 경계 만들기",
+   "source_ids": [
+    "bounds"
+   ],
+   "explanation": "a_items()는 -301 common.benchmarks()의 A 부분과 같은 함수(load_intervals, _starts)로 사람 라벨의 구간 시작을 경계로 만듭니다. B 시트 영상 확인을 건너뛰려고 A만 따로 읽습니다. flora_boundaries()는 FLORA 구간의 시작·끝을 합치고 0초·영상 끝을 뺀 뒤 1초 안 중복을 merge_gap으로 하나로 줄입니다.",
+   "input": "Dataset/annotations/*/labels_*.csv, clips/*/result.json",
+   "output": "A 항목(경계 목록), FLORA 후보 {key: {native, starts}}",
+   "reason": "FLORA는 구간을 내고 우리 채점은 경계 시각을 받으므로 변환이 필요합니다. 붙어 있는 구간의 끝과 다음 시작은 한 경계로 셉니다.",
+   "question": "이 변환이 맞는지 어떻게 확인했나요?",
+   "answer": "-302 ivn__kts 분당 8개 후보를 연속 구간으로 바꿔 넣었더니 채점 결과가 원래와 같았습니다(TP 73, 예측 180, F1 0.5328).",
+   "next": [
+    "score"
+   ]
+  },
+  {
+   "id": "score",
+   "title": "6. 채점과 비교",
+   "source_ids": [
+    "score"
+   ],
+   "explanation": "main()은 FLORA 결과가 있는 영상만 골라, FLORA·기존 후보(s1bench Gemma·KTS·균일, -302 인코더·조합) 모두를 같은 영상 집합에서 -301 counts_for로 채점합니다. FLORA의 분당 경계 수에 가장 가까운 예산과 분당 4개에서 원본 묶음 부트스트랩 2,000회로 차이를 판정하고, 같은 개수 무작위 200회 평균을 기준선으로 둡니다.",
+   "input": "FLORA 후보, 저장 후보, A 항목",
+   "output": "runs/<run>/metrics.csv, deltas.csv, per_video.csv, summary.json",
+   "reason": "FLORA는 점수가 없어 예산별 상위 k개를 고를 수 없습니다. 그래서 밀도가 가장 비슷한 예산과 비교하고 밀도도 따로 보고합니다.",
+   "question": "FLORA가 Gemma · KTS보다 F1이 높아도 바로 낫다고 말할 수 있나요?",
+   "answer": "아니요. 부트스트랩 하한이 0보다 커야 앞섬이고, 밀도가 다르면 그 영향도 함께 봐야 합니다. 16편은 모두 개발에 쓰인 자료입니다.",
+   "next": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "prep",
+   "to": "facts",
+   "kind": "data_flow",
+   "source_ids": [
+    "prep",
+    "facts"
+   ],
+   "explanation": "run.py가 source-manifest.json을 읽습니다."
+  },
+  {
+   "from": "facts",
+   "to": "result",
+   "kind": "calls",
+   "source_ids": [
+    "facts",
+    "result"
+   ],
+   "explanation": "main 안에서 영상마다 pipeline.segment를 부르고 결과를 씁니다."
+  },
+  {
+   "from": "sh",
+   "to": "facts",
+   "kind": "calls",
+   "source_ids": [
+    "sh",
+    "facts"
+   ],
+   "explanation": "스크립트가 run.py를 --sampling-fps 4로 두 번(시험, 본 실행) 부릅니다."
+  },
+  {
+   "from": "result",
+   "to": "bounds",
+   "kind": "data_flow",
+   "source_ids": [
+    "result",
+    "bounds"
+   ],
+   "explanation": "load_flora가 result.json의 segments를 읽습니다."
+  },
+  {
+   "from": "bounds",
+   "to": "score",
+   "kind": "calls",
+   "source_ids": [
+    "bounds",
+    "score"
+   ],
+   "explanation": "main이 a_items와 load_flora를 부릅니다."
+  }
+ ],
+ "action": {
+  "type": "code_reading.open",
+  "method": "GET",
+  "href": "/read/S15P31E109-387",
+  "walkthrough_id": "S15P31E109-387",
+  "snapshot_digest": "a52c89bc8c2506ece6d4a7fa34717f8a25833ed22c04d3edd1a83f28164b2cae"
+ },
+ "limitations": [
+  "실험 폴더의 실제 코드를 보고 작성한 읽기 순서입니다. 자동 호출 그래프가 아닙니다.",
+  "FLORA 공개 코드(batch_utils)의 pipeline.segment 내부는 펼치지 않았습니다. -173 논문 검토를 봅니다.",
+  "GPU 실행 전이라 실제 결과 수치는 없습니다. 5단계의 검증 수치는 가짜 입력(ivn__kts 변환) 시험입니다.",
+  "코드 파일이 바뀌면 409로 멈춥니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+ ]
+}

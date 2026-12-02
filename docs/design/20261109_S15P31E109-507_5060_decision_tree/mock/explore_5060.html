@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>둘러보기 5060안</title>
+<!-- ?v=grid (2 columns, bigger text; 3 columns at 600+) | ?v=list (one big row per video). Type sizes follow textbook v2 team values: body 16, secondary 14, badge 12, taps 44-48. -->
+<style>
+@font-face{font-family:"Pretendard";src:url(../assets/PretendardVariable.woff2) format("woff2");font-weight:100 900}
+:root{--bg:#fbf7f3;--card:#fff;--sunk:#f4eee8;--ink:#2b1d14;--ink2:#5e4a3f;--line:#ede3da;--brand:#c9440d;--brandSoft:#fdece2;--pad:20px}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+button,a,input{font-family:inherit;color:inherit;text-decoration:none}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard",sans-serif;word-break:keep-all;overflow:hidden}
+.app{height:100%;display:flex;flex-direction:column}.main{flex:1;overflow:auto;padding:14px var(--pad) 16px}
+.inner{max-width:960px;margin:0 auto}
+h1{font-size:28px;margin:4px 0 12px;letter-spacing:-.5px}
+.search{height:52px;border:1px solid var(--line);border-radius:14px;background:#fff;display:flex;align-items:center;padding:0 16px;font-size:17px;color:#8a7768;gap:10px}
+.chips{display:flex;gap:8px;margin:12px 0 16px;overflow-x:auto}
+.chip{height:48px;padding:0 18px;border-radius:24px;border:1px solid var(--line);background:#fff;font-size:16px;font-weight:600;display:flex;align-items:center;flex:none}
+.chip.on{border-color:var(--brand);background:var(--brandSoft);color:#a63408}
+h2{font-size:20px;margin:6px 0 10px}
+.thumb{background:var(--sunk);border-radius:14px;position:relative;display:flex;align-items:center;justify-content:center;font-size:34px}
+.thumb .badge{position:absolute;left:8px;top:8px;background:#fff;color:var(--brand);font-size:13px;font-weight:700;padding:3px 9px;border-radius:99px}
+.thumb .dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.66);color:#fff;font-size:13px;font-weight:700;padding:2px 7px;border-radius:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+.grid .thumb{aspect-ratio:1/1}
+.grid b{display:block;font-size:18px;margin-top:8px}.grid span{font-size:15px;color:var(--ink2)}
+.list a{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);min-height:112px}
+.list .thumb{width:120px;height:92px;flex:none}
+.list b{display:block;font-size:19px}.list span{font-size:16px;color:var(--ink2)}
+.tabs{height:84px;background:#fff;border-top:1px solid var(--line);display:flex;flex:none}
+.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:var(--ink2);gap:2px}
+.tabs a.on{color:var(--brand)}.tabs a.cap{color:#fff;background:var(--brand);margin:10px 12px;border-radius:16px;flex:.9}.tabs a span{font-size:24px;line-height:1}
+@media (max-width:370px){:root{--pad:16px}.list .thumb{width:100px;height:80px}}
+@media (min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}.list{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}}
+@media (min-width:840px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style></head><body>
+<div class="app"><div class="main"><div class="inner">
+<h1>둘러보기</h1>
+<div class="search">🔍 요리 이름 찾기</div>
+<div class="chips"><a class="chip on">전체</a><a class="chip">밥</a><a class="chip">면</a><a class="chip">고기</a><a class="chip">채소·달걀</a></div>
+<h2>모두의 요리 영상 7개</h2>
+<div id="items"></div>
+</div></div>
+<nav class="tabs"><a href="#"><span>⌂</span>홈</a><a href="#"><span>☰</span>기록장</a><a class="on" href="#"><span>◎</span>둘러보기</a><a href="#" class="cap"><span>▶</span>찍기</a></nav></div>
+<script>
+const V=[["감자조림","내 기록 · 3단계","8:50","🥔"],["계란말이","내 기록 · 3단계","4:05","🍳"],["된장찌개","내 기록 · 4단계","6:52","🍲"],["불고기","로보터블 · 6단계","4:18","🥩"],["파스타","로보터블 · 7단계","4:30","🍝"],["김치볶음밥","로보터블 · 5단계","5:12","🍚"],["잡채","로보터블 · 6단계","7:40","🥢"]];
+const v=new URLSearchParams(location.search).get('v')||'grid';
+const box=document.getElementById('items'); box.className=v;
+box.innerHTML=V.map(([d,s,t,e])=>v==='grid'
+ ?`<a role="button"><div class="thumb">${e}<span class="badge">${s.split('· ')[1]}</span><span class="dur">${t}</span></div><b>${d}</b><span>${s.split(' ·')[0]}</span></a>`
+ :`<a role="button"><div class="thumb">${e}<span class="dur">${t}</span></div><div><b>${d}</b><span>${s} · ${t}</span></div></a>`).join('');
+</script><script src="opts.js"></script>
+</body></html>

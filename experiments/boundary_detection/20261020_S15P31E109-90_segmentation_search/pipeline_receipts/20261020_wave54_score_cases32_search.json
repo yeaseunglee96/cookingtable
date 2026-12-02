@@ -1,0 +1,75 @@
+{
+  "status": "producer_complete_independent_checks_and_original_review_pending",
+  "execution_code_commit": "26f51cdd0dd7c585bb2c47beb90a1d0aadc553d7",
+  "source_hashes": {
+    "score_case_model.py": "97c97675603c772676b8e1b13fb4d462dd5e7a1ac7b2890fef9f36a9c3208ae7",
+    "score_case_search.py": "b1a44780a3bfd3fea31d491e94168abb521500baeb7b8439ae5a674d8e1a8957",
+    "config_score_case_search.json": "1c2e5e69b45a09f2b799fedd0d48696a9d011f2ca76df8c5f0053f2791e71965",
+    "SCORE_CASE_SEARCH_PROTOCOL.md": "6e5b426d6e11c2cd8564a89b8d2e09dbd86518afc598f8bc82efa02875868d3c",
+    "test_score_case_grid.py": "4bf4fa53c1cd36cd34df278bca1a2f780b930ce3c67ed82a0dfbe2204cf99571",
+    "probe_score_case_adapter.py": "7c664b695266a119f8d833daf3d8db4c1cf874b548db9d283d17cbf056a75579",
+    "run_score_case_search.py": "932339674c40d0b26b7d4f1bbd87373d904a0735d64dcd4954b6d0b61b8d54bf"
+  },
+  "started_utc": "2026-10-20T13:00:39.872133+00:00",
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "test_score_cases",
+        "test_score_case_grid",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.7797733000043081,
+      "stdout": "pipeline_receipts/w54_tests_stdout.txt",
+      "stderr": "pipeline_receipts/w54_tests_stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "0585a676a67eb3c6101129ea9da22b659571770461a4b3904407acecaaeaefaf"
+    },
+    {
+      "name": "adapter",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "probe_score_case_adapter.py"
+      ],
+      "exit_code": 0,
+      "seconds": 4.553135800000746,
+      "stdout": "pipeline_receipts/w54_adapter_stdout.txt",
+      "stderr": "pipeline_receipts/w54_adapter_stderr.txt",
+      "stdout_sha256": "32347843a9b5f8713b46f5d29f20970a8ffa075c855b07179962934093565070",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "producer",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "score_case_search.py",
+        "--run-id",
+        "20261020_wave54_score_cases32"
+      ],
+      "exit_code": 0,
+      "seconds": 217.19682569999713,
+      "stdout": "pipeline_receipts/w54_producer_stdout.txt",
+      "stderr": "pipeline_receipts/w54_producer_stderr.txt",
+      "stdout_sha256": "020053c9d010384c9adb590b6aa8f84928c23bcd83773fc85f288d5f3d804c48",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "paid_calls": 0,
+  "current_step": null,
+  "pid": 31328,
+  "command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "score_case_search.py",
+    "--run-id",
+    "20261020_wave54_score_cases32"
+  ],
+  "seconds": 222.58777729999565,
+  "completed_utc": "2026-10-20T13:04:22.443847+00:00"
+}

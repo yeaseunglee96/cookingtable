@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-293",
+  "title": "수집 현황 지표는 어떻게 개인정보 없이 주별 합계가 되는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-293",
+  "snapshot": {
+    "head": "65da0664a34a8b3c9420c4d7c6d5611eabbb5d24",
+    "dirty": false,
+    "digest": "44661c9e5ce022a7fc5454282aab247a31780c335c7e6d9546e7070ba54a39bb",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "sum": {
+      "path": "services/app-service/src/main/java/com/robotable/app/MetricsExport.java",
+      "sha256": "2fed5f9f8fa22aa970edfab0755409772a58f963c68dbef4deca5222aa0f4e68",
+      "start_line": 65,
+      "end_line": 87
+    },
+    "write": {
+      "path": "services/app-service/src/main/java/com/robotable/app/MetricsExport.java",
+      "sha256": "2fed5f9f8fa22aa970edfab0755409772a58f963c68dbef4deca5222aa0f4e68",
+      "start_line": 84,
+      "end_line": 90
+    }
+  },
+  "steps": [
+    {
+      "id": "sum",
+      "title": "주별 합계만 고르기",
+      "source_ids": [
+        "sum"
+      ],
+      "explanation": "가입자는 서울 시각 기준 가입 주별로, 기록은 녹화한 주별로 셉니다. 동의와 단계는 기록마다 최신 상태(-278과 같은 기준)를 씁니다. SELECT에 닉네임·owner_id·기록 id가 없습니다.",
+      "input": "DB",
+      "output": "주별 Week 값",
+      "reason": "운영 현황을 보면서도 개인을 알아볼 수 있는 값을 밖으로 내보내지 않기 위해서입니다.",
+      "question": "업로드 분은?",
+      "answer": "request_id가 있는 기록의 길이 합 ÷ 60입니다.",
+      "next": [
+        "write"
+      ]
+    },
+    {
+      "id": "write",
+      "title": "CSV 쓰기와 total 행",
+      "source_ids": [
+        "write"
+      ],
+      "explanation": "주를 날짜 순으로 쓰고 마지막에 주별 값을 더한 total 행을 붙입니다. 이미 파일이 있는 폴더에는 쓰지 않습니다.",
+      "input": "주별 Week 값",
+      "output": "metrics.csv",
+      "reason": "합계가 주별 값의 합과 정확히 같아야 숫자를 믿을 수 있습니다.",
+      "question": "규격 통과율은?",
+      "answer": "request-service 자료가 필요해 범위 밖입니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "sum",
+      "to": "write",
+      "kind": "data_flow",
+      "source_ids": [
+        "sum",
+        "write"
+      ],
+      "explanation": "주별 값을 파일로 씁니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-293",
+    "walkthrough_id": "S15P31E109-293",
+    "snapshot_digest": "44661c9e5ce022a7fc5454282aab247a31780c335c7e6d9546e7070ba54a39bb"
+  },
+  "limitations": [
+    "검증: mvnw test 19/19 — 통합 9번째 시험이 주별 행, total 3명·8기록·동의 2·확정 1·수정 1, 닉네임·id·요리 이름 미포함, 사용 중인 폴더 거부를 확인. 운영 DB 미실행.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

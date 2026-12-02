@@ -1,0 +1,386 @@
+{
+  "jira": "S15P31E109-108",
+  "lane": "teacher",
+  "status": "stopped_at_1739_kst_37_validated_drafts_no_inflight_review",
+  "updated_utc": "2026-10-20T08:39:00Z",
+  "files": [
+    "teacher/prompt.txt",
+    "teacher/response.schema.json",
+    "teacher/validate.py",
+    "teacher/test_validate.py"
+  ],
+  "validation": {
+    "command": "python -m unittest discover -s experiments/boundary_detection/20261020_S15P31E109-108_luna_teacher_student/teacher -v",
+    "result": "8 tests passed"
+  },
+  "actual_model": null,
+  "blockers": [
+    "No authorized native gpt-6-luna image invocation route is exposed in this session; config no_paid_api=true, so no paid API fallback was used."
+  ],
+  "next_action": "Stopped at 17:39 KST with no in-flight frame review. Coordinator owns subsequent freeze, Git reconciliation, and final test. dccab305e722_0090_d3a24e2e0c is an eligible valid short tail; it was not started before the cutoff. Earlier note incorrectly described its 19 prepared frames as insufficient; corrected after coordinator audit.",
+  "actual_model_source": "unknown",
+  "observed_response": {
+    "job_id": "d9d173a08b13_0090_689adb8fda",
+    "path": "teacher/responses/d9d173a08b13_0090_689adb8fda.json",
+    "review_method": "Direct visual inspection of all 34 original 1280x720 request/context frames from 88s through 121s.",
+    "result": "1 continuous segment, no internal boundary; response validator passed.",
+    "limitations": "Pink strips are described visually without inferring exact identity. Actual model identity unavailable from runtime."
+  },
+  "observed_responses": [
+    {
+      "job_id": "03c4a9ca683f_0000_5d82abc678",
+      "path": "teacher/responses/03c4a9ca683f_0000_5d82abc678.json",
+      "segments": 7,
+      "boundaries": 6,
+      "validated": true
+    },
+    {
+      "job_id": "07562391322b_0000_bd702d514c",
+      "path": "teacher/responses/07562391322b_0000_bd702d514c.json",
+      "segments": 3,
+      "boundaries": 2,
+      "validated": true
+    },
+    {
+      "job_id": "237df28acd31_0000_ce011de93a",
+      "path": "teacher/responses/237df28acd31_0000_ce011de93a.json",
+      "segments": 5,
+      "boundaries": 4,
+      "validated": true
+    },
+    {
+      "job_id": "276115a77d94_0000_b9846c3fa9",
+      "path": "teacher/responses/276115a77d94_0000_b9846c3fa9.json",
+      "segments": 4,
+      "boundaries": 3,
+      "validated": true
+    },
+    {
+      "job_id": "42eb79bb7b8d_0000_6da5eeca7f",
+      "path": "teacher/responses/42eb79bb7b8d_0000_6da5eeca7f.json",
+      "segments": 5,
+      "boundaries": 4,
+      "validated": true
+    },
+    {
+      "job_id": "a4662d08597e_0000_a5ceca660a",
+      "path": "teacher/responses/a4662d08597e_0000_a5ceca660a.json",
+      "segments": 4,
+      "boundaries": 3,
+      "validated": true
+    },
+    {
+      "job_id": "ae125f5dd5b3_0000_b40d879b91",
+      "path": "teacher/responses/ae125f5dd5b3_0000_b40d879b91.json",
+      "segments": 5,
+      "boundaries": 4,
+      "validated": true
+    },
+    {
+      "job_id": "d9d173a08b13_0000_f9495a42b5",
+      "path": "teacher/responses/d9d173a08b13_0000_f9495a42b5.json",
+      "segments": 4,
+      "boundaries": 3,
+      "validated": true
+    },
+    {
+      "job_id": "dccab305e722_0000_1c9fcd957f",
+      "path": "teacher/responses/dccab305e722_0000_1c9fcd957f.json",
+      "segments": 6,
+      "boundaries": 5,
+      "validated": true
+    },
+    {
+      "job_id": "03c4a9ca683f_0030_a7281a27a1",
+      "path": "teacher/responses/03c4a9ca683f_0030_a7281a27a1.json",
+      "segments": 3,
+      "boundaries": 2,
+      "validated": true
+    },
+    {
+      "job_id": "07562391322b_0030_9bfa522fe1",
+      "path": "teacher/responses/07562391322b_0030_9bfa522fe1.json",
+      "segments": 4,
+      "boundaries": 3,
+      "validated": true
+    },
+    {
+      "job_id": "237df28acd31_0030_aff5f9fe03",
+      "path": "teacher/responses/237df28acd31_0030_aff5f9fe03.json",
+      "segments": 3,
+      "boundaries": 2,
+      "validated": true
+    },
+    {
+      "job_id": "276115a77d94_0030_ebca4fd058",
+      "path": "teacher/responses/276115a77d94_0030_ebca4fd058.json",
+      "segments": 6,
+      "boundaries": 5,
+      "validated": true
+    },
+    {
+      "job_id": "42eb79bb7b8d_0030_932f269312",
+      "path": "teacher/responses/42eb79bb7b8d_0030_932f269312.json",
+      "segments": 4,
+      "boundaries": 3,
+      "validated": true
+    },
+    {
+      "job_id": "a4662d08597e_0030_943d87bbda",
+      "path": "teacher/responses/a4662d08597e_0030_943d87bbda.json",
+      "segments": 4,
+      "boundaries": 3,
+      "validated": true
+    },
+    {
+      "job_id": "ae125f5dd5b3_0030_1ba4c06b09",
+      "path": "teacher/responses/ae125f5dd5b3_0030_1ba4c06b09.json",
+      "segments": 2,
+      "boundaries": 1,
+      "validated": true
+    },
+    {
+      "job_id": "d9d173a08b13_0030_559016353e",
+      "path": "teacher/responses/d9d173a08b13_0030_559016353e.json",
+      "segments": 5,
+      "boundaries": 4,
+      "validated": true
+    },
+    {
+      "job_id": "dccab305e722_0030_408d3859dd",
+      "path": "teacher/responses/dccab305e722_0030_408d3859dd.json",
+      "segments": 4,
+      "boundaries": 3,
+      "validated": true
+    },
+    {
+      "job_id": "03c4a9ca683f_0060_b8c0c3c14d",
+      "path": "teacher/responses/03c4a9ca683f_0060_b8c0c3c14d.json",
+      "segments": 5,
+      "boundaries": 4,
+      "validated": true
+    },
+    {
+      "job_id": "07562391322b_0060_d330eee4af",
+      "path": "teacher/responses/07562391322b_0060_d330eee4af.json",
+      "segments": 2,
+      "boundaries": 1,
+      "validated": true
+    },
+    {
+      "job_id": "237df28acd31_0060_74a5f08d73",
+      "path": "teacher/responses/237df28acd31_0060_74a5f08d73.json",
+      "segments": 3,
+      "boundaries": 2,
+      "validated": true
+    },
+    {
+      "job_id": "276115a77d94_0060_a213b6aed6",
+      "path": "teacher/responses/276115a77d94_0060_a213b6aed6.json",
+      "segments": 2,
+      "boundaries": 1,
+      "validated": true
+    },
+    {
+      "job_id": "42eb79bb7b8d_0060_1938a744af",
+      "path": "teacher/responses/42eb79bb7b8d_0060_1938a744af.json",
+      "segments": 3,
+      "boundaries": 2,
+      "validated": true
+    },
+    {
+      "job_id": "a4662d08597e_0060_70ffab6baf",
+      "path": "teacher/responses/a4662d08597e_0060_70ffab6baf.json",
+      "segments": 2,
+      "boundaries": 1,
+      "validated": true
+    },
+    {
+      "job_id": "ae125f5dd5b3_0060_8c1078457b",
+      "path": "teacher/responses/ae125f5dd5b3_0060_8c1078457b.json",
+      "segments": 3,
+      "boundaries": 2,
+      "validated": true
+    },
+    {
+      "job_id": "d9d173a08b13_0060_dd0da1a27e",
+      "path": "teacher/responses/d9d173a08b13_0060_dd0da1a27e.json",
+      "segments": 4,
+      "boundaries": 3,
+      "validated": true
+    },
+    {
+      "job_id": "dccab305e722_0060_c3d12785c8",
+      "path": "teacher/responses/dccab305e722_0060_c3d12785c8.json",
+      "segments": 3,
+      "boundaries": 2,
+      "validated": true
+    },
+    {
+      "job_id": "03c4a9ca683f_0090_84aad48fce",
+      "path": "teacher/responses/03c4a9ca683f_0090_84aad48fce.json",
+      "segments": 3,
+      "boundaries": 2,
+      "validated": true
+    },
+    {
+      "job_id": "07562391322b_0090_cfcdccb7df",
+      "path": "teacher/responses/07562391322b_0090_cfcdccb7df.json",
+      "segments": 2,
+      "boundaries": 1,
+      "validated": true
+    },
+    {
+      "job_id": "237df28acd31_0090_31cfac3f88",
+      "path": "teacher/responses/237df28acd31_0090_31cfac3f88.json",
+      "segments": 1,
+      "boundaries": 0,
+      "validated": true
+    },
+    {
+      "job_id": "276115a77d94_0090_39263433a1",
+      "path": "teacher/responses/276115a77d94_0090_39263433a1.json",
+      "segments": 2,
+      "boundaries": 1,
+      "validated": true
+    },
+    {
+      "job_id": "42eb79bb7b8d_0090_82533e9698",
+      "path": "teacher/responses/42eb79bb7b8d_0090_82533e9698.json",
+      "segments": 2,
+      "boundaries": 1,
+      "validated": true
+    },
+    {
+      "job_id": "a4662d08597e_0090_66d06b7156",
+      "path": "teacher/responses/a4662d08597e_0090_66d06b7156.json",
+      "segments": 1,
+      "boundaries": 0,
+      "validated": true
+    },
+    {
+      "job_id": "03c4a9ca683f_0120_b8de6d95bb",
+      "path": "teacher/responses/03c4a9ca683f_0120_b8de6d95bb.json",
+      "segments": 1,
+      "boundaries": 0,
+      "validated": true
+    },
+    {
+      "job_id": "03c4a9ca683f_0150_0f267b5bae",
+      "path": "teacher/responses/03c4a9ca683f_0150_0f267b5bae.json",
+      "segments": 1,
+      "boundaries": 0,
+      "validated": true
+    },
+    {
+      "job_id": "ae125f5dd5b3_0090_862f3b80c0",
+      "path": "teacher/responses/ae125f5dd5b3_0090_862f3b80c0.json",
+      "segments": 2,
+      "boundaries": 1,
+      "validated": true
+    },
+    {
+      "job_id": "d9d173a08b13_0090_689adb8fda",
+      "path": "teacher/responses/d9d173a08b13_0090_689adb8fda.json",
+      "segments": 1,
+      "boundaries": 0,
+      "validated": true
+    }
+  ],
+  "coordination_updates": [
+    {
+      "utc": "2026-10-20T08:02:43Z",
+      "jira_comment_id": "268329",
+      "axmap_message": "20261020T080243Z-janghyojoon-s15p31e109-108-teacher-6-drafts-validate",
+      "count": 6
+    },
+    {
+      "utc": "2026-10-20T08:07:05+00:00",
+      "jira_comment_id": "268349",
+      "count": 9
+    },
+    {
+      "utc": "2026-10-20T08:09:34+00:00",
+      "jira_comment_id": "268354",
+      "count": 12
+    },
+    {
+      "utc": "2026-10-20T08:12:12+00:00",
+      "jira_comment_id": "268371",
+      "coordinator_thread_id": "01a157d7-f2de-7542-a802-4d336943ea63",
+      "count": 15
+    },
+    {
+      "utc": "2026-10-20T08:14:52+00:00",
+      "jira_comment_id": "268381",
+      "coordinator_thread_id": "01a157d7-f2de-7542-a802-4d336943ea63",
+      "count": 18
+    },
+    {
+      "utc": "2026-10-20T08:17:16+00:00",
+      "jira_comment_id": "268401",
+      "coordinator_thread_id": "01a157d7-f2de-7542-a802-4d336943ea63",
+      "count": 21
+    },
+    {
+      "utc": "2026-10-20T08:21:47Z",
+      "jira_comment_id": "268407",
+      "coordinator_thread_id": "01a157d7-f2de-7542-a802-4d336943ea63",
+      "count": 24
+    },
+    {
+      "utc": "2026-10-20T08:25:17Z",
+      "jira_comment_id": "268412",
+      "coordinator_thread_id": "01a157d7-f2de-7542-a802-4d336943ea63",
+      "count": 27
+    },
+    {
+      "utc": "2026-10-20T08:28:21Z",
+      "jira_comment_id": "268437",
+      "coordinator_thread_id": "01a157d7-f2de-7542-a802-4d336943ea63",
+      "count": 30
+    },
+    {
+      "utc": "2026-10-20T08:32:59Z",
+      "jira_comment_id": "268450",
+      "coordinator_thread_id": "01a157d7-f2de-7542-a802-4d336943ea63",
+      "count": 33
+    },
+    {
+      "utc": "2026-10-20T08:33:18Z",
+      "jira_comment_id": "268451",
+      "coordinator_thread_id": "01a157d7-f2de-7542-a802-4d336943ea63",
+      "count": 33,
+      "note": "Corrected prior shared/local counts: first 10 in prior shared snapshot; remaining 23 local/uncommitted."
+    },
+    {
+      "utc": "2026-10-20T08:34:20Z",
+      "jira_comment_id": "268452",
+      "coordinator_thread_id": "01a157d7-f2de-7542-a802-4d336943ea63",
+      "count": 34,
+      "note": "Correction: prior shared/local claims disregarded; root owns Git reconciliation. Reporting only saved/validator counts."
+    },
+    {
+      "utc": "2026-10-20T08:36:55Z",
+      "jira_comment_id": "268464",
+      "coordinator_thread_id": "01a157d7-f2de-7542-a802-4d336943ea63",
+      "count": 36
+    },
+    {
+      "utc": "2026-10-20T08:39:13Z",
+      "jira_comment_id": "268469",
+      "coordinator_thread_id": "01a157d7-f2de-7542-a802-4d336943ea63",
+      "count": 37,
+      "note": "Final deadline checkpoint; stopped with no in-flight review. Correction from coordinator: dccab305e722_0090_d3a24e2e0c is a valid short tail, not an incomplete extraction; it was simply not started before cutoff."
+    },
+    {
+      "utc": "2026-10-20T08:39:28Z",
+      "jira_comment_id": "268470",
+      "coordinator_thread_id": "01a157d7-f2de-7542-a802-4d336943ea63",
+      "count": 37,
+      "note": "Correction: dccab305e722_0090_d3a24e2e0c is a valid short tail and was not started before cutoff, not an incomplete extraction."
+    }
+  ],
+  "separate_paid_api_call": false,
+  "timestamp_audit_log": "../validation/teacher_timestamp_anomalies.json"
+}

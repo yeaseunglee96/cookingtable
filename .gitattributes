@@ -1,0 +1,38 @@
+# Shared media use LFS; labels and metadata stay readable in Git.
+*.csv text eol=lf
+
+# Preserve historical experiment receipts byte-for-byte.
+experiments/** -text
+video/**/*.csv text eol=lf
+# Provider processing ledgers are preserved byte-for-byte on every platform.
+video/**/*.audit.jsonl -text
+Dataset/**/*.audit.jsonl -text
+# Benchmark file hashes must survive Windows checkouts without newline conversion.
+Dataset/annotations/** -text !eol whitespace=cr-at-eol
+# Presentations are shared as LFS binaries.
+
+# S15P31E109-102: published model weights and frozen research bytes.
+experiments/boundary_detection/20261020_s1_model_explainer/** -text
+research/decisions/20261020_s1_improvement_audit/** -text
+research/papers/efficient_gebd_compressed/** -text
+research/papers/gebd_annotation_uncertainty/** -text
+research/papers/gebd_diffusion_2025/** -text
+research/papers/rethinking_video_summary_evaluation/** -text
+research/decisions/20261020_cooking_model_scaling.md -text
+"video/0. 박재현/청경채볶음_1080p_03m16s_dbb916187486/**" -text !eol
+
+# s1bench benchmark feature caches and run outputs (.npz) are stored in LFS.
+
+# Task108 resumable data and optimizer checkpoints are shared binary artifacts.
+experiments/boundary_detection/20261020_S15P31E109-105_s1_cross_benchmark/** whitespace=cr-at-eol
+experiments/boundary_detection/20261020_S15P31E109-108_luna_teacher_student/** whitespace=cr-at-eol
+
+# S15P31E109-169: publish reproducible local scientific binaries through LFS.
+
+# Keep the self-contained case report and SHA-based evidence byte-identical.
+docs/reports/20261022_S15P31E109-154_250s_addition_case/** -text whitespace=cr-at-eol
+# Task120 local acquisition handoff video formats.
+
+# Handoff snapshot digests require byte-exact checkout.
+tools/labeling_handoff/state/** -text !eol
+tools/labeling_handoff/*.json -text !eol

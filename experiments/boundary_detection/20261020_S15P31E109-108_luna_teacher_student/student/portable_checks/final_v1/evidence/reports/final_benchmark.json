@@ -1,0 +1,279 @@
+{
+  "created_utc": "2026-10-20T08:42:07.906393+00:00",
+  "selection_sha256": "4a79dadd11f81de82f9a891a33890e849419fae6a14d19c20bd5a7ab512ccbf5",
+  "evidence": [
+    {
+      "run": "human_baseline_v1",
+      "evaluation": "student/runs/human_baseline_v1/eval_best_step000120_test",
+      "receipt": {
+        "status": "completed",
+        "step": 120,
+        "checkpoint_sha256": "1fa2c302adacc6083be1bf7962344ec7cd898d539db449d6e459bb3d9638e3a3",
+        "dataset_sha256": "711a8259e9407ce8005559d933217acabb799f57e2edf6e1e81b8895289cc4a0",
+        "teacher_samples": 0,
+        "causal_videos": 6,
+        "matcher_sha256": "c9927c62f6669d4d1c5cf20f88946d61b5554e161e9f477fb64c319735458907",
+        "code_sha256": "972de6842da51e548d02a9ed48efa0e66604933d5f2c5e50b2ad06d4c9629a25",
+        "torch": "2.14.1+cpu",
+        "numpy": "2.5.1",
+        "note": "One fixed exposed-development source split; cached encoder, no end-to-end latency or independent final generalization claim"
+      },
+      "summary": [
+        {
+          "split": "test",
+          "tolerance_s": 1.0,
+          "videos": 6,
+          "found": 24,
+          "labels": 46,
+          "candidates": 112,
+          "precision": 0.21428571428571427,
+          "recall": 0.5217391304347826,
+          "f1": 0.30379746835443033,
+          "macro_f1": 0.33149393090569557,
+          "A_hits": 21,
+          "A_total": 46,
+          "selected_frames": 413,
+          "available_frames": 1510
+        },
+        {
+          "split": "test",
+          "tolerance_s": 3.0,
+          "videos": 6,
+          "found": 31,
+          "labels": 46,
+          "candidates": 112,
+          "precision": 0.2767857142857143,
+          "recall": 0.6739130434782609,
+          "f1": 0.3924050632911393,
+          "macro_f1": 0.41866791160908806,
+          "A_hits": 21,
+          "A_total": 46,
+          "selected_frames": 413,
+          "available_frames": 1510
+        },
+        {
+          "split": "test",
+          "tolerance_s": 5.0,
+          "videos": 6,
+          "found": 33,
+          "labels": 46,
+          "candidates": 112,
+          "precision": 0.29464285714285715,
+          "recall": 0.717391304347826,
+          "f1": 0.41772151898734183,
+          "macro_f1": 0.45438219732337376,
+          "A_hits": 21,
+          "A_total": 46,
+          "selected_frames": 413,
+          "available_frames": 1510
+        }
+      ]
+    },
+    {
+      "run": "teacher_aux_v2",
+      "evaluation": "student/runs/teacher_aux_v2/eval_best_step000160_test",
+      "receipt": {
+        "status": "completed",
+        "step": 160,
+        "checkpoint_sha256": "1148f2f0702d585dc8fa11faaa4eb54a3c097f44e3a9826bc2c6ecaf00ed7190",
+        "dataset_sha256": "5355360df9fcbcaecda4b6d75c64479f6c93abad775bb8b6f6a151e380e7a203",
+        "teacher_samples": 174,
+        "causal_videos": 6,
+        "matcher_sha256": "c9927c62f6669d4d1c5cf20f88946d61b5554e161e9f477fb64c319735458907",
+        "code_sha256": "13645060434aa88b1479122c44b6f141593235464b6650fc6da7286c657de09c",
+        "torch": "2.14.1+cpu",
+        "numpy": "2.5.1",
+        "note": "One fixed exposed-development source split; cached encoder, no end-to-end latency or independent final generalization claim"
+      },
+      "summary": [
+        {
+          "split": "test",
+          "tolerance_s": 1.0,
+          "videos": 6,
+          "found": 26,
+          "labels": 46,
+          "candidates": 111,
+          "precision": 0.23423423423423423,
+          "recall": 0.5652173913043478,
+          "f1": 0.33121019108280253,
+          "macro_f1": 0.33861111111111114,
+          "A_hits": 22,
+          "A_total": 46,
+          "selected_frames": 411,
+          "available_frames": 1510
+        },
+        {
+          "split": "test",
+          "tolerance_s": 3.0,
+          "videos": 6,
+          "found": 32,
+          "labels": 46,
+          "candidates": 111,
+          "precision": 0.2882882882882883,
+          "recall": 0.6956521739130435,
+          "f1": 0.40764331210191085,
+          "macro_f1": 0.4181481481481482,
+          "A_hits": 22,
+          "A_total": 46,
+          "selected_frames": 411,
+          "available_frames": 1510
+        },
+        {
+          "split": "test",
+          "tolerance_s": 5.0,
+          "videos": 6,
+          "found": 33,
+          "labels": 46,
+          "candidates": 111,
+          "precision": 0.2972972972972973,
+          "recall": 0.717391304347826,
+          "f1": 0.4203821656050956,
+          "macro_f1": 0.44037037037037036,
+          "A_hits": 22,
+          "A_total": 46,
+          "selected_frames": 411,
+          "available_frames": 1510
+        }
+      ]
+    },
+    {
+      "run": "stream_aux_v1",
+      "evaluation": "student/runs/stream_aux_v1/eval_best_step000160_test",
+      "receipt": {
+        "status": "completed",
+        "step": 160,
+        "checkpoint_sha256": "1e16e78c9a979d25f53993916b5d41db5e8ec9189b1e1edf2abc0b7000043a24",
+        "dataset_sha256": "dbed8d8a579ffc2398888c338f56fd4f10e8e1fd2850bafceac0a65ebd4c16aa",
+        "teacher_samples": 405,
+        "causal_videos": 6,
+        "matcher_sha256": "c9927c62f6669d4d1c5cf20f88946d61b5554e161e9f477fb64c319735458907",
+        "code_sha256": "13645060434aa88b1479122c44b6f141593235464b6650fc6da7286c657de09c",
+        "torch": "2.14.1+cpu",
+        "numpy": "2.5.1",
+        "note": "One fixed exposed-development source split; cached encoder, no end-to-end latency or independent final generalization claim"
+      },
+      "summary": [
+        {
+          "split": "test",
+          "tolerance_s": 1.0,
+          "videos": 6,
+          "found": 26,
+          "labels": 46,
+          "candidates": 111,
+          "precision": 0.23423423423423423,
+          "recall": 0.5652173913043478,
+          "f1": 0.33121019108280253,
+          "macro_f1": 0.33861111111111114,
+          "A_hits": 22,
+          "A_total": 46,
+          "selected_frames": 411,
+          "available_frames": 1510
+        },
+        {
+          "split": "test",
+          "tolerance_s": 3.0,
+          "videos": 6,
+          "found": 32,
+          "labels": 46,
+          "candidates": 111,
+          "precision": 0.2882882882882883,
+          "recall": 0.6956521739130435,
+          "f1": 0.40764331210191085,
+          "macro_f1": 0.4181481481481482,
+          "A_hits": 22,
+          "A_total": 46,
+          "selected_frames": 411,
+          "available_frames": 1510
+        },
+        {
+          "split": "test",
+          "tolerance_s": 5.0,
+          "videos": 6,
+          "found": 33,
+          "labels": 46,
+          "candidates": 111,
+          "precision": 0.2972972972972973,
+          "recall": 0.717391304347826,
+          "f1": 0.4203821656050956,
+          "macro_f1": 0.44037037037037036,
+          "A_hits": 22,
+          "A_total": 46,
+          "selected_frames": 411,
+          "available_frames": 1510
+        }
+      ]
+    },
+    {
+      "run": "stream_aux_v6",
+      "evaluation": "student/runs/stream_aux_v6/eval_last_step000400_test",
+      "receipt": {
+        "status": "completed",
+        "step": 400,
+        "checkpoint_sha256": "726509ae209c52e9200f070c08d96ea05d27f844e250cd018d3ced377377b693",
+        "dataset_sha256": "9bbb4d7602d11785e00770a0c57db34310ee58847ab32006cc9060cbc0f530ae",
+        "teacher_samples": 1033,
+        "causal_videos": 6,
+        "matcher_sha256": "c9927c62f6669d4d1c5cf20f88946d61b5554e161e9f477fb64c319735458907",
+        "code_sha256": "13645060434aa88b1479122c44b6f141593235464b6650fc6da7286c657de09c",
+        "torch": "2.14.1+cpu",
+        "numpy": "2.5.1",
+        "note": "One fixed exposed-development source split; cached encoder, no end-to-end latency or independent final generalization claim"
+      },
+      "summary": [
+        {
+          "split": "test",
+          "tolerance_s": 1.0,
+          "videos": 6,
+          "found": 20,
+          "labels": 46,
+          "candidates": 51,
+          "precision": 0.39215686274509803,
+          "recall": 0.43478260869565216,
+          "f1": 0.4123711340206186,
+          "macro_f1": 0.37724053724053724,
+          "A_hits": 17,
+          "A_total": 46,
+          "selected_frames": 286,
+          "available_frames": 1510
+        },
+        {
+          "split": "test",
+          "tolerance_s": 3.0,
+          "videos": 6,
+          "found": 24,
+          "labels": 46,
+          "candidates": 51,
+          "precision": 0.47058823529411764,
+          "recall": 0.5217391304347826,
+          "f1": 0.49484536082474223,
+          "macro_f1": 0.47801383801383796,
+          "A_hits": 17,
+          "A_total": 46,
+          "selected_frames": 286,
+          "available_frames": 1510
+        },
+        {
+          "split": "test",
+          "tolerance_s": 5.0,
+          "videos": 6,
+          "found": 24,
+          "labels": 46,
+          "candidates": 51,
+          "precision": 0.47058823529411764,
+          "recall": 0.5217391304347826,
+          "f1": 0.49484536082474223,
+          "macro_f1": 0.47801383801383796,
+          "A_hits": 17,
+          "A_total": 46,
+          "selected_frames": 286,
+          "available_frames": 1510
+        }
+      ]
+    }
+  ],
+  "queue_counts": {
+    "teacher_validated": 37,
+    "ready": 8,
+    "pending": 46
+  }
+}

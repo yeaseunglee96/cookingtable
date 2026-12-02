@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-350",
+  "title": "와이어프레임 v3 남은 차이",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-350",
+  "snapshot": {
+    "head": "ef2e89445371fe3957343dd1ec95e047cb59060f",
+    "dirty": false,
+    "digest": "fd17c651fa0ae37d67c37dab8e9e93aef1ba6792b3f49b29b4003ff46455191b",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "ui": {
+      "path": "apps/cooking_app/src/components/ui.tsx",
+      "sha256": "23fbedf8bdbaae8196cf018954e76afd6d0ed3d4919613199d394472bc99bc7e",
+      "start_line": 82,
+      "end_line": 108,
+      "commit": "ef2e89445371fe3957343dd1ec95e047cb59060f"
+    },
+    "result": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "sha256": "59338a585903272b87707e5520c9c69a1ec6a87cab28c8422e56bd8c1ef9c525",
+      "start_line": 53,
+      "end_line": 56,
+      "commit": "ef2e89445371fe3957343dd1ec95e047cb59060f"
+    },
+    "card": {
+      "path": "apps/cooking_app/src/app/card.tsx",
+      "sha256": "6238bde4b348b62a6483c056c8023050f690b79f66b2ab4e82558c04d6c5e522",
+      "start_line": 60,
+      "end_line": 63,
+      "commit": "ef2e89445371fe3957343dd1ec95e047cb59060f"
+    },
+    "ranking": {
+      "path": "apps/cooking_app/src/app/ranking.tsx",
+      "sha256": "10dcd3c7fdecab87bebfb889b0c9c29c0391e316ac20086d905cf82c643aa06c",
+      "start_line": 52,
+      "end_line": 55,
+      "commit": "ef2e89445371fe3957343dd1ec95e047cb59060f"
+    }
+  },
+  "steps": [
+    {
+      "id": "ui",
+      "title": "공용 부품: soft 버튼·선택 칩·BackBar",
+      "source_ids": [
+        "ui"
+      ],
+      "explanation": "Button에 옅은 주황 soft 종류를 더하고, 선택된 Chip을 검정 대신 옅은 주황 바탕과 주황 테두리로 바꿨습니다. BackBar는 \"← 화면 이름\" 상단 줄입니다.",
+      "input": "",
+      "output": "공용 부품",
+      "reason": "v3: 꽉 찬 강조는 화면당 하나, 뒤로가기는 \"← 화면 이름\"",
+      "question": "Chip을 바꾸면 어디가 달라지나요?",
+      "answer": "요리 이름 빠른 선택, 인분·난이도, 랭킹 전체/친구 탭의 선택 상태가 모두 옅은 주황이 됩니다.",
+      "next": [
+        "result"
+      ]
+    },
+    {
+      "id": "result",
+      "title": "결과 확인 카드",
+      "source_ids": [
+        "result"
+      ],
+      "explanation": "단계 카드 안 맞아요·틀렸어요를 고르면 soft로 표시해, 화면 아래 \"카드 만들기\"만 꽉 찬 주황으로 남깁니다.",
+      "input": "",
+      "output": "",
+      "reason": "v3 2번",
+      "question": "선택한 게 잘 보이나요?",
+      "answer": "옅은 주황 바탕과 진한 주황 글자로 바뀌어 고르지 않은 회색 버튼과 구분됩니다(로컬 화면 확인).",
+      "next": [
+        "card"
+      ]
+    },
+    {
+      "id": "card",
+      "title": "레시피 카드",
+      "source_ids": [
+        "card"
+      ],
+      "explanation": "\"뒤로\" 버튼 대신 \"← 레시피 카드\", 오른쪽에는 상태(저장 전/저장됨)만. 아래 공유는 회색 타일 4칸 대신 아이콘(36px)과 이름만 둡니다.",
+      "input": "",
+      "output": "",
+      "reason": "v3 1·4번",
+      "question": "공유 버튼 누를 곳이 작아지지 않나요?",
+      "answer": "각 항목 최소 폭 64px, 아이콘과 이름 전체가 눌립니다.",
+      "next": [
+        "ranking"
+      ]
+    },
+    {
+      "id": "ranking",
+      "title": "주간 랭킹",
+      "source_ids": [
+        "ranking"
+      ],
+      "explanation": "\"← 주간 랭킹\" 줄 오른쪽에 남은 시간, 순위 줄은 상자 대신 아래 선만. 점수 설명 문구를 \"공유할 때 레시픽 표시\"로 맞췄습니다.",
+      "input": "",
+      "output": "",
+      "reason": "v3 1·3번",
+      "question": "내 순위 줄은?",
+      "answer": "옅은 주황 띠로만 구분합니다."
+    }
+  ],
+  "edges": [
+    {
+      "from": "ui",
+      "to": "result",
+      "kind": "reading_order",
+      "source_ids": [
+        "ui",
+        "result"
+      ]
+    },
+    {
+      "from": "result",
+      "to": "card",
+      "kind": "reading_order",
+      "source_ids": [
+        "result",
+        "card"
+      ]
+    },
+    {
+      "from": "card",
+      "to": "ranking",
+      "kind": "reading_order",
+      "source_ids": [
+        "card",
+        "ranking"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-350",
+    "walkthrough_id": "S15P31E109-350",
+    "snapshot_digest": "fd17c651fa0ae37d67c37dab8e9e93aef1ba6792b3f49b29b4003ff46455191b"
+  },
+  "limitations": [
+    "녹화 준비 화면(capture.tsx)은 웹에서 열리지 않아 tsc로만 확인, 휴대폰 확인 필요",
+    "!254·!255·-346 파일은 건드리지 않음(설정·타임라인·분석·공유·영상 보기의 v3 항목은 그쪽 MR 몫)",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

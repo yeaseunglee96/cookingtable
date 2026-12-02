@@ -1,0 +1,16 @@
+{
+  "task": "S15P31E109-90",
+  "feature_set": "20261020_dino_spatial_tiles_2fps_v1",
+  "seed": "S15P31E109-90-v1",
+  "group_folds": 4,
+  "windows_s": [0.5, 1, 2, 3],
+  "peak_distance_s": [1, 2, 4],
+  "thresholds": ["budget_3", "budget_6", "budget_12", "height_q75", "height_q90", "robust_z2"],
+  "time_offsets_s": [-0.5, 0, 0.5],
+  "hysteresis_quantiles": [[0.5, 0.75], [0.5, 0.9], [0.75, 0.9], [0.75, 0.95]],
+  "hysteresis_merge_gap_s": [0, 0.5, 1],
+  "hysteresis_positions": ["start", "peak", "end"],
+  "paid_api_calls": 0,
+  "new_model_forwards_in_evaluator": 0,
+  "hypothesis": "Spatial patch descriptors retain local hand/container changes lost by global pooling; hysteresis episode endpoints may capture transition to quiet cooking. All parameters selected on outer training videos only."
+}

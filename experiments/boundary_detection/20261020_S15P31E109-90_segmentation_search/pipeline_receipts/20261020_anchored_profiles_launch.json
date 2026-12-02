@@ -1,0 +1,40 @@
+{
+  "status": "started_not_complete",
+  "created_utc": "2026-10-20T05:19:34.148905+00:00",
+  "run_id": "20261020_wave47_anchored_profiles32",
+  "processes": {
+    "producer": {
+      "pid": 23776,
+      "create_time": 1792473554.692129,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "anchored_profile_search.py",
+        "--run-id",
+        "20261020_wave47_anchored_profiles32"
+      ]
+    },
+    "postprocess": {
+      "pid": 28000,
+      "create_time": 1792473561.8748543,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "postprocess_proposal_job.py",
+        "20261020_wave47_anchored_profiles32",
+        "--producer-pid",
+        "23776"
+      ]
+    }
+  },
+  "immutable_protocol_sha256": "e505fda8d279ad491c7141f51ed2963115fe493a3b62047e359a1000c1c3afe1",
+  "execution_code_commit": "1d6d6d2b391cd4da892cbaf424ff1a29161cba0a",
+  "unit_tests_passed": 164,
+  "actual_input_probe_sha256": "aa6c742cd3a056df425d1eb7ba62f8b76bf0f1fead81bad19973fd6a871c8637",
+  "expected_configurations": 4036,
+  "expected_saved_predictions": 129152,
+  "expected_curves": 3072,
+  "query_fps_new_conditions": 2,
+  "reference_fps": 4,
+  "new_model_forwards": 0,
+  "paid_calls": 0,
+  "launch_wrapper_failure": "After both processes started,the wrapper read protocol with CP949 default and raised UnicodeDecodeError. Existing live PIDs recovered by exact command,not restarted;all durable stdout/stderr retained."
+}

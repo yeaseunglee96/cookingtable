@@ -1,0 +1,61 @@
+{
+  "task": "S15P31E109-90",
+  "feature_set": "20261020_local_clip_dino_2fps",
+  "spatial_feature_set": "20261020_dino_spatial_tiles_2fps_v1",
+  "spatial_projection_seed": 90,
+  "spatial_projection_dim": 256,
+  "spatial_feature_key": "dino_spatial_rp256",
+  "seed": "S15P31E109-90-v1",
+  "encoders": [
+    "clip",
+    "dino_mean",
+    "dino_spatial_rp256",
+    "dino_tile_uniform",
+    "dino_tile_variance",
+    "dino_tile_motion"
+  ],
+  "windows_s": [
+    1,
+    2
+  ],
+  "proposal_source": "20261020_wave19_late_fusion_all32",
+  "neighbors": 3,
+  "descriptor": "transition",
+  "negative_modes": [
+    "uniform",
+    "proposals"
+  ],
+  "mixtures": [
+    "template",
+    "with_hsv",
+    "with_votes",
+    "with_both"
+  ],
+  "floors": [
+    0.35,
+    0.45,
+    0.5,
+    0.55
+  ],
+  "spacing_s": [
+    0.5,
+    1,
+    2
+  ],
+  "cap_per_min": [
+    null,
+    3,
+    6
+  ],
+  "support_radius_s": 1,
+  "paid_api_calls_allowed": false,
+  "new_encoder_training": false,
+  "new_trainable_head": false,
+  "scope": "Fixed unlabeled activity pooling of the same frozen DINO tiles. Same W32 proposal/template selection grid,plus three768-dimensional tile pools. Preserve all1728 W32 controls. No new model,training,encoder forwards,paid calls or query GT counts.",
+  "descriptor_modes": [
+    "transition"
+  ],
+  "encoder_restrictions": true,
+  "selector": "positive_pruned",
+  "motion_tile_feature_set": "20261020_motion_tile_pool_v1"
+}

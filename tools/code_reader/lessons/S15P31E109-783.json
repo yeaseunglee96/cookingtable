@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-783",
+  "title": "원본 영상이 27B 분석과 저장 결과로 이어지는 경로",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-783",
+  "snapshot": {
+    "head": "04d7eba2d38dbfce2263ac97df9b3c498aa79e48",
+    "dirty": false,
+    "digest": "c9ce4124c91204b0c1337e72183be3a6b5448053ad01afd20085798a557a2032",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "app": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "6ef91fce2a84d00bc2a23193284639d137cc3bb336824ac039d0cdcf5232ac25",
+      "start_line": 225,
+      "end_line": 244
+    },
+    "upload": {
+      "path": "apps/cooking_app/src/lib/upload.ts",
+      "sha256": "4bcdd574f09570c65bae9efb3a27daa8cc63b7d5c1b4ef31a76298c54c191163",
+      "start_line": 322,
+      "end_line": 341
+    },
+    "job": {
+      "path": "services/request-service/src/main/java/com/robotable/service/RecipeJobSupervisor.java",
+      "sha256": "99aa1b457aa513e9498bc7d47e8d418cc33c4eeee353ca02e6b24811f2f3f7c3",
+      "start_line": 13,
+      "end_line": 32
+    },
+    "processor": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AnalysisOriginalProcessor.java",
+      "sha256": "275d70cec34c5208ab8ebe1ace93bf15eeb5f2a6d0e6566f5f9fd78f163cc33f",
+      "start_line": 127,
+      "end_line": 146
+    },
+    "reader": {
+      "path": "services/app-service/src/main/java/com/robotable/app/StepReader.java",
+      "sha256": "a010d5319f18bc7249c5f7a9e1bcdd22d0ae5e181a459501d4d938c3772919b1",
+      "start_line": 325,
+      "end_line": 344
+    },
+    "result": {
+      "path": "apps/cooking_app/src/app/analysis-status.tsx",
+      "sha256": "3d9010b826816beb7eb293c100d7100e04230f93e2d80aee2431ac556b0c98cb",
+      "start_line": 27,
+      "end_line": 46
+    }
+  },
+  "steps": [
+    {
+      "id": "app",
+      "title": "1. 앱의 영상 분석 시작",
+      "source_ids": [
+        "app"
+      ],
+      "explanation": "선택한 원본 영상을 서버 기록과 연결하고 업로드를 시작한다.",
+      "input": "로그인한 사용자·영상 URI",
+      "output": "분석 상태 화면으로 이동",
+      "reason": "사용자 입력부터 서버 작업까지 이어지는 시작점이다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "분석 상태 화면으로 이동",
+      "next": [
+        "upload"
+      ]
+    },
+    {
+      "id": "upload",
+      "title": "2. 중단 가능한 원본 업로드",
+      "source_ids": [
+        "upload"
+      ],
+      "explanation": "원본을 업로드 세션으로 전송한 뒤 레시피 분석 작업을 만든다.",
+      "input": "기록 ID·원본 영상",
+      "output": "업로드 참조·작업 ID",
+      "reason": "서버가 실제 원본을 분석할 수 있도록 한다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "업로드 참조·작업 ID",
+      "next": [
+        "job"
+      ]
+    },
+    {
+      "id": "job",
+      "title": "3. AWS 작업의 요청 전달",
+      "source_ids": [
+        "job"
+      ],
+      "explanation": "요청 상태를 관리하고 app-service의 내부 분석 경로로 원본 참조를 전달한다.",
+      "input": "사용자 작업·업로드 참조",
+      "output": "처리 상태·결과 참조",
+      "reason": "앱을 닫아도 작업 진행 상태가 서버에 남는다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "처리 상태·결과 참조",
+      "next": [
+        "processor"
+      ]
+    },
+    {
+      "id": "processor",
+      "title": "4. 27B 분석과 결과 검증",
+      "source_ids": [
+        "processor"
+      ],
+      "explanation": "원본 길이·해시를 검사하고 1fps 프레임을 추출해 StepReader에 전달한다. 저장된 초별 라벨을 검증한 뒤 산출물을 게시한다.",
+      "input": "원본·작업 ID·기록 ID",
+      "output": "라벨 로그·분석 산출물",
+      "reason": "누락된 1fps 라벨을 완료로 표시하지 않는다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "라벨 로그·분석 산출물",
+      "next": [
+        "reader"
+      ]
+    },
+    {
+      "id": "reader",
+      "title": "5. 27B 프레임 판독",
+      "source_ids": [
+        "reader"
+      ],
+      "explanation": "OpenAI 호환 27B 경로에서 프레임 묶음과 앞선 관찰을 보내 단계·레시피를 만든다.",
+      "input": "초별 프레임·이전 관찰",
+      "output": "초별 판독·요리 단계",
+      "reason": "긴 영상에서도 앞선 맥락을 전달한다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "초별 판독·요리 단계",
+      "next": [
+        "result"
+      ]
+    },
+    {
+      "id": "result",
+      "title": "6. 앱에서 저장 결과 확인",
+      "source_ids": [
+        "result"
+      ],
+      "explanation": "서버 작업 상태를 확인하고 저장된 산출물로 결과 화면을 복원한다.",
+      "input": "작업 ID·기록 ID",
+      "output": "진행 상태·단계 결과",
+      "reason": "결과를 단말의 일시 상태에만 의존하지 않는다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "진행 상태·단계 결과",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "app",
+      "to": "upload",
+      "kind": "data_flow",
+      "source_ids": [
+        "app"
+      ],
+      "explanation": "앱의 영상 분석 시작의 결과가 중단 가능한 원본 업로드로 이어진다."
+    },
+    {
+      "from": "upload",
+      "to": "job",
+      "kind": "data_flow",
+      "source_ids": [
+        "upload"
+      ],
+      "explanation": "중단 가능한 원본 업로드의 결과가 AWS 작업의 요청 전달로 이어진다."
+    },
+    {
+      "from": "job",
+      "to": "processor",
+      "kind": "data_flow",
+      "source_ids": [
+        "job"
+      ],
+      "explanation": "AWS 작업의 요청 전달의 결과가 27B 분석과 결과 검증로 이어진다."
+    },
+    {
+      "from": "processor",
+      "to": "reader",
+      "kind": "data_flow",
+      "source_ids": [
+        "processor"
+      ],
+      "explanation": "27B 분석과 결과 검증의 결과가 27B 프레임 판독로 이어진다."
+    },
+    {
+      "from": "reader",
+      "to": "result",
+      "kind": "data_flow",
+      "source_ids": [
+        "reader"
+      ],
+      "explanation": "27B 프레임 판독의 결과가 앱에서 저장 결과 확인로 이어진다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-783",
+    "walkthrough_id": "S15P31E109-783",
+    "snapshot_digest": "c9ce4124c91204b0c1337e72183be3a6b5448053ad01afd20085798a557a2032"
+  },
+  "limitations": [
+    "코드 경로와 단위 검사에 근거한 설명이다. 실제 Runpod L40 처리와 AWS 1fps 저장은 아직 검증하지 않았다.",
+    "소스 파일이 바뀌면 고정 커밋의 원본을 읽는다. 읽음 표시는 승인이나 완료를 뜻하지 않는다."
+  ]
+}

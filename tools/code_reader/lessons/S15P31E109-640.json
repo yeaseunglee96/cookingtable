@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-640",
+  "title": "최근 업로드 조회 범위를 어떻게 표시하는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-640",
+  "issues": [
+    {
+      "key": "S15P31E109-640",
+      "relation": "implements"
+    }
+  ],
+  "snapshot": {
+    "head": "1e74e69f630db8ca8aac66ac018fc3ea44260e5b",
+    "dirty": false,
+    "digest": "5514a9f443c593435e113ee5d79cb2a145d074dd1a276a6be631bdfae449026f",
+    "mode": "commit-blob-hashes"
+  },
+  "sources": {
+    "collect": {
+      "path": "tools/upload_monitor/collect_uploads.py",
+      "commit": "1e74e69f630db8ca8aac66ac018fc3ea44260e5b",
+      "sha256": "c239556e795187a0740d4305af9d64265ce932cfd1b9add2f286f603971b8beb",
+      "start_line": 68,
+      "end_line": 83
+    },
+    "display": {
+      "path": "tools/admin_dashboard/uploads.js",
+      "commit": "1e74e69f630db8ca8aac66ac018fc3ea44260e5b",
+      "sha256": "75011a11aaf6876b51f7de12f1dc1e1621f30e67d4e24236d4fc05531fba5464",
+      "start_line": 12,
+      "end_line": 49
+    },
+    "list": {
+      "path": "tools/admin_dashboard/uploads.js",
+      "commit": "1e74e69f630db8ca8aac66ac018fc3ea44260e5b",
+      "sha256": "75011a11aaf6876b51f7de12f1dc1e1621f30e67d4e24236d4fc05531fba5464",
+      "start_line": 72,
+      "end_line": 101
+    }
+  },
+  "steps": [
+    {
+      "id": "collect",
+      "title": "제한된 조회의 의미를 보존합니다",
+      "source_ids": [
+        "collect"
+      ],
+      "explanation": "영상 서버 최근 12건과 앱 기록을 ID로 결합하고 미매칭에 최근 범위 확인 불가라는 표기를 추가합니다.",
+      "input": "제한된 세션 목록과 앱 영상 목록",
+      "output": "결합한 행과 범위 미매칭 표기",
+      "reason": "제한된 조회의 의미를 보존합니다",
+      "question": "미매칭이 서버에 영상이 없다는 증거인가요?",
+      "answer": "아닙니다. 전체 서비스 존재와 바이트 존재는 확인하지 않았습니다.",
+      "next": [
+        "display"
+      ]
+    },
+    {
+      "id": "display",
+      "title": "기존 스냅샷도 전역 부재로 오인하지 않게 합니다",
+      "source_ids": [
+        "display"
+      ],
+      "explanation": "신규 표기와 과거 플래그 모두 최근 범위 미확인으로 취급합니다.",
+      "input": "수집 스냅샷의 행",
+      "output": "대기 상태의 상세 카드",
+      "reason": "기존 스냅샷도 전역 부재로 오인하지 않게 합니다",
+      "question": "레거시 플래그는 전체 부재를 의미하나요?",
+      "answer": "아닙니다. 제한된 최근 조회에서 결합되지 않았음을 나타냅니다.",
+      "next": [
+        "list"
+      ]
+    },
+    {
+      "id": "list",
+      "title": "서버 전체 부재와 앱 DB 메타데이터를 혼동하지 않게 합니다",
+      "source_ids": [
+        "list"
+      ],
+      "explanation": "목록의 미확인 행과 앱 DB 기준 합계를 표시합니다.",
+      "input": "결합 행과 앱 DB 합계",
+      "output": "최근 업로드 목록과 앱 DB 건수",
+      "reason": "서버 전체 부재와 앱 DB 메타데이터를 혼동하지 않게 합니다",
+      "question": "합계가 실제 영상 바이트 존재를 증명하나요?",
+      "answer": "아닙니다. 앱 DB 기록의 상태만 집계합니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "collect",
+      "to": "display",
+      "kind": "data_flow",
+      "source_ids": [
+        "collect",
+        "display"
+      ]
+    },
+    {
+      "from": "display",
+      "to": "list",
+      "kind": "data_flow",
+      "source_ids": [
+        "display",
+        "list"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-640",
+    "walkthrough_id": "S15P31E109-640",
+    "snapshot_digest": "5514a9f443c593435e113ee5d79cb2a145d074dd1a276a6be631bdfae449026f"
+  },
+  "limitations": [
+    "격리 합성 자료와 읽기 전용 테스트만 수행했습니다. 운영 반영과 물리 파일 존재는 확인하지 않았습니다.",
+    "과거 화면과 신규 수집기를 따로 운영하면 과거 화면의 오표시는 남을 수 있습니다."
+  ]
+}

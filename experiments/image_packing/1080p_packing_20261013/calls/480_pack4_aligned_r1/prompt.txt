@@ -1,0 +1,77 @@
+Observe exactly the listed 36 cooking-video frames, in order. Use attached pixels only, no tools, audio or embedded captions. Each scene is contiguous at 1-second spacing. Explicit hard cuts between W1/W2/W3/W4; never infer events across cuts. In original-image condition, attachments follow the listed frame order; in sheet conditions read tiles left-to-right, top-to-bottom, then next sheet, using the attachment map below; no text is overlaid on pixels.
+Return exactly one row per frame ID. Give concise Korean visible observation (max 20 characters preferred), pan_state and visibility, plus active action codes. Definitions: stir_mix=utensil visibly redistributes pan contents; transfer_out=material visibly crossing from pan toward outside vessel, not merely holding a strainer; ingredient_addition=material visibly entering pan, not a nearby bowl; liquid_addition=visible liquid entry; lid_open/lid_close=active transition, not static covered state; flip_turn=food/pan being turned; pan_move=pan visibly lifted/tilted; scrape_clean=scraping an empty/residue-only pan; season_sprinkle=visible dispensing over food, not inferred from captions. Other allowed codes: pan_toss,idle,unknown. idle means observable with no active operation; unknown when occlusion or pixels cannot establish action. Multiple simultaneous actions allowed, but don't overlabel. One still image cannot prove motion; adjacent frames can support action, preserving ambiguity when unclear.
+Also list supported action events with first/last evidence frame IDs and a few evidence_ids; one event per contiguous activity, not each utensil pose. Exclude idle and unknown events. Mark direct_visible vs before_after; don't claim unseen duration. Static covered pan is pan_state=covered, not lid_close. No temperature, doneness, ingredient names, or amount inference. JSON only.
+Frames (ID = video-relative second):
+W1-069 = zsDQ1FKTFqk @ 69s
+W1-070 = zsDQ1FKTFqk @ 70s
+W1-071 = zsDQ1FKTFqk @ 71s
+W1-072 = zsDQ1FKTFqk @ 72s
+W1-073 = zsDQ1FKTFqk @ 73s
+W1-074 = zsDQ1FKTFqk @ 74s
+W1-075 = zsDQ1FKTFqk @ 75s
+W1-076 = zsDQ1FKTFqk @ 76s
+W1-077 = zsDQ1FKTFqk @ 77s
+W2-154 = zsDQ1FKTFqk @ 154s
+W2-155 = zsDQ1FKTFqk @ 155s
+W2-156 = zsDQ1FKTFqk @ 156s
+W2-157 = zsDQ1FKTFqk @ 157s
+W2-158 = zsDQ1FKTFqk @ 158s
+W2-159 = zsDQ1FKTFqk @ 159s
+W2-160 = zsDQ1FKTFqk @ 160s
+W2-161 = zsDQ1FKTFqk @ 161s
+W2-162 = zsDQ1FKTFqk @ 162s
+W3-210 = zsDQ1FKTFqk @ 210s
+W3-211 = zsDQ1FKTFqk @ 211s
+W3-212 = zsDQ1FKTFqk @ 212s
+W3-213 = zsDQ1FKTFqk @ 213s
+W3-214 = zsDQ1FKTFqk @ 214s
+W3-215 = zsDQ1FKTFqk @ 215s
+W3-216 = zsDQ1FKTFqk @ 216s
+W3-217 = zsDQ1FKTFqk @ 217s
+W3-218 = zsDQ1FKTFqk @ 218s
+W4-254 = zsDQ1FKTFqk @ 254s
+W4-255 = zsDQ1FKTFqk @ 255s
+W4-256 = zsDQ1FKTFqk @ 256s
+W4-257 = zsDQ1FKTFqk @ 257s
+W4-258 = zsDQ1FKTFqk @ 258s
+W4-259 = zsDQ1FKTFqk @ 259s
+W4-260 = zsDQ1FKTFqk @ 260s
+W4-261 = zsDQ1FKTFqk @ 261s
+W4-262 = zsDQ1FKTFqk @ 262s
+Attachment map (blank cells carry no observations):
+attachment 1, row 1, column 1: W1-069
+attachment 1, row 1, column 2: W1-070
+attachment 1, row 2, column 1: W1-071
+attachment 1, row 2, column 2: W1-072
+attachment 2, row 1, column 1: W1-073
+attachment 2, row 1, column 2: W1-074
+attachment 2, row 2, column 1: W1-075
+attachment 2, row 2, column 2: W1-076
+attachment 3, row 1, column 1: W1-077
+attachment 4, row 1, column 1: W2-154
+attachment 4, row 1, column 2: W2-155
+attachment 4, row 2, column 1: W2-156
+attachment 4, row 2, column 2: W2-157
+attachment 5, row 1, column 1: W2-158
+attachment 5, row 1, column 2: W2-159
+attachment 5, row 2, column 1: W2-160
+attachment 5, row 2, column 2: W2-161
+attachment 6, row 1, column 1: W2-162
+attachment 7, row 1, column 1: W3-210
+attachment 7, row 1, column 2: W3-211
+attachment 7, row 2, column 1: W3-212
+attachment 7, row 2, column 2: W3-213
+attachment 8, row 1, column 1: W3-214
+attachment 8, row 1, column 2: W3-215
+attachment 8, row 2, column 1: W3-216
+attachment 8, row 2, column 2: W3-217
+attachment 9, row 1, column 1: W3-218
+attachment 10, row 1, column 1: W4-254
+attachment 10, row 1, column 2: W4-255
+attachment 10, row 2, column 1: W4-256
+attachment 10, row 2, column 2: W4-257
+attachment 11, row 1, column 1: W4-258
+attachment 11, row 1, column 2: W4-259
+attachment 11, row 2, column 1: W4-260
+attachment 11, row 2, column 2: W4-261
+attachment 12, row 1, column 1: W4-262

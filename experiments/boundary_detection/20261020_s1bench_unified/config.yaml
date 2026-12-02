@@ -1,0 +1,64 @@
+experiment_id: 20261020_s1bench_unified
+jira_key: null            # 미지정
+question: 라벨을 보지 않는 S1 전이 후보 검출 방법 59개를 Dataset 32편에서 같은 조건으로 비교한다
+model_api_calls: 0        # 외부 모델 API 호출 없음. EmbeddingGemma-2, CLIP은 로컬 GPU로 계산
+
+dataset:
+  repo_commit: 935cf2c5f64c3d7c8ec9e1b898def15dd77840eb   # runs/20261019_unified/run.json
+  manifest: Dataset/manifest.csv
+  videos: 32
+  intervals: 451
+  boundaries: 419
+  reference_status: human_reviewed_personal   # 32편 모두 같은 정답으로 취급, 팀 합의본 아님
+  annotation_check: annotation_sha256 in manifest
+
+ground_truth:
+  rule: starts              # 각 영상의 첫 구간을 뺀 모든 구간 시작 시각
+  label_text_used: false
+
+budgets:
+  per_minute: [2, 4, 8]
+  k: round(rate * duration_s / 60)
+  other_keys: [preset, raw, dense]   # 고정 설정, FlowGEBD 전체 후보, 모든 초
+
+matching:
+  rule: one-to-one; maximize matches, then minimize total absolute error
+  tolerances_s: [0.5, 1, 3, 5]
+  primary: {budget_per_min: 4, tolerance_s: 5}
+  pooled: micro P/R/F1 over videos; macro_f1 = mean per-video F1
+
+sampling:
+  one_fps: every 4th frame of the fps=4 stream (all 1 fps methods share timestamps)
+
+features:
+  egemma:
+    model: google/embeddinggemma-2
+    revision: 914f7f89142e33e77833254d9c9b90c3cef7303b
+    image_tokens: 280
+    input: full frame, native resolution
+    fps: 1
+    dtype: float32
+  clip:
+    model: openai/clip-vit-base-patch32
+    input: central caption-free ROI of a 320x180 decode (180x320 for portrait)
+    fps: 1
+  pixel:
+    input: same central ROI as CLIP
+  e109:
+    source: experiments/boundary_detection/20261016_S15P31E109-31_weekend/run.py (unmodified)
+    note: rankings imported at s1bench budgets; the 32-video run.py output is not in this commit
+
+second_reference:
+  path: references/spreadsheet/
+  source: 로보터블 제공 정답 스프레드시트 (15 sheets; 13 match Dataset videos)
+  kept_separate_from_dataset: true
+
+environments:
+  computer_vision: pixel methods, evaluation, tools
+  robotable_venv_gpu: EmbeddingGemma and CLIP (transformers 5)
+  robotable_venv_e109run: 장효준 run.py, spreadsheet reader (ruptures, imageio-ffmpeg, openpyxl)
+
+runs:
+  20261019_unified: main result, all 59 methods on 32 videos
+  20261019_ablation_egemma_roi_bf16: same benchmark with the earlier crop/bf16 EmbeddingGemma input
+  20261019_xlsx_compare: scores against the spreadsheet answers (read from the xlsx before the 리조또3 typo correction)

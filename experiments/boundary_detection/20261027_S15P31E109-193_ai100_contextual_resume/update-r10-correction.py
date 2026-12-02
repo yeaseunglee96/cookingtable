@@ -1,0 +1,2 @@
+﻿import json,pathlib
+run=pathlib.Path('runs/r10'); p=run/'progress.json'; d=json.loads(p.read_text(encoding='utf-8')); d['pending_correction']={'dispatch_id':'bf208904-0c84-4ed2-a10f-f1e99ade8a5d','target_range':[32,63],'reason':'correct plate destination board vs counter and reassess unsupported cook stage'}; d['pending_chunk']=None; d['updated_at']='2026-10-27T15:52:56Z'; p.write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')

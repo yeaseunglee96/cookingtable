@@ -1,0 +1,35 @@
+{
+  "at": "2026-10-26T02:27:45.572191+00:00",
+  "status": "PASS",
+  "baseline_spec": {
+    "features": "difference",
+    "width": 16,
+    "dilations": [
+      1,
+      2,
+      4
+    ],
+    "lr": 0.001,
+    "positive_cap": 8,
+    "loss": "bce",
+    "steps": 300,
+    "rationale": "Cheap CPU-feature baseline; GPU head"
+  },
+  "baseline_dimension": 92,
+  "verifier_dimension": 20,
+  "checkpoint_sha256": {
+    "baseline": "d8527d092451986a60e714563198dc1ae8f7a885a5124c9936c3b5c264334f90",
+    "mobile": "fced5d485b3a77bf640fddb4a1daf47e9e8cdd14863c01ca368dbc429cb251bb"
+  },
+  "support_derivation": {
+    "TCN_conv_layers": "three kernel3 dilations1,2,4 => sampled-index radius7; input45diff+valid and its previous-step absolute derivative needs earliest rawframe i-9 and latest i+7",
+    "descriptor": "MLP common inputs include current baseline score and its previous-step derivative => earliest frame i-10, latest i+7. Difference/embedding2s windows lie inside this conservative envelope.",
+    "baseline_and_proposal_local_peak": "Compare baseline scores at i-1/i/i+1 => rawframe i-10..i+8.",
+    "mobile_local_peak": "Two adjacent indices cannot both pass strict-left/non-strict-right baseline local-max inequalities. Thus a positive verifier proposal has -1 adjacent verifier output; there is no additional nested positive adjacent-MLP future context. NMS1 cannot make a new positive adjacent proposal.",
+    "common_conservative_hull": "i-11..i+8; complete support required, no padded clip edges or invalid samples. Extra past index retained by preregistered policy; do not tighten based on measured performance.",
+    "NMS_and_recursive": "Mask-invalid final candidate positions are removed before ranking/NMS/recursive selection; selected valid-score candidates can influence competition across a clip. This is offline selection, not a causal streaming model."
+  },
+  "no_model_inference": true,
+  "no_test_features": true,
+  "source_sha256": "45f5ed6d85bdb85d714a61798cfe8cb6e443e5cd1b93662a75485955a88cb7df"
+}

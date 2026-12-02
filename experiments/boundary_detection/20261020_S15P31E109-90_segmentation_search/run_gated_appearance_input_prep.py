@@ -1,0 +1,45 @@
+"""Actual full gated-appearance input audit;synthetic math separately verified,no retry."""
+from datetime import datetime,timezone
+import os
+import json
+import subprocess
+import sys
+import time
+import psutil
+from search import HERE,ROOT,sha,dump
+
+
+def main():
+    target=HERE/'pipeline_receipts/20261021_gated_appearance_input_prep_v1.json';assert not target.exists()
+    names=['run_gated_appearance_input_prep.py','probe_gated_appearance_inputs.py','gated_appearance_inputs.py',
+        'gated_appearance_temporal.py','motion_temporal_features.py','temporal_boundary_inputs.py','temporal_boundary_banks.py',
+        'GATED_APPEARANCE_INPUT_PROTOCOL.md','motion_boundary_features.py','temporal_bin_features.py',
+        'segment_template_energy.py','verify_temporal_bin_cache.py','query_score_archive.py','search.py','publish_gated_appearance_inputs.py']
+    for n in names:
+        relative=(HERE/n).relative_to(ROOT).as_posix()
+        assert subprocess.check_output(['git','rev-parse','HEAD:'+relative],cwd=ROOT).strip()==subprocess.check_output(['git','hash-object',relative],cwd=ROOT).strip(),'Commit source first'
+    native=HERE/'feature_sets/20261021_motion_gated_appearance_v1/publication_validation.json'
+    assert json.loads(native.read_text())['status']=='passed_preparation_only'
+    me=psutil.Process();start=time.perf_counter();state=dict(status='starting',
+        execution_code_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+        started_utc=datetime.now(timezone.utc).isoformat(),pid=me.pid,create_time=me.create_time(),command=me.cmdline(),
+        source_hashes={n:sha(HERE/n) for n in names},feature_publication_sha256=sha(native),detector_metrics_computed=False,steps=[],current_step=None,paid_calls=0)
+    dump(target,state);env=dict(os.environ,PYTHONUTF8='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')
+    try:
+        for name,args in [('probe',['-u','probe_gated_appearance_inputs.py'])]:
+            assert all(sha(HERE/n)==h for n,h in state['source_hashes'].items())
+            so=target.with_name('gated_inputs_v1_'+name+'.out.txt');se=target.with_name('gated_inputs_v1_'+name+'.err.txt');then=time.perf_counter();command=[sys.executable]+args
+            with so.open('xb') as o,se.open('xb') as e:
+                child=subprocess.Popen(command,cwd=HERE,env=env,stdin=subprocess.DEVNULL,stdout=o,stderr=e,creationflags=subprocess.CREATE_NO_WINDOW)
+                p=psutil.Process(child.pid);state.update(status='running',current_step=name,child_pid=p.pid,child_create_time=p.create_time(),child_command=p.cmdline());dump(target,state);code=child.wait()
+            state['steps'].append(dict(name=name,command=command,exit_code=code,seconds=time.perf_counter()-then,
+                stdout=so.relative_to(HERE).as_posix(),stderr=se.relative_to(HERE).as_posix(),stdout_sha256=sha(so),stderr_sha256=sha(se)));dump(target,state)
+            assert code==0,(name,code,'Preserve failure;no automatic retry')
+            print(name,'complete',flush=True)
+        assert sha(native)==state['feature_publication_sha256']
+        state.update(status='passed_preparation_only',current_step=None,seconds=time.perf_counter()-start,completed_utc=datetime.now(timezone.utc).isoformat());dump(target,state)
+    except Exception as error:
+        state.update(status='failed_preserve_partial',exception_type=type(error).__name__,message=str(error),seconds=time.perf_counter()-start);dump(target,state);raise
+
+
+if __name__=='__main__':main()

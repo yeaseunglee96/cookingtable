@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-329",
+  "title": "친구 랭킹",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-329",
+  "snapshot": {
+    "head": "0b333a8882bb7f254071f0553e5a09b5744df991",
+    "dirty": true,
+    "digest": "4aa1abc9c05fe4c30f885751385ac34c8470569465ab8414e47d105b8f022bcb",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "code": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "47fe6490fed8b02c587c071529c5a72160d036ea6b9916c7e07e6a84431d2344",
+      "start_line": 257,
+      "end_line": 257
+    },
+    "add": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "47fe6490fed8b02c587c071529c5a72160d036ea6b9916c7e07e6a84431d2344",
+      "start_line": 283,
+      "end_line": 283
+    },
+    "scope": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "47fe6490fed8b02c587c071529c5a72160d036ea6b9916c7e07e6a84431d2344",
+      "start_line": 217,
+      "end_line": 217
+    }
+  },
+  "steps": [
+    {
+      "id": "code",
+      "title": "초대 코드",
+      "source_ids": [
+        "code"
+      ],
+      "explanation": "처음 물을 때 헷갈리는 글자(0/O, 1/I)를 뺀 6자리 코드를 안전한 난수로 만들어 저장하고, 그다음부터 같은 코드를 돌려줍니다. 겹치면 다시 만듭니다.",
+      "input": "사용자",
+      "output": "6자리 코드",
+      "reason": "친구를 이름이 아닌 코드로 초대해 닉네임 검색으로 남을 찾지 못하게",
+      "question": "코드를 바꿀 수 있나요?",
+      "answer": "지금은 고정입니다. 필요하면 다시 만들기를 더할 수 있습니다.",
+      "next": [
+        "add"
+      ]
+    },
+    {
+      "id": "add",
+      "title": "친구 추가",
+      "source_ids": [
+        "add"
+      ],
+      "explanation": "코드의 주인을 찾아 양방향 두 행을 한 번에 넣습니다. 없는 코드는 404, 내 코드는 400, 이미 친구면 그대로입니다.",
+      "input": "친구 코드",
+      "output": "친구 닉네임",
+      "reason": "한쪽만 넣어도 서로의 친구 탭에 보이게",
+      "question": "끊기는요?",
+      "answer": "아직 없습니다(다음 작업 후보).",
+      "next": [
+        "scope"
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "친구 탭 순위",
+      "source_ids": [
+        "scope"
+      ],
+      "explanation": "scope=friends면 이번 주와 지난주 순위를 나와 친구로만 거른 뒤 그 안에서 다시 순위를 매겨 순위 변화도 친구 기준으로 냅니다. 보상은 전체 랭킹에만 있어 친구 탭에서는 0입니다.",
+      "input": "scope",
+      "output": "친구만의 top·me",
+      "reason": "와이어프레임 18 '전체 | 친구'",
+      "question": "같은 점수는요?",
+      "answer": "rerank가 SQL rank()처럼 같은 점수에 같은 순위를 줍니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-329",
+    "walkthrough_id": "S15P31E109-329",
+    "snapshot_digest": "4aa1abc9c05fe4c30f885751385ac34c8470569465ab8414e47d105b8f022bcb"
+  },
+  "limitations": [
+    "친구 끊기·코드 다시 만들기 없음",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

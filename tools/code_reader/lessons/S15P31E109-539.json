@@ -1,0 +1,423 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-539",
+  "title": "완성된 결과물 피드백은 어떤 코드를 거쳐 서버에 저장되는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-539",
+  "snapshot": {
+    "head": "fffde0f9058ac6bed328436b5fbae82130174368",
+    "dirty": false,
+    "digest": "1ecc9f49158bc6fc6fd4e25a57f4e0398afc51d161437d5081344547bce0d601",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "entry": {
+      "path": "apps/cooking_app/src/app/share/[kind].tsx",
+      "sha256": "1387f85b39f64728541a81049ac8f89223b0685fbe4a395e330e92050fc2a648",
+      "start_line": 332,
+      "end_line": 333
+    },
+    "ask": {
+      "path": "apps/cooking_app/src/lib/contentfeedbackcore.ts",
+      "sha256": "4c5c8d06cd45dfe03b4b1790ddd454c0f53742ec71d39c80a4c05c810d05dc48",
+      "start_line": 20,
+      "end_line": 25
+    },
+    "sheet": {
+      "path": "apps/cooking_app/src/components/ContentFeedback.tsx",
+      "sha256": "9b9ba642d92706c3181544d1300eaffa3a15790b30700024803bb0b1057e06e7",
+      "start_line": 31,
+      "end_line": 36
+    },
+    "clean": {
+      "path": "apps/cooking_app/src/lib/contentfeedbackcore.ts",
+      "sha256": "4c5c8d06cd45dfe03b4b1790ddd454c0f53742ec71d39c80a4c05c810d05dc48",
+      "start_line": 34,
+      "end_line": 43
+    },
+    "queue": {
+      "path": "apps/cooking_app/src/lib/contentfeedback.ts",
+      "sha256": "96ff1bce1bd65641f95bfb1f3364bcb9fb76bbbfc36d726bc7598ed4e60bd4f4",
+      "start_line": 51,
+      "end_line": 57
+    },
+    "retry": {
+      "path": "apps/cooking_app/src/lib/contentfeedbackcore.ts",
+      "sha256": "4c5c8d06cd45dfe03b4b1790ddd454c0f53742ec71d39c80a4c05c810d05dc48",
+      "start_line": 75,
+      "end_line": 83
+    },
+    "api": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ContentFeedbackApi.java",
+      "sha256": "4226993f14cded612ff54decc606284c61147daa92b3e56a496619a903ca4524",
+      "start_line": 57,
+      "end_line": 78
+    },
+    "table": {
+      "path": "services/app-service/src/main/resources/db/migration/V24__content_feedback.sql",
+      "sha256": "906c5bc03a2d3907a48d5559a18b201eaab5566cf3edc83ec5fa4dca08648e5b",
+      "start_line": 11,
+      "end_line": 40
+    },
+    "delete": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "bd0127c8fc539837093c992f90ff30e5107396d5622512a8e29b10f2d9a8834e",
+      "start_line": 264,
+      "end_line": 264
+    },
+    "test": {
+      "path": "services/app-service/src/test/java/com/robotable/app/ContentFeedbackIntegrationTest.java",
+      "sha256": "c8af35478d6a127cbf7a1a0231a47c0b7bbb97c834619f40f29d02cfb297aee9",
+      "start_line": 58,
+      "end_line": 87
+    },
+    "build": {
+      "path": "services/app-service/src/main/java/com/robotable/app/StepReader.java",
+      "start_line": 129,
+      "end_line": 130,
+      "sha256": "614d298b7f1d8a8dc9b5cbbd87946e12f87d6a0944b7d2c17881594bb260db5a"
+    },
+    "keeplog": {
+      "path": "services/app-service/src/main/java/com/robotable/app/StepReader.java",
+      "start_line": 319,
+      "end_line": 325,
+      "sha256": "614d298b7f1d8a8dc9b5cbbd87946e12f87d6a0944b7d2c17881594bb260db5a"
+    },
+    "problem": {
+      "path": "services/app-service/src/main/java/com/robotable/app/RatingApi.java",
+      "start_line": 120,
+      "end_line": 126,
+      "sha256": "4284bae32faf680dbf09194df62fccbe9404fc8baa42ca10b9692f8ea4ea2c26"
+    },
+    "logtable": {
+      "path": "services/app-service/src/main/resources/db/migration/V25__read_log_and_build.sql",
+      "start_line": 16,
+      "end_line": 24,
+      "sha256": "70d393ed1e2802d9392360916b609c11c5694c9d68b5a06bfc8d58e5444c7561"
+    },
+    "fbview": {
+      "path": "services/app-service/src/main/resources/db/migration/V25__read_log_and_build.sql",
+      "start_line": 73,
+      "end_line": 89,
+      "sha256": "70d393ed1e2802d9392360916b609c11c5694c9d68b5a06bfc8d58e5444c7561"
+    },
+    "pick": {
+      "path": "apps/cooking_app/src/lib/ratingcore.ts",
+      "start_line": 40,
+      "end_line": 43,
+      "sha256": "6924d56dffe0e40cad89f257e10132f5eea44857c27398ceb553e5fcc570002e"
+    }
+  },
+  "steps": [
+    {
+      "id": "entry",
+      "title": "1. 시작점: 공유 화면 맨 아래의 한 줄",
+      "source_ids": [
+        "entry"
+      ],
+      "explanation": "공유 글 만들기 화면(블로그 글, SNS 카드, 카페 후기, 숏폼 영상 탭)의 맨 아래에 ContentFeedback 부품을 한 줄 넣었습니다. 지금 보고 있는 탭(kind)과 고른 말투·카드 테마를 넘깁니다.",
+      "input": "기록(rec), 탭 이름(kind), 말투·테마",
+      "output": "「이 숏폼, 어땠어요?」 한 줄",
+      "reason": "결과물을 본 바로 그 자리에서 물어야 무엇에 대한 답인지 분명합니다.",
+      "question": "이 줄이 복사나 게시를 막나요?",
+      "answer": "아니요. 저절로 뜨는 창이 아니라 화면 아래의 한 줄이고, 답하지 않아도 됩니다.",
+      "next": [
+        "ask"
+      ]
+    },
+    {
+      "id": "ask",
+      "title": "2. 무엇을 묻는가: 탭마다 다른 이유 목록",
+      "source_ids": [
+        "ask"
+      ],
+      "explanation": "아쉬워요를 누르면 고를 이유는 결과물 종류마다 다릅니다. 숏폼은 장면이 잘린 곳·자막·목소리, 글은 내용·말투·사진 같은 식입니다. 같은 코드는 어느 탭에서나 같은 뜻이라 대시보드에서 합쳐 셀 수 있습니다.",
+      "input": "탭 이름",
+      "output": "이유 코드와 화면 글 목록",
+      "reason": "문제 유형으로 묶어 보려면 자유 글보다 고르는 목록이 필요합니다.",
+      "question": "「빠진 단계가 있어요」는 어느 탭에 있나요?",
+      "answer": "네 탭 모두에 있습니다(step_missing).",
+      "next": [
+        "sheet"
+      ]
+    },
+    {
+      "id": "sheet",
+      "title": "3. 화면: 좋아요 한 번, 아쉬워요는 시트",
+      "source_ids": [
+        "sheet"
+      ],
+      "explanation": "좋아요는 누르면 바로 보냅니다. 아쉬워요는 시트를 열어 이유(여러 개), 아쉬웠던 단계(안 골라도 됨), 한 줄 의견을 받고 보내기를 누를 때 보냅니다. 보낸 뒤에는 그 탭의 줄이 고맙다는 글로 바뀝니다.",
+      "input": "사용자가 누른 것",
+      "output": "giveFeedback 호출",
+      "reason": "좋았다는 답은 한 번에 끝나야 많이 모입니다.",
+      "question": "블로그 탭에서 답한 뒤 숏폼 탭으로 가면 또 물어보나요?",
+      "answer": "네. 탭마다 다른 결과물이라 따로 묻습니다.",
+      "next": [
+        "clean"
+      ]
+    },
+    {
+      "id": "clean",
+      "title": "4. 답 다듬기",
+      "source_ids": [
+        "clean"
+      ],
+      "explanation": "보내기 전에 그 탭에 없는 이유 코드와 없는 단계 번호를 버리고, 단계 번호를 한 번씩만 순서대로 남기고, 의견을 500자로 자릅니다. 좋아요에는 이유·단계·의견을 싣지 않습니다.",
+      "input": "사용자가 고른 답, 단계 수",
+      "output": "서버가 받는 모양의 답",
+      "reason": "서버가 거절할 값을 미리 걸러 답이 통째로 버려지지 않게 합니다.",
+      "question": "단계가 2개인 기록에서 3번 단계를 고른 값이 섞이면요?",
+      "answer": "그 번호만 빠지고 나머지 답은 그대로 갑니다.",
+      "next": [
+        "queue"
+      ]
+    },
+    {
+      "id": "queue",
+      "title": "5. 먼저 저장하고 보내기",
+      "source_ids": [
+        "queue"
+      ],
+      "explanation": "답을 받으면 번호(client_feedback_id)와 시각을 한 번 정해 휴대폰에 먼저 저장한 뒤 보냅니다. 로그인 전이거나 연결이 끊겨 못 보낸 답은 다음에 공유 화면을 열 때 다시 보냅니다.",
+      "input": "기록, 다듬기 전 답",
+      "output": "휴대폰에 저장된 대기 답, 전송 시도",
+      "reason": "같은 번호로 다시 보내면 서버가 한 번만 저장하므로 재시도해도 답이 두 번 쌓이지 않습니다.",
+      "question": "서버가 404를 주면 답을 버리나요?",
+      "answer": "아니요. 기록이 아직 서버에 없거나 서버가 이 기능 전 판일 수 있어 기다렸다 다시 보냅니다. 2주가 지나면 버립니다.",
+      "next": [
+        "retry"
+      ]
+    },
+    {
+      "id": "retry",
+      "title": "6. 실패했을 때",
+      "source_ids": [
+        "retry"
+      ],
+      "explanation": "응답 코드에 따라 기다리기(404·연결 없음), 단계 번호 없이 한 번 더(422), 버리기(400·403), 다시 시도(그 밖)로 나눕니다. 422는 사용자가 단계를 고친 뒤라 번호가 서버의 단계와 안 맞는 경우입니다.",
+      "input": "HTTP 응답 코드",
+      "output": "다음에 할 일",
+      "reason": "단계 번호가 안 맞아도 「아쉬웠다」와 이유는 남기려는 것입니다.",
+      "question": "다시 시도는 몇 번까지 하나요?",
+      "answer": "20번까지입니다. 기다리기는 횟수에 넣지 않습니다.",
+      "next": [
+        "api"
+      ]
+    },
+    {
+      "id": "api",
+      "title": "7. 서버: 받아서 확인하고 저장",
+      "source_ids": [
+        "api"
+      ],
+      "explanation": "내 기록인지 확인하고, 결과물을 만든 단계 버전을 정한 뒤(앱이 알려 준 버전, 없으면 최신) 단계 번호가 그 버전의 단계 안에 있는지 봅니다. 좋아요면 이유와 단계를 비우고, 탭 이름에서 결과물 종류(shorts·cards·post)를 정합니다.",
+      "input": "로그인한 사용자, 기록 id, 답",
+      "output": "content_feedback 한 줄, 201 또는 200 duplicate",
+      "reason": "대시보드가 항상 「어느 단계였는지」를 그릴 수 있게 번호를 저장 전에 확인합니다.",
+      "question": "남의 기록에 답을 보내면요?",
+      "answer": "404입니다. 시험이 이 경우를 확인합니다.",
+      "next": [
+        "table"
+      ]
+    },
+    {
+      "id": "table",
+      "title": "8. 서버: 테이블과 지키는 규칙",
+      "source_ids": [
+        "table"
+      ],
+      "explanation": "답 한 건이 한 줄입니다. 결과물 종류와 탭이 서로 맞아야 하고, 좋아요에는 이유가 없어야 하며, 답한 시점의 학습 동의를 서버가 채웁니다. 아래 트리거가 수정을 막습니다.",
+      "input": "API가 넣는 값",
+      "output": "저장된 한 줄",
+      "reason": "평가 테이블(result_rating)은 AI 초안이 꼭 있어야 해서 결과물 피드백과 모양이 다릅니다. 그래서 따로 두었습니다.",
+      "question": "같은 답을 두 번 보내면 줄이 두 개 생기나요?",
+      "answer": "아니요. (user_id, client_feedback_id)가 유일해서 한 줄만 남습니다.",
+      "next": [
+        "delete"
+      ]
+    },
+    {
+      "id": "delete",
+      "title": "9. 계정 삭제 때 함께 지우기",
+      "source_ids": [
+        "delete"
+      ],
+      "explanation": "계정 삭제(DELETE /me)에 한 줄을 더해 그 사람의 결과물 피드백을 지웁니다. 피드백이 단계 버전을 가리키므로 단계 버전보다 먼저 지웁니다.",
+      "input": "삭제를 요청한 사용자",
+      "output": "그 사용자의 피드백 0줄",
+      "reason": "사람 식별 값은 user_id뿐이고 계정과 함께 없어져야 합니다.",
+      "question": "다른 사람의 피드백도 지워지나요?",
+      "answer": "아니요. 시험에서 한 사람을 지운 뒤 다른 사람의 답 1건이 남는 것을 확인합니다.",
+      "next": [
+        "test"
+      ]
+    },
+    {
+      "id": "test",
+      "title": "10. 시험: 저장·재전송·거절·삭제",
+      "source_ids": [
+        "test"
+      ],
+      "explanation": "임시 PostgreSQL에 실제 HTTP로 기록과 단계를 만들고 숏폼에 아쉬워요를 보냅니다. 같은 답을 다시 보내면 200 duplicate이고 한 줄만 남는지, 단계 번호가 한 번씩 순서대로 저장되는지, 동의가 기록되는지 봅니다.",
+      "input": "HTTP 요청",
+      "output": "DB의 한 줄과 단언 결과",
+      "reason": "앱이 재시도해도 안전하다는 것을 서버 쪽에서 보장해야 합니다.",
+      "question": "이 시험이 실제 사용자 자료를 쓰나요?",
+      "answer": "아니요. 시험이 만든 가짜 자료만 쓰고 끝나면 임시 DB가 사라집니다.",
+      "next": [
+        "build"
+      ]
+    },
+    {
+      "id": "build",
+      "title": "판 번호: 어떤 조건으로 읽었는지 값 하나로 묶기",
+      "source_ids": [
+        "build"
+      ],
+      "explanation": "서버가 시작할 때 요청 모델, effort, 덧붙임 파일, 지시문 해시, 사진 가로 크기를 이어 붙여 해시를 만들고 앞 16자를 build_id로 둡니다. 판독 한 번마다 step_read 행에 같이 적습니다.",
+      "input": "서버 설정과 지시문 파일",
+      "output": "step_read.build_id",
+      "reason": "피드백을 모을 때 같은 조건으로 만든 결과끼리 묶으려면 값 하나가 필요합니다.",
+      "question": "지시문 파일 한 글자만 바뀌어도 build_id가 바뀌나요?",
+      "answer": "네. 지시문 파일들의 해시가 입력에 들어가므로 바뀝니다.",
+      "next": [
+        "keeplog"
+      ]
+    },
+    {
+      "id": "keeplog",
+      "title": "판독 기록: 초별 답을 버리지 않고 남기기",
+      "source_ids": [
+        "keeplog",
+        "logtable"
+      ],
+      "explanation": "모델의 초별 답과 단계 답을 step_read_log에 한 줄로 남깁니다. 비회원은 학습 동의를 받을 기록이 없어 남기지 않습니다. 저장이 실패해도 판독은 실패시키지 않습니다.",
+      "input": "초별 행, 단계 답, 한국어 이름",
+      "output": "step_read_log 한 줄",
+      "reason": "구간별 (동작, 재료) 판독은 그동안 앱으로 보낸 뒤 사라졌습니다.",
+      "question": "이 표의 값을 나중에 고칠 수 있나요?",
+      "answer": "아니요. UPDATE를 막는 트리거가 있고, 지우는 것은 계정 삭제뿐입니다.",
+      "next": [
+        "problem"
+      ]
+    },
+    {
+      "id": "problem",
+      "title": "평가가 가리키는 단계와 초",
+      "source_ids": [
+        "pick",
+        "problem"
+      ],
+      "explanation": "앱은 고른 단계 번호를 그때의 시작·끝 초와 함께 보냅니다. 서버는 번호 범위와 초가 영상 안인지 확인하고 맞지 않으면 422로 거절합니다.",
+      "input": "단계 목록과 고른 번호",
+      "output": "result_rating.problem_steps",
+      "reason": "이유 코드만으로는 어느 구간의 불만인지 알 수 없습니다.",
+      "question": "단계를 안 고르면 어떻게 저장되나요?",
+      "answer": "problem_steps가 NULL로 저장됩니다. 고르는 것은 선택입니다.",
+      "next": [
+        "fbview"
+      ]
+    },
+    {
+      "id": "fbview",
+      "title": "꺼내는 곳: 동의가 켜진 피드백만, 단계를 초로 풀어서",
+      "source_ids": [
+        "fbview"
+      ],
+      "explanation": "content_feedback_export 뷰는 단계 번호를 그 단계 버전의 초 구간으로 풀고, 판독 번호·판 번호·초별 판독을 잇습니다. 최신 동의가 켜진 기록만 나옵니다.",
+      "input": "content_feedback, step_revision, step_read, step_read_log",
+      "output": "모델 개선 쪽이 읽는 한 줄",
+      "reason": "피드백에서 원인이 된 판독까지 한 번에 찾게 합니다.",
+      "question": "동의를 끄면 어떻게 되나요?",
+      "answer": "다음 조회부터 그 기록의 피드백은 나오지 않습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "entry",
+      "to": "sheet",
+      "kind": "calls",
+      "source_ids": [
+        "entry"
+      ],
+      "explanation": "공유 화면이 ContentFeedback 부품을 그립니다."
+    },
+    {
+      "from": "sheet",
+      "to": "queue",
+      "kind": "calls",
+      "source_ids": [
+        "sheet"
+      ],
+      "explanation": "send가 giveFeedback을 부릅니다."
+    },
+    {
+      "from": "queue",
+      "to": "clean",
+      "kind": "calls",
+      "source_ids": [
+        "queue"
+      ],
+      "explanation": "giveFeedback이 저장하기 전에 clean으로 답을 다듬습니다."
+    },
+    {
+      "from": "queue",
+      "to": "api",
+      "kind": "http",
+      "source_ids": [
+        "queue",
+        "api"
+      ],
+      "explanation": "대기 중인 답을 POST /records/{id}/content-feedback으로 보냅니다."
+    },
+    {
+      "from": "api",
+      "to": "table",
+      "kind": "data_flow",
+      "source_ids": [
+        "api",
+        "table"
+      ],
+      "explanation": "확인을 통과한 답이 content_feedback에 한 줄로 들어갑니다."
+    },
+    {
+      "from": "test",
+      "to": "api",
+      "kind": "http",
+      "source_ids": [
+        "test"
+      ],
+      "explanation": "시험이 같은 주소로 실제 HTTP 요청을 보냅니다."
+    },
+    {
+      "from": "build",
+      "to": "keeplog",
+      "kind": "reading_order",
+      "source_ids": [
+        "build"
+      ],
+      "explanation": "같은 판독의 조건 다음에 그 답을 읽습니다."
+    },
+    {
+      "from": "keeplog",
+      "to": "fbview",
+      "kind": "data_flow",
+      "source_ids": [
+        "fbview"
+      ],
+      "explanation": "뷰가 step_read_log를 잇습니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-539",
+    "walkthrough_id": "S15P31E109-539",
+    "snapshot_digest": "1ecc9f49158bc6fc6fd4e25a57f4e0398afc51d161437d5081344547bce0d601"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

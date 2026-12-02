@@ -1,0 +1,3 @@
+# S15P31E109-534: these 32 small sprites (about 250 KB in all) are build resources of app-service: the jar is built straight
+# from a checkout, so they are kept as ordinary Git blobs, not Git LFS pointers (the root rule sends every *.png to LFS).
+*.png -filter -diff -merge -text

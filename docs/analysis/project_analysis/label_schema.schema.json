@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Visible cooking annotation proposal 0.1",
+  "description": "Draft export contract. Validate references, chronology, allowed term-track pairs and coordinate bounds against assets in application code as well.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "document_kind", "annotation_complete", "example_status", "video", "vocabulary", "samples", "observations", "annotations", "runs", "review", "evaluation"],
+  "properties": {
+    "schema_version": {"const": "0.1.0-draft"},
+    "document_kind": {"enum": ["proposal", "human_reference", "adjudicated_reference"]},
+    "annotation_complete": {"type": "boolean"},
+    "example_status": {"type": "string"},
+    "video": {"$ref": "#/$defs/video"},
+    "vocabulary": {"type": "object", "additionalProperties": false, "required": ["id", "version", "uri"], "properties": {"id": {"type": "string"}, "version": {"type": "string"}, "uri": {"type": "string"}}},
+    "samples": {"type": "array", "items": {"$ref": "#/$defs/sample"}},
+    "observations": {"type": "array", "items": {"$ref": "#/$defs/observation"}},
+    "annotations": {"type": "array", "items": {"$ref": "#/$defs/annotation"}},
+    "runs": {"type": "array", "items": {"$ref": "#/$defs/run"}},
+    "review": {"$ref": "#/$defs/review"},
+    "evaluation": {"$ref": "#/$defs/evaluation"}
+  },
+  "allOf": [
+    {"if": {"properties": {"document_kind": {"enum": ["human_reference", "adjudicated_reference"]}}}, "then": {"properties": {"evaluation": {"properties": {"reference_kind": {"const": "independent_human"}, "independent_of_proposals": {"const": true}}}}}},
+    {"if": {"properties": {"evaluation": {"properties": {"frozen_reference": {"const": true}}}}}, "then": {"properties": {"annotation_complete": {"const": true}, "evaluation": {"properties": {"full_video_reviewed": {"const": true}, "independent_of_proposals": {"const": true}, "reference_kind": {"const": "independent_human"}, "reference_sha256": {"$ref": "#/$defs/hash"}, "reference_artifact_id": {"type": "string", "minLength": 1}}}}}}
+  ],
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "range": {"type": "array", "prefixItems": [{"type": "number", "minimum": 0}, {"type": "number", "minimum": 0}], "items": false, "minItems": 2, "maxItems": 2},
+    "size": {"type": ["array", "null"], "prefixItems": [{"type": "integer", "minimum": 1}, {"type": "integer", "minimum": 1}], "items": false, "minItems": 2, "maxItems": 2},
+    "roi": {"type": ["object", "null"], "additionalProperties": false, "required": ["id", "coordinate_space", "box_xywh", "source_sample_id"], "properties": {"id": {"type": "string"}, "coordinate_space": {"const": "original_pixels"}, "source_sample_id": {"type": "string"}, "box_xywh": {"type": "array", "prefixItems": [{"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 1}, {"type": "integer", "minimum": 1}], "items": false, "minItems": 4, "maxItems": 4}}},
+    "video": {"type": "object", "additionalProperties": false, "required": ["id", "duration_s", "source_offset_s", "time_origin", "sha256", "original_uri", "original_uri_status", "fps", "frame_index_policy"], "properties": {"id": {"type": "string", "minLength": 1}, "duration_s": {"type": "number", "exclusiveMinimum": 0}, "source_offset_s": {"type": "number", "minimum": 0}, "time_origin": {"const": "clip_seconds"}, "sha256": {"$ref": "#/$defs/hash"}, "original_uri": {"type": "string"}, "original_uri_status": {"enum": ["verified_against_manifest", "illustrative_verify_against_manifest"]}, "fps": {"type": ["number", "null"], "exclusiveMinimum": 0}, "frame_index_policy": {"type": "string"}}},
+    "preprocessing": {"type": "object", "additionalProperties": false, "required": ["profile_id", "input_size_px", "output_size_px", "resize_method", "color_space", "timestamp_policy", "note"], "properties": {"profile_id": {"type": "string"}, "input_size_px": {"$ref": "#/$defs/size"}, "output_size_px": {"$ref": "#/$defs/size"}, "resize_method": {"type": ["string", "null"]}, "color_space": {"type": ["string", "null"]}, "timestamp_policy": {"type": "string"}, "note": {"type": "string"}}},
+    "sample": {"type": "object", "additionalProperties": false, "required": ["id", "kind", "uri", "time_range_s", "frame_index", "roi", "preprocessing"], "properties": {"id": {"type": "string"}, "kind": {"enum": ["original_frame", "roi_frame", "contact_sheet"]}, "uri": {"type": "string"}, "time_range_s": {"$ref": "#/$defs/range"}, "frame_index": {"type": ["integer", "null"], "minimum": 0}, "roi": {"$ref": "#/$defs/roi"}, "preprocessing": {"$ref": "#/$defs/preprocessing"}}},
+    "observation": {"type": "object", "additionalProperties": false, "required": ["id", "source_kind", "time_range_s", "sample_ids", "roi", "description_ko", "measurement"], "properties": {"id": {"type": "string"}, "source_kind": {"enum": ["cv_measurement", "model_visual", "human_visual", "visual_draft"]}, "time_range_s": {"$ref": "#/$defs/range"}, "sample_ids": {"$ref": "#/$defs/ids", "minItems": 1}, "roi": {"$ref": "#/$defs/roi"}, "description_ko": {"type": "string", "minLength": 1}, "measurement": {"type": ["object", "null"], "additionalProperties": false, "required": ["metric", "value", "unit", "profile_id"], "properties": {"metric": {"type": "string"}, "value": {"type": "number"}, "unit": {"type": "string"}, "profile_id": {"type": "string"}}}}},
+    "boundary": {"type": "object", "additionalProperties": false, "required": ["estimate_s", "interval_s", "precision", "truncated"], "properties": {"estimate_s": {"type": "number", "minimum": 0}, "interval_s": {"$ref": "#/$defs/range"}, "precision": {"enum": ["frame_verified", "interval_only"]}, "truncated": {"type": "boolean"}}},
+    "attribute": {"type": "object", "additionalProperties": false, "required": ["status", "value", "evidence_observation_ids"], "properties": {"status": {"enum": ["unknown", "observed", "measured", "inferred"]}, "value": {"type": ["string", "number", "null"]}, "evidence_observation_ids": {"$ref": "#/$defs/ids"}}, "allOf": [{"if": {"properties": {"status": {"const": "unknown"}}}, "then": {"properties": {"value": {"type": "null"}}}, "else": {"properties": {"value": {"type": ["string", "number"]}, "evidence_observation_ids": {"minItems": 1}}}}]},
+    "annotation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "fact_id", "track", "subject_id", "term_id", "start", "end", "confidence", "status", "unknown_reason", "evidence_observation_ids", "reason_summary_ko", "attributes", "run_id"],
+      "properties": {
+        "id": {"type": "string"}, "fact_id": {"type": "string"}, "track": {"enum": ["segment", "event", "state"]}, "subject_id": {"type": "string"},
+        "term_id": {"enum": ["ingredient_addition", "stir_mix", "transfer_out", "idle_observe", "unknown", "pan_move", "visible_bubbling", "visible_steam", "visible_browning"]},
+        "start": {"$ref": "#/$defs/boundary"}, "end": {"$ref": "#/$defs/boundary"},
+        "confidence": {"enum": ["high", "medium", "low", "unassessed"]},
+        "status": {"enum": ["proposed", "needs_review", "accepted", "rejected", "edited"]},
+        "unknown_reason": {"enum": [null, "occlusion", "outside_frame", "sparse_sampling", "ambiguous_action", "insufficient_resolution", "no_evidence"]},
+        "evidence_observation_ids": {"$ref": "#/$defs/ids"}, "reason_summary_ko": {"type": "string"},
+        "attributes": {"type": "object", "additionalProperties": false, "required": ["ingredient_identity", "quantity", "temperature_c", "doneness"], "properties": {"ingredient_identity": {"$ref": "#/$defs/attribute"}, "quantity": {"$ref": "#/$defs/attribute"}, "temperature_c": {"$ref": "#/$defs/attribute"}, "doneness": {"$ref": "#/$defs/attribute"}}},
+        "run_id": {"type": "string"}
+      },
+      "allOf": [
+        {"if": {"properties": {"term_id": {"const": "unknown"}}}, "then": {"properties": {"unknown_reason": {"type": "string"}}}},
+        {"if": {"properties": {"term_id": {"not": {"const": "unknown"}}, "status": {"enum": ["accepted", "edited"]}}}, "then": {"properties": {"evidence_observation_ids": {"minItems": 1}, "reason_summary_ko": {"minLength": 1}}}}
+      ]
+    },
+    "run": {"type": "object", "additionalProperties": false, "required": ["id", "producer", "model_id", "model_version", "prompt_sha256", "code_revision", "config", "input_sample_ids", "preprocessing_profile_ids", "external_vlm_calls"], "properties": {"id": {"type": "string"}, "producer": {"type": "string"}, "model_id": {"type": ["string", "null"]}, "model_version": {"type": ["string", "null"]}, "prompt_sha256": {"anyOf": [{"$ref": "#/$defs/hash"}, {"type": "null"}]}, "code_revision": {"type": ["string", "null"]}, "config": {"type": "object"}, "input_sample_ids": {"$ref": "#/$defs/ids"}, "preprocessing_profile_ids": {"$ref": "#/$defs/ids"}, "external_vlm_calls": {"type": "integer", "minimum": 0}}},
+    "review": {"type": "object", "additionalProperties": false, "required": ["status", "reviewer_id", "review_mode", "active_seconds", "elapsed_seconds", "edits"], "properties": {"status": {"enum": ["not_reviewed", "in_progress", "complete"]}, "reviewer_id": {"type": ["string", "null"]}, "review_mode": {"enum": ["manual_from_scratch", "draft_correction", "adjudication"]}, "active_seconds": {"type": ["number", "null"], "minimum": 0}, "elapsed_seconds": {"type": ["number", "null"], "minimum": 0}, "edits": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["annotation_id", "field_path", "before", "after", "reason", "reviewer_id", "timestamp"], "properties": {"annotation_id": {"type": "string"}, "field_path": {"type": "string"}, "before": {}, "after": {}, "reason": {"type": "string"}, "reviewer_id": {"type": "string"}, "timestamp": {"type": "string", "format": "date-time"}}}}}},
+    "evaluation": {"type": "object", "additionalProperties": false, "required": ["split", "reference_kind", "reference_artifact_id", "reference_sha256", "independent_of_proposals", "full_video_reviewed", "frozen_reference", "scope", "blind_test_eligible"], "properties": {"split": {"enum": ["development", "validation", "test", "unassigned"]}, "reference_kind": {"enum": ["none", "independent_human"]}, "reference_artifact_id": {"type": ["string", "null"]}, "reference_sha256": {"anyOf": [{"$ref": "#/$defs/hash"}, {"type": "null"}]}, "independent_of_proposals": {"type": "boolean"}, "full_video_reviewed": {"type": "boolean"}, "frozen_reference": {"type": "boolean"}, "scope": {"enum": ["full_video", "short_example_only"]}, "blind_test_eligible": {"type": "boolean"}}}
+  }
+}

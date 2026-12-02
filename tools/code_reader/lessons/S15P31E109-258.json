@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-258",
+  "title": "따라 하며 찍기는 어떻게 내 요리를 녹화해 분석으로 넘기는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-258",
+  "snapshot": {
+    "head": "9083cfdda5bfdfbdf24131f603c17f761e981e9b",
+    "dirty": true,
+    "digest": "864428a5dab640c2341e4ed0de4ad835224c7d6a76f25d39b882075ddbb958c2",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "start": {
+      "path": "apps/cooking_app/src/app/cook/[key].tsx",
+      "sha256": "2dde5a3dece3f745066c73af07db739fe8577f9359a3e831f3a9a3baf44ef1a1",
+      "start_line": 32,
+      "end_line": 61
+    },
+    "entry": {
+      "path": "apps/cooking_app/src/app/watch/[key].tsx",
+      "sha256": "85213c767d386513e96d6426c4fb3c0dc89cb5169735b6aa38fbde13f9a91a7d",
+      "start_line": 35,
+      "end_line": 35
+    }
+  },
+  "steps": [
+    {
+      "id": "start",
+      "title": "따라 찍기 녹화 시작·중지",
+      "source_ids": [
+        "start"
+      ],
+      "explanation": "follow=1로 요리 모드를 열면(휴대폰만) 카메라·마이크 권한을 묻고, 영상 위 작은 창의 CameraView가 준비되면(onCameraReady) recordAsync(MP4)로 녹화를 시작합니다. X로 나가면 stopFollow(false)로 녹화를 버리고, 마지막 단계의 '완성 · 내 영상 정리'는 stopFollow(true)로 파일 주소와 길이를 받아 같은 요리 이름으로 /analyze에 넘깁니다.",
+      "input": "카드(따라 할 요리), 카메라",
+      "output": "녹화 파일 → 분석 화면",
+      "reason": "같은 요리를 여러 사람이 찍은 데이터를 모으기 위한 기능으로, PWA에 있던 것을 React Native로 옮겼습니다.",
+      "question": "웹에서는?",
+      "answer": "브라우저 카메라 녹화가 없어 '따라 찍기' 버튼을 보이지 않습니다.",
+      "next": [
+        "entry"
+      ]
+    },
+    {
+      "id": "entry",
+      "title": "영상 보기의 따라 찍기 버튼과 이름 채우기",
+      "source_ids": [
+        "entry"
+      ],
+      "explanation": "영상 보기 화면에 '따라 찍기' 버튼을 두어 follow=1로 요리 모드를 엽니다. 분석 화면(analyze.tsx)은 dish 파라미터가 있으면 요리 이름 칸을 미리 채웁니다.",
+      "input": "버튼 누름",
+      "output": "요리 모드(따라 찍기)",
+      "reason": "따라 한 요리 이름을 다시 입력하지 않게 합니다.",
+      "question": "이름을 바꿀 수 있나요?",
+      "answer": "네. 분석 전에 칸에서 고칠 수 있습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "entry",
+      "to": "start",
+      "kind": "calls",
+      "source_ids": [
+        "entry",
+        "start"
+      ],
+      "explanation": "버튼이 /cook/[key]?follow=1로 이동합니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-258",
+    "walkthrough_id": "S15P31E109-258",
+    "snapshot_digest": "864428a5dab640c2341e4ed0de4ad835224c7d6a76f25d39b882075ddbb958c2"
+  },
+  "limitations": [
+    "검증: Galaxy S22 실기기에서 둘러보기 리조또 → 따라 찍기 → 작은 창 '내 요리 녹화 중' → 6단계 넘김 → 완성 → 분석 화면 이름 '리조또' 자동 입력 → 단계 나누기 결과 '리조또 · 3단계 · 0:25' 확인. tsc 0, 단위 시험 9/9. iOS 미시험.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-343",
+  "title": "블로그 글에 요리 영상·숏폼 함께 올리기",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-343",
+  "snapshot": {
+    "head": "32ddbfe6d593ddd17095d686d346bd21a74667ff",
+    "dirty": false,
+    "digest": "9b705e8f4270ac81fb3b6d574f16e45a73ad9ad6b84cd3ca0840a19870156866",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "opt": {
+      "path": "apps/cooking_app/src/app/share/[kind].tsx",
+      "sha256": "df246e626696a8b2f78171e3a8166f3f37525978d3c125045175ea64b894fcec",
+      "start_line": 73,
+      "end_line": 74
+    }
+  },
+  "steps": [
+    {
+      "id": "opt",
+      "title": "영상도 함께 올리기",
+      "source_ids": [
+        "opt"
+      ],
+      "explanation": "블로그 탭에서 요리 영상 통째로·숏폼 스위치를 켜면 글에 (요리 영상)/(숏폼 영상) 자리가 생기고 저장·공유 버튼이 나옵니다.",
+      "input": "스위치",
+      "output": "글 문구·버튼",
+      "reason": "사용자 요청(10-30)",
+      "question": "자동으로 올리나요?",
+      "answer": "아니요. 올리기 전에 직접 확인하는 원칙이라 저장·공유까지만 합니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open"
+  },
+  "limitations": []
+}

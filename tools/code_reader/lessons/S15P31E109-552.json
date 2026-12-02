@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-552",
+  "title": "단계 나누기 진행 화면 정렬과 카페 후기 사진 칸",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-552",
+  "snapshot": {
+    "head": "8f058b47c02ff26bcd9e450606491c5d83607f16",
+    "dirty": false,
+    "digest": "32f8603762267af3ca5126fa4d95f1b98a6d79cfde714889c1bc80a13cc9d4e0",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "run-mode": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "92bb2a0c415cebc2e14da36fce8ef87a6ef23dda42f655dd123ad3e736a4536d",
+      "start_line": 95,
+      "end_line": 104,
+      "commit": "8f058b47c02ff26bcd9e450606491c5d83607f16"
+    },
+    "progress": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "92bb2a0c415cebc2e14da36fce8ef87a6ef23dda42f655dd123ad3e736a4536d",
+      "start_line": 220,
+      "end_line": 249,
+      "commit": "8f058b47c02ff26bcd9e450606491c5d83607f16"
+    },
+    "grid-size": {
+      "path": "apps/cooking_app/src/app/share/[kind].tsx",
+      "sha256": "e7a5738adc2d0e97ca7f5190965479585124203f91fb101e03a24d653770814b",
+      "start_line": 167,
+      "end_line": 171,
+      "commit": "8f058b47c02ff26bcd9e450606491c5d83607f16"
+    },
+    "grid": {
+      "path": "apps/cooking_app/src/app/share/[kind].tsx",
+      "sha256": "e7a5738adc2d0e97ca7f5190965479585124203f91fb101e03a24d653770814b",
+      "start_line": 280,
+      "end_line": 293,
+      "commit": "8f058b47c02ff26bcd9e450606491c5d83607f16"
+    }
+  },
+  "steps": [
+    {
+      "id": "run-mode",
+      "title": "1. 직접 나누기인지 기억하기",
+      "source_ids": [
+        "run-mode"
+      ],
+      "explanation": "run(manual)이 시작될 때 setByHandRun(manual)로 지금 직접 나누기인지 판독인지 상태에 남깁니다. 진행 카드 아래 문구가 이 값을 보고 달라집니다.",
+      "question": "왜 상태로 따로 두나요?",
+      "answer": "run 안의 manual 값은 화면 그리기 쪽에서 볼 수 없어서, 진행 화면이 쓸 수 있게 useState로 옮겼습니다.",
+      "next": [
+        "progress"
+      ]
+    },
+    {
+      "id": "progress",
+      "title": "2. 진행 화면을 한 묶음으로 세로 가운데에",
+      "source_ids": [
+        "progress"
+      ],
+      "explanation": "예전에는 머리(요리사·제목)는 marginTop 28로 위에, 단계 카드와 안내는 따로 아래에 그려져 화면 위쪽에 몰렸습니다. 셋을 flex:1·justifyContent:center인 View 하나에 넣어 ScrollView(flexGrow:1) 안에서 세로 가운데에 오게 했습니다. 카드 아래 문구는 \"아직은 예시로 나눈 단계예요\" 대신 직접 나누기/판독에 맞는 말로 바꿨습니다.",
+      "question": "화면이 작아 넘치면?",
+      "answer": "ScrollView 안이라 위아래로 밀려 스크롤됩니다. 가운데 정렬은 남는 공간이 있을 때만 적용됩니다.",
+      "next": [
+        "grid-size"
+      ]
+    },
+    {
+      "id": "grid-size",
+      "title": "3. 카페 사진 칸 너비를 픽셀로 재기",
+      "source_ids": [
+        "grid-size"
+      ],
+      "explanation": "휴대폰에서 카페 후기 사진 칸 자리는 남는데 사진과 라벨이 안 그려졌습니다. 칸 너비를 \"49%\"로 두는 대신 그리드의 실제 너비(gridW)를 onLayout으로 재서 씁니다.",
+      "question": "처음 그릴 때는?",
+      "answer": "gridW가 0이면 칸을 그리지 않고, 너비를 잰 다음 바로 다시 그립니다.",
+      "next": [
+        "grid"
+      ]
+    },
+    {
+      "id": "grid",
+      "title": "4. 잰 너비로 칸·사진 크기 정하기",
+      "source_ids": [
+        "grid"
+      ],
+      "explanation": "칸 한 변 side = (gridW - 4) / 2를 숫자로 정해 칸과 Image에 width/height로 직접 줍니다. absoluteFill 대신 같은 크기의 Image를 쓰고, 라벨은 maxWidth로 칸 안에 머물게 했습니다.",
+      "question": "휴대폰에서 고쳐진 것을 확인했나요?",
+      "answer": "아니요. 웹 미리보기에서 159px 칸 4개를 확인했고, 휴대폰은 다음 APK에서 확인해야 합니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "run-mode",
+      "to": "progress",
+      "kind": "data_flow",
+      "source_ids": [
+        "run-mode",
+        "progress"
+      ]
+    },
+    {
+      "from": "grid-size",
+      "to": "grid",
+      "kind": "data_flow",
+      "source_ids": [
+        "grid-size",
+        "grid"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-552",
+    "walkthrough_id": "S15P31E109-552",
+    "snapshot_digest": "32f8603762267af3ca5126fa4d95f1b98a6d79cfde714889c1bc80a13cc9d4e0"
+  },
+  "issues": [
+    {
+      "key": "S15P31E109-552",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-552",
+      "relation": "이 작업"
+    }
+  ],
+  "limitations": [
+    "휴대폰 실기기에서 카페 사진이 보이는지는 확인하지 않았습니다(원인 추정에 근거한 수정).",
+    "웹 미리보기 400px 폭에서만 확인했습니다."
+  ]
+}

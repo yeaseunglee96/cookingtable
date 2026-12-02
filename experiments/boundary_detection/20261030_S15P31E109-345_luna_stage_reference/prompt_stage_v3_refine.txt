@@ -1,0 +1,20 @@
+You are checking one step boundary in a cooking video (fixed camera, no cuts).
+From a quick overview of the whole video, these were the recipe steps:
+{STEPS}
+
+The overview put a boundary near {T} s, between
+  BEFORE: "{BEFORE}"
+  AFTER:  "{AFTER}"
+The 9 attached frames are one per second at these timestamps, in order: {TIMESTAMPS}
+
+Decide:
+- "real": true if the main cooking action or the main ingredient really changes from BEFORE to AFTER within these frames.
+  false if it is the same step continuing, or only a tool being picked up, put down or moved, or a brief pause.
+- "change_at": if real, the timestamp of the FIRST frame where the AFTER step is clearly being done
+  (must be one of the given timestamps); otherwise null.
+
+Return ONLY this JSON:
+{"real": boolean, "change_at": number|null, "observe": string}
+"observe" is what you see change, at most 15 words.
+
+Do not use tools, do not open other files, do not guess from filenames. Label only what the frames show.

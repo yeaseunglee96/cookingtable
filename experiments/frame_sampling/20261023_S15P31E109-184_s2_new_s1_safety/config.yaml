@@ -1,0 +1,61 @@
+{
+ "references": "experiments/boundary_detection/20261020_s1bench_unified/references/spreadsheet",
+ "s1_sources": {
+  "none": {},
+  "tcn": {
+   "file": "experiments/boundary_detection/20261022_S15P31E109-139_segmentation_toward90/runs/m7_tcn_clip_motion_sig05_saved/result.json",
+   "key": "pred_tol5"
+  },
+  "ivn": {
+   "dir": "experiments/boundary_detection/20261021_nokey_internvideo_next_features/runs/20261021_ivn_allmethods_v1/candidates",
+   "method": "ivn_clip__egemma_window_change_1fps",
+   "budget": "4"
+  },
+  "ivn8": {
+   "dir": "experiments/boundary_detection/20261021_nokey_internvideo_next_features/runs/20261021_ivn_allmethods_v1/candidates",
+   "method": "ivn_clip__egemma_window_change_1fps",
+   "budget": "8"
+  },
+  "lab": {
+   "dir": "experiments/boundary_detection/20261021_nokey_internvideo_next_features/runs/20261021_ivn_allmethods_v1/candidates",
+   "method": "e109_lab_tw5",
+   "budget": "4"
+  },
+  "lab8": {
+   "dir": "experiments/boundary_detection/20261021_nokey_internvideo_next_features/runs/20261021_ivn_allmethods_v1/candidates",
+   "method": "e109_lab_tw5",
+   "budget": "8"
+  },
+  "truth": {}
+ },
+ "floor_s": [
+  4,
+  8,
+  16
+ ],
+ "safety": [
+  "none",
+  "c0",
+  "pm1",
+  "pm2"
+ ],
+ "stop_s": [
+  1,
+  2
+ ],
+ "grid_s": 0.5,
+ "tolerances": [
+  1,
+  2,
+  5
+ ],
+ "error": {
+  "rate": 0.1,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "smoothing": true
+ }
+}

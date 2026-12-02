@@ -1,0 +1,47 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string",
+            "enum": [
+              "empty_pan",
+              "beef_cooking",
+              "beef_removal",
+              "vegetables_cooking",
+              "beef_vegetables_cooking",
+              "sauce_cooking",
+              "butter_finish",
+              "unknown"
+            ]
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "confidence"
+        ]
+      }
+    }
+  },
+  "required": [
+    "frames"
+  ]
+}

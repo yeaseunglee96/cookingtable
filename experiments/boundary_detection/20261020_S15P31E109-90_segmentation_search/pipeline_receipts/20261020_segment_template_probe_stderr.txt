@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Users\rlead\Desktop\git\robotable_hj_workspace\S15P31E109\experiments\boundary_detection\20261020_S15P31E109-90_segmentation_search\probe_segment_templates.py", line 93, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\rlead\Desktop\git\robotable_hj_workspace\S15P31E109\experiments\boundary_detection\20261020_S15P31E109-90_segmentation_search\probe_segment_templates.py", line 25, in main
+    cfg=json.loads((HERE/'config_segment_template_prep.json').read_text());archive=QueryScoreArchive(cfg['score_archive_run']);model=SegmentTemplateInputs(archive,cfg)
+                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rlead\Desktop\git\robotable_hj_workspace\S15P31E109\experiments\boundary_detection\20261020_S15P31E109-90_segmentation_search\segment_template_inputs.py", line 14, in __init__
+    source=json.loads((folder/'protocol.json').read_text());assert source['inputs']==archive.protocol['inputs']
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

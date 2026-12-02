@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-573-login-choices",
+  "title": "모집 소셜 로그인과 참여 계정 연결을 확인한다",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-573",
+  "issues": [
+    {
+      "key": "S15P31E109-573",
+      "relation": "implements"
+    }
+  ],
+  "snapshot": {
+    "head": "d8b9c713be1552be5107bc337fed8b30c6590366",
+    "dirty": false,
+    "mode": "commit-blob-hashes",
+    "digest": "b75cb8ef2a72e23ae471516ee528e40be458974bd0338a6ba76ec0408c71bd42"
+  },
+  "sources": {
+    "login": {
+      "path": "apps/participant-guide-preview/a-participation.js",
+      "commit": "d8b9c713be1552be5107bc337fed8b30c6590366",
+      "sha256": "b75cb8ef2a72e23ae471516ee528e40be458974bd0338a6ba76ec0408c71bd42",
+      "start_line": 59,
+      "end_line": 80
+    }
+  },
+  "steps": [
+    {
+      "id": "login",
+      "title": "신청 상태 확인을 로그인 선택으로 교체한다",
+      "source_ids": [
+        "login"
+      ],
+      "explanation": "신청 상태 확인 뒤 버튼을 숨기고 카카오·네이버·구글 중 하나를 선택한다. 로그인은 기존 인증 서버를 통해 같은 내부 사용자 ID로 연결된다. 그 계정에 연락처·동의·영상 편수 예약을 저장한다.",
+      "input": "신청 상태 확인과 소셜 로그인 선택",
+      "output": "소셜 로그인 후 계정별 동의 및 예약 입력",
+      "reason": "앱과 모집 화면의 로그인 선택 누락을 해결한다.",
+      "question": "서로 다른 로그인 방법을 섞어도 같은 참여자로 취급하나요?",
+      "answer": "아닙니다. 가입에 사용한 소셜 제공자와 같은 계정으로 앱에 로그인해야 합니다. 이메일이나 이름만으로 다른 계정을 합치지 않습니다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "limitations": [
+    "로컬 브라우저에서 버튼 숨김·세 제공자 링크·이메일 로그인 제거를 확인했습니다.",
+    "운영 세 제공자의 로그인 페이지 이동은 302 응답으로 확인했습니다. 실제 로그인 왕복과 새 신청 저장은 이번 변경에서 수행하지 않았습니다."
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-573-login-choices",
+    "walkthrough_id": "S15P31E109-573-login-choices",
+    "snapshot_digest": "b75cb8ef2a72e23ae471516ee528e40be458974bd0338a6ba76ec0408c71bd42"
+  }
+}

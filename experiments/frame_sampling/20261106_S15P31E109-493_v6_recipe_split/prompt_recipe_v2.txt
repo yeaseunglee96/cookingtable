@@ -1,0 +1,28 @@
+You read the second-by-second action log of ONE cooking video and split the whole video into RECIPE STEPS.
+The log was written from the video frames. Consecutive seconds with the same verb and object are merged into one line:
+start-end seconds | verb object | description (of the first second of the run)
+
+{LOG}
+
+A recipe step is one line a person would write in a recipe, for example:
+"wash the vegetables", "cut the onion", "beat the eggs", "heat oil in the pan", "fry the onion", "add the sauce and stir",
+"simmer the soup", "season with salt", "plate the dish".
+Rules:
+- One step = one ingredient (or one group of ingredients handled together) going through one kind of preparation or cooking.
+  A new step starts when the cook starts working on a different ingredient, or the same food changes from one kind of
+  processing to another (cutting -> frying, frying -> plating).
+- Small hand movements (reach, grasp, place, hold, open, close, wipe) belong to the step they serve. They are not steps.
+- Getting the pan ready is ONE step: heating the pan, adding oil and heating the oil together ("heat oil in the pan").
+- Do not start a new step only because the cook keeps stirring, mixing, tossing or frying the SAME ingredients, or keeps
+  cooking them until done. "Finish cooking", "mix everything", "stir until done" are not new steps unless a new
+  ingredient goes in or the food is moved to a plate.
+- Waiting while food cooks belongs to that cooking step. Setting out ingredients at the start, and cleaning up at the end,
+  are steps only if they last a while.
+- The steps must cover the whole video from 0 to {N} seconds without gaps or overlaps, in time order.
+- Place each step start at the second where the new work actually begins in the log.
+
+Return ONLY this JSON:
+{"steps": [{"start": number, "end": number, "step": string}]}
+"step" is the recipe line, at most 8 words.
+
+Do not use tools, do not open files.

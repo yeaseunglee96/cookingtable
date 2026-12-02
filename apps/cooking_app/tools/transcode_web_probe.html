@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><body>
+<!-- S15P31E109-264 probe: open via a local server next to a source.mp4 and call run("/source.mp4"); posts the result to /upload. Not part of the app build. -->
+<script type="module">
+// Browser-side transcode to the team upload spec with WebCodecs (via mediabunny): 720p, 30 fps, H.264 ~2.5 Mbps, 2 s keyframes, faststart.
+import { Input, Output, Conversion, BlobSource, BufferTarget, Mp4OutputFormat, ALL_FORMATS, canEncodeVideo } from "https://cdn.jsdelivr.net/npm/mediabunny@1.62.1/+esm";
+window.run = async (url) => {
+  const t0 = performance.now();
+  const blob = await (await fetch(url)).blob();
+  const input = new Input({ source: new BlobSource(blob), formats: ALL_FORMATS });
+  const output = new Output({ format: new Mp4OutputFormat({ fastStart: "in-memory" }), target: new BufferTarget() });
+  const canAvc = await canEncodeVideo("avc", { width: 1280, height: 720, bitrate: 2_500_000 });
+  const conv = await Conversion.init({ input, output, audio: { discard: true },
+    video: { codec: "avc", height: 720, fit: "contain", frameRate: 30, bitrate: 2_500_000, keyFrameInterval: 2, forceTranscode: true } });
+  if (!conv.isValid) return { error: "invalid", discarded: conv.discardedTracks.map((d) => d.reason) };
+  let last = 0; conv.onProgress = (p) => (last = p);
+  await conv.execute();
+  const buf = output.target.buffer;
+  await fetch("/upload", { method: "POST", body: buf });
+  return { canAvc, seconds: Math.round((performance.now() - t0) / 100) / 10, bytes: buf.byteLength, progress: last, hw: navigator.hardwareConcurrency };
+};
+window.ready = true;
+</script>

@@ -1,0 +1,457 @@
+{
+  "schema_version": "1.1",
+  "id": "S15P31E109-292",
+  "title": "로그인 서비스 토큰이 request-service 운영 검사를 통과하는가?",
+  "issues": [
+    {
+      "key": "S15P31E109-292",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-292",
+      "relation": "이 작업"
+    },
+    {
+      "key": "S15P31E109-284",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-284",
+      "relation": "로그인 서비스(진미리, !191)"
+    },
+    {
+      "key": "S15P31E109-283",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-283",
+      "relation": "운영 토큰 검사(!189)"
+    }
+  ],
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-292",
+  "snapshot": {
+    "head": "f7f503530c7bfda2a1e1d8393aa752b36bd85feb",
+    "dirty": false,
+    "digest": "6b3bf18dc5fc714da2b87885c2c7068279a7e001e2a9b1b5ab131d4ee235a567",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "issue": {
+      "path": "services/auth-service/src/main/java/com/robotable/auth/TokenIssuer.java",
+      "sha256": "6c003261a010357fe0d523899154f3cb6409d5c1e49b583e3368ff153e5ffbcb",
+      "start_line": 43,
+      "end_line": 57,
+      "commit": "ea8ef964936edb683825309a7f4d078e4393ac51"
+    },
+    "jwks-api": {
+      "path": "services/auth-service/src/main/java/com/robotable/auth/AuthApi.java",
+      "sha256": "47cbba818bdab8a200e48d96fef5022f1e290818ebc5989bcdc84c4bec4bfa7b",
+      "start_line": 40,
+      "end_line": 43,
+      "commit": "ea8ef964936edb683825309a7f4d078e4393ac51"
+    },
+    "rotate": {
+      "path": "services/auth-service/src/main/java/com/robotable/auth/SigningKeys.java",
+      "sha256": "a49c1d789b647ee2bad2a0dbe40379af4984125a7ddf3e11872a616ff2dcad94",
+      "start_line": 36,
+      "end_line": 46,
+      "commit": "ea8ef964936edb683825309a7f4d078e4393ac51"
+    },
+    "kid": {
+      "path": "services/auth-service/src/main/java/com/robotable/auth/SigningKeys.java",
+      "sha256": "a49c1d789b647ee2bad2a0dbe40379af4984125a7ddf3e11872a616ff2dcad94",
+      "start_line": 62,
+      "end_line": 65,
+      "commit": "ea8ef964936edb683825309a7f4d078e4393ac51"
+    },
+    "decoder": {
+      "path": "services/request-service/src/main/java/com/robotable/service/ProdJwtSecurity.java",
+      "sha256": "7d62e872b03516b1fc89f0dc4aaf891c98a15b63db1b7dcbc36a84caa4d5e327",
+      "start_line": 52,
+      "end_line": 61
+    },
+    "validator": {
+      "path": "services/request-service/src/main/java/com/robotable/service/ProdJwtSecurity.java",
+      "sha256": "7d62e872b03516b1fc89f0dc4aaf891c98a15b63db1b7dcbc36a84caa4d5e327",
+      "start_line": 63,
+      "end_line": 74
+    },
+    "customer": {
+      "path": "services/request-service/src/main/java/com/robotable/service/ProdJwtSecurity.java",
+      "sha256": "7d62e872b03516b1fc89f0dc4aaf891c98a15b63db1b7dcbc36a84caa4d5e327",
+      "start_line": 85,
+      "end_line": 96
+    },
+    "start": {
+      "path": "services/request-service/src/test/java/com/robotable/service/AuthServiceEndToEndTest.java",
+      "sha256": "5027be9a61c755919c4829d67495648cff31e5494041163aae474652802ac06a",
+      "start_line": 72,
+      "end_line": 98
+    },
+    "run-auth": {
+      "path": "services/request-service/src/test/java/com/robotable/service/AuthServiceEndToEndTest.java",
+      "sha256": "5027be9a61c755919c4829d67495648cff31e5494041163aae474652802ac06a",
+      "start_line": 113,
+      "end_line": 134
+    },
+    "kakao": {
+      "path": "services/request-service/src/test/java/com/robotable/service/AuthServiceEndToEndTest.java",
+      "sha256": "5027be9a61c755919c4829d67495648cff31e5494041163aae474652802ac06a",
+      "start_line": 154,
+      "end_line": 169
+    },
+    "login": {
+      "path": "services/request-service/src/test/java/com/robotable/service/AuthServiceEndToEndTest.java",
+      "sha256": "5027be9a61c755919c4829d67495648cff31e5494041163aae474652802ac06a",
+      "start_line": 180,
+      "end_line": 207
+    },
+    "contract": {
+      "path": "services/request-service/src/test/java/com/robotable/service/AuthServiceEndToEndTest.java",
+      "sha256": "5027be9a61c755919c4829d67495648cff31e5494041163aae474652802ac06a",
+      "start_line": 239,
+      "end_line": 261
+    },
+    "owners": {
+      "path": "services/request-service/src/test/java/com/robotable/service/AuthServiceEndToEndTest.java",
+      "sha256": "5027be9a61c755919c4829d67495648cff31e5494041163aae474652802ac06a",
+      "start_line": 263,
+      "end_line": 276
+    },
+    "bad": {
+      "path": "services/request-service/src/test/java/com/robotable/service/AuthServiceEndToEndTest.java",
+      "sha256": "5027be9a61c755919c4829d67495648cff31e5494041163aae474652802ac06a",
+      "start_line": 278,
+      "end_line": 294
+    },
+    "roles": {
+      "path": "services/request-service/src/test/java/com/robotable/service/AuthServiceEndToEndTest.java",
+      "sha256": "5027be9a61c755919c4829d67495648cff31e5494041163aae474652802ac06a",
+      "start_line": 296,
+      "end_line": 302
+    },
+    "refresh": {
+      "path": "services/request-service/src/test/java/com/robotable/service/AuthServiceEndToEndTest.java",
+      "sha256": "5027be9a61c755919c4829d67495648cff31e5494041163aae474652802ac06a",
+      "start_line": 304,
+      "end_line": 315
+    },
+    "rotation": {
+      "path": "services/request-service/src/test/java/com/robotable/service/AuthServiceEndToEndTest.java",
+      "sha256": "5027be9a61c755919c4829d67495648cff31e5494041163aae474652802ac06a",
+      "start_line": 317,
+      "end_line": 330
+    },
+    "signer": {
+      "path": "services/request-service/src/test/java/com/robotable/service/AuthServiceEndToEndTest.java",
+      "sha256": "5027be9a61c755919c4829d67495648cff31e5494041163aae474652802ac06a",
+      "start_line": 348,
+      "end_line": 358
+    },
+    "script": {
+      "path": "services/request-service/scripts/auth_service_e2e.sh",
+      "sha256": "04ee1547c29e796bd828377fcdd8467565e8efd1d39004547d21882fef4afd80",
+      "start_line": 1,
+      "end_line": 19
+    }
+  },
+  "steps": [
+    {
+      "id": "issue",
+      "title": "1. 로그인 서비스가 토큰을 만드는 곳",
+      "source_ids": [
+        "issue",
+        "kid",
+        "jwks-api"
+      ],
+      "explanation": "TokenIssuer.issue가 RS256·kid·typ JWT 헤더와 iss·aud 두 개·sub·roles·1시간 수명으로 서명합니다. kid는 공개키 지문 앞 16자이고 JWKS로 공개됩니다.",
+      "input": "owner_id UUID",
+      "output": "서명된 접근 토큰",
+      "reason": "검사하는 쪽이 기대하는 모양을 먼저 확인합니다.",
+      "question": "kid가 local-test-로 시작할 수 있나요?",
+      "answer": "아니요. 공개키 지문(16진 16자)이라 시험 도구 키와 겹치지 않습니다.",
+      "next": [
+        "check"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "2. request-service가 검사하는 곳",
+      "source_ids": [
+        "decoder",
+        "validator",
+        "customer"
+      ],
+      "explanation": "JWKS 주소에서 RS256 공개키만 받아 서명을 보고, 시간·iss·aud 포함·UUID sub·시험 키 여부를 차례로 검사합니다. 역할은 CUSTOMER만 권한으로 바뀝니다.",
+      "input": "Authorization 헤더의 토큰",
+      "output": "401·403 또는 sub를 이름으로 한 인증",
+      "reason": "1과 2가 서로 맞는지가 이번 확인 대상입니다.",
+      "question": "aud 순서가 바뀌면 실패하나요?",
+      "answer": "아니요. contains로 robotable-request가 들어 있는지만 봅니다.",
+      "next": [
+        "harness"
+      ]
+    },
+    {
+      "id": "harness",
+      "title": "3. 두 서비스를 실제로 띄우는 시험 준비",
+      "source_ids": [
+        "start",
+        "run-auth",
+        "kakao",
+        "login"
+      ],
+      "explanation": "임시 PostgreSQL에 두 DB를 만들고, 로그인 서비스 jar를 별도 java 프로세스로, request-service를 prod-jwt로 띄웁니다. 가짜 카카오가 client·secret·redirect·PKCE를 검사하고 계정 번호를 돌려줍니다.",
+      "input": "-Dauth.service.jar",
+      "output": "두 서비스 주소",
+      "reason": "로그인 서비스 코드를 복사하지 않고 빌드된 그대로 씁니다.",
+      "question": "평소 mvn test에서도 이 시험이 도나요?",
+      "answer": "아니요. jar 경로가 없으면 Assumptions로 건너뜁니다.",
+      "next": [
+        "checks"
+      ]
+    },
+    {
+      "id": "checks",
+      "title": "4. 여섯 가지 확인",
+      "source_ids": [
+        "contract",
+        "owners",
+        "bad",
+        "roles",
+        "refresh",
+        "rotation",
+        "signer"
+      ],
+      "explanation": "약속 모양·owner 격리·401·403·갱신·키 교체를 순서대로 확인합니다. 틀린 토큰은 로그인 서비스와 같은 키·kid로 한 가지만 바꿔 만듭니다.",
+      "input": "실제 로그인으로 받은 토큰",
+      "output": "HTTP 상태와 DB owner_id",
+      "reason": "배포에서 만나는 순서대로 실패 지점을 좁힙니다.",
+      "question": "키 교체 때 request-service를 다시 시작하나요?",
+      "answer": "아니요. 모르는 kid를 보고 JWKS를 다시 받아 200이 됩니다.",
+      "next": [
+        "script"
+      ]
+    },
+    {
+      "id": "script",
+      "title": "5. 다시 돌리기",
+      "source_ids": [
+        "script"
+      ],
+      "explanation": "스크립트가 로그인 서비스를 빌드하고 jar 경로를 넘겨 시험만 돌립니다.",
+      "input": "auth-service 폴더",
+      "output": "시험 결과 요약",
+      "reason": "진미리님 브랜치가 바뀔 때마다 같은 확인을 다시 하기 위해서입니다.",
+      "question": "Windows에서도 되나요?",
+      "answer": "Git Bash에서 cygpath로 jar 경로를 바꿔 넘깁니다. 이 PC에서 종료 코드 0을 확인했습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "issue",
+      "to": "check",
+      "kind": "http",
+      "source_ids": [
+        "jwks-api",
+        "decoder"
+      ],
+      "explanation": "request-service가 로그인 서비스의 JWKS 주소에서 공개키를 받아 서명을 확인합니다."
+    },
+    {
+      "from": "harness",
+      "to": "issue",
+      "kind": "calls",
+      "source_ids": [
+        "login",
+        "issue"
+      ],
+      "explanation": "시험의 로그인·갱신 요청이 로그인 서비스 안에서 TokenIssuer.issue로 이어집니다."
+    },
+    {
+      "from": "checks",
+      "to": "check",
+      "kind": "http",
+      "source_ids": [
+        "contract",
+        "validator"
+      ],
+      "explanation": "각 확인은 토큰을 붙여 request-service API를 부르고, 응답 상태가 검사 결과입니다."
+    },
+    {
+      "from": "script",
+      "to": "harness",
+      "kind": "calls",
+      "source_ids": [
+        "script",
+        "start"
+      ],
+      "explanation": "스크립트가 -Dauth.service.jar로 시험을 실행합니다."
+    }
+  ],
+  "story": {
+    "lede": "진미리님의 로그인 서비스(!191)가 만든 토큰을 request-service 운영 검사(`prod-jwt`, !189)가 정말 받아들이는지, 두 서비스를 **로컬에서 실제로 함께 띄워** 확인했습니다. 이 글은 토큰이 만들어지는 곳 → 검사되는 곳 → 둘을 붙인 시험 → 결과 순서로 따라갑니다. 밑줄 친 말에 마우스를 올리면 그 코드 줄이 뜹니다.",
+    "checks": [
+      {
+        "id": "previous-key-public",
+        "kinds": [
+          "security"
+        ],
+        "reason": "이전 키는 toPublicJWK()로 공개키만 JWKS에 더합니다. 개인키가 함께 공개되지 않는지가 이 줄에서 갈립니다."
+      },
+      {
+        "id": "aud-contains",
+        "kinds": [
+          "security"
+        ],
+        "reason": "aud는 포함 여부만 봅니다. 다른 서비스용 토큰이라도 aud에 robotable-request가 함께 들어 있으면 통과합니다."
+      },
+      {
+        "id": "customer-role",
+        "kinds": [
+          "security"
+        ],
+        "reason": "권한은 CUSTOMER 하나만 바뀝니다. 로그인 서비스가 roles를 넓혀도 워커·운영 권한이 생기지 않는지가 여기서 정해집니다."
+      },
+      {
+        "id": "e2e-skipped-silently",
+        "kinds": [
+          "failure"
+        ],
+        "reason": "jar 경로가 없으면 이 시험은 실패가 아니라 건너뜀으로 끝납니다. 전체 시험 통과가 두 서비스 연결 확인을 뜻하지 않습니다."
+      }
+    ],
+    "chapters": [
+      {
+        "id": "problem",
+        "kicker": "문제",
+        "title": "서로 따로 시험한 두 서비스",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "request-service의 기존 시험은 시험 안에서 **스스로 만든 토큰**으로 검사합니다. 로그인 서비스의 시험도 자기 토큰을 Spring 검사기로 확인합니다. 두 쪽 모두 같은 약속 초안 v0.1을 보고 만들었지만, 한쪽 서비스가 만든 토큰을 다른 쪽 서비스가 HTTP로 JWKS를 받아 검사한 적은 없었습니다."
+          },
+          {
+            "type": "list",
+            "items": [
+              "토큰 헤더에 `typ: JWT`가 들어가고 `aud`가 두 개라도 통과하는가",
+              "`kid`가 JWKS의 키와 맞고 시험 키(`local-test-`)로 오인되지 않는가",
+              "로그인 서비스가 키를 바꾸면 request-service가 다시 시작 없이 따라가는가"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "issue",
+        "kicker": "만드는 쪽",
+        "title": "로그인 서비스의 토큰",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "[[TokenIssuer.issue|issue]]가 접근 토큰을 만듭니다. 헤더는 [[RS256·kid·typ JWT|issue:49-49]], 본문은 [[iss·aud·sub·roles|issue:45-48]]입니다. `kid`는 [[공개키 지문 앞 16자|kid]]라서 같은 키는 늘 같은 kid, 새 키는 다른 kid가 됩니다."
+          },
+          {
+            "type": "p",
+            "text": "공개키는 [[JWKS 주소|jwks-api]]로 나갑니다. 키를 바꿀 때 [[이전 키 파일|rotate:40-44|!previous-key-public]]을 함께 주면 두 키가 같이 공개됩니다."
+          },
+          {
+            "type": "code",
+            "ref": "issue",
+            "caption": "로그인 서비스 커밋 ea8ef964 기준. 이 작업은 이 코드를 고치지 않았습니다."
+          }
+        ]
+      },
+      {
+        "id": "check",
+        "kicker": "검사하는 쪽",
+        "title": "request-service의 prod-jwt",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "[[JWKS에서 RS256 키만|decoder:58-58]] 받아 서명을 보고, [[시간·iss·aud·sub·시험 키|validator]]를 차례로 검사합니다. `aud`는 [[들어 있는지만|validator:67-67|!aud-contains]] 보므로 두 개여도, 순서가 달라도 됩니다. 권한은 [[CUSTOMER만|customer:92-92|!customer-role]] 바뀌고, 이름은 [[sub|customer:88-88]]가 되어 API의 owner_id로 쓰입니다."
+          },
+          {
+            "type": "callout",
+            "tone": "note",
+            "text": "이번 확인에서 검사 코드는 바꿀 곳이 없었습니다. 바꾼 것은 배포 문서의 JWKS 주소(`http://127.0.0.1:8020/api/auth/.well-known/jwks.json`)와 시작 순서 안내뿐입니다."
+          }
+        ]
+      },
+      {
+        "id": "harness",
+        "kicker": "설계",
+        "title": "두 서비스를 실제로 붙이기",
+        "blocks": [
+          {
+            "type": "flow",
+            "items": [
+              "[[jar 경로가 없으면 건너뜀|start:74-74|!e2e-skipped-silently]] — 평소 시험은 다른 서비스 빌드에 기대지 않습니다",
+              "임시 PostgreSQL 16에 두 DB, 임시 RSA 키 두 개를 PKCS#8 파일로",
+              "[[로그인 서비스 jar를 별도 프로세스로|run-auth]] 띄우고 JWKS가 200이 될 때까지 기다림",
+              "[[request-service를 prod-jwt로|start:92-97]] 띄우며 JWKS 주소를 로그인 서비스에 연결",
+              "[[가짜 카카오|kakao]]가 client·secret·redirect URI·[[PKCE|kakao:161-161]]를 검사하고 계정 번호를 돌려줌",
+              "[[브라우저처럼 로그인|login]] → 갱신 쿠키 → `/token/refresh`로 접근 토큰"
+            ]
+          },
+          {
+            "type": "p",
+            "text": "틀린 토큰은 로그인 서비스가 만들 수 없으므로, [[로그인 서비스 JWKS에서 kid를 읽어|signer]] 같은 키·kid로 한 가지만 바꿔 서명합니다. 그래서 401이 나면 서명이 아니라 그 한 가지 때문입니다."
+          }
+        ]
+      },
+      {
+        "id": "checks",
+        "kicker": "확인",
+        "title": "여섯 가지를 배포 순서대로",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "[[약속 모양|contract]]: RS256·`typ` JWT·JWKS의 kid, `aud` 두 개 순서까지, UUID `sub`, CUSTOMER, 1시간. 요청 201·조회 200, DB owner_id = sub",
+              "[[owner 격리|owners]]: 다른 카카오 계정은 404, 같은 계정은 같은 sub",
+              "[[401|bad]]: 만료·다른 iss·aud 없음·app만·서명 변조·sub 바꿔치기",
+              "[[403|roles]]: roles 비움·WORKER만·roles 없음",
+              "[[갱신|refresh]]: 새 jti·같은 sub로 200, 쓴 갱신 토큰 재사용은 로그인 전체 401",
+              "[[키 교체|rotation]]: 로그인 서비스만 새 키+이전 키로 다시 시작 → 새 kid 토큰 200, 이전 키 토큰도 200"
+            ]
+          },
+          {
+            "type": "code",
+            "ref": "rotation",
+            "caption": "request-service는 다시 시작하지 않습니다. 모르는 kid를 보면 JWKS를 다시 받습니다."
+          }
+        ]
+      },
+      {
+        "id": "effect",
+        "kicker": "결과",
+        "title": "측정과 남은 주의점",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "2026-10-28 이 PC(Windows, JDK 17.0.19)에서 [[스크립트|script]]로 로그인 서비스 ea8ef964를 빌드해 돌린 결과 6개 통과, 종료 코드 0, 시험 시간 28.45초(Surefire 보고 기준)입니다. request-service 전체 시험은 63개 실행·실패 0(이 시험은 jar 경로가 없어 건너뜀)입니다."
+          },
+          {
+            "type": "p",
+            "text": "request-service가 기대하는 iss를 일부러 바꾸면 6개가 모두 실패했습니다(401). 시험이 실제로 검사를 거친다는 확인입니다."
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "text": "로그인 서비스에서 이전 키를 뺀 직후에도 그 키로 서명한 토큰이 200이었습니다(한 번 관찰). request-service가 JWKS를 캐시하기 때문이며, 라이브러리 기본 캐시 수명은 5분입니다. 실제 만료 시점은 재지 않았습니다. 키가 새어 급히 빼야 하면 request-service도 다시 시작합니다."
+          },
+          {
+            "type": "qa",
+            "question": "로그아웃하면 접근 토큰도 바로 막히나요?",
+            "answer": "아니요. request-service는 서명과 claim만 보므로 이미 나간 접근 토큰은 exp(1시간)까지 통과합니다. 약속 초안 v0.1의 동작이며, 갱신 확인에서 그대로 관찰했습니다."
+          }
+        ]
+      }
+    ]
+  },
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-292",
+    "walkthrough_id": "S15P31E109-292",
+    "snapshot_digest": "6b3bf18dc5fc714da2b87885c2c7068279a7e001e2a9b1b5ab131d4ee235a567"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "로그인 서비스 코드(auth-service)는 진미리님 브랜치 커밋 ea8ef964에 고정해 읽습니다. 이 작업은 그 코드를 고치지 않았습니다.",
+    "카카오는 가짜 서버이고 키는 임시 키입니다. 실제 카카오·운영 키·서버에서의 확인이 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

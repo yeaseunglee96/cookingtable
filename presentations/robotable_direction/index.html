@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>로보터블 기업연계</title>
+<link rel="preload" href="assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="presentation.css">
+<script src="assets/lucide.min.js" defer></script><script src="assets/change_signal.js" defer></script><script src="assets/priority_signal.js" defer></script><script src="presentation.js" defer></script>
+</head>
+<body>
+<nav class="toolbar" aria-label="발표 탐색">
+  <a class="brand" href="#s1">ROBOTABLE<span>로보터블 기업연계</span></a>
+  <select id="slideSelect" aria-label="발표 목차"></select>
+  <div class="navigation"><button id="prev" aria-label="이전 슬라이드" title="이전 슬라이드"><i data-lucide="arrow-left" aria-hidden="true"></i></button><span id="counter" aria-live="polite"></span><button id="next" aria-label="다음 슬라이드" title="다음 슬라이드"><i data-lucide="arrow-right" aria-hidden="true"></i></button></div>
+  <div class="tools"><button id="notesToggle" aria-label="발표자 메모" title="발표자 메모" aria-pressed="false"><i data-lucide="notebook-pen" aria-hidden="true"></i></button><button id="fullscreen" aria-label="전체 화면" title="전체 화면"><i data-lucide="maximize" aria-hidden="true"></i></button><button id="print" aria-label="인쇄" title="인쇄"><i data-lucide="printer" aria-hidden="true"></i></button></div>
+  <div class="reading-progress" aria-hidden="true"><div id="progress"></div></div>
+</nav>
+<div class="preview"><div class="canvas-viewport"><main class="stage">
+<section class="slide cover soft" id="s1" data-title="로보터블 기업연계" aria-labelledby="t1">
+  <div class="slide-content cover-content">
+    <header class="reveal"><h1 id="t1">로보터블 기업연계</h1></header>
+    <div class="scene-window reveal" id="sceneWindow" role="region" tabindex="0" aria-label="여러 실험 영상의 조리 단계 관측 예시">
+      <div class="scene-track" id="sceneTrack"><div class="scene-group" id="sceneGroup">
+        <figure class="scene-card"><img src="assets/reel_fc01_19.jpg" width="1280" height="720" alt="팬에 잘게 썬 밝은 재료를 투입하는 장면"><figcaption><p class="scene-dish">닭고기 볶음밥</p><h3>재료 투입</h3><p class="scene-time">00:19</p></figcaption></figure>
+        <figure class="scene-card"><img src="assets/reel_fc06_23.jpg" width="1280" height="720" alt="팬 내부에 밝은 조각이 보이는 투입 장면"><figcaption><p class="scene-dish">청경채 볶음</p><h3>밝은 조각 투입</h3><p class="scene-time">00:23</p></figcaption></figure>
+        <figure class="scene-card"><img src="assets/reel_fc06_100.jpg" width="1280" height="720" alt="팬 안의 청경채를 도구로 혼합하는 장면"><figcaption><p class="scene-dish">청경채 볶음</p><h3>팬 안에서 혼합</h3><p class="scene-time">01:40</p></figcaption></figure>
+        <figure class="scene-card"><img src="assets/reel_fc09_19.jpg" width="1280" height="720" alt="국자로 팬에 흰 재료를 넣는 장면"><figcaption><p class="scene-dish">간장 볶음밥</p><h3>흰 재료 투입</h3><p class="scene-time">00:19</p></figcaption></figure>
+        <figure class="scene-card"><img src="assets/reel_bg_30.jpg" width="854" height="480" alt="팬에 들어간 생고기가 보이는 불고기 조리 장면"><figcaption><p class="scene-dish">불고기</p><h3>고기 조리</h3><p class="scene-time">00:30</p></figcaption></figure>
+        <figure class="scene-card"><img src="assets/reel_bg_430.jpg" width="854" height="480" alt="팬에 채소가 들어오는 장면"><figcaption><p class="scene-dish">불고기</p><h3>채소 투입 후</h3><p class="scene-time">07:10</p></figcaption></figure>
+        <figure class="scene-card"><img src="assets/reel_bg_600.jpg" width="854" height="480" alt="채소가 있던 팬에 고기를 다시 넣은 장면"><figcaption><p class="scene-dish">불고기</p><h3>고기 재투입 후</h3><p class="scene-time">10:00</p></figcaption></figure>
+        <figure class="scene-card"><img src="assets/reel_bg_684.jpg" width="854" height="480" alt="고기와 채소가 있는 팬에 소스를 붓는 장면"><figcaption><p class="scene-dish">불고기</p><h3>첫 소스 투입 후</h3><p class="scene-time">11:24</p></figcaption></figure>
+        <figure class="scene-card"><img src="assets/reel_bg_923.jpg" width="854" height="480" alt="팬 안에 노란 버터 조각이 놓인 장면"><figcaption><p class="scene-dish">불고기</p><h3>버터 투입 후</h3><p class="scene-time">15:23</p></figcaption></figure>
+      </div></div>
+    </div>
+  </div>
+  <aside class="notes" hidden>사용자가 제안한 필요성 가설이다. 회사 승인 목적이나 정해진 시간 제어의 실패를 입증한 결과가 아니다. 오토라벨링으로 실제 과정과 상태를 연결한 데이터를 만들고 후속 모델이 현재 상태를 인식할 수 있다는 가설이다. 첫 화면의 장면은 4개 실험 영상에서 추출한 9개 관측 예시이며 완전한 단계 목록이나 확정 자동 라벨이 아니다. source URL·원본 시각·프레임 번호는 assets/reel_frames.json에 기록했다. FC01·FC06·FC09 출처는 research/collections/fixed_camera_cooking/manifest.json, BG는 https://www.youtube.com/watch?v=uxaviluHHm4 의 1560~2546초 클립이다.</aside>
+</section>
+<section class="slide soft" id="s2" data-title="실험의 흐름" aria-labelledby="t2" hidden>
+  <div class="slide-content">
+    <header class="reveal"><h2 id="t2">하나씩 테스트하며,<br>다음에 풀 문제를 정했습니다</h2></header>
+    <ol class="journey reveal" aria-label="방향을 좁혀 온 여섯 단계">
+      <li><a href="#s3"><span>01</span><h3>프레임 선별</h3></a></li>
+      <li><a href="#s4"><span>02</span><h3>GPU 전처리</h3></a></li>
+      <li><a href="#s5"><span>03</span><h3>영상 이해 모델 판독</h3></a></li>
+      <li><a href="#s6"><span>04</span><h3>변화 지표·분석 영역</h3></a></li>
+      <li><a href="#s10"><span>05</span><h3>DB와 사전</h3></a></li>
+      <li><a href="#s12"><span>06</span><h3>영상 이해 모델 + 언어 모델</h3></a></li>
+    </ol>
+  </div>
+  <aside class="notes" hidden>프로젝트 전체 목표를 처음부터 확정하고 진행한 것이 아니라 회사 목적 가설을 두고 실험 문제를 하나씩 좁혔다. 01~04는 기존 측정, 05는 DB 설계와 합성 구조 검사, 06은 연결 검증 방향이다. 각 단계의 숫자는 서로 다른 평가 대상을 가지므로 하나의 정확도 개선 곡선으로 합치지 않는다.</aside>
+</section>
+<section class="slide" id="s3" data-title="처음에는 판독량을 줄였다" aria-labelledby="t3" hidden>
+  <div class="slide-content">
+    <header class="reveal"><h2 id="t3">변화 주변은 촘촘히,<br>변화가 적은 구간은 간격을 넓혀 봤습니다</h2></header>
+    <div class="first-test reveal">
+      <video class="sampling-video" id="samplingVideo" src="../../video/청경채볶음_720p_00m03s_17895072d27c/청경채볶음_720p_00m03s_17895072d27c.mp4" poster="assets/fc06_20.jpg" width="1280" height="720" muted loop playsinline preload="auto" aria-label="청경채 볶음 영상 20초부터 23초까지 재료 투입 장면"></video>
+      <div class="large-number"><span class="blue" aria-label="약 75퍼센트">약 <b id="samplingPercent" aria-hidden="true">75</b><small aria-hidden="true">%</small></span><h3>판독 예정 프레임 감소</h3><p>전 구간 2fps의 3,870장 대신<br>프레임 차분 후보 방식의 977장</p></div>
+    </div>
+  </div>
+  <aside class="notes" hidden>첫 고정 화각 파일럿의 프레임 차분, 분당 후보 3개 설정은 3,870장 기준 대비 977장, 감소율 74.75%다. 이것은 선택 계획이며 실제 API 비용이나 정확도 결과가 아니다. 8클립이 같은 제작자이고 전체 레시피가 아닌 부분 구간이다. 고정 화각은 비교용 개발 조건이며 회사 명세서의 필수 화각이 아니다.</aside>
+</section>
+<section class="slide signal-slide" id="s3signals" data-title="변화 후보를 찾는 지표" aria-labelledby="t3signals" hidden>
+  <div class="slide-content">
+    <header class="reveal"><h2 id="t3signals">프레임 사이의 밝기 차이로<br>변화 후보를 찾았습니다</h2></header>
+    <div class="signal-metrics reveal">
+      <div><h3>0.5초 간격</h3><p>320×180 흑백 영상에<br>블러를 적용한 뒤 비교</p></div>
+      <div><h3>평균 픽셀 차분</h3><p>각 픽셀의 밝기 차이 절댓값을<br>평균 내고 255로 나눔</p></div>
+      <div><h3>큰 신호부터 선택</h3><p>후보 간 최소 6초 유지<br>선택된 시점 전후 2초 집중 관측</p></div>
+    </div>
+    <figure class="signal-figure reveal" aria-labelledby="signalChartTitle">
+      <div class="signal-chart-heading"><h3 id="signalChartTitle">청경채 볶음 영상 · 첫 60초의 평균 픽셀 차분 <small>축 0~0.16</small></h3><div class="signal-legend"><span>차분 신호</span><span>선택된 후보</span></div></div>
+      <div class="signal-plot" id="signalPlot" role="img" aria-label="청경채 볶음 영상 첫 60초의 실제 차분 신호. 전체 영상에서 선택된 후보 중 이 구간에는 12.75초와 52.75초가 포함됨."><div class="signal-bars" id="signalBars"></div><div class="signal-markers" id="signalMarkers"></div></div>
+      <div class="signal-axis"><span>0초</span><span>15초</span><span>30초</span><span>45초</span><span>60초</span></div>
+    </figure>
+  </div>
+  <aside class="notes" hidden>첫 파일럿의 gray_diff_3pm 설정을 설명한다. 실제 FC06 signals.json에서 첫 60초의 원본 120개 차분값을 사용했다. 흑백화와 GaussianBlur 5×5 후 mean(absdiff)/255를 계산한다. 후보는 전체 클립에서 값이 큰 순으로 고르며 최소 6초 간격을 적용한다. 예산은 ceil(클립 길이/60×3)이며 각 1분마다 3개를 보장하지 않는다. 첫 60초의 선택 후보는 12.75초와 52.75초다. 후보 ±2초에는 0.5초 간격, 나머지는 10초 간격 표본을 남긴다. 신호는 손·도구·조명 변화에도 반응하므로 의미 라벨이나 정확도 지표가 아니다. 흑백 평균 차분과 HSV 분포 지표를 혼동하지 않는다.</aside>
+</section>
+<section class="slide soft" id="s4" data-title="GPU로 전처리 시간을 비교했다" aria-labelledby="t4" hidden>
+  <div class="slide-content">
+    <header class="reveal"><h2 id="t4">영상 해독부터 포함해<br><span class="blue">처리 속도는 1.58배 빨라졌습니다</span></h2></header>
+    <div class="two-wide reveal">
+      <div class="large-number"><span class="blue">1.58<small>배</small></span><h3>RTX 5060 Laptop GPU</h3></div>
+      <div class="bar-chart" role="img" aria-label="CPU 18.541초, GPU 11.750초. 같은 10클립, 3회 중앙값."><div class="bar-row"><div><strong>CPU</strong><span>18.541초</span></div><div class="bar-track"><div style="width:92.705%"></div></div></div><div class="bar-row"><div><strong>GPU</strong><span>11.750초</span></div><div class="bar-track"><div class="green" style="width:58.75%"></div></div></div><div class="time-axis" aria-label="처리 시간 0초부터 20초까지"><span>0초</span><span>5초</span><span>10초</span><span>15초</span><span>20초</span></div></div>
+    </div>
+  </div>
+  <aside class="notes" hidden>GPU NVDEC 해독과 PyTorch CUDA 차분·평균 경로다. 설치된 OpenCV는 CUDA 미지원이다. native Y 밝기 평면의 동일 decimation 비교로 RGB/HSV/GaussianBlur 전체 파이프라인 속도가 아니다. 준비 실행 2.59초를 제외하고 해독기 생성·정리, 동기화, 점수 다운로드를 포함했다. 32개 배치는 최대 16초의 영상 분량을 묶는 오프라인 처리다. 이 실험에서 자동 라벨 품질이나 실시간 응답 지연을 입증하지 않았다.</aside>
+</section>
+<section class="slide" id="s5" data-title="영상 이해 모델 판독을 줄였지만 누락 위험이 남았다" aria-labelledby="t5" hidden>
+  <div class="slide-content">
+    <header class="reveal"><h2 id="t5">판독량은 줄었지만,<br>짧은 투입을 늦게 잡았습니다</h2></header>
+    <div class="metrics reveal"><div><span>19<small>회</small><b> → </b>8<small>회</small></span><h3>모델 호출 감소</h3><p>기본 방식 19회 → 적응형 방식 8회</p></div><div><span>57.3<small>%</small></span><h3>총 토큰 감소</h3><p>505,131토큰 → 215,647토큰</p></div><div><span>51.75<small>초</small></span><h3>첫 소스 투입을 늦게 인식</h3><p>다음 투입을 본 뒤 소스 상태로 전환</p></div></div>
+    <div class="frame-comparison reveal"><h3>모델에 보낸 프레임 수</h3><div><p>기본 방식</p><strong>986<small>장</small></strong></div><b aria-hidden="true">→</b><div><p>적응형 방식</p><strong>422<small>장</small></strong></div></div>
+  </div>
+  <aside class="notes" hidden>기존 불고기 개발 영상의 실제 모델 사용량 기록이다. 총 토큰 57.3087%, 프레임 57.2008% 감소다. API 청구 금액이나 대표 데이터셋의 성능 개선을 뜻하지 않는다. 기본과 적응형은 표본·ROI·후보 선정·시간 문맥 조건이 달라 단일 변경 효과가 아니다. 참조는 독립 사람 정답이 아니며 한 편 결과다. 소스의 지속 변화 거리 0.304는 임계값 0.12를 넘었지만 상위 20개 경쟁에서 조밀 판독 후보로 남지 않았다.</aside>
+</section>
+<section class="slide soft" id="s6" data-title="색상·채도와 밝기를 같은 예산으로 비교했다" aria-labelledby="t6" hidden>
+  <div class="slide-content">
+    <header class="reveal"><h2 id="t6">밝기까지 봐도,<br>결합 방식과 관측 위치가 중요했습니다</h2></header>
+    <div class="feature-results reveal"><div><h3>색상·채도</h3><p>색상·채도 변화</p><span><small>6개 중 </small>2<small>개</small></span><div class="feature-bar" role="img" aria-label="6경계 중 2경계" style="--coverage:33.333333%"><div></div></div></div><div><h3>밝기</h3><p>밝기 변화</p><span><small>6개 중 </small>0<small>개</small></span><div class="feature-bar" role="img" aria-label="6경계 중 0경계" style="--coverage:0%"><div></div></div></div><div><h3>색상·채도+밝기</h3><p>두 거리 순위의 평균</p><span><small>6개 중 </small>1<small>개</small></span><div class="feature-bar" role="img" aria-label="6경계 중 1경계" style="--coverage:16.666667%"><div></div></div></div></div>
+    <p class="measure-definition reveal">전체 화면에서 짧은 투입 3사례의 6경계 중, 전후 관측 폭 ≤1초로 남은 수<br><strong>같은 중앙 관심 영역에서는 세 방식 모두 6개 경계 중 0개</strong></p>
+  </div>
+  <aside class="notes" hidden>고정 화각 10클립 총 999장의 같은 예산 설정이다. 3사건의 시작·종료 6경계는 독립 표본 6개가 아니다. 전후 관측 폭은 참조 구간 이전·이후에서 가장 가까운 선택 목표 시각의 간격이며 모델의 시간 오차나 경계 검출 정확도가 아니다. HS+V는 HS와 V Bhattacharyya 거리의 영상 내 백분위 순위를 1:1 평균한 것으로 3차원 HSV 히스토그램이 아니다. 새 VLM 호출은 없다. HSV의 픽셀별 관계나 위치를 보존하지 못한다. 색 변화만으로 충분하다는 결론도 밝기 추가가 반드시 낫다는 결론도 아니다.</aside>
+</section>
+<section class="slide" id="s7" data-title="팬 추적과 전체 화면을 함께 봤다" aria-labelledby="t7" hidden>
+  <div class="slide-content">
+    <header class="reveal"><h2 id="t7">팬을 추적해도,<br>한 사례에는 동작 중 표본이 없었습니다</h2></header>
+    <div class="roi-layout reveal"><figure class="missed-example"><div class="video-observation"><video class="sampling-video" id="missedVideo" src="../../video/청경채볶음_720p_00m10s_eace64e2c650/청경채볶음_720p_00m10s_eace64e2c650.mp4" poster="assets/fc06_20.jpg" width="1280" height="720" muted loop playsinline preload="auto" aria-label="청경채 볶음 영상 20~30초. 22~24초에 조각 투입이 일어나지만 전체 화면+추적 팬 영역 방식은 이 동작 구간의 표본을 남기지 않음"></video><span class="video-clock" id="missedClock">20.0초</span></div><div class="missed-timeline" aria-label="20초와 30초는 선택된 표본, 22~24초 투입 구간에는 표본 없음"><span class="timeline-sample start">20초 선택</span><span class="timeline-action">22~24초 투입<br>선택 표본 없음</span><span class="timeline-sample end">30초 선택</span><i id="missedPlayhead" aria-hidden="true"></i></div></figure><div class="compact-comparison"><div><h3>전체 화면+추적 팬 영역</h3><strong>1<small>사례</small></strong><p>청경채 볶음 영상 22~24초 투입 구간 표본 없음</p></div><div><h3>전체 화면+고정 팬 영역</h3><strong>1<small>사례</small></strong><p>같은 청경채 볶음 영상 투입 구간 표본 없음</p></div><div><h3>기존 전체 화면의 색상·채도</h3><strong>0<small>사례</small></strong><p>3사례 모두 동작 중 표본이 남음</p></div></div></div>
+  </div>
+  <aside class="notes" hidden>초기 팬 타원을 수동 지정하고 LK 광학 흐름, affine RANSAC, 전후 흐름 일치로 추적했다. 음식·손·도구를 의미적으로 분할한 마스크가 아니다. 전체+추적 평균과 전체+고정 평균의 ≤1초 경계는 둘 다 2/6이다. 표본 없음은 실제 라벨 누락과 같지 않고 종료 후 내용물로 투입을 추론할 수도 있다. FC01은 여러 투입을 한 초안 구간으로 묶었다. 팬 이탈 후 가스레인지를 팬으로 오인하는 실패도 남아 있다. 새 모델 판독은 없다.</aside>
+</section>
+<section class="slide soft" id="s8" data-title="큰 변화 우선 선택에서 밀린 투입" aria-labelledby="t8" hidden>
+  <div class="slide-content">
+    <header class="reveal"><h2 id="t8">전체 431개 신호 중,<br>투입 구간의 최고 순위는 194위였습니다</h2></header>
+    <figure class="priority-chart reveal" aria-label="청경채 볶음 영상의 전체 431개 변화 후보를 점수 내림차순으로 표시. 관측 후보는 1~21위 중 12개 선택. 22~24초 투입 신호는 194·259·284·378위이며 모두 선택되지 않음.">
+      <div class="priority-heading"><h3>변화 점수 순위 · 시간순이 아닙니다</h3><div class="rank-legend"><span>전체 후보</span><span>관측 후보로 선택</span><span>같은 투입 구간의 후보 4개</span></div></div>
+      <div class="rank-plot"><div class="rank-band" aria-hidden="true"></div><div class="rank-bars" id="priorityAll"></div><div id="priorityMarkers"></div></div>
+      <div class="rank-axis"><span>1위</span><span>100위</span><span>200위</span><span>300위</span><span>431위</span></div>
+    </figure>
+    <div class="rank-outcomes reveal"><div><h3>실제 선택된 관측 후보</h3><strong>1~21<small>위 중 12개</small></strong><p>가까운 후보는 간격 조건으로 건너뜀</p></div><div><h3>투입 구간의 신호 순위</h3><strong>194<small>·259·284·378위</small></strong><p>22.75초 · 22.25초 · 23.25초 · 23.75초</p></div><div><h3>투입 동작 중 남은 표본</h3><strong>0<small>장</small></strong><p>22~24초는 집중 관측에서 빠짐</p></div></div>
+  </div>
+  <aside class="notes" hidden>그래프는 experiments/frame_sampling/fc06_budget_diagnosis/FC06/baseline_full_tracked_mean_trace.json의 전체 431개 기록을 priority 순서 그대로 표시한다. score는 전체·추적 팬 영역의 HS/V 거리 백분위 결합 점수이지 사건 중요도나 확률이 아니다. accepted 후보는 1,2,4,5,8,9,10,11,15,17,19,21위의 12개다. 초기 10초 간격 표본을 포함하는 총 114장 계획에서 후보 간격 조건을 적용하며 높은 점수부터 프레임을 배정했다. 투입 구간의 22.75초는 194위, 22.25초는 259위, 23.25초는 284위, 23.75초는 378위로 모두 budget 탈락이다. 22위에 도달할 때 이미 114장 배정이 끝났다. 상위 20개 설정은 별도 불고기 실험이며 이 청경채 그래프에 적용하지 않는다. 알려진 실패의 개발 진단이며 독립 평가나 최종 라벨 정확도가 아니다.</aside>
+</section>
+<section class="slide soft" id="s10" data-title="근거와 라벨 버전을 저장하는 DB" aria-labelledby="t10" hidden>
+  <div class="slide-content">
+    <header class="reveal"><h2 id="t10">라벨과 함께,<br>왜 그렇게 판단했는지를 남깁니다</h2></header>
+    <div class="database-layout reveal"><div class="large-number"><span class="blue">29<small>개</small></span><h3>테이블로 구성한 설계 초안</h3><p>조리 라벨 데이터베이스에<br>관측·라벨·근거·버전 기록</p></div><div class="database-groups"><div><h3>관측 기록</h3><p>영상 · 선택 프레임 · 관심 영역 · 모델 응답</p></div><div><h3>라벨과 판단 근거</h3><p>구간 · 경계 불확실성 · 근거 프레임 · 제안 버전</p></div><div><h3>검토와 사용</h3><p>채택·기각 · 독립 정답 · 평가 · 학습 내보내기</p></div></div></div>
+  </div>
+  <aside class="notes" hidden>29개 테이블의 PostgreSQL 설계와 격리된 in-memory PGlite 검증이며 이후 FC06 실행에서는 실제 모델 제안의 영속 PGlite 저장·재열기도 확인했지만 상시 운영 DB 서버 구축 완료는 아니다. SQL fixture는 합성 데이터이고 스키마 회사 승인 전이다. 구조화된 관계와 제약을 사용하며 모델 설정·원문 응답 등 가변 payload에 JSONB를 제한적으로 쓴다. 추론 이유는 근거 시각·ROI·관측과 짧은 판단 요약이며 모델 내부 사고 기록이 아니다. DB가 영상 픽셀의 사실성을 증명하지는 않는다.</aside>
+</section>
+<section class="slide soft" id="s12" data-title="영상 이해 모델과 언어 모델을 연결해 실행했다" aria-labelledby="t12" hidden>
+  <div class="slide-content">
+    <header class="reveal"><h2 id="t12">영상 이해 모델의 영상 판독과<br>언어 모델의 누락·모순 점검을 연결했습니다</h2></header>
+    <div class="review-cycle reveal" role="group" aria-label="영상 관측에서 언어 모델 검토로 진행. 근거가 부족하면 해당 구간을 재관측해 영상 관측으로 돌아감. 검토된 제안과 미해결 사항은 데이터베이스에 저장. 이번 실행은 재관측 한 차례로 제한됨.">
+      <div class="cycle-node cycle-vision"><i data-lucide="scan-eye" aria-hidden="true"></i><h3>영상 관측</h3><p>선택한 장면에서<br>대상·행동·상태를 기록</p></div>
+      <div class="cycle-forward"><span>관측과 근거</span><i data-lucide="arrow-right" aria-hidden="true"></i></div>
+      <div class="cycle-node cycle-audit"><i data-lucide="messages-square" aria-hidden="true"></i><h3>언어 모델 검토</h3><p>전후 상태와 근거를 비교해<br>공백·모순을 점검</p></div>
+      <div class="cycle-store-arrow"><span>검토 결과</span><i data-lucide="arrow-right" aria-hidden="true"></i></div>
+      <div class="cycle-node cycle-store"><i data-lucide="database" aria-hidden="true"></i><h3>제안·근거 저장</h3><p>새 라벨과 근거·버전을 보존<br>미해결 사항도 함께 남김</p></div>
+      <div class="cycle-down"><i data-lucide="arrow-down" aria-hidden="true"></i><span>근거가 부족한 구간</span></div>
+      <div class="cycle-node cycle-reobserve"><i data-lucide="film" aria-hidden="true"></i><h3>해당 구간 재관측</h3><p>질문에 필요한 프레임 추가<br>이번 실행은 한 차례 재관측</p></div>
+      <div class="cycle-return"><i data-lucide="arrow-up" aria-hidden="true"></i><span>추가 장면을 다시 판독</span><i data-lucide="arrow-left" aria-hidden="true"></i></div>
+    </div>
+  </div>
+  <aside class="notes" hidden>FC06 session Luna 보고서에서 모델 루프와 영속 PGlite 저장 실행을 확인했다. 영상 4회·텍스트 검토 2회를 같은 Luna 모델의 역할 분리로 수행했다. 초기 판독, 사전 매칭, LLM 의심, 한 차례의 제한된 재관측, DB 제안 저장까지 완료했다. 사람 채택과 학습 내보내기는 0건이며 독립 정답 정확도는 미측정이다. 의심·재관측 요청은 모델 응답·실행 설정 스냅샷에 보존하며 전용 정규화 테이블은 아직 없다. 레시피의 예상 사건을 실제 관측으로 채우지 않는다.</aside>
+</section>
+<section class="slide" id="s12results" data-title="청경채 볶음 영상 모델 루프 실행 결과" aria-labelledby="t12results" hidden>
+  <div class="slide-content">
+    <header class="reveal"><h2 id="t12results">216초 영상 한 편에서<br>판독부터 재관측·저장까지 실행했습니다</h2></header>
+    <div class="metrics reveal"><div><span>114<small>장</small></span><h3>처음 모델에 보낸 프레임</h3><p>스캔한 432장 중 선택</p></div><div><span>36<small>장</small></span><h3>다시 본 신규 프레임</h3><p>문맥용 4장 포함, 재관측 입력은 40장</p></div><div><span>6<small>회</small></span><h3>전체 모델 호출</h3><p>영상 판독 4회 · 텍스트 검토 2회</p></div></div>
+    <div class="loop-label-results reveal"><h3>라벨 후보 16개의 사전 연결 결과 · 정확도 아님</h3><div class="loop-label-bar" role="img" aria-label="16개 후보 중 사전 매칭 11개, 미확정 5개"><div></div><div></div></div><div class="loop-label-legend"><p>사전 매칭 <strong>11개</strong></p><p>매칭 미확정 <strong>5개</strong></p></div></div>
+  </div>
+  <aside class="notes" hidden>experiments/review_loop/single_video_review_loop_fc06_session_luna/summary.json의 완료 결과다. FC06 216초, 스캔 432장, 초기 114장, 재관측 신규 36장과 문맥 중복 4장으로 입력 40장. 전체 6회는 conversation Luna workers를 영상 입력과 텍스트 입력으로 나눈 역할이다. 실제 API 호출·청구량 측정이 아니다. 토큰 사용 기록은 null이며 비용 절감률을 계산하지 않는다. 세션 작업 전달을 포함한 호출 경과 660.362초는 순수 추론 벤치마크가 아니다. raw_event_count 16, matched_events 11, unmatched_events 5. 동일 모델의 판독·검토는 독립 정답이 아니다.</aside>
+</section>
+<section class="slide" id="s12case" data-title="재관측으로 투입 근거를 보강했다" aria-labelledby="t12case" hidden>
+  <div class="slide-content">
+    <header class="reveal"><h2 id="t12case">20초와 30초 사이의 공백을<br>다시 보자, 투입 근거가 남았습니다</h2></header>
+    <div class="roi-layout reveal"><video class="sampling-video" src="../../video/청경채볶음_720p_00m03s_17895072d27c/청경채볶음_720p_00m03s_17895072d27c.mp4" poster="assets/fc06_20.jpg" width="1280" height="720" muted loop playsinline preload="auto" aria-label="청경채 볶음 영상 재관측에서 보강된 22.5~23초 투입 근거의 원본 장면"></video><div class="case-observations"><div><h3>처음 판독</h3><p>20초에는 조각 없음 → 30초에는 있음<br>직접 들어오는 순간은 표본에 없음</p></div><div><h3>언어 모델이 확인 요청</h3><p>조각이 팬에 들어오는 장면이 있는가?<br>20~30초 구간을 다시 관측</p></div><div><h3>재관측 후 모델 판단</h3><p>22.5~23초의 이동과 팬 안 조각이<br>투입의 존재를 뒷받침<br>첫 유입 시각은 아직 불확실<br>의심 4개 중 1개 근거 보강 · 3개 미해결</p></div></div></div>
+  </div>
+  <aside class="notes" hidden>첫 audit-I01은 20~30초 uncertain_boundary다. supported_by_new_observations 판정은 사건 존재를 보강한 모델 판단이지 사람 정답으로 확정한 경계가 아니다. 22.5~23초는 실제 재관측 근거 reobserve-F0005/F0006 사이이다. audit-I02는 표본 공백이 남아 젓기의 연속성을 판단하지 못했다. I03은 재관측 창·프레임 예산 소진, I04는 0.5초 격자에 새 프레임이 없어 재관측 입력에 포함되지 않았다. initial과 reobserve 제안을 합산한 16개는 최종 비중복 정답 사건 수가 아니다.</aside>
+</section>
+<section class="slide soft questions" id="s14" data-title="촬영 환경과 처리 목적" aria-labelledby="t14" hidden>
+  <div class="slide-content">
+    <header class="reveal"><h2 id="t14">어떤 환경의 영상을,<br>어떤 용도로 처리하나요?</h2></header>
+    <div class="signal-metrics reveal"><div><h3>촬영 환경</h3><p>사람의 조리 영상인가요?<br>로봇의 실제 조리 기록인가요?</p></div><div><h3>화각과 카메라</h3><p>팬을 고정해서 촬영하나요?<br>이동·시점 전환·여러 카메라가 있나요?</p></div><div><h3>사용 용도</h3><p>조리 상태를 인식하려는 건가요?<br>다음 동작 판단이나 학습 데이터 구축인가요?</p></div></div>
+  </div>
+  <aside class="notes" hidden>발표 가설에 동의하는지만 묻지 않는다. 다른 사용 목적도 받을 수 있게 질문한다. 추론 이유의 요구가 있다면 근거 프레임·규칙·불확실성 중 어떤 형식이 필요한지 확인한다. 구간 라벨만으로 팔 궤적·파지·제어 명령까지 확보되지 않으며 후속 모델 학습·실시간 제어는 이번 과제의 입증 범위와 다르다.</aside>
+</section>
+<section class="slide closing" id="thanks" data-title="감사합니다" aria-labelledby="thanksTitle" hidden>
+  <div class="slide-content">
+    <header class="reveal"><h2 id="thanksTitle">감사합니다</h2></header>
+    <div class="company-scenes reveal" aria-label="로보터블 공식 홈페이지의 대표 로봇 솔루션">
+      <figure class="company-card"><img src="assets/robotable-noodle.png" alt="로보터블 누들 솔루션 로봇이 냄비에 물을 넣는 모습"></figure>
+      <figure class="company-card"><img src="assets/robotable-cafe.png" alt="로보터블 카페 솔루션 로봇이 커피를 만드는 모습"></figure>
+      <figure class="company-card"><img src="assets/robotable-handdrip.png" alt="로보터블 핸드드립 솔루션"></figure>
+      <figure class="company-card"><img src="assets/robotable-icecream.png" alt="로보터블 아이스크림 솔루션"></figure>
+    </div>
+  </div>
+  <aside class="notes" hidden>이미지 출처: 로보터블 공식 홈페이지 https://www.robotable.me/ 의 KEY Solutions. 2026-10-12 확인. 공식 제품 사진이며 이번 과제에서 제작하거나 시험한 로봇의 사진이 아니다.</aside>
+</section>
+</main></div></div>
+<aside id="speakerNotes" class="speaker-notes" hidden aria-label="발표자 메모"><h3>발표자 메모</h3><p id="speakerNotesText"></p></aside>
+</body></html>

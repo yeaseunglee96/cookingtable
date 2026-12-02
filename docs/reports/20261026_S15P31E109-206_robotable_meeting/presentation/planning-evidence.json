@@ -1,0 +1,44 @@
+{
+  "task": "S15P31E109-206",
+  "observed_at": "2026-10-26T07:34:28.426772+00:00",
+  "status": "design and contract preparation; no app/dashboard/DB deployment performed",
+  "sources": [
+    {
+      "path": "docs/handoffs/20261026_S15P31E109-194_spring_db_contracts/body.md",
+      "sha256": "973cbf9645f0e875031899bf1a384ef3e4dc5862918e938968deb5a238bb742f",
+      "bytes": 32852
+    },
+    {
+      "path": "docs/handoffs/20261026_S15P31E109-194_spring_db_contracts/launch_minimum.md",
+      "sha256": "83a99c4476a400fe8f08ba7edbc416d6a58f716e367c6a9339cc31f01bd3c793",
+      "bytes": 23888
+    },
+    {
+      "path": "docs/coordination/20261026_S15P31E109-205_workspace_layout/body.md",
+      "sha256": "f31b5d0ea0caa0f8e6a4899d340e42effd51c294e79731794496ba41ef08e986",
+      "bytes": 22463
+    },
+    {
+      "path": "docs/design/aws-runpod-lab-v1-20261023/design-notes.txt",
+      "sha256": "91073de53782ec7e90a47e9e9cab4d5e8b4fe60fab8a165179cd7662c3b78451",
+      "bytes": 6461
+    },
+    {
+      "path": "db/schema.sql",
+      "sha256": "5f6acc36191d1fac2d7aac9818e0b25865451914b6dfd9559e82bf25ada54398",
+      "bytes": 46288
+    }
+  ],
+  "basis": {
+    "database": "Connect versioned input, immutable run specification, job/attempt history and verified results. Existing pipeline_run is for completed single-video results; app ownership and queued jobs are proposed separate relations.",
+    "storage": "Keep identities, hashes and availability; media/features storage and DB metadata are different concerns. No migration claimed.",
+    "client": "Proposed first user flow is video registration, analysis request, job status and verified result lookup.",
+    "company_information_choices": "First ask whether the company needs an internal dashboard or a B2C consumer app. Only after a dashboard need is confirmed, ask which information to show. Choices are discussion prompts, not confirmed requirements."
+  },
+  "limitations": [
+    "No new DB/schema/API/app/dashboard implementation or acceptance test.",
+    "Existing design images contain fictional values and are not used as operational screenshots.",
+    "Company priority and actual first view remain to be decided with company."
+  ],
+  "user_correction": "Product type and intended user precede dashboard information requirements."
+}

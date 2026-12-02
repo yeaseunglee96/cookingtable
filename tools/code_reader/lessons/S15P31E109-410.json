@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-410",
+  "title": "리워드 판정기 시험: 판독 기록 글만으로 완결 영상 가리기",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-410",
+  "snapshot": {
+    "head": "075824b5f68f055a96f5c78805da6b06f631b491",
+    "dirty": false,
+    "digest": "8320246f0851a7532fcce0df2e70da346a451f7441cc6a408092ac558f4d66ef",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "variant": {
+      "path": "experiments/frame_sampling/20261104_S15P31E109-410_reward_judge/judge.py",
+      "sha256": "5b97dfba0ea9c536a9e537fadf44d260e694572904a2085458a17153f468d00f",
+      "start_line": 58,
+      "end_line": 75,
+      "commit": "075824b5f68f055a96f5c78805da6b06f631b491"
+    },
+    "ask": {
+      "path": "experiments/frame_sampling/20261104_S15P31E109-410_reward_judge/judge.py",
+      "sha256": "5b97dfba0ea9c536a9e537fadf44d260e694572904a2085458a17153f468d00f",
+      "start_line": 101,
+      "end_line": 121,
+      "commit": "075824b5f68f055a96f5c78805da6b06f631b491"
+    },
+    "auroc": {
+      "path": "experiments/frame_sampling/20261104_S15P31E109-410_reward_judge/judge.py",
+      "sha256": "5b97dfba0ea9c536a9e537fadf44d260e694572904a2085458a17153f468d00f",
+      "start_line": 135,
+      "end_line": 139,
+      "commit": "075824b5f68f055a96f5c78805da6b06f631b491"
+    },
+    "stats": {
+      "path": "experiments/frame_sampling/20261104_S15P31E109-410_reward_judge/judge.py",
+      "sha256": "5b97dfba0ea9c536a9e537fadf44d260e694572904a2085458a17153f468d00f",
+      "start_line": 155,
+      "end_line": 182,
+      "commit": "075824b5f68f055a96f5c78805da6b06f631b491"
+    }
+  },
+  "steps": [
+    {
+      "id": "variant",
+      "title": "원본과 일부러 망가뜨린 기록 만들기",
+      "source_ids": [
+        "variant"
+      ],
+      "explanation": "402의 Luna 3초 판독 기록에서 다섯 가지를 만듭니다. full(원본), head30(앞 30%), mid30(35~65%), tail30(뒤 30%), nocook(조리 동사 판독 제거). 잘라 낸 기록은 rebase로 0초부터 다시 세고, nocook은 빈 곳 없이 3초 간격으로 다시 매깁니다. 길이 n도 잘라 낸 기록 기준으로 다시 잽니다.",
+      "input": "클립 ID, 변형 이름",
+      "output": "(판독 줄 목록, 기록 길이 n초)",
+      "reason": "사람 정답이 없으므로 '원본은 완결, 잘라 낸 것은 미완결'이라는 알려진 차이를 판정기가 가르는지로 시험합니다.",
+      "question": "head30만 rebase를 하지 않는 이유는요?",
+      "answer": "앞 30%는 이미 0초부터 시작하므로 다시 셀 필요가 없습니다. 길이는 마지막 판독 시각 + 3초로 똑같이 다시 잽니다.",
+      "next": [
+        "ask"
+      ]
+    },
+    {
+      "id": "ask",
+      "title": "기록 하나를 Luna 한 번으로 판정",
+      "source_ids": [
+        "ask"
+      ],
+      "explanation": "402 dense.log_text로 기록을 글로 만들고 prompt_reward.txt에 넣어 이미지 없이 Luna에 보냅니다. 답이 completeness(0~100), extractable, prep·cook·finish 형식을 지키지 않으면 한 번 더 묻습니다. 변형 이름은 지시문에 들어가지 않습니다.",
+      "input": "클립 ID, 변형 이름",
+      "output": "runs/v1/<클립>/<변형>/result.json: ok, answer, 호출 영수증",
+      "reason": "판독 기록만으로 리워드를 줄 만한 영상인지 정할 수 있으면, 영상을 다시 보지 않고 싸게 판정할 수 있습니다.",
+      "question": "두 번 다 형식이 틀리면 결과는 어떻게 남나요?",
+      "answer": "ok=false, answer=None으로 남고, 채점(collect)에서는 그 변형을 뺍니다.",
+      "next": [
+        "auroc"
+      ]
+    },
+    {
+      "id": "auroc",
+      "title": "AUROC: 원본 점수가 변형보다 높을 확률",
+      "source_ids": [
+        "auroc"
+      ],
+      "explanation": "양성(원본) 점수와 음성(변형) 점수의 모든 쌍을 비교해 원본이 높으면 1, 같으면 0.5로 세어 평균을 냅니다.",
+      "input": "양성 점수 목록, 음성 점수 목록",
+      "output": "0~1 값(한쪽이 비면 None)",
+      "reason": "기준선 하나를 정하지 않고도 점수가 두 집단을 얼마나 가르는지 볼 수 있습니다.",
+      "question": "0.745는 무슨 뜻인가요?",
+      "answer": "원본 하나와 변형 하나를 무작위로 뽑으면 74.5% 확률로 원본 점수가 더 높다는 뜻입니다. 사전 등록 기준 0.85에 못 미쳐 보조 신호로만 쓰기로 했습니다.",
+      "next": [
+        "stats"
+      ]
+    },
+    {
+      "id": "stats",
+      "title": "클립 부트스트랩과 같은 클립 안 비교",
+      "source_ids": [
+        "stats"
+      ],
+      "explanation": "모든 변형을 합친 pooled와 변형별로 AUROC를 내고, 클립을 복원 추출해 2000번 다시 계산해 95% 구간을 냅니다. paired는 같은 클립에서 원본 점수가 변형보다 높은 비율입니다. extractable·단계 비율과 점수 평균도 함께 냅니다.",
+      "input": "collect 결과, 대상 클립 목록, 점수 키",
+      "output": "pooled·변형별 auroc·ci95·paired_win, extractable_rate, stage_rate, completeness_mean",
+      "reason": "같은 클립 안에서는 87~93%가 원본이 높지만 클립마다 점수 수준이 달라 pooled가 낮게 나옵니다. 이 차이가 '하나의 기준선으로 자르기 어렵다'는 결론의 근거입니다.",
+      "question": "왜 판정 단위가 아니라 클립 단위로 부트스트랩하나요?",
+      "answer": "같은 클립의 다섯 기록은 서로 닮아 독립이 아닙니다. 클립을 단위로 뽑아야 구간이 너무 좁게 나오지 않습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "ask",
+      "to": "variant",
+      "kind": "calls",
+      "source_ids": [
+        "ask",
+        "variant"
+      ]
+    },
+    {
+      "from": "stats",
+      "to": "auroc",
+      "kind": "calls",
+      "source_ids": [
+        "stats",
+        "auroc"
+      ]
+    },
+    {
+      "from": "ask",
+      "to": "stats",
+      "kind": "data_flow",
+      "source_ids": [
+        "ask",
+        "stats"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-410",
+    "walkthrough_id": "S15P31E109-410",
+    "snapshot_digest": "8320246f0851a7532fcce0df2e70da346a451f7441cc6a408092ac558f4d66ef"
+  },
+  "limitations": [
+    "정답 없음: 입력 판독과 판정이 모두 Luna이고 사람 검수가 아닙니다.",
+    "extractable은 원본 포함 239건 모두 false였습니다. 3초 판독 기록에 재료 이름·양이 거의 없어 입력이 병목입니다.",
+    "402 실험 폴더의 판독 runs와 loop.ask·dense.log_text를 그대로 씁니다. 402·409 MR이 먼저 들어가야 합니다."
+  ]
+}

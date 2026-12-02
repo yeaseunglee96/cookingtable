@@ -1,0 +1,20 @@
+{
+  "_note": "JSON is valid YAML; kept JSON so run.py needs only the standard library.",
+  "jira": "S15P31E109-94",
+  "s1_candidates": {
+    "run": "experiments/boundary_detection/20261020_S15P31E109-90_segmentation_search/runs/20261020_wave35_activity_fusion32/h",
+    "objective": "boundary_f1",
+    "selection": "cross-fitted: each video uses the configuration chosen on the folds that exclude it"
+  },
+  "reference": "Dataset/manifest.csv annotation_path (personal human-reviewed labels, assumed GT for this development study)",
+  "tolerances_s": [1, 2, 5],
+  "strategies": {
+    "uniform_fps": [0.125, 0.25, 0.5, 1, 2],
+    "anchored": {"floor_s": [8, 16, 32], "window_step": [[2, 0.5], [4, 1], [6, 1], [4, 0.5]]},
+    "adaptive": {"floor_s": [2, 4, 8, 16], "refine_to_s": 1, "s1_window_s": 2, "s1_step_s": 1},
+    "density_floor": {"dense_floor_s": 4, "sparse_floor_s": 16, "density_window_s": 30, "min_candidates": 2, "s1_window_s": 2, "s1_step_s": 1},
+    "budget_adaptive": {"floor_s": 8, "frames_per_min": [10, 15, 20, 25, 30], "refine_to_s": 1, "s1_window_s": 2, "s1_step_s": 1}
+  },
+  "noise": {"misread_rates": [0.0, 0.05, 0.1, 0.2], "seeds": [0, 1, 2]},
+  "tokens_per_frame_estimate": {"source": "median totalTokenCount of call_finished events in video/**/*.audit.jsonl (gemini-3.8-flash, medium)"}
+}

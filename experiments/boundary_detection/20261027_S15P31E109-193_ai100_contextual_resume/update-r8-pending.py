@@ -1,0 +1,2 @@
+﻿import json,pathlib
+run=pathlib.Path('runs/r8'); p=run/'progress.json'; d=json.loads(p.read_text(encoding='utf-8')); d['pending_chunk']={'range_inclusive':[448,479],'dispatch_id':'4b593b2e-f78f-4314-9fc1-6312517e2974','console_pid':14144,'human_reviewed':False}; d['pending_correction']=None; d['next_core_sample_index_after_chunk']=448; d['updated_at']='2026-10-27T15:51:38Z'; p.write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')

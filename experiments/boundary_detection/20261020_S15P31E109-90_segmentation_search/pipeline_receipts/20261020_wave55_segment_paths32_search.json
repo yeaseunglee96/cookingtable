@@ -1,0 +1,80 @@
+{
+  "status": "producer_complete_independent_checks_and_original_review_pending",
+  "execution_code_commit": "b5b256e11043b04079c9a80279cd77d3e11f3722",
+  "source_hashes": {
+    "segment_path_model.py": "e2a6b8eec3139ad258865b34be736a8811bc1f49df1741ab47fe04a5f91e8b9e",
+    "segment_path_grid.py": "915fad6cd85acf5a9a658968b154658f15e38ed9079b20a30f47a1bbc23a90e5",
+    "segment_path_fast.py": "c599513b92965d94a0afa7cbadf4fa070ad4844178cb5392ebcc9df9b4a8ab90",
+    "segment_path_search.py": "7652966ee1dd77f4dbc8da7757c6f144d70e6549d6f0ad93ecdc850bf3d49157",
+    "config_segment_path_search.json": "22302fd8afe0f261ef439c72b12b3e2cce56ff9f3885242a73c5e1332fd6325c",
+    "SEGMENT_PATH_SEARCH_PROTOCOL.md": "2248207959c18fa8069fa990af4c84aba6c35aeebe57e9479522dc2248dc59e1",
+    "test_segment_path_grid.py": "e2fec4dc89eaa1ca2875d1f862a275aa64025b623217e10a2351ca28ea5134cc",
+    "test_segment_path_fast.py": "e2bb9806aea9ee69457af193be7c7f90ff1417d5e5b8889fe5a8d6c644fb48a1",
+    "probe_segment_path_adapter.py": "546d544dc18a62aa9d713bdbf09f7ddb4e11fedc974812325efc412da3813525",
+    "run_segment_path_search.py": "09e868105cc83854e43b05c12f09b9d1a9725c65875c7b6200cb6e40fd6cb45e"
+  },
+  "started_utc": "2026-10-20T13:39:10.701286+00:00",
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "test_segment_templates",
+        "test_ordered_segments",
+        "test_segment_path_fast",
+        "test_segment_path_grid",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.939924999998766,
+      "stdout": "pipeline_receipts/w55_tests_stdout.txt",
+      "stderr": "pipeline_receipts/w55_tests_stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "af42998779682666cc5e0dc3a466b495f83a48cab989b976ba0da5951319878c"
+    },
+    {
+      "name": "adapter",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "probe_segment_path_adapter.py"
+      ],
+      "exit_code": 0,
+      "seconds": 74.04782429999614,
+      "stdout": "pipeline_receipts/w55_adapter_stdout.txt",
+      "stderr": "pipeline_receipts/w55_adapter_stderr.txt",
+      "stdout_sha256": "c8c1ef010c050df1db25ea4fb1768a294b961ff62459491e49b9ac1fae75b4eb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "producer",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "segment_path_search.py",
+        "--run-id",
+        "20261020_wave55_segment_paths32"
+      ],
+      "exit_code": 0,
+      "seconds": 3380.7562265000015,
+      "stdout": "pipeline_receipts/w55_producer_stdout.txt",
+      "stderr": "pipeline_receipts/w55_producer_stderr.txt",
+      "stdout_sha256": "c1b66ca2b1bbf1a1ba2f2416c841a06f9943e1693a000a435c9110097492349c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "paid_calls": 0,
+  "current_step": null,
+  "pid": 9356,
+  "command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "segment_path_search.py",
+    "--run-id",
+    "20261020_wave55_segment_paths32"
+  ],
+  "seconds": 3455.813901100002,
+  "completed_utc": "2026-10-20T14:36:46.482370+00:00"
+}

@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "actual_encoder": {
+    "id": "revliter/internvideo_next_large_p14_res224_f16",
+    "revision": "b14495944fe821fbc2fbdd7f01404508ba0d5a6f"
+  },
+  "actual_parameter_dtype": "torch.float16",
+  "actual_attention_dtypes": {
+    "7": {
+      "q": "torch.float16",
+      "k": "torch.float16",
+      "v": "torch.float16"
+    },
+    "15": {
+      "q": "torch.float16",
+      "k": "torch.float16",
+      "v": "torch.float16"
+    },
+    "23": {
+      "q": "torch.float16",
+      "k": "torch.float16",
+      "v": "torch.float16"
+    }
+  },
+  "thinking_level": "not_applicable_frozen_encoder",
+  "weight_sha256": "538d64384706e96b7b01844bd9debc8fe8f9e3c86ee0162d8d0cb51c28fea51d",
+  "model_parameters": 311034188,
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.20.2",
+    "sentence-transformers": "6.2.0",
+    "numpy": "1.26.4"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "batch_alignment": [
+    {
+      "row": 0,
+      "embedding_cosine": 0.9999999403953552,
+      "graph_max_abs_error": 2.9802322387695312e-08
+    },
+    {
+      "row": 1,
+      "embedding_cosine": 1.0000001192092896,
+      "graph_max_abs_error": 5.960464477539063e-08
+    },
+    {
+      "row": 2,
+      "embedding_cosine": 1.0000001192092896,
+      "graph_max_abs_error": 2.9802322387695312e-08
+    },
+    {
+      "row": 3,
+      "embedding_cosine": 1.0,
+      "graph_max_abs_error": 2.9802322387695312e-08
+    }
+  ],
+  "reference_path": {
+    "original_naive_vs_sdpa_cosine": 1.0,
+    "relative_l2": 0.00030572194373235106
+  },
+  "wall_s": 9.162004799999977,
+  "paid_calls": 0,
+  "source_sha256": "2629ac534d30d1a735d00f58ce4db20781b4e8e75b0eff00366ad56612fc64f6"
+}

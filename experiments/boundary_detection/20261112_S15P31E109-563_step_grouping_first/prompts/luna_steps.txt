@@ -1,0 +1,10 @@
+These are {n} frames, in time order, from one 3-minute (0-180 seconds) first-person cooking video.
+The video was cut into {n} consecutive pieces where the picture changes a lot. Each frame is the middle of one piece:
+{pieces}
+Food ingredients that appear in this video: {ingredients}
+
+Divide the whole video into cooking steps. A step is one continuous stretch where the hands do one kind of task on the same ingredient (for example: peel the onion, cut the onion, wash the potatoes, mix the dough).
+- Start a new step when the ingredient being worked on changes or the kind of task changes.
+- Do not start a new step for brief interruptions inside a task, such as reaching for or picking up a tool, moving the camera, or putting something down for a moment. Keep them inside the surrounding step.
+- The steps must cover 0 to 180 seconds in order, without gaps or overlaps. Step boundaries should be at piece boundaries.
+Return JSON only, no other text: {{"steps": [{{"start": <seconds>, "end": <seconds>}}, ...]}}

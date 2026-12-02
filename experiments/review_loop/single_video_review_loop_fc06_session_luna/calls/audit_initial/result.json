@@ -1,0 +1,156 @@
+{
+  "mappings": [
+    {
+      "event_id": "initial-B00-E01",
+      "term_code": "ingredient_addition",
+      "mapping_status": "matched",
+      "reason": "'웍에 투명한 액체를 붓는다'는 병에서 액체가 웍 안으로 들어가는 직접 관찰이므로 정의와 맞습니다. 액체 종류는 특정하지 않습니다."
+    },
+    {
+      "event_id": "initial-B00-E02",
+      "term_code": null,
+      "mapping_status": "out_of_vocabulary",
+      "reason": "'웍을 기울여 액체를 안쪽에 퍼뜨린다'는 팬을 기울여 액체를 이동시킨 행위입니다. 도구로 내용물을 섞었다는 뜻은 아니며 전용 어휘 후보가 없습니다."
+    },
+    {
+      "event_id": "initial-B00-E03",
+      "term_code": null,
+      "mapping_status": "out_of_vocabulary",
+      "reason": "'작은 연한 색 조각들이 웍에 들어 있다'는 상태 서술이며, 추가 행위를 직접 관찰한 진술이 아닙니다. 제공된 후보에 해당 상태 용어가 없습니다."
+    },
+    {
+      "event_id": "initial-B00-E04",
+      "term_code": null,
+      "mapping_status": "ambiguous",
+      "reason": "'작은 조각들을 주걱으로 움직인다'는 도구가 내용물을 움직이는 동작을 가리키지만, 원문은 섞였다고 단정하지 않습니다. 정의의 혼합까지 확인되는지는 모호합니다."
+    },
+    {
+      "event_id": "initial-B00-E05",
+      "term_code": "ingredient_addition",
+      "mapping_status": "matched",
+      "reason": "'잎채소와 줄기 조각을 웍에 넣는다'고 했고 인접 관찰에서도 재료가 웍 안으로 들어옵니다. 정확한 재료 종류는 확정하지 않습니다."
+    },
+    {
+      "event_id": "initial-B00-E06",
+      "term_code": "stir_mix",
+      "mapping_status": "matched",
+      "reason": "'웍 안 채소를 주걱으로 반복해 섞는다'는 도구로 팬 내용물을 반복해 움직이고 섞는 행위입니다. 다만 표본 사이 지속 여부와 경계 시점은 불확실합니다."
+    },
+    {
+      "event_id": "initial-B01-E01",
+      "term_code": "stir_mix",
+      "mapping_status": "matched",
+      "reason": "'팬 안의 채소를 조리 도구로 저어 뒤집어 섞음'은 도구로 내용물을 섞는 행위를 명시합니다. 긴 표본 간격 내내 연속되었다고 보장하지는 않습니다."
+    },
+    {
+      "event_id": "initial-B01-E02",
+      "term_code": null,
+      "mapping_status": "out_of_vocabulary",
+      "reason": "'팬이 기울며 채소가 공중으로 들려 움직임'은 팬을 움직여 재료를 띄운 행위이며, 제공된 후보에 해당 조리 동작 용어가 없습니다."
+    },
+    {
+      "event_id": "initial-B01-E03",
+      "term_code": null,
+      "mapping_status": "out_of_vocabulary",
+      "reason": "'팬을 들어 기울여 채소를 공중으로 움직임'은 팬을 움직여 재료를 띄운 행위입니다. stir_mix는 도구가 내용물을 섞는 경우라 맞지 않고 다른 후보도 없습니다."
+    },
+    {
+      "event_id": "initial-B02-E01",
+      "term_code": null,
+      "mapping_status": "out_of_vocabulary",
+      "reason": "'팬을 들어 내용물을 움직임'은 팬을 들어 내용물을 움직인 행위입니다. 제공된 후보는 이 팬 동작을 나타내지 않습니다."
+    },
+    {
+      "event_id": "initial-B02-E02",
+      "term_code": null,
+      "mapping_status": "ambiguous",
+      "reason": "'팬의 내용물이 그릇으로 옮겨졌을 가능성'은 표현 자체가 가능성을 표시하고, 이유도 이동 순간은 추론이라고 밝힙니다. 직접 관찰을 요구하는 transfer_out에 확정 매핑할 수 없습니다."
+    }
+  ],
+  "issues": [
+    {
+      "id": "audit-I01",
+      "kind": "uncertain_boundary",
+      "from_s": 20.0,
+      "to_s": 30.0,
+      "prior_frame_ids": [
+        "initial-F0023"
+      ],
+      "next_frame_ids": [
+        "initial-F0024"
+      ],
+      "event_ids": [
+        "initial-B00-E03"
+      ],
+      "question": "20초에는 보이지 않던 작은 연한 색 조각이 30초 전 웍에 들어오는 장면이 실제로 있는가? 있다면 재료가 웍 안으로 들어오는 시점은 언제인가?",
+      "reason": "사이에 10초의 표본 공백이 있고 이벤트도 전후 상태로만 추정됐습니다. 재료의 정체나 조리 순서는 추정하지 말고 유입 순간만 확인할 필요가 있습니다.",
+      "priority": "high",
+      "need_reobserve": true
+    },
+    {
+      "id": "audit-I02",
+      "kind": "coverage_gap",
+      "from_s": 105.0,
+      "to_s": 142.5,
+      "prior_frame_ids": [
+        "initial-F0054"
+      ],
+      "next_frame_ids": [
+        "initial-F0059"
+      ],
+      "event_ids": [
+        "initial-B00-E06",
+        "initial-B01-E01"
+      ],
+      "question": "105초 이후 142.5초까지 도구가 계속 채소를 섞는가, 동작이 멈추거나 다른 조작으로 바뀌는 구간이 있는가?",
+      "reason": "B00과 B01의 섞기 구간이 연이어 기록됐지만 중간 관측이 매우 성기므로, 연속 동작인지 별개 구간인지 확인하기 어렵습니다. 105초부터 142.5초까지만 살펴보면 됩니다.",
+      "priority": "medium",
+      "need_reobserve": true
+    },
+    {
+      "id": "audit-I03",
+      "kind": "uncertain_boundary",
+      "from_s": 161.0,
+      "to_s": 174.5,
+      "prior_frame_ids": [
+        "initial-F0077"
+      ],
+      "next_frame_ids": [
+        "initial-F0088"
+      ],
+      "event_ids": [
+        "initial-B01-E01",
+        "initial-B01-E02",
+        "initial-B01-E03"
+      ],
+      "question": "161초에서 174.5초 사이에 채소를 팬 위로 띄우는 동작이 몇 차례 발생하며, 각 동작 전후에 도구로 젓는 동작이 계속되는가?",
+      "reason": "팬을 기울여 채소를 띄운 기록 두 건은 각각 단일 표본에 근거하고, 사이 구간도 희소합니다. 반복 횟수나 연속성을 단정하지 말고 관찰된 동작 경계를 확인해야 합니다.",
+      "priority": "medium",
+      "need_reobserve": true
+    },
+    {
+      "id": "audit-I04",
+      "kind": "uncertain_boundary",
+      "from_s": 211.5,
+      "to_s": 213.5,
+      "prior_frame_ids": [
+        "initial-F0108",
+        "initial-F0110"
+      ],
+      "next_frame_ids": [
+        "initial-F0111",
+        "initial-F0113"
+      ],
+      "event_ids": [
+        "initial-B02-E01",
+        "initial-B02-E02"
+      ],
+      "question": "211.5초에서 213.5초 사이 팬 안 조각이 붉은 무늬 그릇으로 실제로 떨어져 들어가는가? 팬 안에 남은 양도 확인되는가?",
+      "reason": "이전 표본에는 팬 안 재료가 남아 있고 이후 표본에는 그릇 안 재료가 보이지만, 옮기는 순간은 직접 기록되지 않았습니다. 이동과 양을 확인해야 transfer_out 판단이 가능합니다.",
+      "priority": "high",
+      "need_reobserve": true
+    }
+  ],
+  "resolutions": [],
+  "note": "텍스트 관찰과 이벤트 설명의 일관성만 감사했습니다. 관찰된 것으로 적힌 사실도 영상의 시각적 진실로 인증하지 않습니다. 회사 승인 레시피는 없으므로 단계 누락을 레시피 기준으로 판단하지 않았습니다."
+}

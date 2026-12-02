@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-402-runpod-feedback",
+  "title": "새 관측에 근거한 재판독과 예산 중단은 어떻게 연결되는가",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-402",
+  "snapshot": {
+    "head": "2de797615d43a74d86f85ac854af4e0de6c60521",
+    "dirty": false,
+    "digest": "61a2b06288192f6aba33ead7c9076f775963dc1c2cfc7e6163e364a0589381bf",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "plan": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-402_runpod_feedback/core.py",
+      "sha256": "1231aaeef197fff0aa5cc7c2491fb1b8f92495b53a09db5f4f0019e543246241",
+      "start_line": 36,
+      "end_line": 77
+    },
+    "control": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-402_runpod_feedback/core.py",
+      "sha256": "1231aaeef197fff0aa5cc7c2491fb1b8f92495b53a09db5f4f0019e543246241",
+      "start_line": 84,
+      "end_line": 101
+    },
+    "loop": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-402_runpod_feedback/run_gpu.py",
+      "sha256": "0d7cc3a6e5349a7b43353f98df97ae8f35bdf27e3de3e0b733c17e67178b1dfb",
+      "start_line": 189,
+      "end_line": 230
+    },
+    "deadline": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-402_runpod_feedback/start.sh",
+      "sha256": "41504463d5a3a54eb132f101f98e8b1b4d1092557f5581d83b36decc5ff74455",
+      "start_line": 9,
+      "end_line": 23
+    }
+  },
+  "steps": [
+    {
+      "id": "plan",
+      "title": "1. 새 프레임이 있는 문제만 계획",
+      "source_ids": [
+        "plan"
+      ],
+      "explanation": "검증된 요청을 우선순위로 정렬하고 대칭 창에서 아직 보지 않은 사진을 고릅니다. 여러 창에 예산을 순환 배분합니다.",
+      "input": "두 감사가 동의한 문제와 실제 캐시 시각",
+      "output": "최대3창·36개 새 시점과 중단 이유",
+      "reason": "관측 없는 재시도와 한 구간의 예산 독점을 방지합니다.",
+      "question": "문제가 남아 있으면 계속 반복하나요?",
+      "answer": "아니요. 새로운 관측과 예산이 있을 때만 최대2회 진행합니다.",
+      "next": [
+        "control"
+      ]
+    },
+    {
+      "id": "control",
+      "title": "2. 같은 관찰 예산의 대조군",
+      "source_ids": [
+        "control"
+      ],
+      "explanation": "선택 창의 상대 시각을 보존하고 위치만 무작위로 옮깁니다. 기존 시점이나 이미 배정한 대조군 시점과 겹치면 다른 위치를 찾습니다.",
+      "input": "선택된 창·유효한 캐시·고정 seed",
+      "output": "같은 사진 수와 창 내부 간격의 대조군",
+      "reason": "관찰량과 국소 문맥 차이를 줄여 선택 효과를 비교합니다.",
+      "question": "같은 수면 충분한가요?",
+      "answer": "아니요. 창 안 상대 시각도 맞춥니다.",
+      "next": [
+        "loop"
+      ]
+    },
+    {
+      "id": "loop",
+      "title": "3. 판독·묶기·감사와 두 회차",
+      "source_ids": [
+        "loop"
+      ],
+      "explanation": "기존 판독으로 레시피를 만들고 두 감사가 동의한 구간만 재판독합니다. 기존 라벨은 덮지 않으며 새 관찰이 없으면 종료합니다.",
+      "input": "고정 개발10 입력과 기존 S3 어댑터",
+      "output": "레시피·감사·계획·호출 원문",
+      "reason": "평가 참조를 모델 실행에 넣지 않습니다.",
+      "question": "이 코드가 S4도 학습하나요?",
+      "answer": "아니요. 기본2B의 묶기를 사용하며 S4 학습은 별도입니다.",
+      "next": [
+        "deadline"
+      ]
+    },
+    {
+      "id": "deadline",
+      "title": "4. 실패·시간 상한과 자기 종료",
+      "source_ids": [
+        "deadline"
+      ],
+      "explanation": "완료·실패·내부 마감에 이 Pod의 종료를 시도합니다. 별도 외부 제어기가 실제 삭제를 다시 확인해야 합니다.",
+      "input": "현재 Pod ID와 절대 시간 제한",
+      "output": "볼륨에 종료 코드·로그, 자기 종료 시도",
+      "reason": "프로그램 완료와 GPU 과금 종료를 구분합니다.",
+      "question": "자기 종료 함수만 있으면 예산이 보장되나요?",
+      "answer": "아니요. API 실패에 대비해 외부 감시와 삭제 재조회가 필요합니다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-402-runpod-feedback",
+    "walkthrough_id": "S15P31E109-402-runpod-feedback",
+    "snapshot_digest": "61a2b06288192f6aba33ead7c9076f775963dc1c2cfc7e6163e364a0589381bf"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ],
+  "issues": [
+    {
+      "key": "S15P31E109-402",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-402"
+    }
+  ]
+}

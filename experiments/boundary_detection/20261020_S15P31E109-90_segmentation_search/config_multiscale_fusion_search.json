@@ -1,0 +1,55 @@
+{
+  "task": "S15P31E109-90",
+  "source_run": "20261021_wave59_gated_appearance32",
+  "source_config": "config_gated_appearance_search.json",
+  "fusion_preparation": "20261021_multiscale_fusion_real_v1",
+  "raw_views": [
+    "paired",
+    "content"
+  ],
+  "forms": [
+    "contrast",
+    "profile",
+    "both"
+  ],
+  "operators": [
+    "mean",
+    "median",
+    "maximum"
+  ],
+  "positive_modes": [
+    "exact",
+    "augmented"
+  ],
+  "negative_modes": [
+    "uniform",
+    "proposals"
+  ],
+  "base_objectives": [
+    "boundary_f1",
+    "interval_iou"
+  ],
+  "cue_weights": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "floors": [
+    0.35,
+    0.5,
+    0.65
+  ],
+  "spacing_s": [
+    0.5,
+    1,
+    2
+  ],
+  "new_policy_cap": null,
+  "expected_inherited_configurations": 6068,
+  "expected_new_configurations": 4536,
+  "expected_configurations": 10604,
+  "paid_api_calls_allowed": false,
+  "new_encoder_training": false,
+  "new_trainable_head": false,
+  "status": "frozen_before_fusion_detector_metrics"
+}

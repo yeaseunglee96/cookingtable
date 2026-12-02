@@ -1,0 +1,16 @@
+# S15P31E109-272 CPU-only S1 timing on this PC, limited to 4 threads to approximate
+# the team server (AWS t3.xlarge, 4 vCPU). Not a server measurement.
+ffmpeg: C:/Users/SSAFY/miniforge3/envs/generative_ai/Lib/site-packages/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v7.1.exe
+# Longest human-reviewed development videos whose originals exist on this PC.
+videos: [sha256-a4662d08597e, sha256-d9d173a08b13, sha256-237df28acd31]
+joined_name: joined_3videos.720p30.mp4
+upload_encoding: {height: 720, fps: 30, bitrate: 2500k, bufsize: 5000k, preset: medium, gop: 60}
+threads: 4
+repeats: 3
+encoder_batch: 32
+kts_rate_per_minute: 6
+# Same decode filter as the 576-d feature extractor (20261022_S15P31E109-128_modular_ai50).
+extractor: experiments/boundary_detection/20261022_S15P31E109-128_modular_ai50/extract_features.py
+weights: C:/Users/SSAFY/.cache/torch/hub/checkpoints/mobilenet_v3_small-047dcff4.pth
+hgb_model: experiments/boundary_detection/20261026_S15P31E109-200_ai100/runs/cpu_tree_native_union_v1/models/leaves15.joblib
+repetition_rule: {max_segment_s: 3, min_alternation_segments: 3}

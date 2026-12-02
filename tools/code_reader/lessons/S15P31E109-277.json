@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-277",
+  "title": "앱 서비스는 배지를 어떻게 계산하고 지급하는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-277",
+  "snapshot": {
+    "head": "c0e8a8e7aeaf24b3f1540303099fb1d9c25c570b",
+    "dirty": true,
+    "digest": "a91d83a8bb1cf9fe51d1c6212cd961f80b3d7b61bd5c8b31d87acf47a97dab03",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "rules": {
+      "path": "services/app-service/src/main/java/com/robotable/app/Badges.java",
+      "sha256": "9ff70ffb492853ab1838603fa4b8f8f09a8b4eca962661ab09bd2c08045b6382",
+      "start_line": 21,
+      "end_line": 28
+    },
+    "give": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "580236222dec8e19b414af1489962d6a6bc15272ca8c87cbaf5faad2f3c95d2d",
+      "start_line": 42,
+      "end_line": 44
+    }
+  },
+  "steps": [
+    {
+      "id": "rules",
+      "title": "앱과 같은 배지 규칙",
+      "source_ids": [
+        "rules"
+      ],
+      "explanation": "앱 rewards.ts와 같은 id·제목·포인트·조건(첫 기록, 5·10편, 3·7·14일 연속, 고친 단계 10곳)입니다. facts()가 DB에서 기록 수, 전체 기록 중 가장 긴 연속 일수, 각 기록의 최신 단계 버전 고친 수 합계를 구합니다.",
+      "input": "사용자",
+      "output": "얻은 배지 목록",
+      "reason": "기기를 바꿔도 배지가 남고 /me에 보이게 합니다.",
+      "question": "주간 랭킹에도 들어가나요?",
+      "answer": "아니요. weekly_score 뷰가 badge 종류를 빼서 앱과 같은 규칙입니다.",
+      "next": [
+        "give"
+      ]
+    },
+    {
+      "id": "give",
+      "title": "기록·단계 저장 때 한 번 지급",
+      "source_ids": [
+        "give"
+      ],
+      "explanation": "얻은 배지마다 'badge:<id>' 키로 score_event를 넣고, 이미 있으면 넣지 않습니다. 기록 저장과 단계 수정 저장 끝에 부르고, 새로 받은 배지는 awarded에 담겨 앱에 돌아갑니다.",
+      "input": "사용자, 날짜",
+      "output": "awarded에 배지",
+      "reason": "앱 화면의 '축하해요!'와 서버 점수를 맞춥니다.",
+      "question": "같은 기록을 다시 저장하면?",
+      "answer": "키가 이미 있어 다시 주지 않습니다(통합 시험).",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "give",
+      "to": "rules",
+      "kind": "calls",
+      "source_ids": [
+        "give",
+        "rules"
+      ],
+      "explanation": "awardBadges가 badges.earned를 호출합니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-277",
+    "walkthrough_id": "S15P31E109-277",
+    "snapshot_digest": "a91d83a8bb1cf9fe51d1c6212cd961f80b3d7b61bd5c8b31d87acf47a97dab03"
+  },
+  "limitations": [
+    "검증: mvnw test — 통합 7/7(첫 기록 배지, 3일 연속 배지 한 번, /me 배지·포인트 370), BadgesTest 1/1, CallerTest 2/2.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

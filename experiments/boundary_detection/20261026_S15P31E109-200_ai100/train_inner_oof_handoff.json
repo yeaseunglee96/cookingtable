@@ -1,0 +1,51 @@
+{
+  "at": "2026-10-26T06:09:42.854547+00:00",
+  "status": "TRAIN_INTERNAL_CANDIDATE_FROZEN_NO_NEW_OUTER_AUDIT",
+  "source_commit": "182ba4f30617eabbda5f6b66de008772517b0a7a",
+  "inner_candidate": {
+    "model": "linear_0p01",
+    "kind": "linear",
+    "parameter": 0.01,
+    "threshold": 0.5,
+    "micro": {
+      "1": {
+        "tp": 2055,
+        "fp": 2275,
+        "fn": 2372,
+        "precision": 0.4745958429561201,
+        "recall": 0.46419697311949404,
+        "f1": 0.46933881466255567
+      },
+      "3": {
+        "tp": 2583,
+        "fp": 1747,
+        "fn": 1844,
+        "precision": 0.5965357967667436,
+        "recall": 0.5834651005195391,
+        "f1": 0.5899280575539568
+      },
+      "5": {
+        "tp": 2832,
+        "fp": 1498,
+        "fn": 1595,
+        "precision": 0.6540415704387991,
+        "recall": 0.6397108651456969,
+        "f1": 0.6467968482356972
+      }
+    }
+  },
+  "selected_tree": null,
+  "CPU_models": 18,
+  "inner_config_evaluations": 30,
+  "outer_new_config_evaluations": 0,
+  "prior_outer_config_evaluations": 120,
+  "held_replay_clips": 636,
+  "replay_error": 0,
+  "OOF_Hungarian_rows": 9540,
+  "provenance_is_not_quality_grade_or_weight": true,
+  "human_flags_changed": false,
+  "allocation_changed": false,
+  "paid_calls": 0,
+  "operational_adoption": false,
+  "next_action": "Freeze singlecandidate fulltrainCPUrefit and one previously exposedvalidation19 audit; no new grid"
+}

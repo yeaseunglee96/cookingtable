@@ -1,0 +1,765 @@
+{
+  "campaign_key": "quality-fixture",
+  "observation": {
+    "schema_version": "1.0",
+    "scope": "research-observation",
+    "observed_at": "2026-10-26T21:59:42.711348+00:00",
+    "source_updated_at": "2026-10-26T21:59:42.711348+00:00",
+    "current": {
+      "task_key": "S15P31E109-193",
+      "question": "지속 문맥의 단계 라벨이 짧은 추가 행동을 놓치지 않으면서 경계 위치를 잘 구분하는가?",
+      "why": "TRAIN38의16초 행동이 넓은 라벨에 묶였고, HSV는107초 한 편과 고정 개발3편에서 mobile보다 나아지지 않았다. 품질 비교 조건과 방법 처치를 구분해 다음 표현을 선택한다.",
+      "stage": "metric별 품질 비교 계약 합의 완료; 서비스 실제 READY 전 오프라인 준비",
+      "status": "active",
+      "hypothesis": "같은 입력·정답·평가기·허용오차의 경계 F1은 방법이 달라도 비교할 수 있다. 짧은 행동 후보는 보존하고 provider 정체 미확인은 추론 재현성 한계로 별도 기록한다.",
+      "latest_result": "GT19/±3초: contextual14TP/0FP/5FN F1.848485, mobile·HSV각8/5/11 F1.5. TRAIN38v1의15/16/17초는 모두 Plating garnish; 재감사 AI는16초의별도추가행동을제안했으나미검수·미적용. HSV3은이미완료:32정답경계에서17/35/15 F1.404762로mobile18/34/14 F1.428571보다낮아미채택. 원본D2registry완료확인.",
+      "next_attempt": "서비스 READY 확인 후 기존 group/run identity를 유지한 비교 metadata를 한 번 import하고 GET의 검증 verdict·출력 전용 delta와 OPS 읽기 schema를 확인한다. 새 모델 실행은 필요 없다."
+    },
+    "groups": [
+      {
+        "comparison_group_id": "fixed-human-dev107-19refs-quality3s-saved-views-v1",
+        "comparison_eligible": false,
+        "conditions": {
+          "dataset_version": "inputset-sha256:a2e5d1fa173d7916386386ab1e7fad7479e1d2011f9a152381f77a1823abbce6",
+          "label_version": "frozen-GT-result:709a01ebd1ba5a270dd012d933d7341e77bb4f933e213a710bccddd292a147cb; exact-reference-subset:a4164a9db0894b1d3ca1e8be5f8b8a2a10195e5fa040fbf43f9e00485fa7e02e",
+          "exposure": "Previously exposed personal-human development107; not blind or final. Saved predictions, not new model execution.",
+          "split": "exposed-personal-human-development107",
+          "sampling": "Same source107s, supplied saved-prediction coordinates in source seconds. Preprocessing, context and output budgets are reported method treatments.",
+          "model": "Method/model are treatments. AGY actual provider unknown limits inference reproduction; it does not invalidate matching saved predictions to the same frozen truth.",
+          "thinking_level": "AGY requested medium/actual unknown; no new provider call; HSV not applicable; historical baseline/mobile identities preserved.",
+          "metric_version": "Frozen maximum-cardinality one-to-one boundary matching, primary tolerance3seconds, fraction F1, exact19reference edges. Secondary1/5s not mixed.",
+          "code_version": "Invariant evaluator:e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b; prediction implementation code differs by treatment.",
+          "timing_scope": "Quality operating-point comparison only. No equal-clock latency or billing comparison. Legacy whole-group flag remainsfalse pending separate per-metric service/OPS contract."
+        },
+        "runs": [
+          {
+            "run_id": "dev107-fixed-v1/baseline",
+            "state": "completed",
+            "updated_at": "2026-10-26T16:39:00.085840+00:00",
+            "method": "saved-output-boundary-diagnostic:baseline",
+            "quality": {
+              "value": 0.5789473684210527,
+              "unit": "fraction",
+              "scope": "Boundary F1 +/-3seconds, same frozen19reference edges; TP11/FP8/FN8. Descriptive method operating points, not semantic/causal/generalization quality.",
+              "denominator": "One exposed107s source /19existing personal-human boundary references; common F1 normalization rule, prediction budgets may differ.",
+              "source": "sha256:05f6c4b66100f9015b8aaddb6ec969f9664512b1398b84fa8344933945509367"
+            },
+            "latency": null,
+            "cost": null,
+            "resources": null,
+            "label_trust": "Existing exposed personal-human references; contextual AI predictions unreviewed. Provider actual identity unknown; stored score reproducible from pinned outputs.",
+            "source_refs": [
+              {
+                "kind": "source-protocol",
+                "sha256": "a3205baaf81a5e27d54f6f6d8b9344618900669d0dd555f3db8940cbaf9eeec1"
+              },
+              {
+                "kind": "saved-predictions-and-result",
+                "sha256": "05f6c4b66100f9015b8aaddb6ec969f9664512b1398b84fa8344933945509367"
+              },
+              {
+                "kind": "metric-invariant-contract",
+                "sha256": "d19bf46d0338f8675ce816dbc59c321f971107d31728d359abf974913ca4e3ec"
+              }
+            ]
+          },
+          {
+            "run_id": "dev107-fixed-v1/mobile",
+            "state": "completed",
+            "updated_at": "2026-10-26T16:39:00.085840+00:00",
+            "method": "saved-output-boundary-diagnostic:mobile",
+            "quality": {
+              "value": 0.5,
+              "unit": "fraction",
+              "scope": "Boundary F1 +/-3seconds, same frozen19reference edges; TP8/FP5/FN11. Descriptive method operating points, not semantic/causal/generalization quality.",
+              "denominator": "One exposed107s source /19existing personal-human boundary references; common F1 normalization rule, prediction budgets may differ.",
+              "source": "sha256:05f6c4b66100f9015b8aaddb6ec969f9664512b1398b84fa8344933945509367"
+            },
+            "latency": null,
+            "cost": null,
+            "resources": null,
+            "label_trust": "Existing exposed personal-human references; contextual AI predictions unreviewed. Provider actual identity unknown; stored score reproducible from pinned outputs.",
+            "source_refs": [
+              {
+                "kind": "source-protocol",
+                "sha256": "a3205baaf81a5e27d54f6f6d8b9344618900669d0dd555f3db8940cbaf9eeec1"
+              },
+              {
+                "kind": "saved-predictions-and-result",
+                "sha256": "05f6c4b66100f9015b8aaddb6ec969f9664512b1398b84fa8344933945509367"
+              },
+              {
+                "kind": "metric-invariant-contract",
+                "sha256": "d19bf46d0338f8675ce816dbc59c321f971107d31728d359abf974913ca4e3ec"
+              }
+            ]
+          },
+          {
+            "run_id": "dev107-fixed-v1/contextual_exact_label_grid",
+            "state": "completed",
+            "updated_at": "2026-10-26T16:39:00.085840+00:00",
+            "method": "saved-output-boundary-diagnostic:contextual_exact_label_grid",
+            "quality": {
+              "value": 0.8484848484848485,
+              "unit": "fraction",
+              "scope": "Boundary F1 +/-3seconds, same frozen19reference edges; TP14/FP0/FN5. Descriptive method operating points, not semantic/causal/generalization quality.",
+              "denominator": "One exposed107s source /19existing personal-human boundary references; common F1 normalization rule, prediction budgets may differ.",
+              "source": "sha256:05f6c4b66100f9015b8aaddb6ec969f9664512b1398b84fa8344933945509367"
+            },
+            "latency": null,
+            "cost": null,
+            "resources": null,
+            "label_trust": "Existing exposed personal-human references; contextual AI predictions unreviewed. Provider actual identity unknown; stored score reproducible from pinned outputs.",
+            "source_refs": [
+              {
+                "kind": "source-protocol",
+                "sha256": "a3205baaf81a5e27d54f6f6d8b9344618900669d0dd555f3db8940cbaf9eeec1"
+              },
+              {
+                "kind": "saved-predictions-and-result",
+                "sha256": "05f6c4b66100f9015b8aaddb6ec969f9664512b1398b84fa8344933945509367"
+              },
+              {
+                "kind": "metric-invariant-contract",
+                "sha256": "d19bf46d0338f8675ce816dbc59c321f971107d31728d359abf974913ca4e3ec"
+              }
+            ]
+          },
+          {
+            "run_id": "dev107-fixed-v1/hsv_top13_offline",
+            "state": "completed",
+            "updated_at": "2026-10-26T16:39:00.085840+00:00",
+            "method": "saved-output-boundary-diagnostic:hsv_top13_offline",
+            "quality": {
+              "value": 0.5,
+              "unit": "fraction",
+              "scope": "Boundary F1 +/-3seconds, same frozen19reference edges; TP8/FP5/FN11. Descriptive method operating points, not semantic/causal/generalization quality.",
+              "denominator": "One exposed107s source /19existing personal-human boundary references; common F1 normalization rule, prediction budgets may differ.",
+              "source": "sha256:05f6c4b66100f9015b8aaddb6ec969f9664512b1398b84fa8344933945509367"
+            },
+            "latency": {
+              "value": 0.7422538999999233,
+              "unit": "seconds",
+              "scope": "Single-source JPEG/frame-hash/read/resize/HSV/histogram/scoring loop only; excludes original decode, model/network, service queue and E2E. No counterpart equal-clock measurement.",
+              "denominator": "107sampled frame files from one existing source",
+              "source": "sha256:05f6c4b66100f9015b8aaddb6ec969f9664512b1398b84fa8344933945509367"
+            },
+            "cost": null,
+            "resources": null,
+            "label_trust": "Existing exposed personal-human references; contextual AI predictions unreviewed. Provider actual identity unknown; stored score reproducible from pinned outputs.",
+            "source_refs": [
+              {
+                "kind": "source-protocol",
+                "sha256": "a3205baaf81a5e27d54f6f6d8b9344618900669d0dd555f3db8940cbaf9eeec1"
+              },
+              {
+                "kind": "saved-predictions-and-result",
+                "sha256": "05f6c4b66100f9015b8aaddb6ec969f9664512b1398b84fa8344933945509367"
+              },
+              {
+                "kind": "metric-invariant-contract",
+                "sha256": "d19bf46d0338f8675ce816dbc59c321f971107d31728d359abf974913ca4e3ec"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "metric_comparisons": [
+      {
+        "schema_version": "robotable.metric-comparison.v1",
+        "metric": "boundary_f1_3s",
+        "left": {
+          "group_id": "fixed-human-dev107-19refs-quality3s-saved-views-v1",
+          "run_id": "dev107-fixed-v1/baseline"
+        },
+        "right": {
+          "group_id": "fixed-human-dev107-19refs-quality3s-saved-views-v1",
+          "run_id": "dev107-fixed-v1/mobile"
+        },
+        "invariant_axes": [
+          "inputsethash",
+          "truthversion",
+          "split",
+          "evaluatorversion",
+          "tolerance",
+          "unit",
+          "denominator",
+          "scope"
+        ],
+        "left_invariants": {
+          "inputsethash": "a2e5d1fa173d7916386386ab1e7fad7479e1d2011f9a152381f77a1823abbce6",
+          "truthversion": {
+            "frozen_result_sha256": "709a01ebd1ba5a270dd012d933d7341e77bb4f933e213a710bccddd292a147cb",
+            "exact_reference_subset_sha256": "a4164a9db0894b1d3ca1e8be5f8b8a2a10195e5fa040fbf43f9e00485fa7e02e"
+          },
+          "split": "already-exposed-personal-human-development107",
+          "evaluatorversion": "e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b",
+          "tolerance": {
+            "value": 3,
+            "unit": "seconds"
+          },
+          "unit": "fraction",
+          "denominator": {
+            "truth_boundary_count": 19,
+            "aggregation": "single-source",
+            "rule": "F1=2TP/(2TP+FP+FN); prediction count is an outcome, not an equal-count prerequisite"
+          },
+          "scope": "Boundary-location agreement of supplied saved predictions against the exact19reference edges, earliest-feasible maximum-cardinality one-to-one matching. No new truth filter or weighting; not semantic event/ingredient accuracy."
+        },
+        "right_invariants": {
+          "inputsethash": "a2e5d1fa173d7916386386ab1e7fad7479e1d2011f9a152381f77a1823abbce6",
+          "truthversion": {
+            "frozen_result_sha256": "709a01ebd1ba5a270dd012d933d7341e77bb4f933e213a710bccddd292a147cb",
+            "exact_reference_subset_sha256": "a4164a9db0894b1d3ca1e8be5f8b8a2a10195e5fa040fbf43f9e00485fa7e02e"
+          },
+          "split": "already-exposed-personal-human-development107",
+          "evaluatorversion": "e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b",
+          "tolerance": {
+            "value": 3,
+            "unit": "seconds"
+          },
+          "unit": "fraction",
+          "denominator": {
+            "truth_boundary_count": 19,
+            "aggregation": "single-source",
+            "rule": "F1=2TP/(2TP+FP+FN); prediction count is an outcome, not an equal-count prerequisite"
+          },
+          "scope": "Boundary-location agreement of supplied saved predictions against the exact19reference edges, earliest-feasible maximum-cardinality one-to-one matching. No new truth filter or weighting; not semantic event/ingredient accuracy."
+        },
+        "left_treatment": {
+          "method": "baseline",
+          "config": "Pinned historical protocol/prediction policy; different output budgets/preprocessing are reported operating points.",
+          "model": "historical saved predictor",
+          "implementationcode": "Prediction implementation differs by method; evaluator code alone is invariant.",
+          "candidate_count": 19,
+          "prediction_sha256": "5794b3abc13494d3c7c02ae423a5fee171066bbae74c95b85f496ea66decc0a6"
+        },
+        "right_treatment": {
+          "method": "mobile",
+          "config": "Pinned historical protocol/prediction policy; different output budgets/preprocessing are reported operating points.",
+          "model": "historical saved predictor",
+          "implementationcode": "Prediction implementation differs by method; evaluator code alone is invariant.",
+          "candidate_count": 13,
+          "prediction_sha256": "6c06816024331f14b3a0e0b905b22f7b6a552e8de6569d8c70cc790c139cb6f0"
+        },
+        "left_value": 0.5789473684210527,
+        "right_value": 0.5,
+        "eligible": true,
+        "blocked_reasons": [],
+        "source_refs": [
+          {
+            "kind": "saved-predictions-and-quality",
+            "sha256": "05f6c4b66100f9015b8aaddb6ec969f9664512b1398b84fa8344933945509367"
+          },
+          {
+            "kind": "metric-contract",
+            "sha256": "d19bf46d0338f8675ce816dbc59c321f971107d31728d359abf974913ca4e3ec"
+          }
+        ],
+        "reproduction": {
+          "metric_score_reproducible_from_pinned_outputs": true,
+          "provider_actual_identity": null,
+          "inference_rerun_reproducibility": null,
+          "independent_generalization": false,
+          "causal_treatment_isolation": false
+        }
+      },
+      {
+        "schema_version": "robotable.metric-comparison.v1",
+        "metric": "boundary_f1_3s",
+        "left": {
+          "group_id": "fixed-human-dev107-19refs-quality3s-saved-views-v1",
+          "run_id": "dev107-fixed-v1/baseline"
+        },
+        "right": {
+          "group_id": "fixed-human-dev107-19refs-quality3s-saved-views-v1",
+          "run_id": "dev107-fixed-v1/contextual_exact_label_grid"
+        },
+        "invariant_axes": [
+          "inputsethash",
+          "truthversion",
+          "split",
+          "evaluatorversion",
+          "tolerance",
+          "unit",
+          "denominator",
+          "scope"
+        ],
+        "left_invariants": {
+          "inputsethash": "a2e5d1fa173d7916386386ab1e7fad7479e1d2011f9a152381f77a1823abbce6",
+          "truthversion": {
+            "frozen_result_sha256": "709a01ebd1ba5a270dd012d933d7341e77bb4f933e213a710bccddd292a147cb",
+            "exact_reference_subset_sha256": "a4164a9db0894b1d3ca1e8be5f8b8a2a10195e5fa040fbf43f9e00485fa7e02e"
+          },
+          "split": "already-exposed-personal-human-development107",
+          "evaluatorversion": "e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b",
+          "tolerance": {
+            "value": 3,
+            "unit": "seconds"
+          },
+          "unit": "fraction",
+          "denominator": {
+            "truth_boundary_count": 19,
+            "aggregation": "single-source",
+            "rule": "F1=2TP/(2TP+FP+FN); prediction count is an outcome, not an equal-count prerequisite"
+          },
+          "scope": "Boundary-location agreement of supplied saved predictions against the exact19reference edges, earliest-feasible maximum-cardinality one-to-one matching. No new truth filter or weighting; not semantic event/ingredient accuracy."
+        },
+        "right_invariants": {
+          "inputsethash": "a2e5d1fa173d7916386386ab1e7fad7479e1d2011f9a152381f77a1823abbce6",
+          "truthversion": {
+            "frozen_result_sha256": "709a01ebd1ba5a270dd012d933d7341e77bb4f933e213a710bccddd292a147cb",
+            "exact_reference_subset_sha256": "a4164a9db0894b1d3ca1e8be5f8b8a2a10195e5fa040fbf43f9e00485fa7e02e"
+          },
+          "split": "already-exposed-personal-human-development107",
+          "evaluatorversion": "e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b",
+          "tolerance": {
+            "value": 3,
+            "unit": "seconds"
+          },
+          "unit": "fraction",
+          "denominator": {
+            "truth_boundary_count": 19,
+            "aggregation": "single-source",
+            "rule": "F1=2TP/(2TP+FP+FN); prediction count is an outcome, not an equal-count prerequisite"
+          },
+          "scope": "Boundary-location agreement of supplied saved predictions against the exact19reference edges, earliest-feasible maximum-cardinality one-to-one matching. No new truth filter or weighting; not semantic event/ingredient accuracy."
+        },
+        "left_treatment": {
+          "method": "baseline",
+          "config": "Pinned historical protocol/prediction policy; different output budgets/preprocessing are reported operating points.",
+          "model": "historical saved predictor",
+          "implementationcode": "Prediction implementation differs by method; evaluator code alone is invariant.",
+          "candidate_count": 19,
+          "prediction_sha256": "5794b3abc13494d3c7c02ae423a5fee171066bbae74c95b85f496ea66decc0a6"
+        },
+        "right_treatment": {
+          "method": "contextual_exact_label_grid",
+          "config": "Pinned historical protocol/prediction policy; different output budgets/preprocessing are reported operating points.",
+          "model": null,
+          "implementationcode": "Prediction implementation differs by method; evaluator code alone is invariant.",
+          "candidate_count": 14,
+          "prediction_sha256": "1fd7cb2f07d30d7e63a2118a92c1637db9c2cef65f50f572a41ac4fe58c9d06b"
+        },
+        "left_value": 0.5789473684210527,
+        "right_value": 0.8484848484848485,
+        "eligible": true,
+        "blocked_reasons": [],
+        "source_refs": [
+          {
+            "kind": "saved-predictions-and-quality",
+            "sha256": "05f6c4b66100f9015b8aaddb6ec969f9664512b1398b84fa8344933945509367"
+          },
+          {
+            "kind": "metric-contract",
+            "sha256": "d19bf46d0338f8675ce816dbc59c321f971107d31728d359abf974913ca4e3ec"
+          }
+        ],
+        "reproduction": {
+          "metric_score_reproducible_from_pinned_outputs": true,
+          "provider_actual_identity": null,
+          "inference_rerun_reproducibility": null,
+          "independent_generalization": false,
+          "causal_treatment_isolation": false
+        }
+      },
+      {
+        "schema_version": "robotable.metric-comparison.v1",
+        "metric": "boundary_f1_3s",
+        "left": {
+          "group_id": "fixed-human-dev107-19refs-quality3s-saved-views-v1",
+          "run_id": "dev107-fixed-v1/baseline"
+        },
+        "right": {
+          "group_id": "fixed-human-dev107-19refs-quality3s-saved-views-v1",
+          "run_id": "dev107-fixed-v1/hsv_top13_offline"
+        },
+        "invariant_axes": [
+          "inputsethash",
+          "truthversion",
+          "split",
+          "evaluatorversion",
+          "tolerance",
+          "unit",
+          "denominator",
+          "scope"
+        ],
+        "left_invariants": {
+          "inputsethash": "a2e5d1fa173d7916386386ab1e7fad7479e1d2011f9a152381f77a1823abbce6",
+          "truthversion": {
+            "frozen_result_sha256": "709a01ebd1ba5a270dd012d933d7341e77bb4f933e213a710bccddd292a147cb",
+            "exact_reference_subset_sha256": "a4164a9db0894b1d3ca1e8be5f8b8a2a10195e5fa040fbf43f9e00485fa7e02e"
+          },
+          "split": "already-exposed-personal-human-development107",
+          "evaluatorversion": "e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b",
+          "tolerance": {
+            "value": 3,
+            "unit": "seconds"
+          },
+          "unit": "fraction",
+          "denominator": {
+            "truth_boundary_count": 19,
+            "aggregation": "single-source",
+            "rule": "F1=2TP/(2TP+FP+FN); prediction count is an outcome, not an equal-count prerequisite"
+          },
+          "scope": "Boundary-location agreement of supplied saved predictions against the exact19reference edges, earliest-feasible maximum-cardinality one-to-one matching. No new truth filter or weighting; not semantic event/ingredient accuracy."
+        },
+        "right_invariants": {
+          "inputsethash": "a2e5d1fa173d7916386386ab1e7fad7479e1d2011f9a152381f77a1823abbce6",
+          "truthversion": {
+            "frozen_result_sha256": "709a01ebd1ba5a270dd012d933d7341e77bb4f933e213a710bccddd292a147cb",
+            "exact_reference_subset_sha256": "a4164a9db0894b1d3ca1e8be5f8b8a2a10195e5fa040fbf43f9e00485fa7e02e"
+          },
+          "split": "already-exposed-personal-human-development107",
+          "evaluatorversion": "e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b",
+          "tolerance": {
+            "value": 3,
+            "unit": "seconds"
+          },
+          "unit": "fraction",
+          "denominator": {
+            "truth_boundary_count": 19,
+            "aggregation": "single-source",
+            "rule": "F1=2TP/(2TP+FP+FN); prediction count is an outcome, not an equal-count prerequisite"
+          },
+          "scope": "Boundary-location agreement of supplied saved predictions against the exact19reference edges, earliest-feasible maximum-cardinality one-to-one matching. No new truth filter or weighting; not semantic event/ingredient accuracy."
+        },
+        "left_treatment": {
+          "method": "baseline",
+          "config": "Pinned historical protocol/prediction policy; different output budgets/preprocessing are reported operating points.",
+          "model": "historical saved predictor",
+          "implementationcode": "Prediction implementation differs by method; evaluator code alone is invariant.",
+          "candidate_count": 19,
+          "prediction_sha256": "5794b3abc13494d3c7c02ae423a5fee171066bbae74c95b85f496ea66decc0a6"
+        },
+        "right_treatment": {
+          "method": "hsv_top13_offline",
+          "config": "Pinned historical protocol/prediction policy; different output budgets/preprocessing are reported operating points.",
+          "model": "none",
+          "implementationcode": "Prediction implementation differs by method; evaluator code alone is invariant.",
+          "candidate_count": 13,
+          "prediction_sha256": "7e7f74ebc17058002904bec04e7aacaef6d045e94594ae84587dc159d8ccd486"
+        },
+        "left_value": 0.5789473684210527,
+        "right_value": 0.5,
+        "eligible": true,
+        "blocked_reasons": [],
+        "source_refs": [
+          {
+            "kind": "saved-predictions-and-quality",
+            "sha256": "05f6c4b66100f9015b8aaddb6ec969f9664512b1398b84fa8344933945509367"
+          },
+          {
+            "kind": "metric-contract",
+            "sha256": "d19bf46d0338f8675ce816dbc59c321f971107d31728d359abf974913ca4e3ec"
+          }
+        ],
+        "reproduction": {
+          "metric_score_reproducible_from_pinned_outputs": true,
+          "provider_actual_identity": null,
+          "inference_rerun_reproducibility": null,
+          "independent_generalization": false,
+          "causal_treatment_isolation": false
+        }
+      },
+      {
+        "schema_version": "robotable.metric-comparison.v1",
+        "metric": "boundary_f1_3s",
+        "left": {
+          "group_id": "fixed-human-dev107-19refs-quality3s-saved-views-v1",
+          "run_id": "dev107-fixed-v1/mobile"
+        },
+        "right": {
+          "group_id": "fixed-human-dev107-19refs-quality3s-saved-views-v1",
+          "run_id": "dev107-fixed-v1/contextual_exact_label_grid"
+        },
+        "invariant_axes": [
+          "inputsethash",
+          "truthversion",
+          "split",
+          "evaluatorversion",
+          "tolerance",
+          "unit",
+          "denominator",
+          "scope"
+        ],
+        "left_invariants": {
+          "inputsethash": "a2e5d1fa173d7916386386ab1e7fad7479e1d2011f9a152381f77a1823abbce6",
+          "truthversion": {
+            "frozen_result_sha256": "709a01ebd1ba5a270dd012d933d7341e77bb4f933e213a710bccddd292a147cb",
+            "exact_reference_subset_sha256": "a4164a9db0894b1d3ca1e8be5f8b8a2a10195e5fa040fbf43f9e00485fa7e02e"
+          },
+          "split": "already-exposed-personal-human-development107",
+          "evaluatorversion": "e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b",
+          "tolerance": {
+            "value": 3,
+            "unit": "seconds"
+          },
+          "unit": "fraction",
+          "denominator": {
+            "truth_boundary_count": 19,
+            "aggregation": "single-source",
+            "rule": "F1=2TP/(2TP+FP+FN); prediction count is an outcome, not an equal-count prerequisite"
+          },
+          "scope": "Boundary-location agreement of supplied saved predictions against the exact19reference edges, earliest-feasible maximum-cardinality one-to-one matching. No new truth filter or weighting; not semantic event/ingredient accuracy."
+        },
+        "right_invariants": {
+          "inputsethash": "a2e5d1fa173d7916386386ab1e7fad7479e1d2011f9a152381f77a1823abbce6",
+          "truthversion": {
+            "frozen_result_sha256": "709a01ebd1ba5a270dd012d933d7341e77bb4f933e213a710bccddd292a147cb",
+            "exact_reference_subset_sha256": "a4164a9db0894b1d3ca1e8be5f8b8a2a10195e5fa040fbf43f9e00485fa7e02e"
+          },
+          "split": "already-exposed-personal-human-development107",
+          "evaluatorversion": "e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b",
+          "tolerance": {
+            "value": 3,
+            "unit": "seconds"
+          },
+          "unit": "fraction",
+          "denominator": {
+            "truth_boundary_count": 19,
+            "aggregation": "single-source",
+            "rule": "F1=2TP/(2TP+FP+FN); prediction count is an outcome, not an equal-count prerequisite"
+          },
+          "scope": "Boundary-location agreement of supplied saved predictions against the exact19reference edges, earliest-feasible maximum-cardinality one-to-one matching. No new truth filter or weighting; not semantic event/ingredient accuracy."
+        },
+        "left_treatment": {
+          "method": "mobile",
+          "config": "Pinned historical protocol/prediction policy; different output budgets/preprocessing are reported operating points.",
+          "model": "historical saved predictor",
+          "implementationcode": "Prediction implementation differs by method; evaluator code alone is invariant.",
+          "candidate_count": 13,
+          "prediction_sha256": "6c06816024331f14b3a0e0b905b22f7b6a552e8de6569d8c70cc790c139cb6f0"
+        },
+        "right_treatment": {
+          "method": "contextual_exact_label_grid",
+          "config": "Pinned historical protocol/prediction policy; different output budgets/preprocessing are reported operating points.",
+          "model": null,
+          "implementationcode": "Prediction implementation differs by method; evaluator code alone is invariant.",
+          "candidate_count": 14,
+          "prediction_sha256": "1fd7cb2f07d30d7e63a2118a92c1637db9c2cef65f50f572a41ac4fe58c9d06b"
+        },
+        "left_value": 0.5,
+        "right_value": 0.8484848484848485,
+        "eligible": true,
+        "blocked_reasons": [],
+        "source_refs": [
+          {
+            "kind": "saved-predictions-and-quality",
+            "sha256": "05f6c4b66100f9015b8aaddb6ec969f9664512b1398b84fa8344933945509367"
+          },
+          {
+            "kind": "metric-contract",
+            "sha256": "d19bf46d0338f8675ce816dbc59c321f971107d31728d359abf974913ca4e3ec"
+          }
+        ],
+        "reproduction": {
+          "metric_score_reproducible_from_pinned_outputs": true,
+          "provider_actual_identity": null,
+          "inference_rerun_reproducibility": null,
+          "independent_generalization": false,
+          "causal_treatment_isolation": false
+        }
+      },
+      {
+        "schema_version": "robotable.metric-comparison.v1",
+        "metric": "boundary_f1_3s",
+        "left": {
+          "group_id": "fixed-human-dev107-19refs-quality3s-saved-views-v1",
+          "run_id": "dev107-fixed-v1/mobile"
+        },
+        "right": {
+          "group_id": "fixed-human-dev107-19refs-quality3s-saved-views-v1",
+          "run_id": "dev107-fixed-v1/hsv_top13_offline"
+        },
+        "invariant_axes": [
+          "inputsethash",
+          "truthversion",
+          "split",
+          "evaluatorversion",
+          "tolerance",
+          "unit",
+          "denominator",
+          "scope"
+        ],
+        "left_invariants": {
+          "inputsethash": "a2e5d1fa173d7916386386ab1e7fad7479e1d2011f9a152381f77a1823abbce6",
+          "truthversion": {
+            "frozen_result_sha256": "709a01ebd1ba5a270dd012d933d7341e77bb4f933e213a710bccddd292a147cb",
+            "exact_reference_subset_sha256": "a4164a9db0894b1d3ca1e8be5f8b8a2a10195e5fa040fbf43f9e00485fa7e02e"
+          },
+          "split": "already-exposed-personal-human-development107",
+          "evaluatorversion": "e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b",
+          "tolerance": {
+            "value": 3,
+            "unit": "seconds"
+          },
+          "unit": "fraction",
+          "denominator": {
+            "truth_boundary_count": 19,
+            "aggregation": "single-source",
+            "rule": "F1=2TP/(2TP+FP+FN); prediction count is an outcome, not an equal-count prerequisite"
+          },
+          "scope": "Boundary-location agreement of supplied saved predictions against the exact19reference edges, earliest-feasible maximum-cardinality one-to-one matching. No new truth filter or weighting; not semantic event/ingredient accuracy."
+        },
+        "right_invariants": {
+          "inputsethash": "a2e5d1fa173d7916386386ab1e7fad7479e1d2011f9a152381f77a1823abbce6",
+          "truthversion": {
+            "frozen_result_sha256": "709a01ebd1ba5a270dd012d933d7341e77bb4f933e213a710bccddd292a147cb",
+            "exact_reference_subset_sha256": "a4164a9db0894b1d3ca1e8be5f8b8a2a10195e5fa040fbf43f9e00485fa7e02e"
+          },
+          "split": "already-exposed-personal-human-development107",
+          "evaluatorversion": "e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b",
+          "tolerance": {
+            "value": 3,
+            "unit": "seconds"
+          },
+          "unit": "fraction",
+          "denominator": {
+            "truth_boundary_count": 19,
+            "aggregation": "single-source",
+            "rule": "F1=2TP/(2TP+FP+FN); prediction count is an outcome, not an equal-count prerequisite"
+          },
+          "scope": "Boundary-location agreement of supplied saved predictions against the exact19reference edges, earliest-feasible maximum-cardinality one-to-one matching. No new truth filter or weighting; not semantic event/ingredient accuracy."
+        },
+        "left_treatment": {
+          "method": "mobile",
+          "config": "Pinned historical protocol/prediction policy; different output budgets/preprocessing are reported operating points.",
+          "model": "historical saved predictor",
+          "implementationcode": "Prediction implementation differs by method; evaluator code alone is invariant.",
+          "candidate_count": 13,
+          "prediction_sha256": "6c06816024331f14b3a0e0b905b22f7b6a552e8de6569d8c70cc790c139cb6f0"
+        },
+        "right_treatment": {
+          "method": "hsv_top13_offline",
+          "config": "Pinned historical protocol/prediction policy; different output budgets/preprocessing are reported operating points.",
+          "model": "none",
+          "implementationcode": "Prediction implementation differs by method; evaluator code alone is invariant.",
+          "candidate_count": 13,
+          "prediction_sha256": "7e7f74ebc17058002904bec04e7aacaef6d045e94594ae84587dc159d8ccd486"
+        },
+        "left_value": 0.5,
+        "right_value": 0.5,
+        "eligible": true,
+        "blocked_reasons": [],
+        "source_refs": [
+          {
+            "kind": "saved-predictions-and-quality",
+            "sha256": "05f6c4b66100f9015b8aaddb6ec969f9664512b1398b84fa8344933945509367"
+          },
+          {
+            "kind": "metric-contract",
+            "sha256": "d19bf46d0338f8675ce816dbc59c321f971107d31728d359abf974913ca4e3ec"
+          }
+        ],
+        "reproduction": {
+          "metric_score_reproducible_from_pinned_outputs": true,
+          "provider_actual_identity": null,
+          "inference_rerun_reproducibility": null,
+          "independent_generalization": false,
+          "causal_treatment_isolation": false
+        }
+      },
+      {
+        "schema_version": "robotable.metric-comparison.v1",
+        "metric": "boundary_f1_3s",
+        "left": {
+          "group_id": "fixed-human-dev107-19refs-quality3s-saved-views-v1",
+          "run_id": "dev107-fixed-v1/contextual_exact_label_grid"
+        },
+        "right": {
+          "group_id": "fixed-human-dev107-19refs-quality3s-saved-views-v1",
+          "run_id": "dev107-fixed-v1/hsv_top13_offline"
+        },
+        "invariant_axes": [
+          "inputsethash",
+          "truthversion",
+          "split",
+          "evaluatorversion",
+          "tolerance",
+          "unit",
+          "denominator",
+          "scope"
+        ],
+        "left_invariants": {
+          "inputsethash": "a2e5d1fa173d7916386386ab1e7fad7479e1d2011f9a152381f77a1823abbce6",
+          "truthversion": {
+            "frozen_result_sha256": "709a01ebd1ba5a270dd012d933d7341e77bb4f933e213a710bccddd292a147cb",
+            "exact_reference_subset_sha256": "a4164a9db0894b1d3ca1e8be5f8b8a2a10195e5fa040fbf43f9e00485fa7e02e"
+          },
+          "split": "already-exposed-personal-human-development107",
+          "evaluatorversion": "e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b",
+          "tolerance": {
+            "value": 3,
+            "unit": "seconds"
+          },
+          "unit": "fraction",
+          "denominator": {
+            "truth_boundary_count": 19,
+            "aggregation": "single-source",
+            "rule": "F1=2TP/(2TP+FP+FN); prediction count is an outcome, not an equal-count prerequisite"
+          },
+          "scope": "Boundary-location agreement of supplied saved predictions against the exact19reference edges, earliest-feasible maximum-cardinality one-to-one matching. No new truth filter or weighting; not semantic event/ingredient accuracy."
+        },
+        "right_invariants": {
+          "inputsethash": "a2e5d1fa173d7916386386ab1e7fad7479e1d2011f9a152381f77a1823abbce6",
+          "truthversion": {
+            "frozen_result_sha256": "709a01ebd1ba5a270dd012d933d7341e77bb4f933e213a710bccddd292a147cb",
+            "exact_reference_subset_sha256": "a4164a9db0894b1d3ca1e8be5f8b8a2a10195e5fa040fbf43f9e00485fa7e02e"
+          },
+          "split": "already-exposed-personal-human-development107",
+          "evaluatorversion": "e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b",
+          "tolerance": {
+            "value": 3,
+            "unit": "seconds"
+          },
+          "unit": "fraction",
+          "denominator": {
+            "truth_boundary_count": 19,
+            "aggregation": "single-source",
+            "rule": "F1=2TP/(2TP+FP+FN); prediction count is an outcome, not an equal-count prerequisite"
+          },
+          "scope": "Boundary-location agreement of supplied saved predictions against the exact19reference edges, earliest-feasible maximum-cardinality one-to-one matching. No new truth filter or weighting; not semantic event/ingredient accuracy."
+        },
+        "left_treatment": {
+          "method": "contextual_exact_label_grid",
+          "config": "Pinned historical protocol/prediction policy; different output budgets/preprocessing are reported operating points.",
+          "model": null,
+          "implementationcode": "Prediction implementation differs by method; evaluator code alone is invariant.",
+          "candidate_count": 14,
+          "prediction_sha256": "1fd7cb2f07d30d7e63a2118a92c1637db9c2cef65f50f572a41ac4fe58c9d06b"
+        },
+        "right_treatment": {
+          "method": "hsv_top13_offline",
+          "config": "Pinned historical protocol/prediction policy; different output budgets/preprocessing are reported operating points.",
+          "model": "none",
+          "implementationcode": "Prediction implementation differs by method; evaluator code alone is invariant.",
+          "candidate_count": 13,
+          "prediction_sha256": "7e7f74ebc17058002904bec04e7aacaef6d045e94594ae84587dc159d8ccd486"
+        },
+        "left_value": 0.8484848484848485,
+        "right_value": 0.5,
+        "eligible": true,
+        "blocked_reasons": [],
+        "source_refs": [
+          {
+            "kind": "saved-predictions-and-quality",
+            "sha256": "05f6c4b66100f9015b8aaddb6ec969f9664512b1398b84fa8344933945509367"
+          },
+          {
+            "kind": "metric-contract",
+            "sha256": "d19bf46d0338f8675ce816dbc59c321f971107d31728d359abf974913ca4e3ec"
+          }
+        ],
+        "reproduction": {
+          "metric_score_reproducible_from_pinned_outputs": true,
+          "provider_actual_identity": null,
+          "inference_rerun_reproducibility": null,
+          "independent_generalization": false,
+          "causal_treatment_isolation": false
+        }
+      }
+    ]
+  }
+}

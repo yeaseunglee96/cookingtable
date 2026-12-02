@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-434",
+  "title": "기록장 날짜별 목록·연월 바로 가기·검색·이름 바꾸기와 첫 방문 화면",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-434",
+  "snapshot": {
+    "head": "5d997b34f8243a1aacea5f660ac2ea1953ffcf2d",
+    "dirty": false,
+    "digest": "cb7870bb3e182fb2096e62c753c2b1dba2c015edfe9b3b5dbab93610e1cc1bff",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "day": {
+      "path": "apps/cooking_app/src/app/(tabs)/me.tsx",
+      "sha256": "bb2097aa8c6f3e3d2428a8766747772dc3a150681247fda9b31aa30f7b6a9bb6",
+      "start_line": 27,
+      "end_line": 39,
+      "commit": "5d997b34f8243a1aacea5f660ac2ea1953ffcf2d"
+    },
+    "cell": {
+      "path": "apps/cooking_app/src/app/(tabs)/me.tsx",
+      "sha256": "bb2097aa8c6f3e3d2428a8766747772dc3a150681247fda9b31aa30f7b6a9bb6",
+      "start_line": 100,
+      "end_line": 103,
+      "commit": "5d997b34f8243a1aacea5f660ac2ea1953ffcf2d"
+    },
+    "picker": {
+      "path": "apps/cooking_app/src/app/(tabs)/me.tsx",
+      "sha256": "bb2097aa8c6f3e3d2428a8766747772dc3a150681247fda9b31aa30f7b6a9bb6",
+      "start_line": 161,
+      "end_line": 185,
+      "commit": "5d997b34f8243a1aacea5f660ac2ea1953ffcf2d"
+    },
+    "search": {
+      "path": "apps/cooking_app/src/lib/domain.ts",
+      "sha256": "477d5c886ec6fc473b5845c7a9795149b29f032d6e9548973df44529cdc72af0",
+      "start_line": 70,
+      "end_line": 77,
+      "commit": "5d997b34f8243a1aacea5f660ac2ea1953ffcf2d"
+    },
+    "rename": {
+      "path": "apps/cooking_app/src/components/RenameSheet.tsx",
+      "sha256": "782bcecf75988aa9427c1addbd3746ff806120d41260730952dab47b07f0661a",
+      "start_line": 13,
+      "end_line": 42,
+      "commit": "5d997b34f8243a1aacea5f660ac2ea1953ffcf2d"
+    },
+    "ranking": {
+      "path": "apps/cooking_app/src/app/(tabs)/index.tsx",
+      "sha256": "1195dd1a2a940d9ade2ecbe19a77be0441159dba06d089444521b7b3022cd307",
+      "start_line": 145,
+      "end_line": 161,
+      "commit": "5d997b34f8243a1aacea5f660ac2ea1953ffcf2d"
+    },
+    "welcome": {
+      "path": "apps/cooking_app/src/app/welcome.tsx",
+      "sha256": "d4580309365a23f2c87c4145e04e52b24f01dd0e149406f51037bb82aa13bf96",
+      "start_line": 27,
+      "end_line": 62,
+      "commit": "5d997b34f8243a1aacea5f660ac2ea1953ffcf2d"
+    },
+    "login": {
+      "path": "apps/cooking_app/src/app/login.tsx",
+      "sha256": "7d7d30b17cb3560f3659ae167ebf1489573a9ba2415d3ff511e77da8ee2f3b24",
+      "start_line": 22,
+      "end_line": 25,
+      "commit": "5d997b34f8243a1aacea5f660ac2ea1953ffcf2d"
+    }
+  },
+  "steps": [
+    {
+      "id": "day",
+      "title": "하루에 여러 기록이면 그날 목록",
+      "source_ids": [
+        "day",
+        "cell"
+      ],
+      "explanation": "달력 칸은 그날 마지막 기록 하나로 바로 갔기 때문에 \"+1\"이 붙어도 나머지를 볼 수 없었습니다. 그날 기록이 둘 이상이면 칸을 누를 때 아래에서 그날 목록(시트)을 띄우고, 하나면 예전처럼 바로 카드를 엽니다.",
+      "input": "달력 칸 누르기",
+      "output": "그날 기록 목록 / 카드",
+      "reason": "진미리: +2인데 하나만 바로 나옴.",
+      "question": "하나뿐인 날도 목록이 뜨나요?",
+      "answer": "아니요. 한 번 더 누르게 하지 않으려고 하나면 바로 카드입니다."
+    },
+    {
+      "id": "picker",
+      "title": "달 제목으로 연·월 바로 가기",
+      "source_ids": [
+        "picker"
+      ],
+      "explanation": "제목은 늘 \"2026년 11월\"처럼 연도까지 보이고, 누르면 ‹ 연도 ›와 12달 칸이 뜹니다. 칸에는 그달 요리 횟수가 적히고, 아직 오지 않은 달은 흐리게 막습니다. 고르면 기존 ‹ › 이동과 같은 back 값으로 바뀌어 화살표도 그대로 이어집니다. 가장 이른 연도는 기록 중 가장 오래된 해입니다.",
+      "input": "제목 누르기 → 연·월",
+      "output": "그 달 달력",
+      "reason": "작년 기록을 보려면 화살표를 12번 눌러야 했습니다.",
+      "question": "기록이 없는 해로도 가나요?",
+      "answer": "가장 오래된 기록의 해까지만 ‹가 됩니다."
+    },
+    {
+      "id": "search",
+      "title": "기록 검색",
+      "source_ids": [
+        "search"
+      ],
+      "explanation": "matchRecord는 요리 이름·재료·한 줄 소개·단계 이름에서 검색어를 찾습니다. 양쪽 공백을 지우고 비교해 \"김치 볶음밥\"과 \"김치볶음밥\"이 같고, \"김치\"로 김치볶음밥·김치국이 다 나옵니다. 단위 시험 7가지를 tests/domain.test.ts에 더했습니다.",
+      "input": "검색어",
+      "output": "걸러진 모든 기록",
+      "reason": "진미리: 김치 검색하면 김치볶음밥·김치국이 나오게.",
+      "question": "오타도 찾나요?",
+      "answer": "아니요. 글자가 들어 있는지만 봅니다."
+    },
+    {
+      "id": "rename",
+      "title": "이름 바꾸기",
+      "source_ids": [
+        "rename"
+      ],
+      "explanation": "카드 제목 옆 연필, 모든 기록 줄의 ⋯ 메뉴에서 엽니다. 입력칸은 비어 있고 지금 이름이 흐린 안내 글자로 보입니다(웹의 모달 안에서 기존 글자 선택이 잘 되지 않아). 저장하면 기기 기록을 고치고, 팀 서버에도 다시 보내 같은 이름을 둡니다(같은 기록이라 포인트는 다시 생기지 않음). 30자 제한.",
+      "input": "새 이름",
+      "output": "바뀐 요리 이름",
+      "reason": "분석 화면에서 정한 이름을 나중에 바꿀 수 없었습니다.",
+      "question": "⋯ 메뉴에는 무엇이 있나요?",
+      "answer": "이름 바꾸기와 기록 지우기. 지우기는 되돌릴 수 없다고 먼저 묻습니다."
+    },
+    {
+      "id": "ranking",
+      "title": "홈의 주간 랭킹 줄",
+      "source_ids": [
+        "ranking"
+      ],
+      "explanation": "미션 상자 구석의 작은 글씨였던 랭킹 링크를 미션과 같은 모양의 한 줄로 따로 뺐습니다. 순위와 \"4위까지 61P 남았어요\"처럼 다음 순위까지 남은 점수를 보여 주고, 기록이 없으면 무엇을 하면 올라가는지 말합니다.",
+      "input": "홈",
+      "output": "주간 랭킹 화면",
+      "reason": "진미리: 주간 랭킹을 어디서 보는지 찾기 힘들다.",
+      "question": "기록장의 랭킹 링크는요?",
+      "answer": "그대로 두고 이름을 \"주간 랭킹\"으로 맞췄습니다."
+    },
+    {
+      "id": "welcome",
+      "title": "첫 방문: 눌러서 시작, 밀어서 넘기기",
+      "source_ids": [
+        "welcome"
+      ],
+      "explanation": "시작 화면은 1.6초 뒤 저절로 넘어가던 것을 없애고 \"화면을 눌러 시작하세요\"를 둡니다(와이어프레임 v3 05). 설명 3장은 다음 버튼뿐 아니라 옆으로 밀어도(터치·마우스 끌기) 넘어가고, 점을 눌러도 갑니다. 건너뛰기와 마지막 \"시작하기\"는 홈이 아니라 로그인 화면으로 갑니다. 이 기기에서 이미 로그인한 사람은 바로 홈입니다. 로고는 그림 왼쪽 여백 때문에 52px 오른쪽으로 치우쳐 보여서 그림 부분만 남기고 잘랐고, 설명 그림 뒤의 분홍 원은 와이어프레임에 없어 지웠습니다.",
+      "input": "첫 방문",
+      "output": "설명 3장 → 로그인",
+      "reason": "진미리: 누르지 않았는데 넘어가고, 밀어 넘길 수 없고, 로그인 화면이 없음.",
+      "question": "밀기가 세로 스크롤과 헷갈리지 않나요?",
+      "answer": "옆으로 12px 넘게, 세로보다 1.5배 넘게 움직였을 때만 밀기로 보고, 50px 넘어야 넘어갑니다."
+    },
+    {
+      "id": "login",
+      "title": "로그인 화면 (와이어프레임 v3 09)",
+      "source_ids": [
+        "login"
+      ],
+      "explanation": "첫 방문에서 오면(onboard=1) 닫기 X 없이 팀 로고, \"찍기만 하면 내 요리가 레시피가 돼요\", 카카오로 시작하기, Google로 시작하기, 로그인 없이 둘러볼게요, 약관 안내 순서입니다. 로그인 없이 둘러보면 첫 방문을 마친 것으로 적고 홈으로 갑니다. 설정 등에서 연 로그인도 셰프·글자 로고 대신 팀 로고를 씁니다.",
+      "input": "설명 끝",
+      "output": "로그인 / 둘러보기",
+      "reason": "-412가 로그인을 첫 저장 뒤로 옮겨 와이어프레임과 달랐습니다.",
+      "question": "첫 저장 뒤 로그인 안내는요?",
+      "answer": "로그인 없이 둘러본 사람에게는 -412대로 첫 카드 저장 뒤 한 번 더 권합니다."
+    }
+  ],
+  "edges": [
+    {
+      "from": "day",
+      "to": "picker",
+      "kind": "reading_order",
+      "source_ids": [
+        "day",
+        "picker"
+      ]
+    },
+    {
+      "from": "picker",
+      "to": "search",
+      "kind": "reading_order",
+      "source_ids": [
+        "picker",
+        "search"
+      ]
+    },
+    {
+      "from": "search",
+      "to": "rename",
+      "kind": "reading_order",
+      "source_ids": [
+        "search",
+        "rename"
+      ]
+    },
+    {
+      "from": "rename",
+      "to": "ranking",
+      "kind": "reading_order",
+      "source_ids": [
+        "rename",
+        "ranking"
+      ]
+    },
+    {
+      "from": "ranking",
+      "to": "welcome",
+      "kind": "reading_order",
+      "source_ids": [
+        "ranking",
+        "welcome"
+      ]
+    },
+    {
+      "from": "welcome",
+      "to": "login",
+      "kind": "reading_order",
+      "source_ids": [
+        "welcome",
+        "login"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-434",
+    "walkthrough_id": "S15P31E109-434",
+    "snapshot_digest": "cb7870bb3e182fb2096e62c753c2b1dba2c015edfe9b3b5dbab93610e1cc1bff"
+  },
+  "limitations": [
+    "개발 서버 웹(390×844)에서 확인했습니다. 휴대폰 실기기의 밀어 넘기기·키보드는 미점검입니다.",
+    "캐릭터 4장(피부 크림→흰색)과 로고 자르기는 그림 파일이라 읽기 자료에 넣지 않았습니다.",
+    "요리가 아닌 영상 판별은 판독 모델 연결(-432)이 필요해 다루지 않았습니다."
+  ]
+}

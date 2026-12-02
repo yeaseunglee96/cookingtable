@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-575",
+  "title": "QA 사례 색인과 기존 시험 근거 따라 읽기",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-575",
+  "issues": [
+    {
+      "key": "S15P31E109-575",
+      "relation": "implements"
+    },
+    {
+      "key": "S15P31E109-576",
+      "relation": "relates"
+    }
+  ],
+  "snapshot": {
+    "head": "674bccb77efea3786297fdb4b1b1310ea03b329f",
+    "dirty": false,
+    "digest": "dd6a3c0ff5f7a99486d9900be03e9fcd780bfc888a4ec8dd8e6f96c47bc6a678",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "index": {
+      "path": "docs/qa/index.md",
+      "sha256": "9769cbe03f3734a9b2efe4a958adedf09c73cfaa7c6978322ef2bc122e783a83",
+      "start_line": 1,
+      "end_line": 62
+    },
+    "rules": {
+      "path": "docs/qa/README.md",
+      "sha256": "8f84ed94a93dbb50da1dfa3dfa1b8458864b3685ccd54101098fb29bb94e2088",
+      "start_line": 1,
+      "end_line": 27
+    },
+    "case": {
+      "path": "docs/qa/cases/QA-NATIVE-001.md",
+      "sha256": "4f2c924ae3aeb98eaaf16c70f7a9a11101de61718d60e3b7c1c6be6f7a417035",
+      "start_line": 1,
+      "end_line": 20
+    }
+  },
+  "steps": [
+    {
+      "id": "index",
+      "title": "색인에서 사례 찾기",
+      "explanation": "사례 ID와 Jira 키, 시험 결과를 함께 읽고 상세로 이동합니다.",
+      "input": "사례 ID와 시험 기록",
+      "output": "추적 가능한 출처와 결과",
+      "reason": "다른 팀원이 결과의 범위와 재시험 조건을 이해하도록 합니다.",
+      "source_ids": [
+        "index"
+      ],
+      "question": "이 기록이 물리 기기 시험을 뜻하나요?",
+      "answer": "아니요. 기재된 에뮬레이터 조건만 관찰했습니다.",
+      "next": [
+        "rules"
+      ]
+    },
+    {
+      "id": "rules",
+      "title": "사례 기록 규칙 읽기",
+      "explanation": "사전 계획과 실행 후 결과를 구별하며 기존 증거를 새 실행으로 세지 않는 규칙을 확인합니다.",
+      "input": "사례 ID와 시험 기록",
+      "output": "추적 가능한 출처와 결과",
+      "reason": "다른 팀원이 결과의 범위와 재시험 조건을 이해하도록 합니다.",
+      "source_ids": [
+        "rules"
+      ],
+      "question": "이 기록이 물리 기기 시험을 뜻하나요?",
+      "answer": "아니요. 기재된 에뮬레이터 조건만 관찰했습니다.",
+      "next": [
+        "case"
+      ]
+    },
+    {
+      "id": "case",
+      "title": "원래 시험과 재검증 대조",
+      "explanation": "수정 전 실패와 수정 후 관측의 코드, APK, 환경과 한계를 비교합니다.",
+      "input": "사례 ID와 시험 기록",
+      "output": "추적 가능한 출처와 결과",
+      "reason": "다른 팀원이 결과의 범위와 재시험 조건을 이해하도록 합니다.",
+      "source_ids": [
+        "case"
+      ],
+      "question": "이 기록이 물리 기기 시험을 뜻하나요?",
+      "answer": "아니요. 기재된 에뮬레이터 조건만 관찰했습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "index",
+      "to": "rules",
+      "kind": "reading_order",
+      "source_ids": [
+        "index",
+        "rules"
+      ],
+      "explanation": "색인에서 작성 규칙으로 이동합니다."
+    },
+    {
+      "from": "rules",
+      "to": "case",
+      "kind": "reading_order",
+      "source_ids": [
+        "rules",
+        "case"
+      ],
+      "explanation": "규칙에 따라 실제 사례의 출처와 결과를 확인합니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-575",
+    "walkthrough_id": "S15P31E109-575",
+    "snapshot_digest": "dd6a3c0ff5f7a99486d9900be03e9fcd780bfc888a4ec8dd8e6f96c47bc6a678"
+  },
+  "limitations": [
+    "사례마다 기존 기록 이관과 새 실행을 구분한다. 전체 프로젝트나 운영 환경 전체 검증 완료를 뜻하지 않는다."
+  ]
+}

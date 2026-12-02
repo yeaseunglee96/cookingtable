@@ -1,0 +1,248 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-469",
+  "title": "전체 길이 영상 9편에서 410 판정기로 루프 전후 기록을 어떻게 비교하는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-469",
+  "snapshot": {
+    "head": "a01656731b39760ed5f91fa71cb497c63409819f",
+    "dirty": false,
+    "digest": "f781b4e9ec115372d99e5c542e7d3c55b2fae4c1c1c9e855ebc5452528cd26cb",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "redirect": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-410_fullvideo_loop/run.py",
+      "sha256": "5762ac336f13101d124769d42663e6519ea381a0416062925ea3bca9af7f48d9",
+      "start_line": 51,
+      "end_line": 62
+    },
+    "flags": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-410_fullvideo_loop/run.py",
+      "sha256": "5762ac336f13101d124769d42663e6519ea381a0416062925ea3bca9af7f48d9",
+      "start_line": 64,
+      "end_line": 81
+    },
+    "claude": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-410_fullvideo_loop/run.py",
+      "sha256": "5762ac336f13101d124769d42663e6519ea381a0416062925ea3bca9af7f48d9",
+      "start_line": 90,
+      "end_line": 135
+    },
+    "loopkeep": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-410_fullvideo_loop/run.py",
+      "sha256": "5762ac336f13101d124769d42663e6519ea381a0416062925ea3bca9af7f48d9",
+      "start_line": 213,
+      "end_line": 232
+    },
+    "record": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-410_fullvideo_loop/run.py",
+      "sha256": "5762ac336f13101d124769d42663e6519ea381a0416062925ea3bca9af7f48d9",
+      "start_line": 256,
+      "end_line": 286
+    },
+    "variant": {
+      "path": "experiments/frame_sampling/20261104_S15P31E109-410_reward_judge/judge.py",
+      "sha256": "5b97dfba0ea9c536a9e537fadf44d260e694572904a2085458a17153f468d00f",
+      "start_line": 58,
+      "end_line": 75
+    },
+    "judge": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-410_fullvideo_loop/run.py",
+      "sha256": "5762ac336f13101d124769d42663e6519ea381a0416062925ea3bca9af7f48d9",
+      "start_line": 300,
+      "end_line": 337
+    },
+    "score": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-410_fullvideo_loop/run.py",
+      "sha256": "5762ac336f13101d124769d42663e6519ea381a0416062925ea3bca9af7f48d9",
+      "start_line": 403,
+      "end_line": 424
+    }
+  },
+  "steps": [
+    {
+      "id": "redirect",
+      "title": "1. 402·410 코드를 고치지 않고 출력만 돌리기",
+      "source_ids": [
+        "redirect"
+      ],
+      "explanation": "run.py는 402 loop·loop2와 410 judge를 import해서 그대로 씁니다. judge.py가 import 때 AI100 목록만 얻으려고 부르는 fill·hybrid 자리에는 빈 목록 가짜 모듈을 넣습니다. 그다음 L.FRAMES·L.CACHE를 이 실험의 프레임 폴더로, L.HERE·L2.HERE를 이 실험 폴더로 바꿔 Luna 호출 기록과 루프 결과가 402 폴더가 아니라 runs/v1_loop1, runs/v1_loop_td2에 쌓이게 합니다.",
+      "input": "402·410 모듈 전역값",
+      "output": "이 실험 폴더를 가리키는 같은 모듈",
+      "reason": "기존 실험 결과를 덮어쓰지 않으면서 같은 계산을 재사용하기 위해서입니다.",
+      "question": "L.HERE를 바꾸면 lean_instructions.txt는 어디서 읽나요?",
+      "answer": "loop.ask가 L.HERE / \"lean_instructions.txt\"를 읽으므로 이 실험 폴더의 사본을 읽습니다. 사본은 402 파일과 바이트가 같습니다.",
+      "next": [
+        "flags"
+      ]
+    },
+    {
+      "id": "flags",
+      "title": "2. 이 PC codex에 맞춘 플래그와 모델",
+      "source_ids": [
+        "flags"
+      ],
+      "explanation": "codex features list로 이 PC codex-cli 0.153.3이 아는 기능 이름을 모읍니다. 402 LEAN_DISABLE 가운데 모르는 이름(browser_annotation_api, unified_exec_tty)만 뺍니다. 모델은 config.yaml의 gpt-6-astra로 바꿉니다. 410·402의 gpt-6-luna는 이 계정에서 400 model_not_found였습니다.",
+      "input": "codex features list 출력, config.yaml model",
+      "output": "L.LEAN_DISABLE, L.MODEL",
+      "reason": "첫 실행이 모르는 플래그로 즉시 실패했고(runs/v1_read3_fail_flag), 그다음 모델 오류로 실패했습니다(runs/v1_read3_fail_model).",
+      "question": "features list를 못 읽으면 어떻게 되나요?",
+      "answer": "known_flags가 None을 돌려주고, 이때는 402 목록을 그대로 씁니다. 모르는 이름이 있으면 codex가 다시 즉시 실패하므로 기록에 남습니다.",
+      "next": [
+        "claude"
+      ]
+    },
+    {
+      "id": "claude",
+      "title": "3. 판정만 Claude Code로 보내기",
+      "source_ids": [
+        "claude"
+      ],
+      "explanation": "config.yaml judge.backend가 claude이면 판정은 ask_claude로 갑니다. claude.exe를 직접 불러 -p, 시스템 지시 한 줄(judge_system.txt), --tools \"\", --strict-mcp-config, --setting-sources \"\", --no-session-persistence로 도구·MCP·설정 파일 없이 지시문만 보냅니다. 응답 JSON의 result를 410 답으로 읽고, modelUsage에서 실제 모델 이름과 토큰을 영수증에 남깁니다.",
+      "input": "판정 지시문 글",
+      "output": "(답 JSON, 영수증: 토큰·실제 모델·목록가)",
+      "reason": "Codex 사용 한도에 두 번 걸려 사용자 지시로 판정을 Claude로 옮겼습니다(사전 등록 추가분 2). 판독·루프와 판정의 모델이 달라집니다.",
+      "question": "왜 claude.cmd가 아니라 claude.exe를 직접 부르나요?",
+      "answer": "cmd를 거치면 빈 인자 \"\"가 사라져 도구와 설정이 다시 켜집니다. 시험 호출에서 입력이 약 49,000토큰으로 늘었고, exe를 직접 부르자 947토큰으로 돌아왔습니다.",
+      "next": [
+        "loopkeep"
+      ]
+    },
+    {
+      "id": "loopkeep",
+      "title": "4. 루프 전 기록을 라벨째 남기기",
+      "source_ids": [
+        "loopkeep"
+      ],
+      "explanation": "loop2.run_td2 결과에는 루프 전 구간의 경계만 있고 라벨이 없습니다. 그래서 L2.base를 감싸 라벨을 붙인 직후의 구간 목록을 깊은 복사로 c.base_labeled에 두고, run_td2 결과에 base_segments로 붙입니다. 1판 loop.run_clip은 원래 base_segments를 저장하므로 손대지 않습니다.",
+      "input": "Clip 객체, KTS 분당 2개 구간",
+      "output": "result.json의 base_segments(루프 전)·segments(루프 후)",
+      "reason": "루프 전후를 같은 판정기로 비교하려면 두 기록 모두 라벨이 필요합니다.",
+      "question": "왜 깊은 복사인가요?",
+      "answer": "run_td2가 renumber로 같은 dict의 id를 바꾸고 이웃을 합치며 목록을 고치기 때문입니다. 복사하지 않으면 루프 후 상태가 섞입니다.",
+      "next": [
+        "record"
+      ]
+    },
+    {
+      "id": "record",
+      "title": "5. 판정할 기록 만들기",
+      "source_ids": [
+        "record"
+      ],
+      "explanation": "record는 기록 이름에 따라 글을 만듭니다. read3과 변형 4개는 410 judge.variant를 그대로 부르되 rows_of·length만 이 실험 판독으로 바꿉니다. loop1_before/after, td2_before/after는 result.json의 구간을 seg_text로 410 줄 모양(시작-끝 | 동사 대상 | 묘사)으로 바꿉니다. 같은 동사·대상 이웃은 한 줄로 합칩니다.",
+      "input": "영상 ID, 기록 이름",
+      "output": "(기록 글, 영상 길이, 지시문 종류 read/seg)",
+      "reason": "410과 같은 줄 모양을 써야 판정기를 바꾸지 않고 비교할 수 있습니다.",
+      "question": "구간 기록에 다른 지시문을 쓰는 이유는요?",
+      "answer": "410 지시문은 \"3초마다 한 번 판독\"이라고 설명합니다. 구간 기록에는 사실이 아니므로 그 세 줄만 바꾼 prompt_reward_seg.txt를 씁니다. 루프 전후는 같은 지시문이라 둘 사이 비교에는 영향이 없습니다.",
+      "next": [
+        "variant"
+      ]
+    },
+    {
+      "id": "variant",
+      "title": "6. 410 변형 규칙(원본 그대로 재사용)",
+      "source_ids": [
+        "variant"
+      ],
+      "explanation": "410 judge.py의 변형 규칙입니다. 앞 30%, 가운데 30%, 뒤 30%, 조리 동사 제거를 만들고 잘라 낸 기록은 0초부터 다시 셉니다. 469는 이 함수를 고치지 않고 부릅니다.",
+      "input": "판독 줄 목록, 영상 길이",
+      "output": "(변형 판독 줄, 변형 길이)",
+      "reason": "전체 길이 영상에서 원본과 일부러 망가뜨린 기록을 가르는지(질문 1)를 410과 같은 규칙으로 봅니다.",
+      "question": "이 영상들에는 손질 장면이 없는데 nocook은 무엇을 빼나요?",
+      "answer": "COOK 동사(stir, add, pour, flip 등)가 붙은 판독을 뺍니다. 손질과 무관하게 불 위 조리 판독이 빠집니다.",
+      "next": [
+        "judge"
+      ]
+    },
+    {
+      "id": "judge",
+      "title": "7. 기록 하나를 판정하기",
+      "source_ids": [
+        "judge"
+      ],
+      "explanation": "기록 글과 길이를 지시문에 넣어 L.ask로 한 번 묻습니다. 답이 410 judge.valid를 통과하지 못하면 한 번 다시 묻습니다. judge는 주 기록 5개를 3번, 변형 4개를 1번 판정하도록 작업 목록을 만들고 seed 469로 섞어 6개씩 동시에 보냅니다. 이미 result.json이 있으면 건너뛰어 한도 중단 뒤 이어 돌릴 수 있습니다.",
+      "input": "영상, 기록 이름, 반복 번호",
+      "output": "runs/v1_judge/<영상>/<기록>/r<n>/result.json",
+      "reason": "같은 기록을 여러 번 판정해야 루프 전후 차이가 판정 잡음보다 큰지 볼 수 있습니다.",
+      "question": "한도에 걸리면 어떻게 되나요?",
+      "answer": "답이 틀렸고 STOP이 서 있으면 result.json을 쓰지 않고 RuntimeError로 멈춥니다. 한도 실패가 판정 실패로 저장되지 않으므로 다음 실행이 그 기록만 다시 판정합니다. 작업은 반복 번호 순으로 보내 1회차가 먼저 갖춰집니다.",
+      "next": [
+        "score"
+      ]
+    },
+    {
+      "id": "score",
+      "title": "8. 루프 전후 판단",
+      "source_ids": [
+        "score"
+      ],
+      "explanation": "영상마다 Δ = 루프 후 3회 평균 − 루프 전 3회 평균 완결성을 구합니다. 9편 평균과 영상 부트스트랩 95% 구간, 오른 영상 수로 사전 등록 판단 문구를 고릅니다. 손질·조리·완성·extractable 비율 전후도 같이 냅니다.",
+      "input": "판정 답(answers)",
+      "output": "results.json의 q2_loop",
+      "reason": "점수 평균 하나가 아니라 영상별 Δ와 판정 잡음을 함께 보여 주기 위해서입니다.",
+      "question": "Δ가 양수면 루프가 좋다는 뜻인가요?",
+      "answer": "아닙니다. 판독·루프·판정이 모두 gpt-6-astra라서 \"같은 모델이 보기에 레시피다워졌다\"만 뜻합니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "judge",
+      "to": "record",
+      "kind": "calls",
+      "source_ids": [
+        "judge",
+        "record"
+      ]
+    },
+    {
+      "from": "record",
+      "to": "variant",
+      "kind": "calls",
+      "source_ids": [
+        "record",
+        "variant"
+      ]
+    },
+    {
+      "from": "loopkeep",
+      "to": "record",
+      "kind": "data_flow",
+      "source_ids": [
+        "loopkeep",
+        "record"
+      ]
+    },
+    {
+      "from": "judge",
+      "to": "claude",
+      "kind": "calls",
+      "source_ids": [
+        "judge",
+        "claude"
+      ]
+    },
+    {
+      "from": "judge",
+      "to": "score",
+      "kind": "data_flow",
+      "source_ids": [
+        "judge",
+        "score"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-469",
+    "walkthrough_id": "S15P31E109-469",
+    "snapshot_digest": "f781b4e9ec115372d99e5c542e7d3c55b2fae4c1c1c9e855ebc5452528cd26cb"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

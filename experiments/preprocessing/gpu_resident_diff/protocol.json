@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-11",
+  "repeats": 3,
+  "sample_fps": 2,
+  "decoder_batch_size": 32,
+  "decoder_buffer_size": 64,
+  "compute_batch_size": 32,
+  "source_resolution": [
+    1280,
+    720
+  ],
+  "signal_resolution": [
+    320,
+    180
+  ],
+  "pixel_rule": "Native 8-bit Y luma plane, exact decimation y[::4,::4]; no RGB/HSV or Gaussian blur",
+  "score_rule": "mean(abs(current_Y - previous_Y))/255; reset at clip edges",
+  "gpu_path": "NVDEC device frames -> zero-copy DLPack -> GPU luma selection/copy -> CUDA absdiff/mean -> CPU score vector",
+  "cuda_compute_library": "PyTorch CUDA; installed OpenCV has no CUDA support",
+  "timing": "Includes decoder construction/teardown, full sequential decode, selected-frame processing, synchronization, final score download; excludes imports and one-time CUDA warmup",
+  "caching": "Warm repeated file-cache runs; backend order rotates per repeat",
+  "limits": [
+    "Luma-only decimation benchmark is different from previous BGR-gray/blur/HSV experiment",
+    "GPU batch32 groups up to 16 seconds of source samples; offline throughput, not per-frame response latency",
+    "Peak PyTorch memory excludes NVDEC driver allocations",
+    "No semantic accuracy or labeling performance measured"
+  ]
+}

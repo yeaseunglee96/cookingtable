@@ -1,0 +1,240 @@
+{
+ "schema_version": "1.0",
+ "id": "S15P31E109-522",
+ "title": "계정 삭제를 서버가 기록·재시도하는 세 서비스 삭제 흐름",
+ "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-522",
+ "issues": [
+  {
+   "key": "S15P31E109-522",
+   "url": "https://ssafy.atlassian.net/browse/S15P31E109-522",
+   "relation": "implements"
+  }
+ ],
+ "snapshot": {
+  "head": "4ea917fa9db8cdaa7a6c4459c2516cfeee25465a",
+  "dirty": false,
+  "digest": "adeecbe75375e9218288c41f03940dddeccf51125f6857223333f243a8bf55cc",
+  "mode": "commit-blob-hashes"
+ },
+ "sources": {
+  "request": {
+   "path": "db/prototypes/account_deletion_v1/schema.sql",
+   "sha256": "fbdf61eac565a86cb9a5529247c96ebb34b947cbcf6e850303340f89d3b422a7",
+   "start_line": 18,
+   "end_line": 70
+  },
+  "claim": {
+   "path": "db/prototypes/account_deletion_v1/schema.sql",
+   "sha256": "fbdf61eac565a86cb9a5529247c96ebb34b947cbcf6e850303340f89d3b422a7",
+   "start_line": 71,
+   "end_line": 119
+  },
+  "auth-end": {
+   "path": "db/prototypes/account_deletion_v1/schema.sql",
+   "sha256": "fbdf61eac565a86cb9a5529247c96ebb34b947cbcf6e850303340f89d3b422a7",
+   "start_line": 120,
+   "end_line": 137
+  },
+  "app": {
+   "path": "db/prototypes/account_deletion_v1/schema.sql",
+   "sha256": "fbdf61eac565a86cb9a5529247c96ebb34b947cbcf6e850303340f89d3b422a7",
+   "start_line": 139,
+   "end_line": 182
+  },
+  "req-purge": {
+   "path": "db/prototypes/account_deletion_v1/schema.sql",
+   "sha256": "fbdf61eac565a86cb9a5529247c96ebb34b947cbcf6e850303340f89d3b422a7",
+   "start_line": 184,
+   "end_line": 254
+  },
+  "driver": {
+   "path": "db/prototypes/account_deletion_v1/check.mjs",
+   "sha256": "b0417f6632e8cb9e28c45c6202e79ec7bfd89a4ae841bbd3be0425f5fcb1d127",
+   "start_line": 139,
+   "end_line": 176
+  },
+  "snapshot": {
+   "path": "db/prototypes/account_deletion_v1/check.mjs",
+   "sha256": "b0417f6632e8cb9e28c45c6202e79ec7bfd89a4ae841bbd3be0425f5fcb1d127",
+   "start_line": 106,
+   "end_line": 126
+  }
+ },
+ "steps": [
+  {
+   "id": "request",
+   "title": "삭제 요청을 서버에 먼저 남긴다",
+   "source_ids": [
+    "request"
+   ],
+   "explanation": "로그인 DB에 deletion_request 한 줄과 단계 다섯 개(block_app·block_request, purge_app·purge_request, purge_auth)를 만듭니다. 같은 사람에게 진행 중인 요청은 부분 고유 인덱스로 하나뿐이라, 두 번 눌러도 기존 요청 id가 돌아옵니다. 같은 트랜잭션에서 갱신 토큰을 모두 끊어 새 접근 토큰이 나가지 않게 합니다.",
+   "input": "owner_id, 새 요청 id",
+   "output": "진행 중인 요청 id",
+   "reason": "지금은 휴대폰이 두 서비스를 차례로 부르기 때문에 중간에 끊기면 서버에 아무 기록도 남지 않고 일부만 지워집니다.",
+   "question": "두 기기에서 동시에 누르면 요청이 두 개 생기지 않나요?",
+   "answer": "부분 고유 인덱스가 두 번째 INSERT를 막고, 함수가 unique_violation을 잡아 먼저 생긴 요청 id를 돌려줍니다. PostgreSQL 16 두 연결 시험으로 확인했습니다.",
+   "next": [
+    "claim"
+   ]
+  },
+  {
+   "id": "claim",
+   "title": "처리기가 단계를 맡고 결과를 남긴다",
+   "source_ids": [
+    "claim"
+   ],
+   "explanation": "claim_deletion_step은 앞 순번이 모두 끝났고, 다시 할 시각이 됐고, 맡은 사람이 없는 단계 하나를 FOR UPDATE SKIP LOCKED로 집어 lease_epoch를 1 올립니다. finish_deletion_step은 번호가 다르면 stale_lease로 거절하고, 실패면 10초·20초·40초 … 최대 1시간 뒤로 미룹니다. 모든 단계가 끝나면 요청을 done으로 바꿉니다.",
+   "input": "처리기 이름, 현재 시각",
+   "output": "맡은 단계와 번호 / 기록 결과",
+   "reason": "처리기가 멈추거나 여러 대가 돌아도 같은 단계를 둘이 하거나 늦은 결과가 덮어쓰지 않게 하려는 것입니다.",
+   "question": "처리기가 단계를 맡은 채 죽으면요?",
+   "answer": "lease_until(60초)이 지나면 다른 처리기가 번호를 올려 다시 맡습니다. 죽은 처리기의 결과가 나중에 와도 번호가 달라 거절됩니다.",
+   "next": [
+    "app",
+    "req-purge"
+   ]
+  },
+  {
+   "id": "app",
+   "title": "앱 DB: 차단한 뒤 지운다",
+   "source_ids": [
+    "app"
+   ],
+   "explanation": "block_owner가 owner_tombstone에 넣으면 API는 410으로 거절하고, 트리거가 같은 owner_id의 app_user 생성을 막습니다. purge_owner는 차단이 먼저 돼 있어야 하고, 지금 DELETE /me와 같은 12개 표를 지웁니다. 몇 번을 불러도 결과가 같습니다.",
+   "input": "owner_id(문자열)",
+   "output": "'done'",
+   "reason": "접근 토큰은 1시간 유효하므로, 막지 않고 지우면 지운 뒤에 데이터가 다시 생길 수 있습니다.",
+   "question": "리워드 원장은요?",
+   "answer": "아직 병합 전(!386)이라 이 설계안에는 없습니다. 들어오면 세법상 보존을 위해 가명 처리하는 줄이 더해집니다(README 4절).",
+   "next": [
+    "auth-end"
+   ]
+  },
+  {
+   "id": "req-purge",
+   "title": "분석 요청 DB: 파일을 대기열에 넣고 행을 지운다",
+   "source_ids": [
+    "req-purge"
+   ],
+   "explanation": "행을 지우기 전에 입력 영상(input/), 조각 폴더(upload/), 결과 파일(artifact/) 경로를 file_delete에 넣습니다. 그다음 외래 키 순서로 공개 초안·요청·시도·결과·업로드·입력 행을 지웁니다. 대기열에 아직 지워지지 않은 파일이 있으면 files_pending을 돌려주고, 조정자는 이 단계를 끝내지 않고 다시 부릅니다.",
+   "input": "owner_id(문자열)",
+   "output": "'files_pending' 또는 'done'",
+   "reason": "지금 분석 요청 서비스에는 삭제 기능이 없어 계정을 지워도 영상과 결과가 남습니다. 연구 등록부(research_*)는 팀 연구원의 기록이라 대상에서 뺐습니다.",
+   "question": "파일을 지웠다고 어떻게 믿나요?",
+   "answer": "파일 처리기가 지운 뒤 실제로 없는지 확인해야 deleted_at을 채웁니다. 검사에서 한 파일의 첫 삭제를 실패시켜 단계가 끝나지 않는 것을 확인했습니다.",
+   "next": [
+    "auth-end"
+   ]
+  },
+  {
+   "id": "auth-end",
+   "title": "로그인 연결은 맨 마지막에",
+   "source_ids": [
+    "auth-end"
+   ],
+   "explanation": "login_blocked는 지우는 동안 같은 소셜 계정의 재로그인을 막습니다. purge_owner는 owner_link·refresh_token·app_login_code를 지우되 deletion_request는 남깁니다. deletion_stuck은 8번 넘게 실패했거나 하루가 지난 단계를 오류 코드와 함께 보여 줍니다.",
+   "input": "owner_id(uuid)",
+   "output": "'done', 운영자 목록",
+   "reason": "먼저 지우면 재로그인 때 같은 owner_id를 다시 받아 지우는 중인 데이터와 섞일 수 있습니다. 남긴 요청 기록은 백업 복원 뒤 다시 지우는 근거입니다.",
+   "question": "남긴 요청 기록은 개인정보인가요?",
+   "answer": "무작위 UUID인 owner_id와 시각·단계·오류 코드만 있습니다. 보존 기간은 백업 보존 기간과 함께 정해야 합니다(README 6절).",
+   "next": [
+    "driver"
+   ]
+  },
+  {
+   "id": "driver",
+   "title": "검사: 조정자와 파일 처리기 흉내",
+   "source_ids": [
+    "driver"
+   ],
+   "explanation": "CALL은 단계 이름을 각 서비스의 SQL 함수에 연결하고, outage로 서비스 장애를, stuckFile로 파일 삭제 실패를 흉내 냅니다. run은 맡기·부르기·기록을 한 번 하고, fileWorker는 파일을 지운 뒤 없을 때만 deleted_at을 채웁니다.",
+   "input": "가짜 시각",
+   "output": "단계 결과",
+   "reason": "실제 HTTP와 파일 시스템 없이도 재시도·순서·펜스를 시각을 바꿔 가며 확인하려는 것입니다.",
+   "question": "실제 HTTP 호출도 검증했나요?",
+   "answer": "아니요. 서비스 사이 호출·인증·실제 파일 삭제는 범위 밖입니다(README 5절 확인하지 않은 것).",
+   "next": [
+    "snapshot"
+   ]
+  },
+  {
+   "id": "snapshot",
+   "title": "검사: 44개 표를 지우기 전후로 비교",
+   "source_ids": [
+    "snapshot"
+   ],
+   "explanation": "남길 사람만 있을 때 세 스키마의 모든 표를 행 수와 내용 md5로 찍고, 지울 사람을 모든 표에 만든 뒤 삭제를 끝내고 다시 찍어 똑같은지 봅니다. 삭제 장치 표(요청·단계·차단·대기열)만 뺍니다.",
+   "input": "세 스키마",
+   "output": "표별 '행 수:해시'",
+   "reason": "지울 표를 하나 빠뜨리거나 남의 행을 지우면 바로 드러나게 하려는 것입니다. refresh_token 지우기를 일부러 빼면 이 비교가 실패하는 것을 확인했습니다.",
+   "question": "새 표가 생기면요?",
+   "answer": "information_schema에서 표 목록을 읽으므로 새 마이그레이션의 표도 자동으로 비교 대상이 됩니다. 지우기에 넣지 않으면 검사가 실패합니다.",
+   "next": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "request",
+   "to": "claim",
+   "kind": "reading_order",
+   "source_ids": [
+    "request",
+    "claim"
+   ],
+   "explanation": "기록된 단계를 처리기가 맡습니다."
+  },
+  {
+   "from": "claim",
+   "to": "app",
+   "kind": "calls",
+   "source_ids": [
+    "claim",
+    "app"
+   ],
+   "explanation": "block_app·purge_app 단계가 앱 서비스를 부릅니다."
+  },
+  {
+   "from": "claim",
+   "to": "req-purge",
+   "kind": "calls",
+   "source_ids": [
+    "claim",
+    "req-purge"
+   ],
+   "explanation": "block_request·purge_request 단계가 분석 요청 서비스를 부릅니다."
+  },
+  {
+   "from": "req-purge",
+   "to": "auth-end",
+   "kind": "reading_order",
+   "source_ids": [
+    "req-purge",
+    "auth-end"
+   ],
+   "explanation": "2순번이 모두 끝나야 로그인 연결을 지웁니다."
+  },
+  {
+   "from": "driver",
+   "to": "snapshot",
+   "kind": "data_flow",
+   "source_ids": [
+    "driver",
+    "snapshot"
+   ],
+   "explanation": "흉내 낸 삭제가 끝난 뒤 표를 비교합니다."
+  }
+ ],
+ "action": {
+  "type": "code_reading.open",
+  "method": "GET",
+  "href": "/read/S15P31E109-522",
+  "walkthrough_id": "S15P31E109-522",
+  "snapshot_digest": "adeecbe75375e9218288c41f03940dddeccf51125f6857223333f243a8bf55cc"
+ },
+ "limitations": [
+  "설계안입니다. 운영 코드·마이그레이션은 바꾸지 않았습니다.",
+  "서비스 사이 HTTP·인증, 실제 파일 삭제, 운영 DB 상태는 확인하지 않았습니다.",
+  "검사는 로컬 PGlite와 Docker postgres:16에서만 돌렸습니다."
+ ]
+}

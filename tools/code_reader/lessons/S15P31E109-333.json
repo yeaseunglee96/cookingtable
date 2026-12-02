@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-333",
+  "title": "휴대폰 구글 로그인 복귀",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-333",
+  "snapshot": {
+    "head": "ee9dd2212662f7b98f9ecd41ad1b288b158a96aa",
+    "dirty": true,
+    "digest": "eab0bb8a2e54f084a0853dfdab26be453cbc5b5ea7f8a1502db6a09b92dc0a05",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "intent": {
+      "path": "apps/cooking_app/src/app/+native-intent.tsx",
+      "sha256": "700a9e9a1a1bc02254aa955b3dd8bea4d1feb2ee76f6114efe10abe9f1c74217",
+      "start_line": 6,
+      "end_line": 9
+    },
+    "login": {
+      "path": "apps/cooking_app/src/lib/auth.native.ts",
+      "sha256": "214baf660ac5f92f7745f729dfe9146616d6f508b911819629e8d5f227711997",
+      "start_line": 62,
+      "end_line": 64
+    }
+  },
+  "steps": [
+    {
+      "id": "intent",
+      "title": "앱으로 들어온 로그인 링크 가로채기",
+      "source_ids": [
+        "intent"
+      ],
+      "explanation": "휴대폰 시스템이 cooking-record://auth?code=... 로 앱을 열면 expo-router가 auth라는 화면을 찾다가 Unmatched Route를 띄웠습니다. 이 함수가 그 링크를 먼저 받아 보관하고 설정 화면으로 보냅니다.",
+      "input": "앱을 연 링크",
+      "output": "설정 화면 + 보관된 로그인 링크",
+      "reason": "10-30 휴대폰 구글 로그인 후 Unmatched Route 화면(사용자 보고)",
+      "question": "카카오는 왜 괜찮았나요?",
+      "answer": "카카오는 앱 안 브라우저 세션으로 돌아와 openAuthSessionAsync가 링크를 직접 받았습니다.",
+      "next": [
+        "login"
+      ]
+    },
+    {
+      "id": "login",
+      "title": "브라우저가 놓친 링크로 로그인 마치기",
+      "source_ids": [
+        "login"
+      ],
+      "explanation": "브라우저 세션이 success 대신 dismiss를 돌려줘도 1.5초 안에 보관된 링크가 오면 그 코드로 토큰을 받습니다.",
+      "input": "openAuthSessionAsync 결과",
+      "output": "로그인 코드",
+      "reason": "구글이 시스템 링크로 돌아오는 경우",
+      "question": "링크가 두 번 쓰이지 않나요?",
+      "answer": "takeAuthLink가 한 번 꺼내면 지우고, 로그인 시작 때도 지웁니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-333",
+    "walkthrough_id": "S15P31E109-333",
+    "snapshot_digest": "eab0bb8a2e54f084a0853dfdab26be453cbc5b5ea7f8a1502db6a09b92dc0a05"
+  },
+  "limitations": [
+    "앱이 로그인 도중 완전히 종료됐다가 다시 열리면 PKCE 검증값이 사라져 다시 로그인해야 함",
+    "휴대폰 실제 확인은 새 APK에서",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

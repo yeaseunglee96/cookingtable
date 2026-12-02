@@ -1,0 +1,92 @@
+{
+  "status": "automatic_analysis_complete_actual_agent_frame_review_pending",
+  "started_utc": "2026-10-20T15:46:31.531679+00:00",
+  "execution_code_commit": "7a076fc728f1dbd48b2d57aede3d994b082b0812",
+  "pid": 27560,
+  "create_time": 1792511189.9990718,
+  "command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "watch_projected_path_post.py"
+  ],
+  "original_check_supervisor": {
+    "pid": 34316,
+    "create_time": 1792510951.1554916,
+    "command": [
+      "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-u",
+      "watch_projected_path_checks.py"
+    ]
+  },
+  "original_check_launch_sha256": "3019b61e8e0a3de42900a75b1887fe0553536a2312f574d3767a62461299034d",
+  "source_hashes": {
+    "analyze_run.py": "3eb682bb5219873fb5bb7d5db2a0b4be42a7fd857fbb3396cdc8efb2b060b45c",
+    "compare_runs.py": "ff3dbb9bfb431298caab0aea38d29236b768bc2851208c5931389b03b9f262e2",
+    "evaluate_projected_path_tolerances.py": "9ebb7d8b8a59f4c55d06c7cddfa10c6ddf16882c502694bfb97edf6d4d442ecb",
+    "export_projected_path_condition.py": "99fbd6a210faced32344c4ac7e4b4455d2951ca5dc8b418aa7d1eb57f121fa3d",
+    "extract_unmatched_predictions.py": "6d7a8c64c8086e80a7a911895fb5f6166fb0c00985d02e2c1e2e326d61c0da83",
+    "frequency_assignment_bounds.py": "9267a3a524f0f9bd30ddfdf86152e208bfedf59b704b4d5666e3267a5bb24a2d",
+    "inventory_projected_path_review.py": "30c1e56916ec51047c0d67a6b5855355eacd733ccb799354f9199c0ef8396dcb",
+    "make_viewer.py": "1be6d18b7d22297e518e8ca386eca29e7322ec3ad0a3b32f0e365579410ac6f8",
+    "postprocess_projected_paths.py": "726ac77b46fa6f5312e4b56c4ca9d56a95513f9ef37110ed57874b2dc4aec60f",
+    "report_projected_path_conditions.py": "cbf683edda13bf86499dff263ced13093626ffabe9f63e3ebd68cd05637c1480",
+    "report_projected_path_strata.py": "7be154681ecd0f5f675ee96cdbac4b6aa8b5769f8b3f6e8808a934a2fe0c252c",
+    "selected_tolerance_diagnostic.py": "048af202eff015828c59a8e1345097011dc92011e8818dc64af17af538d3c9d4",
+    "verify_interval_matching.py": "3c26d71ead35274bb0eae8ec9a8770c9e984ed3dba3464dfcb5007079ae6d7d4",
+    "verify_viewer.cjs": "97ec6240c914c1bc9ef0919664a211f578773a8adeb265c1c5240d166215a398",
+    "watch_projected_path_checks.py": "0faadfaedca7d3b5e2da146fd603a400f800f4d627da70b68e61f870045df452",
+    "watch_projected_path_post.py": "60a345a19d0746e360be0353c1fad35e5c2978ec0e2b25e774d0ab396a09ae52"
+  },
+  "completed_steps": [
+    {
+      "name": "post",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\postprocess_projected_paths.py",
+        "--run-id",
+        "20261021_wave56_projected_paths32"
+      ],
+      "pid": 17344,
+      "create_time": 1792514830.573538,
+      "stdout": "pipeline_receipts/w56_post_chain/1.out.txt",
+      "stderr": "pipeline_receipts/w56_post_chain/1.err.txt",
+      "exit_code": 0,
+      "seconds": 284.73775689999457,
+      "stdout_sha256": "036eab96096f51ce70195b1106b6b6799e0afa36f5098b56e5874b28a7a0e275",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "inventory",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\inventory_projected_path_review.py",
+        "20261021_wave56_projected_paths32",
+        "--prior",
+        "20261020_wave55_segment_paths32"
+      ],
+      "pid": 30796,
+      "create_time": 1792515115.3381112,
+      "stdout": "pipeline_receipts/w56_post_chain/2.out.txt",
+      "stderr": "pipeline_receipts/w56_post_chain/2.err.txt",
+      "exit_code": 0,
+      "seconds": 0.8116468999942299,
+      "stdout_sha256": "0247ce9613559af198330ee6ebc7bdf509e4a41dd31d144f251c97fd4a03baf5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "current_step": null,
+  "agent_frame_review_complete": false,
+  "paid_calls": 0,
+  "last_observed_utc": "2026-10-20T16:47:06.534017+00:00",
+  "original_check_supervisor_live": true,
+  "last_chain_status": "running_independent_checks",
+  "last_checked_status": "running",
+  "observation_problem": null,
+  "checked_observation_problem": null,
+  "seconds": 3924.6186780999997,
+  "checked_pipeline_sha256": "cb13b954b5ea15c953750eb4273faebd01cf2a2bc88fd51bbec972bebc9673b0",
+  "completed_check_chain_sha256": "730a80676b3783c061804e2cbd29721ab3be4524a1e1f9f6aba35273e225ca78",
+  "completed_utc": "2026-10-20T16:51:56.150184+00:00"
+}

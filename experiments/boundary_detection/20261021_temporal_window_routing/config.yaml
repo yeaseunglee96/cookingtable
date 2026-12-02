@@ -1,0 +1,52 @@
+# 개발(dev 3편)에서 정하는 값은 freeze 전까지 바뀔 수 있다. heldout 실행 전에 이 파일의 SHA-256을 README에 고정한다.
+analysis_fps: 4
+work_long_side: 640
+
+pan:
+  yolo_weights: yolov8s-worldv2.pt
+  classes: [frying pan, pot, wok]
+  conf: 0.15
+  detect_fps: 1
+
+candidates:
+  signal: pan_hs_change          # pan_hs_change | pan_motion
+  hist_bins: [16, 8]             # H, S
+  before_after_s: [1.5, 2.5]     # t-2.5~t-1.5 평균 vs t+1.5~t+2.5 평균
+  min_distance_s: 3.0
+  per_minute: 8                  # 점수 상위, 분당 후보 수 예산
+
+window:
+  offsets_s: [-2.0, -0.5, 0.5, 2.0]
+  windows_per_call: 6
+
+overview:
+  every_s: 10
+  prompt: |
+    These frames are sampled every 10 seconds from a silent cooking video, each preceded by its video_time_s.
+    List every distinct ingredient, oil, sauce or seasoning that is added into the pan, pot or wok at some point in the video.
+    Use short English names (one or two words). Return JSON only: {"ingredients": ["..."]}.
+
+window_prompt: |
+  Each numbered window shows 4 frames from a silent cooking video around one moment, in time order (before → after), each labelled with video_time_s.
+  For each window, decide whether a new ingredient, oil, sauce or seasoning is put into the pan, pot or wok during that window (compare the first and last frames and look for the pouring or dropping action).
+  Ingredients seen in this video: {ingredients}. Use one of these names, or another short English name if none fits.
+  Stirring, flipping or food that was already in the pan is not an addition.
+  Return JSON only: {"windows": [{"window": <number>, "added": "<ingredient or none>"}]}.
+
+gemini:
+  model: gemini-3.8-flash
+  thinking_level: medium
+  temperature: 0
+  max_output_tokens: 8192
+  image_long_side: 640
+  media_resolution: MEDIA_RESOLUTION_LOW   # null이면 기본(1,100토큰/장), LOW는 264토큰/장 (2026-10-21 측정)
+
+baseline:
+  fps: 1
+  frames_per_call: 12
+  long_side: 640
+  # 이전 실험 기준선과 동일한 프롬프트
+  prompt: |
+    These are consecutive frames sampled at 1 fps from a silent cooking video. Each image is preceded by its video_time_s.
+    List every moment where an ingredient (including oil, sauce or seasoning) is being added into the pan, pot or wok.
+    Return JSON only: {"events": [{"time_s": <number>, "ingredient": "<one or two English words>"}]}. Return {"events": []} if none.

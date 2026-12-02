@@ -1,0 +1,143 @@
+{
+  "author": "에이전트",
+  "human_reviewed": false,
+  "all_selected_new_v3_ep2_initial_recipes_read": 10,
+  "all_v2_ep1_initial_recipes_read": 10,
+  "all_guard_additions_reviewed": 10,
+  "primary_selection_unchanged": "v3 ep2 selected using dev6 only; confirmation did not reselect checkpoint",
+  "quality_decision": "신규 가중치 단독 교체는 추천하지 않고 기존 가중치와 근거 보존층을 제안한다.",
+  "learned_gains": [
+    "v3 ep2는8284ba의 초반cut fish와 후반mix rice, adef4e의pour cup을 남겼다.",
+    "개발 관측 보존76.6→86.7%, 확인93.3→94.8%. 모델의 경계·문구 능력을 같은 점수로 합치지 않는다."
+  ],
+  "learned_losses": [
+    "확인4 경계F1 .392894→.300, 재현율 .385417→.254861.",
+    "d4fdd2 마지막arrange plate와886cc7 cut garlic/pour eggs 등이 새 모델 요약에서 빠짐.",
+    "bcf4b4의press_food cloth와bfb의faucet faucet 등 앞단 문구 문제를 그대로 전파할 수 있음."
+  ],
+  "guard_review": {
+    "baseline": "v3 previous S4 ep2 initial",
+    "original_boundary_and_wording_invariants": true,
+    "added_fact_phase_pairs": 51,
+    "new_model_calls": 0,
+    "character_increase_fraction": 0.08986486486486478,
+    "literal_critical_support": "100% by direct copying design, not learned recipe accuracy",
+    "note": "신규2B 제안을 근거로 합치는 방식도 비교했지만 단순 보존층이 더 많은 누락을 적은 비용으로 회복했다.",
+    "excluded_example": "press_food cloth는 도구·천 대상 준비 동작으로 새 레시피 사실에 자동 추가하지 않음.",
+    "remaining": "S3의 음식명 오인·용기 관계·양·열·익음·clip 밖 맥락의 진실은 확인하지 못함. 기존 문구도 사실 인증으로 승격하지 않음."
+  },
+  "per_clip_anchor_checks": [
+    {
+      "clip": "ai100-886cc7d97a57",
+      "agent_selected_anchor_phrases": [
+        "cut garlic",
+        "pour eggs",
+        "add vegetables",
+        "transfer chicken"
+      ],
+      "missing_phrases": [],
+      "guard_recipe_sha256": "64b24a1ac4257fbff8112d6e1b2a1ec88ee1c7a20d72f788f0316d44012bb257"
+    },
+    {
+      "clip": "ai100-58f1dc67930d",
+      "agent_selected_anchor_phrases": [
+        "cut fish",
+        "cut tofu",
+        "arrange plate"
+      ],
+      "missing_phrases": [],
+      "guard_recipe_sha256": "55f8251d1f23d343758a330fe092c6ed8430115adae0e1f23e6312238087f6aa"
+    },
+    {
+      "clip": "ai100-bfb2511bda67",
+      "agent_selected_anchor_phrases": [
+        "cut fish",
+        "cut garlic",
+        "add vegetables",
+        "transfer food"
+      ],
+      "missing_phrases": [],
+      "guard_recipe_sha256": "e0b72b044ea80b67a8ac70e5bcd5b84ff2ae3cd72bd92b60d48f945260ee804c"
+    },
+    {
+      "clip": "ai100-d4fdd2125c99",
+      "agent_selected_anchor_phrases": [
+        "add noodles",
+        "transfer noodles",
+        "arrange plate"
+      ],
+      "missing_phrases": [],
+      "guard_recipe_sha256": "af5f9918acf3f10268784e75ba76e4b2fd531885b473d2c78babde4186dc7357"
+    },
+    {
+      "clip": "ai100-28fc50c99abf",
+      "agent_selected_anchor_phrases": [
+        "add meat",
+        "stir noodles",
+        "arrange spaghetti"
+      ],
+      "missing_phrases": [],
+      "guard_recipe_sha256": "87e544ea10313c82a28ac5f31be16f66c3aed616d0cbe92eb2c10049dc17f2d9"
+    },
+    {
+      "clip": "ai100-8284ba8a664c",
+      "agent_selected_anchor_phrases": [
+        "cut fish",
+        "mix rice"
+      ],
+      "missing_phrases": [],
+      "guard_recipe_sha256": "8f3f429926fab56952de6ee9117619351b6c84bff79efd3983254c580ec2bd56"
+    },
+    {
+      "clip": "ai100-adef4ef8b4ba",
+      "agent_selected_anchor_phrases": [
+        "whisk egg",
+        "pour eggs",
+        "pour cup"
+      ],
+      "missing_phrases": [],
+      "guard_recipe_sha256": "0bd3c017b06e7b0bb7559e3c5280feafdb52f10bfd9933bbd2f94bd9663e3c94"
+    },
+    {
+      "clip": "ai100-b50c4ff11275",
+      "agent_selected_anchor_phrases": [
+        "cut cucumber",
+        "cut garlic",
+        "lift strainer",
+        "pour bowl"
+      ],
+      "missing_phrases": [],
+      "guard_recipe_sha256": "bc478ee75e5b5e1d14fe4aea630e922651996a1a19236b7535e165a767bb4ff5"
+    },
+    {
+      "clip": "ai100-bcf4b4eacff3",
+      "agent_selected_anchor_phrases": [
+        "stir eggs",
+        "pour bowl"
+      ],
+      "missing_phrases": [],
+      "guard_recipe_sha256": "954bc7f9c77f6361a71cada86e8bcda0e008633097619c8bd294c32763a1d4d1"
+    },
+    {
+      "clip": "ai100-499881c091ea",
+      "agent_selected_anchor_phrases": [
+        "mix fish",
+        "cut vegetable",
+        "mix egg",
+        "arrange egg"
+      ],
+      "missing_phrases": [],
+      "guard_recipe_sha256": "27c9f06f9b179ec9875920f102336f8811730cc79b6d028e256bcdd514c9acc2"
+    }
+  ],
+  "posthoc": true,
+  "independent_semantic_accuracy": "미측정. 사람이 실제 조리한 시험과 원본 전수 검수 아님.",
+  "raw_contract_review": {
+    "old_adapter_clips_with_order_or_duplicates": 2,
+    "selected_ep2_clips_with_order_or_duplicates": 0,
+    "old_confirm_raw_f1": 0.36048686048686046,
+    "old_confirm_canonical_f1": 0.3928942678942679,
+    "new_confirm_raw_and_canonical_f1": 0.3,
+    "evidence": "raw_diagnostic.json"
+  }
+}

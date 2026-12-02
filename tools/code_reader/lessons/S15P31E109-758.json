@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-758",
+  "title": "rating_export 평가 제외 복구",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-758",
+  "issues": [
+    {
+      "key": "S15P31E109-758",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-758",
+      "relation": "implements"
+    }
+  ],
+  "snapshot": {
+    "head": "7bc30bf297689dc940903a5bbd1aaa952e46c0ff",
+    "dirty": false,
+    "digest": "f4bff2fd40bb8e5c48d2adf8120d9951e7d767bc6f23e08904565d187284baf3",
+    "mode": "commit-blob-hashes"
+  },
+  "sources": {
+    "why": {
+      "path": "services/app-service/src/main/resources/db/migration/V46__rating_export_evaluation_boundary.sql",
+      "sha256": "1f225889072e7f407df7b1876d0a64f46b6798b3c094a97fabb7802193486969",
+      "start_line": 1,
+      "end_line": 4,
+      "commit": "7bc30bf297689dc940903a5bbd1aaa952e46c0ff"
+    },
+    "cond": {
+      "path": "services/app-service/src/main/resources/db/migration/V46__rating_export_evaluation_boundary.sql",
+      "sha256": "1f225889072e7f407df7b1876d0a64f46b6798b3c094a97fabb7802193486969",
+      "start_line": 41,
+      "end_line": 43,
+      "commit": "7bc30bf297689dc940903a5bbd1aaa952e46c0ff"
+    }
+  },
+  "steps": [
+    {
+      "id": "why",
+      "title": "왜 빠졌나",
+      "source_ids": [
+        "why"
+      ],
+      "explanation": "V38은 모집 평가 기록의 별점을 학습 내보내기에서 뺐습니다. V42가 두 축 열을 더하며 V25 정의를 바탕으로 뷰를 다시 만들어 그 조건이 빠졌고, EvaluationMediaIntegrationTest가 평가 기록 1건을 잡았습니다.",
+      "input": "V38·V42 정의",
+      "output": "V46",
+      "reason": "평가 자료가 학습 자료로 나가면 안 됩니다.",
+      "question": "V42 열은요?",
+      "answer": "segment_score, label_score, rating_schema를 같은 순서로 그대로 둡니다(CREATE OR REPLACE VIEW는 열 순서가 같아야 합니다).",
+      "next": [
+        "cond"
+      ]
+    },
+    {
+      "id": "cond",
+      "title": "되살린 조건",
+      "source_ids": [
+        "cond"
+      ],
+      "explanation": "학습 동의가 켜진 기록 가운데 evaluation_record에 없는 기록의 별점만 내보냅니다.",
+      "input": "result_rating",
+      "output": "rating_export",
+      "reason": "평가 기록의 별점은 평가·IR 쪽에서만 씁니다.",
+      "question": "이미 내보낸 자료는요?",
+      "answer": "뷰라서 행을 바꾸지 않습니다. V42 배포 전이라 운영에서 섞여 나간 적은 없습니다(운영은 V25).",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "why",
+      "to": "cond",
+      "kind": "reading_order",
+      "source_ids": [
+        "why",
+        "cond"
+      ],
+      "explanation": "다음으로 읽습니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-758",
+    "walkthrough_id": "S15P31E109-758",
+    "snapshot_digest": "f4bff2fd40bb8e5c48d2adf8120d9951e7d767bc6f23e08904565d187284baf3"
+  },
+  "limitations": [
+    "content_feedback_export는 V38 뒤 다시 만든 적이 없어 바꾸지 않았습니다."
+  ]
+}

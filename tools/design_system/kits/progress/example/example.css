@@ -1,0 +1,33 @@
+/* 진행 표시 키트 예시 페이지. 지면·글꼴은 ../../../app.css(디자인 시스템 페이지)를 그대로 쓴다. */
+.ex-ctl { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: var(--ink2); margin-left: auto; }
+.ex-ctl input { width: 160px; accent-color: var(--blue); }
+.ex-ctl output { min-width: 3.2em; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); }
+.ex-theme { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+.ex-hero { padding: 40px 0 8px; max-width: 760px; }
+.ex-kicker { font-family: var(--mono); font-size: 13px; color: var(--muted); margin: 0; }
+.ex-hero h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.1; letter-spacing: -.03em; margin: 8px 0 16px; }
+.ex-hero p { color: var(--ink2); margin: 0; }
+.ex-sec { padding: 40px 0 8px; }
+.ex-sec h2 { font-size: 28px; letter-spacing: -.02em; margin: 0 0 16px; }
+.ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 12px; }
+.ex-card { background: var(--tile); border-radius: 22px; padding: 22px; display: grid; grid-template-rows: 1fr auto; gap: 18px; min-height: 220px; }
+.ex-demo { display: grid; align-content: center; justify-items: stretch; }
+.ex-demo.center { justify-items: center; }
+.ex-card footer { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.ex-card footer b { font-size: 15px; }
+.ex-card footer span { font-size: 13px; color: var(--muted); text-align: right; }
+.ex-card details { grid-column: 1 / -1; font-size: 13px; }
+.ex-card summary { cursor: pointer; color: var(--blue); }
+.ex-card pre { margin: 8px 0 0; padding: 12px; border-radius: 12px; background: #fff; overflow: auto; font: 12px/1.5 var(--mono); white-space: pre-wrap; }
+.ex-use ol { margin: 0; padding-left: 20px; max-width: 820px; } .ex-use li + li { margin-top: 8px; }
+.ex-use code { font-family: var(--mono); font-size: .9em; background: var(--tile); padding: 1px 6px; border-radius: 6px; }
+.ex-use { padding-bottom: 64px; }
+body.is-dark { background: #0f1218; }
+body.is-dark .sheet { background: #151924; color: #eef0f6; }
+body.is-dark .nav { background: rgba(21, 25, 36, .92); }
+body.is-dark .ex-card { background: #1d2230; }
+body.is-dark .ex-card pre, body.is-dark .ex-theme { background: #12151d; color: #eef0f6; border-color: #2f3443; }
+body.is-dark .ex-hero p, body.is-dark .ex-ctl, body.is-dark .nav-links a { color: #c3c8d6; }
+body.is-dark .ex-ctl output, body.is-dark .logo { color: #eef0f6; }
+body.is-dark .ex-use code { background: #1d2230; }
+@media (max-width: 760px) { .nav { flex-wrap: wrap; height: auto; padding: 14px 20px; gap: 12px; } .nav-links { display: none; } .in { padding: 0 20px; } .ex-ctl { margin-left: 0; } }

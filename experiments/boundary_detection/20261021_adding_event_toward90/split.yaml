@@ -1,0 +1,28 @@
+# 2026-10-21 고정. test는 마지막에 한 번만 실행한다. 이후 변경하지 않는다.
+# dev: 이전 두 실험에서 라벨·결과를 본 9편 (개발 자료).
+# test 규칙: dev9와 source_group이 겹치지 않고 ^(adding|add) 라벨 3개 이상인 Dataset 영상 중
+#   source_group마다 최단 1편. 선정 때 라벨 개수만 확인했고 시각·내용은 보지 않았다.
+dev:
+  - sha256-03c4a9ca683f   # 청경채볶음
+  - sha256-07562391322b   # 불고기
+  - sha256-e65db103d9c6   # 필라프_3
+  - sha256-dccab305e722   # 계란채소치즈볶음
+  - sha256-cb17d5707819   # 볶음밥
+  - sha256-6d874b80721c   # 잡채
+  - sha256-42eb79bb7b8d   # 불고기
+  - sha256-4dfe8fdaf17a   # 파스타
+  - sha256-276115a77d94   # 필라프_2
+test:
+  - sha256-085047651fea   # 볶음밥 347s add4
+  - sha256-1664b84896bf   # 볶음면 227s add3
+  - sha256-f8e7f7b814e3   # 볶음밥 256s add7
+  - sha256-237df28acd31   # 파스타 361s add9
+  - sha256-6ab41cfcdba4   # 볶음밥 219s add6
+  - sha256-a4662d08597e   # 김치우동 420s add6
+  - sha256-aa528944a4a3   # 리조또 395s add11
+  - sha256-ae125f5dd5b3   # 리조또 311s add10
+  - sha256-ca2f567d41c9   # 리조또 431s add7
+  - sha256-d9d173a08b13   # 파스타 364s add9
+  - sha256-e278c5b57242   # 불고기 252s add6
+  - sha256-e423d5a17307   # 볶음밥 223s add3
+  - sha256-f52dc07b0853   # 필라프_1 285s add4

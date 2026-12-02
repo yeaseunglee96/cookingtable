@@ -1,0 +1,252 @@
+{
+  "task": "S15P31E109-206",
+  "research_task": "S15P31E109-200",
+  "sources": [
+    {
+      "path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/method_report.md",
+      "sha256": "1285087b7591ff3a4856169327d754fb2086debfcbb45c4058818a4f2350318d",
+      "bytes": 16033
+    },
+    {
+      "path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/native_extension_union_report.md",
+      "sha256": "49c0a4cf52c5d84755b5a559b0bf5e5d32bf29c66e7396839c2afa6408cee572",
+      "bytes": 14476
+    },
+    {
+      "path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/native_extension_union_handoff.json",
+      "sha256": "bd56f1f610e67e3598fb0843fb6c7569975aff9a71f2e4b2d936157aaa0aaebe",
+      "bytes": 1021
+    },
+    {
+      "path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/full_mobile_union_handoff.json",
+      "sha256": "e06158a671b262121b729f955c4c89ad8310e1d8a888d7fa8762591617e768cf",
+      "bytes": 1122
+    },
+    {
+      "path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/train_inner_single_handoff.json",
+      "sha256": "7d647eab4381fe72c052b49284998a3ce6a05e8157e1d2a778ff36cc9e8b9da2",
+      "bytes": 1058
+    },
+    {
+      "path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/label_criteria_frontier_report.md",
+      "sha256": "d24397282f3cac5f614030aaf74b892f521793b9c41fc46928139ee9a50f2653",
+      "bytes": 9322
+    },
+    {
+      "path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/raw_context_diagnostic_report.md",
+      "sha256": "a250fb6b22446c170ac1696a97f48b4201f5ab58a6917f68e5813483c120a292",
+      "bytes": 8933
+    },
+    {
+      "path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/raw_context_diagnostic_handoff.json",
+      "sha256": "030a7b968ceb54fa7207b0a48936308685786653cbae44dcfd17382d35b52d65",
+      "bytes": 4492
+    },
+    {
+      "path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/short_linear.py",
+      "sha256": "fae5f822d84cc44fea3fc38be14aa8114070eb859112c50370cb13099685c6c3",
+      "bytes": 14234
+    },
+    {
+      "path": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/runs/native_extension_union_v1/predictions.json",
+      "sha256": "d36517be44f281cc090f0b80c8b52205de9af258aae2b42554000ec07a1d8fb9",
+      "bytes": 311352
+    },
+    {
+      "path": "data/ai_training_100_20261021/clips/ab09b7ac840699431b48904af147027add2d71ee3b44cebf2c77082312c4869e/labels.ai.csv",
+      "sha256": "546b5a59ddc362a09237d0d3d504866c2d624069117be0f826382e3d10f1d9c6",
+      "bytes": 217
+    },
+    {
+      "path": "data/ai_training_100_20261021/clips/ab09b7ac840699431b48904af147027add2d71ee3b44cebf2c77082312c4869e/project.ai.json",
+      "sha256": "1a10c7a6e70fac8c25e6775369dbcffd482a39b109f0e69109cf103d410a9816",
+      "bytes": 10914
+    }
+  ],
+  "scope": "Presentation of completed development work and proposed next validation. No new model run, matching or label changes.",
+  "remote_verification": {
+    "mr": "https://lab.ssafy.com/s15-final/S15P31E109/-/merge_requests/96",
+    "head": "6c6311aa772245e3d3ccc764265639d04a4bff2d",
+    "raw_context_diagnostic_handoff_equals_local": true
+  },
+  "candidate_example": {
+    "id": "ab09b7ac840699431b48904af147027add2d71ee3b44cebf2c77082312c4869e",
+    "split": "train",
+    "original": "0c4871570ebf34ec78b34db9ff9c7d4836e39d3013d76b5b97a71975c927311a",
+    "references": [
+      7.0,
+      9.0,
+      16.0,
+      22.0
+    ],
+    "short": [
+      7.0,
+      9.0
+    ],
+    "eligible_samples": 20,
+    "parent_common_predictions": [
+      15.0,
+      20.0
+    ],
+    "baseline_predictions": [],
+    "added_extension_predictions": [
+      6.0,
+      9.0
+    ],
+    "predictions": {
+      "extended_union": [
+        6.0,
+        9.0,
+        15.0,
+        20.0
+      ]
+    }
+  },
+  "candidate_example_labels_path": "data/ai_training_100_20261021/clips/ab09b7ac840699431b48904af147027add2d71ee3b44cebf2c77082312c4869e/labels.ai.csv",
+  "example_review_status": "unreviewed AI reference, training example, not human semantic validation.",
+  "diagnosis": {
+    "full_annotation_context": {
+      "all_development": {
+        "eligible_samples": 17604,
+        "opportunity_matches_3s": 2546,
+        "references": 5008,
+        "metric3": {
+          "tp": 1196,
+          "fp": 685,
+          "fn": 3812,
+          "precision": 0.6358320042530569,
+          "recall": 0.2388178913738019,
+          "f1": 0.34722020612570764
+        }
+      },
+      "train": {
+        "eligible_samples": 15210,
+        "opportunity_matches_3s": 2253,
+        "references": 4427,
+        "metric3": {
+          "tp": 1054,
+          "fp": 581,
+          "fn": 3373,
+          "precision": 0.6446483180428134,
+          "recall": 0.2380844815902417,
+          "f1": 0.34774001979544705
+        }
+      },
+      "validation": {
+        "eligible_samples": 2394,
+        "opportunity_matches_3s": 293,
+        "references": 581,
+        "metric3": {
+          "tp": 142,
+          "fp": 104,
+          "fn": 439,
+          "precision": 0.5772357723577236,
+          "recall": 0.24440619621342513,
+          "f1": 0.343409915356711
+        }
+      }
+    },
+    "known_label_raw_context": {
+      "all_development": {
+        "eligible_samples": 56444,
+        "opportunity_matches_3s": 4884,
+        "references": 5008,
+        "metric3": {
+          "tp": 3509,
+          "fp": 2431,
+          "fn": 1499,
+          "precision": 0.5907407407407408,
+          "recall": 0.7006789137380192,
+          "f1": 0.6410303251735476
+        }
+      },
+      "train": {
+        "eligible_samples": 48807,
+        "opportunity_matches_3s": 4335,
+        "references": 4427,
+        "metric3": {
+          "tp": 3130,
+          "fp": 2080,
+          "fn": 1297,
+          "precision": 0.6007677543186181,
+          "recall": 0.7070250734131466,
+          "f1": 0.6495797447338383
+        }
+      },
+      "validation": {
+        "eligible_samples": 7637,
+        "opportunity_matches_3s": 549,
+        "references": 581,
+        "metric3": {
+          "tp": 379,
+          "fp": 351,
+          "fn": 202,
+          "precision": 0.5191780821917809,
+          "recall": 0.6523235800344234,
+          "f1": 0.5781845919145691
+        }
+      }
+    }
+  },
+  "fixed_verification": {
+    "status": "PASS",
+    "source_sha256": "622ac5921688f0b7c12c2d42437830fdd4a0630fabc8bee5f81984a5b21b4671",
+    "scalar_mask_checks": 375,
+    "proposal_final_peak_checks": 375,
+    "Hungarian_metric_checks": 1125,
+    "Hungarian_opportunity_checks": 375,
+    "input_source_SHA_unchanged": true,
+    "primary_changed": false,
+    "selection": false,
+    "historical4": false,
+    "paid_calls": 0,
+    "limitation": "Checks cached saved scores and scalar mask/peaks/matching; not an independent encoder/checkpoint numerical replay."
+  },
+  "development_candidate": {
+    "at": "2026-10-26T05:08:53.857984+00:00",
+    "status": "SUPPORT_EXPANSION_VERIFIED_RESEARCH_CONTINUES",
+    "source_commit": "55c1422dc10a012c8722e524f03641f2cdcd8e9c",
+    "selected": {
+      "lambda": 0.001,
+      "threshold": 0.65
+    },
+    "feasible": 6,
+    "new_config_evaluations": 15,
+    "five_family_config_evaluations": 75,
+    "not_deduplicated": true,
+    "validation": {
+      "tp": 279,
+      "fp": 199,
+      "fn": 302,
+      "precision": 0.5836820083682008,
+      "recall": 0.4802065404475043,
+      "f1": 0.5269121813031161
+    },
+    "all_development": {
+      "tp": 2456,
+      "fp": 1360,
+      "fn": 2552,
+      "precision": 0.6436058700209644,
+      "recall": 0.4904153354632588,
+      "f1": 0.556663644605621
+    },
+    "support_expansion_not_equal_support_model_gain": true,
+    "operational_adoption": false,
+    "historical4_optimized": false,
+    "human_flags_changed": false,
+    "paid_calls": 0,
+    "next_action": "Review deterministic train-only12cases with actual frames; preserve separate agent/human state"
+  },
+  "claims": {
+    "feature_cache": "100source originals/129clips; development comparison125clips96originals",
+    "linear_explanation": "18 visual-change descriptors with learned weights and bias, sigmoid score. Existing parent predictions retained and supplementary peaks added only beyond3s. Main slide uses behavior name, not linear-model jargon.",
+    "diagnostic_result": "Same fixed model, same5008reference denominator, changed eligibility conditions. F1 64.10%, precision59.07%,recall70.07%;validation19F1 57.82%. No model-retraining gain claimed.",
+    "readiness": "Reusable features, repeatable comparisons, failure preservation and identified evaluation bottleneck provide a basis for further practical validation. No guaranteed timeline or performance threshold for usability."
+  },
+  "remaining": [
+    "Reduce false positives",
+    "Verify on genuinely new videos with agreed label definition",
+    "Test latest S1 output with S2",
+    "Company acceptance criteria and operational adoption still pending"
+  ]
+}

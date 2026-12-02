@@ -1,0 +1,67 @@
+{
+  "scope": "Follow-up discussion requested after the benchmark; no AR/TAS/GEBD implementation or training performed.",
+  "papers": [
+    {
+      "topic": "Taxonomy-free boundaries",
+      "title": "Generic Event Boundary Detection: A Benchmark for Event Segmentation",
+      "year": 2021,
+      "url": "https://arxiv.org/abs/2101.10511",
+      "relevance": "Find boundaries without enumerating target action classes; boundaries are not cooking-stage labels."
+    },
+    {
+      "topic": "Online deployment",
+      "title": "Online Generic Event Boundary Detection",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2510.06855",
+      "relevance": "Addresses causal streaming boundaries without future frames; evaluate latency and domain transfer before robot use."
+    },
+    {
+      "topic": "Segmentation refinement",
+      "title": "Alleviating Over-segmentation Errors by Detecting Action Boundaries",
+      "year": 2021,
+      "url": "https://arxiv.org/abs/2007.06866",
+      "relevance": "ASRF separates action classification and boundary regression; mainly over-segmentation, not a guarantee against omitted whole stages."
+    },
+    {
+      "topic": "Action sequence structure",
+      "title": "Unified Fully and Timestamp Supervised Temporal Action Segmentation via Sequence to Sequence Translation",
+      "year": 2022,
+      "url": "https://arxiv.org/abs/2209.00638",
+      "relevance": "UVAST models action segment sequences and durations/alignment, instead of relying only on frame-level classification."
+    },
+    {
+      "topic": "Object-state and missing-step reasoning",
+      "title": "Cooking Task Planning using LLM and Verified by Graph Network",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2503.21564",
+      "relevance": "FOON validates task-plan input/output states and demonstrates inferring an omitted chopping step. Uses subtitled videos; logical planning feasibility does not prove the action was observed."
+    },
+    {
+      "topic": "Vocabulary scalability",
+      "title": "Exploring Vision-Language Models for Open-Vocabulary Zero-Shot Action Segmentation",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2602.21406",
+      "relevance": "Open-vocabulary zero-shot temporal segmentation study; does not justify automatic acceptance of newly proposed action labels."
+    }
+  ],
+  "proposed_evaluation": {
+    "sampling": "Full-clip independently reviewed critical-step intervals; compare HSV, GEBD, and union plus periodic fallback at equal frame/model token budgets.",
+    "metrics": [
+      "critical-step coverage and omission rate",
+      "short-step recall",
+      "class-macro segment recall",
+      "segmental F1 at multiple IoU thresholds",
+      "sequence edit distance",
+      "boundary error",
+      "input/output/retry tokens"
+    ],
+    "failure_categories": [
+      "unobserved due to frame selection",
+      "observed but mislabeled",
+      "boundary or merge/split error",
+      "vocabulary does not contain action",
+      "step absent or edited out of source video"
+    ],
+    "vocabulary_policy": "Stable motion primitives and aliases; separate objects and states; review recurring unknown-action candidates before adding versioned labels. This is a design proposal, not an experimental finding."
+  }
+}

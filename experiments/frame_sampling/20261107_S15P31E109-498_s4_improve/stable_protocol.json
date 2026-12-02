@@ -1,0 +1,15 @@
+{
+  "amendment": "v2 results observed; adaptive stable-format continuation, not preregistered original hypothesis",
+  "reason": "v2 ep1 support .994 but F1 .239 vs baseline .362; ep2 F1 .300 also fails -.02 guard. Preserve failed trial.",
+  "training": "137 original cores, same original 12s contexts/prompt/schema15x120char, salience target4 facts, LR2e-5 from original497 S4 ep2, two epochs",
+  "comparison": "original497 S4 ep2 vs new ep1/ep2 with identical original prompt and limits, raw before bounded retry",
+  "selection": "same first6 support priority with F1>=base-.02 guard, base retention; last4 exposed confirmation, final18 untouched",
+  "budget_prior_including_v2": 12.058077072722092,
+  "budget_cap": 20,
+  "gpu_quote": 0.57,
+  "reserved_rate": 0.65,
+  "max_run_minutes": 30,
+  "model_and_s3_unchanged": true,
+  "new_large_model_calls": 0,
+  "human_reviewed": false
+}

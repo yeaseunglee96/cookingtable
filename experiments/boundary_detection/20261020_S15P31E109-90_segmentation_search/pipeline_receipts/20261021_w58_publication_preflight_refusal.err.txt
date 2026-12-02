@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "C:\Users\rlead\Desktop\git\robotable_hj_workspace\S15P31E109\experiments\boundary_detection\20261020_S15P31E109-90_segmentation_search\validate_wave58_publication.py", line 144, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\rlead\Desktop\git\robotable_hj_workspace\S15P31E109\experiments\boundary_detection\20261020_S15P31E109-90_segmentation_search\validate_wave58_publication.py", line 20, in main
+    protocol=read(folder/'protocol.json');cfg=protocol['config'];validation=read(folder/'validation.json')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rlead\Desktop\git\robotable_hj_workspace\S15P31E109\experiments\boundary_detection\20261020_S15P31E109-90_segmentation_search\validate_wave58_publication.py", line 12, in read
+    def read(path):return json.loads(path.read_text(encoding='utf-8'))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rlead\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rlead\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave58_motion_boundaries32\\protocol.json'

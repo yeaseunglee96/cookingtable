@@ -1,0 +1,249 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-821",
+  "title": "분석 진행 알림 누락과 홈 이동 뒤 갱신 멈춤을 복구한다",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-821",
+  "snapshot": {
+    "head": "5f8f305fcf03e0b5f003e0fa13508bb4afa0d5ba",
+    "dirty": false,
+    "digest": "57e1d88b9db89418c0df64a8ced28e8ba4d44b89b498923358c1d34d6f7fc454",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "optional": {
+      "path": "apps/cooking_app/modules/split-keepalive/index.ts",
+      "sha256": "7bb289275e724249f820d0dddb6b54df2a640a53bf25bb22b1cb91f40003fca7",
+      "start_line": 18,
+      "end_line": 18
+    },
+    "copy": {
+      "path": "apps/cooking_app/tools/prepare-native-source.py",
+      "sha256": "b903353ef4199e6e4164c8c9d32b47fa2bfceb7e5ded198b8b4fb4be3d3f7d95",
+      "start_line": 7,
+      "end_line": 26
+    },
+    "artifact": {
+      "path": "apps/cooking_app/tools/verify-native-release.py",
+      "sha256": "5148cb5250af713d15f8239132b8d04e57c0bafb2091f39d3f1c9fc450823b33",
+      "start_line": 27,
+      "end_line": 63
+    },
+    "registry": {
+      "path": "apps/cooking_app/tools/verify-native-release.py",
+      "sha256": "5148cb5250af713d15f8239132b8d04e57c0bafb2091f39d3f1c9fc450823b33",
+      "start_line": 52,
+      "end_line": 64
+    },
+    "native": {
+      "path": "apps/cooking_app/modules/split-keepalive/android/src/main/java/expo/modules/splitkeepalive/SplitKeepAliveModule.kt",
+      "sha256": "e4e5c4284f4fbb62e478c7838a6abde11398c62aaf52a5e2dfcd55a7a795bfe8",
+      "start_line": 38,
+      "end_line": 55
+    },
+    "wait": {
+      "path": "apps/cooking_app/src/lib/bgSplit.ts",
+      "sha256": "14be4d8b4dac31fb1767090326a7fc8508dd559c103c8c854dd3ce5b67ff3727",
+      "start_line": 40,
+      "end_line": 45
+    },
+    "owner": {
+      "path": "apps/cooking_app/src/lib/bgSplit.ts",
+      "sha256": "14be4d8b4dac31fb1767090326a7fc8508dd559c103c8c854dd3ce5b67ff3727",
+      "start_line": 102,
+      "end_line": 134
+    },
+    "device": {
+      "path": "apps/cooking_app/tools/notice-smoke.tsx",
+      "sha256": "8013cebaefff5e668f9f47cc332e45c2d3d0ae604946c6fadb9e708218c59130",
+      "start_line": 13,
+      "end_line": 44
+    }
+  },
+  "steps": [
+    {
+      "id": "optional",
+      "title": "화면이 정상이어도 모듈 누락을 놓칠 수 있다",
+      "explanation": "네이티브 모듈을 optional로 읽으면 누락 때 null이 된다. UI와 JS 시험이 통과해도 서비스가 APK에 있는지 별도로 검사해야 한다.",
+      "source_ids": [
+        "optional"
+      ],
+      "question": "이 단계가 누락이나 잘못된 백그라운드 진행을 어떻게 막는가?",
+      "answer": "네이티브 모듈을 optional로 읽으면 누락 때 null이 된다. UI와 JS 시험이 통과해도 서비스가 APK에 있는지 별도로 검사해야 한다.",
+      "next": [
+        "copy"
+      ]
+    },
+    {
+      "id": "copy",
+      "title": "생성 폴더를 앱 루트에서만 제외한다",
+      "explanation": "원본 모듈을 먼저 확인하고 새 대상에만 복사한다. root_only는 source 루트에서만 android를 제외해 modules/split-keepalive/android를 보존한다. 복사 결과도 다시 확인한다.",
+      "source_ids": [
+        "copy"
+      ],
+      "question": "이 단계가 누락이나 잘못된 백그라운드 진행을 어떻게 막는가?",
+      "answer": "원본 모듈을 먼저 확인하고 새 대상에만 복사한다. root_only는 source 루트에서만 android를 제외해 modules/split-keepalive/android를 보존한다. 복사 결과도 다시 확인한다.",
+      "next": [
+        "artifact"
+      ]
+    },
+    {
+      "id": "artifact",
+      "title": "배포 APK 자체를 확인한다",
+      "explanation": "APK의 manifest·권한·DEX·native wait API·제품 패키지를 검사한다. 검증 진입점 marker가 있으면 거절한다. 실제 잘못된 APK가 이 조건에서 차단되는지 확인했다.",
+      "source_ids": [
+        "artifact"
+      ],
+      "question": "이 단계가 누락이나 잘못된 백그라운드 진행을 어떻게 막는가?",
+      "answer": "APK의 manifest·권한·DEX·native wait API·제품 패키지를 검사한다. 검증 진입점 marker가 있으면 거절한다. 실제 잘못된 APK가 이 조건에서 차단되는지 확인했다.",
+      "next": [
+        "registry"
+      ]
+    },
+    {
+      "id": "registry",
+      "title": "등록과 최종 최적화 출력도 확인한다",
+      "explanation": "Expo 생성 등록 목록과 R8 출력에 모듈이 있어야 한다. 소스 파일 존재와 최종 네이티브 등록을 구분한다.",
+      "source_ids": [
+        "registry"
+      ],
+      "question": "이 단계가 누락이나 잘못된 백그라운드 진행을 어떻게 막는가?",
+      "answer": "Expo 생성 등록 목록과 R8 출력에 모듈이 있어야 한다. 소스 파일 존재와 최종 네이티브 등록을 구분한다.",
+      "next": [
+        "native"
+      ]
+    },
+    {
+      "id": "native",
+      "title": "UI 프레임 대신 Android에서 대기를 해제한다",
+      "explanation": "Android Handler가 Promise를 해제한다. 50~60000ms 범위로 제한하고 모듈 종료 시 예약을 제거한다. 이 함수는 영상·계정·네트워크를 다루지 않는다.",
+      "source_ids": [
+        "native"
+      ],
+      "question": "이 단계가 누락이나 잘못된 백그라운드 진행을 어떻게 막는가?",
+      "answer": "Android Handler가 Promise를 해제한다. 50~60000ms 범위로 제한하고 모듈 종료 시 예약을 제거한다. 이 함수는 영상·계정·네트워크를 다루지 않는다.",
+      "next": [
+        "wait"
+      ]
+    },
+    {
+      "id": "wait",
+      "title": "기존 조회 흐름의 대기만 바꾼다",
+      "explanation": "Android의 native wait가 있으면 사용하고 기존 플랫폼은 setTimeout을 유지한다. 서버 조회 주기나 계정·종료 판단을 네이티브 코드로 옮기지 않는다.",
+      "source_ids": [
+        "wait"
+      ],
+      "question": "이 단계가 누락이나 잘못된 백그라운드 진행을 어떻게 막는가?",
+      "answer": "Android의 native wait가 있으면 사용하고 기존 플랫폼은 setTimeout을 유지한다. 서버 조회 주기나 계정·종료 판단을 네이티브 코드로 옮기지 않는다.",
+      "next": [
+        "owner"
+      ]
+    },
+    {
+      "id": "owner",
+      "title": "계정과 종료 조건은 기존 경계에 남긴다",
+      "explanation": "조회 전 계정과 분석 포인터를 확인한다. 완료·실패·취소·제한 시간에서 종료한다. 루프 끝의 대기만 native wait를 쓰므로 홈에서도 다음 조회로 이어진다.",
+      "source_ids": [
+        "owner"
+      ],
+      "question": "이 단계가 누락이나 잘못된 백그라운드 진행을 어떻게 막는가?",
+      "answer": "조회 전 계정과 분석 포인터를 확인한다. 완료·실패·취소·제한 시간에서 종료한다. 루프 끝의 대기만 native wait를 쓰므로 홈에서도 다음 조회로 이어진다.",
+      "next": [
+        "device"
+      ]
+    },
+    {
+      "id": "device",
+      "title": "합성 진행으로 실제 기기를 확인한다",
+      "explanation": "별도 패키지에서 같은 네이티브 소스를 사용한다. 서버와 모델을 호출하지 않고 알림 값이 홈 이동 뒤 실제로 바뀌는지 확인한다. 제품 APK에는 이 진입점이 없어야 한다.",
+      "source_ids": [
+        "device"
+      ],
+      "question": "이 단계가 누락이나 잘못된 백그라운드 진행을 어떻게 막는가?",
+      "answer": "별도 패키지에서 같은 네이티브 소스를 사용한다. 서버와 모델을 호출하지 않고 알림 값이 홈 이동 뒤 실제로 바뀌는지 확인한다. 제품 APK에는 이 진입점이 없어야 한다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "optional",
+      "to": "copy",
+      "kind": "reading_order",
+      "source_ids": [
+        "optional",
+        "copy"
+      ],
+      "explanation": "포장 경계에서 Android 대기와 기존 조회·실기기 증적으로 이어진다."
+    },
+    {
+      "from": "copy",
+      "to": "artifact",
+      "kind": "reading_order",
+      "source_ids": [
+        "copy",
+        "artifact"
+      ],
+      "explanation": "포장 경계에서 Android 대기와 기존 조회·실기기 증적으로 이어진다."
+    },
+    {
+      "from": "artifact",
+      "to": "registry",
+      "kind": "reading_order",
+      "source_ids": [
+        "artifact",
+        "registry"
+      ],
+      "explanation": "포장 경계에서 Android 대기와 기존 조회·실기기 증적으로 이어진다."
+    },
+    {
+      "from": "registry",
+      "to": "native",
+      "kind": "reading_order",
+      "source_ids": [
+        "registry",
+        "native"
+      ],
+      "explanation": "포장 경계에서 Android 대기와 기존 조회·실기기 증적으로 이어진다."
+    },
+    {
+      "from": "native",
+      "to": "wait",
+      "kind": "reading_order",
+      "source_ids": [
+        "native",
+        "wait"
+      ],
+      "explanation": "포장 경계에서 Android 대기와 기존 조회·실기기 증적으로 이어진다."
+    },
+    {
+      "from": "wait",
+      "to": "owner",
+      "kind": "reading_order",
+      "source_ids": [
+        "wait",
+        "owner"
+      ],
+      "explanation": "포장 경계에서 Android 대기와 기존 조회·실기기 증적으로 이어진다."
+    },
+    {
+      "from": "owner",
+      "to": "device",
+      "kind": "reading_order",
+      "source_ids": [
+        "owner",
+        "device"
+      ],
+      "explanation": "포장 경계에서 Android 대기와 기존 조회·실기기 증적으로 이어진다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-821",
+    "walkthrough_id": "S15P31E109-821",
+    "snapshot_digest": "57e1d88b9db89418c0df64a8ced28e8ba4d44b89b498923358c1d34d6f7fc454"
+  },
+  "limitations": [
+    "실제 기기에서 같은 네이티브 소스의 별도 패키지와 합성 진행으로 확인했다. 실제 신규 영상 분석·모델 호출은 추가하지 않았다.",
+    "제품 앱은 업데이트 후 같은 로그인과 9단계 결과·0/9 확인 보존을 확인했다. API·웹 재배포는 필요 없다."
+  ]
+}

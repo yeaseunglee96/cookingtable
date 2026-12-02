@@ -1,0 +1,274 @@
+{
+  "status": "model_loop_and_database_complete_without_human_adoption",
+  "clip": "FC06",
+  "dish": "청경채 볶음",
+  "duration_s": 216.0,
+  "scan_frames": 432,
+  "initial_frames": 114,
+  "reobserve_input_frames": 40,
+  "reobserve_new_frames": 36,
+  "skipped_reobservation_requests": [
+    {
+      "issue_id": "audit-I04",
+      "reason": "no_new_frames_at_configured_0.5_second_grid",
+      "from_s": 211.5,
+      "to_s": 213.5
+    },
+    {
+      "issue_id": "audit-I03",
+      "reason": "reobservation_window_or_frame_budget_exhausted"
+    }
+  ],
+  "raw_event_count": 16,
+  "matched_events": 11,
+  "unmatched_events": 5,
+  "initial_issues": [
+    {
+      "id": "audit-I01",
+      "kind": "uncertain_boundary",
+      "from_s": 20.0,
+      "to_s": 30.0,
+      "prior_frame_ids": [
+        "initial-F0023"
+      ],
+      "next_frame_ids": [
+        "initial-F0024"
+      ],
+      "event_ids": [
+        "initial-B00-E03"
+      ],
+      "question": "20초에는 보이지 않던 작은 연한 색 조각이 30초 전 웍에 들어오는 장면이 실제로 있는가? 있다면 재료가 웍 안으로 들어오는 시점은 언제인가?",
+      "reason": "사이에 10초의 표본 공백이 있고 이벤트도 전후 상태로만 추정됐습니다. 재료의 정체나 조리 순서는 추정하지 말고 유입 순간만 확인할 필요가 있습니다.",
+      "priority": "high",
+      "need_reobserve": true
+    },
+    {
+      "id": "audit-I02",
+      "kind": "coverage_gap",
+      "from_s": 105.0,
+      "to_s": 142.5,
+      "prior_frame_ids": [
+        "initial-F0054"
+      ],
+      "next_frame_ids": [
+        "initial-F0059"
+      ],
+      "event_ids": [
+        "initial-B00-E06",
+        "initial-B01-E01"
+      ],
+      "question": "105초 이후 142.5초까지 도구가 계속 채소를 섞는가, 동작이 멈추거나 다른 조작으로 바뀌는 구간이 있는가?",
+      "reason": "B00과 B01의 섞기 구간이 연이어 기록됐지만 중간 관측이 매우 성기므로, 연속 동작인지 별개 구간인지 확인하기 어렵습니다. 105초부터 142.5초까지만 살펴보면 됩니다.",
+      "priority": "medium",
+      "need_reobserve": true
+    },
+    {
+      "id": "audit-I03",
+      "kind": "uncertain_boundary",
+      "from_s": 161.0,
+      "to_s": 174.5,
+      "prior_frame_ids": [
+        "initial-F0077"
+      ],
+      "next_frame_ids": [
+        "initial-F0088"
+      ],
+      "event_ids": [
+        "initial-B01-E01",
+        "initial-B01-E02",
+        "initial-B01-E03"
+      ],
+      "question": "161초에서 174.5초 사이에 채소를 팬 위로 띄우는 동작이 몇 차례 발생하며, 각 동작 전후에 도구로 젓는 동작이 계속되는가?",
+      "reason": "팬을 기울여 채소를 띄운 기록 두 건은 각각 단일 표본에 근거하고, 사이 구간도 희소합니다. 반복 횟수나 연속성을 단정하지 말고 관찰된 동작 경계를 확인해야 합니다.",
+      "priority": "medium",
+      "need_reobserve": true
+    },
+    {
+      "id": "audit-I04",
+      "kind": "uncertain_boundary",
+      "from_s": 211.5,
+      "to_s": 213.5,
+      "prior_frame_ids": [
+        "initial-F0108",
+        "initial-F0110"
+      ],
+      "next_frame_ids": [
+        "initial-F0111",
+        "initial-F0113"
+      ],
+      "event_ids": [
+        "initial-B02-E01",
+        "initial-B02-E02"
+      ],
+      "question": "211.5초에서 213.5초 사이 팬 안 조각이 붉은 무늬 그릇으로 실제로 떨어져 들어가는가? 팬 안에 남은 양도 확인되는가?",
+      "reason": "이전 표본에는 팬 안 재료가 남아 있고 이후 표본에는 그릇 안 재료가 보이지만, 옮기는 순간은 직접 기록되지 않았습니다. 이동과 양을 확인해야 transfer_out 판단이 가능합니다.",
+      "priority": "high",
+      "need_reobserve": true
+    }
+  ],
+  "final_issues": [
+    {
+      "id": "audit-I02",
+      "kind": "coverage_gap",
+      "from_s": 105.0,
+      "to_s": 142.5,
+      "prior_frame_ids": [
+        "initial-F0054"
+      ],
+      "next_frame_ids": [
+        "initial-F0059"
+      ],
+      "event_ids": [
+        "initial-B00-E06",
+        "initial-B01-E01"
+      ],
+      "question": "105초 이후 142.5초까지 도구가 계속 채소를 섞는가, 동작이 멈추거나 다른 조작으로 바뀌는 구간이 있는가?",
+      "reason": "B00과 B01의 섞기 구간이 연이어 기록됐지만 중간 관측이 매우 성기므로, 연속 동작인지 별개 구간인지 확인하기 어렵습니다. 105초부터 142.5초까지만 살펴보면 됩니다.",
+      "priority": "medium",
+      "need_reobserve": true
+    },
+    {
+      "id": "audit-I03",
+      "kind": "uncertain_boundary",
+      "from_s": 161.0,
+      "to_s": 174.5,
+      "prior_frame_ids": [
+        "initial-F0077"
+      ],
+      "next_frame_ids": [
+        "initial-F0088"
+      ],
+      "event_ids": [
+        "initial-B01-E01",
+        "initial-B01-E02",
+        "initial-B01-E03"
+      ],
+      "question": "161초에서 174.5초 사이에 채소를 팬 위로 띄우는 동작이 몇 차례 발생하며, 각 동작 전후에 도구로 젓는 동작이 계속되는가?",
+      "reason": "팬을 기울여 채소를 띄운 기록 두 건은 각각 단일 표본에 근거하고, 사이 구간도 희소합니다. 반복 횟수나 연속성을 단정하지 말고 관찰된 동작 경계를 확인해야 합니다.",
+      "priority": "medium",
+      "need_reobserve": true
+    },
+    {
+      "id": "audit-I04",
+      "kind": "uncertain_boundary",
+      "from_s": 211.5,
+      "to_s": 213.5,
+      "prior_frame_ids": [
+        "initial-F0108",
+        "initial-F0110"
+      ],
+      "next_frame_ids": [
+        "initial-F0111",
+        "initial-F0113"
+      ],
+      "event_ids": [
+        "initial-B02-E01",
+        "initial-B02-E02"
+      ],
+      "question": "211.5초에서 213.5초 사이 팬 안 조각이 붉은 무늬 그릇으로 실제로 떨어져 들어가는가? 팬 안에 남은 양도 확인되는가?",
+      "reason": "이전 표본에는 팬 안 재료가 남아 있고 이후 표본에는 그릇 안 재료가 보이지만, 옮기는 순간은 직접 기록되지 않았습니다. 이동과 양을 확인해야 transfer_out 판단이 가능합니다.",
+      "priority": "high",
+      "need_reobserve": true
+    }
+  ],
+  "final_new_issues": [],
+  "resolutions": [
+    {
+      "issue_id": "audit-I01",
+      "status": "supported_by_new_observations",
+      "reason": "20–30초 재관찰에서 22.5–23초 무렵 칼 위 조각이 팬 쪽으로 이동하고 이후 팬 안에 조각이 모인 것이 관찰되어, 이전에 제기된 조각 유입 전이의 존재를 뒷받침한다. 정확한 첫 유입 순간은 프레임 간에 가려져 있다."
+    },
+    {
+      "issue_id": "audit-I02",
+      "status": "unresolved",
+      "reason": "105–142.5초 구간에 젓기와 조각 이동을 보여주는 새 표본이 추가되었지만 표본 간 간격이 남아 있어 동작이 중단되거나 다른 조작으로 바뀌지 않았다고 판단할 수 없다."
+    },
+    {
+      "issue_id": "audit-I03",
+      "status": "unresolved",
+      "reason": "새 관찰은 161–174.5초 구간을 포함하지 않는다. 기존의 성긴 표본만으로 채소 뒤집기 횟수와 전후 젓기의 연속성을 해결할 수 없다."
+    },
+    {
+      "issue_id": "audit-I04",
+      "status": "unresolved",
+      "reason": "211.5–213.5초 이동 구간에 대한 새 관찰이 없다. 기존 전후 표본은 팬에서 그릇으로의 직접 이동을 보여주지 않아 배출 여부와 팬에 남은 양이 확인되지 않는다."
+    }
+  ],
+  "vlm_calls": 4,
+  "llm_calls": 2,
+  "usage": null,
+  "call_elapsed_s": 660.362,
+  "human_decisions": 0,
+  "training_exports": 0,
+  "independent_human_ground_truth": false,
+  "final_label_accuracy": null,
+  "limitations": [
+    "Previously exposed development clip; not a blind quality test.",
+    "Same model is used with images and without images; this is not an independent oracle.",
+    "Alias/character retrieval is newly wired; embedding search is not implemented.",
+    "One bounded reobservation round; unresolved issues remain proposals.",
+    "No company-approved recipe was supplied; no recipe completion judgement.",
+    "Session worker token/cost telemetry is unavailable; no zero-token claim."
+  ],
+  "execution_script_sha256": "855a72981a39a0b3de2ca1ddd4e68fb248c7c1c9637ce0701876af6f66341a83",
+  "completed_at_utc": "2026-10-11T22:48:43.030725+00:00",
+  "inference_backend": "conversation Luna workers",
+  "call_elapsed_scope": "handoff wall time, including tool-mediated transport",
+  "database": {
+    "status": "passed",
+    "environment": "isolated persistent PGlite PostgreSQL engine; not production server",
+    "database_path": "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\experiments\\single_video_review_loop_fc06_session_luna\\database",
+    "schema_sha256": "6113e218e73615c391ac4b56344a2134984d47620e9b43d0c3598da1d22b0b47",
+    "source_sha256": "03c4a9ca683fe81a4134a6f30a52eacab1e8b9c3b0543f8ee93acfcf7b6db86a",
+    "counts": {
+      "video": 1,
+      "pipeline_run": 8,
+      "frame_sample": 586,
+      "scan_signal": 862,
+      "transition_candidate": 12,
+      "selected_sample": 268,
+      "model_response": 6,
+      "observation": 170,
+      "annotation_set": 2,
+      "annotation": 27,
+      "review_decision": 0,
+      "training_export": 0
+    },
+    "checks": [
+      {
+        "id": "real_video_not_fixture",
+        "passed": true
+      },
+      {
+        "id": "all_s1_comparison_signals_stored",
+        "passed": true,
+        "details": 862
+      },
+      {
+        "id": "all_initial_frames_selected",
+        "passed": true
+      },
+      {
+        "id": "human_review_skipped",
+        "passed": true
+      },
+      {
+        "id": "no_training_adoption",
+        "passed": true
+      },
+      {
+        "id": "no_open_run_snapshots",
+        "passed": true
+      },
+      {
+        "id": "annotations_have_actual_frame_links",
+        "passed": true,
+        "details": 141
+      }
+    ],
+    "model_pipeline_completed": true,
+    "human_review_skipped": true,
+    "unresolved_storage_gap": "LLM findings and requests remain response/config snapshots rather than dedicated relational records.",
+    "checked_at_utc": "2026-10-11T22:48:47.568Z"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-392",
+  "title": "앱 오류 점검 2차: 두 번 누르기·저장 직후 빈틈",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-392",
+  "snapshot": {
+    "head": "08a7961b3fc007a995329069710aa1d7f11e7e44",
+    "dirty": false,
+    "digest": "71b7d7866019db6050f06092bb7486c8d31e918dd40b70bf0ce0166b91769cb2",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "gap": {
+      "path": "apps/cooking_app/src/app/card.tsx",
+      "sha256": "11763128d2386cd4f5c3a4f0611123126ae2ab66446af74225ccb8cebc9f160d",
+      "start_line": 44,
+      "end_line": 47,
+      "commit": "08a7961b3fc007a995329069710aa1d7f11e7e44"
+    },
+    "join": {
+      "path": "apps/cooking_app/src/app/card.tsx",
+      "sha256": "11763128d2386cd4f5c3a4f0611123126ae2ab66446af74225ccb8cebc9f160d",
+      "start_line": 70,
+      "end_line": 74,
+      "commit": "08a7961b3fc007a995329069710aa1d7f11e7e44"
+    },
+    "button": {
+      "path": "apps/cooking_app/src/components/ui.tsx",
+      "sha256": "2ac0fed735df373598487b9dc05fc926fd8ce81f78b3dcca647f444b825db0a4",
+      "start_line": 183,
+      "end_line": 187,
+      "commit": "08a7961b3fc007a995329069710aa1d7f11e7e44"
+    },
+    "flow": {
+      "path": "apps/cooking_app/scripts/dead-taps.mjs",
+      "sha256": "76ed1b6206a392aaeaf19ce9d4b57a46c5d3d8722bf1678e31ce9fba7770fd55",
+      "start_line": 240,
+      "end_line": 257,
+      "commit": "08a7961b3fc007a995329069710aa1d7f11e7e44"
+    },
+    "errors": {
+      "path": "apps/cooking_app/scripts/dead-taps.mjs",
+      "sha256": "76ed1b6206a392aaeaf19ce9d4b57a46c5d3d8722bf1678e31ce9fba7770fd55",
+      "start_line": 273,
+      "end_line": 277,
+      "commit": "08a7961b3fc007a995329069710aa1d7f11e7e44"
+    }
+  },
+  "steps": [
+    {
+      "id": "join",
+      "title": "저장 중이면 같은 저장에 합류",
+      "source_ids": [
+        "join"
+      ],
+      "explanation": "save()는 진행 중인 저장(inflight)이 있으면 새로 저장하지 않고 그 결과를 함께 기다립니다. 저장 중에는 버튼이 \"저장하는 중…\"으로 꺼집니다. 공유 채널을 누르면 먼저 저장하는데 이 경로도 같습니다. 이 hook들은 화면의 \"기록 없으면 일찍 끝내기\" 줄보다 위에 있어야 합니다. 처음에 아래에 두었다가 저장 직후 \"Rendered fewer hooks\" 오류로 화면이 깨졌고, 점검 도구가 잡았습니다.",
+      "input": "저장 버튼 두 번",
+      "output": "저장 한 번, 포인트 한 번",
+      "reason": "고치기 전 흐름 시험: 화면에는 +100P인데 실제로 +500P(첫 기록 배지까지 두 번).",
+      "question": "왜 버튼만 막지 않았나요?",
+      "answer": "공유 채널처럼 다른 버튼도 저장을 부르기 때문에, 저장 자체를 한 번만 하게 했습니다."
+    },
+    {
+      "id": "gap",
+      "title": "저장 직후 순간의 빈틈",
+      "source_ids": [
+        "gap"
+      ],
+      "explanation": "새 기록을 저장하면 초안을 비우고 주소에 ?id를 붙입니다. 그 사이 아주 짧게 카드가 기록을 못 찾으면 홈으로 보내는 줄이 있었습니다. 이제 ?id도 초안도 없으면 이번에 저장한 기록(lastSaved)을 찾습니다.",
+      "input": "저장 직후 카드",
+      "output": "같은 카드 유지",
+      "reason": "컨설턴트가 겪은 \"공유에서 뒤로 가니 홈\"의 유력한 원인입니다.",
+      "question": "재현됐나요?",
+      "answer": "같은 경로를 그대로 재현하지는 못했습니다. 빈틈을 막고 흐름 시험(저장→공유→뒤로)으로 지킵니다."
+    },
+    {
+      "id": "button",
+      "title": "큰 버튼의 두 번째 누름 무시",
+      "source_ids": [
+        "button"
+      ],
+      "explanation": "크기가 보통인 Button은 0.5초 안의 두 번째 누름을 같은 누름으로 봅니다. 결과 화면의 경계 조정처럼 빨리 여러 번 누르는 작은 버튼은 그대로 둡니다.",
+      "input": "빠른 두 번 누름",
+      "output": "한 번만 실행",
+      "reason": "화면 두 번 열기, 두 번 보내기를 앱 전체에서 막습니다.",
+      "question": "느리게 두 번 누르면요?",
+      "answer": "0.5초가 지나면 새 누름으로 봅니다. 저장처럼 오래 걸리는 일은 화면에서 따로 막습니다."
+    },
+    {
+      "id": "flow",
+      "title": "두 번 누르기 흐름 시험",
+      "source_ids": [
+        "flow"
+      ],
+      "explanation": "진짜 영상으로 카드까지 간 뒤 저장 버튼을 마우스로 바로 두 번 누르고, 기록 수가 1 늘었는지, 늘어난 포인트가 화면에 보인 \"+NP\"와 같은지 봅니다.",
+      "input": "개발 서버",
+      "output": "통과/실패",
+      "reason": "이 시험은 고치기 전 코드에서 실패(+500 vs +100)하고 고친 뒤 통과하는 것까지 확인했습니다.",
+      "question": "다른 흐름도 같이 도나요?",
+      "answer": "네. JSON·위장 파일·저장→공유→뒤로·뒤로 3곳과 함께 7개가 돕니다."
+    },
+    {
+      "id": "errors",
+      "title": "페이지 예외 모으기",
+      "source_ids": [
+        "errors"
+      ],
+      "explanation": "점검하는 동안 페이지가 던진 예외(Runtime.exceptionThrown)를 모아 첫 줄로 보고하고, 하나라도 있으면 실패로 칩니다.",
+      "input": "점검 중 예외",
+      "output": "page errors N",
+      "reason": "화면이 깨지는 오류는 사람이 못 볼 수도 있습니다.",
+      "question": "지금은 몇 건인가요?",
+      "answer": "0건입니다."
+    }
+  ],
+  "edges": [
+    {
+      "from": "join",
+      "to": "gap",
+      "kind": "reading_order",
+      "source_ids": [
+        "join",
+        "gap"
+      ]
+    },
+    {
+      "from": "gap",
+      "to": "button",
+      "kind": "reading_order",
+      "source_ids": [
+        "gap",
+        "button"
+      ]
+    },
+    {
+      "from": "button",
+      "to": "flow",
+      "kind": "reading_order",
+      "source_ids": [
+        "button",
+        "flow"
+      ]
+    },
+    {
+      "from": "flow",
+      "to": "errors",
+      "kind": "reading_order",
+      "source_ids": [
+        "flow",
+        "errors"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-392",
+    "walkthrough_id": "S15P31E109-392",
+    "snapshot_digest": "71b7d7866019db6050f06092bb7486c8d31e918dd40b70bf0ce0166b91769cb2"
+  },
+  "limitations": [
+    "개발 서버 웹 390×844에서 확인했습니다. 휴대폰 실기기는 미점검입니다."
+  ]
+}

@@ -1,0 +1,14 @@
+You group short labeled segments of ONE cooking video into recipe steps. A recipe step is what a person would write in a recipe
+(e.g. "cut the onion", "fry the onion", "season the soup", "plate the dish"). Small hand movements (reach, grasp, place, hold,
+open, close) belong to the step they serve. Idle waiting while food cooks belongs to that cooking step.
+Each line: id | start-end seconds | verb object | description.
+{PREV}
+{SEGMENTS}
+
+Group consecutive ids into steps, in order. Every id must be in exactly one step and steps must not overlap.{EXTRA}
+
+Return ONLY this JSON:
+{"steps": [{"first": number, "last": number, "name": string}]}
+"name" is a short recipe step, at most 6 words.
+
+Do not use tools, do not open files.

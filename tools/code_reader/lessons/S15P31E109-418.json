@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-418",
+  "title": "단계 확인을 한 번에 확인하고 고칠 것만 보이게 정리",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-418",
+  "snapshot": {
+    "head": "d90d4464206b0187446f07b02f7be71888ad9bfd",
+    "dirty": false,
+    "digest": "f1c6d5dbe01497cf6170b9cb4d538e45ef2e581850dc8a502cd04d5051a53f63",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "top": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "sha256": "6582a9431383378efaedf4e9823d52abca4ad5bdb00cc4da511c68eecbc7f8cb",
+      "start_line": 45,
+      "end_line": 52,
+      "commit": "d90d4464206b0187446f07b02f7be71888ad9bfd"
+    },
+    "row": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "sha256": "6582a9431383378efaedf4e9823d52abca4ad5bdb00cc4da511c68eecbc7f8cb",
+      "start_line": 55,
+      "end_line": 77,
+      "commit": "d90d4464206b0187446f07b02f7be71888ad9bfd"
+    },
+    "panel": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "sha256": "6582a9431383378efaedf4e9823d52abca4ad5bdb00cc4da511c68eecbc7f8cb",
+      "start_line": 78,
+      "end_line": 103,
+      "commit": "d90d4464206b0187446f07b02f7be71888ad9bfd"
+    },
+    "bar": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "sha256": "6582a9431383378efaedf4e9823d52abca4ad5bdb00cc4da511c68eecbc7f8cb",
+      "start_line": 106,
+      "end_line": 119,
+      "commit": "d90d4464206b0187446f07b02f7be71888ad9bfd"
+    }
+  },
+  "steps": [
+    {
+      "id": "top",
+      "title": "안내 문구와 확인 수",
+      "source_ids": [
+        "top"
+      ],
+      "explanation": "설명이 \"맞으면 동그라미를, 다르면 단계를 눌러요\"로 바뀌고, 타임라인 아래에 confirmed인 단계 수를 \"N / M 확인\"으로 초록색으로 보여 줘요. 값은 draft.steps에서 바로 세요.",
+      "input": "draft.steps",
+      "output": "확인 수",
+      "reason": "와이어프레임 v5 10: 어디까지 봤는지 보이게",
+      "question": "확인 수는 어디에 저장되나요?",
+      "answer": "따로 저장하지 않아요. 단계마다 있던 confirmed를 셀 뿐이에요.",
+      "next": [
+        "row"
+      ]
+    },
+    {
+      "id": "row",
+      "title": "단계 한 줄: 눌러서 고치기, 동그라미로 확인",
+      "source_ids": [
+        "row"
+      ],
+      "explanation": "단계 줄을 누르면 예전처럼 그 장면으로 이동(setSeek)하면서 open을 토글해 고치기 칸을 열고 닫아요. 오른쪽 동그라미는 patch로 confirmed를 켜고(wrong은 끔) 다시 누르면 confirmed만 꺼요. 열려 있는 단계는 동그라미 대신 \"고치는 중\"(누르면 닫힘)을 보여 줘요. 이름 입력은 줄에서 빼고 고치기 칸으로 옮겼어요.",
+      "input": "줄 누름 / 동그라미 누름",
+      "output": "open, confirmed",
+      "reason": "맞는 단계를 버튼 7개 없이 한 번에 확인",
+      "question": "동그라미를 다시 누르면 wrong이 돌아오나요?",
+      "answer": "아니요. 확인 취소는 confirmed만 끄고, wrong은 '이 단계는 틀렸어요'로만 켜고 꺼요.",
+      "next": [
+        "panel"
+      ]
+    },
+    {
+      "id": "panel",
+      "title": "고치기 칸: 고칠 것만",
+      "source_ids": [
+        "panel"
+      ],
+      "explanation": "열린 단계에는 단계 이름 입력(edited 표시), 시작 장면 고르기(FramePick, 두 번째 단계부터 영상이 있을 때), 장면을 고를 수 없으면 앞당기기·미루기, 여기서 둘로 나누기·다음 단계와 합치기(canEdit/editStep 그대로), 이대로 맞아요(confirmed 켜고 닫기), 이 단계는 틀렸어요(wrong 토글)만 있어요.",
+      "input": "open === i",
+      "output": "steps 편집",
+      "reason": "예전 7개 버튼을 고칠 때만, 쓰임새 순서로",
+      "question": "앞당기기·미루기가 사라진 경우가 있나요?",
+      "answer": "장면 고르기가 되는 단계에서는 그것으로 경계를 옮겨요. 첫 단계나 영상이 없을 때만 두 버튼을 보여 줘요.",
+      "next": [
+        "bar"
+      ]
+    },
+    {
+      "id": "bar",
+      "title": "아래 버튼은 그대로",
+      "source_ids": [
+        "bar"
+      ],
+      "explanation": "고친 곳(fixes)이 있으면 +50P 안내, 확인만 한 단계가 있으면 \"남은 단계는 그대로 두어도 돼요\"를 보여 줘요. 버튼은 예전처럼 아무것도 안 했으면 모두 맞아요(confirmMode all), 하나라도 확인·고침이 있으면 레시피 카드 만들기(confirmMode step)예요.",
+      "input": "fixes, confirmed",
+      "output": "카드로 이동",
+      "reason": "검수 신호(confirmMode)를 바꾸지 않음",
+      "question": "남은 단계를 그대로 두면 어떻게 기록되나요?",
+      "answer": "confirmMode step이라 확인하지 않은 단계는 confirmed 없이 저장돼요. 예전과 같아요.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "top",
+      "to": "row",
+      "kind": "reading_order",
+      "source_ids": [
+        "top",
+        "row"
+      ]
+    },
+    {
+      "from": "row",
+      "to": "panel",
+      "kind": "data_flow",
+      "source_ids": [
+        "row",
+        "panel"
+      ]
+    },
+    {
+      "from": "panel",
+      "to": "bar",
+      "kind": "reading_order",
+      "source_ids": [
+        "panel",
+        "bar"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-418",
+    "walkthrough_id": "S15P31E109-418",
+    "snapshot_digest": "f1c6d5dbe01497cf6170b9cb4d538e45ef2e581850dc8a502cd04d5051a53f63"
+  },
+  "limitations": [
+    "웹 390×844에서 샘플로 확인 동그라미, 3단계 고치기 칸(이름·장면·나누기/합치기·이대로 맞아요·틀렸어요), 아래 안내를 직접 확인했어요. 휴대폰 앱은 확인하지 않았어요.",
+    "typecheck·npm test 50개·dead-taps 흐름 7개(모두 맞아요 경로) 통과. 나누기·합치기 동작 자체는 바꾸지 않았고 domain 단위 시험에 기대요."
+  ]
+}

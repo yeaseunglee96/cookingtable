@@ -1,0 +1,153 @@
+{
+ "schema_version": "1.0",
+ "id": "S15P31E109-565",
+ "title": "평가 내보내기에 판독 조건과 수정 내용 추가",
+ "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-565",
+ "issues": [
+  {
+   "key": "S15P31E109-565",
+   "url": "https://ssafy.atlassian.net/browse/S15P31E109-565",
+   "relation": "implements"
+  }
+ ],
+ "snapshot": {
+  "head": "530036f4758386b2835736cf95d2a18d2e6f3527",
+  "dirty": false,
+  "digest": "5f98f5174d308b098ff2b4dba40671ab6f8cef87f59abead3f04e780801200c7",
+  "mode": "commit-blob-hashes"
+ },
+ "sources": {
+  "view": {
+   "path": "services/app-service/src/main/resources/db/migration/V22__rating_export_trail.sql",
+   "sha256": "0238e92688d25e788b39a354aa9aa6329d6f4ed0451016a380b6f9681acff015",
+   "start_line": 1,
+   "end_line": 34
+  },
+  "export": {
+   "path": "services/app-service/src/main/java/com/robotable/app/RatingApi.java",
+   "sha256": "5bae510d0ea214a0dc938072596376acabc69c80c98286b9d37dd6991373880a",
+   "start_line": 134,
+   "end_line": 181
+  },
+  "diff": {
+   "path": "services/app-service/src/main/java/com/robotable/app/StepDiff.java",
+   "sha256": "93d69771b34c1d69c4233ae1d799294d9c79b0ca2fee72540a88fa27b94953ec",
+   "start_line": 5,
+   "end_line": 82
+  },
+  "test": {
+   "path": "services/app-service/src/test/java/com/robotable/app/RatingExportTrailTest.java",
+   "sha256": "51ee2c2c8b3a274a13f43ef29518cdd09b4295cb0d17b99ee9823da517046bf9",
+   "start_line": 111,
+   "end_line": 176
+  }
+ },
+ "steps": [
+  {
+   "id": "view",
+   "title": "V22: 내보내기 뷰에 판독 조건과 최신 버전",
+   "source_ids": [
+    "view"
+   ],
+   "explanation": "rating_export 뷰의 기존 열과 순서는 그대로 두고 맨 뒤에 열을 붙입니다. read_id로 step_read를 붙여 요청 모델, effort, 길이, 프레임 수, 간격, 지시문 해시, 판독 상태를 내고, 그 기록의 최신 단계 버전 번호(latest_revision)를 냅니다.",
+   "input": "result_rating, step_read, step_revision",
+   "output": "rating_export 열 9개 추가",
+   "reason": "read_id는 V13에서 이미 내보냈지만 조건은 /admin/reads/{id}를 행마다 불러야 했습니다. rated_revision보다 latest_revision이 크면 평가 뒤에 더 고친 것입니다.",
+   "question": "실제로 답한 모델은 어디에?",
+   "answer": "기존 model 열입니다. read_requested_model은 설정값이라 둘을 따로 둡니다.",
+   "next": [
+    "export"
+   ]
+  },
+  {
+   "id": "export",
+   "title": "내보내기: 수정 내용의 출처 표시",
+   "source_ids": [
+    "export"
+   ],
+   "explanation": "행마다 editsOf가 edits_source를 정합니다. 앱이 보낸 edits가 있으면 app, 비교할 초안과 평가 시점 단계가 있으면 derived(derived_edits에 계산 결과), 둘 중 하나라도 없으면 unknown입니다.",
+   "input": "draft_steps, final_steps, edits",
+   "output": "edits_source, derived_edits, derived_edits_version",
+   "reason": "지금 앱은 edits를 보내지 않아 늘 []로 저장됩니다. 그대로 내보내면 '고친 것 없음'으로 읽힙니다.",
+   "question": "저장된 평가 행을 바꾸나요?",
+   "answer": "아니요. 평가 행은 그대로 두고 내보낼 때만 계산합니다.",
+   "next": [
+    "diff"
+   ]
+  },
+  {
+   "id": "diff",
+   "title": "StepDiff: 초안과 저장본 비교 규칙",
+   "source_ids": [
+    "diff"
+   ],
+   "explanation": "두 번째 단계부터의 시작 시각을 경계로 봅니다. 2초 안의 가장 가까운 짝부터 맞춰 0.25초 넘게 다르면 move, 짝 없는 저장본 경계는 split, 짝 없는 초안 경계는 merge입니다. 가장 많이 겹치는(절반 이상) 초안 단계와 이름이 다르면 rename, wrong 표시는 mark_wrong입니다.",
+   "input": "단계 목록 두 개",
+   "output": "op 목록(diff-v1)",
+   "reason": "FeedbackExport.editProblems는 문제 종류만 셉니다. 파이프라인에는 어느 경계가 어디로 갔는지가 필요해 따로 만들었습니다.",
+   "question": "정확한가요?",
+   "answer": "근사입니다. 첫 시작과 마지막 끝의 변화는 보고하지 않고, 2초 기준은 FeedbackExport와 같게 잡았습니다. 그래서 행마다 규칙 버전을 냅니다.",
+   "next": [
+    "test"
+   ]
+  },
+  {
+   "id": "test",
+   "title": "통합 시험",
+   "source_ids": [
+    "test"
+   ],
+   "explanation": "대역 모델로 실제 판독을 하고, 초안 등록, read_id를 붙인 단계 저장(경계 이동·나누기·이름 변경·틀림 표시), 평가, 평가 뒤 다시 저장을 거쳐 운영자 내보내기를 받습니다. 판독 없는 평가(unknown)와 앱이 edits를 보낸 평가(app)도 함께 봅니다.",
+   "input": "실제 HTTP, 임시 PostgreSQL 16",
+   "output": "통합 1 + 단위 6, 전체 176(5 건너뜀)",
+   "reason": "내보내기 한 행만 보고 판독 조건, 고친 내용, 출처, 평가 뒤 수정 여부를 알 수 있는지가 완료 조건입니다.",
+   "question": "운영 서버에서도 확인했나요?",
+   "answer": "아니요. 영상 한 편 왕복 확인은 비용 결정을 기다립니다(541).",
+   "next": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "view",
+   "to": "export",
+   "kind": "reading_order",
+   "source_ids": [
+    "view",
+    "export"
+   ],
+   "explanation": "내보내기가 뷰를 읽습니다."
+  },
+  {
+   "from": "export",
+   "to": "diff",
+   "kind": "calls",
+   "source_ids": [
+    "export",
+    "diff"
+   ],
+   "explanation": "editsOf가 StepDiff.edits를 부릅니다."
+  },
+  {
+   "from": "test",
+   "to": "export",
+   "kind": "calls",
+   "source_ids": [
+    "test",
+    "export"
+   ],
+   "explanation": "시험이 HTTP로 부릅니다."
+  }
+ ],
+ "action": {
+  "type": "code_reading.open",
+  "method": "GET",
+  "href": "/read/S15P31E109-565",
+  "walkthrough_id": "S15P31E109-565",
+  "snapshot_digest": "5f98f5174d308b098ff2b4dba40671ab6f8cef87f59abead3f04e780801200c7"
+ },
+ "limitations": [
+  "derived_edits는 근사 규칙(diff-v1)입니다.",
+  "openapi.yaml은 562 선점으로 이번에 고치지 못했습니다.",
+  "V22는 V20(562)·V21(560) 뒤에 병합해야 합니다."
+ ]
+}

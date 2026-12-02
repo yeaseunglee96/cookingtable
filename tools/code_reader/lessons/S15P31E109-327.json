@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-327",
+  "title": "영상 정보·재료·정렬·저장 공간",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-327",
+  "snapshot": {
+    "head": "52979c61a36f13018d56b30209f9b2d8bdd4b60e",
+    "dirty": true,
+    "digest": "1dd50e0d90b2ababe63d8646ecbcdf52990b46d20db3025e463b41a262fb7700",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "info": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "21ab82ddcbd9cdf902b3057a53183081856351dbc3036397cabb18c358eb34e9",
+      "start_line": 31,
+      "end_line": 31
+    },
+    "usage": {
+      "path": "apps/cooking_app/src/lib/store.ts",
+      "sha256": "e519142e5c0f1af580f45b33086b16200d4eddb4dc858950e74df7fc0e822990",
+      "start_line": 82,
+      "end_line": 82
+    },
+    "sort": {
+      "path": "apps/cooking_app/src/app/(tabs)/explore.tsx",
+      "sha256": "0981f7dc9c4e7c0692fdaeece8df227029077030808d02e3a70968ebc8599be2",
+      "start_line": 28,
+      "end_line": 28
+    }
+  },
+  "steps": [
+    {
+      "id": "info",
+      "title": "영상 정보",
+      "source_ids": [
+        "info"
+      ],
+      "explanation": "분석 화면이 열리면 영상 길이를 읽어 '3:12 · 방금 찍은 영상 · 소리 없음 / 갤러리 영상 / 샘플 영상'과 단계 나누기 예상 시간을 보여 줍니다. 훅은 실패 화면 분기보다 위에 둬 훅 순서가 바뀌지 않게 했습니다.",
+      "input": "영상 주소·파라미터",
+      "output": "정보 카드",
+      "reason": "와이어프레임 7 '세로 · 흔들림 1번 · 소리 없음'",
+      "question": "흔들림 횟수는요?",
+      "answer": "촬영 화면이 아직 횟수를 넘겨주지 않아 뺐습니다.",
+      "next": [
+        "usage"
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "저장 공간",
+      "source_ids": [
+        "usage"
+      ],
+      "explanation": "기록마다 이 기기에 있는 영상 크기를 더해 개수와 바이트를 돌려줍니다(웹 IndexedDB, 휴대폰 파일). 설정 '이 기기의 데이터' 맨 위에 MB/GB로 보여 줍니다.",
+      "input": "기록 id 목록",
+      "output": "{count, bytes}",
+      "reason": "와이어프레임 19 '영상 저장 공간 1.2GB · 영상 7개'",
+      "question": "느리지 않나요?",
+      "answer": "기록 수만큼 한 번씩 읽고, 기록 수가 바뀔 때만 다시 계산합니다.",
+      "next": [
+        "sort"
+      ]
+    },
+    {
+      "id": "sort",
+      "title": "둘러보기 정렬",
+      "source_ids": [
+        "sort"
+      ],
+      "explanation": "기본·짧은 영상·단계 많은 순 칩으로 영상 목록을 정렬합니다.",
+      "input": "정렬 칩",
+      "output": "정렬된 목록",
+      "reason": "와이어프레임 14 '인기순 ▾'",
+      "question": "인기순은요?",
+      "answer": "따라 한 사람 수가 서버에 생기면(다음 작업) 더합니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-327",
+    "walkthrough_id": "S15P31E109-327",
+    "snapshot_digest": "1dd50e0d90b2ababe63d8646ecbcdf52990b46d20db3025e463b41a262fb7700"
+  },
+  "limitations": [
+    "인기순·따라 한 수는 app-service 작업 뒤",
+    "흔들림 횟수는 미전달",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "created_utc": "2026-10-20T08:39:43.255114+00:00",
+  "jira": "S15P31E109-108",
+  "selection_ledger_sha256": "c7e05f365e102db95788659df6035395ab2947f2b5964b8ffa36d70e63eba2d4",
+  "selection_policy": "Minimum validation human weighted BCE among completed controlled160 teacher-aux runs; tie lexical run name. Test not consulted.",
+  "test_consulted": false,
+  "selected": [
+    {
+      "run": "human_baseline_v1",
+      "checkpoint_kind": "best",
+      "checkpoint": {
+        "path": "checkpoints/step000120_1792482921778152900.pt",
+        "sha256": "1fa2c302adacc6083be1bf7962344ec7cd898d539db449d6e459bb3d9638e3a3",
+        "step": 120
+      },
+      "config": {
+        "dataset": "human_v1",
+        "seed": 20261020,
+        "threads": 4,
+        "steps": 160,
+        "width": 32,
+        "lr": 0.001,
+        "weight_decay": 0.005,
+        "scheduler": "StepLR(80,0.5)",
+        "checkpoint_every": 10,
+        "validate_every": 10,
+        "teacher_weight": 0.25,
+        "sample_fps": 1.0,
+        "feature": "L2 raw MobileNet vector + abs(current-previous); no future",
+        "target": "Checked interior start in (t-1,t]; first interval start excluded; unchecked/unlabelled ignored",
+        "threshold": 0.5,
+        "refractory_s": 2.0,
+        "base_interval_s": 10.0,
+        "burst_s": 2.0,
+        "tolerances_s": [
+          1.0,
+          3.0,
+          5.0
+        ],
+        "device": "cpu",
+        "stop_at_local": "2026-10-20T17:39:00+09:00"
+      },
+      "category": "baseline"
+    },
+    {
+      "run": "teacher_aux_v2",
+      "checkpoint_kind": "best",
+      "checkpoint": {
+        "path": "checkpoints/step000160_1792483518720076200.pt",
+        "sha256": "1148f2f0702d585dc8fa11faaa4eb54a3c097f44e3a9826bc2c6ecaf00ed7190",
+        "step": 160
+      },
+      "config": {
+        "dataset": "teacher_aux_v2",
+        "seed": 20261020,
+        "threads": 4,
+        "steps": 160,
+        "width": 32,
+        "lr": 0.001,
+        "weight_decay": 0.005,
+        "scheduler": "StepLR(80,0.5)",
+        "checkpoint_every": 10,
+        "validate_every": 10,
+        "teacher_weight": 0.25,
+        "sample_fps": 1.0,
+        "feature": "L2 raw MobileNet vector + abs(current-previous); no future",
+        "target": "Checked interior start in (t-1,t]; first interval start excluded; unchecked/unlabelled ignored",
+        "threshold": 0.5,
+        "refractory_s": 2.0,
+        "base_interval_s": 10.0,
+        "burst_s": 2.0,
+        "tolerances_s": [
+          1.0,
+          3.0,
+          5.0
+        ],
+        "device": "cpu",
+        "stop_at_local": "2026-10-20T17:39:00+09:00"
+      },
+      "category": "controlled160_auxiliary"
+    },
+    {
+      "run": "stream_aux_v1",
+      "checkpoint_kind": "best",
+      "checkpoint": {
+        "path": "checkpoints/migrated_best_step000160.pt",
+        "sha256": "1e16e78c9a979d25f53993916b5d41db5e8ec9189b1e1edf2abc0b7000043a24",
+        "step": 160
+      },
+      "config": {
+        "dataset": "teacher_aux_v4",
+        "seed": 20261020,
+        "threads": 4,
+        "steps": 160,
+        "width": 32,
+        "lr": 0.001,
+        "weight_decay": 0.005,
+        "scheduler": "StepLR(80,0.5)",
+        "checkpoint_every": 10,
+        "validate_every": 10,
+        "teacher_weight": 0.25,
+        "sample_fps": 1.0,
+        "feature": "L2 raw MobileNet vector + abs(current-previous); no future",
+        "target": "Checked interior start in (t-1,t]; first interval start excluded; unchecked/unlabelled ignored",
+        "threshold": 0.5,
+        "refractory_s": 2.0,
+        "base_interval_s": 10.0,
+        "burst_s": 2.0,
+        "tolerances_s": [
+          1.0,
+          3.0,
+          5.0
+        ],
+        "device": "cpu",
+        "stop_at_local": "2026-10-20T17:39:00+09:00"
+      },
+      "category": "continued_weights_best_separate_budget"
+    },
+    {
+      "run": "stream_aux_v6",
+      "checkpoint_kind": "last",
+      "checkpoint": {
+        "path": "checkpoints/step000400_1792485453869618100.pt",
+        "sha256": "726509ae209c52e9200f070c08d96ea05d27f844e250cd018d3ced377377b693",
+        "step": 400
+      },
+      "config": {
+        "dataset": "teacher_aux_v9",
+        "seed": 20261020,
+        "threads": 4,
+        "steps": 160,
+        "width": 32,
+        "lr": 0.001,
+        "weight_decay": 0.005,
+        "scheduler": "StepLR(80,0.5)",
+        "checkpoint_every": 10,
+        "validate_every": 10,
+        "teacher_weight": 0.25,
+        "sample_fps": 1.0,
+        "feature": "L2 raw MobileNet vector + abs(current-previous); no future",
+        "target": "Checked interior start in (t-1,t]; first interval start excluded; unchecked/unlabelled ignored",
+        "threshold": 0.5,
+        "refractory_s": 2.0,
+        "base_interval_s": 10.0,
+        "burst_s": 2.0,
+        "tolerances_s": [
+          1.0,
+          3.0,
+          5.0
+        ],
+        "device": "cpu",
+        "stop_at_local": "2026-10-20T17:39:00+09:00"
+      },
+      "category": "latest_continued_weights_secondary"
+    }
+  ],
+  "cohort_sha256": "1e961b2a09d77b12f9e7f2f9ae66164cffc57301398884450a8ae4d31649ef4c",
+  "teacher_validated": 37
+}

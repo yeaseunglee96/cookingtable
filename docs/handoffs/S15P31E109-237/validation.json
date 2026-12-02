@@ -1,0 +1,107 @@
+{
+  "checkpoint": "Local integration and scoped validation complete; Draft MR body readback unavailable",
+  "component_git_trees_unchanged": true,
+  "merged_lanes": 6,
+  "model_checkpoint": {
+    "validated": 96,
+    "total": 205,
+    "status": "PASS_PARTIAL_NOT_COMPLETE",
+    "new_calls": 0
+  },
+  "coordination_archive_members_verified": 602,
+  "recovery_bundle": {
+    "tables_hashed": 26,
+    "files_hashed": 47,
+    "restored_on_this_pc": false
+  },
+  "reader": {
+    "tests": 8,
+    "passed": 8,
+    "roots": 29,
+    "source_entries": 239,
+    "registry_required": true
+  },
+  "operations": {
+    "node_tests_passed": 79,
+    "python_tests_passed": 11
+  },
+  "b2c": {
+    "unit_tests_passed": 19,
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "web_build": "PASS"
+  },
+  "service": {
+    "package": "PASS",
+    "unique_tests_passed_across_scoped_runs": 55,
+    "failures_remaining": 0,
+    "runs": [
+      {
+        "scope": "full suite before FFmpeg PATH setup",
+        "tests": 38,
+        "errors": 6,
+        "failures": 0
+      },
+      {
+        "scope": "six affected classes after FFmpeg PATH correction",
+        "tests": 28,
+        "failures": 1,
+        "errors": 0,
+        "failure": "MediaIntegrationTest expected one additive migration, actual five V2..V6"
+      },
+      {
+        "scope": "corrected V1 upgrade method only",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0
+      }
+    ],
+    "note": "27 unaffected tests passed in initial run;27 affected tests passed in retry; corrected migration method passed separately. This is combined evidence, not a final full-suite rerun.",
+    "production_source_changed": false,
+    "temporary_test_postgres": "16.13, stopped by test teardown"
+  },
+  "runtime": {
+    "persistent_service_started": false,
+    "worker_started": false,
+    "model_calls": 0
+  },
+  "source_verification": {
+    "status": "PASS",
+    "head": "9ec59ccba94c597f50e3efeb4646534aebddbfea",
+    "merged_lanes": 6,
+    "component_git_trees_unchanged": true,
+    "recovery_tables": 26,
+    "recovery_files": 47,
+    "reader_roots": 29,
+    "reader_source_entries": 239,
+    "database_restore_performed": false,
+    "model_calls": 0
+  },
+  "original_dirty_master_unchanged": true,
+  "reader_http": {
+    "page": 200,
+    "sources": 5,
+    "sources_status": 200,
+    "foreign_origin": 403
+  },
+  "media_worker": {
+    "unit_tests_passed": 14
+  },
+  "publication": {
+    "branch": "feat/S15P31E109-237-pc-integration",
+    "draft_mr": "https://lab.ssafy.com/s15-final/S15P31E109/-/merge_requests/135",
+    "request": "SUCCESS",
+    "remote_body_readback": false,
+    "blockers": [
+      "GitLab API401 using existing credential",
+      "Browser origin authorization declined; stopped UI verification"
+    ],
+    "closing_directive_in_submitted_description": false,
+    "remote_closing_directive_checked": false,
+    "master_merged": false
+  },
+  "validation_history": [
+    "Reader standalone tests initially assumed current-root sources; adapted verification to explicit frozen roots without changing historical pins.",
+    "Own new237 reading map initially used description rather than schema-required edge explanation; fixed and all8reader tests including schema passed."
+  ]
+}

@@ -1,0 +1,65 @@
+You are labeling chronological cooking-video FRAMES into broad cooking phases. Use only visible images in this request; do not use tools, local files, internet, previous reviews, or captions as evidence. Grid tiles run left-to-right then top-to-bottom; images are in chronological order. Each tile carries an ID and timestamp. Return exactly one phase label and qualitative confidence for EVERY listed frame ID. No explanations, no tool calls.
+Fixed vocabulary (use same granularity throughout):
+empty_pan: pan with oil but no food yet, including approach of a bowl before visible transfer.
+beef_cooking: beef in pan cooking/stirring, without vegetables; brief pauses remain this phase.
+beef_removal: the ongoing step of lifting cooked beef out of pan using a strainer or utensil, including pauses within this removal step. It ends once removal is finished and a mostly emptied pan is being prepared for vegetables. If the pan is now empty, label empty_pan.
+vegetables_cooking: vegetables cooking in pan, before cooked beef is returned. Pouring vegetables into the pan belongs here from the first visible transfer.
+beef_vegetables_cooking: returned beef mixed with vegetables, before sauce is visibly poured in. Pouring cooked beef back belongs here from first visible transfer.
+sauce_cooking: sauce has visibly entered beef+vegetables or the contents visibly cook in sauce. Adding more of the same sauce stays this phase. Do not call browned food alone sauce.
+butter_finish: butter is visibly added to the sauced food or the subsequent butter incorporation/finishing phase. If an unseen butter addition cannot be established from this batch, do not invent it. A frame after visible butter mixing can remain this phase.
+unknown: visual evidence cannot determine phase (occlusion, insufficient context). Do not guess ingredients hidden by hands. A high motion frame or new hand/utensil position by itself never creates a new phase. Use nearby frames of this batch as context but no hidden facts. Confidence is uncalibrated, not a probability. Follow visible pan contents over on-screen text.
+Required chronological frame IDs and clip seconds:
+F0324 690.0
+F0325 695.0
+F0326 695.5
+F0327 700.0
+F0328 701.5
+F0329 702.0
+F0330 702.5
+F0331 703.0
+F0332 703.5
+F0333 704.0
+F0334 704.5
+F0335 705.0
+F0336 705.5
+F0337 710.0
+F0338 710.5
+F0339 720.0
+F0340 730.0
+F0341 731.5
+F0342 732.0
+F0343 732.5
+F0344 733.0
+F0345 733.5
+F0346 734.0
+F0347 734.5
+F0348 735.0
+F0349 735.5
+F0350 740.0
+F0351 750.0
+F0352 760.0
+F0353 770.0
+F0354 780.0
+F0355 790.0
+F0356 800.0
+F0357 800.5
+F0358 801.0
+F0359 801.5
+F0360 802.0
+F0361 802.5
+F0362 803.0
+F0363 803.5
+F0364 804.0
+F0365 804.5
+F0366 810.0
+F0367 820.0
+F0368 825.5
+F0369 826.0
+F0370 826.5
+F0371 827.0
+F0372 827.5
+F0373 828.0
+F0374 828.5
+F0375 829.0
+F0376 829.5
+F0377 830.0

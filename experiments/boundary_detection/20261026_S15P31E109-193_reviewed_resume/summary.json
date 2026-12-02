@@ -1,0 +1,92 @@
+{
+  "at": "2026-10-26T00:48:54.383027+00:00",
+  "jira": "S15P31E109-193",
+  "question_folder": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume",
+  "round_status": "COMPLETE",
+  "research_state": "awaiting_next_hypothesis_decision",
+  "promotion_allowed": false,
+  "final_evaluation_opened": false,
+  "result": "No improvement confirmed; retain frozen MobileNet comparator; do not promote trained/calibrated candidates",
+  "counts": {
+    "videos": 16,
+    "explicitly_reviewed_segments": 302,
+    "boundaries": 286,
+    "short_boundaries": 126,
+    "media_full_sha_verified": 8,
+    "media_lfs_pointer_only": 8
+  },
+  "baseline": {
+    "baseline": {
+      "tp": 190,
+      "fp": 333,
+      "fn": 96,
+      "precision": 0.3632887189292543,
+      "recall": 0.6643356643356644,
+      "f1": 0.46971569839307786
+    },
+    "mobile": {
+      "tp": 190,
+      "fp": 280,
+      "fn": 96,
+      "precision": 0.40425531914893614,
+      "recall": 0.6643356643356644,
+      "f1": 0.5026455026455027
+    }
+  },
+  "calibration_cv": {
+    "tp": 198,
+    "fp": 314,
+    "fn": 88,
+    "precision": 0.38671875,
+    "recall": 0.6923076923076923,
+    "f1": 0.49624060150375937
+  },
+  "trained_cv": {
+    "1.0": {
+      "tp": 51,
+      "fp": 84,
+      "fn": 235,
+      "precision": 0.37777777777777777,
+      "recall": 0.17832167832167833,
+      "f1": 0.24228028503562946
+    },
+    "1.5": {
+      "tp": 66,
+      "fp": 118,
+      "fn": 220,
+      "precision": 0.358695652173913,
+      "recall": 0.23076923076923078,
+      "f1": 0.28085106382978725
+    }
+  },
+  "train_s_total_excludes_load_selection_io": 16.56036369999947,
+  "peak_allocated_bytes": 19049472,
+  "validation": "verification.json independent Hungarian cardinality and 12 fold group/hash checks PASS",
+  "progress_reconciliation": {
+    "path": "runs/trained_v1/progress.json",
+    "observed_status": "RUNNING",
+    "meaning": "last fold heartbeat; not an active process",
+    "terminal_evidence": [
+      "runs/trained_v1/completion.json",
+      "runs/trained_v1/process_receipt.json"
+    ],
+    "historical_progress_preserved": true
+  },
+  "remaining": [
+    "No independent final test",
+    "No model promotion",
+    "No full video decode/end-to-end latency measurement",
+    "No complete-run or checkpoint resume validation",
+    "One seed only",
+    "Unknown-source grouping does not prove source independence",
+    "No Git commit/push/MR"
+  ],
+  "usage": {
+    "direct_api_calls": 0,
+    "agy_calls": 0,
+    "runpod_calls": 0,
+    "external_model_tokens": 0,
+    "billing_amount": null,
+    "billing_reason": "no external model/infrastructure call; local electricity not measured"
+  }
+}

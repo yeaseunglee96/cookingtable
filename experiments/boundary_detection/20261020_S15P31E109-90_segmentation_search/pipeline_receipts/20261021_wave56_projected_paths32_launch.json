@@ -1,0 +1,76 @@
+{
+  "status": "producer_verified_live",
+  "observed_utc": "2026-10-20T15:36:38.767163+00:00",
+  "execution_code_commit": "fdc4661190182fb52867b1e88e854482fa8db397",
+  "producer_pid": 28072,
+  "producer_create_time": 1792510558.6895804,
+  "producer_command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "projected_path_search.py",
+    "--run-id",
+    "20261021_wave56_projected_paths32"
+  ],
+  "wrapper_session_id": 96385,
+  "source_hashes": {
+    "segment_template_energy.py": "76c293aceb4bd08a177274087ca859093e25c128fed829de1f7d6c63874a5108",
+    "ordered_segment_energy.py": "e875cdd4b458f673b7164b85e210ff3f109ba4f5480d372634203416686fd582",
+    "projected_path_model.py": "28abb99b8975ae9217656f584a336725cd3bb7d283f2df344b263b113fc7e568",
+    "projected_path_grid.py": "d974f1079f4488afb1be049562a3d2d25e2d57859753ab453086fae0f7323977",
+    "projected_segment_inputs.py": "fe94dadbee6b1dcf52c51ea8765ecdfb5fdd8b7ad0443cce05a0b459b9148843",
+    "segment_path_model.py": "e2a6b8eec3139ad258865b34be736a8811bc1f49df1741ab47fe04a5f91e8b9e",
+    "segment_path_fast.py": "c599513b92965d94a0afa7cbadf4fa070ad4844178cb5392ebcc9df9b4a8ab90",
+    "projected_path_search.py": "92fb7c2aeb114f2d426c0f0892c96643cd62c94a652682225c177d7c9bb80077",
+    "config_projected_path_search.json": "42c6f83fd52d2f5f72d0836aa6685ebc51d77b7709ef9d9fc3e0a1c3c4f28594",
+    "PROJECTED_PATH_SEARCH_PROTOCOL.md": "08797d9536ab15c6b31dda4a4ee3122bba43eb3cc02070540b59e01d791f88d0",
+    "test_segment_path_grid.py": "e2fec4dc89eaa1ca2875d1f862a275aa64025b623217e10a2351ca28ea5134cc",
+    "test_segment_path_fast.py": "e2bb9806aea9ee69457af193be7c7f90ff1417d5e5b8889fe5a8d6c644fb48a1",
+    "probe_projected_path_adapter.py": "76c0da023a39bfeb2e159c7c67ab9da177f248ce68d4fbcf930ce581d9c205da",
+    "run_projected_path_search.py": "edf384733ea1ccf76af52324317d078c0289b3b32e72b2532a7444e88a51d749"
+  },
+  "completed_steps": [
+    {
+      "name": "tests",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "test_segment_templates",
+        "test_ordered_segments",
+        "test_segment_path_fast",
+        "test_segment_path_grid",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.8874335000000428,
+      "stdout": "pipeline_receipts/w56_tests_stdout.txt",
+      "stderr": "pipeline_receipts/w56_tests_stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "8e7a63a054472f7a9016050a1f45ea2e89c4af6efe626872231a12fdc409d068"
+    },
+    {
+      "name": "adapter",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "probe_projected_path_adapter.py"
+      ],
+      "exit_code": 0,
+      "seconds": 8.604044500010787,
+      "stdout": "pipeline_receipts/w56_adapter_stdout.txt",
+      "stderr": "pipeline_receipts/w56_adapter_stderr.txt",
+      "stdout_sha256": "5f0d5d243564575a1a406b143336312164667d96a191e4aefe27073c3e7177f4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "adapter_receipt_sha256": "0b1ce77f50018a3c01d4a5b72d32ed145e42272b0e612028e4dea22b9e3652f6",
+  "closed_prelaunch_steps_all_exit0": true,
+  "expected_configs": 884,
+  "planned_heldout_rows": 28288,
+  "planned_outer_query_evaluations": 113152,
+  "planned_energy_tables": 1536,
+  "producer_lines_seen": 2,
+  "last_observed_line": "{\"event\": \"segment_path_query\", \"outer_fold\": 0, \"video_id\": \"07562391322b\", \"configs\": 884, \"unique_cut_sets\": 143}",
+  "paid_calls": 0,
+  "scope": "Immutable live launch snapshot;not terminal output or completed benchmark. Actual process identity checked."
+}

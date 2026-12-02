@@ -1,0 +1,20 @@
+{
+  "reviewer": "Codex visual inspection",
+  "is_company_ground_truth": false,
+  "is_independent_human_ground_truth": false,
+  "frozen_before_luna_inference": true,
+  "source": "Chronological coarse and refined frame sheets; no new Luna frame labels were available during annotation.",
+  "limitations": ["Single previously inspected development video, not held-out testing", "Seven broad phase transitions; oil, garlic and additional same-sauce pours are not separate labels", "Reference timing is bracketed by sampled images and has visual uncertainty", "No calibrated transition probability is claimed"],
+  "duration_s": 986,
+  "initial_label": "empty_pan",
+  "boundaries": [
+    {"time_s": 26.375, "interval_s": [26.25,26.5], "before": "empty_pan", "after": "beef_cooking", "evidence": "Beef first visible inside pan, rather than the approaching bowl."},
+    {"time_s": 340.75, "interval_s": [340.5,341], "before": "beef_cooking", "after": "beef_removal", "evidence": "First loaded spatula transfer into strainer above pan."},
+    {"time_s": 397.25, "interval_s": [397,397.5], "before": "beef_removal", "after": "empty_pan", "evidence": "Last removal/scrape ends and a mostly emptied pan remains."},
+    {"time_s": 426.25, "interval_s": [426,426.5], "before": "empty_pan", "after": "vegetables_cooking", "evidence": "First shredded onion pieces transferred into pan."},
+    {"time_s": 597.25, "interval_s": [597,597.5], "before": "vegetables_cooking", "after": "beef_vegetables_cooking", "evidence": "Cooked beef visibly falls from strainer onto vegetables."},
+    {"time_s": 683.25, "interval_s": [683,683.5], "before": "beef_vegetables_cooking", "after": "sauce_cooking", "evidence": "First dark liquid stream/pool from saucepan, not the subsequent second pour."},
+    {"time_s": 921.75, "interval_s": [921.5,922], "before": "sauce_cooking", "after": "butter_finish", "evidence": "First visible yellow butter piece enters pan; text alone ignored."}
+  ],
+  "inspection_images": ["reference_overview.jpg","reference_boundaries_coarse.jpg","reference_boundaries_fine.jpg","reference_final.jpg","reference_last_check.jpg"]
+}

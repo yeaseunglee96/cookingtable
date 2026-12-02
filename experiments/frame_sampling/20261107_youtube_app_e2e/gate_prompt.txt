@@ -1,0 +1,6 @@
+The image is one sheet of 12 frames taken evenly across ONE video, in time order (4 columns x 3 rows, left to right, top to bottom). Each frame has its time in seconds in yellow at its top-left corner.
+Decide what the video mainly shows:
+- "cooking": hands or tools prepare or cook food (cutting, mixing, frying, boiling, rolling, washing ingredients, plating). Food cooking in a pan with no hands visible also counts.
+- "eating": a person mainly eats or drinks food that is already made (mukbang). Short tasting while cooking is still "cooking".
+- "other": anything else (graphics, games, talking, scenery, an empty kitchen).
+Judge only from the frames. Return only this JSON: {"kind": "cooking" | "eating" | "other", "why": "under 15 words"}

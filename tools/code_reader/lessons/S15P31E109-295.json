@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-295",
+  "title": "수집 지표에 사용 지표를 어떻게 더했나?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-295",
+  "snapshot": {
+    "head": "2367baf4f2448fed59e2db92fff9c366b436bb75",
+    "dirty": false,
+    "digest": "d9d0af30043a2e854a6183142efd4db3d9ff5c66c7547bbcf1e9b53fafc1f847",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "header": {
+      "path": "services/app-service/src/main/java/com/robotable/app/MetricsExport.java",
+      "sha256": "a050d53e016701ded7795002ff0dc3c4c9d3ba70a82b051e1ae66bf600d16456",
+      "start_line": 33,
+      "end_line": 34
+    },
+    "export": {
+      "path": "services/app-service/src/main/java/com/robotable/app/MetricsExport.java",
+      "sha256": "a050d53e016701ded7795002ff0dc3c4c9d3ba70a82b051e1ae66bf600d16456",
+      "start_line": 67,
+      "end_line": 113
+    }
+  },
+  "steps": [
+    {
+      "id": "header",
+      "title": "CSV 열 이름",
+      "source_ids": [
+        "header"
+      ],
+      "explanation": "-293의 기존 열 8개 뒤에 active_users, returning_users, review_candidate_records, mission_completions, mission_users를 붙였습니다.",
+      "input": "없음",
+      "output": "metrics.csv 첫 줄",
+      "reason": "앞쪽 열을 그대로 두어 기존에 이 파일을 읽던 쪽이 깨지지 않습니다.",
+      "question": "왜 새 파일이 아닌가요?",
+      "answer": "같은 주 단위 표라 한 파일로 보는 편이 쉽기 때문입니다.",
+      "next": [
+        "export"
+      ]
+    },
+    {
+      "id": "export",
+      "title": "주별 집계",
+      "source_ids": [
+        "export"
+      ],
+      "explanation": "기록 쿼리에 주간 사용자(서로 다른 user_id)와 검수 후보(최신 동의 허용 + 확정 단계)를 더하고, 재방문은 같은 사용자가 바로 전 주에도 기록했는지로, 미션은 score_event의 mission 종류로 셉니다. total 행의 사용자 수는 전체 기간의 서로 다른 사용자로 다시 셉니다.",
+      "input": "app_service DB",
+      "output": "metrics.csv",
+      "reason": "주별 사용자 수를 단순히 더하면 같은 사람을 여러 번 세기 때문입니다.",
+      "question": "개인 정보는요?",
+      "answer": "닉네임·owner_id·기록 id·요리 이름은 쓰지 않습니다. 시험이 이를 확인합니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-295",
+    "walkthrough_id": "S15P31E109-295",
+    "snapshot_digest": "d9d0af30043a2e854a6183142efd4db3d9ff5c66c7547bbcf1e9b53fafc1f847"
+  },
+  "limitations": [
+    "앱 서비스가 아직 서버에 배포되지 않아 실제 숫자는 없습니다. 시험 데이터로만 확인했습니다.",
+    "재방문은 '바로 전 주'만 봅니다. 2주 이상 쉬었다 돌아온 사용자는 세지 않습니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

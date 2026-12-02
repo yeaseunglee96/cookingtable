@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-349",
+  "title": "타임라인 손잡이와 분석 문구",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-349",
+  "snapshot": {
+    "head": "5a6bdaad4b7a02814994d28d5cb0fa4b219bd1b9",
+    "dirty": false,
+    "digest": "abe4256818bfaaa7560ed5d87f8d2ef1c40221ba521b340e46753b79b73a0a89",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "why": {
+      "path": "apps/cooking_app/src/components/Timeline.tsx",
+      "sha256": "07c592906e9aaa1770382e232f47df1c1a86854cc4a0d50d04a9850a21fdc102",
+      "start_line": 1,
+      "end_line": 10,
+      "commit": "5a6bdaad4b7a02814994d28d5cb0fa4b219bd1b9"
+    },
+    "drag": {
+      "path": "apps/cooking_app/src/components/Timeline.tsx",
+      "sha256": "07c592906e9aaa1770382e232f47df1c1a86854cc4a0d50d04a9850a21fdc102",
+      "start_line": 26,
+      "end_line": 58,
+      "commit": "5a6bdaad4b7a02814994d28d5cb0fa4b219bd1b9"
+    },
+    "draw": {
+      "path": "apps/cooking_app/src/components/Timeline.tsx",
+      "sha256": "07c592906e9aaa1770382e232f47df1c1a86854cc4a0d50d04a9850a21fdc102",
+      "start_line": 66,
+      "end_line": 92,
+      "commit": "5a6bdaad4b7a02814994d28d5cb0fa4b219bd1b9"
+    },
+    "style": {
+      "path": "apps/cooking_app/src/components/Timeline.tsx",
+      "sha256": "07c592906e9aaa1770382e232f47df1c1a86854cc4a0d50d04a9850a21fdc102",
+      "start_line": 96,
+      "end_line": 112,
+      "commit": "5a6bdaad4b7a02814994d28d5cb0fa4b219bd1b9"
+    },
+    "copy": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "a003871744528b7bd4d79aefae57872032dcd4598917cadd85ce505dc18d10d0",
+      "start_line": 96,
+      "end_line": 99,
+      "commit": "5a6bdaad4b7a02814994d28d5cb0fa4b219bd1b9"
+    }
+  },
+  "steps": [
+    {
+      "id": "why",
+      "title": "무엇을 기준으로 바꿨나",
+      "source_ids": [
+        "why"
+      ],
+      "explanation": "많이 쓰는 영상 편집 앱(CapCut, iPhone 사진 자르기, YouTube 클립)의 경계 손잡이처럼 얇은 흰 선과 작은 손잡이로 바꾸고, 손가락이 잡는 영역은 44px로 넓게 뒀습니다(Apple 44pt, Material 48dp 기준).",
+      "input": "사용자 점검 결과",
+      "output": "설계 기준",
+      "reason": "22px 검은 손잡이가 짧은 단계(샘플 2단계 0:35~0:50)를 통째로 가렸음",
+      "question": "손잡이가 작아져서 잡기 어렵지 않나요?",
+      "answer": "보이는 것만 작고, 잡는 영역은 44px 투명 영역이라 오히려 전보다 넓습니다.",
+      "next": [
+        "drag"
+      ]
+    },
+    {
+      "id": "drag",
+      "title": "끄는 동안 피드백",
+      "source_ids": [
+        "drag"
+      ],
+      "explanation": "잡는 순간부터 drag 상태를 켜서 위에 시각이 뜨고, 0.5초 단위로 걸릴 때마다 휴대폰에서 가벼운 선택 진동을 줍니다. 제스처가 끊기면 상태를 끕니다.",
+      "input": "손가락 움직임",
+      "output": "경계 시각·진동",
+      "reason": "손가락이 손잡이를 가려 지금 몇 초인지 보이지 않음",
+      "question": "웹에서도 진동하나요?",
+      "answer": "아니요, 웹은 건너뜁니다.",
+      "next": [
+        "draw"
+      ]
+    },
+    {
+      "id": "draw",
+      "title": "그리기",
+      "source_ids": [
+        "draw"
+      ],
+      "explanation": "16px보다 좁은 단계는 번호를 숨겨 겹치지 않게 하고, 각 경계에 44px 잡는 영역 안에 흰 선과 손잡이를 그립니다. 끄는 중이면 시각 말풍선을 화면 밖으로 나가지 않게 놓습니다.",
+      "input": "steps, 너비",
+      "output": "타임라인",
+      "reason": "짧은 단계도 색이 보여야 고칠 수 있음",
+      "question": "경계 두 개가 가까우면?",
+      "answer": "투명 영역은 겹치지만 끄는 손잡이를 맨 위로 올려(zIndex) 잡은 것이 움직입니다.",
+      "next": [
+        "style"
+      ]
+    },
+    {
+      "id": "style",
+      "title": "손잡이 모양",
+      "source_ids": [
+        "style"
+      ],
+      "explanation": "흰 2px 선, 10×26 흰 손잡이(갈색 테두리·작은 그림자). 끄는 중에는 주황으로 바뀌고 1.15배 커집니다.",
+      "input": "",
+      "output": "",
+      "reason": "옅은 분홍 위에서도 보이고 화면을 덜 누르게",
+      "question": "색약 사용자는?",
+      "answer": "색만이 아니라 크기 변화와 시각 말풍선으로도 끄는 중임이 보입니다.",
+      "next": [
+        "copy"
+      ]
+    },
+    {
+      "id": "copy",
+      "title": "분석 화면 문구",
+      "source_ids": [
+        "copy"
+      ],
+      "explanation": "샘플 체험이면 윗줄이 \"촬영 완료\" 대신 \"샘플 체험\"으로 나오고, 내부 용어였던 \"팀 S1~S4 분석은 아직 연결 전\" 대신 \"다음 화면에서 틀린 곳을 고칠 수 있어요\"로 할 일을 알려 줍니다.",
+      "input": "",
+      "output": "",
+      "reason": "v3 문구 기준(S1~S4 빼기)",
+      "question": "공유 안내 문구는?",
+      "answer": "share/[kind].tsx 의 \"올리세요\"를 \"올려요\"로 바꿨습니다."
+    }
+  ],
+  "edges": [
+    {
+      "from": "why",
+      "to": "drag",
+      "kind": "reading_order",
+      "source_ids": [
+        "why",
+        "drag"
+      ]
+    },
+    {
+      "from": "drag",
+      "to": "draw",
+      "kind": "reading_order",
+      "source_ids": [
+        "drag",
+        "draw"
+      ]
+    },
+    {
+      "from": "draw",
+      "to": "style",
+      "kind": "reading_order",
+      "source_ids": [
+        "draw",
+        "style"
+      ]
+    },
+    {
+      "from": "style",
+      "to": "copy",
+      "kind": "reading_order",
+      "source_ids": [
+        "style",
+        "copy"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-349",
+    "walkthrough_id": "S15P31E109-349",
+    "snapshot_digest": "abe4256818bfaaa7560ed5d87f8d2ef1c40221ba521b340e46753b79b73a0a89"
+  },
+  "limitations": [
+    "실제 안드로이드에서 손잡이 잡기·진동은 아직 확인 안 함(웹 375×812 터치 흉내로 확인)",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

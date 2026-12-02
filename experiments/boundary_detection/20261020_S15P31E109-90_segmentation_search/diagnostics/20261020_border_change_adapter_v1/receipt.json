@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "source_hashes": {
+    "probe_border_change_adapter.py": "f5887bfe966c8905407df85a869df45940b6a6db7f5059bb31cbfb0b93164b77",
+    "border_change_model.py": "59fc85e1b17a8c0abae41bc5e285a234c74708100a9d5ff3b66072ab0921beb2",
+    "border_change_scores.py": "22a37588ce0aac22fffc3d71f0aac1dad4027910022d4662321a1998d1ead3b3",
+    "border_change_reference.py": "777db628f86cd52bd7fc606596757d17c34bcf017e8e6931126d2ca00608f011",
+    "config_border_change.json": "71b9d7949917164998d62559a178eef484ed6bfb967c8272196baa8b7e5ea12f",
+    "event_profile_model.py": "9fcc730313ec258b46b912dff40658768ebdc9ac1f615af586df2b438148d941",
+    "query_score_archive.py": "6a6c76a01195f4d6d80fd827014373d280c6044e3eb32551d9467eb138f7c76c",
+    "search.py": "bd0f63510a7fb0adc0401e8c7e815d1a85e76e41dede28ee4167714b2b4a4eab"
+  },
+  "adapter_inputs": {
+    "old_curves": {
+      "source_run": "20261020_wave42_joint_profiles32",
+      "source_git_blob": "b6e87fd838aa06ec4cfd1fbca80b32adea71aa65",
+      "source_hashes": {
+        "protocol.json": "2474817be3cdc982750290d852711a3fcd76b152d8952244ea2e8d7028470a04",
+        "publication_validation.json": "ff8e0a108e0da848adef15dfe7963387324414ff5fbd365599aed6bfcb834ce3",
+        "activity_exemplar_banks.json": "3bf299b8ddeb84efcea698f36f6d20b38e1bc338117cc6886b03fa7ac9add0af",
+        "reference_pools.json": "a399242e64f50164f8156d6f89b0fd8bec27a10ee29d79ff40f4368d29ab7ab0",
+        "directed_score_curves.jsonl.gz": "f2618825370aeb0afb58b8cf9991a3abf59d8178f2b91ffd2bc357076eccfe8c"
+      },
+      "cached_curves": 512,
+      "native_fps": 4,
+      "representation": "joint75",
+      "scope": "Exact committed native/candidate joint75 curves only;historical frozen activity/content exemplars. No NPZ feature loading,nearest-distance recomputation,new encoder,training or paid calls."
+    },
+    "frozen_policy_run": "20261020_wave42_joint_profiles32/j",
+    "frozen_source_hashes": {
+      "protocol.json": "ca2812c537b066b5250937263092f7a4f588a08b0c244204920be6a2227cb98e",
+      "validation.json": "9e1d0cde06510fda727bb3f0bac5cadc585da4176b4bcd582eb29b16c360b994",
+      "selected_by_fold.json": "d13bad01e4913ac73eb95151694f2564faaa3a451a821f61f7c46e98e4c8b209",
+      "predictions.jsonl.gz": "6b571188b03e75b0fd9b6fe398c0f6fb8bbab0fe4105b847457fc67665285030"
+    },
+    "feature_set": "20261020_border_occupancy_4fps_v1",
+    "feature_samples": 35524,
+    "feature_input_hashes": {
+      "validation.json": "b6fd90af385f9d5acd0b137ee1085efd9cf5695974d59e2cdc590e4451f7ae51",
+      "independent_validation.json": "36423d74b3d20731e349a6fe0373f67589f4e2e56525c407de5fa3e26f0b1d6e"
+    },
+    "feature_protocol_sha256": "33edf4fc58d59d85f8fc0099afd568005a1a456dbbfe875db47258aa838b5d67",
+    "feature_receipts_sha256": "989949b187e95412a3e775300f96c9be5d48af3c2d4935e64663fb83a0ad1774",
+    "visual_input_hashes": {
+      "receipt.json": "580f2a02a85a121b7ca89fae6d1df50b222d308ddd65ecd9b62c8b6fd254923f",
+      "review_complete.json": "bcf70b7ed45ad7610c766464b164e521caa460293ac9bdeaf4e5cecfdc79642c"
+    },
+    "native_curve_tables": 128,
+    "new_model_forwards": 0,
+    "paid_calls": 0,
+    "scope": "Audited numerical occupancy changes;frozen W42 fold policies and committed old curves. Query labels/counts never enter new score calculation. Whole-video q95 is offline unlabeled normalization. Same development-exposed cohort,not independent final confirmation."
+  },
+  "videos": 32,
+  "native_curve_tables": 128,
+  "native_view_curves": 384,
+  "independent_signed_values": 1705152,
+  "independent_native_scores": 426288,
+  "interpolation_arrays": 1536,
+  "interpolation_values": 330156,
+  "mixture_arrays": 10752,
+  "mixture_values": 2311092,
+  "maximum_signed_error": 0.0,
+  "maximum_scale_error": 1.3877787807814457e-17,
+  "maximum_native_error": 2.220446049250313e-16,
+  "maximum_interpolation_error": 2.220446049250313e-16,
+  "maximum_mixture_error": 2.220446049250313e-16,
+  "curve_checks_sha256": "4bbcec91d8af79007163a73b2db0845f8d32413a262f756d376090e98e6d0fb1",
+  "elapsed_seconds": 53.84967239999969,
+  "labels_and_features_unchanged": true,
+  "boundary_search_executed": false,
+  "detector_benchmark_complete": false,
+  "new_decoded_frames": 0,
+  "new_model_forwards": 0,
+  "paid_calls": 0,
+  "scope": "All newly derived native signed changes/scales/view scores verified using convolution/ordered quantiles;all candidates use scalar interpolation and all unique score mixtures use scalar sums. Does not independently validate color semantics or remaining frame geometries. No new boundary F1/IoU."
+}

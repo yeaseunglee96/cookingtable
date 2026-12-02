@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-381",
+  "title": "UI 교과서 기준 누르는 영역·토글·탭 대비",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-381",
+  "snapshot": {
+    "head": "2289f279282a96e2f05bdb6b8bed9f6cc6f4f7f0",
+    "dirty": false,
+    "digest": "4f407b042ed933bb44e2afdb8cbdc6bd37d03e9c746389453dd0af37aa30876f",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "tap": {
+      "path": "apps/cooking_app/src/lib/theme.ts",
+      "sha256": "7565190836834e3a0b184f347ef6e90cdffc36dd07bb9098307efb77c80680c0",
+      "start_line": 13,
+      "end_line": 20,
+      "commit": "2289f279282a96e2f05bdb6b8bed9f6cc6f4f7f0"
+    },
+    "ui": {
+      "path": "apps/cooking_app/src/components/ui.tsx",
+      "sha256": "95edb8b74e4c04725e5521714f26068baf2157f8360daf782979e512d39972f2",
+      "start_line": 168,
+      "end_line": 194,
+      "commit": "2289f279282a96e2f05bdb6b8bed9f6cc6f4f7f0"
+    },
+    "tabs": {
+      "path": "apps/cooking_app/src/app/(tabs)/_layout.tsx",
+      "sha256": "d1fc0c419ed27408d322a9865eb613fba98db70930904e7e5e2beb030b91c7a7",
+      "start_line": 26,
+      "end_line": 32,
+      "commit": "2289f279282a96e2f05bdb6b8bed9f6cc6f4f7f0"
+    }
+  },
+  "steps": [
+    {
+      "id": "tap",
+      "title": "글자 링크의 누르는 영역",
+      "source_ids": [
+        "tap"
+      ],
+      "explanation": "s.tap은 위아래 padding 12와 margin -12를 함께 줍니다. 글자의 자리와 줄 높이는 그대로인데 누를 수 있는 상자만 위아래로 12px씩 커져 19px 링크가 약 43px이 됩니다. 홈 \"주간 랭킹 ›\", 둘러보기 정렬, 설정 약관 링크에 붙였습니다.",
+      "input": "19~20px 높이의 글자 링크",
+      "output": "약 43~44px 누르는 영역, 배치 변화 없음",
+      "reason": "교과서 버튼 높이: 26~31은 작음, 모바일 주요 48",
+      "question": "hitSlop이 이미 있지 않나요?",
+      "answer": "RN web은 hitSlop을 무시합니다. 휴대폰 앱에서만 넓어지고 /app에서는 그대로였습니다."
+    },
+    {
+      "id": "ui",
+      "title": "작은 버튼과 토글",
+      "source_ids": [
+        "ui"
+      ],
+      "explanation": "작은 버튼 높이를 34에서 40으로, 아이콘만 있는 작은 버튼 폭도 40으로 맞췄습니다. 웹 Switch는 40×20으로 그려져 교과서 토글(28×52)보다 작아서, 웹에서만 1.3배로 그리고 옆 여백 6을 줬습니다. 휴대폰은 OS 기본 토글 크기를 씁니다.",
+      "input": "Button small, Toggle",
+      "output": "40px 버튼, 52×26 토글(웹)",
+      "reason": "고치기·로그아웃·바꾸기가 34px로 작음",
+      "question": "transform으로 키우면 누르는 영역도 커지나요?",
+      "answer": "네. 웹에서 transform은 클릭 판정 영역도 같이 키웁니다. 측정에서 52×26으로 나왔습니다."
+    },
+    {
+      "id": "tabs",
+      "title": "선택된 탭 글자 색",
+      "source_ids": [
+        "tabs"
+      ],
+      "explanation": "선택된 탭은 연한 주황 바탕(brandSoft) 위에 brand 글자라 12px에서 4.23:1이었습니다. brandInk(#a63408)로 바꿔 4.5:1을 넘깁니다.",
+      "input": "탭 라벨 12px",
+      "output": "대비 4.5:1 이상",
+      "reason": "교과서 대비 기준 일반 글자 4.5:1",
+      "question": "촬영 원 버튼 색도 바뀌나요?",
+      "answer": "아니요. 촬영 칸은 자체 주황 원을 그리고 tint를 쓰지 않습니다."
+    }
+  ],
+  "edges": [
+    {
+      "from": "tap",
+      "to": "ui",
+      "kind": "reading_order",
+      "source_ids": [
+        "tap",
+        "ui"
+      ]
+    },
+    {
+      "from": "ui",
+      "to": "tabs",
+      "kind": "reading_order",
+      "source_ids": [
+        "ui",
+        "tabs"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-381",
+    "walkthrough_id": "S15P31E109-381",
+    "snapshot_digest": "4f407b042ed933bb44e2afdb8cbdc6bd37d03e9c746389453dd0af37aa30876f"
+  },
+  "limitations": [
+    "웹 390×844에서만 측정했습니다. 휴대폰 실기기의 토글·버튼은 보지 않았습니다."
+  ]
+}

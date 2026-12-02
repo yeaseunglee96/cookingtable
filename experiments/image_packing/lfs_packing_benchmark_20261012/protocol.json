@@ -1,0 +1,125 @@
+{
+  "model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "same_frames_per_call": 64,
+  "image_format": "PNG lossless",
+  "source_resolution": {
+    "wok": [
+      720,
+      1280
+    ],
+    "steak": [
+      640,
+      352
+    ]
+  },
+  "configs": [
+    {
+      "id": "original",
+      "label": "Original individual images",
+      "capacity": 1,
+      "canvas": null
+    },
+    {
+      "id": "4k_16",
+      "label": "4K / 16",
+      "capacity": 16,
+      "canvas": [
+        3840,
+        2160
+      ],
+      "grid": [
+        8,
+        2
+      ]
+    },
+    {
+      "id": "4k_48_480p",
+      "label": "4K / 48 / max height 480px",
+      "capacity": 48,
+      "canvas": [
+        3840,
+        2160
+      ],
+      "grid": [
+        12,
+        4
+      ],
+      "max_height": 480
+    },
+    {
+      "id": "4k_64_360p",
+      "label": "4K / 64 / max height 360px",
+      "capacity": 64,
+      "canvas": [
+        3840,
+        2160
+      ],
+      "grid": [
+        16,
+        4
+      ],
+      "max_height": 360
+    },
+    {
+      "id": "qhd_8",
+      "label": "QHD / 8",
+      "capacity": 8,
+      "canvas": [
+        2560,
+        1440
+      ],
+      "grid": [
+        4,
+        2
+      ]
+    },
+    {
+      "id": "fhd_8",
+      "label": "FHD / 8",
+      "capacity": 8,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "grid": [
+        4,
+        2
+      ]
+    },
+    {
+      "id": "fhd_16",
+      "label": "FHD / 16",
+      "capacity": 16,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "grid": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "fhd_32",
+      "label": "FHD / 32",
+      "capacity": 32,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "grid": [
+        8,
+        4
+      ]
+    }
+  ],
+  "accuracy_reference": "Original model calls; manual visual checks reported separately",
+  "caveats": [
+    "Pilot on two videos, not a general accuracy evaluation",
+    "Model image preprocessing is opaque",
+    "Original responses are not truth",
+    "Included weekly quota is not a fixed token budget",
+    "Dense conditions may change visual attention as well as resolution"
+  ]
+}

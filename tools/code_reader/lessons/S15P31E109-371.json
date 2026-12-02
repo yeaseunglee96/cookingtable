@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-371",
+  "title": "EK100 구간 다운로드를 Linux 클라우드에서 실행하는 흐름",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-371",
+  "snapshot": {
+    "head": "14b67dc65d9698e47675d9f99fa6d421c14eb7c8",
+    "dirty": false,
+    "digest": "ef7716adce22d2d3e44e0bf029f9f83fab463e754734b78a50604a03966d4559",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "entry": {
+      "path": "experiments/boundary_detection/20261101_S15P31E109-371_ek100_stable_view/fetch_windows.py",
+      "sha256": "55d9e1c97ce63e60faff04f1b85ac090208255c4ad80f4238625356bca090ae1",
+      "start_line": 155,
+      "end_line": 200
+    },
+    "range": {
+      "path": "experiments/boundary_detection/20261101_S15P31E109-371_ek100_stable_view/fetch_windows.py",
+      "sha256": "55d9e1c97ce63e60faff04f1b85ac090208255c4ad80f4238625356bca090ae1",
+      "start_line": 45,
+      "end_line": 59
+    },
+    "sparse": {
+      "path": "experiments/boundary_detection/20261101_S15P31E109-371_ek100_stable_view/fetch_windows.py",
+      "sha256": "55d9e1c97ce63e60faff04f1b85ac090208255c4ad80f4238625356bca090ae1",
+      "start_line": 62,
+      "end_line": 75
+    },
+    "resume": {
+      "path": "experiments/boundary_detection/20261101_S15P31E109-371_ek100_stable_view/fetch_windows.py",
+      "sha256": "55d9e1c97ce63e60faff04f1b85ac090208255c4ad80f4238625356bca090ae1",
+      "start_line": 87,
+      "end_line": 171
+    },
+    "tests": {
+      "path": "experiments/boundary_detection/20261101_S15P31E109-371_ek100_stable_view/test_fetch_windows.py",
+      "sha256": "3bfa48aa560b0e64a6549d9b847efc7d1a29ebeb93edc8c1187e5fe8f3f874e0",
+      "start_line": 72,
+      "end_line": 96
+    }
+  },
+  "steps": [
+    {
+      "id": "entry",
+      "title": "1. 입력 경로와 사전 점검",
+      "source_ids": [
+        "entry"
+      ],
+      "explanation": "main에서 CSV 폴더·출력 위치·동시 실행 수를 받고, 필수 파일과 도구를 네트워크 요청 전에 검사합니다.",
+      "input": "후보 JSON과 명령 옵션",
+      "output": "검증된 경로와 후보 목록",
+      "reason": "Windows 사용자 경로 의존성을 제거합니다.",
+      "question": "check-only도 영상을 받나요?",
+      "answer": "아니요. 파일과 CSV 행을 검사한 뒤 네트워크 없이 종료합니다.",
+      "next": [
+        "range"
+      ]
+    },
+    {
+      "id": "range",
+      "title": "2. 필요한 바이트만 받기",
+      "source_ids": [
+        "range"
+      ],
+      "explanation": "HTTP 범위 응답의 상태와 위치를 검사하고 요청 길이보다 많이 읽지 않습니다.",
+      "input": "원본 URL과 바이트 범위",
+      "output": "요청 범위의 데이터",
+      "reason": "전체 영상 응답으로 메모리가 늘어나는 것을 방지합니다.",
+      "question": "서버가 전체 영상을 반환하면 어떻게 되나요?",
+      "answer": "범위 요청 실패로 처리하고 제한된 재시도 뒤 중단합니다.",
+      "next": [
+        "sparse"
+      ]
+    },
+    {
+      "id": "sparse",
+      "title": "3. 운영체제별 임시 파일",
+      "source_ids": [
+        "sparse"
+      ],
+      "explanation": "Windows에서는 fsutil로 희소 파일을 지정하고 Linux에서는 truncate로 논리 크기를 설정합니다.",
+      "input": "임시 파일 위치와 원본 크기",
+      "output": "받은 위치만 실제 용량을 쓰는 파일",
+      "reason": "원본 전체를 받지 않고 MP4 색인을 읽습니다.",
+      "question": "Linux에서 논리 크기만큼 디스크를 쓰나요?",
+      "answer": "시험 환경에서는 1GiB 논리 크기에 실제 할당이 1MiB 미만임을 확인했습니다.",
+      "next": [
+        "resume"
+      ]
+    },
+    {
+      "id": "resume",
+      "title": "4. 재개와 결과 검증",
+      "source_ids": [
+        "resume"
+      ],
+      "explanation": "기존 클립은 마지막 성공 기록과 해시가 같아야 건너뜁니다. 새 클립은 추출 후 전체 디코드·길이를 검사하고 manifest에 기록합니다.",
+      "input": "후보 시간 구간",
+      "output": "성공 또는 실패 기록과 영상",
+      "reason": "파일 존재만으로 손상된 영상을 재사용하지 않습니다.",
+      "question": "기존 파일 해시가 다르면 덮어쓰나요?",
+      "answer": "아니요. 오류를 내고 파일을 보존합니다.",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "5. 합성 영상으로 경로 검증",
+      "source_ids": [
+        "tests"
+      ],
+      "explanation": "로컬 HTTP 서버의 합성 영상을 실제 ffmpeg로 자르고 디코드·재개·손상 파일 보존을 검사했습니다.",
+      "input": "합성 영상과 범위 HTTP 서버",
+      "output": "외부 다운로드 없는 회귀 검사",
+      "reason": "실제 EK100을 받지 않고 이식 동작을 검사합니다.",
+      "question": "이 시험이 EK100 실제 성공을 보장하나요?",
+      "answer": "아니요. 원격 영상과 대량 처리 속도는 아직 검사하지 않았습니다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-371",
+    "walkthrough_id": "S15P31E109-371",
+    "snapshot_digest": "ef7716adce22d2d3e44e0bf029f9f83fab463e754734b78a50604a03966d4559"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "task": "S15P31E109-839",
+  "deployed_at_utc": "2026-11-16T04:28:47Z",
+  "source_commit": "8a4dd34074",
+  "includes_master_through": "bbc721b868 (S15P31E109-842 V51, 844, 843, 847, 787)",
+  "server": {
+    "jar_sha256": "5afb203877889bd1349ab1552d3f9bc2d4f473e35530e756d8598ceefb7cf8e1",
+    "previous_jar_sha256": "224935894756a7582e6e7259e0db82ad4a7e424dc87cf99be167dd0b51b3dd57",
+    "previous_jar_backup": "/opt/robotable-app/app-service.jar.before-839",
+    "db_backup": "/var/backups/robotable-app/robotable_app_prod-20261116-042739-before-839.dump (63 table data entries, 511474967 bytes)",
+    "flyway_before": 51,
+    "flyway_applied": "52 - time points (only migration applied)",
+    "checks": {"service_active": true, "me_unauthenticated": 401, "rewards_me_unauthenticated": 401,
+               "reward_campaigns": 0, "point_accounts": 0, "reconcile_rows": 0,
+               "participation_document_unchanged": true,
+               "internal_dashboard_participation": "404 before -> 403 after (route mapped, 787)",
+               "public_admin_participation_unauthenticated": 401},
+    "server_tests": "396 run, 0 failures, 0 errors, 16 skipped (./mvnw -o test after rm -rf target)"
+  },
+  "apk": {
+    "built_from_app_tree_of": "c6d6362bef (apps/cooking_app identical at 8a4dd34074)",
+    "build": "apps/cooking_app/tools/build-apk.sh in Docker (eclipse-temurin:17-jdk); react-android 0.88.0 AAR served from a local seed after a ranged parallel download checked against its published sha1, because repo.reactnative.dev throttled single connections",
+    "sha256": "251926919c6946f2e211d2766aa9f9a05fe9d8c232518e676c242e25ac4bbce2",
+    "size_bytes": 106272388,
+    "signer_sha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+    "package": "com.robotable.cooking", "version": "0.4.0", "abi": "arm64-v8a",
+    "verify_native_release": {"package": "com.robotable.cooking", "manifest_service": true, "dex_service": true, "native_wait": true, "expo_registration": true, "r8_module": true},
+    "app_tests": "612 passed, tsc 0 errors",
+    "previous_public_sha256": "6f0e01328e3aa8da9bbbc446e58ccfa0eea397321ae57a383d50ef0af648c6fb",
+    "previous_public_backup": "/var/backups/robotable_app/recipick-20261116-042954-before-839.apk",
+    "public_redownload_sha256_match": true,
+    "device_install": "not done (phone in use by another session)"
+  },
+  "points_campaign_created": false
+}

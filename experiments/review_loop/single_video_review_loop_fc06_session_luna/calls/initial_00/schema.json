@@ -1,0 +1,119 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "states": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "frame_id": {
+            "type": "string"
+          },
+          "pan_state": {
+            "type": "string"
+          },
+          "visible_action": {
+            "type": "string"
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "clear",
+              "occluded",
+              "outside_frame"
+            ]
+          },
+          "uncertainty": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "frame_id",
+          "pan_state",
+          "visible_action",
+          "visibility",
+          "uncertainty"
+        ]
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label_phrase": {
+            "type": "string"
+          },
+          "track": {
+            "type": "string",
+            "enum": [
+              "event",
+              "segment",
+              "state"
+            ]
+          },
+          "start_interval_s": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "end_interval_s": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "subject": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "evidence_frame_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "observation_basis": {
+            "type": "string",
+            "enum": [
+              "direct_visible",
+              "before_after"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "label_phrase",
+          "track",
+          "start_interval_s",
+          "end_interval_s",
+          "subject",
+          "reason",
+          "evidence_frame_ids",
+          "observation_basis"
+        ]
+      }
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "states",
+    "events",
+    "note"
+  ]
+}

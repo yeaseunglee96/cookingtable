@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-248",
+  "title": "웹 버전은 기록 영상 한 편을 어떻게 9:16 숏폼으로 만드는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-248",
+  "snapshot": {
+    "head": "02debf5c145cd3de9ad93d34ec15bdadf734aa9a",
+    "dirty": true,
+    "digest": "abeb9285637d6c0bb31d547275ec9f1b42da99ce764b0efbefe1772f98c9d9ef",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "pick": {
+      "path": "apps/cooking_app/src/lib/short.ts",
+      "sha256": "7cf54fb89fd6f096f781abd02c8c1b1af67492b644aa9c9a9aa7ab860d4be385",
+      "start_line": 5,
+      "end_line": 9
+    },
+    "make": {
+      "path": "apps/cooking_app/src/lib/short.web.ts",
+      "sha256": "ab137c574940ce4be14aa4493406f8b6196e808a5e5c1b5959d3fbeb2b494e73",
+      "start_line": 53,
+      "end_line": 98
+    },
+    "panel": {
+      "path": "apps/cooking_app/src/app/share/[kind].tsx",
+      "sha256": "3d47ed1d3dfaac79d61465b91820b57ebba84815b3613ebccdba8f9abe40e2b0",
+      "start_line": 26,
+      "end_line": 65
+    }
+  },
+  "steps": [
+    {
+      "id": "pick",
+      "title": "플랫폼별 파일 선택: short.web.ts와 short.ts",
+      "source_ids": [
+        "pick"
+      ],
+      "explanation": "Metro는 웹 빌드에서 short.web.ts를, Android·iOS 빌드에서 short.ts를 고릅니다. 휴대폰용 short.ts는 shortSupported()가 false이고 makeShort가 null을 돌려줍니다. 휴대폰 숏폼은 서버가 준비되면 서버에서 만들기로 했습니다(C안, 2026-10-27 결정).",
+      "input": "빌드 대상 플랫폼",
+      "output": "같은 이름의 함수(makeShort·shortSupported)",
+      "reason": "화면 코드는 플랫폼을 몰라도 같은 import로 씁니다.",
+      "question": "휴대폰 앱에서 숏폼 탭을 누르면?",
+      "answer": "'서버가 준비되면 만들어 드려요' 안내가 나옵니다.",
+      "next": [
+        "make"
+      ]
+    },
+    {
+      "id": "make",
+      "title": "캔버스에 그리며 녹화하기",
+      "source_ids": [
+        "make"
+      ],
+      "explanation": "원본 영상을 숨긴 video로 열고 720×1280 canvas의 captureStream(30fps)을 MediaRecorder로 녹화합니다(브라우저가 지원하면 MP4, 아니면 WebM). 순서는 ① 완성 장면 위 제목 1.6초 ② 단계마다 대표 시점(단계의 60%) 앞뒤 2.6초를 재생하며 'STEP n + 단계 이름' 자막 ③ '완성!' 끝 화면 1.6초입니다. 그리는 동안 위쪽에 진행 막대를 그립니다.",
+      "input": "기록(단계·요리 이름·앱 표시), 원본 영상 주소",
+      "output": "{uri: blob URL, mime, name}",
+      "reason": "이전 PWA의 short()를 TypeScript로 그대로 옮겼습니다. 소리는 넣지 않습니다.",
+      "question": "얼마나 걸리나요?",
+      "answer": "실제로 재생하며 녹화하므로 결과 길이만큼(단계 수×2.6초 + 약 3초) 걸립니다.",
+      "next": [
+        "panel"
+      ]
+    },
+    {
+      "id": "panel",
+      "title": "공유 화면의 숏폼 탭",
+      "source_ids": [
+        "panel"
+      ],
+      "explanation": "숏폼 탭이 열리면 Store.videoUri로 기기에 저장된 원본을 찾아 makeShort를 부르고, 진행 단계를 표시합니다. 끝나면 Player로 9:16 미리보기를 보여 주고 '숏폼 저장'은 브라우저 다운로드로 파일을 내려받습니다. 캡션은 SNS 글을 복사해 씁니다.",
+      "input": "기록 id",
+      "output": "미리보기, 저장 파일",
+      "reason": "결과물을 앱 안에서 바로 보고 받을 수 있게 합니다.",
+      "question": "탭을 바꾸면 만들던 것은?",
+      "answer": "alive 플래그로 화면을 떠난 뒤의 결과는 버립니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "panel",
+      "to": "make",
+      "kind": "calls",
+      "source_ids": [
+        "panel",
+        "make"
+      ],
+      "explanation": "ShortPanel이 makeShort(rec, uri, onProgress)를 호출합니다."
+    },
+    {
+      "from": "pick",
+      "to": "panel",
+      "kind": "data_flow",
+      "source_ids": [
+        "pick",
+        "panel"
+      ],
+      "explanation": "shortSupported()가 false면 패널이 서버 대기 안내를 보여 줍니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-248",
+    "walkthrough_id": "S15P31E109-248",
+    "snapshot_digest": "abeb9285637d6c0bb31d547275ec9f1b42da99ce764b0efbefe1772f98c9d9ef"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "검증: tsc 오류 0, 단위 시험 8/8, 웹 내보내기를 Edge 헤드리스로 갤러리 선택(8초 영상)→분석→카드 저장→숏폼 탭까지 자동 실행해 11초·720×1280·video/mp4(avc1)·2.5MB 결과를 확인, 스크립트 오류 0. 휴대폰 앱 숏폼은 미구현(서버 대기).",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

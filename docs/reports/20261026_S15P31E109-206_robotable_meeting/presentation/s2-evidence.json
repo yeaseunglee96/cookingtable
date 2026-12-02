@@ -1,0 +1,94 @@
+{
+  "task": "S15P31E109-206",
+  "observed_at": "2026-10-26T07:39:58.748403+00:00",
+  "sources": [
+    {
+      "path": "experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net/read.py",
+      "requested_ref": "37bbf0d5e",
+      "commit_id": "37bbf0d5e330caeca331476cd50bf434b7700d5f",
+      "last_commit_id": "3387413b24fa9d80e62cf7e9e4d3bd48fb4c5c56",
+      "sha256": "b66ed428fedc07a270f6b7955d9865cd5403c45f09189d2b66500c74d82b2097",
+      "snapshot": "s2-sources/reader.txt",
+      "url": "https://lab.ssafy.com/s15-final/S15P31E109/-/blob/37bbf0d5e330caeca331476cd50bf434b7700d5f/experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net/read.py",
+      "snapshot_sha256": "b66ed428fedc07a270f6b7955d9865cd5403c45f09189d2b66500c74d82b2097",
+      "snapshot_normalization": "CRLF and stray CR to LF; sha256 is remote raw bytes, snapshot_sha256 is local normalized text."
+    },
+    {
+      "path": "experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net/config.yaml",
+      "requested_ref": "260f765f4c9ebc1062a85fdbeae66a0ad38c908a",
+      "commit_id": "260f765f4c9ebc1062a85fdbeae66a0ad38c908a",
+      "last_commit_id": "1117d08c2c299fb69d5c3fc28a943783ce557e0e",
+      "sha256": "31dbcd8bc83fceff7a5f1ac86393c8fc514d7599a25fb6f6c7e0c0af536aeaf1",
+      "snapshot": "s2-sources/config.json",
+      "url": "https://lab.ssafy.com/s15-final/S15P31E109/-/blob/260f765f4c9ebc1062a85fdbeae66a0ad38c908a/experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net/config.yaml",
+      "snapshot_sha256": "31dbcd8bc83fceff7a5f1ac86393c8fc514d7599a25fb6f6c7e0c0af536aeaf1",
+      "snapshot_normalization": "CRLF and stray CR to LF; sha256 is remote raw bytes, snapshot_sha256 is local normalized text."
+    },
+    {
+      "path": "experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net/select_frames.py",
+      "requested_ref": "260f765f4c9ebc1062a85fdbeae66a0ad38c908a",
+      "commit_id": "260f765f4c9ebc1062a85fdbeae66a0ad38c908a",
+      "last_commit_id": "1117d08c2c299fb69d5c3fc28a943783ce557e0e",
+      "sha256": "c8af7a4e832341de2ded2247d2c466af43d7367a7cbfbbd4f3c0b09399bcad34",
+      "snapshot": "s2-sources/selector.txt",
+      "url": "https://lab.ssafy.com/s15-final/S15P31E109/-/blob/260f765f4c9ebc1062a85fdbeae66a0ad38c908a/experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net/select_frames.py",
+      "snapshot_sha256": "c8af7a4e832341de2ded2247d2c466af43d7367a7cbfbbd4f3c0b09399bcad34",
+      "snapshot_normalization": "CRLF and stray CR to LF; sha256 is remote raw bytes, snapshot_sha256 is local normalized text."
+    },
+    {
+      "path": "experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net/runs/20261027_pilot_v2/metrics/per_video/dccab305e722.csv",
+      "requested_ref": "260f765f4c9ebc1062a85fdbeae66a0ad38c908a",
+      "commit_id": "260f765f4c9ebc1062a85fdbeae66a0ad38c908a",
+      "last_commit_id": "260f765f4c9ebc1062a85fdbeae66a0ad38c908a",
+      "sha256": "7261554220a03fdb9cd7de3928a744e33b662b72df79359736b2c66aec245624",
+      "snapshot": "s2-sources/metrics.csv",
+      "url": "https://lab.ssafy.com/s15-final/S15P31E109/-/blob/260f765f4c9ebc1062a85fdbeae66a0ad38c908a/experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net/runs/20261027_pilot_v2/metrics/per_video/dccab305e722.csv",
+      "snapshot_sha256": "2995e6f2a2ca3edef683b13a74df9ba5ef460c6a14a4b0e7429731e986ac366c",
+      "snapshot_normalization": "CRLF and stray CR to LF; sha256 is remote raw bytes, snapshot_sha256 is local normalized text."
+    }
+  ],
+  "video": "dccab305e722",
+  "duration_s": 107,
+  "metrics": [
+    {
+      "id": "control",
+      "frames": 119,
+      "calls": 4,
+      "tokens": 81335,
+      "f1": 0.8,
+      "precision": 0.875,
+      "tp": 14,
+      "fp": 2,
+      "fn": 5
+    },
+    {
+      "id": "full_s1batch",
+      "frames": 107,
+      "calls": 9,
+      "tokens": 90871,
+      "f1": 0.8485,
+      "precision": 1.0,
+      "tp": 14,
+      "fp": 0,
+      "fn": 5
+    },
+    {
+      "id": "m2_n8_b0",
+      "frames": 42,
+      "calls": 8,
+      "tokens": 47857,
+      "f1": 0.7742,
+      "precision": 1.0,
+      "tp": 12,
+      "fp": 0,
+      "fn": 7
+    }
+  ],
+  "rules": {
+    "control": "1fps over the full video in30s cores,2s preceding/following context,2frames/contact sheet,output contiguous segments.119 counts context re-sends across4requests, not119 unique video seconds.",
+    "full_s1batch": "All107 integer seconds, grouped by S1segments, max34frames/batch,2frames/contact sheet, per-frame label and description with carry-over.9requests.",
+    "m2_n8_b0": "Union of candidate-floor ±2 integer seconds, safety times0,8,16... and0; same S1grouping/per-frame format; no adaptive bisection.42frames/8requests."
+  },
+  "interpretation": "Token totals include image/prompt/answer/thinking. Whole-video S1batch has fewer image transmissions but more calls and a different output contract. Individual contribution of grouping, prompting, output and reasoning to total token change was not experimentally isolated.",
+  "scope": "One-video plumbing/quality/cost pilot, not final adoption or generalized performance. _v2 uses matching two-frame image sheets for both batch and control."
+}

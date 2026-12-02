@@ -1,0 +1,53 @@
+{
+  "task": "S15P31E109-289",
+  "date": "2026-10-28",
+  "where": "developer PC, Windows 11, loopback only; no Docker, no WSL; no server access",
+  "what": "deploy/README.md steps 1, 3, 4, 6, 7 with the same jar, env-file names and PostgreSQL major version",
+  "jar": {
+    "built_with": "./mvnw -DskipTests package (JDK 17.0.19 Temurin)",
+    "file": "request-service-0.2.0-SNAPSHOT.jar",
+    "bytes": 30567876,
+    "sha256": "684b6fdcd025eaa17dc7df21435e076db670ed1b115d2b222b64bdbd8ab34ddb",
+    "java_args": "-Xms256m -Xmx2g -XX:+ExitOnOutOfMemoryError -jar"
+  },
+  "postgresql": {
+    "version": "16.13 (zonky embedded-postgres-binaries-windows-amd64 from the Maven cache)",
+    "cluster": "new initdb, scram-sha-256, listen 127.0.0.1:55432",
+    "setup_sql": "deploy/postgres-setup.sql executed unchanged, statement by statement over JDBC (psql is not available on this PC; only the \\connect line was handled by the runner)",
+    "app_password": "random local test value set with ALTER ROLE; not recorded"
+  },
+  "env_file": {
+    "source": "deploy/request-service.env.example with all 11 names filled",
+    "differences_from_server": ["SERVICE_PORT=18000", "SERVICE_DB_URL port 55432", "SERVICE_ARTIFACT_ROOT in a scratch folder", "FFPROBE_BINARY = conda computer_vision ffprobe 7.1.1", "SERVICE_AUTH_JWKS_URI = tools/auth_token_fixture serve-jwks on 127.0.0.1:18089", "SERVICE_AUTH_ALLOW_LOCAL_TEST_KEYS=true (local only; server must use false)"],
+    "loading": "only the file's KEY=VALUE pairs plus SystemRoot/PATH/TEMP/TMP/USERPROFILE were passed to the JVM, like systemd EnvironmentFile"
+  },
+  "clock": "python time.monotonic on this PC; one run each",
+  "run_1_fresh_database": {
+    "flyway": "public.flyway_schema_history created; V1..V7 applied in order; 7 rows, all success",
+    "schema_owner": {"robotable_service": "robotable_request"},
+    "role_attributes": {"superuser": false, "createdb": false, "createrole": false},
+    "startup_to_first_health_s": 6.28,
+    "healthz": {"http": 200, "status": "ok", "artifact_storage": "ready"},
+    "capabilities_without_token": 401,
+    "capabilities_with_local_test_token": {"http": 200, "resumable_chunk_bytes": 16777216},
+    "upload": {
+      "video": "synthetic ffmpeg testsrc2 640x360 3s h264, 300336 bytes, sha256 151f6e5932f1...",
+      "create": {"http": 201, "part_count": 1},
+      "put_part_0": {"http": 201, "received_parts": 1},
+      "put_part_0_again": 200,
+      "status_parts": [0],
+      "finalize": {"http": 200, "input_ref_matches_media_upload_id": true, "width_px": 640, "height_px": 360, "duration_s": 3.0},
+      "create_to_finalize_s": 0.313,
+      "files_on_disk": ["0.part"]
+    },
+    "worker_path_with_customer_token": 403
+  },
+  "run_2_restart_same_database_jwks_unreachable": {
+    "flyway": "validated 7 migrations; schema up to date; no migration necessary",
+    "healthz": {"http": 200, "status": "ok"},
+    "capabilities_without_token": 401,
+    "unauthenticated_16MiB_put_direct_to_service": 401,
+    "not_measured": "response to a token-bearing request while JWKS is unreachable"
+  },
+  "not_run_here": ["systemd unit (systemd-analyze verify, restart policy)", "useradd and folder permissions", "psql itself", "Nginx", "a token from the real login service", "multi-part 16MiB uploads (covered by S15P31E109-280 tests)"]
+}

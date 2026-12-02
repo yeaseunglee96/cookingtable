@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-326",
+  "title": "캐릭터 움직임과 배지 진행도",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-326",
+  "snapshot": {
+    "head": "e5b2fb18d4fec7b4d1a6b184ebaeb2a88291c4dd",
+    "dirty": true,
+    "digest": "133bd455495324216391a7e99b2c70641bb39cdf191eb142962ce2b6233f889a",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "chef": {
+      "path": "apps/cooking_app/src/components/ui.tsx",
+      "sha256": "bb29ded2cbb0be61951605d80cb9bcdd22c18139ac35fbdd5be95806f566ec51",
+      "start_line": 43,
+      "end_line": 43
+    },
+    "prog": {
+      "path": "apps/cooking_app/src/lib/rewards.ts",
+      "sha256": "45e57ac246bf344065ea08916fed101595936b68daf512be5adfb30003188dd6",
+      "start_line": 67,
+      "end_line": 67
+    },
+    "at": {
+      "path": "apps/cooking_app/src/lib/state.tsx",
+      "sha256": "f816a38693e1dfce03bac807b97ea71e0c73913703bc9af65e16ae30154a0ef6",
+      "start_line": 95,
+      "end_line": 95
+    }
+  },
+  "steps": [
+    {
+      "id": "chef",
+      "title": "캐릭터 한 번 움직임",
+      "source_ids": [
+        "chef"
+      ],
+      "explanation": "캐릭터가 나타날 때 표정에 맞춰 한 번만 움직입니다: 인사는 1.04배로 숨쉬기, 기쁨은 두 번 뛰기, 걱정은 0.92배로 움츠리기, 아야는 1초 좌우 떨기. 휴대폰이 '움직임 줄이기'를 켜 두면 움직이지 않습니다.",
+      "input": "표정(mood)",
+      "output": "Animated 변환",
+      "reason": "와이어프레임 22 '움직임은 상황이 생길 때 한 번만, 계속 움직이지 않아요'",
+      "question": "계속 움직이지 않나요?",
+      "answer": "시퀀스가 한 번 끝나면 원래 자리에서 멈춥니다.",
+      "next": [
+        "prog"
+      ]
+    },
+    {
+      "id": "prog",
+      "title": "배지 진행도",
+      "source_ids": [
+        "prog"
+      ],
+      "explanation": "배지마다 지금 값과 목표를 돌려줍니다(기록 수, 가장 긴 연속 일수, 고친 단계 수). 목표를 넘으면 목표로 자릅니다.",
+      "input": "배지 id·기록",
+      "output": "{now, goal, unit}",
+      "reason": "와이어프레임 17의 '7일 연속 4/7일'",
+      "question": "테스트는요?",
+      "answer": "4일 연속 기록으로 streak7=4/7일, streak3=3/3일, five=4/5편을 확인합니다.",
+      "next": [
+        "at"
+      ]
+    },
+    {
+      "id": "at",
+      "title": "배지 획득일",
+      "source_ids": [
+        "at"
+      ],
+      "explanation": "배지를 새로 받을 때 그 기록의 날짜를 badgeAt에 함께 저장하고, 기록장은 'M.D 획득'과 2일 동안 NEW를 보여 줍니다.",
+      "input": "저장한 기록",
+      "output": "badgeAt",
+      "reason": "와이어프레임 17의 '10.28 획득 · NEW'",
+      "question": "이미 받은 배지는요?",
+      "answer": "이번 변경 전에 받은 배지는 날짜가 없어 날짜 없이 보입니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-326",
+    "walkthrough_id": "S15P31E109-326",
+    "snapshot_digest": "133bd455495324216391a7e99b2c70641bb39cdf191eb142962ce2b6233f889a"
+  },
+  "limitations": [
+    "이전에 받은 배지에는 획득일이 없음",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

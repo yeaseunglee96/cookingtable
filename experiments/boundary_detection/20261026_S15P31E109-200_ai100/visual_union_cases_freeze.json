@@ -1,0 +1,17 @@
+{
+  "at": "2026-10-26T04:31:51.039630+00:00",
+  "jira": "S15P31E109-200",
+  "purpose": "Fixed12 train-only visual cases of selected union; no new model/policy selection; successes/ambiguous/counterexamples/failures preserved",
+  "selection": "Existing accounting shortlist,stable clip/time order,maxone original per category,6AI-matched+6AI-unmatched; not a blinded or population study",
+  "shortlist_sha256": "196cf3437e3c7c3a6b5428dfbc8ae832ca5c3016325293f8f20e65a19a858550",
+  "source_sha256": "bda060067c53eaf67a7657d40263dcfc143ae3d7d44422e01477a3d4f889070d",
+  "ffmpeg_sha256": "2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3",
+  "font_sha256": "6d0af5258997aec7354a6e340fc2325ba321c410ca48b3af858c8c3d6e92a324",
+  "frames": "9 percase,nominalcandidate±4s1Hz;108 exported realRGB frames,plusfirst-frame calibration/filter lookahead;modelvisits0",
+  "PTS": "copyts native firstPTS calibration; subtract integer firstPTS in same observed timebase; record intPTS/timebase/rawRGB+PNG SHA;assertseek/bucket/center bounds;no synthetic images",
+  "reference": "https://ffmpeg.org/ffmpeg.html copyts/ss documentation; rawvideo/vsync0 and observed filterPTS checked, no blanket guarantee from flag alone",
+  "budget": "12 fixed cases,30s perlocal subprocess,CPUdecoderthreads2;STOP between cases;stop on timestamp/media mismatch,do not replace failed cases",
+  "review": "Exports start agent_visual_reviewed:false,subsequent actual agent observations separate addendum; human JSON flags/labels never changed",
+  "paid_calls": 0,
+  "historical4_accessed": false
+}

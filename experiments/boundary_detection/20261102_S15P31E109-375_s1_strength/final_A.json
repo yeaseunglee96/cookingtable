@@ -1,0 +1,14 @@
+{
+ "declared_at": "2026-11-02 01:50, 잠금 세트 점수 계산 전",
+ "rule": "preregistration.md '최종 판정': 개발 주 점수 최고 방법(S1→S4 경로) + S1 단독 최고 방법을 잠금 세트에 한 번 적용. 개발에서 고른 d를 그대로 쓴다. 출발점(base_b16_w1) 대비 영상 단위 쌍 부트스트랩 2,000회(seed 20261102).",
+ "addition_declared_before_scoring": [
+  "비용 효율 비교용으로 lfuse_b120f+ltext_obj_vo(120장 v4f 라벨, 입력 약 1.7만 토큰/분)도 함께 적용해 보고한다(주 판정 아님).",
+  "움직임(4fps) 경로는 학습 자료가 모두 모인 뒤 개발에서 고른 방법 하나를 잠금 세트에 별도로 한 번 적용한다(final_B). 두 판정은 따로 보고한다."
+ ],
+ "methods": {
+  "base_b16_w1": {"role": "출발점(371 S1)", "dev_main": 0.5331, "d_action": 15, "d_object": 10},
+  "b16w3+hand_w3_0.5": {"role": "S1 단독 최고(토큰 0)", "dev_main": 0.5443, "d_action": 12, "d_object": 8},
+  "lfuse_b18+ltext_obj_vo": {"role": "개발 최고(S1→S4: S1 + Luna 18장 라벨 바뀜 + 라벨 문장 의미 거리)", "dev_main": 0.5927, "d_action": 12, "d_object": 10},
+  "lfuse_b120f+ltext_obj_vo": {"role": "비용 효율 비교(120장 v4f)", "dev_main": 0.5769, "d_action": 12, "d_object": 8}
+ }
+}

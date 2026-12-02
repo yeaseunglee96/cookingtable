@@ -1,0 +1,26 @@
+# S1 two-window benchmark settings, transcribed from run.py / s1eval.py / s1bench.py as executed.
+jira: S15P31E109-19
+sampling:
+  grid_fps: 2          # s1eval.FPS, 0.5 s grid
+videos:
+  fried_rice_lfs:      # legacy IDs in video/manifest.csv; OIDs in runs/20261014_bench/metadata.json
+    dev: [v1YPMTSLHr4, MpesAnPF4R8, 4FBVjxG6X48, OsF1iIOmOUU, U84grB8u_-k]
+    test: [U13KS54MEGM, f1n3Zd_7jDo, db3XAh7dIDw, xokD75rCBT0, 8jWUHMSqRaw]
+  risotto_human_labels:
+    - video/0. 진미리/리조또_1080p_05m10s_ae125f5dd5b3
+    - video/0. 진미리/리조또_1080p_06m35s_aa528944a4a3
+    - video/0. 진미리/리조또_1080p_07m10s_ca2f567d41c9
+  recipe_shorts: [K1, K2, K3, K4, K5]
+budgets:
+  run_py_candidates_per_min: [1, 2, 3, 4, 6, 8, 12]
+  s1bench_candidates_per_min: [1, 2, 3, 4, 6]
+tolerances_s:
+  run_py: [2, 5]
+  steak_and_risotto: [1, 2]
+features:
+  clip: open_clip ViT-B-16 laion2b_s34b_b88k
+  dino: DINOv2 (mean and ROI)
+  color: [lab, hsv]
+  other: [gray_diff, entropy, lbp, edge, hf]
+methods: [M0 uniform, M1 gray-diff top-K, M2 embedding clustering, M3 M1+M2 half, GEBD two-window, PELT RBF, proposal1 per-feature/combined, proposal2 entry x persistence]
+model_api_calls: 0

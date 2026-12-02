@@ -1,0 +1,3 @@
+﻿import json,pathlib
+run=pathlib.Path('runs/r10'); p=run/'progress.json'; d=json.loads(p.read_text(encoding='utf-8')); d['pending_chunk']={'range_inclusive':[96,127],'dispatch_id':'2ae92271-f30f-4550-b6dc-91587e5be0ad','console_pid':11212,'human_reviewed':False}; d['next_core_sample_index_after_chunk']=96; d['updated_at']='2026-10-27T16:05:20Z'; p.write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+(run/'chunk-004-dispatch.json').write_text(json.dumps({'id':'2ae92271-f30f-4550-b6dc-91587e5be0ad','to':'da4ba065-ccef-45cb-a893-62c2b9f32bd1','pid':11212,'state':'submitted','createdAt':'2026-10-27T16:05:20.490Z','core':[96,127],'overlap':[94,95]},indent=2)+'\n',encoding='utf-8')

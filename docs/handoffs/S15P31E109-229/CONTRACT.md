@@ -1,0 +1,9 @@
+# Task229 public supervisor request identity boundary
+
+Local fixture in-progress code previously reused `LocalMediaSupervisor.status()` in anonymous `GET /api/healthz` and CUSTOMER `GET /api/v1/capabilities`. That diagnostic includes last_request_id for cross-request OPS tracing. An owner404 fence on a separate route does not hide this globally exposed opaque identifier. This is not a claim about a production deployment or customer content disclosure.
+
+The public routes now call `publicStatus()`, which creates the existing status map and sets last_request_id to null. The nullable key remains for compatibility. No other global configured/active/health/circuit/backoff/pin/limit fields change, and no state or stored request is changed. OPS `GET /ops/v1/runtime` still calls full status() and retains last_request_id. CUSTOMER gets its own request identity from its owner-scoped create/status flow; it cannot borrow the global worker trace.
+
+Focused actual isolated HTTP regression used an explicitly injected non-null supervisor diagnostic UUID without executing a worker or creating a request/media/model job. Before fix:1 test/1 failure,14.93s, the marker entered anonymous health. After:1/0/0/0,14.43s, anonymous health and Alice/Bob capabilities never contain that UUID and return last_request_id:null; OPS retains the exact marker, public global fields equal OPS, internal state is not mutated, and wrong OPS roles401/403 remain. The marker is fixture state, not a measured real worker launch. Suite wall is not request latency.
+
+No migration, CORS/role/endpoint change, source pin change or worker scheduling change. This branch is isolated; shared8000 remains the preserved226/228 PID11132 instance until a separately coordinated necessary local adoption boundary. The already-completed native35 case must not be repeated, regranted or revoked to test this change. No paid/model/AGY calls, merge, EC2, production deployment, CI or network change.

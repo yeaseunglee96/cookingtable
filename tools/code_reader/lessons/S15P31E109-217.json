@@ -1,0 +1,788 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-217",
+  "title": "고객 소유 AI 초안 조회·명시적 공개 허용과 실제 브라우저 검증",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-217",
+  "snapshot": {
+    "head": "2985a56d4ae873aca5da79ec8009a771d5a5c94c",
+    "dirty": true,
+    "digest": "3d5f9ea9722c5453e118393d5215bf48a4494b208c79b8a24360633538003c37",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "entry": {
+      "path": "apps/b2c-mobile/src/MediaScreen.tsx",
+      "sha256": "1a6748874d1a1b31c58d23f30608e652c3b48b1d3f709cf0ebd301039b8f2063",
+      "start_line": 770,
+      "end_line": 787
+    },
+    "capability": {
+      "path": "apps/b2c-mobile/src/mediaTypes.ts",
+      "sha256": "02774b92b3990cd1d97e52723f47a637e81c4a6a973543c62a307bca977c844e",
+      "start_line": 110,
+      "end_line": 184
+    },
+    "transport": {
+      "path": "apps/b2c-mobile/src/mediaClient.ts",
+      "sha256": "29bcd1fb20c05c6986878172e69956f67f38af5cd818da153104ba456d03ca0d",
+      "start_line": 144,
+      "end_line": 248
+    },
+    "consumer": {
+      "path": "apps/b2c-mobile/contracts/customerDraftClient.ts",
+      "sha256": "67c7cab4fb1cd9c6319c5829e0ded733811facfb999af60c7f1ef16aef60c4e6",
+      "start_line": 122,
+      "end_line": 283
+    },
+    "gate": {
+      "path": "apps/b2c-mobile/contracts/customerDraftClient.ts",
+      "sha256": "67c7cab4fb1cd9c6319c5829e0ded733811facfb999af60c7f1ef16aef60c4e6",
+      "start_line": 336,
+      "end_line": 387
+    },
+    "grant-response": {
+      "path": "apps/b2c-mobile/contracts/customerDraftClient.ts",
+      "sha256": "67c7cab4fb1cd9c6319c5829e0ded733811facfb999af60c7f1ef16aef60c4e6",
+      "start_line": 293,
+      "end_line": 327
+    },
+    "read-panel": {
+      "path": "apps/b2c-mobile/src/CustomerDraftPanel.tsx",
+      "sha256": "9e04f94964ff2283960e2cb842dca1b22f6c2f7e44d0ff587bfcc6b9ead0476c",
+      "start_line": 69,
+      "end_line": 106
+    },
+    "grant-panel": {
+      "path": "apps/b2c-mobile/src/CustomerDraftPanel.tsx",
+      "sha256": "9e04f94964ff2283960e2cb842dca1b22f6c2f7e44d0ff587bfcc6b9ead0476c",
+      "start_line": 107,
+      "end_line": 145
+    },
+    "owner-ux": {
+      "path": "apps/b2c-mobile/contracts/customerDraftView.ts",
+      "sha256": "ab9c6151bf13680ccc6690c2fd694a05e479de4ea632d19150683de0d47b72d6",
+      "start_line": 68,
+      "end_line": 214
+    },
+    "render": {
+      "path": "apps/b2c-mobile/src/CustomerDraftPanel.tsx",
+      "sha256": "9e04f94964ff2283960e2cb842dca1b22f6c2f7e44d0ff587bfcc6b9ead0476c",
+      "start_line": 102,
+      "end_line": 179
+    },
+    "diagnostics": {
+      "path": "apps/b2c-mobile/src/CustomerDraftPanel.tsx",
+      "sha256": "9e04f94964ff2283960e2cb842dca1b22f6c2f7e44d0ff587bfcc6b9ead0476c",
+      "start_line": 228,
+      "end_line": 286
+    },
+    "shape": {
+      "path": "apps/b2c-mobile/contracts/customer-contextual-draft.schema.json",
+      "sha256": "d451cf99fd1170109676ee8c50e38acc0835a3250adb09b8f9f737a69a795ab8",
+      "start_line": 85,
+      "end_line": 194
+    },
+    "trust": {
+      "path": "apps/b2c-mobile/contracts/customer-contextual-draft.schema.json",
+      "sha256": "d451cf99fd1170109676ee8c50e38acc0835a3250adb09b8f9f737a69a795ab8",
+      "start_line": 249,
+      "end_line": 282
+    },
+    "route": {
+      "path": "apps/b2c-mobile/contracts/customer-contextual-draft.protocol.json",
+      "sha256": "0379f2e258c02f2f659a16fbf49e78ba2d57bfb25be7dfbf695af1b6a9262c11",
+      "start_line": 12,
+      "end_line": 34
+    },
+    "authorization": {
+      "path": "apps/b2c-mobile/contracts/customer-contextual-draft.protocol.json",
+      "sha256": "0379f2e258c02f2f659a16fbf49e78ba2d57bfb25be7dfbf695af1b6a9262c11",
+      "start_line": 107,
+      "end_line": 158
+    },
+    "publication": {
+      "path": "apps/b2c-mobile/contracts/customer-contextual-draft.protocol.json",
+      "sha256": "0379f2e258c02f2f659a16fbf49e78ba2d57bfb25be7dfbf695af1b6a9262c11",
+      "start_line": 27,
+      "end_line": 73
+    },
+    "consumer-tests": {
+      "path": "apps/b2c-mobile/tests/contracts/customerDraftClient.test.ts",
+      "sha256": "2ac484a66a47838bfc887ff153c391fac829b3aa8e1c67d30d1199f2abcfbf7e",
+      "start_line": 11,
+      "end_line": 110
+    },
+    "grant-tests": {
+      "path": "apps/b2c-mobile/tests/contracts/customerDraftClient.test.ts",
+      "sha256": "2ac484a66a47838bfc887ff153c391fac829b3aa8e1c67d30d1199f2abcfbf7e",
+      "start_line": 212,
+      "end_line": 269
+    },
+    "owner-ux-tests": {
+      "path": "apps/b2c-mobile/tests/contracts/customerDraftView.test.ts",
+      "sha256": "3d602ad8acc8cca52e98ec82bc30a9a1ff223f37a9c61c53cf93ed35193fa788",
+      "start_line": 10,
+      "end_line": 204
+    },
+    "ui-fixtures": {
+      "path": "apps/b2c-mobile/tests/contracts/draft-ui.spec.ts",
+      "sha256": "32562188295937d6d7a6efddb37fd5f6caa7dcda22540b6f3b82dcf8d17ff673",
+      "start_line": 186,
+      "end_line": 349
+    },
+    "actual-ui": {
+      "path": "apps/b2c-mobile/tests/contracts/check_actual_owner_grant.ts",
+      "sha256": "5111b1fd1150ea2dd454a84b179c3279a2ed6740abefd4a7c9b8ce52ca324109",
+      "start_line": 19,
+      "end_line": 213
+    },
+    "actual-proof": {
+      "path": "apps/b2c-mobile/tests/contracts/actual-owner-grant.json",
+      "sha256": "ac5eb2c94668118953c2df7d7467eb4656a6b4a2aa0ecbc2de49c9975f6b29aa",
+      "start_line": 1,
+      "end_line": 152
+    },
+    "summary": {
+      "path": "apps/b2c-mobile/tests/contracts/integration-validation.json",
+      "sha256": "f2e26e8214e244b258344cee19cb3698b3fa72741519dc45b992d12d30be5ed9",
+      "start_line": 1,
+      "end_line": 85
+    },
+    "fractional-source-test": {
+      "path": "apps/b2c-mobile/tests/contracts/customerDraftClient.test.ts",
+      "sha256": "2ac484a66a47838bfc887ff153c391fac829b3aa8e1c67d30d1199f2abcfbf7e",
+      "start_line": 246,
+      "end_line": 269
+    }
+  },
+  "steps": [
+    {
+      "id": "entry",
+      "title": "1. 기존 성공 영상에 별도 패널 연결",
+      "explanation": "media-only 결과 아래 별도 초안을 연결합니다. 요청이나 연결 세대가 바뀌면 상태를 초기화하고 같은 고객 재인증은 기존 복구 경로를 사용합니다.",
+      "source_ids": [
+        "entry"
+      ],
+      "input": "앞 단계의 계약·원본 또는 검증된 상태",
+      "output": "해당 함수·근거의 허용 동작과 제한",
+      "reason": "소유권·공개·AI 신뢰와 실제/fixture 범위를 구분합니다.",
+      "question": "이 단계가 실제 AI 내용의 품질까지 증명하나요?",
+      "answer": "아니요. 설명에 적힌 실제 검증 범위와 남은 권한·원본·품질 조건을 구분합니다.",
+      "next": [
+        "capability"
+      ]
+    },
+    {
+      "id": "capability",
+      "title": "2. 명시적인 capability만 허용",
+      "explanation": "contextual_draft_publication_enabled=true일 때만 켭니다. idle heartbeat와 기능 구성을 혼동하지 않고 기존 업로드 한도를 유지합니다.",
+      "source_ids": [
+        "capability"
+      ],
+      "input": "앞 단계의 계약·원본 또는 검증된 상태",
+      "output": "해당 함수·근거의 허용 동작과 제한",
+      "reason": "소유권·공개·AI 신뢰와 실제/fixture 범위를 구분합니다.",
+      "question": "이 단계가 실제 AI 내용의 품질까지 증명하나요?",
+      "answer": "아니요. 설명에 적힌 실제 검증 범위와 남은 권한·원본·품질 조건을 구분합니다.",
+      "next": [
+        "transport"
+      ]
+    },
+    {
+      "id": "transport",
+      "title": "3. runtime CUSTOMER 인증과 정확한 HTTP200",
+      "explanation": "기존 loopback CUSTOMER 인증을 재사용합니다. draft 경로는 HTTP200을 요구하고 외부 URL, RESEARCH 자격증명이나 worker 경로를 추가하지 않습니다.",
+      "source_ids": [
+        "transport"
+      ],
+      "input": "앞 단계의 계약·원본 또는 검증된 상태",
+      "output": "해당 함수·근거의 허용 동작과 제한",
+      "reason": "소유권·공개·AI 신뢰와 실제/fixture 범위를 구분합니다.",
+      "question": "이 단계가 실제 AI 내용의 품질까지 증명하나요?",
+      "answer": "아니요. 설명에 적힌 실제 검증 범위와 남은 권한·원본·품질 조건을 구분합니다.",
+      "next": [
+        "consumer"
+      ]
+    },
+    {
+      "id": "consumer",
+      "title": "4. 닫힌 projection과 원본 일치",
+      "explanation": "request/source identity, v1 provenance, unknown trust, complete1fps count/index/grid를 검사합니다. client 검사가 DB owner 권한을 대신하지 않습니다.",
+      "source_ids": [
+        "consumer"
+      ],
+      "input": "앞 단계의 계약·원본 또는 검증된 상태",
+      "output": "해당 함수·근거의 허용 동작과 제한",
+      "reason": "소유권·공개·AI 신뢰와 실제/fixture 범위를 구분합니다.",
+      "question": "이 단계가 실제 AI 내용의 품질까지 증명하나요?",
+      "answer": "아니요. 설명에 적힌 실제 검증 범위와 남은 권한·원본·품질 조건을 구분합니다.",
+      "next": [
+        "gate"
+      ]
+    },
+    {
+      "id": "gate",
+      "title": "5. 고정 조회와 명시적 허용",
+      "explanation": "capability=false이면 transport0입니다. 자동 grant/재시도나 publisher/worker/model 호출은 없습니다.",
+      "source_ids": [
+        "gate"
+      ],
+      "input": "앞 단계의 계약·원본 또는 검증된 상태",
+      "output": "해당 함수·근거의 허용 동작과 제한",
+      "reason": "소유권·공개·AI 신뢰와 실제/fixture 범위를 구분합니다.",
+      "question": "이 단계가 실제 AI 내용의 품질까지 증명하나요?",
+      "answer": "아니요. 설명에 적힌 실제 검증 범위와 남은 권한·원본·품질 조건을 구분합니다.",
+      "next": [
+        "grant-response"
+      ]
+    },
+    {
+      "id": "grant-response",
+      "title": "6. 서버 grant 응답 검증",
+      "explanation": "authorization_id/expires_at/scope/replayed를 검사합니다. 서버 만료 데이터와 현재 권한·게시 완료를 구분하며 로컬 시각으로 권한을 승인하지 않습니다.",
+      "source_ids": [
+        "grant-response"
+      ],
+      "input": "앞 단계의 계약·원본 또는 검증된 상태",
+      "output": "해당 함수·근거의 허용 동작과 제한",
+      "reason": "소유권·공개·AI 신뢰와 실제/fixture 범위를 구분합니다.",
+      "question": "이 단계가 실제 AI 내용의 품질까지 증명하나요?",
+      "answer": "아니요. 설명에 적힌 실제 검증 범위와 남은 권한·원본·품질 조건을 구분합니다.",
+      "next": [
+        "read-panel"
+      ]
+    },
+    {
+      "id": "read-panel",
+      "title": "7. 조회의 수명과 오류",
+      "explanation": "조회는 허용이나 분석 실행을 만들지 않습니다. 중복 요청과 unmount 후 반영을 막고 인증·무결성 오류에는 이전 내용을 숨깁니다.",
+      "source_ids": [
+        "read-panel"
+      ],
+      "input": "앞 단계의 계약·원본 또는 검증된 상태",
+      "output": "해당 함수·근거의 허용 동작과 제한",
+      "reason": "소유권·공개·AI 신뢰와 실제/fixture 범위를 구분합니다.",
+      "question": "이 단계가 실제 AI 내용의 품질까지 증명하나요?",
+      "answer": "아니요. 설명에 적힌 실제 검증 범위와 남은 권한·원본·품질 조건을 구분합니다.",
+      "next": [
+        "grant-panel"
+      ]
+    },
+    {
+      "id": "grant-panel",
+      "title": "8. 같은 키 재확인과 새 허용 구분",
+      "explanation": "응답 분실은 기존 key를 보존합니다. 명시적 renew만 새 key를 만듭니다. grant 후 GET으로 서버 상태를 확인하며 자동 재전송은 없습니다.",
+      "source_ids": [
+        "grant-panel"
+      ],
+      "input": "앞 단계의 계약·원본 또는 검증된 상태",
+      "output": "해당 함수·근거의 허용 동작과 제한",
+      "reason": "소유권·공개·AI 신뢰와 실제/fixture 범위를 구분합니다.",
+      "question": "이 단계가 실제 AI 내용의 품질까지 증명하나요?",
+      "answer": "아니요. 설명에 적힌 실제 검증 범위와 남은 권한·원본·품질 조건을 구분합니다.",
+      "next": [
+        "owner-ux"
+      ]
+    },
+    {
+      "id": "owner-ux",
+      "title": "9. not_bound가 옛 허용 응답보다 우선",
+      "explanation": "미게시·부분 초안에는 label이 없습니다. 서버 not_bound는 이전 confirmed 응답보다 우선하며 새 허용을 명시적으로 제공합니다. 허용은 모델 실행·사람 검수가 아닙니다.",
+      "source_ids": [
+        "owner-ux"
+      ],
+      "input": "앞 단계의 계약·원본 또는 검증된 상태",
+      "output": "해당 함수·근거의 허용 동작과 제한",
+      "reason": "소유권·공개·AI 신뢰와 실제/fixture 범위를 구분합니다.",
+      "question": "이 단계가 실제 AI 내용의 품질까지 증명하나요?",
+      "answer": "아니요. 설명에 적힌 실제 검증 범위와 남은 권한·원본·품질 조건을 구분합니다.",
+      "next": [
+        "render"
+      ]
+    },
+    {
+      "id": "render",
+      "title": "10. 원문과 관측 범위·다음 행동",
+      "explanation": "원래 English label/description을 Text로 표시합니다. 1초 관측을 정밀 경계나 완성 레시피로 부르지 않습니다. polite 상태와 키보드 버튼을 제공합니다.",
+      "source_ids": [
+        "render"
+      ],
+      "input": "앞 단계의 계약·원본 또는 검증된 상태",
+      "output": "해당 함수·근거의 허용 동작과 제한",
+      "reason": "소유권·공개·AI 신뢰와 실제/fixture 범위를 구분합니다.",
+      "question": "이 단계가 실제 AI 내용의 품질까지 증명하나요?",
+      "answer": "아니요. 설명에 적힌 실제 검증 범위와 남은 권한·원본·품질 조건을 구분합니다.",
+      "next": [
+        "diagnostics"
+      ]
+    },
+    {
+      "id": "diagnostics",
+      "title": "11. 출처와 UUID는 접힌 상세",
+      "explanation": "request/grant ID, 원본 SHA, 연구 등록·게시 revision과 원본 PTS는 접힌 상세에서만 보입니다. 실제 provider/usage는 미확인으로 유지합니다.",
+      "source_ids": [
+        "diagnostics"
+      ],
+      "input": "앞 단계의 계약·원본 또는 검증된 상태",
+      "output": "해당 함수·근거의 허용 동작과 제한",
+      "reason": "소유권·공개·AI 신뢰와 실제/fixture 범위를 구분합니다.",
+      "question": "이 단계가 실제 AI 내용의 품질까지 증명하나요?",
+      "answer": "아니요. 설명에 적힌 실제 검증 범위와 남은 권한·원본·품질 조건을 구분합니다.",
+      "next": [
+        "shape"
+      ]
+    },
+    {
+      "id": "shape",
+      "title": "12. 공개 상태와 닫힌 스키마",
+      "explanation": "published만 내용을 가질 수 있습니다.32MiB/60초/1fps 경계를 유지합니다. 구조 통과가 owner·원본 진실·AI 품질 검증은 아닙니다.",
+      "source_ids": [
+        "shape"
+      ],
+      "input": "앞 단계의 계약·원본 또는 검증된 상태",
+      "output": "해당 함수·근거의 허용 동작과 제한",
+      "reason": "소유권·공개·AI 신뢰와 실제/fixture 범위를 구분합니다.",
+      "question": "이 단계가 실제 AI 내용의 품질까지 증명하나요?",
+      "answer": "아니요. 설명에 적힌 실제 검증 범위와 남은 권한·원본·품질 조건을 구분합니다.",
+      "next": [
+        "trust"
+      ]
+    },
+    {
+      "id": "trust",
+      "title": "13. 사람 검수·품질·provider 구분",
+      "explanation": "human_reviewed와 independent_quality_evaluated는 false, 실제 provider/usage는 null입니다. 요청 모델이나 미측정 사용량을 실제값으로 바꾸지 않습니다.",
+      "source_ids": [
+        "trust"
+      ],
+      "input": "앞 단계의 계약·원본 또는 검증된 상태",
+      "output": "해당 함수·근거의 허용 동작과 제한",
+      "reason": "소유권·공개·AI 신뢰와 실제/fixture 범위를 구분합니다.",
+      "question": "이 단계가 실제 AI 내용의 품질까지 증명하나요?",
+      "answer": "아니요. 설명에 적힌 실제 검증 범위와 남은 권한·원본·품질 조건을 구분합니다.",
+      "next": [
+        "route"
+      ]
+    },
+    {
+      "id": "route",
+      "title": "14. 라이브 CUSTOMER GET과 미게시",
+      "explanation": "실제 검증은 미게시·명시적 허용·대기·다른 고객404까지입니다. genuine published AI 내용은 아직 검증하지 않았습니다.",
+      "source_ids": [
+        "route"
+      ],
+      "input": "앞 단계의 계약·원본 또는 검증된 상태",
+      "output": "해당 함수·근거의 허용 동작과 제한",
+      "reason": "소유권·공개·AI 신뢰와 실제/fixture 범위를 구분합니다.",
+      "question": "이 단계가 실제 AI 내용의 품질까지 증명하나요?",
+      "answer": "아니요. 설명에 적힌 실제 검증 범위와 남은 권한·원본·품질 조건을 구분합니다.",
+      "next": [
+        "authorization"
+      ]
+    },
+    {
+      "id": "authorization",
+      "title": "15. 만료 재전송은 기한을 연장하지 않음",
+      "explanation": "같은 key의 만료 replay는 같은 ID/만료입니다. active grant가 없으면 GET은 not_bound입니다. 명시적 새 key만15분 재허용하며 oldrecord를 보존합니다. revoke HTTP는 없습니다.",
+      "source_ids": [
+        "authorization"
+      ],
+      "input": "앞 단계의 계약·원본 또는 검증된 상태",
+      "output": "해당 함수·근거의 허용 동작과 제한",
+      "reason": "소유권·공개·AI 신뢰와 실제/fixture 범위를 구분합니다.",
+      "question": "이 단계가 실제 AI 내용의 품질까지 증명하나요?",
+      "answer": "아니요. 설명에 적힌 실제 검증 범위와 남은 권한·원본·품질 조건을 구분합니다.",
+      "next": [
+        "publication"
+      ]
+    },
+    {
+      "id": "publication",
+      "title": "16. 서비스가 소유하는 게시와 source revision",
+      "explanation": "서버가 실제 고객 grant/request/input/source와 RESEARCH import revision/native SHA pointer를 결합합니다. DB 원자적 CAS로 보존하며 B2C는 publisher를 호출하지 않습니다.",
+      "source_ids": [
+        "publication"
+      ],
+      "input": "앞 단계의 계약·원본 또는 검증된 상태",
+      "output": "해당 함수·근거의 허용 동작과 제한",
+      "reason": "소유권·공개·AI 신뢰와 실제/fixture 범위를 구분합니다.",
+      "question": "이 단계가 실제 AI 내용의 품질까지 증명하나요?",
+      "answer": "아니요. 설명에 적힌 실제 검증 범위와 남은 권한·원본·품질 조건을 구분합니다.",
+      "next": [
+        "consumer-tests"
+      ]
+    },
+    {
+      "id": "consumer-tests",
+      "title": "17. 명시적 구조 fixture 검사",
+      "explanation": "unknown/private/source/count 거절과 capability=false 호출0을 검사합니다. 실제 AI나 실제 서버 권한 통과를 뜻하지 않습니다.",
+      "source_ids": [
+        "consumer-tests"
+      ],
+      "input": "앞 단계의 계약·원본 또는 검증된 상태",
+      "output": "해당 함수·근거의 허용 동작과 제한",
+      "reason": "소유권·공개·AI 신뢰와 실제/fixture 범위를 구분합니다.",
+      "question": "이 단계가 실제 AI 내용의 품질까지 증명하나요?",
+      "answer": "아니요. 설명에 적힌 실제 검증 범위와 남은 권한·원본·품질 조건을 구분합니다.",
+      "next": [
+        "grant-tests"
+      ]
+    },
+    {
+      "id": "grant-tests",
+      "title": "18. grant18개 소비자 검사",
+      "explanation": "잘못된 scope/UUID/expiry/boolean을 거절하고 명시적 같은 key replay를 보존합니다. 실제 HTTP 검사는 별도입니다.",
+      "source_ids": [
+        "grant-tests"
+      ],
+      "input": "앞 단계의 계약·원본 또는 검증된 상태",
+      "output": "해당 함수·근거의 허용 동작과 제한",
+      "reason": "소유권·공개·AI 신뢰와 실제/fixture 범위를 구분합니다.",
+      "question": "이 단계가 실제 AI 내용의 품질까지 증명하나요?",
+      "answer": "아니요. 설명에 적힌 실제 검증 범위와 남은 권한·원본·품질 조건을 구분합니다.",
+      "next": [
+        "owner-ux-tests"
+      ]
+    },
+    {
+      "id": "owner-ux-tests",
+      "title": "19. 상태 모델17개",
+      "explanation": "not_bound 우선순위, 새 key renew, 미게시 비노출, 오류 후 label 숨김과 재인증을 순수 상태로 검사합니다.",
+      "source_ids": [
+        "owner-ux-tests"
+      ],
+      "input": "앞 단계의 계약·원본 또는 검증된 상태",
+      "output": "해당 함수·근거의 허용 동작과 제한",
+      "reason": "소유권·공개·AI 신뢰와 실제/fixture 범위를 구분합니다.",
+      "question": "이 단계가 실제 AI 내용의 품질까지 증명하나요?",
+      "answer": "아니요. 설명에 적힌 실제 검증 범위와 남은 권한·원본·품질 조건을 구분합니다.",
+      "next": [
+        "ui-fixtures"
+      ]
+    },
+    {
+      "id": "ui-fixtures",
+      "title": "20. 가로챈 UI 계약6개",
+      "explanation": "390/320 너비, 키보드 renew, 응답 분실 같은 key 확인, privatefield 차단,401 후 password clear/focus, 잘못된201 거절을 검증합니다. 실제 Spring E2E가 아닙니다.",
+      "source_ids": [
+        "ui-fixtures"
+      ],
+      "input": "앞 단계의 계약·원본 또는 검증된 상태",
+      "output": "해당 함수·근거의 허용 동작과 제한",
+      "reason": "소유권·공개·AI 신뢰와 실제/fixture 범위를 구분합니다.",
+      "question": "이 단계가 실제 AI 내용의 품질까지 증명하나요?",
+      "answer": "아니요. 설명에 적힌 실제 검증 범위와 남은 권한·원본·품질 조건을 구분합니다.",
+      "next": [
+        "actual-ui"
+      ]
+    },
+    {
+      "id": "actual-ui",
+      "title": "21. 실제 브라우저 기존 요청과 허용1건",
+      "explanation": "실제19008에서 기존 aa770을 읽고 CUSTOMER grant1건만 만들었습니다. 추가 upload/mediajob/worker/model/publisher 없이 owner 대기·Bob404와 기존904byte artifact SHA를 확인했습니다.",
+      "source_ids": [
+        "actual-ui"
+      ],
+      "input": "앞 단계의 계약·원본 또는 검증된 상태",
+      "output": "해당 함수·근거의 허용 동작과 제한",
+      "reason": "소유권·공개·AI 신뢰와 실제/fixture 범위를 구분합니다.",
+      "question": "이 단계가 실제 AI 내용의 품질까지 증명하나요?",
+      "answer": "아니요. 설명에 적힌 실제 검증 범위와 남은 권한·원본·품질 조건을 구분합니다.",
+      "next": [
+        "actual-proof"
+      ]
+    },
+    {
+      "id": "actual-proof",
+      "title": "22. 실제 미게시·허용·대기 증거",
+      "explanation": "before not_bound, grant156fbcda, after awaiting/draftnull, Bob404와 worker launch0입니다.4초 개발 영상에 실제 AI labels가 없어 내용을 만들어 게시하지 않았습니다.",
+      "source_ids": [
+        "actual-proof"
+      ],
+      "input": "앞 단계의 계약·원본 또는 검증된 상태",
+      "output": "해당 함수·근거의 허용 동작과 제한",
+      "reason": "소유권·공개·AI 신뢰와 실제/fixture 범위를 구분합니다.",
+      "question": "이 단계가 실제 AI 내용의 품질까지 증명하나요?",
+      "answer": "아니요. 설명에 적힌 실제 검증 범위와 남은 권한·원본·품질 조건을 구분합니다.",
+      "next": [
+        "summary"
+      ]
+    },
+    {
+      "id": "summary",
+      "title": "23. 검증 범위와 남은 실제 공개",
+      "explanation": "JS unit54, 가로챈 browser6, 실제 기존 owner grant1건과 web/native export를 구분합니다. native 실기기·성능·genuine AI 공개 검증은 남아 있습니다.",
+      "source_ids": [
+        "summary"
+      ],
+      "input": "앞 단계의 계약·원본 또는 검증된 상태",
+      "output": "해당 함수·근거의 허용 동작과 제한",
+      "reason": "소유권·공개·AI 신뢰와 실제/fixture 범위를 구분합니다.",
+      "question": "이 단계가 실제 AI 내용의 품질까지 증명하나요?",
+      "answer": "아니요. 설명에 적힌 실제 검증 범위와 남은 권한·원본·품질 조건을 구분합니다.",
+      "next": [
+        "fractional-source-test"
+      ]
+    },
+    {
+      "id": "fractional-source-test",
+      "title": "24. 소수 길이와 관측 개수 경계",
+      "explanation": "명시적 dummy 구조 fixture에서34.266667초는35개 관측을 요구하고34개를 거절합니다. 원본 PTS미상은 null로 유지합니다. cc0b의 실제 labels/AI/ownergrant를 만든 검사가 아닙니다.",
+      "source_ids": [
+        "fractional-source-test"
+      ],
+      "input": "앞 단계의 계약·원본 또는 검증된 상태",
+      "output": "해당 함수·근거의 허용 동작과 제한",
+      "reason": "소유권·공개·AI 신뢰와 실제/fixture 범위를 구분합니다.",
+      "question": "이 단계가 실제 AI 내용의 품질까지 증명하나요?",
+      "answer": "아니요. 설명에 적힌 실제 검증 범위와 남은 권한·원본·품질 조건을 구분합니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "entry",
+      "to": "capability",
+      "kind": "reading_order",
+      "source_ids": [
+        "entry",
+        "capability"
+      ],
+      "explanation": "검토 순서이며 모든 경로의 실제 게시 완료를 뜻하지 않습니다."
+    },
+    {
+      "from": "capability",
+      "to": "transport",
+      "kind": "reading_order",
+      "source_ids": [
+        "capability",
+        "transport"
+      ],
+      "explanation": "검토 순서이며 모든 경로의 실제 게시 완료를 뜻하지 않습니다."
+    },
+    {
+      "from": "transport",
+      "to": "consumer",
+      "kind": "reading_order",
+      "source_ids": [
+        "transport",
+        "consumer"
+      ],
+      "explanation": "검토 순서이며 모든 경로의 실제 게시 완료를 뜻하지 않습니다."
+    },
+    {
+      "from": "consumer",
+      "to": "gate",
+      "kind": "reading_order",
+      "source_ids": [
+        "consumer",
+        "gate"
+      ],
+      "explanation": "검토 순서이며 모든 경로의 실제 게시 완료를 뜻하지 않습니다."
+    },
+    {
+      "from": "gate",
+      "to": "grant-response",
+      "kind": "reading_order",
+      "source_ids": [
+        "gate",
+        "grant-response"
+      ],
+      "explanation": "검토 순서이며 모든 경로의 실제 게시 완료를 뜻하지 않습니다."
+    },
+    {
+      "from": "grant-response",
+      "to": "read-panel",
+      "kind": "reading_order",
+      "source_ids": [
+        "grant-response",
+        "read-panel"
+      ],
+      "explanation": "검토 순서이며 모든 경로의 실제 게시 완료를 뜻하지 않습니다."
+    },
+    {
+      "from": "read-panel",
+      "to": "grant-panel",
+      "kind": "reading_order",
+      "source_ids": [
+        "read-panel",
+        "grant-panel"
+      ],
+      "explanation": "검토 순서이며 모든 경로의 실제 게시 완료를 뜻하지 않습니다."
+    },
+    {
+      "from": "grant-panel",
+      "to": "owner-ux",
+      "kind": "reading_order",
+      "source_ids": [
+        "grant-panel",
+        "owner-ux"
+      ],
+      "explanation": "검토 순서이며 모든 경로의 실제 게시 완료를 뜻하지 않습니다."
+    },
+    {
+      "from": "owner-ux",
+      "to": "render",
+      "kind": "reading_order",
+      "source_ids": [
+        "owner-ux",
+        "render"
+      ],
+      "explanation": "검토 순서이며 모든 경로의 실제 게시 완료를 뜻하지 않습니다."
+    },
+    {
+      "from": "render",
+      "to": "diagnostics",
+      "kind": "reading_order",
+      "source_ids": [
+        "render",
+        "diagnostics"
+      ],
+      "explanation": "검토 순서이며 모든 경로의 실제 게시 완료를 뜻하지 않습니다."
+    },
+    {
+      "from": "diagnostics",
+      "to": "shape",
+      "kind": "reading_order",
+      "source_ids": [
+        "diagnostics",
+        "shape"
+      ],
+      "explanation": "검토 순서이며 모든 경로의 실제 게시 완료를 뜻하지 않습니다."
+    },
+    {
+      "from": "shape",
+      "to": "trust",
+      "kind": "reading_order",
+      "source_ids": [
+        "shape",
+        "trust"
+      ],
+      "explanation": "검토 순서이며 모든 경로의 실제 게시 완료를 뜻하지 않습니다."
+    },
+    {
+      "from": "trust",
+      "to": "route",
+      "kind": "reading_order",
+      "source_ids": [
+        "trust",
+        "route"
+      ],
+      "explanation": "검토 순서이며 모든 경로의 실제 게시 완료를 뜻하지 않습니다."
+    },
+    {
+      "from": "route",
+      "to": "authorization",
+      "kind": "reading_order",
+      "source_ids": [
+        "route",
+        "authorization"
+      ],
+      "explanation": "검토 순서이며 모든 경로의 실제 게시 완료를 뜻하지 않습니다."
+    },
+    {
+      "from": "authorization",
+      "to": "publication",
+      "kind": "reading_order",
+      "source_ids": [
+        "authorization",
+        "publication"
+      ],
+      "explanation": "검토 순서이며 모든 경로의 실제 게시 완료를 뜻하지 않습니다."
+    },
+    {
+      "from": "publication",
+      "to": "consumer-tests",
+      "kind": "reading_order",
+      "source_ids": [
+        "publication",
+        "consumer-tests"
+      ],
+      "explanation": "검토 순서이며 모든 경로의 실제 게시 완료를 뜻하지 않습니다."
+    },
+    {
+      "from": "consumer-tests",
+      "to": "grant-tests",
+      "kind": "reading_order",
+      "source_ids": [
+        "consumer-tests",
+        "grant-tests"
+      ],
+      "explanation": "검토 순서이며 모든 경로의 실제 게시 완료를 뜻하지 않습니다."
+    },
+    {
+      "from": "grant-tests",
+      "to": "owner-ux-tests",
+      "kind": "reading_order",
+      "source_ids": [
+        "grant-tests",
+        "owner-ux-tests"
+      ],
+      "explanation": "검토 순서이며 모든 경로의 실제 게시 완료를 뜻하지 않습니다."
+    },
+    {
+      "from": "owner-ux-tests",
+      "to": "ui-fixtures",
+      "kind": "reading_order",
+      "source_ids": [
+        "owner-ux-tests",
+        "ui-fixtures"
+      ],
+      "explanation": "검토 순서이며 모든 경로의 실제 게시 완료를 뜻하지 않습니다."
+    },
+    {
+      "from": "ui-fixtures",
+      "to": "actual-ui",
+      "kind": "reading_order",
+      "source_ids": [
+        "ui-fixtures",
+        "actual-ui"
+      ],
+      "explanation": "검토 순서이며 모든 경로의 실제 게시 완료를 뜻하지 않습니다."
+    },
+    {
+      "from": "actual-ui",
+      "to": "actual-proof",
+      "kind": "reading_order",
+      "source_ids": [
+        "actual-ui",
+        "actual-proof"
+      ],
+      "explanation": "검토 순서이며 모든 경로의 실제 게시 완료를 뜻하지 않습니다."
+    },
+    {
+      "from": "actual-proof",
+      "to": "summary",
+      "kind": "reading_order",
+      "source_ids": [
+        "actual-proof",
+        "summary"
+      ],
+      "explanation": "검토 순서이며 모든 경로의 실제 게시 완료를 뜻하지 않습니다."
+    },
+    {
+      "from": "summary",
+      "to": "fractional-source-test",
+      "kind": "reading_order",
+      "source_ids": [
+        "summary",
+        "fractional-source-test"
+      ],
+      "explanation": "검토 순서이며 모든 경로의 실제 게시 완료를 뜻하지 않습니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-217",
+    "walkthrough_id": "S15P31E109-217",
+    "snapshot_digest": "3d5f9ea9722c5453e118393d5215bf48a4494b208c79b8a24360633538003c37"
+  },
+  "limitations": [
+    "실제 CUSTOMER 미게시/허용/대기/Bob404까지 확인했습니다. genuine published AI 내용과 source-revision 실제 수용 검증은 남아 있습니다.",
+    "가로챈 published fixture UI를 실제 Spring publication E2E나 실제 AI 품질로 표시하지 않습니다.",
+    "aa770은 Phase1 d292 worker의 유일한 양성 미디어 케이스입니다. 현재 configured fcdae launch0과 구분하며 추가 미디어/worker/model 호출은 없습니다.",
+    "Android/iOS Hermes export는 통과했으나 native 실기기·카메라·접근성·성능은 검증하지 않았습니다.",
+    "이전 proposal5075와 snapshot4f4f/883106/dc596은 Git 이력에 보존합니다. 원래6source proposal은 별도 b2c_reader_217_proposal_5075cf009 root에도 보존합니다."
+  ]
+}

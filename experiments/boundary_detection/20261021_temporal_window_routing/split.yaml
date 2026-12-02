@@ -1,0 +1,14 @@
+# 모델 결과를 보기 전(2026-10-21) 고정한 분할. 이후 변경하지 않는다.
+# heldout 규칙: dev와 source_group이 겹치지 않고 ^(adding|add) 라벨이 4개 이상인 Dataset 영상 중
+#   요리(dish)별 최단 1편 → 그중 길이 짧은 순 6편.
+dev:   # 이전 실험(20261021_five_stage_gemini_routing)에서 라벨·결과를 이미 본 영상
+  - sha256-03c4a9ca683f
+  - sha256-07562391322b
+  - sha256-e65db103d9c6
+heldout:
+  - sha256-dccab305e722   # 계란채소치즈볶음 107.0s, adding 8
+  - sha256-cb17d5707819   # 볶음밥 205.0s, adding 4
+  - sha256-6d874b80721c   # 잡채 234.0s, adding 5
+  - sha256-42eb79bb7b8d   # 불고기 248.5s, adding 7
+  - sha256-4dfe8fdaf17a   # 파스타 270.0s, adding 8
+  - sha256-276115a77d94   # 필라프_2 273.4s, adding 4

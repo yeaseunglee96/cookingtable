@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-874",
+  "title": "큰 글씨에서 입력칸과 단계 고치기 안내가 잘리지 않게 고친 길",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-874",
+  "issues": [
+    {
+      "key": "S15P31E109-874",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-874",
+      "relation": "implements"
+    }
+  ],
+  "snapshot": {
+    "head": "ab72d50957e3951ae17715ee907917d5ca7bd8d1",
+    "dirty": false,
+    "digest": "115a9da2ecc9ddbfb11c06f83e801ff2d91b6a2ae43c8243684c2c82a52f5596",
+    "mode": "commit-blob-hashes"
+  },
+  "sources": {
+    "fontcap": {
+      "path": "apps/cooking_app/src/lib/fontcap.native.ts",
+      "sha256": "51ff2b6a874eb4576fc2ea98519030e4e172477a238dca2ba552564733b14ff0",
+      "start_line": 7,
+      "end_line": 16,
+      "commit": "ab72d50957e3951ae17715ee907917d5ca7bd8d1"
+    },
+    "old-input": {
+      "path": "apps/cooking_app/src/lib/theme.ts",
+      "sha256": "07380c97cbfbd5df936d0c38e7769bfdb6fde3cd936e7423b4e3c7085cf7280a",
+      "start_line": 37,
+      "end_line": 37,
+      "commit": "cf34dc924f5604da31bf027d3dd51efac685ddbf"
+    },
+    "input": {
+      "path": "apps/cooking_app/src/lib/theme.ts",
+      "sha256": "10a882a05664e3e42906f8ca8456053e4865f53813acdf1abf72d0cc08f1bcac",
+      "start_line": 37,
+      "end_line": 39,
+      "commit": "ab72d50957e3951ae17715ee907917d5ca7bd8d1"
+    },
+    "dish": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "5fb8af89ae1584fcac64aa4d483161dcf44961155f8ebce05bbe5c40b177f953",
+      "start_line": 401,
+      "end_line": 401,
+      "commit": "ab72d50957e3951ae17715ee907917d5ca7bd8d1"
+    },
+    "explore": {
+      "path": "apps/cooking_app/src/app/(tabs)/explore.tsx",
+      "sha256": "f794a2d80523ef4a4c360e3df591e20dd6e1d91fd81564aebc6a1e262307164c",
+      "start_line": 50,
+      "end_line": 52,
+      "commit": "ab72d50957e3951ae17715ee907917d5ca7bd8d1"
+    },
+    "name": {
+      "path": "apps/cooking_app/src/components/StepEditor.tsx",
+      "sha256": "8d3a8a08b4d583a1a8d0f47284276d06baddc427275f484b703416cca1dbb9d9",
+      "start_line": 204,
+      "end_line": 204,
+      "commit": "ab72d50957e3951ae17715ee907917d5ca7bd8d1"
+    },
+    "scene": {
+      "path": "apps/cooking_app/src/components/StepEditor.tsx",
+      "sha256": "8d3a8a08b4d583a1a8d0f47284276d06baddc427275f484b703416cca1dbb9d9",
+      "start_line": 56,
+      "end_line": 62,
+      "commit": "ab72d50957e3951ae17715ee907917d5ca7bd8d1"
+    },
+    "caption": {
+      "path": "apps/cooking_app/src/components/Timeline.tsx",
+      "sha256": "9f38d50efb2350b5612e339450f3750146e66513316fd99e6793c135e642fc7b",
+      "start_line": 186,
+      "end_line": 188,
+      "commit": "ab72d50957e3951ae17715ee907917d5ca7bd8d1"
+    },
+    "tests": {
+      "path": "apps/cooking_app/tests/largefont.test.ts",
+      "sha256": "1b4af4cd78a8baadf2501dad5b7799cfe25f15ebd53d5eb238bec7b053fc185b",
+      "start_line": 17,
+      "end_line": 45,
+      "commit": "ab72d50957e3951ae17715ee907917d5ca7bd8d1"
+    }
+  },
+  "steps": [
+    {
+      "id": "before",
+      "title": "고치기 전: 글자는 커지는데 칸은 그대로였다",
+      "source_ids": [
+        "fontcap",
+        "old-input"
+      ],
+      "explanation": "앱은 휴대폰의 큰 글씨 설정을 따르되 1.3배까지만 키웁니다(fontcap.native.ts, S15P31E109-507). 그런데 공통 입력칸 스타일 s.input은 높이를 46으로 고정해 두었습니다. 글자가 1.3배가 되면 한 줄 높이와 Android 입력칸의 기본 여백을 합친 값이 46을 넘어, 글자 위나 아래가 잘립니다.",
+      "input": "휴대폰 글자 크기(예: Galaxy A32의 1.7)",
+      "output": "앱 글자 1.3배, 입력칸 높이 46 그대로",
+      "reason": "11-16 실기기 점검(S15P31E109-861)에서 둘러보기 검색칸은 글자 위가, 단계 고치기의 이름 칸은 아래가 잘렸습니다. 같은 화면의 타임라인 머리글과 '지금 장면' 줄은 오른쪽 글자가 카드 밖으로 넘쳤습니다(C-19).",
+      "question": "왜 1.7이 아니라 1.3인가요?",
+      "answer": "fontcap이 Text와 TextInput에 maxFontSizeMultiplier 1.3을 넣기 때문입니다. 1.3배에서도 고정 높이는 모자랐습니다.",
+      "next": [
+        "input"
+      ]
+    },
+    {
+      "id": "input",
+      "title": "공통 입력칸: 고정 높이 대신 최소 높이",
+      "source_ids": [
+        "input",
+        "dish"
+      ],
+      "explanation": "s.input의 height 46을 minHeight 46으로 바꿨습니다. 보통 글씨에서는 내용이 46보다 낮아 그대로 46이고, 글자가 커지면 칸이 따라 커집니다. 분석 화면의 요리 이름 칸도 height 52를 minHeight 52로 바꿨습니다.",
+      "input": "s.input을 쓰는 입력칸 전체",
+      "output": "보통 글씨 46, 큰 글씨에서는 더 높게",
+      "reason": "s.input은 카드 정보, 이름 바꾸기, 친구 코드, 모집 연락처 등 여러 화면이 같이 씁니다. 한 곳에서 고쳐 같은 결함을 모두 막습니다. 이미 minHeight를 따로 준 여러 줄 입력칸 세 곳(불만족 사유, 더 알려 주실 내용, 관리자 메모)은 이제 글이 길어지면 칸이 늘어납니다.",
+      "question": "보통 글씨에서 화면이 달라지나요?",
+      "answer": "아니요. 한 줄 입력칸은 내용 높이가 46보다 낮아 46 그대로입니다. 에뮬레이터 글자 1.0에서도 비교했습니다.",
+      "next": [
+        "explore"
+      ]
+    },
+    {
+      "id": "explore",
+      "title": "둘러보기 검색칸",
+      "source_ids": [
+        "explore"
+      ],
+      "explanation": "검색칸은 테두리 View(s.input)안에 아이콘과 TextInput을 가로로 놓고, TextInput이 height 100%로 칸을 채웠습니다. 바깥이 최소 높이가 되면 100%가 기준을 잃으므로, TextInput에 minHeight 44(테두리 안쪽), 위아래 여백 0, 글자 세로 가운데를 주었습니다.",
+      "input": "검색어 입력",
+      "output": "보통 글씨에서 예전과 같은 높이와 누를 수 있는 넓이",
+      "reason": "높이를 빼기만 하면 입력칸이 글자 높이로 줄어 누를 곳이 작아집니다. minHeight 44로 예전의 누르는 넓이를 지킵니다.",
+      "question": "아이콘과 지우기 버튼은요?",
+      "answer": "그대로입니다. 가로 줄(s.row)이 가운데 정렬이라 칸이 커져도 아이콘은 세로 가운데에 있습니다.",
+      "next": [
+        "editor"
+      ]
+    },
+    {
+      "id": "editor",
+      "title": "단계 고치기: 이름 칸과 머리글 줄",
+      "source_ids": [
+        "name",
+        "scene",
+        "caption"
+      ],
+      "explanation": "이름 칸 nameInput의 height 48을 minHeight 48로 바꿨습니다. 타임라인 머리글과 '지금 장면' 줄은 왼쪽 제목과 오른쪽 안내를 양 끝으로 벌린 줄(space-between)인데, 오른쪽 글자에 flexShrink가 없어 줄 폭보다 길면 카드 밖으로 넘쳤습니다. 오른쪽 글자에 flexShrink 1과 오른쪽 정렬을 주어 남은 폭 안에서 줄을 바꿉니다.",
+      "input": "글자 크기, 안내 문구",
+      "output": "잘리지 않고 두 줄로 내려가는 안내",
+      "reason": "넘침은 보통 글씨에서도 화면이 좁거나 문구가 길면 생길 수 있습니다. 줄어들게 해 두면 문구가 바뀌어도 안전합니다.",
+      "question": "제목('타임라인', '지금 장면 0:07.0')은 줄어드나요?",
+      "answer": "아니요. 제목은 그대로 두고 오른쪽 안내만 줄어듭니다.",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "시험과 확인",
+      "source_ids": [
+        "tests"
+      ],
+      "explanation": "tests/largefont.test.ts가 원본 글을 읽어 네 가지를 확인합니다. s.input이 minHeight 46이고 고정 height가 없는지, 검색칸에 height 100%가 없고 minHeight 44인지, 이름 칸과 요리 이름 칸이 최소 높이인지, 두 머리글 줄의 오른쪽 글자에 flexShrink 1이 있는지입니다. 화면은 기기가 있어야 그려져서 reviewlayout 시험처럼 원본을 봅니다. 에뮬레이터 Pixel 7(Android 14)에서 고치기 전 빌드(공개 APK와 앱 코드가 같음)와 고친 빌드(ab72d50957)를 같은 다섯 화면에서 글자 크기 1.0과 1.7로 비교했습니다. 1.7에서 고치기 전에는 검색칸 글자 위와 이름 칸 글자 아래가 잘리고 머리글 두 줄이 카드 밖으로 넘쳤는데, 고친 뒤에는 모두 카드 안에서 보입니다. 1.0에서는 두 빌드의 화면이 같습니다. 앱 꺼짐 0, JS 오류 0.",
+      "input": "npm test, npx tsc --noEmit",
+      "output": "시험 690개 실패 0, 타입 검사 통과",
+      "reason": "원본 검사 시험은 누군가 다시 고정 높이를 넣으면 바로 실패합니다.",
+      "question": "실기기에서는요?",
+      "answer": "공개 APK는 서명이 달라 시험 빌드를 실기기에 덮어 깔 수 없어, 새 공개 APK가 나오면 A32 글자 1.7에서 다시 봅니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "before",
+      "to": "input",
+      "kind": "reading_order",
+      "source_ids": [
+        "old-input",
+        "input"
+      ],
+      "explanation": "고정 높이에서 최소 높이로"
+    },
+    {
+      "from": "input",
+      "to": "explore",
+      "kind": "imports",
+      "source_ids": [
+        "input",
+        "explore"
+      ],
+      "explanation": "검색칸 테두리가 s.input을 씀"
+    },
+    {
+      "from": "explore",
+      "to": "editor",
+      "kind": "reading_order",
+      "source_ids": [
+        "explore",
+        "name"
+      ],
+      "explanation": "같은 원인의 다른 화면"
+    },
+    {
+      "from": "editor",
+      "to": "tests",
+      "kind": "reading_order",
+      "source_ids": [
+        "caption",
+        "tests"
+      ],
+      "explanation": "시험으로 확인한 범위"
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-874",
+    "walkthrough_id": "S15P31E109-874",
+    "snapshot_digest": "115a9da2ecc9ddbfb11c06f83e801ff2d91b6a2ae43c8243684c2c82a52f5596"
+  },
+  "limitations": [
+    "실기기 확인은 새 공개 APK가 나온 뒤 Galaxy A32 글자 1.7에서 합니다.",
+    "old-input 구간은 고치기 전 master cf34dc924f에 고정했습니다.",
+    "여러 줄 입력칸 세 곳은 이제 글이 길어지면 칸이 늘어납니다(동작 변화)."
+  ]
+}

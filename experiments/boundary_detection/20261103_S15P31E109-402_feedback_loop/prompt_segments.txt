@@ -1,0 +1,28 @@
+You are labeling segments of a cooking video. The camera may be fixed or worn on the cook's head; the video has no cuts.
+The video was split into {N} segments. For each segment you get a few frames, in time order. The attached images are in this order:
+{LAYOUT}
+
+For EVERY segment return:
+- "id": the segment id.
+- "verb": exactly one word from VERBS for the main action across the segment's frames.
+  If two things happen, choose the one acting on food or changing its state; mention the other in "desc".
+- "object": the main item acted on, 1-3 lowercase words, or "" for none. Reuse the same word for the same item every time.
+- "desc": what is visibly happening across the segment, plain English, at most 12 words.
+- "mixed": true if the frames of this segment clearly show two or more different main actions (different verbs or different
+  main items), false otherwise.
+
+VERBS (use exactly these words):
+cut, peel, tear, grate, stir, mix, whisk, knead, mash, press_food, flip, coat, season, add, pour, wash_food, soak, drain,
+reach, grasp, lift, carry, place, transfer, arrange, hold, open, close,
+wipe, wash_tool, lid, faucet, heat, discard, inspect,
+idle, none, other
+
+Verb notes: "idle" = hands visible but doing nothing; "none" = no hands visible; "other" only if nothing fits (explain in desc).
+"transfer" = moving food into a plate/bowl/container; "add"/"pour" = putting ingredients into a pan, pot or mixing bowl.
+"flip" = turning food over or tossing it in the pan; "stir" = moving food around without turning pieces over.
+"heat" = turning a stove knob or burner on/off. Use "idle" when food cooks and nobody touches it.
+
+Return ONLY this JSON, one row per segment, in order:
+{"segments": [{"id": number, "verb": string, "object": string, "desc": string, "mixed": boolean}]}
+
+Do not use tools, do not open other files, do not guess from filenames. Label only what the frames show.

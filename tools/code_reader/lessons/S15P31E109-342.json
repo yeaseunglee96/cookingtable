@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-342",
+  "title": "단계 사진을 선명한 장면으로",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-342",
+  "snapshot": {
+    "head": "32ddbfe6d593ddd17095d686d346bd21a74667ff",
+    "dirty": false,
+    "digest": "d458c16e1e4ae8e3d7f45442049fb5eb84125b719a57492a3a0c571bde859e0f",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "shots": {
+      "path": "apps/cooking_app/src/lib/media.ts",
+      "sha256": "7f2165fc24984a630ad4f3018b4dfec7012eed39c0824884ddb987de4c490b7c",
+      "start_line": 72,
+      "end_line": 83
+    },
+    "sharp": {
+      "path": "apps/cooking_app/src/lib/sharp.ts",
+      "sha256": "ce44fe7b55168a7610e68644d98af624c1e1e709ac9c2face1a00b05e43d26ba",
+      "start_line": 3,
+      "end_line": 12
+    }
+  },
+  "steps": [
+    {
+      "id": "shots",
+      "title": "단계마다 가장 선명한 장면",
+      "source_ids": [
+        "shots"
+      ],
+      "explanation": "단계마다 핵심 순간 ±1.2초에서 5장을 뽑아 가장 선명한 것을 고릅니다. 휴대폰은 같은 품질 JPEG 크기, 웹은 라플라시안 분산으로 선명도를 잽니다.",
+      "input": "영상·단계",
+      "output": "단계별 사진",
+      "reason": "블로그 사진이 깨지거나 흔들린다는 사용자 의견",
+      "question": "왜 파일 크기로 재나요?",
+      "answer": "흐린 사진은 세부가 적어 같은 품질에서 더 작게 압축됩니다.",
+      "next": [
+        "sharp"
+      ]
+    },
+    {
+      "id": "sharp",
+      "title": "선명도 계산",
+      "source_ids": [
+        "sharp"
+      ],
+      "explanation": "회색값에 4방향 라플라시안을 걸어 그 분산을 구합니다. 경계가 또렷할수록 큽니다.",
+      "input": "RGBA 픽셀",
+      "output": "숫자",
+      "reason": "웹에서 사진 비교",
+      "question": "시험은?",
+      "answer": "tests/sharp.test.ts 두 개."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open"
+  },
+  "limitations": []
+}

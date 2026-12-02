@@ -1,0 +1,1015 @@
+{
+  "title": "조리 영상 분석 현황",
+  "date": "2026-10-26",
+  "font": "Pretendard",
+  "slideSize": {
+    "width": 1280,
+    "height": 720
+  },
+  "slides": [
+    {
+      "title": "조리 영상 분석 현황",
+      "note": "S1의 역할과 실제 라벨·예측의 차이를 설명한다. 상세 조건은 각 장의 노트에서 확인한다. 새 제품 전체 성능 발표가 아니다.",
+      "source": "body.md: 요약, 1절",
+      "caption": "",
+      "focusCount": 1,
+      "objects": [
+        {
+          "kind": "text",
+          "value": "조리 영상 분석 현황",
+          "x": 76,
+          "y": 64,
+          "w": 1128,
+          "h": 120,
+          "size": 48,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "01",
+          "x": 1160,
+          "y": 678,
+          "w": 44,
+          "h": 24,
+          "size": 16,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "조리 동작의 검출과\n의미 해석",
+          "x": 76,
+          "y": 240,
+          "w": 1128,
+          "h": 210,
+          "size": 66,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "로보터블 기업 미팅  /  2026.10.26",
+          "x": 76,
+          "y": 520,
+          "w": 1128,
+          "h": 44,
+          "size": 28,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        }
+      ],
+      "legacyIndex": 0
+    },
+    {
+      "title": "S1의 두 단계",
+      "note": "S1-A는 영상을 숫자로 바꾸고, S1-B는 시간축에서 바뀌는 위치를 찾는다. 두 블록을 나누면 특징이 약한지, 시간 모델 또는 후처리가 문제인지 따로 비교할 수 있다. 이는 연구를 설명하는 구조이며 서비스 API 통합 완료를 의미하지 않는다.",
+      "source": "body.md: 3절; flow.svg",
+      "caption": "특징을 만드는 방법과 경계를 찾는 방법을 따로 비교합니다",
+      "focusCount": 1,
+      "objects": [
+        {
+          "kind": "text",
+          "value": "S1의 두 단계",
+          "x": 76,
+          "y": 64,
+          "w": 1128,
+          "h": 120,
+          "size": 48,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "특징을 만드는 방법과 경계를 찾는 방법을 따로 비교합니다",
+          "x": 76,
+          "y": 592,
+          "w": 1128,
+          "h": 72,
+          "size": 25,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "02",
+          "x": 1160,
+          "y": 678,
+          "w": 44,
+          "h": 24,
+          "size": 16,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        },
+        {
+          "kind": "rect",
+          "x": 76,
+          "y": 276,
+          "w": 496,
+          "h": 166,
+          "fill": "#EEE8FA"
+        },
+        {
+          "kind": "text",
+          "value": "특징 추출",
+          "x": 100,
+          "y": 301,
+          "w": 448,
+          "h": 52,
+          "size": 36,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "영상의 각 시점을 수치로 표현",
+          "x": 100,
+          "y": 367,
+          "w": 448,
+          "h": 72,
+          "size": 27,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        },
+        {
+          "kind": "arrow",
+          "x": 600,
+          "y": 347,
+          "w": 80,
+          "h": 24,
+          "fill": "#6D4CBB"
+        },
+        {
+          "kind": "rect",
+          "x": 708,
+          "y": 276,
+          "w": 496,
+          "h": 166,
+          "fill": "#EEE8FA"
+        },
+        {
+          "kind": "text",
+          "value": "시간 경계 추정",
+          "x": 732,
+          "y": 301,
+          "w": 448,
+          "h": 52,
+          "size": 36,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "변화 위치를 경계 후보로 산출",
+          "x": 732,
+          "y": 367,
+          "w": 448,
+          "h": 72,
+          "size": 27,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        }
+      ],
+      "legacyIndex": 1
+    },
+    {
+      "title": "특징 저장과 재사용",
+      "note": "최신 AI100에서 MobileNet 임베딩 576차원과 차분 45차원을 1Hz로 저장했다. 129클립은 기존65 재사용과 새64 추출의 합이다. 모든 종류의 임베딩이129개 준비됐다는 뜻은 아니다. timestamp/PTS, 유효 범위, 전처리 fingerprint를 보존한다.",
+      "source": "body.md: 3절; evidence.json",
+      "caption": "MobileNet 임베딩·차분 캐시 129클립, 기존 65개 재사용 + 새 64개",
+      "focusCount": 1,
+      "objects": [
+        {
+          "kind": "text",
+          "value": "특징 저장과 재사용",
+          "x": 76,
+          "y": 64,
+          "w": 1128,
+          "h": 120,
+          "size": 48,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "MobileNet 임베딩·차분 캐시 129클립, 기존 65개 재사용 + 새 64개",
+          "x": 76,
+          "y": 592,
+          "w": 1128,
+          "h": 72,
+          "size": 25,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "03",
+          "x": 1160,
+          "y": 678,
+          "w": 44,
+          "h": 24,
+          "size": 16,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        },
+        {
+          "kind": "rect",
+          "x": 76,
+          "y": 276,
+          "w": 300,
+          "h": 166,
+          "fill": "#EDF0F4"
+        },
+        {
+          "kind": "text",
+          "value": "영상",
+          "x": 100,
+          "y": 301,
+          "w": 252,
+          "h": 52,
+          "size": 36,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "시간·프레임 좌표",
+          "x": 100,
+          "y": 367,
+          "w": 252,
+          "h": 72,
+          "size": 27,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        },
+        {
+          "kind": "arrow",
+          "x": 392,
+          "y": 347,
+          "w": 56,
+          "h": 24,
+          "fill": "#6D4CBB"
+        },
+        {
+          "kind": "rect",
+          "x": 480,
+          "y": 276,
+          "w": 320,
+          "h": 166,
+          "fill": "#EEE8FA"
+        },
+        {
+          "kind": "text",
+          "value": "특징",
+          "x": 504,
+          "y": 301,
+          "w": 272,
+          "h": 52,
+          "size": 36,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "임베딩과 화면 차분",
+          "x": 504,
+          "y": 367,
+          "w": 272,
+          "h": 72,
+          "size": 27,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        },
+        {
+          "kind": "arrow",
+          "x": 816,
+          "y": 347,
+          "w": 56,
+          "h": 24,
+          "fill": "#6D4CBB"
+        },
+        {
+          "kind": "rect",
+          "x": 904,
+          "y": 276,
+          "w": 300,
+          "h": 166,
+          "fill": "#EDF0F4"
+        },
+        {
+          "kind": "text",
+          "value": "캐시",
+          "x": 928,
+          "y": 301,
+          "w": 252,
+          "h": 52,
+          "size": 36,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "동일 입력으로 재비교",
+          "x": 928,
+          "y": 367,
+          "w": 252,
+          "h": 72,
+          "size": 27,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        }
+      ],
+      "legacyIndex": 2
+    },
+    {
+      "title": "시간 경계 추정 방법 비교",
+      "note": "KTS는 특징의 시간상 분포 변화를 찾는 과거 실제 비교 방법이다. AI50에는 Gemma TCN1 + KTS5 + 차분 TCN1의7채널 조합이 있다. 최신 Task200 AI100은 KTS 재실행 결과가 아니라 TCN/MobileNet Verifier 및 보완 조합이다. 서로 다른 데이터 점수를 같은 순위로 합치지 않는다.",
+      "source": "body.md: 3절; experiments/boundary_detection/20261022_S15P31E109-134_ai50_best_embedding_signals/README.md",
+      "caption": "현재 AI100 후보를 ‘임베딩을 KTS에 넣은 결과’로 설명하지 않습니다",
+      "focusCount": 1,
+      "objects": [
+        {
+          "kind": "text",
+          "value": "시간 경계 추정 방법 비교",
+          "x": 76,
+          "y": 64,
+          "w": 1128,
+          "h": 120,
+          "size": 48,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "현재 AI100 후보를 ‘임베딩을 KTS에 넣은 결과’로 설명하지 않습니다",
+          "x": 76,
+          "y": 592,
+          "w": 1128,
+          "h": 72,
+          "size": 25,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "04",
+          "x": 1160,
+          "y": 678,
+          "w": 44,
+          "h": 24,
+          "size": 16,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        },
+        {
+          "kind": "table",
+          "values": [
+            [
+              "실험 경로",
+              "시간 경계 추정 방법"
+            ],
+            [
+              "과거 AI50",
+              "KTS와 TCN 신호 결합"
+            ],
+            [
+              "현재 AI100",
+              "TCN·MobileNet 판별·보완 결합"
+            ]
+          ],
+          "widths": [
+            340,
+            788
+          ],
+          "x": 76,
+          "y": 248,
+          "w": 1128,
+          "h": 264
+        }
+      ],
+      "legacyIndex": 3
+    },
+    {
+      "title": "토마토 파스타2의 라벨 범위",
+      "note": "기존 벤치마크 fig13_timeline_pasta2를 같은 원본 80~131초로 확대했다. 회사 참조는 80~98초 볶기, 99~113초 끓이기, 114~120초 저어서 볶기, 121~129초 끓이기다. 개인 Dataset은78~131초 Cooking bacon and vegetables 한 구간이다. 화면의 젓기는 회사 원문 저어서 볶기의 축약이다. IVN 분당4후보의 실제82/99/114초를 표시한다. ±3초 일대일 조건에서114초 예측은 회사114초 경계와 맞고 Dataset의 가장 가까운131초 경계와17초 차이다. 서로 다른 출처의 라벨이며 개인 누락 또는 회사 정답을 새로 확정한 것이 아니다. 평가 대상 동작 범위를 맞추지 않으면 같은 검출의 TP/FP 판정이 달라짐을 보여준다. 개인 파일의 해당 구간 reviewed:true를 직접 확인했다. 기존 CSV·JSON·상태는 변경하지 않았다. 프레임82/104/116초는 새로 추출했고 의미를 새 라벨로 확정하지 않았다.",
+      "source": "label_benchmark_evidence.json:pasta; 기존 benchmark fig13_timeline_pasta2.svg 및 make_figures.py; spreadsheet/labels/토마토_파스타2__237df28acd31.csv; Dataset/annotations/sha256-237df28acd31/labels_진미리.csv/.json",
+      "caption": "01:54 검출은 회사 참조와 일치하고, Dataset 참조와는 어긋납니다.",
+      "focusCount": 1,
+      "objects": [
+        {
+          "kind": "text",
+          "value": "토마토 파스타2의 라벨 범위",
+          "x": 76,
+          "y": 64,
+          "w": 1128,
+          "h": 100,
+          "size": 48,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "01:54 검출은 회사 참조와 일치하고, Dataset 참조와는 어긋납니다.",
+          "x": 76,
+          "y": 614,
+          "w": 1128,
+          "h": 56,
+          "size": 25,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "05",
+          "x": 1160,
+          "y": 678,
+          "w": 44,
+          "h": 24,
+          "size": 16,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        }
+      ],
+      "legacyIndex": 4,
+      "benchmarkCase": "repeat"
+    },
+    {
+      "title": "짧은 투입 구간의 경계 누락",
+      "note": "토마토 파스타2의145~180초를 확대했다. 회사 참조는154~155초 분말(미상)투입,159~161초 후추 투입,169~172초 고추 찢어서 투입이다. 화면의 이름과 길이는 회사 참조의 원문 기록이며 새 영상 검수가 아니다. IVN w=2초 변화 곡선은 기존 fusion_v1의361표본 중145~180초 숫자를 그대로 사용했다. 점수는 영상별 median/MAD로 표준화하고[-3,10]으로 제한한 값이며 확률이 아니다. 선택 경계는 learned_fusion_v1의 fuse_ivn, 분당4개 예산의 기존24후보 중 이 창에 있는173초다. ±3초여도154/155/159/162초 참조 경계는 이 창의 후보로 맞힐 수 없다.169/173초와173초 예측은 일대일로 하나만 연결 가능하다. 예산·최소간격·특징의 영향을 각각 분리한 인과 실험은 아니다. AI100 최신실험과 별도인 과거 개발벤치마크 사례다. 프레임154/160/170초는 실제 추출 PTS이며1Hz표본만으로 투입의 정확한 시작을 새로 확정하지 않는다.",
+      "source": "label_benchmark_evidence.json:pasta.curve/predictions; runs/20261022_fusion_v1/curves_sha256-237df28acd31.npz; runs/20261022_learned_fusion_v1/candidates/sha256-237df28acd31.json",
+      "caption": "분말·후추·고추 투입 사이의 경계가 선택에서 빠졌습니다.",
+      "focusCount": 1,
+      "objects": [
+        {
+          "kind": "text",
+          "value": "짧은 투입 구간의 경계 누락",
+          "x": 76,
+          "y": 64,
+          "w": 1128,
+          "h": 100,
+          "size": 48,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "분말·후추·고추 투입 사이의 경계가 선택에서 빠졌습니다.",
+          "x": 76,
+          "y": 614,
+          "w": 1128,
+          "h": 56,
+          "size": 25,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "06",
+          "x": 1160,
+          "y": 678,
+          "w": 44,
+          "h": 24,
+          "size": 16,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        }
+      ],
+      "legacyIndex": 5,
+      "benchmarkCase": "short"
+    },
+    {
+      "title": "불고기3의 투입 구간 삭제",
+      "note": "회사 시트의 식용유 투입은6~8초다. 실제 판독은6초 예열,7/8초 투입,9초 예열이다. 기존 A절차의 경계6.5/8.5초가 B 한쪽확인+끝판독 절차에서는 사라진다. B는8초 투입을9초 예열 판독으로 덮어써서 초기에 주변이 다른지 확인하는 분할을 막는다. 단순히 기존 경계만 삭제하는 필터가 아니라 관측 선택/확인/상태 처리까지 이어진 결과다. 전체 영상은회사참조22경계, ±5초 일대일 매칭에서 A TP17/예측21, B TP15/예측19, 재현율77.27→68.18%, 정밀도80.95→78.95%다. 오차 허용 및 일대일 경쟁 때문에 사라진6.5/8.5예측을 특정 참조 경계와 임의로 한 쌍씩 연결하지 않는다. 회사 작성·검수 절차는 미기록이다. 역사적 판독과점수만 재사용했으며 새 모델 판독은0회다. 프레임6/8/9초는 원본에서 새로 추출했다. 최신AI100과 같은 실험이 아니다.",
+      "source": "label_benchmark_evidence.json:bulgogi; experiments/frame_sampling/20261022_S15P31E109-135_real_confirm_end/runs/20261022_bulgogi3/result.json; procedure.mjs; 기존pilot100 reads.json",
+      "caption": "짧은 투입 삭제 후, 전체 영상 재현율이 77.3%에서 68.2%로 감소했습니다.",
+      "focusCount": 1,
+      "objects": [
+        {
+          "kind": "text",
+          "value": "불고기3의 투입 구간 삭제",
+          "x": 76,
+          "y": 64,
+          "w": 1128,
+          "h": 100,
+          "size": 48,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "짧은 투입 삭제 후, 전체 영상 재현율이 77.3%에서 68.2%로 감소했습니다.",
+          "x": 76,
+          "y": 614,
+          "w": 1128,
+          "h": 56,
+          "size": 25,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "07",
+          "x": 1160,
+          "y": 678,
+          "w": 44,
+          "h": 24,
+          "size": 16,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        }
+      ],
+      "legacyIndex": 6,
+      "benchmarkCase": "erased"
+    },
+    {
+      "title": "Flora의 처리 범위와 의미 판독",
+      "note": "Task187 원본 README의47성공/5실패/77대기. 성공47은 전체 원본 영상 길이의2.42%이고 짧은 구간부터 처리했다. 현재 구간 출력에는 의미 행동명이 없다. 따라서 재료 투입·행동 의미의 품질을 검증했다는 결론은 내릴 수 없다. 과거 GPU는 중지했으며 이 자료 작성에서 재가동하지 않았다.",
+      "source": "source_snapshots/flora_readme.md; body.md: 7절",
+      "caption": "성공 47개, 전체 원본 길이의 2.42% 범위에서 구간 결과를 확인했습니다",
+      "focusCount": 1,
+      "objects": [
+        {
+          "kind": "text",
+          "value": "Flora의 처리 범위와 의미 판독",
+          "x": 76,
+          "y": 64,
+          "w": 1128,
+          "h": 120,
+          "size": 48,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "성공 47개, 전체 원본 길이의 2.42% 범위에서 구간 결과를 확인했습니다",
+          "x": 76,
+          "y": 592,
+          "w": 1128,
+          "h": 72,
+          "size": 25,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "08",
+          "x": 1160,
+          "y": 678,
+          "w": 44,
+          "h": 24,
+          "size": 16,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "현재 출력에서 확인한 것",
+          "x": 76,
+          "y": 230,
+          "w": 1128,
+          "h": 50,
+          "size": 30,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "시간 구간",
+          "x": 76,
+          "y": 312,
+          "w": 1128,
+          "h": 100,
+          "size": 72,
+          "color": "#6D4CBB",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "재료 투입·행동 종류의 정량 평가는 남아 있습니다",
+          "x": 76,
+          "y": 446,
+          "w": 1128,
+          "h": 64,
+          "size": 34,
+          "color": "#18243A",
+          "bold": false,
+          "align": "left"
+        }
+      ],
+      "legacyIndex": 7
+    },
+    {
+      "title": "기존 경계 유지와 누락 후보 추가",
+      "note": "선형보완이라는구현용어를메인에서제거했다. 구현은18개영상변화단서에학습한비중을곱해더하고bias/sigmoid로점수를계산하는작은모델이다. 단서는차분크기/변화량2개,전후2초공간차분대비8개,정규화MobileNet대비8개다. 높은점수의peak를고르고기존예측에서3초초과떨어진후보만추가한다. 기존점유를삭제하거나위치를이동하지않는다. 화면은native_extension_union_v1의실제학습클립ab09b7ac8406 예: AI참조7/9/16/22초,부모common예측15/20초유지,common밖짧은문맥후보6/9초추가. 원본Mobilebaseline예측은이클립에없으며부모는기존Mobile+common보완이므로화면은부모예측으로표현한다. 중심이허용된라벨범위/특징유효조건을통과한추가다. AI참조±3초일치사례이지사람이확인한조리의미정답이아니다. 해당AI CSV/project/flags는그대로보존했다. 전체개발125의이후보F155.67/P64.36/R49.04는범위확대가포함된별도개발결과이고다음장고정모델진단64.10과같은정책의연속개선곡선이아니다.",
+      "source": "research-evidence.json; Jira200 / MR96 head6c6311aa; native_extension_union_v1 and raw_context_diagnostic handoff/report",
+      "caption": "기존 검출은 남기고, 영상 변화 단서로 고른 후보를 추가합니다.",
+      "focusCount": 1,
+      "objects": [
+        {
+          "kind": "text",
+          "value": "기존 경계 유지와 누락 후보 추가",
+          "x": 76,
+          "y": 64,
+          "w": 1128,
+          "h": 120,
+          "size": 48,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "기존 검출은 남기고, 영상 변화 단서로 고른 후보를 추가합니다.",
+          "x": 76,
+          "y": 605,
+          "w": 1128,
+          "h": 64,
+          "size": 25,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "09",
+          "x": 1160,
+          "y": 678,
+          "w": 44,
+          "h": 24,
+          "size": 16,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        }
+      ],
+      "legacyIndex": 8,
+      "researchCase": "additions"
+    },
+    {
+      "title": "점수를 제한하던 원인의 확인",
+      "note": "최신연구200 raw-context 고정진단이다. 같은모델/가중치/임계값,같은개발125클립96원본,같은5008AI참조와±3초일대일최대매칭으로기존엄격라벨문맥조건과중심라벨+실제긴입력유효조건을구분했다. 기존은주변i-11..i+8까지라벨known을요구한다. 새진단은중심라벨의알려진범위는유지하면서주변영상의특징/차분입력이실제로존재/유효한지를별도로본다. 결과전체F164.10/P59.07/R70.07,검증19F157.82/P51.92/R65.23이다. 재학습개선/새로운최종평가/운영채택이아니고평가허용위치변경의민감도다. 기존strict F134.72/P63.58/R23.88도그대로보존한다. 넓히면서FP685→2431로증가했다. 검증19는반복노출된개발자료다. 독립mask375/peak375/Hungarian1125/기회375검산PASS,paid0,primary변경0. 과거point F165.22는긴입력유효성을보장하지않는별도조건으로선택/최고순위주장하지않는다. 이전선형후보55.67에서새모델학습으로64.10이됐다고설명하지않는다.",
+      "source": "research-evidence.json; Jira200 / MR96 head6c6311aa; native_extension_union_v1 and raw_context_diagnostic handoff/report",
+      "caption": "새 학습 없이도, 평가에서 제외되던 위치의 영향을 확인했습니다.",
+      "focusCount": 1,
+      "objects": [
+        {
+          "kind": "text",
+          "value": "점수를 제한하던 원인의 확인",
+          "x": 76,
+          "y": 64,
+          "w": 1128,
+          "h": 120,
+          "size": 48,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "새 학습 없이도, 평가에서 제외되던 위치의 영향을 확인했습니다.",
+          "x": 76,
+          "y": 605,
+          "w": 1128,
+          "h": 64,
+          "size": 25,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "10",
+          "x": 1160,
+          "y": 678,
+          "w": 44,
+          "h": 24,
+          "size": 16,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        }
+      ],
+      "legacyIndex": 9,
+      "researchCase": "diagnosis"
+    },
+    {
+      "title": "실사용을 향한 개발 진척",
+      "note": "사용자가요청한전망은실제확보한기반과다음검증의연결로표현한다. 원본100/클립129의특징캐시,동일입력을재사용한후보비교,실패회차보존,개별영상사례확인,라벨기준/버전일관성감사,고정모델평가제한진단을진척으로제시한다. 큰특징1170D회차15설정전부사전조건실패와단일auditP55.52가비교기준58.38보다낮아미교체한사실도근거노트에남긴다. 단순최고F1만보고교체하지않는다. 실사용기준은회사요구에맞춰정해야하고새영상일반화/오검출감소/S1→S2직접연결/운영통합은남아있다. 곧쓸수있을것같다는개발전망을보여주되특정날짜·최종성능·실사용가능판정·운영채택은보장하지않는다. 운영Mobile과primary평가기준은유지됐다.",
+      "source": "research-evidence.json; Jira200 / MR96 head6c6311aa; native_extension_union_v1 and raw_context_diagnostic handoff/report",
+      "caption": "이제 새 영상과 S2 연결에서 실사용 가능성을 확인할 단계입니다.",
+      "focusCount": 1,
+      "objects": [
+        {
+          "kind": "text",
+          "value": "실사용을 향한 개발 진척",
+          "x": 76,
+          "y": 64,
+          "w": 1128,
+          "h": 120,
+          "size": 48,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "이제 새 영상과 S2 연결에서 실사용 가능성을 확인할 단계입니다.",
+          "x": 76,
+          "y": 605,
+          "w": 1128,
+          "h": 64,
+          "size": 25,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "11",
+          "x": 1160,
+          "y": 678,
+          "w": 44,
+          "h": 24,
+          "size": 16,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        }
+      ],
+      "legacyIndex": 10,
+      "researchCase": "readiness"
+    },
+    {
+      "title": "S2의 세 가지 판독 방식",
+      "caption": "같은 영상을 모두 읽는 두 방식과, 일부 장면만 고르는 방식을 비교합니다.",
+      "note": "control은 과거8초안전망방식이 아니다. 기존팀AI라벨링의segment단계를 재현한1fps전체판독이다.30초core마다전후2초context를붙이고매초1장을두장씩contact sheet로보내며구간목록을반환받는다.107초영상은4창이고경계주변중복전송때문에119장이다. full_s1batch는107개정수초전체를S1후보로구간화해묶음판독한다(최대34프레임,9회). 각프레임마다label/description/flags를반환하며이전묶음라벨을전달한다. m2_n8_b0는S1후보floor시각의앞뒤2초와0,8,16...안전망의합집합(중복제거)42장,8회다. b0는이분탐색없음이다. 두batch조건모두_v2에서control과동일한두장시트포맷으로통일됐다. 프레임수는비용의한요인이며출력계약/분할/호출수도다르다.",
+      "source": "s2-evidence.json; pinned MR97 metrics @260f765f4c9e and reader @37bbf0d5e; s2-sources/",
+      "focusCount": 1,
+      "legacyIndex": 200,
+      "s2Case": "methods",
+      "objects": [
+        {
+          "kind": "text",
+          "value": "S2의 세 가지 판독 방식",
+          "x": 76,
+          "y": 64,
+          "w": 1128,
+          "h": 120,
+          "size": 48,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "같은 영상을 모두 읽는 두 방식과, 일부 장면만 고르는 방식을 비교합니다.",
+          "x": 76,
+          "y": 605,
+          "w": 1128,
+          "h": 64,
+          "size": 25,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "12",
+          "x": 1160,
+          "y": 678,
+          "w": 44,
+          "h": 24,
+          "size": 16,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "title": "S2 판독량과 결과 비교",
+      "caption": "구간별 전체 판독은 토큰 약12% 증가, 선별 판독은 약41% 감소했습니다.",
+      "note": "기존107초영상dccab305e722 1편검증_v2의실측. control:119전송이미지(중복포함),4회,81335토큰,TP14/FP2/FN5,F1 .800. full_s1batch:107장,9회,90871토큰,TP14/FP0/FN5,F1 .8485. m2_n8_b0:42장,8회,47857토큰,TP12/FP0/FN7,F1 .7742. 각각기준대비+11.72%/-41.16%토큰. 구간별전체판독은이미지전송수가더적어도총토큰이증가했다. 호출수와출력형식이달라지며총토큰은이미지/지시문/답변/사고를포함한다. 각요인의기여는분리실험하지않았으므로토큰증가를호출수하나때문이라고단정하지않는다. 두전체판독은맞힌참조경계14개가같고FP2→0으로F1이올랐다. 선별은TP12로2개덜맞혔다. 방법우열의확정이나운영채택이아닌코드/조건/비용점검용1편파일럿이다. 실제금액과새일반화성능은미측정.",
+      "source": "s2-evidence.json; pinned MR97 metrics @260f765f4c9e and reader @37bbf0d5e; s2-sources/",
+      "focusCount": 1,
+      "legacyIndex": 11,
+      "s2Case": "results",
+      "objects": [
+        {
+          "kind": "text",
+          "value": "S2 판독량과 결과 비교",
+          "x": 76,
+          "y": 64,
+          "w": 1128,
+          "h": 120,
+          "size": 48,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "구간별 전체 판독은 토큰 약12% 증가, 선별 판독은 약41% 감소했습니다.",
+          "x": 76,
+          "y": 605,
+          "w": 1128,
+          "h": 64,
+          "size": 25,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "13",
+          "x": 1160,
+          "y": 678,
+          "w": 44,
+          "h": 24,
+          "size": 16,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "title": "제품화를 위한 공통 준비",
+      "caption": "분석 이력을 연결하고, 필요한 제품 형태를 함께 정하려고 합니다.",
+      "note": "2026-10-26 DB194 계약 및 출시최소흐름, 스토리지205 계획, 기존 디자인183 방향을 종합했다. 원본/라벨 버전과 실행 명세·시도·검증된 결과를 연결한다. 연구의 기존 pipeline_run과 앱의 소유·대기작업 제안은 구분한다. 큰 영상/특징 파일 자체를 모두 DB에 저장한다는 뜻이 아니다. 실패·재개·결과 게시/현재 가용성도 구분해 보존하는 계약 준비다. 화면은 논리적 정보 흐름이며 실제 서버나 앱 화면이 아니다. Spring 코드·DDL·DB·인증·API·앱·대시보드 구현/배포/수락시험 완료를 주장하지 않는다. 복잡한 테이블·lease·스토리지 기술 세부는 기업 발표 본문에서 제외했다. 사용자 정정:대시보드와B2C앱을둘다만들기로확정한것이아니다. 공통분석기반을준비하되제품형태와이용대상은회사와먼저논의한다.",
+      "source": "planning-evidence.json; DB194 body.md / launch_minimum.md; storage205 body.md; design183 design-notes.txt",
+      "focusCount": 1,
+      "legacyIndex": 112,
+      "planningCase": "strategy",
+      "objects": [
+        {
+          "kind": "text",
+          "value": "제품화를 위한 공통 준비",
+          "x": 76,
+          "y": 64,
+          "w": 1128,
+          "h": 120,
+          "size": 48,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "분석 이력을 연결하고, 필요한 제품 형태를 함께 정하려고 합니다.",
+          "x": 76,
+          "y": 605,
+          "w": 1128,
+          "h": 64,
+          "size": 25,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "14",
+          "x": 1160,
+          "y": 678,
+          "w": 44,
+          "h": 24,
+          "size": 16,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "title": "필요한 제품 형태",
+      "caption": "기업용 대시보드와 일반 소비자용 앱 중, 무엇이 우선 필요한가요?",
+      "note": "회사에가장먼저확인할제품방향이다. 기업담당자가조회/관리할대시보드인지,일반소비자가이용할B2C앱인지묻는다. 어느쪽이이미확정됐다고표현하지않는다. 둘다필요하면우선순위를확인한다. 대시보드가필요하다는답변이면다음장의정보요구를확인한다. 소비자앱이우선이면다음대시보드정보장은건너뛰고대상사용자/이용목적/핵심기능을구두로확인한다. 두제품을동시에개발하겠다는약속이아니다.",
+      "source": "사용자 직접 정정: 제품 형태 확인 후 대시보드 정보 질문. planning-evidence.json의 기존계약/앱준비맥락.",
+      "focusCount": 1,
+      "legacyIndex": 300,
+      "planningCase": "product",
+      "objects": [
+        {
+          "kind": "text",
+          "value": "필요한 제품 형태",
+          "x": 76,
+          "y": 64,
+          "w": 1128,
+          "h": 120,
+          "size": 48,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "기업용 대시보드와 일반 소비자용 앱 중, 무엇이 우선 필요한가요?",
+          "x": 76,
+          "y": 605,
+          "w": 1128,
+          "h": 64,
+          "size": 27,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "15",
+          "x": 1160,
+          "y": 678,
+          "w": 44,
+          "h": 24,
+          "size": 16,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "title": "대시보드의 우선 정보",
+      "caption": "대시보드가 필요하다면, 어떤 정보를 먼저 보고 싶으신가요?",
+      "note": "조건부후속질문. 바로앞장에서기업용대시보드가필요하다는답변을받은경우에만이장을설명한다. 조리결과/검출검토/처리현황/처리효율은논의후보이며확정요구사항이아니다. 소비자앱이우선이면이장을건너뛰고대상소비자와핵심이용목적을구두로확인한다. 데이터항목을묻는일보다제품형태/이용대상을먼저정한다.",
+      "source": "planning-evidence.json; DB194 body.md / launch_minimum.md; storage205 body.md; design183 design-notes.txt",
+      "focusCount": 1,
+      "legacyIndex": 113,
+      "planningCase": "requirements",
+      "objects": [
+        {
+          "kind": "text",
+          "value": "대시보드의 우선 정보",
+          "x": 76,
+          "y": 64,
+          "w": 1128,
+          "h": 120,
+          "size": 48,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "대시보드가 필요하다면, 어떤 정보를 먼저 보고 싶으신가요?",
+          "x": 76,
+          "y": 605,
+          "w": 1128,
+          "h": 64,
+          "size": 29,
+          "color": "#18243A",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "value": "16",
+          "x": 1160,
+          "y": 678,
+          "w": 44,
+          "h": 24,
+          "size": 16,
+          "color": "#596579",
+          "bold": false,
+          "align": "left"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+ "declared_at": "2026-11-07 22:10 KST, 앱 판독 잠금 계산 전",
+ "rule": "추가 등록 3: 개발 d 그대로 잠금 1회",
+ "methods": {
+  "base": {
+   "role": "출발점 S1",
+   "dev_main": 0.5331,
+   "d_action": 15,
+   "d_object": 10
+  },
+  "lfuse:luna_e3": {
+   "role": "Luna 3초 솎음 결합(같은 3초 대조군)",
+   "dev_main": 0.5909,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:b120f": {
+   "role": "Luna 1초 결합(375 잠금 0.623의 같은 식)",
+   "dev_main": 0.5769,
+   "d_action": 12,
+   "d_object": 8
+  },
+  "lfuse:lora_e3": {
+   "role": "2B LoRA 3초 결합(앱 설정, 개발 2B 최고)",
+   "dev_main": 0.5558,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:sonnet_app": {
+   "role": "앱 Sonnet 판독 결합(app-service StepReader, readEvery 3/6초)",
+   "dev_main": 0.5503,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "only:sonnet_app": {
+   "role": "앱 Sonnet 판독 라벨 바뀜만",
+   "dev_main": 0.5433,
+   "d_action": 12,
+   "d_object": 10
+  }
+ },
+ "compare_to": [
+  "base",
+  "lfuse:luna_e3",
+  "lfuse:b120f",
+  "lfuse:lora_e3"
+ ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-494-runpod-report",
+  "title": "RunPod 종합 보고서는 어떤 근거와 검증으로 PDF가 되는가",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-494",
+  "snapshot": {
+    "head": "12cc497ed81a00c4dfe40abde10a441034ca0365",
+    "dirty": false,
+    "digest": "2257d681e63b0962b1e062fb91cec23fb925454970a2c15ed20febc8e9784f74",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "sources": {
+      "path": "experiments/frame_sampling/20261105_S15P31E109-435_small_vlm_diag/report/synthesis_20261106/build_report.py",
+      "sha256": "8400f9694199a38f5cec4a6ddc388c48594fe414efdaa1db6859ec7a1fda7716",
+      "start_line": 22,
+      "end_line": 33
+    },
+    "compose": {
+      "path": "experiments/frame_sampling/20261105_S15P31E109-435_small_vlm_diag/report/synthesis_20261106/build_report.py",
+      "sha256": "8400f9694199a38f5cec4a6ddc388c48594fe414efdaa1db6859ec7a1fda7716",
+      "start_line": 67,
+      "end_line": 84
+    },
+    "export": {
+      "path": "experiments/frame_sampling/20261105_S15P31E109-435_small_vlm_diag/report/synthesis_20261106/export_pdf.py",
+      "sha256": "ce384a077425ba0c22162b79a0b2a8d6a3f8cbc0f6bef87386c6523d6ae3e69a",
+      "start_line": 13,
+      "end_line": 54
+    }
+  },
+  "steps": [
+    {
+      "id": "sources",
+      "title": "1. 고정된 원자료 대조",
+      "source_ids": [
+        "sources"
+      ],
+      "explanation": "기존 결과 18개를 기준 커밋의 바이트와 대조하고 전체 해시를 기록합니다. 모델을 호출하지 않습니다.",
+      "input": "기존 JSON·README와 기준 커밋",
+      "output": "자료 해시 목록",
+      "reason": "보고서 작성 중 원자료가 바뀌면 중단합니다.",
+      "question": "이 보고서가 새 GPU 실험인가요?",
+      "answer": "아니요. 기존 실험의 종합 분석입니다.",
+      "next": [
+        "compose"
+      ]
+    },
+    {
+      "id": "compose",
+      "title": "2. 수치와 원고 생성",
+      "source_ids": [
+        "compose"
+      ],
+      "explanation": "저장된 정밀도·재현율을 표로 만들고 경계 개수로 F1을 재검산합니다. AI 참조의 한계를 원고에 남깁니다.",
+      "input": "기존 점수와 학습 기록",
+      "output": "팀 양식 원고·그림·검산 기록",
+      "reason": "판독 경계와 S4 경계를 혼동하지 않게 합니다.",
+      "question": "0.700은 사람이 평가한 레시피 품질인가요?",
+      "answer": "아니요. Luna AI 참조에 대한 자세한 경계 F1입니다.",
+      "next": [
+        "export"
+      ]
+    },
+    {
+      "id": "export",
+      "title": "3. PDF 출력과 검사",
+      "source_ids": [
+        "export"
+      ],
+      "explanation": "공용 정적 HTML을 A4로 출력합니다. 글꼴·필수 수치·페이지 경계를 검사하고 PDF 해시를 기록합니다.",
+      "input": "검사된 원고와 공용 렌더러",
+      "output": "PDF와 페이지별 검사 기록",
+      "reason": "한글 글꼴 누락과 숫자 줄바꿈을 막습니다.",
+      "question": "애니메이션이 PDF에서도 재생되나요?",
+      "answer": "아니요. 도식과 수치를 정적 페이지로 보존합니다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-494-runpod-report",
+    "walkthrough_id": "S15P31E109-494-runpod-report",
+    "snapshot_digest": "2257d681e63b0962b1e062fb91cec23fb925454970a2c15ed20febc8e9784f74"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ],
+  "issues": [
+    {
+      "key": "S15P31E109-494",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-494"
+    }
+  ]
+}

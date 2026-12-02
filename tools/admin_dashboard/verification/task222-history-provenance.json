@@ -1,0 +1,1862 @@
+{
+  "schema_version": "history-provenance-v1",
+  "audited_at": "2026-10-26T19:09:49.825623+00:00",
+  "snapshot_generated_at": "2026-10-19T06:59:47+00:00",
+  "snapshot_sha256": "bf65878ee8e71b3a169e5f976ecd41a0c48bcbf26f3e676ef8ad2749c0e2897f",
+  "source_manifest_sha256": "27aa92b29c5c1ca0949da35c3005b546c1f478c8d253a0625d17f2e14c793419",
+  "dataset_manifest_sha256": "2df55e54e48684429781000ac5b0e4f392570a2b98b2ba529c7096374247d509",
+  "timing_builder_sha256": "42d36b7ed98df70e5dbeb6a8bd61b2e0d236259dee1b69e111c6bf211c3d3877",
+  "analysis_code_sha256": "8bb761732a3e5eacb10e36ba28cb28fae6661cf4ec844a61026308aa8e78d1b0",
+  "model_groups": [
+    {
+      "model": "gpt-6-luna",
+      "sampling_fps": 2.0,
+      "videos": 25
+    },
+    {
+      "model": null,
+      "sampling_fps": null,
+      "videos": 1
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "sampling_fps": 1.0,
+      "videos": 17
+    }
+  ],
+  "counts": {
+    "catalog": 43,
+    "source_matches": 41,
+    "snapshot_timed": 37,
+    "dataset_csv_reproduced": 16,
+    "timing_reproduced": 37,
+    "review_classes": {
+      "human_recorded": 13,
+      "unconfirmed": 5,
+      "ai_unreviewed": 25
+    }
+  },
+  "scope": "Existing historical files only; no generation, model call or human-quality reclassification. Human_recorded means source flags, not independently observed human review. Snapshot unchanged.",
+  "videos": {
+    "03c4a9ca683f": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gpt-6-luna",
+      "snapshot_sampling_fps": 2.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "human_recorded",
+      "timing": {
+        "kind": "terminal_call_receipts",
+        "wall_s": 274.625,
+        "covered_s": 216.0,
+        "per_10min_s": 762.8,
+        "runs": [],
+        "terminal_receipt_count": 9,
+        "actual_receipt_models": [
+          "gpt-6-luna"
+        ],
+        "model_identity_sources": [
+          "Codex rollout turn_context"
+        ],
+        "denominator": "original manifest video duration assumed by historical builder; unique frame coverage not proven",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "dataset_csv_path": "Dataset/annotations/sha256-03c4a9ca683f/labels_\uace0\uc9c0\ud601.csv",
+      "dataset_csv_sha256": "0fede739b48a71e659b68556f939f5c3800bd111dc2abb259820f951442f7886",
+      "dataset_snapshot_matches": true,
+      "annotator_type": "human",
+      "source_type": null,
+      "recipe_human_reviewed": null,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": false,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \ubc15\uc7ac\ud604/\uccad\uacbd\ucc44\ubcf6\uc74c_720p_03m36s_03c4a9ca683f/\uccad\uacbd\ucc44\ubcf6\uc74c_720p_03m36s_03c4a9ca683f.project.json",
+      "project_sha256": "9f4c354c7c3d4e9bcce88812956bfad222fb0c964a833688426bd3078a397c90",
+      "audit_path": "video/0. \ubc15\uc7ac\ud604/\uccad\uacbd\ucc44\ubcf6\uc74c_720p_03m36s_03c4a9ca683f/\uccad\uacbd\ucc44\ubcf6\uc74c_720p_03m36s_03c4a9ca683f.audit.jsonl",
+      "audit_sha256": "3dc51b9865f9db714e70e906a5039de54360e55e4a19465760ab0352834732b7"
+    },
+    "565a35402049": {
+      "snapshot_status": "not_started",
+      "snapshot_model": "",
+      "snapshot_sampling_fps": null,
+      "source_match": false,
+      "matching_candidates": 0,
+      "review_class": "unconfirmed",
+      "timing": null
+    },
+    "dccab305e722": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gemini-3.8-flash",
+      "snapshot_sampling_fps": 1.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "human_recorded",
+      "timing": {
+        "kind": "api_run_attempts",
+        "wall_s": 739.9520000000193,
+        "covered_s": 109.0,
+        "per_10min_s": 4073.1,
+        "runs": [
+          {
+            "run_id": "705c177e-801c-4ecf-aeff-08978b3c91bb",
+            "elapsed_s": 312.2970000000205,
+            "attempted_calls": 39,
+            "sampling_fps": 1.0,
+            "fps_defaulted_by_builder": false,
+            "covered_s": 39.0,
+            "completed": false,
+            "cache_reused_samples": 0,
+            "recorded_stage": "preprocessing"
+          },
+          {
+            "run_id": "50d29f3d-d717-47ad-8d6e-740844a0f7fa",
+            "elapsed_s": 153.21799999999348,
+            "attempted_calls": 28,
+            "sampling_fps": 1.0,
+            "fps_defaulted_by_builder": false,
+            "covered_s": 28.0,
+            "completed": false,
+            "cache_reused_samples": 38,
+            "recorded_stage": "preprocessing"
+          },
+          {
+            "run_id": "6730136a-929d-4d56-8085-f34f403e441f",
+            "elapsed_s": 274.43700000000536,
+            "attempted_calls": 42,
+            "sampling_fps": 1.0,
+            "fps_defaulted_by_builder": false,
+            "covered_s": 42.0,
+            "completed": true,
+            "cache_reused_samples": 65,
+            "recorded_stage": "preprocessing"
+          }
+        ],
+        "terminal_receipt_count": 0,
+        "actual_receipt_models": [],
+        "model_identity_sources": [],
+        "denominator": "sum(attempted_calls / run_sampling_fps); may include partial/overlapping runs",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "dataset_csv_path": "Dataset/annotations/sha256-dccab305e722/labels_\uc9c4\ubbf8\ub9ac.csv",
+      "dataset_csv_sha256": "61cb7840dce216a7c883e047f90cba02e40d5fe4ff4eddd7fa24387f9ee0f73d",
+      "dataset_snapshot_matches": true,
+      "annotator_type": "human_reviewed_ai",
+      "source_type": null,
+      "recipe_human_reviewed": null,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": false,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \uc9c4\ubbf8\ub9ac/\uacc4\ub780\ucc44\uc18c\uce58\uc988\ubcf6\uc74c_1080p_01m47s_dccab305e722/\uacc4\ub780\ucc44\uc18c\uce58\uc988\ubcf6\uc74c_1080p_01m47s_dccab305e722.project.json",
+      "project_sha256": "8b79b378f38c276dae147cac8832aed8c1e728dfb520c157bc9a56e9fc4d9f8c",
+      "audit_path": "video/0. \uc9c4\ubbf8\ub9ac/\uacc4\ub780\ucc44\uc18c\uce58\uc988\ubcf6\uc74c_1080p_01m47s_dccab305e722/\uacc4\ub780\ucc44\uc18c\uce58\uc988\ubcf6\uc74c_1080p_01m47s_dccab305e722.audit.jsonl",
+      "audit_sha256": "53b67173166c485cbfab7d3757ea11e7a8329f1d7d6ee61c356c54a02baf8e3e"
+    },
+    "714664eea0a8": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gpt-6-luna",
+      "snapshot_sampling_fps": 2.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "ai_unreviewed",
+      "timing": {
+        "kind": "terminal_call_receipts",
+        "wall_s": 165.14000000000001,
+        "covered_s": 120.0,
+        "per_10min_s": 825.7,
+        "runs": [],
+        "terminal_receipt_count": 5,
+        "actual_receipt_models": [
+          "gpt-6-luna"
+        ],
+        "model_identity_sources": [
+          "Codex rollout turn_context"
+        ],
+        "denominator": "original manifest video duration assumed by historical builder; unique frame coverage not proven",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "dataset_csv_path": "Dataset/annotations/sha256-714664eea0a8/labels_\uace0\uc9c0\ud601.csv",
+      "dataset_csv_sha256": "5c0c559aa3279b8725c849579ff05bd742f3808bb3d0908573ad2ec41f7a60fc",
+      "dataset_snapshot_matches": true,
+      "annotator_type": "ai_recipe_review_draft",
+      "source_type": null,
+      "recipe_human_reviewed": false,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": true,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \ubc15\uc7ac\ud604/\uc804\ubd84\uc785\ud78c\ub2ed\uace0\uae30\ubcf6\uc74c_1080p_02m00s_714664eea0a8/\uc804\ubd84\uc785\ud78c\ub2ed\uace0\uae30\ubcf6\uc74c_1080p_02m00s_714664eea0a8.project.json",
+      "project_sha256": "b0d8b658474c9ca61d964fea0f63748902d81ca330b7933d8c27d99548b0609b",
+      "audit_path": "video/0. \ubc15\uc7ac\ud604/\uc804\ubd84\uc785\ud78c\ub2ed\uace0\uae30\ubcf6\uc74c_1080p_02m00s_714664eea0a8/\uc804\ubd84\uc785\ud78c\ub2ed\uace0\uae30\ubcf6\uc74c_1080p_02m00s_714664eea0a8.audit.jsonl",
+      "audit_sha256": "9a9a4027babd92935d822d9b5dce5cab4d8798a1a6b128326a18092d3f82ced8"
+    },
+    "1e2f5314482b": {
+      "snapshot_status": "reviewed",
+      "snapshot_model": "gpt-6-luna",
+      "snapshot_sampling_fps": 2.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "ai_unreviewed",
+      "timing": {
+        "kind": "terminal_call_receipts",
+        "wall_s": 650.293,
+        "covered_s": 487.008216,
+        "per_10min_s": 801.2,
+        "runs": [],
+        "terminal_receipt_count": 21,
+        "actual_receipt_models": [
+          "gpt-6-luna"
+        ],
+        "model_identity_sources": [
+          "Codex rollout turn_context"
+        ],
+        "denominator": "original manifest video duration assumed by historical builder; unique frame coverage not proven",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "annotator_type": "ai_recipe_review_draft",
+      "source_type": null,
+      "recipe_human_reviewed": false,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": true,
+      "dataset_equal_app_review": false,
+      "project_path": "video/0. \ubaa8\uc9c4\uc131/\ub2ed\uace0\uae30\ucc44\uc18c\ubcf6\uc74c_1080p_08m07s_1e2f5314482b/\ub2ed\uace0\uae30\ucc44\uc18c\ubcf6\uc74c_1080p_08m07s_1e2f5314482b.project.json",
+      "project_sha256": "96e36f060ea040e7e4b52db1d491380dfbcdcd0e5605d7fc2c4d111fdacf472d",
+      "audit_path": "video/0. \ubaa8\uc9c4\uc131/\ub2ed\uace0\uae30\ucc44\uc18c\ubcf6\uc74c_1080p_08m07s_1e2f5314482b/\ub2ed\uace0\uae30\ucc44\uc18c\ubcf6\uc74c_1080p_08m07s_1e2f5314482b.audit.jsonl",
+      "audit_sha256": "a6854e8487e0ea5420abdfb3186a99b9e4b74388347a89a4d2342b236b423b6a"
+    },
+    "a031af9bdba1": {
+      "snapshot_status": "reviewed",
+      "snapshot_model": "gpt-6-luna",
+      "snapshot_sampling_fps": 2.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "ai_unreviewed",
+      "timing": {
+        "kind": "terminal_call_receipts",
+        "wall_s": 292.98699999999997,
+        "covered_s": 194.0,
+        "per_10min_s": 906.1,
+        "runs": [],
+        "terminal_receipt_count": 9,
+        "actual_receipt_models": [
+          "gpt-6-luna"
+        ],
+        "model_identity_sources": [
+          "Codex rollout turn_context"
+        ],
+        "denominator": "original manifest video duration assumed by historical builder; unique frame coverage not proven",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "annotator_type": "ai_recipe_review_draft",
+      "source_type": null,
+      "recipe_human_reviewed": false,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": true,
+      "dataset_equal_app_review": false,
+      "project_path": "video/0. \ubaa8\uc9c4\uc131/\ub2ed\uace0\uae30\uad7d\uae30_1080p_03m14s_a031af9bdba1/\ub2ed\uace0\uae30\uad7d\uae30_1080p_03m14s_a031af9bdba1.project.json",
+      "project_sha256": "9b48c4219e73cadb7dc3c663d7e95b655889bf8c8b8324500c3201a15ac931d0",
+      "audit_path": "video/0. \ubaa8\uc9c4\uc131/\ub2ed\uace0\uae30\uad7d\uae30_1080p_03m14s_a031af9bdba1/\ub2ed\uace0\uae30\uad7d\uae30_1080p_03m14s_a031af9bdba1.audit.jsonl",
+      "audit_sha256": "5561961e33a2bf4ad11e68c0d972b690c6c214e7fee9d68bdce1cd28310f32f0"
+    },
+    "dbb916187486": {
+      "snapshot_status": "not_started",
+      "snapshot_model": "gemini-3.8-flash",
+      "snapshot_sampling_fps": 1,
+      "source_match": false,
+      "matching_candidates": 0,
+      "review_class": "unconfirmed",
+      "timing": null
+    },
+    "a1336aa30281": {
+      "snapshot_status": "reviewed",
+      "snapshot_model": "gemini-3.8-flash",
+      "snapshot_sampling_fps": 1,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "human_recorded",
+      "timing": {
+        "kind": "api_run_attempts",
+        "wall_s": 2942.719000000041,
+        "covered_s": 467.0,
+        "per_10min_s": 3780.8,
+        "runs": [
+          {
+            "run_id": "d5c4c8bf-8d7c-4759-84d0-084eeb1bca2c",
+            "elapsed_s": 2942.719000000041,
+            "attempted_calls": 467,
+            "sampling_fps": 1.0,
+            "fps_defaulted_by_builder": false,
+            "covered_s": 467.0,
+            "completed": true,
+            "cache_reused_samples": 0,
+            "recorded_stage": "preprocessing"
+          }
+        ],
+        "terminal_receipt_count": 0,
+        "actual_receipt_models": [],
+        "model_identity_sources": [],
+        "denominator": "sum(attempted_calls / run_sampling_fps); may include partial/overlapping runs",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "annotator_type": "human_reviewed_ai",
+      "source_type": null,
+      "recipe_human_reviewed": null,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": false,
+      "dataset_equal_app_review": false,
+      "project_path": "video/0. \ubaa8\uc9c4\uc131/\uae40\uce58\uc6b0\ub3d9_1080p_07m46s_a1336aa30281/\uae40\uce58\uc6b0\ub3d9_1080p_07m46s_a1336aa30281.project.json",
+      "project_sha256": "d8a82fc3fab429130b8d3f2e26a4e9654e88803afc6312df0a624dac616c2037",
+      "audit_path": "video/0. \ubaa8\uc9c4\uc131/\uae40\uce58\uc6b0\ub3d9_1080p_07m46s_a1336aa30281/\uae40\uce58\uc6b0\ub3d9_1080p_07m46s_a1336aa30281.audit.jsonl",
+      "audit_sha256": "e143c76443a1aa577d3c1ba66a79af49754b1315ad79f9ab2d52fb475fcc200d"
+    },
+    "a4662d08597e": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gemini-3.8-flash",
+      "snapshot_sampling_fps": 1.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "ai_unreviewed",
+      "timing": {
+        "kind": "unmeasured",
+        "wall_s": null,
+        "covered_s": null,
+        "per_10min_s": null,
+        "runs": [],
+        "terminal_receipt_count": 0,
+        "actual_receipt_models": [],
+        "model_identity_sources": [],
+        "denominator": null,
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "dataset_csv_path": "Dataset/annotations/sha256-a4662d08597e/labels_\uc9c4\ubbf8\ub9ac.csv",
+      "dataset_csv_sha256": "671ff7fe950296b9d93f09158c4a47cb6cff1aee71e29736960b266abf5eda59",
+      "dataset_snapshot_matches": true,
+      "annotator_type": "human_reviewed_ai",
+      "source_type": "codex_visual_review_draft_csv",
+      "recipe_human_reviewed": null,
+      "human_review_not_asserted": true,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": true,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \ubaa8\uc9c4\uc131/\uae40\uce58\uc6b0\ub3d9_1080p_06m59s_a4662d08597e/\uae40\uce58\uc6b0\ub3d9_1080p_06m59s_a4662d08597e.project.json",
+      "project_sha256": "70aa911daf9cffe5335ef810688cf827ee291b6e739d4357b829dbec40fe7c48",
+      "audit_path": "video/0. \ubaa8\uc9c4\uc131/\uae40\uce58\uc6b0\ub3d9_1080p_06m59s_a4662d08597e/\uae40\uce58\uc6b0\ub3d9_1080p_06m59s_a4662d08597e.audit.jsonl",
+      "audit_sha256": "3b98df8da982d2d4edbbdc0bf06f539c55dbb56c0e72e140d4db038336a11b25"
+    },
+    "c8d8368ca56c": {
+      "snapshot_status": "reviewed",
+      "snapshot_model": "gemini-3.8-flash",
+      "snapshot_sampling_fps": 1.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "human_recorded",
+      "timing": {
+        "kind": "api_run_attempts",
+        "wall_s": 2105.905999999959,
+        "covered_s": 424.0,
+        "per_10min_s": 2980.1,
+        "runs": [
+          {
+            "run_id": "f6a5e9bf-ed9d-4ec3-b85d-ee67b5333836",
+            "elapsed_s": 600.3430000001099,
+            "attempted_calls": 136,
+            "sampling_fps": 1.0,
+            "fps_defaulted_by_builder": false,
+            "covered_s": 136.0,
+            "completed": false,
+            "cache_reused_samples": 0,
+            "recorded_stage": "preprocessing"
+          },
+          {
+            "run_id": "d4e26bbe-0bc7-48f1-8caa-d030b40af30a",
+            "elapsed_s": 1505.5629999998491,
+            "attempted_calls": 288,
+            "sampling_fps": 1.0,
+            "fps_defaulted_by_builder": false,
+            "covered_s": 288.0,
+            "completed": true,
+            "cache_reused_samples": 135,
+            "recorded_stage": "preprocessing"
+          }
+        ],
+        "terminal_receipt_count": 0,
+        "actual_receipt_models": [],
+        "model_identity_sources": [],
+        "denominator": "sum(attempted_calls / run_sampling_fps); may include partial/overlapping runs",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "annotator_type": "human_reviewed_ai",
+      "source_type": null,
+      "recipe_human_reviewed": null,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": false,
+      "dataset_equal_app_review": false,
+      "project_path": "video/0. \ubaa8\uc9c4\uc131/\uae40\uce58\uc6b0\ub3d9_1080p_07m02s_c8d8368ca56c/\uae40\uce58\uc6b0\ub3d9_1080p_07m02s_c8d8368ca56c.project.json",
+      "project_sha256": "ebe3a33be346d6c57e5007e133efcd9ac6fd9480311d712b12646384f40fd7fa",
+      "audit_path": "video/0. \ubaa8\uc9c4\uc131/\uae40\uce58\uc6b0\ub3d9_1080p_07m02s_c8d8368ca56c/\uae40\uce58\uc6b0\ub3d9_1080p_07m02s_c8d8368ca56c.audit.jsonl",
+      "audit_sha256": "505eaaf1401c394b4a9a7927f918d25c586d59ad59e398dffe2ecee6b3b4de80"
+    },
+    "7b6b66bd766b": {
+      "snapshot_status": "ai_draft",
+      "snapshot_model": "gpt-6-luna",
+      "snapshot_sampling_fps": 2.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "ai_unreviewed",
+      "timing": {
+        "kind": "terminal_call_receipts",
+        "wall_s": 245.794,
+        "covered_s": 185.0,
+        "per_10min_s": 797.2,
+        "runs": [],
+        "terminal_receipt_count": 8,
+        "actual_receipt_models": [
+          "gpt-6-luna"
+        ],
+        "model_identity_sources": [
+          "Codex rollout turn_context"
+        ],
+        "denominator": "original manifest video duration assumed by historical builder; unique frame coverage not proven",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "annotator_type": "ai_recipe_review_draft",
+      "source_type": null,
+      "recipe_human_reviewed": false,
+      "human_review_not_asserted": null,
+      "export_human_flags": [],
+      "review_flag_not_proof": false,
+      "dataset_equal_app_review": false,
+      "project_path": "video/0. \ubaa8\uc9c4\uc131/\ubcf6\uc74c\ubc25_720p_03m05s_7b6b66bd766b/\ubcf6\uc74c\ubc25_720p_03m05s_7b6b66bd766b.project.json",
+      "project_sha256": "711dd5ff5fa72f69f7e73376f1accfa528fa6000a2b2eeb1a2900c555c40ca9c",
+      "audit_path": "video/0. \ubaa8\uc9c4\uc131/\ubcf6\uc74c\ubc25_720p_03m05s_7b6b66bd766b/\ubcf6\uc74c\ubc25_720p_03m05s_7b6b66bd766b.audit.jsonl",
+      "audit_sha256": "5037c021a915fb5355beacdf701c52da76a765c15cb3ae9c0fcc6a546b8666b6"
+    },
+    "e423d5a17307": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gpt-6-luna",
+      "snapshot_sampling_fps": 2.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "ai_unreviewed",
+      "timing": {
+        "kind": "terminal_call_receipts",
+        "wall_s": 360.814,
+        "covered_s": 223.0,
+        "per_10min_s": 970.8,
+        "runs": [],
+        "terminal_receipt_count": 10,
+        "actual_receipt_models": [
+          "gpt-6-luna"
+        ],
+        "model_identity_sources": [
+          "Codex rollout turn_context"
+        ],
+        "denominator": "original manifest video duration assumed by historical builder; unique frame coverage not proven",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "annotator_type": "ai_recipe_review_draft",
+      "source_type": null,
+      "recipe_human_reviewed": false,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": true,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \ubc15\uc7ac\ud604/\ubcf6\uc74c\ubc25_720p_03m43s_e423d5a17307/\ubcf6\uc74c\ubc25_720p_03m43s_e423d5a17307.project.json",
+      "project_sha256": "867a3c26f2aae4f5736566f6f620deb816bee55c35492f198f5c97cc19d95d1f",
+      "audit_path": "video/0. \ubc15\uc7ac\ud604/\ubcf6\uc74c\ubc25_720p_03m43s_e423d5a17307/\ubcf6\uc74c\ubc25_720p_03m43s_e423d5a17307.audit.jsonl",
+      "audit_sha256": "7511f43c323d9ec7e4d8224d06d1cf59451294beb39dc75eaf5952c49478b284"
+    },
+    "6ab41cfcdba4": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gpt-6-luna",
+      "snapshot_sampling_fps": 2.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "ai_unreviewed",
+      "timing": {
+        "kind": "terminal_call_receipts",
+        "wall_s": 379.673,
+        "covered_s": 219.0,
+        "per_10min_s": 1040.2,
+        "runs": [],
+        "terminal_receipt_count": 10,
+        "actual_receipt_models": [
+          "gpt-6-luna"
+        ],
+        "model_identity_sources": [
+          "Codex rollout turn_context"
+        ],
+        "denominator": "original manifest video duration assumed by historical builder; unique frame coverage not proven",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "dataset_csv_path": "Dataset/annotations/sha256-6ab41cfcdba4/labels_\uc774\uc608\uc2b9.csv",
+      "dataset_csv_sha256": "4bbe6172b5fbb8d95dde7fbdc83d5309bc98ed41a1e7ae322c9592fa6e73ced0",
+      "dataset_snapshot_matches": true,
+      "annotator_type": "ai_recipe_review_draft",
+      "source_type": null,
+      "recipe_human_reviewed": false,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": true,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \ubaa8\uc9c4\uc131/\ubcf6\uc74c\ubc25_720p_03m39s_6ab41cfcdba4/\ubcf6\uc74c\ubc25_720p_03m39s_6ab41cfcdba4.project.json",
+      "project_sha256": "81ae32d9e533f4185b6fd6ef43d19fdc4a61e6b6110b295b47088bf3be77f135",
+      "audit_path": "video/0. \ubaa8\uc9c4\uc131/\ubcf6\uc74c\ubc25_720p_03m39s_6ab41cfcdba4/\ubcf6\uc74c\ubc25_720p_03m39s_6ab41cfcdba4.audit.jsonl",
+      "audit_sha256": "4f772b3d48e74edf3000fe3b9b510b6bf5edcc0a8ade0e86531e03dcaff5ab79"
+    },
+    "f33ff2f89802": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gpt-6-luna",
+      "snapshot_sampling_fps": 2.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "ai_unreviewed",
+      "timing": {
+        "kind": "terminal_call_receipts",
+        "wall_s": 378.953,
+        "covered_s": 261.0,
+        "per_10min_s": 871.2,
+        "runs": [],
+        "terminal_receipt_count": 11,
+        "actual_receipt_models": [
+          "gpt-6-luna"
+        ],
+        "model_identity_sources": [
+          "Codex rollout turn_context"
+        ],
+        "denominator": "original manifest video duration assumed by historical builder; unique frame coverage not proven",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "annotator_type": "ai_recipe_review_draft",
+      "source_type": null,
+      "recipe_human_reviewed": false,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": true,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \ubc15\uc7ac\ud604/\ubcf6\uc74c\ubc25_720p_04m21s_f33ff2f89802/\ubcf6\uc74c\ubc25_720p_04m21s_f33ff2f89802.project.json",
+      "project_sha256": "b96d4da45015c6498d9b89d9f1b330aeeb396db1ede90fbb4432693114325cba",
+      "audit_path": "video/0. \ubc15\uc7ac\ud604/\ubcf6\uc74c\ubc25_720p_04m21s_f33ff2f89802/\ubcf6\uc74c\ubc25_720p_04m21s_f33ff2f89802.audit.jsonl",
+      "audit_sha256": "f4b957d3b9de8f17cd8922dd8eb7b0d93112732a068c3ac739177d0d50747bad"
+    },
+    "379f8c1ca4fe": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gpt-6-luna",
+      "snapshot_sampling_fps": 2.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "ai_unreviewed",
+      "timing": {
+        "kind": "terminal_call_receipts",
+        "wall_s": 462.514,
+        "covered_s": 319.0,
+        "per_10min_s": 869.9,
+        "runs": [],
+        "terminal_receipt_count": 14,
+        "actual_receipt_models": [
+          "gpt-6-luna"
+        ],
+        "model_identity_sources": [
+          "Codex rollout turn_context"
+        ],
+        "denominator": "original manifest video duration assumed by historical builder; unique frame coverage not proven",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "annotator_type": "ai_recipe_review_draft",
+      "source_type": null,
+      "recipe_human_reviewed": false,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": true,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \uc7a5\ud6a8\uc900/\ubcf6\uc74c\ubc25_720p_05m19s_379f8c1ca4fe/\ubcf6\uc74c\ubc25_720p_05m19s_379f8c1ca4fe.project.json",
+      "project_sha256": "918274586b452cfc05fa01c2e5c977cc46b6f0caeaaca8f51ad08377abcbe272",
+      "audit_path": "video/0. \uc7a5\ud6a8\uc900/\ubcf6\uc74c\ubc25_720p_05m19s_379f8c1ca4fe/\ubcf6\uc74c\ubc25_720p_05m19s_379f8c1ca4fe.audit.jsonl",
+      "audit_sha256": "e53143ee406a508ee1d2c2eb1907ecef5138a2ce7189d33825f3d9efe473876e"
+    },
+    "4c842639d8f5": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gpt-6-luna",
+      "snapshot_sampling_fps": 2.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "ai_unreviewed",
+      "timing": {
+        "kind": "terminal_call_receipts",
+        "wall_s": 383.702,
+        "covered_s": 267.0,
+        "per_10min_s": 862.3,
+        "runs": [],
+        "terminal_receipt_count": 12,
+        "actual_receipt_models": [
+          "gpt-6-luna"
+        ],
+        "model_identity_sources": [
+          "Codex rollout turn_context"
+        ],
+        "denominator": "original manifest video duration assumed by historical builder; unique frame coverage not proven",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "annotator_type": "ai_recipe_review_draft",
+      "source_type": null,
+      "recipe_human_reviewed": false,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": true,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \ubc15\uc7ac\ud604/\ubcf6\uc74c\ubc25_720p_04m27s_4c842639d8f5/\ubcf6\uc74c\ubc25_720p_04m27s_4c842639d8f5.project.json",
+      "project_sha256": "00a3fcfccc5af10e9d7fc700b4d51b853d400708ff25557c4e6ff9f4b1626cbd",
+      "audit_path": "video/0. \ubc15\uc7ac\ud604/\ubcf6\uc74c\ubc25_720p_04m27s_4c842639d8f5/\ubcf6\uc74c\ubc25_720p_04m27s_4c842639d8f5.audit.jsonl",
+      "audit_sha256": "848866fd85703d2a3f410c5aac8b0d76bd7e2aedca2f84f8117aed9ec79880cb"
+    },
+    "bcc32180ef0c": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gpt-6-luna",
+      "snapshot_sampling_fps": 2.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "ai_unreviewed",
+      "timing": {
+        "kind": "terminal_call_receipts",
+        "wall_s": 343.031,
+        "covered_s": 233.0,
+        "per_10min_s": 883.3,
+        "runs": [],
+        "terminal_receipt_count": 10,
+        "actual_receipt_models": [
+          "gpt-6-luna"
+        ],
+        "model_identity_sources": [
+          "Codex rollout turn_context"
+        ],
+        "denominator": "original manifest video duration assumed by historical builder; unique frame coverage not proven",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "annotator_type": "ai_recipe_review_draft",
+      "source_type": null,
+      "recipe_human_reviewed": false,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": true,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \ubc15\uc7ac\ud604/\ubcf6\uc74c\ubc25_720p_03m53s_bcc32180ef0c/\ubcf6\uc74c\ubc25_720p_03m53s_bcc32180ef0c.project.json",
+      "project_sha256": "c1776c9e801dec65e0a119aa6991e644c48d6ca64e5f4bd18b0c6c8a55570556",
+      "audit_path": "video/0. \ubc15\uc7ac\ud604/\ubcf6\uc74c\ubc25_720p_03m53s_bcc32180ef0c/\ubcf6\uc74c\ubc25_720p_03m53s_bcc32180ef0c.audit.jsonl",
+      "audit_sha256": "3e216f706efc8257af99e1d5ab90be9d0c3d0a68fbaa650ca74eb81e57f4f6cd"
+    },
+    "96ffb03004b1": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gpt-6-luna",
+      "snapshot_sampling_fps": 2.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "ai_unreviewed",
+      "timing": {
+        "kind": "terminal_call_receipts",
+        "wall_s": 392.951,
+        "covered_s": 261.0,
+        "per_10min_s": 903.3,
+        "runs": [],
+        "terminal_receipt_count": 11,
+        "actual_receipt_models": [
+          "gpt-6-luna"
+        ],
+        "model_identity_sources": [
+          "Codex rollout turn_context"
+        ],
+        "denominator": "original manifest video duration assumed by historical builder; unique frame coverage not proven",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "annotator_type": "ai_recipe_review_draft",
+      "source_type": null,
+      "recipe_human_reviewed": false,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": true,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \ubc15\uc7ac\ud604/\ubcf6\uc74c\ubc25_720p_04m21s_96ffb03004b1/\ubcf6\uc74c\ubc25_720p_04m21s_96ffb03004b1.project.json",
+      "project_sha256": "d6479bf1006c785a67e4628c151a94d2575146a63e9091055dd6c9bfcad9cd11",
+      "audit_path": "video/0. \ubc15\uc7ac\ud604/\ubcf6\uc74c\ubc25_720p_04m21s_96ffb03004b1/\ubcf6\uc74c\ubc25_720p_04m21s_96ffb03004b1.audit.jsonl",
+      "audit_sha256": "b003a91fda4c3225811b0b6386133dc80cc737ce58870f6595b539449618438d"
+    },
+    "cd3537d8be76": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gpt-6-luna",
+      "snapshot_sampling_fps": 2.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "ai_unreviewed",
+      "timing": {
+        "kind": "terminal_call_receipts",
+        "wall_s": 428.827,
+        "covered_s": 270.0,
+        "per_10min_s": 952.9,
+        "runs": [],
+        "terminal_receipt_count": 12,
+        "actual_receipt_models": [
+          "gpt-6-luna"
+        ],
+        "model_identity_sources": [
+          "Codex rollout turn_context"
+        ],
+        "denominator": "original manifest video duration assumed by historical builder; unique frame coverage not proven",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "annotator_type": "ai_recipe_review_draft",
+      "source_type": null,
+      "recipe_human_reviewed": false,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": true,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \ubc15\uc7ac\ud604/\ubcf6\uc74c\ubc25_720p_04m30s_cd3537d8be76/\ubcf6\uc74c\ubc25_720p_04m30s_cd3537d8be76.project.json",
+      "project_sha256": "e4c66814352d6900226a564dc9123ed0941eccfaf40b64a0836c4ae25d88a42b",
+      "audit_path": "video/0. \ubc15\uc7ac\ud604/\ubcf6\uc74c\ubc25_720p_04m30s_cd3537d8be76/\ubcf6\uc74c\ubc25_720p_04m30s_cd3537d8be76.audit.jsonl",
+      "audit_sha256": "31eb97a2c9ea4d092538d3302fc413040a708e1a367c4808591019d170246341"
+    },
+    "186b1f42f355": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gpt-6-luna",
+      "snapshot_sampling_fps": 2.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "ai_unreviewed",
+      "timing": {
+        "kind": "terminal_call_receipts",
+        "wall_s": 566.515,
+        "covered_s": 326.0,
+        "per_10min_s": 1042.7,
+        "runs": [],
+        "terminal_receipt_count": 14,
+        "actual_receipt_models": [
+          "gpt-6-luna"
+        ],
+        "model_identity_sources": [
+          "Codex rollout turn_context"
+        ],
+        "denominator": "original manifest video duration assumed by historical builder; unique frame coverage not proven",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "annotator_type": "ai_recipe_review_draft",
+      "source_type": null,
+      "recipe_human_reviewed": false,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": true,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \uc7a5\ud6a8\uc900/\ubcf6\uc74c\ubc25_720p_05m26s_186b1f42f355/\ubcf6\uc74c\ubc25_720p_05m26s_186b1f42f355.project.json",
+      "project_sha256": "f82491e230dd2126135ed08652a4f25990ec4023292e9fa2b379b31f3bd9a5d6",
+      "audit_path": "video/0. \uc7a5\ud6a8\uc900/\ubcf6\uc74c\ubc25_720p_05m26s_186b1f42f355/\ubcf6\uc74c\ubc25_720p_05m26s_186b1f42f355.audit.jsonl",
+      "audit_sha256": "9835868e5e9332d134ee1a83370ec4a7f23ce9da2ad0580a86a9e2b912513d85"
+    },
+    "f8e7f7b814e3": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gpt-6-luna",
+      "snapshot_sampling_fps": 2.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "ai_unreviewed",
+      "timing": {
+        "kind": "terminal_call_receipts",
+        "wall_s": 390.626,
+        "covered_s": 256.0,
+        "per_10min_s": 915.5,
+        "runs": [],
+        "terminal_receipt_count": 11,
+        "actual_receipt_models": [
+          "gpt-6-luna"
+        ],
+        "model_identity_sources": [
+          "Codex rollout turn_context"
+        ],
+        "denominator": "original manifest video duration assumed by historical builder; unique frame coverage not proven",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "annotator_type": "ai_recipe_review_draft",
+      "source_type": null,
+      "recipe_human_reviewed": false,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": true,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \ubc15\uc7ac\ud604/\ubcf6\uc74c\ubc25_720p_04m16s_f8e7f7b814e3/\ubcf6\uc74c\ubc25_720p_04m16s_f8e7f7b814e3.project.json",
+      "project_sha256": "fe72f09b4af9dc2676b6f60a7211bec688751a92f6d29144672bcc93b1361cbc",
+      "audit_path": "video/0. \ubc15\uc7ac\ud604/\ubcf6\uc74c\ubc25_720p_04m16s_f8e7f7b814e3/\ubcf6\uc74c\ubc25_720p_04m16s_f8e7f7b814e3.audit.jsonl",
+      "audit_sha256": "1705e35549145a72e7ec428d329822a80f1d2f4855774c21d59158d1a53695b3"
+    },
+    "6d5024125036": {
+      "snapshot_status": "ai_draft",
+      "snapshot_model": "gpt-6-luna",
+      "snapshot_sampling_fps": 2.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "ai_unreviewed",
+      "timing": {
+        "kind": "terminal_call_receipts",
+        "wall_s": 279.736,
+        "covered_s": 182.0,
+        "per_10min_s": 922.2,
+        "runs": [],
+        "terminal_receipt_count": 8,
+        "actual_receipt_models": [
+          "gpt-6-luna"
+        ],
+        "model_identity_sources": [
+          "Codex rollout turn_context"
+        ],
+        "denominator": "original manifest video duration assumed by historical builder; unique frame coverage not proven",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "annotator_type": "ai_recipe_review_draft",
+      "source_type": null,
+      "recipe_human_reviewed": false,
+      "human_review_not_asserted": null,
+      "export_human_flags": [],
+      "review_flag_not_proof": false,
+      "dataset_equal_app_review": false,
+      "project_path": "video/0. \ubaa8\uc9c4\uc131/\ubcf6\uc74c\ubc25_720p_03m02s_6d5024125036/\ubcf6\uc74c\ubc25_720p_03m02s_6d5024125036.project.json",
+      "project_sha256": "271f32aa51c23f4e264afcd6d1f9039816066444fd2a9eee1ecb32507309fe20",
+      "audit_path": "video/0. \ubaa8\uc9c4\uc131/\ubcf6\uc74c\ubc25_720p_03m02s_6d5024125036/\ubcf6\uc74c\ubc25_720p_03m02s_6d5024125036.audit.jsonl",
+      "audit_sha256": "584377a76a62480b8b6efbd57a0bc9db6613c120d7a7aaed63187259a5fbf31c"
+    },
+    "085047651fea": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gpt-6-luna",
+      "snapshot_sampling_fps": 2.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "ai_unreviewed",
+      "timing": {
+        "kind": "terminal_call_receipts",
+        "wall_s": 554.124,
+        "covered_s": 347.0,
+        "per_10min_s": 958.1,
+        "runs": [],
+        "terminal_receipt_count": 15,
+        "actual_receipt_models": [
+          "gpt-6-luna"
+        ],
+        "model_identity_sources": [
+          "Codex rollout turn_context"
+        ],
+        "denominator": "original manifest video duration assumed by historical builder; unique frame coverage not proven",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "annotator_type": "ai_recipe_review_draft",
+      "source_type": null,
+      "recipe_human_reviewed": false,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": true,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \uc7a5\ud6a8\uc900/\ubcf6\uc74c\ubc25_720p_05m47s_085047651fea/\ubcf6\uc74c\ubc25_720p_05m47s_085047651fea.project.json",
+      "project_sha256": "a6157cbefeba2a69db5ff818ef51cf2c60405947c4f05179253292b515eabfc8",
+      "audit_path": "video/0. \uc7a5\ud6a8\uc900/\ubcf6\uc74c\ubc25_720p_05m47s_085047651fea/\ubcf6\uc74c\ubc25_720p_05m47s_085047651fea.audit.jsonl",
+      "audit_sha256": "037c085f5e37442dca49423335770ec2a5410827eab01a9e6f43721e40ceaccf"
+    },
+    "2c3d42b71b0e": {
+      "snapshot_status": "reviewed",
+      "snapshot_model": "gpt-6-luna",
+      "snapshot_sampling_fps": 2.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "ai_unreviewed",
+      "timing": {
+        "kind": "terminal_call_receipts",
+        "wall_s": 205.126,
+        "covered_s": 133.0,
+        "per_10min_s": 925.4,
+        "runs": [],
+        "terminal_receipt_count": 6,
+        "actual_receipt_models": [
+          "gpt-6-luna"
+        ],
+        "model_identity_sources": [
+          "Codex rollout turn_context"
+        ],
+        "denominator": "original manifest video duration assumed by historical builder; unique frame coverage not proven",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "annotator_type": "ai_recipe_review_draft",
+      "source_type": null,
+      "recipe_human_reviewed": false,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": true,
+      "dataset_equal_app_review": false,
+      "project_path": "video/0. \ubaa8\uc9c4\uc131/\ubcf6\uc74c\ubc25_720p_02m13s_2c3d42b71b0e/\ubcf6\uc74c\ubc25_720p_02m13s_2c3d42b71b0e.project.json",
+      "project_sha256": "7b874f550826ce98197f9004591f927e0b0b6635559943714cac3991be433244",
+      "audit_path": "video/0. \ubaa8\uc9c4\uc131/\ubcf6\uc74c\ubc25_720p_02m13s_2c3d42b71b0e/\ubcf6\uc74c\ubc25_720p_02m13s_2c3d42b71b0e.audit.jsonl",
+      "audit_sha256": "2bd8b066504b36793fc9f3f8ce53133424da3bf5a5d5f3d5e566a3a761352287"
+    },
+    "6d874b80721c": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gpt-6-luna",
+      "snapshot_sampling_fps": 2.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "ai_unreviewed",
+      "timing": {
+        "kind": "terminal_call_receipts",
+        "wall_s": 371.671,
+        "covered_s": 234.0,
+        "per_10min_s": 953.0,
+        "runs": [],
+        "terminal_receipt_count": 10,
+        "actual_receipt_models": [
+          "gpt-6-luna"
+        ],
+        "model_identity_sources": [
+          "Codex rollout turn_context"
+        ],
+        "denominator": "original manifest video duration assumed by historical builder; unique frame coverage not proven",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "annotator_type": "ai_recipe_review_draft",
+      "source_type": null,
+      "recipe_human_reviewed": false,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": true,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \uc7a5\ud6a8\uc900/\uc7a1\ucc44_720p_03m54s_6d874b80721c/\uc7a1\ucc44_720p_03m54s_6d874b80721c.project.json",
+      "project_sha256": "402d0017fd538ad40a73b6b335cadc634d1a0a3df097789c4f9687c8b1f09647",
+      "audit_path": "video/0. \uc7a5\ud6a8\uc900/\uc7a1\ucc44_720p_03m54s_6d874b80721c/\uc7a1\ucc44_720p_03m54s_6d874b80721c.audit.jsonl",
+      "audit_sha256": "a89ab32d3bf83cc75c9ea3284e3f2e3c52be1435d8f2346dc700e67a0b2563a2"
+    },
+    "88e8fadb0580": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gpt-6-luna",
+      "snapshot_sampling_fps": 2.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "ai_unreviewed",
+      "timing": {
+        "kind": "terminal_call_receipts",
+        "wall_s": 559.202,
+        "covered_s": 384.0,
+        "per_10min_s": 873.8,
+        "runs": [],
+        "terminal_receipt_count": 16,
+        "actual_receipt_models": [
+          "gpt-6-luna"
+        ],
+        "model_identity_sources": [
+          "Codex rollout turn_context"
+        ],
+        "denominator": "original manifest video duration assumed by historical builder; unique frame coverage not proven",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "annotator_type": "ai_recipe_review_draft",
+      "source_type": null,
+      "recipe_human_reviewed": false,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": true,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \uc7a5\ud6a8\uc900/\ubcf6\uc74c\ubc25_720p_06m24s_88e8fadb0580/\ubcf6\uc74c\ubc25_720p_06m24s_88e8fadb0580.project.json",
+      "project_sha256": "e1007d2d42daf460c47efb808c2aadd47a10578651038a71fe9a7b5bde434088",
+      "audit_path": "video/0. \uc7a5\ud6a8\uc900/\ubcf6\uc74c\ubc25_720p_06m24s_88e8fadb0580/\ubcf6\uc74c\ubc25_720p_06m24s_88e8fadb0580.audit.jsonl",
+      "audit_sha256": "21a8c32874a265a42030c592f5fd0931265981b79f3a04b5496aab202aafbd9b"
+    },
+    "cb17d5707819": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gpt-6-luna",
+      "snapshot_sampling_fps": 2.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "ai_unreviewed",
+      "timing": {
+        "kind": "terminal_call_receipts",
+        "wall_s": 270.857,
+        "covered_s": 205.0,
+        "per_10min_s": 792.8,
+        "runs": [],
+        "terminal_receipt_count": 9,
+        "actual_receipt_models": [
+          "gpt-6-luna"
+        ],
+        "model_identity_sources": [
+          "Codex rollout turn_context"
+        ],
+        "denominator": "original manifest video duration assumed by historical builder; unique frame coverage not proven",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "dataset_csv_path": "Dataset/annotations/sha256-cb17d5707819/labels_\uc774\uc608\uc2b9.csv",
+      "dataset_csv_sha256": "153684693bf700c0ac956f9b5276f3e971e90be0aeea7cd9e0bac12927d633b6",
+      "dataset_snapshot_matches": true,
+      "annotator_type": "ai_recipe_review_draft",
+      "source_type": null,
+      "recipe_human_reviewed": false,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true,
+        true
+      ],
+      "review_flag_not_proof": true,
+      "dataset_equal_app_review": false,
+      "project_path": "video/0. \ubaa8\uc9c4\uc131/\ubcf6\uc74c\ubc25_720p_03m25s_cb17d5707819/\ubcf6\uc74c\ubc25_720p_03m25s_cb17d5707819.project.json",
+      "project_sha256": "716af3d71a51285eaa656082968a237045d29c93d802f007bed4cb276b3c4066",
+      "audit_path": "video/0. \ubaa8\uc9c4\uc131/\ubcf6\uc74c\ubc25_720p_03m25s_cb17d5707819/\ubcf6\uc74c\ubc25_720p_03m25s_cb17d5707819.audit.jsonl",
+      "audit_sha256": "156e102a5c7cdb8dcfda9dafbe9b5220742a79bd602df2c7c8246bba79911278"
+    },
+    "6cf7b104c50e": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gpt-6-luna",
+      "snapshot_sampling_fps": 2.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "ai_unreviewed",
+      "timing": {
+        "kind": "terminal_call_receipts",
+        "wall_s": 407.876,
+        "covered_s": 305.0,
+        "per_10min_s": 802.4,
+        "runs": [],
+        "terminal_receipt_count": 13,
+        "actual_receipt_models": [
+          "gpt-6-luna"
+        ],
+        "model_identity_sources": [
+          "Codex rollout turn_context"
+        ],
+        "denominator": "original manifest video duration assumed by historical builder; unique frame coverage not proven",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "annotator_type": "ai_recipe_review_draft",
+      "source_type": null,
+      "recipe_human_reviewed": false,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": true,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \uc7a5\ud6a8\uc900/\uc7a1\ucc44_720p_05m05s_6cf7b104c50e/\uc7a1\ucc44_720p_05m05s_6cf7b104c50e.project.json",
+      "project_sha256": "83a142d4e47f84c7452fc634b662867067274848ecfd456e3190cea9d91442b8",
+      "audit_path": "video/0. \uc7a5\ud6a8\uc900/\uc7a1\ucc44_720p_05m05s_6cf7b104c50e/\uc7a1\ucc44_720p_05m05s_6cf7b104c50e.audit.jsonl",
+      "audit_sha256": "9b0b1a87dc964710f331437fb12885ac6949bccb8a868764ffe6e5e50f2fd04a"
+    },
+    "3b1c20a6a780": {
+      "snapshot_status": "ai_draft",
+      "snapshot_model": "gpt-6-luna",
+      "snapshot_sampling_fps": 2.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "ai_unreviewed",
+      "timing": {
+        "kind": "terminal_call_receipts",
+        "wall_s": 390.331,
+        "covered_s": 280.0,
+        "per_10min_s": 836.4,
+        "runs": [],
+        "terminal_receipt_count": 12,
+        "actual_receipt_models": [
+          "gpt-6-luna"
+        ],
+        "model_identity_sources": [
+          "Codex rollout turn_context"
+        ],
+        "denominator": "original manifest video duration assumed by historical builder; unique frame coverage not proven",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "annotator_type": "ai_recipe_review_draft",
+      "source_type": null,
+      "recipe_human_reviewed": false,
+      "human_review_not_asserted": null,
+      "export_human_flags": [],
+      "review_flag_not_proof": false,
+      "dataset_equal_app_review": false,
+      "project_path": "video/0. \uc7a5\ud6a8\uc900/\ubcf6\uc74c\ubc25_720p_04m40s_3b1c20a6a780/\ubcf6\uc74c\ubc25_720p_04m40s_3b1c20a6a780.project.json",
+      "project_sha256": "9726f71ee7841c047a75ac07f701c220e184d5bbf0311a377b932e4bd743a3d5",
+      "audit_path": "video/0. \uc7a5\ud6a8\uc900/\ubcf6\uc74c\ubc25_720p_04m40s_3b1c20a6a780/\ubcf6\uc74c\ubc25_720p_04m40s_3b1c20a6a780.audit.jsonl",
+      "audit_sha256": "f3cb842e61b785328e070381da48712cf59042b7095fee44f4bce4f3c6932e40"
+    },
+    "1664b84896bf": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gpt-6-luna",
+      "snapshot_sampling_fps": 2.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "ai_unreviewed",
+      "timing": {
+        "kind": "terminal_call_receipts",
+        "wall_s": 293.921,
+        "covered_s": 227.0,
+        "per_10min_s": 776.9,
+        "runs": [],
+        "terminal_receipt_count": 10,
+        "actual_receipt_models": [
+          "gpt-6-luna"
+        ],
+        "model_identity_sources": [
+          "Codex rollout turn_context"
+        ],
+        "denominator": "original manifest video duration assumed by historical builder; unique frame coverage not proven",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "annotator_type": "ai_recipe_review_draft",
+      "source_type": null,
+      "recipe_human_reviewed": false,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": true,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \ubc15\uc7ac\ud604/\ubcf6\uc74c\uba74_720p_03m47s_1664b84896bf/\ubcf6\uc74c\uba74_720p_03m47s_1664b84896bf.project.json",
+      "project_sha256": "3da092508e13c502784986314f1453b2048b6a317ef0695df347460c31cae2c1",
+      "audit_path": "video/0. \ubc15\uc7ac\ud604/\ubcf6\uc74c\uba74_720p_03m47s_1664b84896bf/\ubcf6\uc74c\uba74_720p_03m47s_1664b84896bf.audit.jsonl",
+      "audit_sha256": "f25e2e801e8059836f7816b0c8a665d59b9a579ca8a82bbf9809adbf8e16ed0a"
+    },
+    "7b2d09353c1e": {
+      "snapshot_status": "reviewed",
+      "snapshot_model": "gpt-6-luna",
+      "snapshot_sampling_fps": 2.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "ai_unreviewed",
+      "timing": {
+        "kind": "terminal_call_receipts",
+        "wall_s": 277.28000000000003,
+        "covered_s": 196.0,
+        "per_10min_s": 848.8,
+        "runs": [],
+        "terminal_receipt_count": 9,
+        "actual_receipt_models": [
+          "gpt-6-luna"
+        ],
+        "model_identity_sources": [
+          "Codex rollout turn_context"
+        ],
+        "denominator": "original manifest video duration assumed by historical builder; unique frame coverage not proven",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "annotator_type": "ai_recipe_review_draft",
+      "source_type": null,
+      "recipe_human_reviewed": false,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": true,
+      "dataset_equal_app_review": false,
+      "project_path": "video/0. \ubaa8\uc9c4\uc131/\ubcf6\uc74c\ubc25_720p_03m16s_7b2d09353c1e/\ubcf6\uc74c\ubc25_720p_03m16s_7b2d09353c1e.project.json",
+      "project_sha256": "045d7001ed52dc45e77c3151fead1456834cea093aaeba78666c646dce43d9df",
+      "audit_path": "video/0. \ubaa8\uc9c4\uc131/\ubcf6\uc74c\ubc25_720p_03m16s_7b2d09353c1e/\ubcf6\uc74c\ubc25_720p_03m16s_7b2d09353c1e.audit.jsonl",
+      "audit_sha256": "15b08764ee22575e81de90a9f8d6446f8dc5a385552f22e3b4fb0835629b5fa7"
+    },
+    "f52dc07b0853": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gemini-3.8-flash",
+      "snapshot_sampling_fps": 1.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "unconfirmed",
+      "timing": {
+        "kind": "api_run_attempts",
+        "wall_s": 1400.9070000000029,
+        "covered_s": 286.0,
+        "per_10min_s": 2939.0,
+        "runs": [
+          {
+            "run_id": "b7d69c60-795c-450e-9177-bc4b7b633598",
+            "elapsed_s": 1400.9070000000029,
+            "attempted_calls": 286,
+            "sampling_fps": 1.0,
+            "fps_defaulted_by_builder": true,
+            "covered_s": 286.0,
+            "completed": true,
+            "cache_reused_samples": 0,
+            "recorded_stage": "preprocessing"
+          }
+        ],
+        "terminal_receipt_count": 0,
+        "actual_receipt_models": [],
+        "model_identity_sources": [],
+        "denominator": "sum(attempted_calls / run_sampling_fps); may include partial/overlapping runs",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "annotator_type": "human_reviewed_ai",
+      "source_type": null,
+      "recipe_human_reviewed": null,
+      "human_review_not_asserted": null,
+      "export_human_flags": [],
+      "review_flag_not_proof": false,
+      "dataset_equal_app_review": false,
+      "project_path": "video/0. \uc7a5\ud6a8\uc900/\ud544\ub77c\ud504_1_1080p_04m45s_f52dc07b0853/luna-recipe-review/20261016T025011Z/sources/\ud544\ub77c\ud504_1_1080p_04m45s_f52dc07b0853.project.json",
+      "project_sha256": "859ed9e565be4e96db4bff5dc2e2f10476fb0ccef4e0f337874d2598f5d8db79",
+      "audit_path": "video/0. \uc7a5\ud6a8\uc900/\ud544\ub77c\ud504_1_1080p_04m45s_f52dc07b0853/luna-recipe-review/20261016T025011Z/sources/\ud544\ub77c\ud504_1_1080p_04m45s_f52dc07b0853.audit.jsonl",
+      "audit_sha256": "08792d3a9beba6e9f883c4d96cb36f25f2486f1bcb334bf3a6eec6a902d127be"
+    },
+    "276115a77d94": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gemini-3.8-flash",
+      "snapshot_sampling_fps": 1.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "human_recorded",
+      "timing": {
+        "kind": "api_run_attempts",
+        "wall_s": 1450.3279999999995,
+        "covered_s": 275.0,
+        "per_10min_s": 3164.4,
+        "runs": [
+          {
+            "run_id": "fca2017d-7d02-4036-9a34-c089837fc3b5",
+            "elapsed_s": 541.8430000000006,
+            "attempted_calls": 108,
+            "sampling_fps": 1.0,
+            "fps_defaulted_by_builder": true,
+            "covered_s": 108.0,
+            "completed": false,
+            "cache_reused_samples": 0,
+            "recorded_stage": "preprocessing"
+          },
+          {
+            "run_id": "40a3c7af-575b-41bb-8171-b11739b273e2",
+            "elapsed_s": 908.4849999999988,
+            "attempted_calls": 167,
+            "sampling_fps": 1.0,
+            "fps_defaulted_by_builder": true,
+            "covered_s": 167.0,
+            "completed": true,
+            "cache_reused_samples": 107,
+            "recorded_stage": "preprocessing"
+          }
+        ],
+        "terminal_receipt_count": 0,
+        "actual_receipt_models": [],
+        "model_identity_sources": [],
+        "denominator": "sum(attempted_calls / run_sampling_fps); may include partial/overlapping runs",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "annotator_type": "human_reviewed_ai",
+      "source_type": null,
+      "recipe_human_reviewed": null,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true,
+        true
+      ],
+      "review_flag_not_proof": false,
+      "dataset_equal_app_review": false,
+      "project_path": "video/0. \uc7a5\ud6a8\uc900/\ud544\ub77c\ud504_2_1080p_04m33s_276115a77d94/luna-recipe-review/20261016T025011Z/sources/\ud544\ub77c\ud504_2_1080p_04m33s_276115a77d94.project.json",
+      "project_sha256": "1d2351cef7ee4d8cff17dd14ca6f9c0e6a5c7f39c561734473531115bafc4aad",
+      "audit_path": "video/0. \uc7a5\ud6a8\uc900/\ud544\ub77c\ud504_2_1080p_04m33s_276115a77d94/luna-recipe-review/20261016T025011Z/sources/\ud544\ub77c\ud504_2_1080p_04m33s_276115a77d94.audit.jsonl",
+      "audit_sha256": "796b3d51c4e8935e7f23f49cf27b2b9e07eb86e827bf76bf0056a79c89b26ee3"
+    },
+    "e65db103d9c6": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gemini-3.8-flash",
+      "snapshot_sampling_fps": 1.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "unconfirmed",
+      "timing": {
+        "kind": "api_run_attempts",
+        "wall_s": 477.71700000000055,
+        "covered_s": 84.0,
+        "per_10min_s": 3412.3,
+        "runs": [
+          {
+            "run_id": "860f4c00-6c91-4960-82af-a6751bdde88a",
+            "elapsed_s": 446.15600000000086,
+            "attempted_calls": 78,
+            "sampling_fps": 1.0,
+            "fps_defaulted_by_builder": true,
+            "covered_s": 78.0,
+            "completed": false,
+            "cache_reused_samples": 0,
+            "recorded_stage": "preprocessing"
+          },
+          {
+            "run_id": "383f867a-6c0a-4087-a10c-b704af4fcc7e",
+            "elapsed_s": 5.2960000000002765,
+            "attempted_calls": 1,
+            "sampling_fps": 1.0,
+            "fps_defaulted_by_builder": true,
+            "covered_s": 1.0,
+            "completed": false,
+            "cache_reused_samples": 77,
+            "recorded_stage": "preprocessing"
+          },
+          {
+            "run_id": "bc9bcb98-86ff-4586-bae9-0b69719f6260",
+            "elapsed_s": 26.264999999999418,
+            "attempted_calls": 5,
+            "sampling_fps": 1.0,
+            "fps_defaulted_by_builder": true,
+            "covered_s": 5.0,
+            "completed": false,
+            "cache_reused_samples": 77,
+            "recorded_stage": "preprocessing"
+          }
+        ],
+        "terminal_receipt_count": 0,
+        "actual_receipt_models": [],
+        "model_identity_sources": [],
+        "denominator": "sum(attempted_calls / run_sampling_fps); may include partial/overlapping runs",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "dataset_csv_path": "Dataset/annotations/sha256-e65db103d9c6/labels_\uc774\uc608\uc2b9.csv",
+      "dataset_csv_sha256": "f9b8047fe05fd7804030ba38c019048a69b4b29dc03c0f886f21c78b0d4b88b6",
+      "dataset_snapshot_matches": true,
+      "annotator_type": "human_reviewed_ai",
+      "source_type": null,
+      "recipe_human_reviewed": null,
+      "human_review_not_asserted": null,
+      "export_human_flags": [],
+      "review_flag_not_proof": false,
+      "dataset_equal_app_review": false,
+      "project_path": "video/0. \uc7a5\ud6a8\uc900/\ud544\ub77c\ud504_3_1080p_03m51s_e65db103d9c6/luna-recipe-review/20261016T025011Z/sources/\ud544\ub77c\ud504_3_1080p_03m51s_e65db103d9c6.project.json",
+      "project_sha256": "d559800f26e0b70d7c7192b7d6485c4ff8c3e7ae02168b2b2c92a1ceb35026ff",
+      "audit_path": "video/0. \uc7a5\ud6a8\uc900/\ud544\ub77c\ud504_3_1080p_03m51s_e65db103d9c6/luna-recipe-review/20261016T025011Z/sources/\ud544\ub77c\ud504_3_1080p_03m51s_e65db103d9c6.audit.jsonl",
+      "audit_sha256": "a021391bf98de87479b95229e75f14328281347672b5ed2a49eacbbd8ce6be14"
+    },
+    "ca2f567d41c9": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gemini-3.8-flash",
+      "snapshot_sampling_fps": 1.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "unconfirmed",
+      "timing": {
+        "kind": "unmeasured",
+        "wall_s": null,
+        "covered_s": null,
+        "per_10min_s": null,
+        "runs": [],
+        "terminal_receipt_count": 0,
+        "actual_receipt_models": [],
+        "model_identity_sources": [],
+        "denominator": null,
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "dataset_csv_path": "Dataset/annotations/sha256-ca2f567d41c9/labels_\uc9c4\ubbf8\ub9ac.csv",
+      "dataset_csv_sha256": "41793f4b80f5370ab75fa953208aa8f4ecaff9e078c4880b2124debde29afeb4",
+      "dataset_snapshot_matches": true,
+      "annotator_type": null,
+      "source_type": null,
+      "recipe_human_reviewed": null,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true,
+        true
+      ],
+      "review_flag_not_proof": false,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \uc9c4\ubbf8\ub9ac/\ub9ac\uc870\ub610_1080p_07m10s_ca2f567d41c9/\ub9ac\uc870\ub610_1080p_07m10s_ca2f567d41c9.project.json",
+      "project_sha256": "ec0a4275793721f8cd9f4356ff1594119d5622e01248a705b9959bffe0d64862",
+      "audit_path": "video/0. \uc9c4\ubbf8\ub9ac/\ub9ac\uc870\ub610_1080p_07m10s_ca2f567d41c9/\ub9ac\uc870\ub610_1080p_07m10s_ca2f567d41c9.audit.jsonl",
+      "audit_sha256": "8dc715dc0debece3624ca279dfb7c36857e5d6d4f181df9999a7e7aa6ac6c56c"
+    },
+    "ae125f5dd5b3": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gemini-3.8-flash",
+      "snapshot_sampling_fps": 1.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "human_recorded",
+      "timing": {
+        "kind": "unmeasured",
+        "wall_s": null,
+        "covered_s": null,
+        "per_10min_s": null,
+        "runs": [],
+        "terminal_receipt_count": 0,
+        "actual_receipt_models": [],
+        "model_identity_sources": [],
+        "denominator": null,
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "dataset_csv_path": "Dataset/annotations/sha256-ae125f5dd5b3/labels_\uc9c4\ubbf8\ub9ac.csv",
+      "dataset_csv_sha256": "81e0de4fd91b3dee8a1e2a304d75b83d515c11927b56d195255cd635b96d8f02",
+      "dataset_snapshot_matches": true,
+      "annotator_type": "human",
+      "source_type": null,
+      "recipe_human_reviewed": null,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true,
+        true
+      ],
+      "review_flag_not_proof": false,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \uc9c4\ubbf8\ub9ac/\ub9ac\uc870\ub610_1080p_05m10s_ae125f5dd5b3/\ub9ac\uc870\ub610_1080p_05m10s_ae125f5dd5b3.project.json",
+      "project_sha256": "49eb53d4cadcb43511113be30e14f0457854dfb3f71106adaf8b6bc1c59b974c",
+      "audit_path": "video/0. \uc9c4\ubbf8\ub9ac/\ub9ac\uc870\ub610_1080p_05m10s_ae125f5dd5b3/\ub9ac\uc870\ub610_1080p_05m10s_ae125f5dd5b3.audit.jsonl",
+      "audit_sha256": "72b7c3a494861434dae46f3b0f9b2d2e6b48136e8623d5464a9766f76a9235da"
+    },
+    "aa528944a4a3": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gemini-3.8-flash",
+      "snapshot_sampling_fps": 1.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "human_recorded",
+      "timing": {
+        "kind": "unmeasured",
+        "wall_s": null,
+        "covered_s": null,
+        "per_10min_s": null,
+        "runs": [],
+        "terminal_receipt_count": 0,
+        "actual_receipt_models": [],
+        "model_identity_sources": [],
+        "denominator": null,
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "dataset_csv_path": "Dataset/annotations/sha256-aa528944a4a3/labels_\uc9c4\ubbf8\ub9ac.csv",
+      "dataset_csv_sha256": "676c7f207d7317ad29f1d61bbe2a9113b3dcb900177d8ca263690c8cf980e49e",
+      "dataset_snapshot_matches": true,
+      "annotator_type": "human",
+      "source_type": null,
+      "recipe_human_reviewed": null,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true,
+        true
+      ],
+      "review_flag_not_proof": false,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \uc9c4\ubbf8\ub9ac/\ub9ac\uc870\ub610_1080p_06m35s_aa528944a4a3/\ub9ac\uc870\ub610_1080p_06m35s_aa528944a4a3.project.json",
+      "project_sha256": "bf7c65de828d2abe592ad64d915d17cad10ed8747f5bba93c19de83e235326cd",
+      "audit_path": "video/0. \uc9c4\ubbf8\ub9ac/\ub9ac\uc870\ub610_1080p_06m35s_aa528944a4a3/\ub9ac\uc870\ub610_1080p_06m35s_aa528944a4a3.audit.jsonl",
+      "audit_sha256": "22aa16db51936c654bd283d30397dccdeb7a9334cdb1da48c7a76f3cf42230a6"
+    },
+    "07562391322b": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gemini-3.8-flash",
+      "snapshot_sampling_fps": 1.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "human_recorded",
+      "timing": {
+        "kind": "api_run_attempts",
+        "wall_s": 1232.265000000014,
+        "covered_s": 259.0,
+        "per_10min_s": 2854.7,
+        "runs": [
+          {
+            "run_id": "2fda9cff-8161-45f4-b719-2479b92a2e2d",
+            "elapsed_s": 1232.265000000014,
+            "attempted_calls": 259,
+            "sampling_fps": 1.0,
+            "fps_defaulted_by_builder": false,
+            "covered_s": 259.0,
+            "completed": true,
+            "cache_reused_samples": 0,
+            "recorded_stage": "preprocessing"
+          }
+        ],
+        "terminal_receipt_count": 0,
+        "actual_receipt_models": [],
+        "model_identity_sources": [],
+        "denominator": "sum(attempted_calls / run_sampling_fps); may include partial/overlapping runs",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "dataset_csv_path": "Dataset/annotations/sha256-07562391322b/labels_\uc9c4\ubbf8\ub9ac.csv",
+      "dataset_csv_sha256": "dc601bd86a7893c9eed21f6722060bbd17ded5806bb1bb5fb6d91b5458bb1664",
+      "dataset_snapshot_matches": true,
+      "annotator_type": "human_reviewed_ai",
+      "source_type": null,
+      "recipe_human_reviewed": null,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": false,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \uc9c4\ubbf8\ub9ac/\ubd88\uace0\uae30_1080p_04m18s_07562391322b/\ubd88\uace0\uae30_1080p_04m18s_07562391322b.project.json",
+      "project_sha256": "96e147cd7a6814f8a1c178148043844f364689b9a50126a81d0c2de4f220c9ef",
+      "audit_path": "video/0. \uc9c4\ubbf8\ub9ac/\ubd88\uace0\uae30_1080p_04m18s_07562391322b/\ubd88\uace0\uae30_1080p_04m18s_07562391322b.audit.jsonl",
+      "audit_sha256": "5b4d65c4b4f44f83ee6eaef6e7595fd9dfb9d7f304b52300636ec70ad27d927e"
+    },
+    "e278c5b57242": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gemini-3.8-flash",
+      "snapshot_sampling_fps": 1.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "human_recorded",
+      "timing": {
+        "kind": "api_run_attempts",
+        "wall_s": 1336.5,
+        "covered_s": 253.0,
+        "per_10min_s": 3169.6,
+        "runs": [
+          {
+            "run_id": "acad7197-0898-47b9-9e1e-9c4b0623a855",
+            "elapsed_s": 1336.5,
+            "attempted_calls": 253,
+            "sampling_fps": 1.0,
+            "fps_defaulted_by_builder": false,
+            "covered_s": 253.0,
+            "completed": true,
+            "cache_reused_samples": 0,
+            "recorded_stage": "preprocessing"
+          }
+        ],
+        "terminal_receipt_count": 0,
+        "actual_receipt_models": [],
+        "model_identity_sources": [],
+        "denominator": "sum(attempted_calls / run_sampling_fps); may include partial/overlapping runs",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "dataset_csv_path": "Dataset/annotations/sha256-e278c5b57242/labels_\uc9c4\ubbf8\ub9ac.csv",
+      "dataset_csv_sha256": "3b9c13df06e6d1937065033a212cf9be4b9bc420d731815195676e3fc5c53243",
+      "dataset_snapshot_matches": true,
+      "annotator_type": "human_reviewed_ai",
+      "source_type": null,
+      "recipe_human_reviewed": null,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": false,
+      "dataset_equal_app_review": false,
+      "project_path": "video/0. \uc9c4\ubbf8\ub9ac/\ubd88\uace0\uae30_1080p_04m12s_e278c5b57242/\ubd88\uace0\uae30_1080p_04m12s_e278c5b57242.project.json",
+      "project_sha256": "90fc9874dad2e6c427b4e97cd15b5a4d9cef6379458b429c7bc25e7d2dd9f88c",
+      "audit_path": "video/0. \uc9c4\ubbf8\ub9ac/\ubd88\uace0\uae30_1080p_04m12s_e278c5b57242/\ubd88\uace0\uae30_1080p_04m12s_e278c5b57242.audit.jsonl",
+      "audit_sha256": "7002b6077dea30e74cf69b2db4f1508789337f3da350c86739ac9296acc36555"
+    },
+    "42eb79bb7b8d": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gemini-3.8-flash",
+      "snapshot_sampling_fps": 1.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "human_recorded",
+      "timing": {
+        "kind": "api_run_attempts",
+        "wall_s": 1305.375,
+        "covered_s": 249.0,
+        "per_10min_s": 3145.5,
+        "runs": [
+          {
+            "run_id": "d2fa2590-4247-4564-a17b-f4cfa66bdab3",
+            "elapsed_s": 1305.375,
+            "attempted_calls": 249,
+            "sampling_fps": 1.0,
+            "fps_defaulted_by_builder": false,
+            "covered_s": 249.0,
+            "completed": true,
+            "cache_reused_samples": 0,
+            "recorded_stage": "preprocessing"
+          }
+        ],
+        "terminal_receipt_count": 0,
+        "actual_receipt_models": [],
+        "model_identity_sources": [],
+        "denominator": "sum(attempted_calls / run_sampling_fps); may include partial/overlapping runs",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "dataset_csv_path": "Dataset/annotations/sha256-42eb79bb7b8d/labels_\uc9c4\ubbf8\ub9ac.csv",
+      "dataset_csv_sha256": "19dff72c2722d9be936d9c13ab1f9c9aa27a0826af772686895c53a94493f34e",
+      "dataset_snapshot_matches": true,
+      "annotator_type": "human_reviewed_ai",
+      "source_type": null,
+      "recipe_human_reviewed": null,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": false,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \uc9c4\ubbf8\ub9ac/\ubd88\uace0\uae30_1080p_04m08s_42eb79bb7b8d/\ubd88\uace0\uae30_1080p_04m08s_42eb79bb7b8d.project.json",
+      "project_sha256": "467ec0cd1078903712dc9a8bb99fa0fef1b01840572eb01a3224455ff787c2d7",
+      "audit_path": "video/0. \uc9c4\ubbf8\ub9ac/\ubd88\uace0\uae30_1080p_04m08s_42eb79bb7b8d/\ubd88\uace0\uae30_1080p_04m08s_42eb79bb7b8d.audit.jsonl",
+      "audit_sha256": "448539576274888410f461248b3d8ec144465a1e4f172aa807ebc233c788dc52"
+    },
+    "4dfe8fdaf17a": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gemini-3.8-flash",
+      "snapshot_sampling_fps": 1.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "human_recorded",
+      "timing": {
+        "kind": "api_run_attempts",
+        "wall_s": 1412.6090000000258,
+        "covered_s": 271.0,
+        "per_10min_s": 3127.5,
+        "runs": [
+          {
+            "run_id": "b3762e8a-ca5f-40ec-ae6a-557a17d6d141",
+            "elapsed_s": 1412.6090000000258,
+            "attempted_calls": 271,
+            "sampling_fps": 1.0,
+            "fps_defaulted_by_builder": false,
+            "covered_s": 271.0,
+            "completed": true,
+            "cache_reused_samples": 0,
+            "recorded_stage": "preprocessing"
+          }
+        ],
+        "terminal_receipt_count": 0,
+        "actual_receipt_models": [],
+        "model_identity_sources": [],
+        "denominator": "sum(attempted_calls / run_sampling_fps); may include partial/overlapping runs",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "dataset_csv_path": "Dataset/annotations/sha256-4dfe8fdaf17a/labels_\uc9c4\ubbf8\ub9ac.csv",
+      "dataset_csv_sha256": "9a7f20b030395f7ad6e5007b746ae9ea8a70dfcb2176de1dfc0847ed69a86c0b",
+      "dataset_snapshot_matches": true,
+      "annotator_type": "human_reviewed_ai",
+      "source_type": null,
+      "recipe_human_reviewed": null,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": false,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \uc9c4\ubbf8\ub9ac/\ud30c\uc2a4\ud0c0_1080p_04m30s_4dfe8fdaf17a/\ud30c\uc2a4\ud0c0_1080p_04m30s_4dfe8fdaf17a.project.json",
+      "project_sha256": "10f724cf5bb10341c93e15b91c2766915c00637519ecd6c3b615851c11cccf2a",
+      "audit_path": "video/0. \uc9c4\ubbf8\ub9ac/\ud30c\uc2a4\ud0c0_1080p_04m30s_4dfe8fdaf17a/\ud30c\uc2a4\ud0c0_1080p_04m30s_4dfe8fdaf17a.audit.jsonl",
+      "audit_sha256": "41bd17ac5ba2332cd5348342426f1c0fd3ec13f6b09f3a4deeb7deb72f6a7cc0"
+    },
+    "237df28acd31": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gemini-3.8-flash",
+      "snapshot_sampling_fps": 1.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "human_recorded",
+      "timing": {
+        "kind": "api_run_attempts",
+        "wall_s": 8693.766000000003,
+        "covered_s": 364.0,
+        "per_10min_s": 14330.4,
+        "runs": [
+          {
+            "run_id": "3a2ef563-d951-431a-b495-b4e59072d3fe",
+            "elapsed_s": 511.98500000001513,
+            "attempted_calls": 76,
+            "sampling_fps": 1.0,
+            "fps_defaulted_by_builder": false,
+            "covered_s": 76.0,
+            "completed": false,
+            "cache_reused_samples": 0,
+            "recorded_stage": "preprocessing"
+          },
+          {
+            "run_id": "30e65d9d-5427-4cf2-ae9c-356e4c2654af",
+            "elapsed_s": 6542.280999999988,
+            "attempted_calls": 35,
+            "sampling_fps": 1.0,
+            "fps_defaulted_by_builder": false,
+            "covered_s": 35.0,
+            "completed": false,
+            "cache_reused_samples": 75,
+            "recorded_stage": "preprocessing"
+          },
+          {
+            "run_id": "29585951-b033-4824-bab2-71d0949ffe16",
+            "elapsed_s": 1639.5,
+            "attempted_calls": 253,
+            "sampling_fps": 1.0,
+            "fps_defaulted_by_builder": false,
+            "covered_s": 253.0,
+            "completed": true,
+            "cache_reused_samples": 109,
+            "recorded_stage": "preprocessing"
+          }
+        ],
+        "terminal_receipt_count": 0,
+        "actual_receipt_models": [],
+        "model_identity_sources": [],
+        "denominator": "sum(attempted_calls / run_sampling_fps); may include partial/overlapping runs",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "dataset_csv_path": "Dataset/annotations/sha256-237df28acd31/labels_\uc9c4\ubbf8\ub9ac.csv",
+      "dataset_csv_sha256": "5b54a59c0696b84b3cc11bbb18a25329fbd1d1d10e42a572a5a51e77afc18e6d",
+      "dataset_snapshot_matches": true,
+      "annotator_type": "human_reviewed_ai",
+      "source_type": null,
+      "recipe_human_reviewed": null,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": false,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \uc9c4\ubbf8\ub9ac/\ud30c\uc2a4\ud0c0_1080p_06m01s_237df28acd31/\ud30c\uc2a4\ud0c0_1080p_06m01s_237df28acd31.project.json",
+      "project_sha256": "9734ba23a576e0772ee4a205de5f014d7a9f0b981033d07738b0840f0ee21ac7",
+      "audit_path": "video/0. \uc9c4\ubbf8\ub9ac/\ud30c\uc2a4\ud0c0_1080p_06m01s_237df28acd31/\ud30c\uc2a4\ud0c0_1080p_06m01s_237df28acd31.audit.jsonl",
+      "audit_sha256": "e9a146265cab871b6e8a2e61b5024f758c4155085d28cbe7993e960857e59de8"
+    },
+    "d9d173a08b13": {
+      "snapshot_status": "benchmark",
+      "snapshot_model": "gemini-3.8-flash",
+      "snapshot_sampling_fps": 1.0,
+      "source_match": true,
+      "matching_candidates": 1,
+      "review_class": "human_recorded",
+      "timing": {
+        "kind": "api_run_attempts",
+        "wall_s": 8701.515000000043,
+        "covered_s": 367.0,
+        "per_10min_s": 14225.9,
+        "runs": [
+          {
+            "run_id": "d796c8c0-0135-4e82-aaa9-26d2eddb190f",
+            "elapsed_s": 439.625,
+            "attempted_calls": 62,
+            "sampling_fps": 1.0,
+            "fps_defaulted_by_builder": false,
+            "covered_s": 62.0,
+            "completed": false,
+            "cache_reused_samples": 0,
+            "recorded_stage": "preprocessing"
+          },
+          {
+            "run_id": "e22f8b1e-11d4-42bf-aa5a-91f2a83611e5",
+            "elapsed_s": 6543.265000000014,
+            "attempted_calls": 38,
+            "sampling_fps": 1.0,
+            "fps_defaulted_by_builder": false,
+            "covered_s": 38.0,
+            "completed": false,
+            "cache_reused_samples": 61,
+            "recorded_stage": "preprocessing"
+          },
+          {
+            "run_id": "edee6b1f-9b00-406c-9e6d-617803835f25",
+            "elapsed_s": 458.10900000002584,
+            "attempted_calls": 69,
+            "sampling_fps": 1.0,
+            "fps_defaulted_by_builder": false,
+            "covered_s": 69.0,
+            "completed": false,
+            "cache_reused_samples": 98,
+            "recorded_stage": "preprocessing"
+          },
+          {
+            "run_id": "b35c098f-a27e-4ed6-87af-7d9a70dc590a",
+            "elapsed_s": 1260.5160000000033,
+            "attempted_calls": 198,
+            "sampling_fps": 1.0,
+            "fps_defaulted_by_builder": false,
+            "covered_s": 198.0,
+            "completed": true,
+            "cache_reused_samples": 166,
+            "recorded_stage": "preprocessing"
+          }
+        ],
+        "terminal_receipt_count": 0,
+        "actual_receipt_models": [],
+        "model_identity_sources": [],
+        "denominator": "sum(attempted_calls / run_sampling_fps); may include partial/overlapping runs",
+        "snapshot_value_matches": true,
+        "snapshot_wall_matches": true
+      },
+      "dataset_csv_path": "Dataset/annotations/sha256-d9d173a08b13/labels_\uc9c4\ubbf8\ub9ac.csv",
+      "dataset_csv_sha256": "f9788c570e642a40c4d7c6715696bd12f108c5e764a15e0feb890975f2d22308",
+      "dataset_snapshot_matches": true,
+      "annotator_type": "human_reviewed_ai",
+      "source_type": null,
+      "recipe_human_reviewed": null,
+      "human_review_not_asserted": null,
+      "export_human_flags": [
+        true
+      ],
+      "review_flag_not_proof": false,
+      "dataset_equal_app_review": true,
+      "project_path": "video/0. \uc9c4\ubbf8\ub9ac/\ud30c\uc2a4\ud0c0_1080p_06m03s_d9d173a08b13/\ud30c\uc2a4\ud0c0_1080p_06m03s_d9d173a08b13.project.json",
+      "project_sha256": "0238a2510c30ecfb673d2b5b5e857ffa143305ae47c072d7ac0b19b17e899920",
+      "audit_path": "video/0. \uc9c4\ubbf8\ub9ac/\ud30c\uc2a4\ud0c0_1080p_06m03s_d9d173a08b13/\ud30c\uc2a4\ud0c0_1080p_06m03s_d9d173a08b13.audit.jsonl",
+      "audit_sha256": "a9b8f6c4a5dd6076f9a77c9d97cc88eb665897e1059855d11ab3e2c5a7228667"
+    }
+  }
+}

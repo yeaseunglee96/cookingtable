@@ -1,0 +1,36 @@
+test_direction_and_unordered_control (test_occupancy_motifs.MotifTests.test_direction_and_unordered_control) ... FAIL
+test_exemplars_and_group_exclusion (test_occupancy_motifs.MotifTests.test_exemplars_and_group_exclusion) ... ok
+test_exhaustive_scalar_distances (test_occupancy_motifs.MotifTests.test_exhaustive_scalar_distances) ... ok
+test_random_scalar_contexts (test_occupancy_motifs.MotifTests.test_random_scalar_contexts) ... ok
+test_static_offsets_and_amplitude (test_occupancy_motifs.MotifTests.test_static_offsets_and_amplitude) ... ok
+
+======================================================================
+FAIL: test_direction_and_unordered_control (test_occupancy_motifs.MotifTests.test_direction_and_unordered_control)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\rlead\Desktop\git\robotable_hj_workspace\S15P31E109\experiments\boundary_detection\20261020_S15P31E109-90_segmentation_search\test_occupancy_motifs.py", line 43, in test_direction_and_unordered_control
+    np.testing.assert_array_equal(a, b)
+  File "C:\Users\rlead\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 920, in assert_array_equal
+    assert_array_compare(operator.__eq__, x, y, err_msg=err_msg,
+  File "C:\Users\rlead\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rlead\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\testing\_private\utils.py", line 797, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 27 / 36 (75%)
+Max absolute difference: 5.55111512e-17
+Max relative difference: 3.33066907e-16
+ x: array([-0.166667, -0.166667, -0.166667, -0.166667, -0.166667, -0.166667,
+       -0.166667, -0.166667, -0.166667, -0.166667, -0.166667, -0.166667,
+       -0.166667, -0.166667, -0.166667, -0.166667, -0.166667, -0.166667,...
+ y: array([-0.166667, -0.166667, -0.166667, -0.166667, -0.166667, -0.166667,
+       -0.166667, -0.166667, -0.166667, -0.166667, -0.166667, -0.166667,
+       -0.166667, -0.166667, -0.166667, -0.166667, -0.166667, -0.166667,...
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.253s
+
+FAILED (failures=1)

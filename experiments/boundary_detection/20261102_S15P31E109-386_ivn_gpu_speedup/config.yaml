@@ -1,0 +1,20 @@
+# S15P31E109-386 IVN extraction speedups. Model, sampling and windows are fixed by the original extractor.
+original_extractor: experiments/boundary_detection/20261021_nokey_internvideo_next_features/extract.py
+stored_reference_run: experiments/boundary_detection/20261021_nokey_internvideo_next_features/runs/20261021_ivn_large_v1
+model: revliter/internvideo_next_large_p14_res224_f16
+revision: b14495944fe821fbc2fbdd7f01404508ba0d5a6f
+precision: fp16
+sampling: {fps: 4, size: 224, crop: centre, window_frames: 16, window_s: 4, stride_s: 1, centre_position: 8}
+outputs: [centre, clip]   # (n_seconds, 1024) each
+ablation_videos: [sha256-714664eea0a8, sha256-6ab41cfcdba4, sha256-03c4a9ca683f]
+switches:
+  sdpa: torch.nn.functional.scaled_dot_product_attention in place of the naive attention (not bit-identical in fp16)
+  gpu_prep: uint8 frames uploaded once; window gather and ImageNet normalisation on the GPU in fp32, then fp16
+  nvdec: ffmpeg -hwaccel cuda; fps/scale/crop filters unchanged
+  pipeline: next video decoded in a thread while the current one is encoded
+  batch: [4, 8, 16]
+equivalence_check:
+  features: bit identity, per-second cosine, max absolute difference vs stored features
+  candidates: window change w in {2, 3} on L2-normalised centre/clip, ranked_peaks gap 3 s, 2/4/8 per minute
+timing: time.perf_counter wall clock, torch.cuda.synchronize at GPU stage boundaries, model load and warm-up excluded
+paid_model_calls: 0

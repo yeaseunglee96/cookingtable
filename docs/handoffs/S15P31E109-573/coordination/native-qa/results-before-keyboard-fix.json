@@ -1,0 +1,160 @@
+{
+  "observed_at_kst": "2026-11-11T22:58:55+09:00",
+  "source_commit": "1f88b7f3a07fb82c74674bb2cf98e715be3da5e8",
+  "apk_sha256": "77829013896f8f2e96a72a5ded589054201752cc42c87dd76e6dd7daaa50d702",
+  "environment": {
+    "kind": "Android emulator, not physical device",
+    "api": 36,
+    "image": "google_apis/x86_64 revision7",
+    "emulator": "37.2.13.0",
+    "acceleration": "WHPX 10.0.26200",
+    "graphics": "swiftshader",
+    "density_dpi": 480,
+    "base_px": [
+      1080,
+      2340
+    ],
+    "fold_cover_override_px": [
+      1248,
+      1972
+    ],
+    "fold_open_override_px": [
+      1848,
+      2448
+    ],
+    "limits": "Samsung One UI, hinge/posture sensors and physical keyboard/touch/device performance not represented. iOS not represented."
+  },
+  "verified": [
+    "APK signature check, install Success, cold Activity launch Status ok",
+    "Welcome→three onboarding pages→Kakao/Google/guest chooser→guest home",
+    "Public pre-labeled216s sample→seven steps and thumbnails; no new model inference",
+    "Playback initially paused; scroll kept paused frame",
+    "First confirmation0/7→1/7, label edit cleared confirmation to0/7",
+    "Native editor accepted _QA append and removal",
+    "Resolution changes retained screen state; no horizontal overflow observed in captured portions"
+  ],
+  "defects": [
+    {
+      "id": "native-keyboard-obscures-label",
+      "screenshot": "14-edit-keyboard.png",
+      "description": "Focused label input completely hidden behind Android keyboard while fixed player consumes upper viewport",
+      "status": "app fixed in41d7d50df6/a37b77131e; rebuilt native retest pending"
+    },
+    {
+      "id": "sample-progress-implies-new-analysis",
+      "screenshot": "09-sample-split.png",
+      "description": "Sample uses prepared labels but progress described finding scene changes",
+      "status": "sample-only text fixed in a37 checkpoint; browser checked, native retest pending"
+    }
+  ],
+  "environment_incidents": [
+    "System UI not responding during first launch; chose Wait and recovered. No ReactNativeJS/AndroidRuntime error observed in scoped log sample. Not attributed to app without evidence.",
+    "First boot/build contention; emulator stopped normally and restarted after build; later boot completed74.37s. Not a physical device performance measurement."
+  ],
+  "excluded_evidence": [
+    "08-sample.xml is stale previous-page XML because dump failed. Excluded;08 screenshot shows real sample page. Helper now uses unique filenames and rejects failed fresh dumps.",
+    "10-sample-result XML dump failed idle check; only screenshot was retained.",
+    "16-fold-cover screenshot captured before wm resize settled and is1080x2340; use17-fold-cover-stable for1248x1972."
+  ],
+  "images": [
+    {
+      "file": "01-launch.png",
+      "width_px": 1080,
+      "height_px": 2340
+    },
+    {
+      "file": "02-after-system-wait.png",
+      "width_px": 1080,
+      "height_px": 2340
+    },
+    {
+      "file": "03-onboarding.png",
+      "width_px": 1080,
+      "height_px": 2340
+    },
+    {
+      "file": "04-onboarding2.png",
+      "width_px": 1080,
+      "height_px": 2340
+    },
+    {
+      "file": "05-onboarding3.png",
+      "width_px": 1080,
+      "height_px": 2340
+    },
+    {
+      "file": "06-after-onboarding.png",
+      "width_px": 1080,
+      "height_px": 2340
+    },
+    {
+      "file": "07-guest-home.png",
+      "width_px": 1080,
+      "height_px": 2340
+    },
+    {
+      "file": "08-sample.png",
+      "width_px": 1080,
+      "height_px": 2340
+    },
+    {
+      "file": "09-sample-split.png",
+      "width_px": 1080,
+      "height_px": 2340
+    },
+    {
+      "file": "10-sample-result.png",
+      "width_px": 1080,
+      "height_px": 2340
+    },
+    {
+      "file": "11-sample-steps.png",
+      "width_px": 1080,
+      "height_px": 2340
+    },
+    {
+      "file": "12-one-confirmed.png",
+      "width_px": 1080,
+      "height_px": 2340
+    },
+    {
+      "file": "13-step-editor.png",
+      "width_px": 1080,
+      "height_px": 2340
+    },
+    {
+      "file": "14-edit-keyboard.png",
+      "width_px": 1080,
+      "height_px": 2340
+    },
+    {
+      "file": "15-before-fold.png",
+      "width_px": 1080,
+      "height_px": 2340
+    },
+    {
+      "file": "16-fold-cover.png",
+      "width_px": 1080,
+      "height_px": 2340
+    },
+    {
+      "file": "17-fold-cover-stable.png",
+      "width_px": 1248,
+      "height_px": 1972
+    },
+    {
+      "file": "18-fold-open.png",
+      "width_px": 1848,
+      "height_px": 2448
+    }
+  ],
+  "not_verified": [
+    "Native server review submission under actual user login",
+    "Actual OAuth provider login",
+    "Actual user video inference",
+    "Final app code keyboard fix",
+    "Physical Galaxy/Fold/iPhone",
+    "Fold physical transitions/hinge",
+    "Native email deep link from external mail"
+  ]
+}

@@ -1,0 +1,765 @@
+{
+ "schema_version": "1.0",
+ "id": "S15P31E109-373",
+ "title": "위젯 에셋·서버 지표 한눈에·자세히 전환과 작업 상황 화면·작업 관리자 수집기",
+ "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-373",
+ "issues": [
+  {
+   "key": "S15P31E109-373",
+   "url": "https://ssafy.atlassian.net/browse/S15P31E109-373",
+   "relation": "구현"
+  },
+  {
+   "key": "S15P31E109-344",
+   "url": "https://ssafy.atlassian.net/browse/S15P31E109-344",
+   "relation": "선행(서버 화면 시안 A)"
+  },
+  {
+   "key": "S15P31E109-376",
+   "url": "https://ssafy.atlassian.net/browse/S15P31E109-376",
+   "relation": "참고(작업 관리자를 쓴 처리 시간 측정)"
+  }
+ ],
+ "snapshot": {
+  "head": "22ed6bb01d9e95d7fad5a9955f6671de00e181b1",
+  "dirty": false,
+  "digest": "13acb6d4d17d6712a729b4956fd9c0599a2c3baee077ff6eeaad6de65a0cf4a3",
+  "mode": "commit-blob-hashes"
+ },
+ "sources": {
+  "toggle-ui": {
+   "path": "tools/admin_dashboard/app.js",
+   "sha256": "5d62981742b9dcc5802b7b4e650122b050b44046ad2d028fb9be6370710ed426",
+   "start_line": 694,
+   "end_line": 698,
+   "commit": "576fab06ee8fee70ae0d3a98ffd831c86ed111b0"
+  },
+  "toggle-bind": {
+   "path": "tools/admin_dashboard/app.js",
+   "sha256": "5d62981742b9dcc5802b7b4e650122b050b44046ad2d028fb9be6370710ed426",
+   "start_line": 722,
+   "end_line": 732,
+   "commit": "576fab06ee8fee70ae0d3a98ffd831c86ed111b0"
+  },
+  "load-order": {
+   "path": "tools/admin_dashboard/index.html",
+   "sha256": "76ddfc33daeb7356b867992fa648142dcc52717405820386386d0b15b735a4e1",
+   "start_line": 11,
+   "end_line": 18,
+   "commit": "576fab06ee8fee70ae0d3a98ffd831c86ed111b0"
+  },
+  "glance-data": {
+   "path": "tools/admin_dashboard/server_view.js",
+   "sha256": "b736fa27f469ec564e2d3cb38e9ef1a9ee984e3d0eff37feabe7f232492230ce",
+   "start_line": 146,
+   "end_line": 164,
+   "commit": "576fab06ee8fee70ae0d3a98ffd831c86ed111b0"
+  },
+  "glance-cards": {
+   "path": "tools/admin_dashboard/server_view.js",
+   "sha256": "b736fa27f469ec564e2d3cb38e9ef1a9ee984e3d0eff37feabe7f232492230ce",
+   "start_line": 165,
+   "end_line": 191,
+   "commit": "576fab06ee8fee70ae0d3a98ffd831c86ed111b0"
+  },
+  "glance-bind": {
+   "path": "tools/admin_dashboard/server_view.js",
+   "sha256": "b736fa27f469ec564e2d3cb38e9ef1a9ee984e3d0eff37feabe7f232492230ce",
+   "start_line": 192,
+   "end_line": 216,
+   "commit": "576fab06ee8fee70ae0d3a98ffd831c86ed111b0"
+  },
+  "w-card": {
+   "path": "tools/admin_dashboard/widgets.js",
+   "sha256": "deca4fe4fc33e2faa2c6f754c831ebe5c089464a7b37d9104589f35378319b5e",
+   "start_line": 19,
+   "end_line": 32,
+   "commit": "576fab06ee8fee70ae0d3a98ffd831c86ed111b0"
+  },
+  "w-parts": {
+   "path": "tools/admin_dashboard/widgets.js",
+   "sha256": "deca4fe4fc33e2faa2c6f754c831ebe5c089464a7b37d9104589f35378319b5e",
+   "start_line": 33,
+   "end_line": 88,
+   "commit": "576fab06ee8fee70ae0d3a98ffd831c86ed111b0"
+  },
+  "w-intro": {
+   "path": "tools/admin_dashboard/widgets.js",
+   "sha256": "deca4fe4fc33e2faa2c6f754c831ebe5c089464a7b37d9104589f35378319b5e",
+   "start_line": 89,
+   "end_line": 126,
+   "commit": "576fab06ee8fee70ae0d3a98ffd831c86ed111b0"
+  },
+  "w-tokens": {
+   "path": "tools/admin_dashboard/widgets.css",
+   "sha256": "b8e0cc1ae8b5393f84cd22db9c7bfbb2f970586e1b3738a5cf2ff9c1b2b943ed",
+   "start_line": 1,
+   "end_line": 27,
+   "commit": "576fab06ee8fee70ae0d3a98ffd831c86ed111b0"
+  },
+  "w-intro-css": {
+   "path": "tools/admin_dashboard/widgets.css",
+   "sha256": "b8e0cc1ae8b5393f84cd22db9c7bfbb2f970586e1b3738a5cf2ff9c1b2b943ed",
+   "start_line": 151,
+   "end_line": 176,
+   "commit": "576fab06ee8fee70ae0d3a98ffd831c86ed111b0"
+  },
+  "rule": {
+   "path": "tools/admin_dashboard/DESIGN_SYSTEM.md",
+   "sha256": "a9e3e9cee997f115e3e5021dc28deebbdea157eb46c969b68f7b622b38b52b53",
+   "start_line": 85,
+   "end_line": 118,
+   "commit": "576fab06ee8fee70ae0d3a98ffd831c86ed111b0"
+  },
+  "jobs-nav": {
+   "path": "tools/admin_dashboard/app.js",
+   "sha256": "b95d14724bb8f248d776d91fdb988f24599640d1fa3dace30c433dbb3986a944",
+   "start_line": 70,
+   "end_line": 77,
+   "commit": "22ed6bb01d9e95d7fad5a9955f6671de00e181b1"
+  },
+  "jobs-page": {
+   "path": "tools/admin_dashboard/app.js",
+   "sha256": "b95d14724bb8f248d776d91fdb988f24599640d1fa3dace30c433dbb3986a944",
+   "start_line": 736,
+   "end_line": 743,
+   "commit": "22ed6bb01d9e95d7fad5a9955f6671de00e181b1"
+  },
+  "jobs-route": {
+   "path": "tools/admin_dashboard/app.js",
+   "sha256": "b95d14724bb8f248d776d91fdb988f24599640d1fa3dace30c433dbb3986a944",
+   "start_line": 757,
+   "end_line": 767,
+   "commit": "22ed6bb01d9e95d7fad5a9955f6671de00e181b1"
+  },
+  "jobs-files": {
+   "path": "tools/admin_dashboard/index.html",
+   "sha256": "f1bf331afb5dd268d0e1250f1d2715b5b70245b8baf6f8e09943ccfcc3d5a706",
+   "start_line": 11,
+   "end_line": 22,
+   "commit": "22ed6bb01d9e95d7fad5a9955f6671de00e181b1"
+  },
+  "jv-load": {
+   "path": "tools/admin_dashboard/jobs_view.js",
+   "sha256": "7c9adf94ccd1dce5c878449d4b76090055be5e548134c31a86d369179710efc8",
+   "start_line": 77,
+   "end_line": 107,
+   "commit": "22ed6bb01d9e95d7fad5a9955f6671de00e181b1"
+  },
+  "jv-machine": {
+   "path": "tools/admin_dashboard/jobs_view.js",
+   "sha256": "7c9adf94ccd1dce5c878449d4b76090055be5e548134c31a86d369179710efc8",
+   "start_line": 17,
+   "end_line": 57,
+   "commit": "22ed6bb01d9e95d7fad5a9955f6671de00e181b1"
+  },
+  "jv-board": {
+   "path": "tools/admin_dashboard/jobs_view.js",
+   "sha256": "7c9adf94ccd1dce5c878449d4b76090055be5e548134c31a86d369179710efc8",
+   "start_line": 59,
+   "end_line": 75,
+   "commit": "22ed6bb01d9e95d7fad5a9955f6671de00e181b1"
+  },
+  "jobs-css": {
+   "path": "tools/admin_dashboard/jobs.css",
+   "sha256": "78c96c203bc0bf188185d747fa72391a716d276571685935624543766e0b5f81",
+   "start_line": 1,
+   "end_line": 20,
+   "commit": "22ed6bb01d9e95d7fad5a9955f6671de00e181b1"
+  },
+  "m-spec": {
+   "path": "tools/job_monitor/monitor.py",
+   "sha256": "a7cabf63ff7bf55f4d16da73b9e456a6520b1307da0005b2e0feb87874ea853d",
+   "start_line": 86,
+   "end_line": 136,
+   "commit": "22ed6bb01d9e95d7fad5a9955f6671de00e181b1"
+  },
+  "m-snapshot": {
+   "path": "tools/job_monitor/monitor.py",
+   "sha256": "a7cabf63ff7bf55f4d16da73b9e456a6520b1307da0005b2e0feb87874ea853d",
+   "start_line": 230,
+   "end_line": 294,
+   "commit": "22ed6bb01d9e95d7fad5a9955f6671de00e181b1"
+  },
+  "m-serve": {
+   "path": "tools/job_monitor/monitor.py",
+   "sha256": "a7cabf63ff7bf55f4d16da73b9e456a6520b1307da0005b2e0feb87874ea853d",
+   "start_line": 308,
+   "end_line": 334,
+   "commit": "22ed6bb01d9e95d7fad5a9955f6671de00e181b1"
+  },
+  "m-push": {
+   "path": "tools/job_monitor/monitor.py",
+   "sha256": "a7cabf63ff7bf55f4d16da73b9e456a6520b1307da0005b2e0feb87874ea853d",
+   "start_line": 337,
+   "end_line": 371,
+   "commit": "22ed6bb01d9e95d7fad5a9955f6671de00e181b1"
+  },
+  "m-main": {
+   "path": "tools/job_monitor/monitor.py",
+   "sha256": "a7cabf63ff7bf55f4d16da73b9e456a6520b1307da0005b2e0feb87874ea853d",
+   "start_line": 374,
+   "end_line": 393,
+   "commit": "22ed6bb01d9e95d7fad5a9955f6671de00e181b1"
+  },
+  "deploy-link": {
+   "path": "tools/admin_dashboard/deploy.sh",
+   "sha256": "bcf3f1e2a726f824cdb513146775721abab3167489f0382316b76b8438afc8bf",
+   "start_line": 12,
+   "end_line": 25,
+   "commit": "22ed6bb01d9e95d7fad5a9955f6671de00e181b1"
+  },
+  "m-redact": {
+   "path": "tools/job_monitor/monitor.py",
+   "sha256": "a7cabf63ff7bf55f4d16da73b9e456a6520b1307da0005b2e0feb87874ea853d",
+   "start_line": 35,
+   "end_line": 52,
+   "commit": "22ed6bb01d9e95d7fad5a9955f6671de00e181b1"
+  },
+  "m-test": {
+   "path": "tools/job_monitor/test_monitor.py",
+   "sha256": "34dd3349d77730ef7e13b5abb4cc8721c67fba9eb13972fdcccdbcf31c168cae",
+   "start_line": 1,
+   "end_line": 111,
+   "commit": "22ed6bb01d9e95d7fad5a9955f6671de00e181b1"
+  }
+ },
+ "steps": [
+  {
+   "id": "rule",
+   "title": "먼저 규칙: 두 에셋을 언제 쓰나",
+   "source_ids": [
+    "rule"
+   ],
+   "explanation": "DESIGN_SYSTEM.md 9절이 이번 변경의 기준입니다. 숫자 하나와 기준선 하나로 판단이 끝나면 위젯 에셋, 시간축이나 비교가 필요하면 기존 M3 에셋을 씁니다. 같은 정보를 두 모양으로 보여 줄 때는 「한눈에 / 자세히」 전환을 두고 같은 값·판정을 쓰게 합니다.",
+   "input": "화면에서 사람이 하려는 일",
+   "output": "어느 부품 묶음을 쓸지",
+   "reason": "사용자가 기존 M3 에셋과 새 위젯 에셋을 둘 다 유지하고 상황에 따라 쓰기를 원함",
+   "question": "개요 화면의 큰 숫자 카드는 어느 쪽이 맞나요?",
+   "answer": "영상 수·실험 수처럼 숫자 하나로 끝나는 칸은 위젯 쪽 질문 1에 해당합니다. 이번 Task에서는 바꾸지 않았고 후속 후보로 남겼습니다.",
+   "next": [
+    "toggle-ui"
+   ]
+  },
+  {
+   "id": "toggle-ui",
+   "title": "서버 화면의 전환 버튼",
+   "source_ids": [
+    "toggle-ui"
+   ],
+   "explanation": "app.js의 pageServer()가 「지표」 제목 옆에 한눈에/자세히 분할 버튼을 그리고, serverView() 값에 따라 ServerBento.widgets()(새 위젯) 또는 ServerBento.html()(기존 시안 A) 중 하나를 넣습니다.",
+   "input": "serverView()가 돌려준 'glance' 또는 'detail'",
+   "output": "지표 구역 HTML",
+   "reason": "기존 그래프를 지우지 않고 같은 자리에서 고를 수 있게",
+   "question": "처음 들어오면 어느 쪽이 보이나요?",
+   "answer": "저장된 값이 없으면 'glance'(한눈에)입니다. 'detail'이 저장된 경우에만 자세히가 보입니다.",
+   "next": [
+    "toggle-bind"
+   ]
+  },
+  {
+   "id": "toggle-bind",
+   "title": "버튼 연결과 브라우저 기억",
+   "source_ids": [
+    "toggle-bind"
+   ],
+   "explanation": "bindServer()가 버튼을 누르면 store.set('admin-server-view')로 고른 보기를 localStorage에 적고 render(true)로 화면을 다시 그립니다. 그다음 보기별로 ServerBento.bind(기존 그래프 크기 맞춤·툴팁) 또는 ServerBento.bindWidgets(위젯 등장·작업 넘기기)를 cleanup에 넣어 화면을 떠날 때 정리합니다.",
+   "input": "버튼의 data-v",
+   "output": "localStorage 'admin-server-view', 다시 그린 화면",
+   "reason": "다음에 열어도 고른 보기를 유지",
+   "question": "localStorage를 못 쓰는 브라우저에서는요?",
+   "answer": "store.get/set이 예외를 삼키므로 기본값 한눈에로 동작하고, 누를 때마다 그 화면에서만 바뀝니다.",
+   "next": [
+    "load-order"
+   ]
+  },
+  {
+   "id": "load-order",
+   "title": "파일을 읽는 순서",
+   "source_ids": [
+    "load-order"
+   ],
+   "explanation": "index.html에서 widgets.css를 server.css 다음에, widgets.js를 server_view.js보다 먼저 읽습니다. server_view.js가 window.Widgets를 쓰기 때문입니다. deploy.sh 배포 목록에도 두 파일을 더했습니다.",
+   "input": "없음",
+   "output": "window.Widgets가 준비된 뒤 server_view.js 실행",
+   "reason": "인라인 스크립트를 막는 서버 CSP(script-src 'self')를 지키면서 파일로 나눔",
+   "question": "순서가 바뀌면 어떻게 되나요?",
+   "answer": "server_view.js의 widgets()가 W.card를 부를 때 undefined라 한눈에 화면이 그려지지 않습니다. test_widgets.cjs가 순서를 검사합니다.",
+   "next": [
+    "glance-data"
+   ]
+  },
+  {
+   "id": "glance-data",
+   "title": "한눈에 화면이 쓰는 값",
+   "source_ids": [
+    "glance-data"
+   ],
+   "explanation": "server_view.js 위쪽의 기존 예시 생성기(seed 109, NOW·cpu·reqHour·judge)를 그대로 씁니다. 새로 만든 것은 대기열 QUEUE 목록과 jobBody(i)뿐이며, 이 값들도 기존 「지금 서버에서 도는 일」 카드의 글자를 옮긴 것입니다. 예상 시간은 영상 길이 312초 × 처리 배율 1.8 = 562초(09:22)로 계산합니다.",
+   "input": "기존 예시 값",
+   "output": "지금 도는 일 카드 HTML",
+   "reason": "두 보기가 같은 값을 보여야 전환이 의미 있음",
+   "question": "이 값들은 실제 서버 값인가요?",
+   "answer": "아닙니다. 서버에 지표 수집 장치가 아직 없어 기존과 같은 예시 값이고, 카드마다 「예시」가 붙습니다.",
+   "next": [
+    "glance-cards"
+   ]
+  },
+  {
+   "id": "glance-cards",
+   "title": "일곱 카드 조립",
+   "source_ids": [
+    "glance-cards"
+   ],
+   "explanation": "widgets()가 W.card로 버스트 잔량(게이지, 안전선 40%), 지금 도는 일(2칸), 메모리(눈금 링, 경고 80%), 들어오는 요청(12개 막대), 디스크(미터), 24시간 CPU(30분 점 격자, 2칸), 지금 볼 것(어두운 카드)을 차례로 만듭니다. 판정 배지는 기존 judge를 그대로 넘깁니다.",
+   "input": "NOW, cpu, reqHour, judge, jobs",
+   "output": "data-w-server 격자 HTML",
+   "reason": "참고 영상의 위젯 하나를 서버 지표 하나에 대응",
+   "question": "24시간 CPU 점이 파란 기준은?",
+   "answer": "그 30분 칸 안에 방법론 체크 구간(jobs)이 한 점이라도 겹치면 파랑입니다. 진하기는 그 칸의 평균 CPU입니다.",
+   "next": [
+    "w-card"
+   ]
+  },
+  {
+   "id": "w-card",
+   "title": "카드 틀과 예시 표시",
+   "source_ids": [
+    "w-card"
+   ],
+   "explanation": "widgets.js의 head()가 제목 앞 파란 점, 실행 중 표시(eq), 「예시」 배지, 오른쪽 판정 배지 또는 보조 글을 만들고 card()가 그것을 section으로 감쌉니다. 제목은 esc()로 이스케이프합니다.",
+   "input": "{title, example, state, aside, span, night}",
+   "output": "카드 HTML",
+   "reason": "모든 위젯이 같은 머리줄 규칙을 따르게",
+   "question": "aside는 이스케이프하나요?",
+   "answer": "하지 않습니다. 부르는 쪽 코드가 만든 고정 글(예: 1 / 4)만 넘기고, 사용자 입력은 넘기지 않습니다.",
+   "next": [
+    "w-parts"
+   ]
+  },
+  {
+   "id": "w-parts",
+   "title": "부품: 게이지·링·막대·미터·점",
+   "source_ids": [
+    "w-parts"
+   ],
+   "explanation": "gauge()는 0~1로 자른 값을 data-w-gauge에 두고 paintGauge()가 SVG 호 길이와 점 위치를 계산합니다. ring()은 60눈금 중 비율만큼 hit, 경고 위치 하나를 thr로 칠합니다. bars()는 가장 큰 값 기준 높이(--h)이고 마지막 칸이 '지금'입니다. meters()와 dots()는 CSS 변수(--w, --o)로 채움을 넘깁니다.",
+   "input": "값과 기준선",
+   "output": "부품 HTML",
+   "reason": "값 계산은 화면 코드, 모양은 부품이 맡도록 분리",
+   "question": "값이 1을 넘으면?",
+   "answer": "clamp01로 0~1에 잘라서 그립니다. test_widgets.cjs가 1.7 → 1, -2 → 0을 확인합니다.",
+   "next": [
+    "w-intro"
+   ]
+  },
+  {
+   "id": "w-intro",
+   "title": "처음 한 번만 움직이기",
+   "source_ids": [
+    "w-intro",
+    "glance-bind"
+   ],
+   "explanation": "intro(root, play)가 .w-intro를 붙여 카드를 숨기고 80ms 간격으로 떠오르게 한 뒤, 숫자를 0부터 올리고 게이지를 그리고 눈금을 22ms 간격으로 켭니다. bindWidgets()는 introShown으로 첫 방문에만 play=true를 넘기고, 작업 넘기기 버튼(data-job)을 연결합니다. 반환한 정리 함수는 남은 타이머를 지우고 settle()로 최종 상태를 맞춥니다.",
+   "input": "화면 루트, 처음 여부",
+   "output": "애니메이션, 정리 함수",
+   "reason": "공개 경로 재확인 때 render(true)가 다시 불려도 움직임이 반복되지 않게",
+   "question": "움직임 줄이기 설정이면?",
+   "answer": "reduced()가 참이면 바로 settle()만 하고, CSS도 prefers-reduced-motion에서 애니메이션·전환을 끕니다.",
+   "next": [
+    "w-tokens"
+   ]
+  },
+  {
+   "id": "w-tokens",
+   "title": "색 토큰과 테마",
+   "source_ids": [
+    "w-tokens",
+    "w-intro-css"
+   ],
+   "explanation": "widgets.css는 --w-* 토큰만 씁니다. 밝게는 오프화이트 카드와 코발트 포인트, 어둡게는 차콜 카드와 밝은 보라 포인트이며, 기존 대시보드의 자동·밝게·어둡게 선택(data-theme, prefers-color-scheme)을 그대로 따릅니다. 1100px 아래 2열, 600px 아래 1열입니다.",
+   "input": "data-theme 속성, 시스템 설정",
+   "output": "위젯 색",
+   "reason": "기존 M3 토큰을 건드리지 않고 위젯만의 모양을 유지",
+   "question": "기존 화면 색이 바뀌나요?",
+   "answer": "아니요. 모든 규칙이 .w·.w-* 안에서만 적용됩니다.",
+   "next": [
+    "jobs-route"
+   ]
+  },
+  {
+   "id": "jobs-route",
+   "title": "작업 상황 화면의 입구",
+   "source_ids": [
+    "jobs-nav",
+    "jobs-page",
+    "jobs-route"
+   ],
+   "explanation": "app.js의 PAGES에 { id: \"jobs\", label: \"작업 상황\" }을 더해 왼쪽 레일 여덟째 칸(#/jobs)이 생깁니다. render()가 주소의 page가 jobs이면 pageJobs()로 머리글과 window.JobsView.html()을 넣고, bindJobs()가 JobsView.bind(main, 다시 그리기)가 돌려준 정리 함수를 cleanup에 넣습니다. 다시 그리기는 아직 jobs 화면에 있을 때만 render(true)를 부릅니다.",
+   "input": "주소 #/jobs",
+   "output": "상황판·작업 관리자 화면, 화면을 떠날 때 지울 타이머",
+   "reason": "기존 서버 화면(07)은 예시 값이고, 실제로 누가 무엇을 돌리는지 볼 곳이 없었음",
+   "question": "다른 화면으로 옮겨 가면 10초 갱신은 멈추나요?",
+   "answer": "네. render()가 새 화면을 그리기 전에 cleanup을 비우며 bind가 돌려준 함수를 부르고, 그 함수가 alive=false·clearTimeout으로 다음 읽기를 막습니다. 이미 시작된 fetch가 끝나도 alive가 거짓이라 다시 그리지 않습니다.",
+   "next": [
+    "jobs-load"
+   ]
+  },
+  {
+   "id": "jobs-load",
+   "title": "live/state.json을 10초마다 읽기",
+   "source_ids": [
+    "jv-load",
+    "jobs-files"
+   ],
+   "explanation": "jobs_view.js의 load()가 같은 주소 아래 live/state.json을 cache: no-store로 받습니다. 성공하면 last.state를 바꾸고, 실패하면 이전 state를 그대로 두고 err만 적습니다. bind()의 tick은 읽기 → 다시 그리기 → 10초 뒤 다시 tick 순서이며, 처음 들어올 때만 바로 읽습니다. index.html은 jobs_view.js를 app.js보다 먼저 읽어 window.JobsView가 준비되게 합니다.",
+   "input": "/admin/live/state.json(서버 수집기가 5초마다 씀)",
+   "output": "last = {state, err, at}",
+   "reason": "서버 CSP(connect-src 'self')를 지키려고 같은 출처의 정적 파일 하나만 읽음",
+   "question": "서버 수집기가 멈추면 화면은 어떻게 되나요?",
+   "answer": "파일은 남아 있으므로 마지막 값이 계속 보입니다. 대신 PC 칸은 age_s가 30초를 넘으면 「N 전 값」 주의 배지가 붙습니다. 서버 칸 자체의 오래됨은 at 시각으로만 보입니다(따로 배지는 없음).",
+   "next": [
+    "jobs-machine"
+   ]
+  },
+  {
+   "id": "jobs-machine",
+   "title": "PC·서버 칸: 등록된 작업과 등록 안 된 프로세스",
+   "source_ids": [
+    "jv-machine",
+    "jobs-css"
+   ],
+   "explanation": "machine(m, title)이 한 컴퓨터의 CPU·메모리·GPU 미터, 등록된 작업(이름·왜·맡은 이·CPU·메모리·GPU 메모리·경과·프로세스 수·종료 코드), 등록 안 된 프로세스(전체 CPU 3% 이상, 최대 8개)를 그립니다. 모든 글은 esc()로 이스케이프합니다. 상태 글자는 STATE 표(실행 중·끝남·실패·프로세스 없음)로 바꾸고, exit_unknown이 참인 끝난 작업은 「끝남(종료 코드 모름)」으로 씁니다. jobs.css는 app.css의 M3 색 역할만 쓰고 글자는 13px 이상입니다.",
+   "input": "state.pc, state.server",
+   "output": "두 칸의 HTML",
+   "reason": "'누가 왜 CPU를 쓰는가'를 명세가 있는 작업과 없는 프로세스로 나눠 보여 주기",
+   "question": "명령 줄에 비밀이 들어 있으면 화면에 보이나요?",
+   "answer": "이 화면은 받은 그대로 보여 주지만, 보내는 쪽 monitor.py의 redact()가 먼저 -i 경로·.pem 경로·key가 든 경로·KEY=/TOKEN= 값·--token/--password 값을 「…」로 바꿉니다. 그 목록에 없는 모양의 비밀은 그대로 보이므로 비밀을 명령 인자로 넘기지 않아야 합니다.",
+   "next": [
+    "jobs-board"
+   ]
+  },
+  {
+   "id": "jobs-board",
+   "title": "상황판: 목표·합격선·세션별 진행",
+   "source_ids": [
+    "jv-board"
+   ],
+   "explanation": "board(st)는 state.status(=PC가 보낸 status.json)의 goal, question, passline[{name, rule, fixed}], next_decision, eta, items[{who, where, what, why, progress, result, state, pass}]를 그립니다. fixed가 아닌 합격선에는 「임시」 배지가, pass 값에는 PASS 표의 색이 붙습니다. status.json은 손으로(또는 세션이) 쓰는 파일이고 이 코드가 만들지 않습니다.",
+   "input": "state.status",
+   "output": "상황판 HTML",
+   "reason": "기다리다 잊었을 때 지금 목표와 판정 기준을 한곳에서 보기",
+   "question": "status.json의 형식이 틀리면요?",
+   "answer": "빠진 배열은 || []로 비워 그리고, 없는 글은 esc()가 빈 글로 바꿉니다. 형식 검사는 없으므로 이름이 틀린 필드는 조용히 안 보입니다.",
+   "next": [
+    "m-redact"
+   ]
+  },
+  {
+   "id": "m-redact",
+   "title": "화면에 보내기 전에 명령 줄 가리기",
+   "source_ids": [
+    "m-redact",
+    "m-test"
+   ],
+   "explanation": "REDACT는 (정규식, 바꿀 글) 다섯 쌍입니다. ① 줄 처음이나 공백 뒤 -i 다음 인자(따옴표 경로 포함) ② --token·--password·--passwd·--secret·--api-key 뒤 값(=나 공백) ③ 이름에 key·token·password·passwd·secret이 든 NAME= 값 ④ .pem으로 끝나는 경로 ⑤ / 또는 \\가 있고 key가 든 낱말. redact()는 이것을 차례로 적용해 모두 「…」로 바꿉니다. 원본 명세 파일은 바꾸지 않고 snapshot()이 내보낼 때만 씁니다. test_monitor.py가 가리기 5개, attach 끝남·lost 유지·6시간 숨김·자식 합계 4개를 시험합니다.",
+   "input": "명령 줄 글(없으면 None)",
+   "output": "가린 글(None이면 빈 글)",
+   "reason": "리뷰 질문: 등록 안 된 프로세스 목록에 push 자신의 ssh -i 키 경로가 보일 수 있었음",
+   "question": "python -I 같은 대문자 I도 가려지나요?",
+   "answer": "아닙니다. ①은 대소문자를 구분하는 소문자 -i만 봅니다. test_ordinary_command_unchanged가 python -I … 명령이 그대로임을 확인합니다.",
+   "next": [
+    "m-spec"
+   ]
+  },
+  {
+   "id": "m-spec",
+   "title": "작업 명세 붙이기: run·attach",
+   "source_ids": [
+    "m-spec"
+   ],
+   "explanation": "monitor.py run은 -- 뒤 명령을 Popen으로 띄운 뒤 그 pid로 명세(id·name·purpose·owner·goal·cmd·cwd·pid·host·started·state)를 작업 등록 폴더에 JSON 하나로 씁니다. 끝나면 state를 done/failed, exit·ended를 채워 다시 씁니다. attach는 이미 도는 pid에 같은 명세만 씁니다(attached: true). load_jobs()는 각 명세에 파일 위치 _path를 붙여 돌려주고, 끝난 지 6시간(KEEP_DONE_S) 넘은 명세는 화면에서 뺍니다(파일은 지우지 않음).",
+   "input": "--name·--purpose·--owner·--goal, 명령 또는 --pid",
+   "output": "~/.robotable-jobs/<id>.json(서버는 /var/lib/robotable-monitor/jobs)",
+   "reason": "프로세스 이름만으로는 무엇을 왜 하는지 알 수 없음",
+   "question": "attach한 작업이 끝나면 어떻게 보이나요?",
+   "answer": "다음 단계 snapshot()이 그 pid를 못 찾는 첫 순간을 ended로 명세 파일에 적고 done·exit_unknown으로 바꿉니다. 화면에는 「끝남(종료 코드 모름)」으로 보이고 6시간 뒤 빠집니다.",
+   "next": [
+    "m-snapshot"
+   ]
+  },
+  {
+   "id": "m-snapshot",
+   "title": "한 번 재기: 프로세스 나무로 작업별 합계",
+   "source_ids": [
+    "m-snapshot"
+   ],
+   "explanation": "snapshot()은 probe.sample()(리눅스는 /proc, 윈도우는 psutil)로 전체 CPU·메모리와 프로세스 표를, gpu_info()로 nvidia-smi 값을 얻습니다. 명세마다 tree()로 그 pid와 모든 자식 pid를 모아 CPU·메모리·GPU 메모리를 더합니다. 실행 중인데 프로세스가 없으면, attach 명세는 지금 시각을 ended로 적어 파일에 다시 쓰고(done, exit_unknown) run 명세는 lost로만 보냅니다. 명세 cmd와 등록 안 된 프로세스(CPU 3% 이상, 8개까지)의 명령 줄은 redact()를 거쳐 나갑니다.",
+   "input": "프로세스 표, 명세 목록, nvidia-smi",
+   "output": "{label, hostname, os, at, cpu, ncpu, mem_*, gpu, jobs[], others[]}",
+   "reason": "python 하나가 ffmpeg 여러 개를 띄워도 한 작업으로 합쳐 보기",
+   "question": "attach 작업을 lost로 두지 않고 끝남으로 바꾸는 근거는요?",
+   "answer": "attach는 감시하는 부모가 없어 종료를 기록할 길이 없고, 프로세스가 사라진 것 자체가 끝난 신호입니다. run 작업은 run이 직접 종료 코드를 적으므로, 그 기록 없이 사라졌다면 감시 프로세스가 죽은 이상한 상황이라 lost로 남깁니다.",
+   "next": [
+    "m-serve"
+   ]
+  },
+  {
+   "id": "m-serve",
+   "title": "서버: 합쳐서 state.json 쓰기, PC 값 받기",
+   "source_ids": [
+    "m-serve"
+   ],
+   "explanation": "systemd 서비스 robotable-monitor가 serve --every 5를 돌립니다. 5초마다 서버 snapshot을 재고, live/pc.json(파일 수정 시각으로 age_s 계산)과 live/status.json을 읽어 {at, server, pc, status}를 live/state.json에 원자적으로(임시 파일 → os.replace) 씁니다. receive는 PC가 ssh 표준 입력으로 보낸 줄을 JSON으로 읽어 file이 pc.json·status.json 중 하나이고 data가 객체이며 줄이 2MB 미만일 때만 그 파일을 씁니다.",
+   "input": "서버 프로세스 표, PC가 보낸 줄",
+   "output": "/var/lib/robotable-monitor/live/{state,pc,status}.json",
+   "reason": "화면은 파일 하나만 읽고, 서버에 열린 포트를 새로 만들지 않음(ssh만 씀)",
+   "question": "PC가 다른 파일 이름(예: ../x)을 보내면요?",
+   "answer": "LIVE_FILES 두 이름과 정확히 같을 때만 쓰므로 무시됩니다. 경로를 합치기 전에 이름을 고정 목록과 비교합니다.",
+   "next": [
+    "m-push"
+   ]
+  },
+  {
+   "id": "m-push",
+   "title": "PC: ssh로 계속 보내고 끊기면 다시 붙기",
+   "source_ids": [
+    "m-push"
+   ],
+   "explanation": "push는 저장소 밖 ~/.robotable-monitor.json에서 key(서버 키 파일 경로)·host·status_file·label을 읽습니다. ssh -i key ... 'python3 /opt/robotable-monitor/monitor.py receive'를 창 없이 띄우고, every초마다 pc.json 줄을 쓰고, status_file이 바뀌었을 때만 status.json 줄을 씁니다. ssh가 끊기면(BrokenPipe·OSError) 30초 기다렸다가 다시 붙습니다. PC에서는 예약 작업 RobotableMonitorPush가 pythonw로 이 명령을 띄웁니다.",
+   "input": "PC 프로세스 표, status_file",
+   "output": "ssh 표준 입력으로 보내는 JSON 줄",
+   "reason": "PC는 밖에서 접속할 수 없으므로 PC가 서버로 밀어 보냄",
+   "question": "키 파일 경로가 저장소나 화면에 남나요?",
+   "answer": "경로는 홈 폴더 설정 파일에만 있습니다. push 자신의 ssh 명령 줄이 등록 안 된 프로세스 목록에 올라와도 redact()가 -i 뒤 경로를 「…」로 바꿉니다(test_monitor.py의 test_ssh_key_path).",
+   "next": [
+    "m-main"
+   ]
+  },
+  {
+   "id": "m-main",
+   "title": "하위 명령 고르기(attach 오류 고침)",
+   "source_ids": [
+    "m-main"
+   ],
+   "explanation": "add_subparsers(dest=\"sub\")로 고른 하위 명령 이름을 a.sub에 두고 마지막 줄에서 표로 함수를 고릅니다. 처음에는 dest가 \"cmd\"여서 attach의 --cmd 인자와 같은 칸을 덮어 KeyError가 났습니다(--cmd를 주면 그 문자열, 안 주면 None). 커밋 aa7d80d092가 dest를 sub로 바꿨습니다.",
+   "input": "명령 줄 인자",
+   "output": "cmd_run·cmd_attach·cmd_sample·cmd_serve·cmd_receive·cmd_push 중 하나 실행",
+   "reason": "98 세션이 처리 시간 측정 작업을 attach하다가 오류를 찾음(2026-11-02)",
+   "question": "고친 뒤 실제로 attach가 됐나요?",
+   "answer": "네. 2026-11-02 12:36에 PC에서 --pid 27516 --cmd ...로 attach해 id 20261102-123627-2194b4가 나왔습니다. 자동 시험은 없습니다.",
+   "next": [
+    "deploy-link"
+   ]
+  },
+  {
+   "id": "deploy-link",
+   "title": "배포: 새 파일 두 개와 live 링크",
+   "source_ids": [
+    "deploy-link"
+   ],
+   "explanation": "deploy.sh의 FILES에 jobs.css·jobs_view.js를 더하고 node --check에 jobs_view.js를 넣었습니다. 새 판으로 /var/www/admin_dashboard를 바꾼 뒤 /var/lib/robotable-monitor/live가 있으면 /var/www/admin_dashboard/live로 심볼릭 링크를 다시 겁니다. 그래서 /admin/live/state.json이 수집기 파일을 가리키고, Nginx 비밀번호도 /admin/ 전체처럼 적용됩니다.",
+   "input": "로컬 파일, 서버 수집기 폴더",
+   "output": "/var/www/admin_dashboard/(live 링크 포함)",
+   "reason": "배포할 때마다 이전 판을 옮기므로 링크가 사라지지 않게",
+   "question": "수집기를 설치하기 전에 배포하면요?",
+   "answer": "링크를 만들지 않으므로 /admin/live/state.json이 404이고, 화면은 「값을 읽지 못했습니다(응답 404)」를 보입니다. install_server.sh가 설치할 때 링크를 직접 겁니다.",
+   "next": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "rule",
+   "to": "toggle-ui",
+   "kind": "reading_order",
+   "source_ids": [
+    "rule",
+    "toggle-ui"
+   ]
+  },
+  {
+   "from": "toggle-ui",
+   "to": "glance-cards",
+   "kind": "calls",
+   "source_ids": [
+    "toggle-ui",
+    "glance-cards"
+   ]
+  },
+  {
+   "from": "toggle-bind",
+   "to": "w-intro",
+   "kind": "calls",
+   "source_ids": [
+    "toggle-bind",
+    "glance-bind"
+   ]
+  },
+  {
+   "from": "load-order",
+   "to": "w-card",
+   "kind": "embeds",
+   "source_ids": [
+    "load-order"
+   ]
+  },
+  {
+   "from": "glance-data",
+   "to": "glance-cards",
+   "kind": "data_flow",
+   "source_ids": [
+    "glance-data",
+    "glance-cards"
+   ]
+  },
+  {
+   "from": "glance-cards",
+   "to": "w-card",
+   "kind": "calls",
+   "source_ids": [
+    "glance-cards",
+    "w-card"
+   ]
+  },
+  {
+   "from": "glance-cards",
+   "to": "w-parts",
+   "kind": "calls",
+   "source_ids": [
+    "glance-cards",
+    "w-parts"
+   ]
+  },
+  {
+   "from": "w-intro",
+   "to": "w-tokens",
+   "kind": "reading_order",
+   "source_ids": [
+    "w-intro",
+    "w-intro-css"
+   ]
+  },
+  {
+   "from": "w-tokens",
+   "to": "jobs-route",
+   "kind": "reading_order",
+   "source_ids": [
+    "w-tokens",
+    "jobs-nav"
+   ]
+  },
+  {
+   "from": "jobs-route",
+   "to": "jobs-load",
+   "kind": "calls",
+   "source_ids": [
+    "jobs-page",
+    "jv-load"
+   ]
+  },
+  {
+   "from": "jobs-load",
+   "to": "jobs-machine",
+   "kind": "data_flow",
+   "source_ids": [
+    "jv-load",
+    "jv-machine"
+   ]
+  },
+  {
+   "from": "jobs-load",
+   "to": "jobs-board",
+   "kind": "data_flow",
+   "source_ids": [
+    "jv-load",
+    "jv-board"
+   ]
+  },
+  {
+   "from": "jobs-route",
+   "to": "jobs-load",
+   "kind": "embeds",
+   "source_ids": [
+    "jobs-files"
+   ]
+  },
+  {
+   "from": "m-spec",
+   "to": "m-snapshot",
+   "kind": "data_flow",
+   "source_ids": [
+    "m-spec",
+    "m-snapshot"
+   ]
+  },
+  {
+   "from": "m-snapshot",
+   "to": "m-serve",
+   "kind": "calls",
+   "source_ids": [
+    "m-snapshot",
+    "m-serve"
+   ]
+  },
+  {
+   "from": "m-push",
+   "to": "m-serve",
+   "kind": "data_flow",
+   "source_ids": [
+    "m-push",
+    "m-serve"
+   ]
+  },
+  {
+   "from": "m-serve",
+   "to": "jobs-load",
+   "kind": "http",
+   "source_ids": [
+    "m-serve",
+    "jv-load",
+    "deploy-link"
+   ]
+  },
+  {
+   "from": "m-main",
+   "to": "m-spec",
+   "kind": "calls",
+   "source_ids": [
+    "m-main",
+    "m-spec"
+   ]
+  },
+  {
+   "from": "jobs-board",
+   "to": "m-redact",
+   "kind": "reading_order",
+   "source_ids": [
+    "jv-board",
+    "m-redact"
+   ]
+  },
+  {
+   "from": "m-snapshot",
+   "to": "m-redact",
+   "kind": "calls",
+   "source_ids": [
+    "m-snapshot",
+    "m-redact"
+   ]
+  }
+ ],
+ "action": {
+  "type": "code_reading.open",
+  "method": "GET",
+  "href": "/read/S15P31E109-373",
+  "walkthrough_id": "S15P31E109-373",
+  "snapshot_digest": "13acb6d4d17d6712a729b4956fd9c0599a2c3baee077ff6eeaad6de65a0cf4a3"
+ },
+ "limitations": [
+  "서버 화면(07)의 지표 값은 기존 예시 생성기 값입니다. 작업 상황 화면(08)만 실제 수집 값을 읽습니다.",
+  "위젯 화면 확인은 로컬 serve.py(서버와 같은 CSP)에서 headless Chrome 캡처로 했고 버튼 클릭은 실제 브라우저에서 눌러 보지 않았습니다.",
+  "monitor.py 시험은 test_monitor.py 9개(가리기·attach 끝남, 가짜 프로세스 표)입니다. run·serve·push·receive는 배포된 서버·PC에서 도는 것을 관측했고 리눅스 /proc 경로와 윈도우 psutil 경로의 CPU 계산을 서로 비교하지 않았습니다. 가리기 목록에 없는 모양의 비밀은 가려지지 않습니다.",
+  "jobs_view.js는 node --check(문법)만 했고 test_widgets.cjs 6개는 위젯·서버 화면 시험입니다. 작업 상황 화면의 화면 시험은 없습니다.",
+  "앞 10단계는 커밋 576fab06ee, 뒤 11단계는 22ed6bb01d의 파일 바이트에 고정했습니다. 코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+ ]
+}

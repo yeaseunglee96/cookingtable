@@ -1,0 +1,902 @@
+{
+ "definition": "PREREG.md 4·5절",
+ "videos": 23,
+ "compared_to": "다시 재지 않은 답: 4-13 9B(q9_before), 4-7 27B(b27), 4-7 Sonnet(c_sonnet)",
+ "q9_before": {
+  "team16": 0.6069216757741348,
+  "ek7": 0.42528735632183906
+ },
+ "b27": {
+  "team16": 0.5500910746812386,
+  "ek7": 0.5490968801313629
+ },
+ "c_sonnet": {
+  "team16": 0.7114754098360656,
+  "ek7": 0.7129720853858785
+ },
+ "d9": {
+  "measured": true,
+  "results": 23,
+  "complete": 18,
+  "not_complete": [
+   "sha256-237df28acd31",
+   "sha256-714664eea0a8",
+   "sha256-aa528944a4a3",
+   "sha256-ae125f5dd5b3",
+   "sha256-d9d173a08b13"
+  ],
+  "states": {
+   "ok": 23
+  },
+  "external_api_calls": 0,
+  "model_calls": 69,
+  "failed_calls": 2,
+  "failed_by_stage": {
+   "ko": 2
+  },
+  "finish_reasons": {
+   "read:stop": 23,
+   "recipe:stop": 23,
+   "ko:stop": 21,
+   "ko:length": 2
+  },
+  "served_model": [
+   "d9"
+  ],
+  "team16": {
+   "hit": 1447,
+   "den": 2745,
+   "value": 0.5271402550091074,
+   "step_text_value": 0.7857923497267759,
+   "steps": 176,
+   "human_steps": 302.0,
+   "steps_ratio": 0.5827814569536424,
+   "minus_q9_before": {
+    "diff": -0.07978142076502737,
+    "ci95": [
+     -0.24851876234364714,
+     0.11928602525032651
+    ]
+   },
+   "minus_b27": {
+    "diff": -0.022950819672131195,
+    "ci95": [
+     -0.1551787688905271,
+     0.10174757281553398
+    ]
+   },
+   "minus_c_sonnet": {
+    "diff": -0.18433515482695817,
+    "ci95": [
+     -0.3682758620689655,
+     0.0035971223021582736
+    ]
+   }
+  },
+  "ek7": {
+   "hit": 2210,
+   "den": 3045,
+   "value": 0.7257799671592775,
+   "step_text_value": 0.7566502463054188,
+   "steps": 44,
+   "human_steps": 72.0,
+   "steps_ratio": 0.6111111111111112,
+   "minus_q9_before": {
+    "diff": 0.30049261083743845,
+    "ci95": [
+     0.06483625537545484,
+     0.5966336038473099
+    ]
+   },
+   "minus_b27": {
+    "diff": 0.17668308702791458,
+    "ci95": [
+     0.02834589163975601,
+     0.3115833582759653
+    ]
+   },
+   "minus_c_sonnet": {
+    "diff": 0.012807881773398977,
+    "ci95": [
+     -0.08933246073298429,
+     0.10443535703051274
+    ]
+   }
+  },
+  "time_s": {
+   "median": 43.63,
+   "max": 396.08,
+   "min": 20.03,
+   "over_120": [
+    "sha256-237df28acd31",
+    "sha256-ae125f5dd5b3"
+   ]
+  },
+  "read_call_s_median": 40.51,
+  "tokens": {
+   "input": 306369,
+   "output": 79795,
+   "read_out_median": 1721
+  },
+  "pod_eval": {
+   "id": "x82wx1u7lfvutw",
+   "gpu": "NVIDIA RTX PRO 4500 Blackwell",
+   "cost_per_hr": 0.72,
+   "adjusted_cost_per_hr": null,
+   "created": "02:17:58",
+   "name": "s15p31e109-723-e-eval9b"
+  },
+  "pod_train": {
+   "id": "2q82nr281dlc9w",
+   "gpu": "NVIDIA RTX PRO 4500 Blackwell",
+   "cost_per_hr": 0.72,
+   "adjusted_cost_per_hr": null,
+   "created": "02:01:45",
+   "name": "s15p31e109-723-t-train9b"
+  },
+  "gpu_mem_max_mib_eval": 28592,
+  "gpu_mem_max_mib_train": 27941,
+  "conc_wall_s": 486.9,
+  "videos_per_hour": 170.0554528650647,
+  "conc_complete": 16,
+  "usd_per_video_seq": {
+   "median": 0.008726000000000001,
+   "mean": 0.015047043478260868
+  },
+  "usd_per_video_conc": 0.004233913043478261,
+  "train": {
+   "examples": 422,
+   "epochs": 1,
+   "accum": 4,
+   "lr": 0.0001,
+   "opt_steps_planned": 105,
+   "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05
+   },
+   "target_suffixes": [
+    "down_proj",
+    "gate_proj",
+    "in_proj_a",
+    "in_proj_b",
+    "in_proj_qkv",
+    "in_proj_z",
+    "k_proj",
+    "o_proj",
+    "out_proj",
+    "q_proj",
+    "up_proj",
+    "v_proj"
+   ],
+   "target_modules": 248,
+   "trainable_params": 43278336,
+   "stopped_early": false,
+   "max_tokens": 7587,
+   "target_tokens": 284412,
+   "epochs_done": 1,
+   "opt_steps_done": 106,
+   "train_min": 38.33,
+   "peak_mem_gb": 25.37,
+   "merge_save_min": 0.4,
+   "loss_log": [
+    {
+     "step": 1,
+     "ep": 0,
+     "seen": 4,
+     "loss": 0.3243,
+     "lr": 1.980952380952381e-05,
+     "min": 1.48,
+     "peak_gb": 24.8
+    },
+    {
+     "step": 5,
+     "ep": 0,
+     "seen": 20,
+     "loss": 0.3454,
+     "lr": 5.714285714285714e-05,
+     "min": 3.46,
+     "peak_gb": 25.3
+    },
+    {
+     "step": 10,
+     "ep": 0,
+     "seen": 40,
+     "loss": 0.3176,
+     "lr": 9.047619047619048e-05,
+     "min": 5.35,
+     "peak_gb": 25.3
+    },
+    {
+     "step": 15,
+     "ep": 0,
+     "seen": 60,
+     "loss": 0.2614,
+     "lr": 8.571428571428573e-05,
+     "min": 7.22,
+     "peak_gb": 25.3
+    },
+    {
+     "step": 20,
+     "ep": 0,
+     "seen": 80,
+     "loss": 0.3009,
+     "lr": 8.095238095238096e-05,
+     "min": 8.98,
+     "peak_gb": 25.3
+    },
+    {
+     "step": 25,
+     "ep": 0,
+     "seen": 100,
+     "loss": 0.2872,
+     "lr": 7.619047619047618e-05,
+     "min": 10.74,
+     "peak_gb": 25.3
+    },
+    {
+     "step": 30,
+     "ep": 0,
+     "seen": 120,
+     "loss": 0.2855,
+     "lr": 7.142857142857143e-05,
+     "min": 12.46,
+     "peak_gb": 25.3
+    },
+    {
+     "step": 35,
+     "ep": 0,
+     "seen": 140,
+     "loss": 0.2599,
+     "lr": 6.666666666666668e-05,
+     "min": 14.41,
+     "peak_gb": 25.3
+    },
+    {
+     "step": 40,
+     "ep": 0,
+     "seen": 160,
+     "loss": 0.2533,
+     "lr": 6.19047619047619e-05,
+     "min": 16.12,
+     "peak_gb": 25.3
+    },
+    {
+     "step": 45,
+     "ep": 0,
+     "seen": 180,
+     "loss": 0.3,
+     "lr": 5.714285714285714e-05,
+     "min": 17.71,
+     "peak_gb": 25.3
+    },
+    {
+     "step": 50,
+     "ep": 0,
+     "seen": 200,
+     "loss": 0.2289,
+     "lr": 5.2380952380952384e-05,
+     "min": 19.32,
+     "peak_gb": 25.4
+    },
+    {
+     "step": 55,
+     "ep": 0,
+     "seen": 220,
+     "loss": 0.2878,
+     "lr": 4.761904761904762e-05,
+     "min": 20.96,
+     "peak_gb": 25.4
+    },
+    {
+     "step": 60,
+     "ep": 0,
+     "seen": 240,
+     "loss": 0.2492,
+     "lr": 4.285714285714286e-05,
+     "min": 22.92,
+     "peak_gb": 25.4
+    },
+    {
+     "step": 65,
+     "ep": 0,
+     "seen": 260,
+     "loss": 0.2434,
+     "lr": 3.809523809523809e-05,
+     "min": 24.62,
+     "peak_gb": 25.4
+    },
+    {
+     "step": 70,
+     "ep": 0,
+     "seen": 280,
+     "loss": 0.3611,
+     "lr": 3.333333333333334e-05,
+     "min": 26.33,
+     "peak_gb": 25.4
+    },
+    {
+     "step": 75,
+     "ep": 0,
+     "seen": 300,
+     "loss": 0.2089,
+     "lr": 2.857142857142857e-05,
+     "min": 28.13,
+     "peak_gb": 25.4
+    },
+    {
+     "step": 80,
+     "ep": 0,
+     "seen": 320,
+     "loss": 0.3143,
+     "lr": 2.3809523809523814e-05,
+     "min": 29.75,
+     "peak_gb": 25.4
+    },
+    {
+     "step": 85,
+     "ep": 0,
+     "seen": 340,
+     "loss": 0.3037,
+     "lr": 1.9047619047619046e-05,
+     "min": 31.39,
+     "peak_gb": 25.4
+    },
+    {
+     "step": 90,
+     "ep": 0,
+     "seen": 360,
+     "loss": 0.2878,
+     "lr": 1.428571428571429e-05,
+     "min": 33.08,
+     "peak_gb": 25.4
+    },
+    {
+     "step": 95,
+     "ep": 0,
+     "seen": 380,
+     "loss": 0.287,
+     "lr": 9.523809523809523e-06,
+     "min": 34.67,
+     "peak_gb": 25.4
+    },
+    {
+     "step": 100,
+     "ep": 0,
+     "seen": 400,
+     "loss": 0.2757,
+     "lr": 4.7619047619047675e-06,
+     "min": 36.33,
+     "peak_gb": 25.4
+    },
+    {
+     "step": 105,
+     "ep": 0,
+     "seen": 420,
+     "loss": 0.249,
+     "lr": 0.0,
+     "min": 38.15,
+     "peak_gb": 25.4
+    }
+   ]
+  },
+  "criteria": {
+   "c1_all_complete_no_external": false,
+   "c2_all_seq_le_120s": false,
+   "c3_team16_ge_0_661": false,
+   "all": false,
+   "raised_by_0_03_from_0_607": false
+  },
+  "per_video": {
+   "sha256-03c4a9ca683f": {
+    "set": "team16",
+    "hit": 184,
+    "den": 193,
+    "value": 0.9533678756476683,
+    "before": 0.9533678756476683,
+    "steps": 4,
+    "human_steps": 13.0,
+    "time_s": 42.59,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-07562391322b": {
+    "set": "team16",
+    "hit": 27,
+    "den": 167,
+    "value": 0.16167664670658682,
+    "before": 0.16167664670658682,
+    "steps": 9,
+    "human_steps": 19.0,
+    "time_s": 48.05,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-237df28acd31": {
+    "set": "team16",
+    "hit": 59,
+    "den": 291,
+    "value": 0.2027491408934708,
+    "before": 0.711340206185567,
+    "steps": 24,
+    "human_steps": 29.0,
+    "time_s": 396.08,
+    "complete": false,
+    "state": "ok"
+   },
+   "sha256-42eb79bb7b8d": {
+    "set": "team16",
+    "hit": 130,
+    "den": 133,
+    "value": 0.9774436090225563,
+    "before": 0.7293233082706767,
+    "steps": 3,
+    "human_steps": 18.0,
+    "time_s": 43.63,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-4dfe8fdaf17a": {
+    "set": "team16",
+    "hit": 90,
+    "den": 247,
+    "value": 0.3643724696356275,
+    "before": 0.9149797570850202,
+    "steps": 10,
+    "human_steps": 20.0,
+    "time_s": 48.19,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-6ab41cfcdba4": {
+    "set": "team16",
+    "hit": 156,
+    "den": 195,
+    "value": 0.8,
+    "before": 0.358974358974359,
+    "steps": 6,
+    "human_steps": 12.0,
+    "time_s": 47.85,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-714664eea0a8": {
+    "set": "team16",
+    "hit": 93,
+    "den": 120,
+    "value": 0.775,
+    "before": 0.8666666666666667,
+    "steps": 4,
+    "human_steps": 5.0,
+    "time_s": 22.66,
+    "complete": false,
+    "state": "ok"
+   },
+   "sha256-a4662d08597e": {
+    "set": "team16",
+    "hit": 59,
+    "den": 135,
+    "value": 0.43703703703703706,
+    "before": 0.0,
+    "steps": 7,
+    "human_steps": 25.0,
+    "time_s": 77.78,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-aa528944a4a3": {
+    "set": "team16",
+    "hit": 96,
+    "den": 109,
+    "value": 0.8807339449541285,
+    "before": 0.8807339449541285,
+    "steps": 21,
+    "human_steps": 33.0,
+    "time_s": 73.8,
+    "complete": false,
+    "state": "ok"
+   },
+   "sha256-ae125f5dd5b3": {
+    "set": "team16",
+    "hit": 83,
+    "den": 109,
+    "value": 0.7614678899082569,
+    "before": 0.7431192660550459,
+    "steps": 29,
+    "human_steps": 28.0,
+    "time_s": 395.31,
+    "complete": false,
+    "state": "ok"
+   },
+   "sha256-ca2f567d41c9": {
+    "set": "team16",
+    "hit": 71,
+    "den": 117,
+    "value": 0.6068376068376068,
+    "before": 0.23931623931623933,
+    "steps": 25,
+    "human_steps": 24.0,
+    "time_s": 83.93,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-cb17d5707819": {
+    "set": "team16",
+    "hit": 111,
+    "den": 144,
+    "value": 0.7708333333333334,
+    "before": 0.7638888888888888,
+    "steps": 11,
+    "human_steps": 10.0,
+    "time_s": 47.2,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-d9d173a08b13": {
+    "set": "team16",
+    "hit": 57,
+    "den": 257,
+    "value": 0.22178988326848248,
+    "before": 0.8054474708171206,
+    "steps": 8,
+    "human_steps": 19.0,
+    "time_s": 60.28,
+    "complete": false,
+    "state": "ok"
+   },
+   "sha256-dccab305e722": {
+    "set": "team16",
+    "hit": 56,
+    "den": 99,
+    "value": 0.5656565656565656,
+    "before": 0.5959595959595959,
+    "steps": 3,
+    "human_steps": 20.0,
+    "time_s": 20.03,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-e278c5b57242": {
+    "set": "team16",
+    "hit": 35,
+    "den": 211,
+    "value": 0.16587677725118483,
+    "before": 0.14218009478672985,
+    "steps": 7,
+    "human_steps": 16.0,
+    "time_s": 45.02,
+    "complete": true,
+    "state": "ok"
+   },
+   "sha256-e65db103d9c6": {
+    "set": "team16",
+    "hit": 140,
+    "den": 218,
+    "value": 0.6422018348623854,
+    "before": 0.6422018348623854,
+    "steps": 5,
+    "human_steps": 11.0,
+    "time_s": 41.16,
+    "complete": true,
+    "state": "ok"
+   },
+   "P04_05_s450": {
+    "set": "ek7",
+    "hit": 474,
+    "den": 518,
+    "value": 0.915057915057915,
+    "before": 0.23745173745173745,
+    "steps": 18,
+    "human_steps": 12.67,
+    "time_s": 39.49,
+    "complete": true,
+    "state": "ok"
+   },
+   "P05_08_s705": {
+    "set": "ek7",
+    "hit": 203,
+    "den": 440,
+    "value": 0.46136363636363636,
+    "before": 0.48863636363636365,
+    "steps": 5,
+    "human_steps": 12.0,
+    "time_s": 32.46,
+    "complete": true,
+    "state": "ok"
+   },
+   "P12_02_s465": {
+    "set": "ek7",
+    "hit": 133,
+    "den": 390,
+    "value": 0.34102564102564104,
+    "before": 0.34102564102564104,
+    "steps": 1,
+    "human_steps": 9.33,
+    "time_s": 30.4,
+    "complete": true,
+    "state": "ok"
+   },
+   "P20_01_s465": {
+    "set": "ek7",
+    "hit": 365,
+    "den": 478,
+    "value": 0.7635983263598326,
+    "before": 0.01882845188284519,
+    "steps": 7,
+    "human_steps": 11.67,
+    "time_s": 33.12,
+    "complete": true,
+    "state": "ok"
+   },
+   "P24_09_s495": {
+    "set": "ek7",
+    "hit": 394,
+    "den": 402,
+    "value": 0.9800995024875622,
+    "before": 0.9800995024875622,
+    "steps": 2,
+    "human_steps": 7.33,
+    "time_s": 31.8,
+    "complete": true,
+    "state": "ok"
+   },
+   "P26_117_s240": {
+    "set": "ek7",
+    "hit": 421,
+    "den": 522,
+    "value": 0.8065134099616859,
+    "before": 0.8065134099616859,
+    "steps": 3,
+    "human_steps": 9.33,
+    "time_s": 32.43,
+    "complete": true,
+    "state": "ok"
+   },
+   "P35_103_s30": {
+    "set": "ek7",
+    "hit": 220,
+    "den": 295,
+    "value": 0.7457627118644068,
+    "before": 0.0,
+    "steps": 8,
+    "human_steps": 9.67,
+    "time_s": 37.15,
+    "complete": true,
+    "state": "ok"
+   }
+  },
+  "examples": {
+   "sha256-dccab305e722": {
+    "state": "ok",
+    "ko": [
+     "달걀 깨기",
+     "달걀 깨기",
+     "달걀 볶기"
+    ],
+    "recipe": [
+     [
+      6,
+      24,
+      "crack eggs into wok"
+     ],
+     [
+      24,
+      39,
+      "crack eggs into wok"
+     ],
+     [
+      39,
+      107,
+      "stir eggs, vegetables and noodles"
+     ]
+    ]
+   },
+   "sha256-e278c5b57242": {
+    "state": "ok",
+    "ko": [
+     "기름 달구기",
+     "양파 마늘 고추 볶기",
+     "채소 담기",
+     "채소 볶기",
+     "소고기 넣고 볶기",
+     "소고기 익히기",
+     "버섯 넣고 볶기"
+    ],
+    "recipe": [
+     [
+      6,
+      42,
+      "heat oil in pan"
+     ],
+     [
+      42,
+      48,
+      "add onion, garlic, chilies"
+     ],
+     [
+      48,
+      57,
+      "arrange vegetables in pan"
+     ],
+     [
+      57,
+      117,
+      "stir vegetables"
+     ],
+     [
+      117,
+      147,
+      "add beef and stir"
+     ],
+     [
+      147,
+      174,
+      "cook beef"
+     ],
+     [
+      174,
+      252,
+      "add enoki mushrooms and stir"
+     ]
+    ]
+   },
+   "sha256-ca2f567d41c9": {
+    "state": "ok",
+    "ko": [
+     "기름 달구기",
+     "양파 넣기",
+     "양파 볶기",
+     "양파 익히기",
+     "새우 버섯 넣기",
+     "새우 버섯 볶기",
+     "새우 버섯 익히기",
+     "새우 양념하기",
+     "새우 버섯 볶기",
+     "새우 버섯 익히기",
+     "크림 부어 넣기",
+     "크림 양념하기",
+     "달걀 풀어 익히기",
+     "크림 저어 볶기",
+     "크림 끓이기",
+     "크림 저어 볶기",
+     "크림 끓이기",
+     "크림 저어 볶기",
+     "크림 끓이기",
+     "크림 저어 볶기",
+     "크림 끓이기",
+     "크림 저어 볶기",
+     "크림 끓이기",
+     "크림 양념하기",
+     "크림 끓이기"
+    ],
+    "recipe": [
+     [
+      9,
+      45,
+      "heat oil in pan"
+     ],
+     [
+      45,
+      54,
+      "add onion to pan"
+     ],
+     [
+      54,
+      66,
+      "stir onion"
+     ],
+     [
+      66,
+      78,
+      "onion cooking in pan"
+     ],
+     [
+      78,
+      81,
+      "add shrimp and mushrooms"
+     ],
+     [
+      81,
+      99,
+      "stir shrimp and mushrooms"
+     ],
+     [
+      99,
+      111,
+      "shrimp and mushrooms cooking"
+     ],
+     [
+      111,
+      114,
+      "season shrimp"
+     ],
+     [
+      114,
+      123,
+      "stir shrimp and mushrooms"
+     ],
+     [
+      123,
+      126,
+      "shrimp and mushrooms cooking"
+     ],
+     [
+      126,
+      132,
+      "pour cream into pan"
+     ],
+     [
+      132,
+      135,
+      "season cream"
+     ],
+     [
+      135,
+      144,
+      "cream with egg yolk cooking"
+     ],
+     [
+      144,
+      171,
+      "stir cream"
+     ],
+     [
+      171,
+      201,
+      "cream simmering"
+     ],
+     [
+      201,
+      231,
+      "stir cream"
+     ],
+     [
+      231,
+      261,
+      "cream simmering"
+     ],
+     [
+      261,
+      273,
+      "stir cream"
+     ],
+     [
+      273,
+      330,
+      "cream simmering"
+     ],
+     [
+      330,
+      345,
+      "stir cream"
+     ],
+     [
+      345,
+      396,
+      "cream simmering"
+     ],
+     [
+      396,
+      423,
+      "stir cream"
+     ],
+     [
+      423,
+      426,
+      "cream simmering"
+     ],
+     [
+      426,
+      429,
+      "season cream"
+     ],
+     [
+      429,
+      430,
+      "cream simmering"
+     ]
+    ]
+   }
+  }
+ }
+}

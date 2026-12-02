@@ -1,0 +1,262 @@
+{
+ "version": 1,
+ "generated_at": "2026-11-10T01:27:27Z",
+ "label_trust": "user_feedback_not_reviewed_gt",
+ "max_items": 300,
+ "summary": {
+  "records": 2,
+  "records_with_steps": 2,
+  "records_fixed": 1,
+  "steps": 5,
+  "steps_wrong": 1,
+  "steps_edited": 2,
+  "ratings": 1,
+  "ratings_good": 0,
+  "ratings_bad": 1,
+  "edits_last_7d": 1,
+  "ratings_last_7d": 1
+ },
+ "by_target": [
+  {
+   "target": "steps",
+   "state": "collected",
+   "feedback": 2,
+   "with_problem": 2
+  },
+  {
+   "target": "shorts",
+   "state": "not_collected",
+   "feedback": null,
+   "with_problem": null
+  },
+  {
+   "target": "cards",
+   "state": "not_collected",
+   "feedback": null,
+   "with_problem": null
+  },
+  {
+   "target": "post",
+   "state": "not_collected",
+   "feedback": null,
+   "with_problem": null
+  }
+ ],
+ "by_problem": [
+  {
+   "code": "boundary_moved",
+   "source": "edit",
+   "target": "steps",
+   "count": 1
+  },
+  {
+   "code": "marked_wrong",
+   "source": "edit",
+   "target": "steps",
+   "count": 1
+  },
+  {
+   "code": "more_steps",
+   "source": "edit",
+   "target": "steps",
+   "count": 1
+  },
+  {
+   "code": "boundary_wrong",
+   "source": "rating",
+   "target": "steps",
+   "count": 1
+  },
+  {
+   "code": "missing_step",
+   "source": "rating",
+   "target": "steps",
+   "count": 1
+  }
+ ],
+ "by_analyzer": [
+  {
+   "analyzer": "app-placeholder",
+   "records": 2,
+   "fixed": 1,
+   "ratings": 0,
+   "ratings_bad": 0
+  },
+  {
+   "analyzer": "read:claude",
+   "records": 0,
+   "fixed": 0,
+   "ratings": 1,
+   "ratings_bad": 1
+  }
+ ],
+ "hitl": {
+  "edits": {
+   "state": "ok",
+   "total": 1,
+   "last_at": "2026-11-10T01:27:27Z"
+  },
+  "ratings": {
+   "state": "ok",
+   "total": 1,
+   "last_at": "2026-11-09T02:30:00Z",
+   "with_read_id": 0
+  },
+  "reads": {
+   "state": "ok",
+   "total": 0,
+   "last_at": null,
+   "drafts": 0,
+   "answered": 0
+  },
+  "consent": {
+   "state": "ok",
+   "total": 0,
+   "last_at": null
+  },
+  "exports": {
+   "state": "ok",
+   "total": 1,
+   "last_at": "2026-11-10T01:27:27Z",
+   "candidate_batches": 0,
+   "items": 1,
+   "rating_batches": 1
+  },
+  "training_checks": {
+   "state": "ok",
+   "total": 0,
+   "last_at": null,
+   "excluded": 0,
+   "allowed": 0
+  },
+  "action_needed": {
+   "state": "ok",
+   "total": 1,
+   "last_at": null
+  }
+ },
+ "items": [
+  {
+   "id": "edit:ee24c407-a42c-4844-aba4-72013d76dc2d:1",
+   "kind": "step_edit",
+   "target": "steps",
+   "at": "2026-11-10T01:27:27Z",
+   "record_id": "ee24c407-a42c-4844-aba4-72013d76dc2d",
+   "dish": "김치볶음밥",
+   "duration_s": 240.0,
+   "verdict": "bad",
+   "problems": [
+    "marked_wrong",
+    "more_steps",
+    "boundary_moved"
+   ],
+   "comment": null,
+   "analyzer": "app-placeholder",
+   "model": null,
+   "prompt_version": null,
+   "confirm_mode": "step",
+   "revision": 1,
+   "draft_steps": [
+    {
+     "end_s": 170,
+     "label": "손질과 볶기",
+     "start_s": 0
+    },
+    {
+     "end_s": 240,
+     "label": "담기",
+     "start_s": 170
+    }
+   ],
+   "final_steps": [
+    {
+     "end_s": 50,
+     "label": "손질",
+     "wrong": false,
+     "edited": true,
+     "start_s": 0,
+     "confirmed": null
+    },
+    {
+     "end_s": 160,
+     "label": "볶기",
+     "wrong": true,
+     "edited": true,
+     "start_s": 50,
+     "confirmed": null
+    },
+    {
+     "end_s": 240,
+     "label": "담기",
+     "wrong": false,
+     "edited": false,
+     "start_s": 160,
+     "confirmed": null
+    }
+   ],
+   "train_now": false,
+   "posts": []
+  },
+  {
+   "id": "rating:28744fac-1408-43af-b732-69f26ed6e0ea",
+   "kind": "rating",
+   "target": "steps",
+   "at": "2026-11-09T02:30:00Z",
+   "record_id": "ee24c407-a42c-4844-aba4-72013d76dc2d",
+   "dish": "김치볶음밥",
+   "duration_s": 240.0,
+   "verdict": "bad",
+   "problems": [
+    "missing_step",
+    "boundary_wrong"
+   ],
+   "comment": "손질이랑 볶기가 한 단계로 붙어 있었어요",
+   "analyzer": "read:claude",
+   "model": "claude-sonnet-5-5",
+   "prompt_version": "test-prompt",
+   "confirm_mode": null,
+   "revision": 1,
+   "draft_steps": [
+    {
+     "end_s": 170,
+     "label": "손질과 볶기",
+     "start_s": 0
+    },
+    {
+     "end_s": 240,
+     "label": "담기",
+     "start_s": 170
+    }
+   ],
+   "final_steps": [
+    {
+     "end_s": 50,
+     "label": "손질",
+     "wrong": false,
+     "edited": true,
+     "start_s": 0,
+     "confirmed": null
+    },
+    {
+     "end_s": 160,
+     "label": "볶기",
+     "wrong": true,
+     "edited": true,
+     "start_s": 50,
+     "confirmed": null
+    },
+    {
+     "end_s": 240,
+     "label": "담기",
+     "wrong": false,
+     "edited": false,
+     "start_s": 160,
+     "confirmed": null
+    }
+   ],
+   "train_now": false,
+   "posts": []
+  }
+ ],
+ "sample": true
+}

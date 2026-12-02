@@ -1,0 +1,29 @@
+﻿{
+  "schema_version": 1,
+  "job_id": "276115a77d94_0030_ebca4fd058",
+  "requested_model": "gpt-6-luna",
+  "actual_model": null,
+  "actual_model_source": "unknown",
+  "segments": [
+    {"start_s": 30, "end_s": 42, "description": "A shallow pool of clear-looking liquid sits in the center of an otherwise empty dark pan.", "reviewed": false},
+    {"start_s": 42, "end_s": 48, "description": "A hand adds small pale diced pieces to the liquid in the pan; the pieces settle across the center.", "reviewed": false},
+    {"start_s": 48, "end_s": 52, "description": "A white spoon moves the diced pieces through the liquid in the pan.", "reviewed": false},
+    {"start_s": 52, "end_s": 55, "description": "The pan is lifted and shaken, shifting the diced pieces; it returns to the burner by the end of the interval.", "reviewed": false},
+    {"start_s": 55, "end_s": 57, "description": "A white spoon is held above the pan and then moves out of view; the diced pieces remain in the pan.", "reviewed": false},
+    {"start_s": 57, "end_s": 60, "description": "The diced pieces rest in the pan with no utensil visible.", "reviewed": false}
+  ],
+  "boundaries": [
+    {"time_s": 42, "kind": "cooking_event", "confidence": 0.98, "uncertain": false},
+    {"time_s": 48, "kind": "cooking_event", "confidence": 0.97, "uncertain": false},
+    {"time_s": 52, "kind": "cooking_event", "confidence": 0.93, "uncertain": false},
+    {"time_s": 55, "kind": "cooking_event", "confidence": 0.87, "uncertain": false},
+    {"time_s": 57, "kind": "cooking_event", "confidence": 0.79, "uncertain": true}
+  ],
+  "quality_notes": [
+    "All 34 request frames from 28 to 61 seconds were visually inspected; the view remains fixed with no visible scene cut.",
+    "The sampled frames show pale diced pieces first entering at 42 seconds, a spoon entering at 48 seconds, and the pan being lifted and shaken at 52 seconds.",
+    "The spoon is visible above the pan at 55 and 56 seconds and absent by 57 seconds; the exact removal time is uncertain.",
+    "The liquid and burner are visible, but no claim is made about heat or doneness."
+  ],
+  "created_utc": "2026-10-20T08:10:43Z"
+}

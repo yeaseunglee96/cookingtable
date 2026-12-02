@@ -1,0 +1,39 @@
+{
+  "status": "live_verified_waiting_for_original_producer",
+  "observed_utc": "2026-10-20T14:10:52.977854+00:00",
+  "watcher": {
+    "pid": 12652,
+    "create_time": 1792505371.619288,
+    "command": [
+      "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-u",
+      "watch_segment_path_pipeline.py"
+    ]
+  },
+  "original_processes": {
+    "wrapper": {
+      "pid": 860,
+      "create_time": 1792503549.2860172,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "run_segment_path_search.py"
+      ]
+    },
+    "producer": {
+      "pid": 9356,
+      "create_time": 1792503625.7269049,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "segment_path_search.py",
+        "--run-id",
+        "20261020_wave55_segment_paths32"
+      ]
+    }
+  },
+  "execution_code_commit": "c0e31dd49d945aa714f0ce66195f8c78158b9476",
+  "source_sha256": "101568979d353a57d4e1918cf6e1b911656ff230ffef6bfde3f8a1a0074b89f8",
+  "initial_state_sha256": "687e26c648938c9d696d2b804d641a8b5269cf1fe24d2d6607de72b391c0a5be",
+  "scope": "Immutable launch observation only;poll live processes and mutable continuation state for current progress. Checks/post/inventory follow original terminal success;agent frame review and publication remain manual."
+}

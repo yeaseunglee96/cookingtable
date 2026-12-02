@@ -1,0 +1,52 @@
+{
+  "_note": "JSON 문법의 YAML 1.2. 설계 문서 research/decisions/20261023_S2_프레임선별_실험설계.md(S15P31E109-197 개정판) 부록 A7과 같은 값이다. 바꾸려면 박재현에게 먼저 알린다.",
+  "run_id": "20261027_v1",
+  "pilot_run_id": "20261027_pilot",
+  "design_doc": "research/decisions/20261023_S2_프레임선별_실험설계.md",
+  "s1_candidates": {
+    "file": "experiments/boundary_detection/20261021_S15P31E109-109_gemma_mobile_tcn/runs/matched_v2/predictions.json",
+    "method": "gemma",
+    "rate": 4
+  },
+  "conditions": ["control", "full_s1batch", "m0_n15_b0", "m2_nnone_b0", "m2_n8_b0", "m5_nnone_b0", "m3_n5_b0"],
+  "upper_condition": "full_s1batch",
+  "main_condition": "m2_n8_b0",
+  "batch_max_frames": 34,
+  "control_window": {"core_s": 30, "context_s": 2},
+  "tolerances": [1, 2, 5],
+  "main_tolerance": 5,
+  "short_segment_s": 4,
+  "seam_window_s": 1,
+  "label_metrics": {
+    "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "floor_min_shift_s": 10,
+    "verbs_file": "verbs.yaml"
+  },
+  "decision": {"_note": "팀 확인 전 잠정치", "min_df1_ci_low": -0.05, "min_token_saving": 0.30},
+  "bootstrap": {"reps": 2000, "seed": 20261027},
+  "reader": {
+    "model": "gemini-3.8-flash",
+    "thinking": "medium",
+    "temperature": 0,
+    "max_width": 1280,
+    "max_height": 720,
+    "jpeg_quality": 90,
+    "retries": 2,
+    "timeout_s": 300,
+    "workers": 4
+  },
+  "token_cap_per_person": null,
+  "owners": {
+    "박재현": ["dccab305e722", "03c4a9ca683f", "cb17d5707819", "42eb79bb7b8d", "4dfe8fdaf17a", "ae125f5dd5b3", "a4662d08597e", "ca2f567d41c9"],
+    "진미리": ["714664eea0a8", "6ab41cfcdba4", "e65db103d9c6", "e278c5b57242", "07562391322b", "237df28acd31", "d9d173a08b13", "aa528944a4a3"]
+  },
+  "legacy_180": {
+    "_note": "1차 설계(S15P31E109-180)와 시험 실행 runs/20261023_smoke 재현용. 이번 실험에는 쓰지 않는다.",
+    "run_id": "20261024_v1",
+    "grid": {"margins": [0, 1, 2, 3, 5], "safety_nets": [5, 8, 10, 15, null], "bisect": [0, 1]},
+    "baselines": [5, 8, 10, 15],
+    "segment_iou": 0.5,
+    "repeat_check": {"near_boundary": 25, "segment_center": 25, "near_s": 2, "min_segment_s": 6, "seed": 20261024},
+    "token_cap_per_person": 5500000
+  }
+}

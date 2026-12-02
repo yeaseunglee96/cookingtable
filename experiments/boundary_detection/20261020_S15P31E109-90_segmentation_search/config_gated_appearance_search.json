@@ -1,0 +1,58 @@
+{
+  "task": "S15P31E109-90",
+  "score_archive_run": "20261020_wave36_query_calibration32",
+  "joint_endpoint_curve_source_run": "20261020_wave42_joint_profiles32",
+  "frozen_policy_run": "20261020_wave42_joint_profiles32/j",
+  "preparation": "20261021_gated_appearance_inputs_v1",
+  "views": [
+    "active_contrast",
+    "active_profile",
+    "quiet_contrast",
+    "quiet_profile",
+    "paired_contrast",
+    "paired_profile",
+    "content_contrast",
+    "content_profile"
+  ],
+  "half_widths_s": [
+    0.5,
+    1,
+    2
+  ],
+  "positive_modes": [
+    "exact",
+    "augmented"
+  ],
+  "negative_modes": [
+    "uniform",
+    "proposals"
+  ],
+  "neighbors": 3,
+  "neutral_epsilon": 1e-12,
+  "base_objectives": [
+    "boundary_f1",
+    "interval_iou"
+  ],
+  "cue_weights": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "floors": [
+    0.35,
+    0.5,
+    0.65
+  ],
+  "spacing_s": [
+    0.5,
+    1,
+    2
+  ],
+  "new_policy_cap": null,
+  "expected_configurations": 6068,
+  "paid_api_calls_allowed": false,
+  "new_encoder_training": false,
+  "new_trainable_head": false,
+  "status": "frozen_before_detector_metrics",
+  "feature_set": "20261021_motion_gated_appearance_v1"
+}

@@ -1,0 +1,12 @@
+{
+  "task": "S15P31E109-90",
+  "seed": "S15P31E109-90-v1",
+  "source_runs": ["20261020_wave1_peaks_cpd", "20261020_wave2_activity_slopes", "20261020_wave3_spatial8", "20261020_wave6_state_activity_fusion", "20261020_wave12_local_flow", "20261020_wave17_audio_fusion", "20261020_wave8_local_embeddings_full32", "20261020_wave14_clip_states_full32", "20261020_wave16_embedding_residuals_full32"],
+  "base_selection": ["target", "density_macro_f1"],
+  "radii_s": [0.5, 1, 2],
+  "positions": ["first", "median", "last"],
+  "minimum_votes": [1, 2, 3, 4],
+  "minimum_distance_s": [0.5, 1, 2],
+  "cap_per_min": [0, 3, 6],
+  "note": "Only label-blind leaf detectors. Reference/context exemplars are excluded: their existing out-of-fold candidate tables cannot be naively reused inside another outer fold without label leakage. Leaf and fusion settings use only outer-training labels. Identical per-video time lists are one vote; correlated evidence is not probability. Existing cohort development-exposed."
+}

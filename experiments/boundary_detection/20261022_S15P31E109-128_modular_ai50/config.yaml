@@ -1,0 +1,19 @@
+{
+  "run_id": "ai50_fixed400_v1",
+  "jira": "S15P31E109-128",
+  "dataset_commit": "c19dd00720751f2aae3b950cce6f8ad67b04e1dd",
+  "dataset": "data/dataset.json",
+  "reference_status": "unreviewed_ai_only",
+  "allow_unreviewed_ai": true,
+  "source_originals": {"train": 30, "validation": 16, "test": 4},
+  "features": {"embedding": "frozen_mobilenet_v3_small_576", "difference": "3x3_rgb_gray_abs_45", "sampling_hz": 1},
+  "model": {"id": "noncausal_tcn", "width": 32, "adapter_width": 16, "kernel": 3, "dilations": [1, 2, 4]},
+  "comparison_modes": ["difference", "embedding", "fusion"],
+  "seeds": [104, 205],
+  "updates": 400,
+  "optimizer": {"name": "Adam", "lr": 0.001},
+  "target": {"triangular_radius_s": 1.0, "unknown_intervals": "closed", "zero_loss_clips": "exclude_from_common_sgd_pool_only"},
+  "selection": {"split": "validation", "metric": "micro_f1_1s", "thresholds": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9], "nms_s": 2.0},
+  "evaluation_tolerances_s": [1, 3],
+  "note": "JSON-compatible YAML record of the fixed initial protocol. Model implementation enforces this budget; this file does not silently override frozen code."
+}

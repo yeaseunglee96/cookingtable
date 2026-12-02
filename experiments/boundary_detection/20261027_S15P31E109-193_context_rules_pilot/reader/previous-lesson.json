@@ -1,0 +1,427 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-193",
+  "title": "기존 AI 라벨의 대화 이력에서 고정 개발 비교와 지속 문맥 검증까지",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-193",
+  "snapshot": {
+    "head": "a3d8ceb6a88224d8db5f55c3eb3c6bbea2c7e6cf",
+    "dirty": false,
+    "digest": "0760ebfdf895ab5d38e536e5676b9ea78000d9d0c07da59062577f6eef03093c",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "audit": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/audit.py",
+      "sha256": "fec3e23f3cdb8fdc7d7d9f07de79d2885642818f5859183bfc99806834937ae7",
+      "start_line": 15,
+      "end_line": 143
+    },
+    "prepare": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/prepare_context.py",
+      "sha256": "5ffb0845e4a9c4706eb4599487a3be9f2f200310691fe897b784ee91547cf08b",
+      "start_line": 30,
+      "end_line": 125
+    },
+    "binding": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/context_loop.py",
+      "sha256": "8fd2b3e087dd3f3a8462e10c04a577f9b811290689fac8d55755331bc81a4776",
+      "start_line": 11,
+      "end_line": 34
+    },
+    "dispatch": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_agy_context_1fps/continue_labeling.py",
+      "sha256": "ee8370c397baaf4a8054d0dfe5c11c11fc46be784f2194207b7713c3092f01ed",
+      "start_line": 138,
+      "end_line": 208
+    },
+    "validate": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_agy_context_1fps/context_driver.py",
+      "sha256": "37ef8dc5175e882b2c230c2eb3ce1f86d8bd0e30d7cac6e2a60c926f06406b62",
+      "start_line": 86,
+      "end_line": 120
+    },
+    "compare": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/compare_dev.py",
+      "sha256": "aeccf205ed02f7a2c92a6ba0aecd1de944a0447438653145b09c260967448de1",
+      "start_line": 32,
+      "end_line": 107
+    },
+    "event-policy": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/event_context_loop.py",
+      "sha256": "bfc0bdc307372167913d3b47d087f95a81dfdd72fa90ffe06928b11f30dcbe9d",
+      "start_line": 11,
+      "end_line": 123
+    },
+    "schema-recovery": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/recover_event_schema.py",
+      "sha256": "375eaabe0aef51d6ce04aab1b39887ab42bfc590b3359f88dbf379eeb7664133",
+      "start_line": 23,
+      "end_line": 150
+    },
+    "interval-rule": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/derive_stage_bridge.py",
+      "sha256": "dd1b39e9997df34cf8da0287b21323f3015c7e97d59e86b3db1bb65a8e7505cf",
+      "start_line": 38,
+      "end_line": 82
+    },
+    "draft-adapter": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/adapt_research_draft.py",
+      "sha256": "ca3f036114f47e7b19b632a4522b2162579b20b105d6de8a486448091cfec2c7",
+      "start_line": 20,
+      "end_line": 58
+    },
+    "owner-http": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/publish_research_draft.py",
+      "sha256": "6032d8fc8bf414f11f3824cc8aee6e69c394036523053d4023ee65639f570f84",
+      "start_line": 20,
+      "end_line": 74
+    },
+    "spatial-alternatives": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/compare_spatial.py",
+      "sha256": "7f2847a6b5cbc65dbd8c121962f3585f7bbcd69e81a73a8e6e5725ae4b92a130",
+      "start_line": 32,
+      "end_line": 100
+    },
+    "candidate-support": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/audit_candidate_support.py",
+      "sha256": "b710710af83b051a7b8f4fdb44af16d8876ef9eb1b7905eebc3bfd9e8b4b4e05",
+      "start_line": 69,
+      "end_line": 138
+    },
+    "cached-embedding": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/compare_cached_embedding.py",
+      "sha256": "54ce348b663ecd60e29f16b9e4cc02e5e35cdb7612e1c423fb28bd0c7bf45a7b",
+      "start_line": 19,
+      "end_line": 110
+    },
+    "output-budget": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/audit_output_budget.py",
+      "sha256": "4ee1ffc9492584206369c88421c84ceaeb2b0574e97d4b2ce7efa789173d9b07",
+      "start_line": 9,
+      "end_line": 48
+    },
+    "reference-granularity": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/audit_reference_granularity.py",
+      "sha256": "ab1b195f4251aae774f9936d75e9e58e31a48480139f2a0aecace9b9ad3a5c3a",
+      "start_line": 17,
+      "end_line": 99
+    },
+    "second-train-pilot": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/train_pilot.py",
+      "sha256": "81e9ceda7177bdd54cefe738998b1acfd701bad7a92f67bcd99c10ddae5ea1a3",
+      "start_line": 1,
+      "end_line": 166
+    },
+    "draft-export": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/audit_export.py",
+      "sha256": "38511dfcc45bf1a8c2b86dd71432878cf52db19b8062791a668467a8faab100f",
+      "start_line": 18,
+      "end_line": 94
+    },
+    "pilot-clocks": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/pilot_measurements.py",
+      "sha256": "6bced4deba1afab2ac193d714a43ffeeda62325396af82ed6ebe3c513fb0ff93",
+      "start_line": 9,
+      "end_line": 49
+    },
+    "customer-publisher": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/publish_customer_snapshot.py",
+      "sha256": "6e8a22b7a96bb891f78b2143577004cf3025f80e556b8fd84fa5b2dda6a8914d",
+      "start_line": 1,
+      "end_line": 132
+    },
+    "development-pilot": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/dev_context_pilot.py",
+      "sha256": "d154d20d630ca29c841217bd689751646b64bae9595090565098bf315813b9b1",
+      "start_line": 1,
+      "end_line": 89
+    },
+    "development-evaluation": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/evaluate_dev_context.py",
+      "sha256": "b0b37a59f2dd9553551c9ffbce855624461f27d8b9ce0ca1aad654c4a38ba848",
+      "start_line": 1,
+      "end_line": 91
+    },
+    "tool-scope-audit": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/audit_tool_scope.py",
+      "sha256": "6e656b0d8b6fde36620ceec9ca2b531b6cb31dbc5ecd0beb00979279980c0ae3",
+      "start_line": 1,
+      "end_line": 64
+    },
+    "label-structure": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/audit_label_structure.py",
+      "sha256": "9b6b6257f628c765ecbe4e7d1d394da6aa2c127376d4c028700f94fb536e95bd",
+      "start_line": 1,
+      "end_line": 66
+    },
+    "metric-conditions": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/compare_metric_conditions.py",
+      "sha256": "72653375ef846cc024b1b22dc9c9bd562b2fea9ee5f1b583f361010cafb9da18",
+      "start_line": 1,
+      "end_line": 95
+    },
+    "metric-wire": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/verify_metric_wire.py",
+      "sha256": "f7a161b6f99c4a7e64a18110ffde873ba6a12719e6298683d7de86149847b486",
+      "start_line": 1,
+      "end_line": 72
+    },
+    "broader-controls": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/evaluate_broader_controls.py",
+      "sha256": "8c48e62d920185ea42755073c6310ed269d8a475270305269e71f044f7e5a699",
+      "start_line": 1,
+      "end_line": 134
+    },
+    "broader-cosine": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/evaluate_broader_cosine.py",
+      "sha256": "04d18f914f543fcb1331b110eba175c723f3dcf5683dfb7e4278d7399d6f8821",
+      "start_line": 1,
+      "end_line": 79
+    },
+    "portable-verify": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/verify_portable_handoff.py",
+      "sha256": "e4289c284594598374985337fa5bc3cb4a05324b52f9b2fdf471011ca4fd8748",
+      "start_line": 1,
+      "end_line": 50
+    },
+    "broader-pilot": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/broader_context_pilot.py",
+      "sha256": "bf8cb6f7bd516e9bf1beed93b951b9fc5ec2b393766048b324fc80cc1f316d18",
+      "start_line": 1,
+      "end_line": 74
+    }
+  },
+  "steps": [
+    {
+      "id": "audit",
+      "title": "1. manifest에서 허용된 과거 영수증만 읽기",
+      "source_ids": [
+        "audit"
+      ],
+      "explanation": "audit.py의 main은 dataset과 human-protocol을 받습니다. audit는 최신 manifest 목록의 clip만 순회하고 phase별 원문 JSON SHA를 기록합니다. 폴더 전체를 학습 데이터로 glob하지 않습니다.",
+      "input": "기존 AI100 manifest·phase 영수증, 개발 protocol",
+      "output": "conversation/model/usage와2399윈도 감사, 읽은 원본 해시",
+      "reason": "1fps만 보고 독립 프레임 판독이라고 오해하지 않게 합니다.",
+      "question": "서로 다른 conversation ID가 의미 정확도 저하를 증명하나요?",
+      "answer": "아니요. 대화 단절의 근거이며 윈도 이미지·이전 제안 텍스트는 별도로 존재합니다. 품질 인과는 미확인입니다.",
+      "next": [
+        "prepare"
+      ]
+    },
+    {
+      "id": "prepare",
+      "title": "2. 노출된 TRAIN 원본을 SHA와 실제 PTS로 준비",
+      "source_ids": [
+        "prepare"
+      ],
+      "explanation": "선택한 한 행이 train인지 확인하고 기존 로컬 media SHA가 manifest와 정확히 같은지 검사합니다. ffprobe PTS에서 매초 이후 첫 frame을 고르고 추출 showinfo와 대조합니다. 기존 라벨은 프롬프트에 넣지 않습니다.",
+      "input": "기존37.5초 TRAIN clip과 source manifest",
+      "output": "38 JPEG, 원본 PTS/target시각, terminal request와 별도 새 protocol",
+      "reason": "포인터·다른 원본·index를 실제 PTS라고 오인하는 실행을 막습니다.",
+      "question": "새 라벨을 만들기 위해 기존 AI라벨을 읽어 알려주나요?",
+      "answer": "아니요. 실행 전 train 노출와 SHA만 확인하고 실제 이미지·정책·새 context summary만 전달합니다.",
+      "next": [
+        "binding"
+      ]
+    },
+    {
+      "id": "binding",
+      "title": "3. 기존 controller를 별도 run에 묶기",
+      "source_ids": [
+        "binding",
+        "second-train-pilot",
+        "development-pilot"
+      ],
+      "explanation": "검토한 controller 의존 파일 SHA를 검사한 뒤 ROOT만 새 run으로 연결합니다. 기존107 run은 바꾸지 않습니다. 세션 전용 lock은 중복 송신을 막으며 agy 새 process를 시작하지 않습니다. 두번째 TRAIN pilot은 prepare/run/export 명령을 분리하고 최대3배치·새 영상 상태 초기화를 명시합니다. 같은 기존 대화를 쓰되 다른 영상의 재료·도구 상태를 증거로 재사용하지 않습니다. development-pilot은 이전 decode개발3편 중 다음120초 원본을 별도 run에 묶습니다. 기존 정답 라벨은 모델 입력에 제공하지 않으며 최대10배치·교정0으로 제한합니다.",
+      "input": "검증된 controller source pins와 새 ROOT",
+      "output": "한 기존세션의 한 serial controller",
+      "reason": "큐 중복을 두번째 실행으로 바꾸지 않습니다.",
+      "question": "이 wrapper가 agy를 새로 실행하나요?",
+      "answer": "아니요. 기존 controller가 axmap bridge send/result만 사용하며 PID25144와 실제 conversation ID도 검사합니다.",
+      "next": [
+        "dispatch"
+      ]
+    },
+    {
+      "id": "dispatch",
+      "title": "4. idle·pending 확인 뒤 한 배치만 전송",
+      "source_ids": [
+        "dispatch"
+      ],
+      "explanation": "이전 검증 완료 개수로 다음12프레임을 선택합니다. connected/fullyIdle/idle과 pending 요청 없음을 확인한 뒤 bridge에 전송합니다. 불명확한 receipt는 자동 재요청하지 않습니다.",
+      "input": "순서대로 준비한 input manifest와 context summary",
+      "output": "기존 AGY 대화의 request ID와 원본 final JSON",
+      "reason": "살아있는 대화에 강제로 입력하거나 다른 lane과 동시에 송신하지 않게 합니다.",
+      "question": "bridge 화면에서 JSON이 잘렸다면 채워서 저장하나요?",
+      "answer": "아니요. 같은 요청 baseline 이후 원본 transcript_full final content를 사용하고 출처 step/hash를 기록합니다.",
+      "next": [
+        "validate"
+      ]
+    },
+    {
+      "id": "validate",
+      "title": "5. 모델 텍스트와 실제 이미지 열람을 각각 검증",
+      "source_ids": [
+        "validate",
+        "draft-export"
+      ],
+      "explanation": "validate는 video/session/conversation/chunk와 모든 frame ID/hash/target/PTS를 정확히 비교합니다. 별도 finalize는 read_file tool call과 성공 JPEG 결과를 연결해 이미지 읽기 증거와 raw counters를 보존합니다. 형식 검증은 의미 정확도 검증이 아닙니다. audit_export는 입력의 실제 total_samples와 SHA/PTS/도구 영수증·문맥 체인을 독립 확인합니다. 준비·export helper의 기존38장 버전은 source-snapshots에 보존했습니다.",
+      "input": "원본 final JSON, dispatch baseline, manifest",
+      "output": "검증된 observations와 별도 image-tool-evidence/context receipt",
+      "reason": "모델의 읽었다는 말이나 요청 모델 이름을 실제 runtime 증거로 오인하지 않게 합니다.",
+      "question": "요청 모델이 Gemini이면 실제 모델 필드도 Gemini인가요?",
+      "answer": "아니요. provider receipt가 확인되지 않으면 actual_model/usage는 null로 남깁니다.",
+      "next": [
+        "compare"
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "6. 기준을 먼저 고정하고 같은 경계 매칭으로 비교",
+      "source_ids": [
+        "compare",
+        "spatial-alternatives",
+        "candidate-support",
+        "cached-embedding",
+        "output-budget",
+        "reference-granularity",
+        "development-evaluation"
+      ],
+      "explanation": "protocol을 먼저 쓰고 frozen evaluator의 두 함수만 AST에서 가져옵니다. 기존 두 방법의 저장 지표가 재현되는지 확인하고 completed contextual draft의 문자열 전환점 및 HSV top13을 같은 source/ref/tolerance로 비교합니다. compare_spatial은 같은3파일 RGB/PTS를 parent와 일치시킨 뒤 고정 RGB/명암보정/gray-gradient3조건을 계산하고 독립 graph 매칭으로 검산합니다. 모두 mobile보다 낮아 전환하지 않았습니다. candidate-support는 후보 support와 일대일 recall을 구분합니다. cached-embedding은 원래 receipt SHA와 일치하는 MobileNet 캐시만 읽어 새 추론 없이 고정 cosine 조건을 계산합니다. 두 CLI 모두 기존 run을 수정하지 않습니다. development-evaluation은120장 완료 후에만 고정 mask·사람 경계·baseline/mobile을 동일 매칭으로 비교합니다. ±3초를 주 지표로 사전 고정하고 원본 라벨 정확도·독립 최종 평가와 구분합니다.",
+      "input": "107초 개발영상, 고정된 기존 사람 경계, 저장 예측과 새 후보",
+      "output": "±1/3/5초 위치 일치도와 HSV 입력처리 구간 시간",
+      "reason": "다른 원본이나 모델 전체 지연을 섞어 개선률을 만들지 않게 합니다.",
+      "question": "한 영상에서 contextual F1이 높으면 전체 모델을 승격하나요?",
+      "answer": "아니요. 개발영상 한 편의 위치 진단이며 의미 정확도·일반화·동일범위 비용/지연은 미평가입니다.",
+      "next": [
+        "event-policy"
+      ]
+    },
+    {
+      "id": "event-policy",
+      "title": "7. 같은 단계와 현재 이벤트를 별도로 기록",
+      "source_ids": [
+        "event-policy"
+      ],
+      "explanation": "기존38이미지 SHA와 원본 PTS를 재사용하되 label cache는 재사용하지 않습니다. 각 관측의 event_kind·stage_label·event_label·재료 identity 상태를 따로 요구합니다. primary label이 현재 event 또는 stage와 일치하는지 검사한 뒤에만 기본 validator에 넘깁니다. 형식 통과는 의미 정확도 통과가 아닙니다.",
+      "input": "기노출 TRAIN38장과 이전 교정 노출을 명시한 새 policy",
+      "output": "38개 관측과38개 event assertions 및 불확실성 sidecar",
+      "reason": "짧은 transfer 병합과 일시 정리 동작의 과분할을 분리해 봅니다.",
+      "question": "appearance-only/null을 지키면 자연어도 모두 사실인가요?",
+      "answer": "아니요. 구조적 일관성만 검증합니다. 재료·조리 상태의 자연어 추정과 사람이 정한 경계는 별도 검수가 필요합니다.",
+      "next": [
+        "schema-recovery"
+      ]
+    },
+    {
+      "id": "schema-recovery",
+      "title": "8. 거절 원문 보존에서 소유자 API등록까지",
+      "source_ids": [
+        "schema-recovery",
+        "interval-rule",
+        "draft-adapter",
+        "owner-http",
+        "pilot-clocks",
+        "customer-publisher",
+        "tool-scope-audit",
+        "label-structure",
+        "metric-conditions",
+        "metric-wire"
+      ],
+      "explanation": "24..35초 응답의 schema drift는 수락되지 않았습니다. 원본 dispatch/result를 보존하고 schema-repair와 accepted-files 포인터로1회 교정합니다. 마지막2이미지의 유효 prompt/schema SHA는 전송 전에 기록합니다. 별도 adapter는 새 라벨을 만들지 않고 path-free Task214 DTO로 옮기며, publisher는 ownerGET·같은 key replay·역할 거부를 실제 확인합니다. 구간연결은 관측을 바꾸지 않는 별도 파생 제안입니다. pilot_measurements는 bridge host log의 시계와 순수 모델 시간을 구분합니다. 별도 customer publisher는 source preflight GET과 실제 grant tuple이 필요한 단일 POST를 분리하며, durable intent로 불명 응답 재시도를 막습니다. 동의·업로드·worker를 생성하지 않습니다.",
+      "input": "거절 원문·정확한 JSON Schema·sourceSHA·이미지 읽기 증거",
+      "output": "교정 receipt, 구간 후보, owner-scoped metadata와 실제HTTP receipt",
+      "reason": "임의 alias 보정과 연구 metadata의 고객 처리결과 위장을 막습니다.",
+      "question": "107초 연구 metadata가60초 media input_ref가 되나요?",
+      "answer": "아니요. 별도 고객 업로드·소유자 grant·지원 native schema가 없으면 고객 publication 권한이 생기지 않습니다.",
+      "next": []
+    },
+    {
+      "id": "portable-checkpoint",
+      "title": "PC ??: ??14? ???96/205 ?? ?????",
+      "source_ids": [
+        "broader-controls",
+        "broader-cosine",
+        "portable-verify",
+        "broader-pilot"
+      ],
+      "explanation": "14? ?? ?? ???100? ???? ???? ? ?? ?? ?????. Cosine? ??14???F1 .450704?mobile .501408?? ?? ??????. ??agy205? ???96?????? ??12???????????????. STOP? ???? ???? ??205JPEG/prompt SHA ?96??PTS/????? ???? verifier? ?????. ????? ?????????? ???? ????.",
+      "input": "??14? source/cache/annotation SHA?partial96 ?? ???",
+      "output": "?? ??? portable checkpoint; ???/DB/API?? ??",
+      "reason": "??PC?? ?? ??? ??? ??? ?? ??? ???.",
+      "question": "Git checkout? ?? ??AGY ??? ?? ??????",
+      "answer": "???. ?????PC???????. ???? ??? ???????????? ?? STOP? ????? ?headless??? ??? ????.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "binding",
+      "to": "dispatch",
+      "kind": "calls",
+      "source_ids": [
+        "binding"
+      ],
+      "explanation": "context_loop.main이 controller.run()을 직접 호출합니다."
+    },
+    {
+      "from": "dispatch",
+      "to": "validate",
+      "kind": "calls",
+      "source_ids": [
+        "dispatch"
+      ],
+      "explanation": "완료 원본 JSON을 저장한 뒤 validate(index, path)를 호출합니다."
+    },
+    {
+      "from": "prepare",
+      "to": "dispatch",
+      "kind": "data_flow",
+      "source_ids": [
+        "prepare",
+        "dispatch"
+      ],
+      "explanation": "준비한 protocol/request/progress 파일을 controller가 읽습니다. 준비 함수가 controller를 직접 호출하는 관계는 아닙니다."
+    },
+    {
+      "from": "validate",
+      "to": "compare",
+      "kind": "reading_order",
+      "source_ids": [
+        "validate",
+        "compare"
+      ],
+      "explanation": "검증·export된 완료 초안은 별도 compare 실행의 입력입니다. compare가 모델을 호출하지 않습니다."
+    },
+    {
+      "from": "event-policy",
+      "to": "validate",
+      "kind": "calls",
+      "source_ids": [
+        "event-policy"
+      ],
+      "explanation": "v2 validate가 event 관계를 검사한 뒤 캡처한 context_driver.validate를 호출합니다."
+    },
+    {
+      "from": "schema-recovery",
+      "to": "event-policy",
+      "kind": "calls",
+      "source_ids": [
+        "schema-recovery"
+      ],
+      "explanation": "strict_validate가 정확한 root 필드를 확인한 뒤 trial.validate를 호출합니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-193",
+    "walkthrough_id": "S15P31E109-193",
+    "snapshot_digest": "0760ebfdf895ab5d38e536e5676b9ea78000d9d0c07da59062577f6eef03093c"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다.",
+    "Task218 worker는 별도 소유 MR/reading입니다. 이 자료는 Task193 연구와 owner metadata 연결을 설명하며 live rollout을 실행하지 않습니다."
+  ]
+}

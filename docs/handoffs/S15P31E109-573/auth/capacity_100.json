@@ -1,0 +1,56 @@
+{
+  "scope": "isolated localhost HTTP + disposable PostgreSQL + loopback SMTP sink; synthetic accounts",
+  "accounts": 100,
+  "workers": 5,
+  "ip_action_limit_per_minute": 1000,
+  "email_action_limit_per_minute": 5,
+  "outbox_delay_ms": 50,
+  "elapsed_wall_seconds": 28.625,
+  "completed_login": 100,
+  "stages": {
+    "signup": {
+      "attempted": 100,
+      "success": 100,
+      "failed": 0,
+      "not_attempted": 0,
+      "http_status_counts": {
+        "202": 100
+      },
+      "mean_seconds": 0.431,
+      "max_seconds": 0.797
+    },
+    "mail": {
+      "attempted": 100,
+      "success": 100,
+      "failed": 0,
+      "not_attempted": 0,
+      "http_status_counts": {
+        "200": 100
+      },
+      "mean_seconds": 0.156,
+      "max_seconds": 0.703
+    },
+    "verify": {
+      "attempted": 100,
+      "success": 100,
+      "failed": 0,
+      "not_attempted": 0,
+      "http_status_counts": {
+        "204": 100
+      },
+      "mean_seconds": 0.39,
+      "max_seconds": 0.828
+    },
+    "login": {
+      "attempted": 100,
+      "success": 100,
+      "failed": 0,
+      "not_attempted": 0,
+      "http_status_counts": {
+        "200": 100
+      },
+      "mean_seconds": 0.43,
+      "max_seconds": 1.015
+    }
+  }
+}

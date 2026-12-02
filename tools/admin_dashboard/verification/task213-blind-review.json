@@ -1,0 +1,48 @@
+﻿{
+  "review": "blind first-contact usability review",
+  "date": "2026-10-27",
+  "app": "Robotable · Operations",
+  "url": "http://127.0.0.1:8875/",
+  "method": "Viewed the rendered page and its visible accessibility text in a dedicated browser tab. No product documentation, source, prior reviews, or coordination files were consulted. No controls were activated beyond opening the page.",
+  "understanding": {
+    "what_is_in_progress": "A research record asks whether persistent video context reduces label inconsistency across windows without missing brief events. The current status says provenance audit complete and preparation for a fixed-development comparison.",
+    "what_is_being_improved": "The research appears aimed at improving video label consistency while retaining brief events; the next step also mentions examining exposed AI100 development provenance, frozen local visual alternatives, and label audit without tuning on sealed-final data.",
+    "which_results_look_comparable": "The page says changes should only be compared when input, labels, exposure, split, sampling, model settings, evaluation code, and time range match. Two condition groups are shown: ai100-manifest-4f709fed2a376d0b-provenance-only and human-dev-dccab305e722-contextual107-v1. Both say conditions need confirmation and change is not calculated, so they do not currently look like a valid head-to-head performance comparison.",
+    "next_action_understood": "Identify the AI100 development provenance and quantify frozen local visual alternatives, then audit labels while avoiding sealed-final tuning."
+  },
+  "evidence_seen": [
+    "Research card is marked S15P31E109-193 · active.",
+    "Recent result reports 129 clips / 100 originals, 2,399 windows, 7,197 phases audited, 558 unique AGY conversation IDs, and 6,639 API phases; all are unreviewed, with no exact human16 source overlap.",
+    "The ai100 provenance-only row reports 8.0209 seconds for JSON hash/read/aggregate and explicitly says this is not inference or service end-to-end; quality, usage, label trust, and resources are marked unmeasured or unobserved.",
+    "The contextual human-dev row describes same existing AGY conversation, nine chronological batches plus one correction, with 107 image-read receipts; labels are AI drafts and not human reviewed. Its comparable metrics are unmeasured or unobserved.",
+    "The page distinguishes current research, local execution, and a historical catalog, and explicitly says these sets are not merged to claim performance improvement.",
+    "The page says AI drafts are not human-reviewed labels."
+  ],
+  "priority_issues": [
+    {
+      "priority": 1,
+      "issue": "The primary research title and the status/next-step text are in English while most navigation and explanatory copy are Korean. This slows first-pass comprehension and makes the core question and next action harder to scan."
+    },
+    {
+      "priority": 2,
+      "issue": "The research question is prominent, but the current status is jargon-heavy ('provenance-audit-complete; fixed-development-comparison preparation') and does not state in plain language what has already been established versus what remains blocked or pending."
+    },
+    {
+      "priority": 3,
+      "issue": "The result groups are dense tables with many repeated 'unmeasured/unobserved' values. The reason the two groups cannot yet be compared is described abstractly; users must infer that they have different provenance and incomplete condition checks."
+    },
+    {
+      "priority": 4,
+      "issue": "The next action is a long technical sentence. There is no obvious owner, concrete deliverable, or visible progress indicator attached to it."
+    },
+    {
+      "priority": 5,
+      "issue": "At the captured viewport, only the first condition group's details are fully visible and the second group continues below the fold; the page requires scrolling to compare both groups."
+    }
+  ],
+  "limits": [
+    "This is a single first-visit snapshot at the page's default viewport; no scrolling or control activation was used, so lower-page content and interaction behavior were not reviewed.",
+    "The assessment relies only on visible page copy and labels. It does not independently verify whether reported runs or measurements are accurate or live. The page itself labels the research snapshot as not server-live."
+  ],
+  "screenshot": "blind-luna-review.png"
+}

@@ -1,0 +1,27 @@
+{
+  "review_version": "1.0-draft",
+  "scope": "Independent adversarial review of recipe_schema_v1",
+  "engine_policy": "Fresh in-memory PGlite instance only; do not touch existing database services",
+  "cases": [
+    {"id":"ddl_and_seed","layer":"database","intent":"Apply exact schema and seed in a clean engine; rollback test transactions; preserve version and input hashes"},
+    {"id":"cross_video_evidence","layer":"database","intent":"Reject linking evidence from video B to annotation in video A"},
+    {"id":"wrong_vocabulary_version","layer":"database","intent":"Reject a term defined only in another version and mismatched run/set vocabulary"},
+    {"id":"backwards_time","layer":"database","intent":"Reject reversed boundaries, reversed uncertainty bounds, and timestamps outside clip duration"},
+    {"id":"point_outside_uncertainty","layer":"database","intent":"Reject an estimate outside its boundary interval"},
+    {"id":"impossible_roi","layer":"database","intent":"Reject negative coordinates, zero size, out-of-frame bounds, or ROI belonging to another source frame"},
+    {"id":"unknown_attribute_with_value","layer":"database","intent":"Reject unknown temperature, identity, quantity or doneness populated with a value"},
+    {"id":"accepted_without_observations","layer":"database","intent":"Reject accepted semantic annotation with no supporting observation; expected recipe text is not visual support"},
+    {"id":"incomplete_coverage_missing_claim","layer":"database","intent":"Reject not_performed judgement based on sparse frame coverage; preserve indeterminate"},
+    {"id":"model_as_independent_gt","layer":"database","intent":"Reject model-produced or draft-corrected annotation set marked as frozen independent-human reference"},
+    {"id":"duplicate_exact_fact","layer":"database","intent":"Prevent repeated identical fact in same set from inflating evaluation; retain independent facts across reference sets"},
+    {"id":"stale_run_update","layer":"database","intent":"Reject overwriting immutable run/version metadata and frozen-reference facts"},
+    {"id":"parent_mutation_invalidates_children","layer":"database","intent":"Reject changing parent video dimensions, duration, set origin or vocabulary after dependent evidence/annotations exist"},
+    {"id":"repeat_recipe_steps","layer":"application_semantics","intent":"A repeated action tag does not identify its recipe occurrence; many-to-many evidence association must not count one observation twice without an explicit justified shared scope"},
+    {"id":"unobserved_vs_omitted","layer":"application_semantics","intent":"Missing sampled evidence is indeterminate, not proven not_performed; review must cover eligible recipe window and uncertainty"},
+    {"id":"order_with_uncertain_intervals","layer":"application_semantics","intent":"Overlapping uncertainty intervals do not prove recipe order violation"},
+    {"id":"boundary_one_to_one_matching","layer":"evaluation","intent":"Maximum-cardinality one-to-one matching within tolerance, then minimize total error; exclude clip truncation edges"},
+    {"id":"metrics_with_missing_predictions","layer":"evaluation","intent":"Report missed boundaries with matched-only MAE; undefined metrics use null rather than invented perfect scores"},
+    {"id":"honest_gt_provenance","layer":"process","intent":"Database metadata cannot prove a person did not see a proposal; access logging and independent annotation workflow remain required"},
+    {"id":"postgres_concurrency","layer":"not_verified_in_pglite","intent":"Concurrent SQL clients, server privileges, migrations, and production PostgreSQL deployment are outside isolated PGlite smoke-test scope"}
+  ]
+}

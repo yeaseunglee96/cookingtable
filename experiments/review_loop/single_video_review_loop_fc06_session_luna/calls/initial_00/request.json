@@ -1,0 +1,144 @@
+{
+  "model": "gpt-6-luna",
+  "modality": "vision",
+  "prompt": "Read chronological cooking-video frames using only their visible pixels. Do not call tools, read files, browse, or use captions as proof. Return Korean descriptive phrases, not a preselected dictionary. Give exactly one state entry for every listed frame ID. State what is visible inside the pan, any visible action, visibility and uncertainty. Do not invent ingredient identity, amount, temperature, doneness or unseen actions. An approaching bowl is not completed addition; contents moving within a pan is not transfer out.\nList visible actions and observable state events with sampled-frame evidence IDs. Distinguish directly visible movement from an inference between before/after states. A before/after inference must keep the entire unobserved timing gap and describe the action as inferred. Each start/end interval is two clip seconds bounding uncertainty; intervals must be within the supplied frames' range, with start_lo <= end_lo and start_hi <= end_hi. Do not invent exact times inside gaps. Ongoing mixing can span multiple sampled frames; do not create a new event for every utensil pose. If evidence is inadequate, preserve unknown rather than guessing. Use this batch's prefix for unique event IDs. Return only the required JSON.\nEvent ID prefix: initial-B00-E\nFrames in chronological order:\ninitial-F0000: 0.000000s\ninitial-F0001: 0.500000s\ninitial-F0002: 1.000000s\ninitial-F0003: 1.500000s\ninitial-F0004: 2.000000s\ninitial-F0005: 2.500000s\ninitial-F0006: 3.000000s\ninitial-F0007: 7.000000s\ninitial-F0008: 7.500000s\ninitial-F0009: 8.000000s\ninitial-F0010: 8.500000s\ninitial-F0011: 9.000000s\ninitial-F0012: 9.500000s\ninitial-F0013: 10.000000s\ninitial-F0014: 10.500000s\ninitial-F0015: 13.000000s\ninitial-F0016: 13.500000s\ninitial-F0017: 14.000000s\ninitial-F0018: 14.500000s\ninitial-F0019: 15.000000s\ninitial-F0020: 15.500000s\ninitial-F0021: 16.000000s\ninitial-F0022: 16.500000s\ninitial-F0023: 20.000000s\ninitial-F0024: 30.000000s\ninitial-F0025: 40.000000s\ninitial-F0026: 50.000000s\ninitial-F0027: 60.000000s\ninitial-F0028: 70.000000s\ninitial-F0029: 70.500000s\ninitial-F0030: 71.000000s\ninitial-F0031: 71.500000s\ninitial-F0032: 72.000000s\ninitial-F0033: 72.500000s\ninitial-F0034: 73.000000s\ninitial-F0035: 73.500000s\ninitial-F0036: 74.000000s\ninitial-F0037: 80.000000s\ninitial-F0038: 87.000000s\ninitial-F0039: 87.500000s\ninitial-F0040: 88.000000s\ninitial-F0041: 88.500000s\ninitial-F0042: 89.000000s\ninitial-F0043: 89.500000s\ninitial-F0044: 90.000000s\ninitial-F0045: 90.500000s\ninitial-F0046: 100.000000s\ninitial-F0047: 102.000000s\ninitial-F0048: 102.500000s\ninitial-F0049: 103.000000s\ninitial-F0050: 103.500000s\ninitial-F0051: 104.000000s\ninitial-F0052: 104.500000s\ninitial-F0053: 105.000000s",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "states": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "frame_id": {
+              "type": "string"
+            },
+            "pan_state": {
+              "type": "string"
+            },
+            "visible_action": {
+              "type": "string"
+            },
+            "visibility": {
+              "type": "string",
+              "enum": [
+                "clear",
+                "occluded",
+                "outside_frame"
+              ]
+            },
+            "uncertainty": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "frame_id",
+            "pan_state",
+            "visible_action",
+            "visibility",
+            "uncertainty"
+          ]
+        }
+      },
+      "events": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "label_phrase": {
+              "type": "string"
+            },
+            "track": {
+              "type": "string",
+              "enum": [
+                "event",
+                "segment",
+                "state"
+              ]
+            },
+            "start_interval_s": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "end_interval_s": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "subject": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "evidence_frame_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "observation_basis": {
+              "type": "string",
+              "enum": [
+                "direct_visible",
+                "before_after"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "label_phrase",
+            "track",
+            "start_interval_s",
+            "end_interval_s",
+            "subject",
+            "reason",
+            "evidence_frame_ids",
+            "observation_basis"
+          ]
+        }
+      },
+      "note": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "states",
+      "events",
+      "note"
+    ]
+  },
+  "images": [
+    "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\experiments\\single_video_review_loop_fc06_session_luna\\initial\\batch_00\\sheet_00.jpg",
+    "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\experiments\\single_video_review_loop_fc06_session_luna\\initial\\batch_00\\sheet_01.jpg",
+    "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\experiments\\single_video_review_loop_fc06_session_luna\\initial\\batch_00\\sheet_02.jpg",
+    "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\experiments\\single_video_review_loop_fc06_session_luna\\initial\\batch_00\\sheet_03.jpg",
+    "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\experiments\\single_video_review_loop_fc06_session_luna\\initial\\batch_00\\sheet_04.jpg",
+    "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\experiments\\single_video_review_loop_fc06_session_luna\\initial\\batch_00\\sheet_05.jpg"
+  ],
+  "image_sha256": [
+    "3b14c6a0f3c50b1c9cf823e1f249553dc7e14fc9e9f14fcf5cfea08628e52a1c",
+    "ee0c6c891ced5e43906f64799eea36ecd529235f14278018bf755f6b8fc32220",
+    "110c15bb9761eb66fcff074c730c5e067769b0b7b5f3bc47bae03f1452eda130",
+    "549c635a57c30e69f8731bd7846480298b36ad7aa17e80308ee97ea1f8472278",
+    "a4934d4f9c4c6d46341196acc6977da33c48638e93135f6da775876bc094d9e1",
+    "42c317c3141a20dd2d97630229a0d95090e28f8231774f649ef618a316dbf163"
+  ],
+  "prompt_sha256": "144c38fb7ffb6e86e1ca9b319468c8c1042bea7daed6dfe3438fcb2056369f92",
+  "result_path": "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\experiments\\single_video_review_loop_fc06_session_luna\\calls\\initial_00\\result.json",
+  "requested_at_utc": "2026-10-11T22:36:56.816329+00:00",
+  "requested_clock": 1791758216.8163295
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-265",
+  "title": "16MB 조각 이어 올리기는 끊김을 어떻게 처리하는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-265",
+  "snapshot": {
+    "head": "41de3e0f284e380945c99e5eedf76cb200a0a340",
+    "dirty": true,
+    "digest": "72765a247702596bba2409f2e61081b3be988c1a9a9730529d0567e2edc477b0",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "loop": {
+      "path": "apps/cooking_app/src/lib/chunkcore.ts",
+      "sha256": "72f94b0ba80c094f27e51fdcbcb5d768e61ea6d4d007bd8d3c7af30b160a9bf5",
+      "start_line": 23,
+      "end_line": 48
+    },
+    "http": {
+      "path": "apps/cooking_app/src/lib/chunkhttp.ts",
+      "sha256": "2043f71cf06439413dd1157bc3ff8c1c26bff70000712b8464f96a3dc7119b62",
+      "start_line": 16,
+      "end_line": 33
+    }
+  },
+  "steps": [
+    {
+      "id": "loop",
+      "title": "조각 이어 올리기 반복",
+      "source_ids": [
+        "loop"
+      ],
+      "explanation": "서버에 새 업로드를 만들거나(이어 하기면 기존 id로 받은 양을 물어보고) 받은 위치부터 16MiB씩 읽어 보냅니다. 조각이 실패하면 1·2·4초…로 기다린 뒤 서버에 '어디까지 받았는지'를 다시 물어 그 위치부터 보냅니다(서버가 조각 일부를 이미 받았을 수 있음). 연속 실패가 maxRetries를 넘으면 멈춥니다. 서버가 돌려준 위치가 뒤로 가거나 크기를 넘으면 오류로 봅니다.",
+      "input": "파일 읽기(Source), 전송 방식(ChunkTransport)",
+      "output": "finalize 결과, 다시 연결 횟수",
+      "reason": "400MB 영상을 한 번에 보내면 휴대폰 네트워크가 끊길 때 처음부터 다시 보내야 합니다.",
+      "question": "메모리는?",
+      "answer": "한 번에 16MiB 조각 하나만 읽습니다(chunksource.ts).",
+      "next": [
+        "http"
+      ]
+    },
+    {
+      "id": "http",
+      "title": "가정한 HTTP 프로토콜",
+      "source_ids": [
+        "http"
+      ],
+      "explanation": "POST /v1/uploads로 세션을 만들고, PUT에 Content-Range를 붙여 조각을 보내고, GET으로 받은 양을 묻고, POST …/finalize로 마칩니다. 장효준님 새 MEDIA_API.md가 나오기 전의 가정이라 이 파일만 바꾸면 되게 분리했습니다.",
+      "input": "경로·요청",
+      "output": "받은 바이트 수, finalize 결과",
+      "reason": "실제 API와 다르면 이 파일만 고칩니다.",
+      "question": "언제 이 방식을 쓰나요?",
+      "answer": "upload.ts의 check()가 서버 capabilities에서 resumable/chunk를 찾으면 쓰고, 아니면 기존 한 번 업로드를 씁니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "loop",
+      "to": "http",
+      "kind": "calls",
+      "source_ids": [
+        "loop",
+        "http"
+      ],
+      "explanation": "반복이 transport.create/put/status/finalize를 호출합니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-265",
+    "walkthrough_id": "S15P31E109-265",
+    "snapshot_digest": "72765a247702596bba2409f2e61081b3be988c1a9a9730529d0567e2edc477b0"
+  },
+  "limitations": [
+    "검증: 단위 시험 27/27 — 가짜 전송으로 조각 수·끊김·일부 수신·이어 하기·재시도 한도·대기 시간(1,2,4초) 확인, 로컬 HTTP 가짜 서버로 Content-Range·중간 연결 끊김 뒤 이어 올리기와 sha256 일치 확인. 실제 request-service API는 아직 없음(가정 프로토콜), 휴대폰 실기기 미시험.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

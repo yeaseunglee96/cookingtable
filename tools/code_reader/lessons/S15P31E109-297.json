@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-297",
+  "title": "설정 화면은 로그인 상태와 알림 지원 여부를 어떻게 안내하는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-297",
+  "snapshot": {
+    "head": "f839d874e1962e7cdb45cbed5b57ffba2723f962",
+    "dirty": false,
+    "digest": "e86d715f328d953e77ee1cab75c356f80918a71da6796ea252adf4b12e2c7b98",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "label": {
+      "path": "apps/cooking_app/src/app/(tabs)/settings.tsx",
+      "sha256": "df9a3a389f1b690c4be817b1e43ca3c2cd76e2eedfd992ac2bcade6dd1a84f3a",
+      "start_line": 125,
+      "end_line": 133
+    },
+    "remind": {
+      "path": "apps/cooking_app/src/app/(tabs)/settings.tsx",
+      "sha256": "df9a3a389f1b690c4be817b1e43ca3c2cd76e2eedfd992ac2bcade6dd1a84f3a",
+      "start_line": 145,
+      "end_line": 145
+    }
+  },
+  "steps": [
+    {
+      "id": "label",
+      "title": "로그인 상태와 두 로그인 버튼",
+      "source_ids": [
+        "label"
+      ],
+      "explanation": "로그인되어 있으면 공급자를 말하지 않고 '로그인했어요'만 보입니다(앱은 어느 공급자인지 모름). 로그인 전이면 카카오·구글 버튼이 각각 Auth.login(provider)로 /api/auth/oauth2/authorization/{provider}에 갑니다.",
+      "input": "loggedIn 상태",
+      "output": "문구·버튼",
+      "reason": "구글 사용자에게 카카오로 보이던 잘못된 안내를 없애려고",
+      "question": "구글 버튼은 어디로 가나요?",
+      "answer": "/api/auth/oauth2/authorization/google?return_to=/app/ (로컬 웹에서 확인)",
+      "next": [
+        "remind"
+      ]
+    },
+    {
+      "id": "remind",
+      "title": "알림 미지원 안내",
+      "source_ids": [
+        "remind"
+      ],
+      "explanation": "웹에서는 기존 안내, 휴대폰인데 알림 부품이 없는 경우(-296)는 '이 버전의 앱에서는 알림을 쓸 수 없어요'로 구분합니다.",
+      "input": "remindSupported, Platform.OS",
+      "output": "안내 문구",
+      "reason": "휴대폰에서 '휴대폰 앱에서만'이라는 모순된 안내를 없애려고",
+      "question": "설치형 앱에서는요?",
+      "answer": "알림 부품이 있어 기존처럼 스위치가 켜집니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-297",
+    "walkthrough_id": "S15P31E109-297",
+    "snapshot_digest": "e86d715f328d953e77ee1cab75c356f80918a71da6796ea252adf4b12e2c7b98"
+  },
+  "limitations": [
+    "검증: tsc 통과, npm test 38/38. 로컬 웹(390px)에서 팀 앱 서비스를 켜고 카카오·구글 두 버튼 표시와 구글 버튼 이동 주소를 확인. 로그인 후 문구는 실제 로그인 없이 코드로만 확인.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

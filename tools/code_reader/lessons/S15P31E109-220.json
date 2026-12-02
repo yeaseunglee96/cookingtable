@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-220",
+  "title": "How do storage metadata, service availability and request failures remain separate?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-220",
+  "snapshot": {
+    "head": "94f20182f5f1f199fa2f995b16605d2884874b4a",
+    "dirty": true,
+    "digest": "1b8366f924070a7952fbf8ea47ccb0995d41cb63cb724751ac602b66152a4c4f",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "contract": {
+      "path": "tools/admin_dashboard/runtime_contract.js",
+      "sha256": "90fa3d58829ef6e5e94f473e22a1285947c04d5ccc52f54284108c230afcba38",
+      "start_line": 1,
+      "end_line": 97
+    },
+    "view": {
+      "path": "tools/admin_dashboard/runtime.js",
+      "sha256": "0ffdf4aa07d183d95eec595178a77ca80a5683bde1537ff3bc80735a30b6d14e",
+      "start_line": 1,
+      "end_line": 112
+    },
+    "capture": {
+      "path": "tools/admin_dashboard/capture_runtime.py",
+      "sha256": "fc208c1a0cada5223081f65241d54ae448e318504545571f7e491253e01ef573",
+      "start_line": 1,
+      "end_line": 77
+    },
+    "actual": {
+      "path": "tools/admin_dashboard/verification/task220-actual-001.json",
+      "sha256": "eee59f03b60210b15a5fd9d24dad0949088de5a40b3c5db456177ce16c2f3f26",
+      "start_line": 1,
+      "end_line": 2844
+    },
+    "checks": {
+      "path": "tools/admin_dashboard/verification/task220-checks.json",
+      "sha256": "30186a946e61484d97df92e252044406dbeac1d7e980b7b4d2fc505ab0fd2eb2",
+      "start_line": 1,
+      "end_line": 47
+    }
+  },
+  "steps": [
+    {
+      "id": "contract",
+      "title": "1. Approved degraded health and safe metadata",
+      "source_ids": [
+        "contract"
+      ],
+      "explanation": "normalizeHealth accepts approved ok/degraded profiles, preserves nullable booleans and zoned clocks and drops all unknown health fields. failureCategory describes reported service failures without rewriting historical media codes.",
+      "input": "Approved local source or explicitly labeled test evidence",
+      "output": "Approved degraded health and safe metadata",
+      "reason": "Keep measurement, availability and request outcomes distinct",
+      "question": "Is writable=true a successful durable write?",
+      "answer": "No. It is OS metadata; no allocation, write or DB consistency test is performed.",
+      "next": [
+        "view"
+      ]
+    },
+    {
+      "id": "view",
+      "title": "2. Independent states in the observer",
+      "source_ids": [
+        "view"
+      ],
+      "explanation": "refresh reads health and runtime independently of optional reconciliation; storageStatus renders the metadata clock and safe I/O failure. failureExplanation preserves original codes and never retries.",
+      "input": "Approved local source or explicitly labeled test evidence",
+      "output": "Independent states in the observer",
+      "reason": "Keep measurement, availability and request outcomes distinct",
+      "question": "Does ready health clear a past failed request?",
+      "answer": "No. Request revision/state/error and health metadata are separate sources.",
+      "next": [
+        "capture"
+      ]
+    },
+    {
+      "id": "capture",
+      "title": "3. Capture sources without expanding authority",
+      "source_ids": [
+        "capture"
+      ],
+      "explanation": "Only fixed loopback GET routes and existing OPS memory authorization are used. An unavailable optional source stays null while available runtime evidence survives.",
+      "input": "Approved local source or explicitly labeled test evidence",
+      "output": "Capture sources without expanding authority",
+      "reason": "Keep measurement, availability and request outcomes distinct",
+      "question": "Does degraded mean an unapproved profile?",
+      "answer": "No. The approved local profile can report degraded with HTTP200; non200 remains unavailable.",
+      "next": [
+        "actual"
+      ]
+    },
+    {
+      "id": "actual",
+      "title": "4. Actual ready source and preserved requests",
+      "source_ids": [
+        "actual"
+      ],
+      "explanation": "The real capture records ready storage metadata, aa770 succeeded revision8 and original bc6 failed revision7. Body hashes and original worker provenance are retained.",
+      "input": "Approved local source or explicitly labeled test evidence",
+      "output": "Actual ready source and preserved requests",
+      "reason": "Keep measurement, availability and request outcomes distinct",
+      "question": "Does the later configured worker pin prove a fresh execution?",
+      "answer": "No. The positive request belongs to the prior reviewed worker; configuration is separate from execution.",
+      "next": [
+        "checks"
+      ]
+    },
+    {
+      "id": "checks",
+      "title": "5. Separate actual observation from test-only states",
+      "source_ids": [
+        "checks"
+      ],
+      "explanation": "Actual GET assertions and desktop/mobile checks are recorded separately from degraded/error fixtures. No actual degraded source or new-worker error-code execution is asserted.",
+      "input": "Approved local source or explicitly labeled test evidence",
+      "output": "Separate actual observation from test-only states",
+      "reason": "Keep measurement, availability and request outcomes distinct",
+      "question": "Were storage failures injected into the running service?",
+      "answer": "No. Negative states were bounded contract/renderer/capture tests only.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "view",
+      "to": "contract",
+      "kind": "calls",
+      "source_ids": [
+        "view",
+        "contract"
+      ],
+      "explanation": "refresh calls RuntimeContract.normalizeHealth and detail uses failureCategory."
+    },
+    {
+      "from": "capture",
+      "to": "actual",
+      "kind": "data_flow",
+      "source_ids": [
+        "capture",
+        "actual"
+      ],
+      "explanation": "Fixed-source capture writes actual GET bodies and hashes."
+    },
+    {
+      "from": "actual",
+      "to": "checks",
+      "kind": "data_flow",
+      "source_ids": [
+        "actual",
+        "checks"
+      ],
+      "explanation": "Independent assertions inspect preserved actual positive and historic failure rows."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-220",
+    "walkthrough_id": "S15P31E109-220",
+    "snapshot_digest": "1b8366f924070a7952fbf8ea47ccb0995d41cb63cb724751ac602b66152a4c4f"
+  },
+  "limitations": [
+    "Agent-authored reading map, not an automatic complete repository call graph.",
+    "A source hash change stops reading409; read markers do not authorize merge."
+  ]
+}

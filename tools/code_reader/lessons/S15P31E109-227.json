@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-227",
+  "title": "How do hierarchical research rows, selected charts and role feedback preserve evidence boundaries?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-227",
+  "snapshot": {
+    "head": "2384d6cbe58fafbe0b150911cb4ad33ba042ad85",
+    "dirty": true,
+    "digest": "e350ddca6c526c14cf23f3b5a9418e128278212f7af2e1f033b79f4070af7855",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "entry": {
+      "path": "tools/admin_dashboard/research.js",
+      "sha256": "33cb32f7520a2973af0794fff7bd09f3259e9bf6cbea12fb18eec7c0b57fc86f",
+      "start_line": 29,
+      "end_line": 45
+    },
+    "comparison": {
+      "path": "tools/admin_dashboard/research.js",
+      "sha256": "33cb32f7520a2973af0794fff7bd09f3259e9bf6cbea12fb18eec7c0b57fc86f",
+      "start_line": 53,
+      "end_line": 73
+    },
+    "worksheet": {
+      "path": "tools/admin_dashboard/research.js",
+      "sha256": "33cb32f7520a2973af0794fff7bd09f3259e9bf6cbea12fb18eec7c0b57fc86f",
+      "start_line": 74,
+      "end_line": 95
+    },
+    "layout": {
+      "path": "tools/admin_dashboard/dashboard.css",
+      "sha256": "81827055d757234718e2d5560b62cebac35645caaa1360f6b4d44ff2d62b92d7",
+      "start_line": 45,
+      "end_line": 52
+    },
+    "flow": {
+      "path": "tools/admin_dashboard/assets/research-pipeline.svg",
+      "sha256": "5240a1a6403f6302880e3e3ab16b02c675bc19e3388397933cb3f8c7bae1dd64",
+      "start_line": 1,
+      "end_line": 48
+    },
+    "proof": {
+      "path": "tools/admin_dashboard/verification/task227-checks.json",
+      "sha256": "76f55d7003fa8c7b43a19e98be807952519e7b3111207bfd27d62cb61b6787d0",
+      "start_line": 1,
+      "end_line": 50
+    }
+  },
+  "steps": [
+    {
+      "id": "entry",
+      "title": "1. Enter from the current research view",
+      "source_ids": [
+        "entry"
+      ],
+      "explanation": "paint mounts the worksheet from the same normalized observation. Original full evidence stays under a disclosure; the evidence action opens its real ancestor.",
+      "input": "Normalized existing GET observation or explicitly labeled UI/test evidence",
+      "output": "Enter from the current research view",
+      "reason": "Retain measurement and permission boundaries while making comparison navigable",
+      "question": "Does this step initiate a model, worker or publication action?",
+      "answer": "No. This observer renders existing evidence. Unknown values and unsupported publication fields remain unknown.",
+      "next": [
+        "comparison"
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "2. Select a baseline without inventing a gain",
+      "source_ids": [
+        "comparison"
+      ],
+      "explanation": "model resolves the selected run and baseline, rejects invalid pairs through ResearchContract.compare, and keeps incompatible chart scopes separate.",
+      "input": "Normalized existing GET observation or explicitly labeled UI/test evidence",
+      "output": "Select a baseline without inventing a gain",
+      "reason": "Retain measurement and permission boundaries while making comparison navigable",
+      "question": "Does this step initiate a model, worker or publication action?",
+      "answer": "No. This observer renders existing evidence. Unknown values and unsupported publication fields remain unknown.",
+      "next": [
+        "worksheet"
+      ]
+    },
+    {
+      "id": "worksheet",
+      "title": "3. Follow sheet selection to chart and source detail",
+      "source_ids": [
+        "worksheet"
+      ],
+      "explanation": "mount binds search, metric, baseline, collapse and selected row state. The chart consumes measured values only; no transport or job actions are added.",
+      "input": "Normalized existing GET observation or explicitly labeled UI/test evidence",
+      "output": "Follow sheet selection to chart and source detail",
+      "reason": "Retain measurement and permission boundaries while making comparison navigable",
+      "question": "Does this step initiate a model, worker or publication action?",
+      "answer": "No. This observer renders existing evidence. Unknown values and unsupported publication fields remain unknown.",
+      "next": [
+        "layout"
+      ]
+    },
+    {
+      "id": "layout",
+      "title": "4. Keep scroll inside the table and chart",
+      "source_ids": [
+        "layout"
+      ],
+      "explanation": "Fixed metric order and sticky first column preserve context. Mobile containers scroll internally; long original producer narratives wrap without translation.",
+      "input": "Normalized existing GET observation or explicitly labeled UI/test evidence",
+      "output": "Keep scroll inside the table and chart",
+      "reason": "Retain measurement and permission boundaries while making comparison navigable",
+      "question": "Does this step initiate a model, worker or publication action?",
+      "answer": "No. This observer renders existing evidence. Unknown values and unsupported publication fields remain unknown.",
+      "next": [
+        "flow"
+      ]
+    },
+    {
+      "id": "flow",
+      "title": "5. Read role and publication boundaries",
+      "source_ids": [
+        "flow"
+      ],
+      "explanation": "The standaloneSVG distinguishes research, media processing, ownership/consent and read-only observation. Dottedfeedback describes next decisions, not automatic execution.",
+      "input": "Normalized existing GET observation or explicitly labeled UI/test evidence",
+      "output": "Read role and publication boundaries",
+      "reason": "Retain measurement and permission boundaries while making comparison navigable",
+      "question": "Does this step initiate a model, worker or publication action?",
+      "answer": "No. This observer renders existing evidence. Unknown values and unsupported publication fields remain unknown.",
+      "next": [
+        "proof"
+      ]
+    },
+    {
+      "id": "proof",
+      "title": "6. Separate actual observation from test fixtures",
+      "source_ids": [
+        "proof"
+      ],
+      "explanation": "52checks include6newfixture-only safetychecks. Actual7groups and desktop/mobile source evidence are independent. No gain or livepublication proof is invented.",
+      "input": "Normalized existing GET observation or explicitly labeled UI/test evidence",
+      "output": "Separate actual observation from test fixtures",
+      "reason": "Retain measurement and permission boundaries while making comparison navigable",
+      "question": "Does this step initiate a model, worker or publication action?",
+      "answer": "No. This observer renders existing evidence. Unknown values and unsupported publication fields remain unknown.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "entry",
+      "to": "worksheet",
+      "kind": "calls",
+      "source_ids": [
+        "entry",
+        "worksheet"
+      ],
+      "explanation": "paint calls ResearchSheet.mount with the normalized snapshot."
+    },
+    {
+      "from": "worksheet",
+      "to": "comparison",
+      "kind": "calls",
+      "source_ids": [
+        "worksheet",
+        "comparison"
+      ],
+      "explanation": "mount calls model for selected metric/baseline/target and chart boundaries."
+    },
+    {
+      "from": "entry",
+      "to": "flow",
+      "kind": "embeds",
+      "source_ids": [
+        "entry",
+        "flow"
+      ],
+      "explanation": "The existing research route embeds the authored assets SVG and links its standalone original."
+    },
+    {
+      "from": "worksheet",
+      "to": "proof",
+      "kind": "reading_order",
+      "source_ids": [
+        "worksheet",
+        "proof"
+      ],
+      "explanation": "Read actual and test-only validation scopes after the interaction code."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-227",
+    "walkthrough_id": "S15P31E109-227",
+    "snapshot_digest": "e350ddca6c526c14cf23f3b5a9418e128278212f7af2e1f033b79f4070af7855"
+  },
+  "limitations": [
+    "Agent-authored reading map; not an automatic full call graph.",
+    "Rawsource hashes and ranges pin this exact version; mismatch must fail409.",
+    "Sharedreaderregistration/HTTP/browser remains pending until independently verified."
+  ]
+}

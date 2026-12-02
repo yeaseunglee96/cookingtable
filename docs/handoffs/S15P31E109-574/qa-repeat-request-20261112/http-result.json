@@ -1,0 +1,1787 @@
+{
+  "status": "PASS",
+  "requests": [
+    {
+      "url": "/me",
+      "status": 200,
+      "body": null,
+      "response": {
+        "user_id": "00000000-0000-4000-8000-000000000574",
+        "nickname": "검수시험",
+        "points": 0,
+        "records": 0,
+        "badges": []
+      }
+    },
+    {
+      "url": "/reads/00000000-0000-4000-8000-000000000573/draft",
+      "status": 200,
+      "body": {
+        "steps": [
+          {
+            "label": "재료 손질",
+            "start_s": 0,
+            "end_s": 5
+          },
+          {
+            "label": "볶기",
+            "start_s": 5,
+            "end_s": 10
+          }
+        ],
+        "postprocess_version": "fixture",
+        "record_id": "review-fixture-record"
+      },
+      "response": {
+        "read_id": "00000000-0000-4000-8000-000000000573",
+        "steps_sha256": "70d39ce79cf5c8f4657f8136b1fa0df9055457cc5e24035642c7cf79a8f0b4a0",
+        "registered_at": "2026-11-12T01:48:15.717Z",
+        "duplicate": true
+      }
+    },
+    {
+      "url": "/me",
+      "status": 200,
+      "body": null,
+      "response": {
+        "user_id": "00000000-0000-4000-8000-000000000574",
+        "nickname": "검수시험",
+        "points": 0,
+        "records": 0,
+        "badges": []
+      }
+    },
+    {
+      "url": "/reads/00000000-0000-4000-8000-000000000573/reviews",
+      "status": 201,
+      "body": {
+        "client_review_id": "review-1db4fefd-4b16-4d52-9b56-e50ac8b44c27",
+        "read_id": "00000000-0000-4000-8000-000000000573",
+        "video_duration_s": 10,
+        "client_observed_at": "2026-11-12T01:48:34.992Z"
+      },
+      "response": {
+        "duplicate": false,
+        "review_id": "1c37217e-45e7-44d8-b2fd-854b9ae8b0a2",
+        "video_identity_source": "unknown",
+        "duration_source": "client_reported"
+      }
+    },
+    {
+      "url": "/reviews/1c37217e-45e7-44d8-b2fd-854b9ae8b0a2/events",
+      "status": 201,
+      "body": {
+        "client_event_id": "review-8eccd32e-282e-4bff-8331-06559ed8f738",
+        "kind": "dissatisfied",
+        "problem_seconds": [],
+        "comment": "처음 다시 나누기"
+      },
+      "response": {
+        "event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9",
+        "duplicate": false,
+        "problem_seconds_union": 0,
+        "video_duration_s": 10,
+        "reported_problem_frames_union": null,
+        "reported_frame_count": null,
+        "frame_ratio": null
+      }
+    },
+    {
+      "url": "/reviews/1c37217e-45e7-44d8-b2fd-854b9ae8b0a2/events",
+      "status": 201,
+      "body": {
+        "client_event_id": "review-06d7c1b7-cb7b-45ba-82e2-b89073776bdf",
+        "kind": "relabel_requested",
+        "reference_event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9"
+      },
+      "response": {
+        "event_id": "12ab5172-a092-45a5-accb-e66005db77e3",
+        "duplicate": false,
+        "problem_seconds_union": null,
+        "video_duration_s": 10,
+        "reported_problem_frames_union": null,
+        "reported_frame_count": null,
+        "frame_ratio": null
+      }
+    },
+    {
+      "url": "/reviews/1c37217e-45e7-44d8-b2fd-854b9ae8b0a2",
+      "status": 200,
+      "body": null,
+      "response": {
+        "review_id": "1c37217e-45e7-44d8-b2fd-854b9ae8b0a2",
+        "read_id": "00000000-0000-4000-8000-000000000573",
+        "video_sha256": null,
+        "video_size_bytes": null,
+        "video_identity_source": "unknown",
+        "video_duration_s": 10,
+        "client_observed_at": "2026-11-12T01:48:34.992Z",
+        "created_at": "2026-11-12T01:48:35.849Z",
+        "previous_review_id": null,
+        "events": [
+          {
+            "event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9",
+            "client_event_id": "review-8eccd32e-282e-4bff-8331-06559ed8f738",
+            "kind": "dissatisfied",
+            "payload": {
+              "comment": "처음 다시 나누기",
+              "problem_seconds": []
+            },
+            "received_at": "2026-11-12T01:48:35.949Z"
+          },
+          {
+            "event_id": "12ab5172-a092-45a5-accb-e66005db77e3",
+            "client_event_id": "review-06d7c1b7-cb7b-45ba-82e2-b89073776bdf",
+            "kind": "relabel_requested",
+            "payload": {
+              "reference_event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9"
+            },
+            "received_at": "2026-11-12T01:48:35.978Z"
+          }
+        ],
+        "revisions": [],
+        "revision_audit_version": 1
+      }
+    },
+    {
+      "url": "/reviews/1c37217e-45e7-44d8-b2fd-854b9ae8b0a2/events",
+      "status": 201,
+      "body": {
+        "client_event_id": "bf41e452-fb05-4565-9606-e9e2f881b626",
+        "kind": "relabel_result",
+        "reference_event_id": "12ab5172-a092-45a5-accb-e66005db77e3",
+        "result_read_id": "00000000-0000-4000-8000-000000000582"
+      },
+      "response": {
+        "event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df",
+        "duplicate": false,
+        "problem_seconds_union": null,
+        "video_duration_s": 10,
+        "reported_problem_frames_union": null,
+        "reported_frame_count": null,
+        "frame_ratio": null
+      }
+    },
+    {
+      "url": "/me",
+      "status": 200,
+      "body": null,
+      "response": {
+        "user_id": "00000000-0000-4000-8000-000000000574",
+        "nickname": "검수시험",
+        "points": 0,
+        "records": 0,
+        "badges": []
+      }
+    },
+    {
+      "url": "/reviews/1c37217e-45e7-44d8-b2fd-854b9ae8b0a2",
+      "status": 200,
+      "body": null,
+      "response": {
+        "review_id": "1c37217e-45e7-44d8-b2fd-854b9ae8b0a2",
+        "read_id": "00000000-0000-4000-8000-000000000573",
+        "video_sha256": null,
+        "video_size_bytes": null,
+        "video_identity_source": "unknown",
+        "video_duration_s": 10,
+        "client_observed_at": "2026-11-12T01:48:34.992Z",
+        "created_at": "2026-11-12T01:48:35.849Z",
+        "previous_review_id": null,
+        "events": [
+          {
+            "event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9",
+            "client_event_id": "review-8eccd32e-282e-4bff-8331-06559ed8f738",
+            "kind": "dissatisfied",
+            "payload": {
+              "comment": "처음 다시 나누기",
+              "problem_seconds": []
+            },
+            "received_at": "2026-11-12T01:48:35.949Z"
+          },
+          {
+            "event_id": "12ab5172-a092-45a5-accb-e66005db77e3",
+            "client_event_id": "review-06d7c1b7-cb7b-45ba-82e2-b89073776bdf",
+            "kind": "relabel_requested",
+            "payload": {
+              "reference_event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9"
+            },
+            "received_at": "2026-11-12T01:48:35.978Z"
+          },
+          {
+            "event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df",
+            "client_event_id": "bf41e452-fb05-4565-9606-e9e2f881b626",
+            "kind": "relabel_result",
+            "payload": {
+              "video_match": "unverified",
+              "result_read_id": "00000000-0000-4000-8000-000000000582",
+              "reference_event_id": "12ab5172-a092-45a5-accb-e66005db77e3"
+            },
+            "received_at": "2026-11-12T01:48:36.030Z"
+          }
+        ],
+        "revisions": [],
+        "revision_audit_version": 1
+      }
+    },
+    {
+      "url": "/reads/00000000-0000-4000-8000-000000000582/draft",
+      "status": 200,
+      "body": null,
+      "response": {
+        "read_id": "00000000-0000-4000-8000-000000000582",
+        "steps": [
+          {
+            "end_s": 4,
+            "label": "양파 손질",
+            "start_s": 0
+          },
+          {
+            "end_s": 10,
+            "label": "천천히 볶기",
+            "start_s": 4
+          }
+        ],
+        "steps_sha256": "2c3103eeeff4eff4b28b86d4ec7560d876a6a290815c5ef9b3cecbe1fcc894e0",
+        "postprocess_version": "fixture",
+        "record_client_id": "review-fixture-record",
+        "shown_at": null,
+        "registered_at": "2026-11-12T01:48:15.765Z"
+      }
+    },
+    {
+      "url": "/me",
+      "status": 200,
+      "body": null,
+      "response": {
+        "user_id": "00000000-0000-4000-8000-000000000574",
+        "nickname": "검수시험",
+        "points": 0,
+        "records": 0,
+        "badges": []
+      }
+    },
+    {
+      "url": "/reviews/1c37217e-45e7-44d8-b2fd-854b9ae8b0a2/events",
+      "status": 201,
+      "body": {
+        "client_event_id": "review-2e7dd155-7c3b-485d-8e64-6ef31d49230e",
+        "kind": "followup_satisfaction",
+        "reference_event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df",
+        "satisfaction": "dissatisfied"
+      },
+      "response": {
+        "event_id": "76ea7113-4139-4513-946e-75c86986ba75",
+        "duplicate": false,
+        "problem_seconds_union": null,
+        "video_duration_s": 10,
+        "reported_problem_frames_union": null,
+        "reported_frame_count": null,
+        "frame_ratio": null
+      }
+    },
+    {
+      "url": "/reviews/1c37217e-45e7-44d8-b2fd-854b9ae8b0a2",
+      "status": 200,
+      "body": null,
+      "response": {
+        "review_id": "1c37217e-45e7-44d8-b2fd-854b9ae8b0a2",
+        "read_id": "00000000-0000-4000-8000-000000000573",
+        "video_sha256": null,
+        "video_size_bytes": null,
+        "video_identity_source": "unknown",
+        "video_duration_s": 10,
+        "client_observed_at": "2026-11-12T01:48:34.992Z",
+        "created_at": "2026-11-12T01:48:35.849Z",
+        "previous_review_id": null,
+        "events": [
+          {
+            "event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9",
+            "client_event_id": "review-8eccd32e-282e-4bff-8331-06559ed8f738",
+            "kind": "dissatisfied",
+            "payload": {
+              "comment": "처음 다시 나누기",
+              "problem_seconds": []
+            },
+            "received_at": "2026-11-12T01:48:35.949Z"
+          },
+          {
+            "event_id": "12ab5172-a092-45a5-accb-e66005db77e3",
+            "client_event_id": "review-06d7c1b7-cb7b-45ba-82e2-b89073776bdf",
+            "kind": "relabel_requested",
+            "payload": {
+              "reference_event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9"
+            },
+            "received_at": "2026-11-12T01:48:35.978Z"
+          },
+          {
+            "event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df",
+            "client_event_id": "bf41e452-fb05-4565-9606-e9e2f881b626",
+            "kind": "relabel_result",
+            "payload": {
+              "video_match": "unverified",
+              "result_read_id": "00000000-0000-4000-8000-000000000582",
+              "reference_event_id": "12ab5172-a092-45a5-accb-e66005db77e3"
+            },
+            "received_at": "2026-11-12T01:48:36.030Z"
+          },
+          {
+            "event_id": "76ea7113-4139-4513-946e-75c86986ba75",
+            "client_event_id": "review-2e7dd155-7c3b-485d-8e64-6ef31d49230e",
+            "kind": "followup_satisfaction",
+            "payload": {
+              "satisfaction": "dissatisfied",
+              "reference_event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df"
+            },
+            "received_at": "2026-11-12T01:48:36.113Z"
+          }
+        ],
+        "revisions": [],
+        "revision_audit_version": 1
+      }
+    },
+    {
+      "url": "/me",
+      "status": 200,
+      "body": null,
+      "response": {
+        "user_id": "00000000-0000-4000-8000-000000000574",
+        "nickname": "검수시험",
+        "points": 0,
+        "records": 0,
+        "badges": []
+      }
+    },
+    {
+      "url": "/reviews/1c37217e-45e7-44d8-b2fd-854b9ae8b0a2/events",
+      "status": 201,
+      "body": {
+        "client_event_id": "review-52ca294e-be86-4cfc-81bf-fc8de10ae41c",
+        "kind": "dissatisfied",
+        "reference_event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df",
+        "comment": "첫 번째 수정 이유"
+      },
+      "response": {
+        "event_id": "66769199-c82f-4670-834c-8deced8c4430",
+        "duplicate": false,
+        "problem_seconds_union": null,
+        "video_duration_s": 10,
+        "reported_problem_frames_union": null,
+        "reported_frame_count": null,
+        "frame_ratio": null
+      }
+    },
+    {
+      "url": "/reviews/1c37217e-45e7-44d8-b2fd-854b9ae8b0a2/events",
+      "status": 201,
+      "body": {
+        "client_event_id": "review-593615c5-7ebb-4ffd-bf4c-956767295df6",
+        "kind": "relabel_requested",
+        "reference_event_id": "66769199-c82f-4670-834c-8deced8c4430"
+      },
+      "response": {
+        "event_id": "6fec025f-17b3-4944-93df-36de8e18cb55",
+        "duplicate": false,
+        "problem_seconds_union": null,
+        "video_duration_s": 10,
+        "reported_problem_frames_union": null,
+        "reported_frame_count": null,
+        "frame_ratio": null
+      }
+    },
+    {
+      "url": "/me",
+      "status": 200,
+      "body": null,
+      "response": {
+        "user_id": "00000000-0000-4000-8000-000000000574",
+        "nickname": "검수시험",
+        "points": 0,
+        "records": 0,
+        "badges": []
+      }
+    },
+    {
+      "url": "/reviews/1c37217e-45e7-44d8-b2fd-854b9ae8b0a2",
+      "status": 200,
+      "body": null,
+      "response": {
+        "review_id": "1c37217e-45e7-44d8-b2fd-854b9ae8b0a2",
+        "read_id": "00000000-0000-4000-8000-000000000573",
+        "video_sha256": null,
+        "video_size_bytes": null,
+        "video_identity_source": "unknown",
+        "video_duration_s": 10,
+        "client_observed_at": "2026-11-12T01:48:34.992Z",
+        "created_at": "2026-11-12T01:48:35.849Z",
+        "previous_review_id": null,
+        "events": [
+          {
+            "event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9",
+            "client_event_id": "review-8eccd32e-282e-4bff-8331-06559ed8f738",
+            "kind": "dissatisfied",
+            "payload": {
+              "comment": "처음 다시 나누기",
+              "problem_seconds": []
+            },
+            "received_at": "2026-11-12T01:48:35.949Z"
+          },
+          {
+            "event_id": "12ab5172-a092-45a5-accb-e66005db77e3",
+            "client_event_id": "review-06d7c1b7-cb7b-45ba-82e2-b89073776bdf",
+            "kind": "relabel_requested",
+            "payload": {
+              "reference_event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9"
+            },
+            "received_at": "2026-11-12T01:48:35.978Z"
+          },
+          {
+            "event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df",
+            "client_event_id": "bf41e452-fb05-4565-9606-e9e2f881b626",
+            "kind": "relabel_result",
+            "payload": {
+              "video_match": "unverified",
+              "result_read_id": "00000000-0000-4000-8000-000000000582",
+              "reference_event_id": "12ab5172-a092-45a5-accb-e66005db77e3"
+            },
+            "received_at": "2026-11-12T01:48:36.030Z"
+          },
+          {
+            "event_id": "76ea7113-4139-4513-946e-75c86986ba75",
+            "client_event_id": "review-2e7dd155-7c3b-485d-8e64-6ef31d49230e",
+            "kind": "followup_satisfaction",
+            "payload": {
+              "satisfaction": "dissatisfied",
+              "reference_event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df"
+            },
+            "received_at": "2026-11-12T01:48:36.113Z"
+          },
+          {
+            "event_id": "66769199-c82f-4670-834c-8deced8c4430",
+            "client_event_id": "review-52ca294e-be86-4cfc-81bf-fc8de10ae41c",
+            "kind": "dissatisfied",
+            "payload": {
+              "comment": "첫 번째 수정 이유",
+              "reference_event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df"
+            },
+            "received_at": "2026-11-12T01:48:36.158Z"
+          },
+          {
+            "event_id": "6fec025f-17b3-4944-93df-36de8e18cb55",
+            "client_event_id": "review-593615c5-7ebb-4ffd-bf4c-956767295df6",
+            "kind": "relabel_requested",
+            "payload": {
+              "reference_event_id": "66769199-c82f-4670-834c-8deced8c4430"
+            },
+            "received_at": "2026-11-12T01:48:36.174Z"
+          }
+        ],
+        "revisions": [],
+        "revision_audit_version": 1
+      }
+    },
+    {
+      "url": "/reads/00000000-0000-4000-8000-000000000582/draft",
+      "status": 200,
+      "body": null,
+      "response": {
+        "read_id": "00000000-0000-4000-8000-000000000582",
+        "steps": [
+          {
+            "end_s": 4,
+            "label": "양파 손질",
+            "start_s": 0
+          },
+          {
+            "end_s": 10,
+            "label": "천천히 볶기",
+            "start_s": 4
+          }
+        ],
+        "steps_sha256": "2c3103eeeff4eff4b28b86d4ec7560d876a6a290815c5ef9b3cecbe1fcc894e0",
+        "postprocess_version": "fixture",
+        "record_client_id": "review-fixture-record",
+        "shown_at": null,
+        "registered_at": "2026-11-12T01:48:15.765Z"
+      }
+    },
+    {
+      "url": "/me",
+      "status": 200,
+      "body": null,
+      "response": {
+        "user_id": "00000000-0000-4000-8000-000000000575",
+        "nickname": "다른시험자",
+        "points": 0,
+        "records": 0,
+        "badges": []
+      }
+    },
+    {
+      "url": "/me",
+      "status": 200,
+      "body": null,
+      "response": {
+        "user_id": "00000000-0000-4000-8000-000000000575",
+        "nickname": "다른시험자",
+        "points": 0,
+        "records": 0,
+        "badges": []
+      }
+    },
+    {
+      "url": "/me",
+      "status": 200,
+      "body": null,
+      "response": {
+        "user_id": "00000000-0000-4000-8000-000000000574",
+        "nickname": "검수시험",
+        "points": 0,
+        "records": 0,
+        "badges": []
+      }
+    },
+    {
+      "url": "/reviews/1c37217e-45e7-44d8-b2fd-854b9ae8b0a2/events",
+      "status": 200,
+      "body": {
+        "client_event_id": "review-593615c5-7ebb-4ffd-bf4c-956767295df6",
+        "kind": "relabel_requested",
+        "reference_event_id": "66769199-c82f-4670-834c-8deced8c4430"
+      },
+      "response": {
+        "event_id": "6fec025f-17b3-4944-93df-36de8e18cb55",
+        "duplicate": true,
+        "problem_seconds_union": null,
+        "video_duration_s": 10,
+        "reported_problem_frames_union": null,
+        "reported_frame_count": null,
+        "frame_ratio": null
+      }
+    },
+    {
+      "url": "/me",
+      "status": 200,
+      "body": null,
+      "response": {
+        "user_id": "00000000-0000-4000-8000-000000000574",
+        "nickname": "검수시험",
+        "points": 0,
+        "records": 0,
+        "badges": []
+      }
+    },
+    {
+      "url": "/reviews/1c37217e-45e7-44d8-b2fd-854b9ae8b0a2",
+      "status": 200,
+      "body": null,
+      "response": {
+        "review_id": "1c37217e-45e7-44d8-b2fd-854b9ae8b0a2",
+        "read_id": "00000000-0000-4000-8000-000000000573",
+        "video_sha256": null,
+        "video_size_bytes": null,
+        "video_identity_source": "unknown",
+        "video_duration_s": 10,
+        "client_observed_at": "2026-11-12T01:48:34.992Z",
+        "created_at": "2026-11-12T01:48:35.849Z",
+        "previous_review_id": null,
+        "events": [
+          {
+            "event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9",
+            "client_event_id": "review-8eccd32e-282e-4bff-8331-06559ed8f738",
+            "kind": "dissatisfied",
+            "payload": {
+              "comment": "처음 다시 나누기",
+              "problem_seconds": []
+            },
+            "received_at": "2026-11-12T01:48:35.949Z"
+          },
+          {
+            "event_id": "12ab5172-a092-45a5-accb-e66005db77e3",
+            "client_event_id": "review-06d7c1b7-cb7b-45ba-82e2-b89073776bdf",
+            "kind": "relabel_requested",
+            "payload": {
+              "reference_event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9"
+            },
+            "received_at": "2026-11-12T01:48:35.978Z"
+          },
+          {
+            "event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df",
+            "client_event_id": "bf41e452-fb05-4565-9606-e9e2f881b626",
+            "kind": "relabel_result",
+            "payload": {
+              "video_match": "unverified",
+              "result_read_id": "00000000-0000-4000-8000-000000000582",
+              "reference_event_id": "12ab5172-a092-45a5-accb-e66005db77e3"
+            },
+            "received_at": "2026-11-12T01:48:36.030Z"
+          },
+          {
+            "event_id": "76ea7113-4139-4513-946e-75c86986ba75",
+            "client_event_id": "review-2e7dd155-7c3b-485d-8e64-6ef31d49230e",
+            "kind": "followup_satisfaction",
+            "payload": {
+              "satisfaction": "dissatisfied",
+              "reference_event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df"
+            },
+            "received_at": "2026-11-12T01:48:36.113Z"
+          },
+          {
+            "event_id": "66769199-c82f-4670-834c-8deced8c4430",
+            "client_event_id": "review-52ca294e-be86-4cfc-81bf-fc8de10ae41c",
+            "kind": "dissatisfied",
+            "payload": {
+              "comment": "첫 번째 수정 이유",
+              "reference_event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df"
+            },
+            "received_at": "2026-11-12T01:48:36.158Z"
+          },
+          {
+            "event_id": "6fec025f-17b3-4944-93df-36de8e18cb55",
+            "client_event_id": "review-593615c5-7ebb-4ffd-bf4c-956767295df6",
+            "kind": "relabel_requested",
+            "payload": {
+              "reference_event_id": "66769199-c82f-4670-834c-8deced8c4430"
+            },
+            "received_at": "2026-11-12T01:48:36.174Z"
+          }
+        ],
+        "revisions": [],
+        "revision_audit_version": 1
+      }
+    },
+    {
+      "url": "/reads/00000000-0000-4000-8000-000000000582/draft",
+      "status": 200,
+      "body": null,
+      "response": {
+        "read_id": "00000000-0000-4000-8000-000000000582",
+        "steps": [
+          {
+            "end_s": 4,
+            "label": "양파 손질",
+            "start_s": 0
+          },
+          {
+            "end_s": 10,
+            "label": "천천히 볶기",
+            "start_s": 4
+          }
+        ],
+        "steps_sha256": "2c3103eeeff4eff4b28b86d4ec7560d876a6a290815c5ef9b3cecbe1fcc894e0",
+        "postprocess_version": "fixture",
+        "record_client_id": "review-fixture-record",
+        "shown_at": null,
+        "registered_at": "2026-11-12T01:48:15.765Z"
+      }
+    },
+    {
+      "url": "/reviews/1c37217e-45e7-44d8-b2fd-854b9ae8b0a2",
+      "status": 200,
+      "body": null,
+      "response": {
+        "review_id": "1c37217e-45e7-44d8-b2fd-854b9ae8b0a2",
+        "read_id": "00000000-0000-4000-8000-000000000573",
+        "video_sha256": null,
+        "video_size_bytes": null,
+        "video_identity_source": "unknown",
+        "video_duration_s": 10,
+        "client_observed_at": "2026-11-12T01:48:34.992Z",
+        "created_at": "2026-11-12T01:48:35.849Z",
+        "previous_review_id": null,
+        "events": [
+          {
+            "event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9",
+            "client_event_id": "review-8eccd32e-282e-4bff-8331-06559ed8f738",
+            "kind": "dissatisfied",
+            "payload": {
+              "comment": "처음 다시 나누기",
+              "problem_seconds": []
+            },
+            "received_at": "2026-11-12T01:48:35.949Z"
+          },
+          {
+            "event_id": "12ab5172-a092-45a5-accb-e66005db77e3",
+            "client_event_id": "review-06d7c1b7-cb7b-45ba-82e2-b89073776bdf",
+            "kind": "relabel_requested",
+            "payload": {
+              "reference_event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9"
+            },
+            "received_at": "2026-11-12T01:48:35.978Z"
+          },
+          {
+            "event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df",
+            "client_event_id": "bf41e452-fb05-4565-9606-e9e2f881b626",
+            "kind": "relabel_result",
+            "payload": {
+              "video_match": "unverified",
+              "result_read_id": "00000000-0000-4000-8000-000000000582",
+              "reference_event_id": "12ab5172-a092-45a5-accb-e66005db77e3"
+            },
+            "received_at": "2026-11-12T01:48:36.030Z"
+          },
+          {
+            "event_id": "76ea7113-4139-4513-946e-75c86986ba75",
+            "client_event_id": "review-2e7dd155-7c3b-485d-8e64-6ef31d49230e",
+            "kind": "followup_satisfaction",
+            "payload": {
+              "satisfaction": "dissatisfied",
+              "reference_event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df"
+            },
+            "received_at": "2026-11-12T01:48:36.113Z"
+          },
+          {
+            "event_id": "66769199-c82f-4670-834c-8deced8c4430",
+            "client_event_id": "review-52ca294e-be86-4cfc-81bf-fc8de10ae41c",
+            "kind": "dissatisfied",
+            "payload": {
+              "comment": "첫 번째 수정 이유",
+              "reference_event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df"
+            },
+            "received_at": "2026-11-12T01:48:36.158Z"
+          },
+          {
+            "event_id": "6fec025f-17b3-4944-93df-36de8e18cb55",
+            "client_event_id": "review-593615c5-7ebb-4ffd-bf4c-956767295df6",
+            "kind": "relabel_requested",
+            "payload": {
+              "reference_event_id": "66769199-c82f-4670-834c-8deced8c4430"
+            },
+            "received_at": "2026-11-12T01:48:36.174Z"
+          }
+        ],
+        "revisions": [],
+        "revision_audit_version": 1
+      }
+    },
+    {
+      "url": "/reviews/1c37217e-45e7-44d8-b2fd-854b9ae8b0a2/events",
+      "status": 201,
+      "body": {
+        "client_event_id": "b32e01fa-db42-4d2d-89c3-1f58fdd7481a",
+        "kind": "relabel_result",
+        "reference_event_id": "6fec025f-17b3-4944-93df-36de8e18cb55",
+        "result_read_id": "00000000-0000-4000-8000-000000000584"
+      },
+      "response": {
+        "event_id": "45057780-9687-491c-854c-e31a14cc7be7",
+        "duplicate": false,
+        "problem_seconds_union": null,
+        "video_duration_s": 10,
+        "reported_problem_frames_union": null,
+        "reported_frame_count": null,
+        "frame_ratio": null
+      }
+    },
+    {
+      "url": "/me",
+      "status": 200,
+      "body": null,
+      "response": {
+        "user_id": "00000000-0000-4000-8000-000000000574",
+        "nickname": "검수시험",
+        "points": 0,
+        "records": 0,
+        "badges": []
+      }
+    },
+    {
+      "url": "/reviews/1c37217e-45e7-44d8-b2fd-854b9ae8b0a2",
+      "status": 200,
+      "body": null,
+      "response": {
+        "review_id": "1c37217e-45e7-44d8-b2fd-854b9ae8b0a2",
+        "read_id": "00000000-0000-4000-8000-000000000573",
+        "video_sha256": null,
+        "video_size_bytes": null,
+        "video_identity_source": "unknown",
+        "video_duration_s": 10,
+        "client_observed_at": "2026-11-12T01:48:34.992Z",
+        "created_at": "2026-11-12T01:48:35.849Z",
+        "previous_review_id": null,
+        "events": [
+          {
+            "event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9",
+            "client_event_id": "review-8eccd32e-282e-4bff-8331-06559ed8f738",
+            "kind": "dissatisfied",
+            "payload": {
+              "comment": "처음 다시 나누기",
+              "problem_seconds": []
+            },
+            "received_at": "2026-11-12T01:48:35.949Z"
+          },
+          {
+            "event_id": "12ab5172-a092-45a5-accb-e66005db77e3",
+            "client_event_id": "review-06d7c1b7-cb7b-45ba-82e2-b89073776bdf",
+            "kind": "relabel_requested",
+            "payload": {
+              "reference_event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9"
+            },
+            "received_at": "2026-11-12T01:48:35.978Z"
+          },
+          {
+            "event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df",
+            "client_event_id": "bf41e452-fb05-4565-9606-e9e2f881b626",
+            "kind": "relabel_result",
+            "payload": {
+              "video_match": "unverified",
+              "result_read_id": "00000000-0000-4000-8000-000000000582",
+              "reference_event_id": "12ab5172-a092-45a5-accb-e66005db77e3"
+            },
+            "received_at": "2026-11-12T01:48:36.030Z"
+          },
+          {
+            "event_id": "76ea7113-4139-4513-946e-75c86986ba75",
+            "client_event_id": "review-2e7dd155-7c3b-485d-8e64-6ef31d49230e",
+            "kind": "followup_satisfaction",
+            "payload": {
+              "satisfaction": "dissatisfied",
+              "reference_event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df"
+            },
+            "received_at": "2026-11-12T01:48:36.113Z"
+          },
+          {
+            "event_id": "66769199-c82f-4670-834c-8deced8c4430",
+            "client_event_id": "review-52ca294e-be86-4cfc-81bf-fc8de10ae41c",
+            "kind": "dissatisfied",
+            "payload": {
+              "comment": "첫 번째 수정 이유",
+              "reference_event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df"
+            },
+            "received_at": "2026-11-12T01:48:36.158Z"
+          },
+          {
+            "event_id": "6fec025f-17b3-4944-93df-36de8e18cb55",
+            "client_event_id": "review-593615c5-7ebb-4ffd-bf4c-956767295df6",
+            "kind": "relabel_requested",
+            "payload": {
+              "reference_event_id": "66769199-c82f-4670-834c-8deced8c4430"
+            },
+            "received_at": "2026-11-12T01:48:36.174Z"
+          },
+          {
+            "event_id": "45057780-9687-491c-854c-e31a14cc7be7",
+            "client_event_id": "b32e01fa-db42-4d2d-89c3-1f58fdd7481a",
+            "kind": "relabel_result",
+            "payload": {
+              "video_match": "unverified",
+              "result_read_id": "00000000-0000-4000-8000-000000000584",
+              "reference_event_id": "6fec025f-17b3-4944-93df-36de8e18cb55"
+            },
+            "received_at": "2026-11-12T01:48:36.361Z"
+          }
+        ],
+        "revisions": [],
+        "revision_audit_version": 1
+      }
+    },
+    {
+      "url": "/reads/00000000-0000-4000-8000-000000000582/draft",
+      "status": 200,
+      "body": null,
+      "response": {
+        "read_id": "00000000-0000-4000-8000-000000000582",
+        "steps": [
+          {
+            "end_s": 4,
+            "label": "양파 손질",
+            "start_s": 0
+          },
+          {
+            "end_s": 10,
+            "label": "천천히 볶기",
+            "start_s": 4
+          }
+        ],
+        "steps_sha256": "2c3103eeeff4eff4b28b86d4ec7560d876a6a290815c5ef9b3cecbe1fcc894e0",
+        "postprocess_version": "fixture",
+        "record_client_id": "review-fixture-record",
+        "shown_at": null,
+        "registered_at": "2026-11-12T01:48:15.765Z"
+      }
+    },
+    {
+      "url": "/reads/00000000-0000-4000-8000-000000000584/draft",
+      "status": 200,
+      "body": null,
+      "response": {
+        "read_id": "00000000-0000-4000-8000-000000000584",
+        "steps": [
+          {
+            "end_s": 5,
+            "label": "재료 손질",
+            "start_s": 0
+          },
+          {
+            "end_s": 10,
+            "label": "볶기",
+            "start_s": 5
+          }
+        ],
+        "steps_sha256": "70d39ce79cf5c8f4657f8136b1fa0df9055457cc5e24035642c7cf79a8f0b4a0",
+        "postprocess_version": "fixture",
+        "record_client_id": "review-fixture-record",
+        "shown_at": null,
+        "registered_at": "2026-11-12T01:48:15.770Z"
+      }
+    },
+    {
+      "url": "/me",
+      "status": 200,
+      "body": null,
+      "response": {
+        "user_id": "00000000-0000-4000-8000-000000000574",
+        "nickname": "검수시험",
+        "points": 0,
+        "records": 0,
+        "badges": []
+      }
+    },
+    {
+      "url": "/reviews/1c37217e-45e7-44d8-b2fd-854b9ae8b0a2/events",
+      "status": 201,
+      "body": {
+        "client_event_id": "review-7743f81f-7572-4962-be31-647d6ac0b1b4",
+        "kind": "followup_satisfaction",
+        "reference_event_id": "45057780-9687-491c-854c-e31a14cc7be7",
+        "satisfaction": "dissatisfied"
+      },
+      "response": {
+        "event_id": "da2fdc48-1a73-4e0e-b89b-dd9224ad122a",
+        "duplicate": false,
+        "problem_seconds_union": null,
+        "video_duration_s": 10,
+        "reported_problem_frames_union": null,
+        "reported_frame_count": null,
+        "frame_ratio": null
+      }
+    },
+    {
+      "url": "/me",
+      "status": 200,
+      "body": null,
+      "response": {
+        "user_id": "00000000-0000-4000-8000-000000000574",
+        "nickname": "검수시험",
+        "points": 0,
+        "records": 0,
+        "badges": []
+      }
+    },
+    {
+      "url": "/reviews/1c37217e-45e7-44d8-b2fd-854b9ae8b0a2/events",
+      "status": 201,
+      "body": {
+        "client_event_id": "review-d06fd76c-ffd9-45c6-938b-edc44b03fb3e",
+        "kind": "dissatisfied",
+        "reference_event_id": "45057780-9687-491c-854c-e31a14cc7be7",
+        "comment": "두 번째 수정 이유"
+      },
+      "response": {
+        "event_id": "43e213e1-3e7f-4b27-b647-3753b734ad76",
+        "duplicate": false,
+        "problem_seconds_union": null,
+        "video_duration_s": 10,
+        "reported_problem_frames_union": null,
+        "reported_frame_count": null,
+        "frame_ratio": null
+      }
+    },
+    {
+      "url": "/reviews/1c37217e-45e7-44d8-b2fd-854b9ae8b0a2/events",
+      "status": 201,
+      "body": {
+        "client_event_id": "review-f2119684-d2e4-47c3-a416-6fa6be9916cf",
+        "kind": "relabel_requested",
+        "reference_event_id": "43e213e1-3e7f-4b27-b647-3753b734ad76"
+      },
+      "response": {
+        "event_id": "8fe76896-808f-4213-94a4-ed3f968cca4a",
+        "duplicate": false,
+        "problem_seconds_union": null,
+        "video_duration_s": 10,
+        "reported_problem_frames_union": null,
+        "reported_frame_count": null,
+        "frame_ratio": null
+      }
+    },
+    {
+      "url": "/me",
+      "status": 200,
+      "body": null,
+      "response": {
+        "user_id": "00000000-0000-4000-8000-000000000574",
+        "nickname": "검수시험",
+        "points": 0,
+        "records": 0,
+        "badges": []
+      }
+    },
+    {
+      "url": "/reviews/1c37217e-45e7-44d8-b2fd-854b9ae8b0a2",
+      "status": 200,
+      "body": null,
+      "response": {
+        "review_id": "1c37217e-45e7-44d8-b2fd-854b9ae8b0a2",
+        "read_id": "00000000-0000-4000-8000-000000000573",
+        "video_sha256": null,
+        "video_size_bytes": null,
+        "video_identity_source": "unknown",
+        "video_duration_s": 10,
+        "client_observed_at": "2026-11-12T01:48:34.992Z",
+        "created_at": "2026-11-12T01:48:35.849Z",
+        "previous_review_id": null,
+        "events": [
+          {
+            "event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9",
+            "client_event_id": "review-8eccd32e-282e-4bff-8331-06559ed8f738",
+            "kind": "dissatisfied",
+            "payload": {
+              "comment": "처음 다시 나누기",
+              "problem_seconds": []
+            },
+            "received_at": "2026-11-12T01:48:35.949Z"
+          },
+          {
+            "event_id": "12ab5172-a092-45a5-accb-e66005db77e3",
+            "client_event_id": "review-06d7c1b7-cb7b-45ba-82e2-b89073776bdf",
+            "kind": "relabel_requested",
+            "payload": {
+              "reference_event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9"
+            },
+            "received_at": "2026-11-12T01:48:35.978Z"
+          },
+          {
+            "event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df",
+            "client_event_id": "bf41e452-fb05-4565-9606-e9e2f881b626",
+            "kind": "relabel_result",
+            "payload": {
+              "video_match": "unverified",
+              "result_read_id": "00000000-0000-4000-8000-000000000582",
+              "reference_event_id": "12ab5172-a092-45a5-accb-e66005db77e3"
+            },
+            "received_at": "2026-11-12T01:48:36.030Z"
+          },
+          {
+            "event_id": "76ea7113-4139-4513-946e-75c86986ba75",
+            "client_event_id": "review-2e7dd155-7c3b-485d-8e64-6ef31d49230e",
+            "kind": "followup_satisfaction",
+            "payload": {
+              "satisfaction": "dissatisfied",
+              "reference_event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df"
+            },
+            "received_at": "2026-11-12T01:48:36.113Z"
+          },
+          {
+            "event_id": "66769199-c82f-4670-834c-8deced8c4430",
+            "client_event_id": "review-52ca294e-be86-4cfc-81bf-fc8de10ae41c",
+            "kind": "dissatisfied",
+            "payload": {
+              "comment": "첫 번째 수정 이유",
+              "reference_event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df"
+            },
+            "received_at": "2026-11-12T01:48:36.158Z"
+          },
+          {
+            "event_id": "6fec025f-17b3-4944-93df-36de8e18cb55",
+            "client_event_id": "review-593615c5-7ebb-4ffd-bf4c-956767295df6",
+            "kind": "relabel_requested",
+            "payload": {
+              "reference_event_id": "66769199-c82f-4670-834c-8deced8c4430"
+            },
+            "received_at": "2026-11-12T01:48:36.174Z"
+          },
+          {
+            "event_id": "45057780-9687-491c-854c-e31a14cc7be7",
+            "client_event_id": "b32e01fa-db42-4d2d-89c3-1f58fdd7481a",
+            "kind": "relabel_result",
+            "payload": {
+              "video_match": "unverified",
+              "result_read_id": "00000000-0000-4000-8000-000000000584",
+              "reference_event_id": "6fec025f-17b3-4944-93df-36de8e18cb55"
+            },
+            "received_at": "2026-11-12T01:48:36.361Z"
+          },
+          {
+            "event_id": "da2fdc48-1a73-4e0e-b89b-dd9224ad122a",
+            "client_event_id": "review-7743f81f-7572-4962-be31-647d6ac0b1b4",
+            "kind": "followup_satisfaction",
+            "payload": {
+              "satisfaction": "dissatisfied",
+              "reference_event_id": "45057780-9687-491c-854c-e31a14cc7be7"
+            },
+            "received_at": "2026-11-12T01:48:36.428Z"
+          },
+          {
+            "event_id": "43e213e1-3e7f-4b27-b647-3753b734ad76",
+            "client_event_id": "review-d06fd76c-ffd9-45c6-938b-edc44b03fb3e",
+            "kind": "dissatisfied",
+            "payload": {
+              "comment": "두 번째 수정 이유",
+              "reference_event_id": "45057780-9687-491c-854c-e31a14cc7be7"
+            },
+            "received_at": "2026-11-12T01:48:36.466Z"
+          },
+          {
+            "event_id": "8fe76896-808f-4213-94a4-ed3f968cca4a",
+            "client_event_id": "review-f2119684-d2e4-47c3-a416-6fa6be9916cf",
+            "kind": "relabel_requested",
+            "payload": {
+              "reference_event_id": "43e213e1-3e7f-4b27-b647-3753b734ad76"
+            },
+            "received_at": "2026-11-12T01:48:36.480Z"
+          }
+        ],
+        "revisions": [],
+        "revision_audit_version": 1
+      }
+    },
+    {
+      "url": "/reads/00000000-0000-4000-8000-000000000582/draft",
+      "status": 200,
+      "body": null,
+      "response": {
+        "read_id": "00000000-0000-4000-8000-000000000582",
+        "steps": [
+          {
+            "end_s": 4,
+            "label": "양파 손질",
+            "start_s": 0
+          },
+          {
+            "end_s": 10,
+            "label": "천천히 볶기",
+            "start_s": 4
+          }
+        ],
+        "steps_sha256": "2c3103eeeff4eff4b28b86d4ec7560d876a6a290815c5ef9b3cecbe1fcc894e0",
+        "postprocess_version": "fixture",
+        "record_client_id": "review-fixture-record",
+        "shown_at": null,
+        "registered_at": "2026-11-12T01:48:15.765Z"
+      }
+    },
+    {
+      "url": "/reads/00000000-0000-4000-8000-000000000584/draft",
+      "status": 200,
+      "body": null,
+      "response": {
+        "read_id": "00000000-0000-4000-8000-000000000584",
+        "steps": [
+          {
+            "end_s": 5,
+            "label": "재료 손질",
+            "start_s": 0
+          },
+          {
+            "end_s": 10,
+            "label": "볶기",
+            "start_s": 5
+          }
+        ],
+        "steps_sha256": "70d39ce79cf5c8f4657f8136b1fa0df9055457cc5e24035642c7cf79a8f0b4a0",
+        "postprocess_version": "fixture",
+        "record_client_id": "review-fixture-record",
+        "shown_at": null,
+        "registered_at": "2026-11-12T01:48:15.770Z"
+      }
+    },
+    {
+      "url": "/reviews/1c37217e-45e7-44d8-b2fd-854b9ae8b0a2",
+      "status": 200,
+      "body": null,
+      "response": {
+        "review_id": "1c37217e-45e7-44d8-b2fd-854b9ae8b0a2",
+        "read_id": "00000000-0000-4000-8000-000000000573",
+        "video_sha256": null,
+        "video_size_bytes": null,
+        "video_identity_source": "unknown",
+        "video_duration_s": 10,
+        "client_observed_at": "2026-11-12T01:48:34.992Z",
+        "created_at": "2026-11-12T01:48:35.849Z",
+        "previous_review_id": null,
+        "events": [
+          {
+            "event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9",
+            "client_event_id": "review-8eccd32e-282e-4bff-8331-06559ed8f738",
+            "kind": "dissatisfied",
+            "payload": {
+              "comment": "처음 다시 나누기",
+              "problem_seconds": []
+            },
+            "received_at": "2026-11-12T01:48:35.949Z"
+          },
+          {
+            "event_id": "12ab5172-a092-45a5-accb-e66005db77e3",
+            "client_event_id": "review-06d7c1b7-cb7b-45ba-82e2-b89073776bdf",
+            "kind": "relabel_requested",
+            "payload": {
+              "reference_event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9"
+            },
+            "received_at": "2026-11-12T01:48:35.978Z"
+          },
+          {
+            "event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df",
+            "client_event_id": "bf41e452-fb05-4565-9606-e9e2f881b626",
+            "kind": "relabel_result",
+            "payload": {
+              "video_match": "unverified",
+              "result_read_id": "00000000-0000-4000-8000-000000000582",
+              "reference_event_id": "12ab5172-a092-45a5-accb-e66005db77e3"
+            },
+            "received_at": "2026-11-12T01:48:36.030Z"
+          },
+          {
+            "event_id": "76ea7113-4139-4513-946e-75c86986ba75",
+            "client_event_id": "review-2e7dd155-7c3b-485d-8e64-6ef31d49230e",
+            "kind": "followup_satisfaction",
+            "payload": {
+              "satisfaction": "dissatisfied",
+              "reference_event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df"
+            },
+            "received_at": "2026-11-12T01:48:36.113Z"
+          },
+          {
+            "event_id": "66769199-c82f-4670-834c-8deced8c4430",
+            "client_event_id": "review-52ca294e-be86-4cfc-81bf-fc8de10ae41c",
+            "kind": "dissatisfied",
+            "payload": {
+              "comment": "첫 번째 수정 이유",
+              "reference_event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df"
+            },
+            "received_at": "2026-11-12T01:48:36.158Z"
+          },
+          {
+            "event_id": "6fec025f-17b3-4944-93df-36de8e18cb55",
+            "client_event_id": "review-593615c5-7ebb-4ffd-bf4c-956767295df6",
+            "kind": "relabel_requested",
+            "payload": {
+              "reference_event_id": "66769199-c82f-4670-834c-8deced8c4430"
+            },
+            "received_at": "2026-11-12T01:48:36.174Z"
+          },
+          {
+            "event_id": "45057780-9687-491c-854c-e31a14cc7be7",
+            "client_event_id": "b32e01fa-db42-4d2d-89c3-1f58fdd7481a",
+            "kind": "relabel_result",
+            "payload": {
+              "video_match": "unverified",
+              "result_read_id": "00000000-0000-4000-8000-000000000584",
+              "reference_event_id": "6fec025f-17b3-4944-93df-36de8e18cb55"
+            },
+            "received_at": "2026-11-12T01:48:36.361Z"
+          },
+          {
+            "event_id": "da2fdc48-1a73-4e0e-b89b-dd9224ad122a",
+            "client_event_id": "review-7743f81f-7572-4962-be31-647d6ac0b1b4",
+            "kind": "followup_satisfaction",
+            "payload": {
+              "satisfaction": "dissatisfied",
+              "reference_event_id": "45057780-9687-491c-854c-e31a14cc7be7"
+            },
+            "received_at": "2026-11-12T01:48:36.428Z"
+          },
+          {
+            "event_id": "43e213e1-3e7f-4b27-b647-3753b734ad76",
+            "client_event_id": "review-d06fd76c-ffd9-45c6-938b-edc44b03fb3e",
+            "kind": "dissatisfied",
+            "payload": {
+              "comment": "두 번째 수정 이유",
+              "reference_event_id": "45057780-9687-491c-854c-e31a14cc7be7"
+            },
+            "received_at": "2026-11-12T01:48:36.466Z"
+          },
+          {
+            "event_id": "8fe76896-808f-4213-94a4-ed3f968cca4a",
+            "client_event_id": "review-f2119684-d2e4-47c3-a416-6fa6be9916cf",
+            "kind": "relabel_requested",
+            "payload": {
+              "reference_event_id": "43e213e1-3e7f-4b27-b647-3753b734ad76"
+            },
+            "received_at": "2026-11-12T01:48:36.480Z"
+          }
+        ],
+        "revisions": [],
+        "revision_audit_version": 1
+      }
+    },
+    {
+      "url": "/reviews/1c37217e-45e7-44d8-b2fd-854b9ae8b0a2/events",
+      "status": 201,
+      "body": {
+        "client_event_id": "a7c6203a-b996-46c1-956e-349fa3e2d10a",
+        "kind": "relabel_result",
+        "reference_event_id": "8fe76896-808f-4213-94a4-ed3f968cca4a",
+        "result_read_id": "00000000-0000-4000-8000-000000000585"
+      },
+      "response": {
+        "event_id": "28d7295a-159b-4c62-ad37-ec6d1db74103",
+        "duplicate": false,
+        "problem_seconds_union": null,
+        "video_duration_s": 10,
+        "reported_problem_frames_union": null,
+        "reported_frame_count": null,
+        "frame_ratio": null
+      }
+    },
+    {
+      "url": "/me",
+      "status": 200,
+      "body": null,
+      "response": {
+        "user_id": "00000000-0000-4000-8000-000000000574",
+        "nickname": "검수시험",
+        "points": 0,
+        "records": 0,
+        "badges": []
+      }
+    },
+    {
+      "url": "/reviews/1c37217e-45e7-44d8-b2fd-854b9ae8b0a2",
+      "status": 200,
+      "body": null,
+      "response": {
+        "review_id": "1c37217e-45e7-44d8-b2fd-854b9ae8b0a2",
+        "read_id": "00000000-0000-4000-8000-000000000573",
+        "video_sha256": null,
+        "video_size_bytes": null,
+        "video_identity_source": "unknown",
+        "video_duration_s": 10,
+        "client_observed_at": "2026-11-12T01:48:34.992Z",
+        "created_at": "2026-11-12T01:48:35.849Z",
+        "previous_review_id": null,
+        "events": [
+          {
+            "event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9",
+            "client_event_id": "review-8eccd32e-282e-4bff-8331-06559ed8f738",
+            "kind": "dissatisfied",
+            "payload": {
+              "comment": "처음 다시 나누기",
+              "problem_seconds": []
+            },
+            "received_at": "2026-11-12T01:48:35.949Z"
+          },
+          {
+            "event_id": "12ab5172-a092-45a5-accb-e66005db77e3",
+            "client_event_id": "review-06d7c1b7-cb7b-45ba-82e2-b89073776bdf",
+            "kind": "relabel_requested",
+            "payload": {
+              "reference_event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9"
+            },
+            "received_at": "2026-11-12T01:48:35.978Z"
+          },
+          {
+            "event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df",
+            "client_event_id": "bf41e452-fb05-4565-9606-e9e2f881b626",
+            "kind": "relabel_result",
+            "payload": {
+              "video_match": "unverified",
+              "result_read_id": "00000000-0000-4000-8000-000000000582",
+              "reference_event_id": "12ab5172-a092-45a5-accb-e66005db77e3"
+            },
+            "received_at": "2026-11-12T01:48:36.030Z"
+          },
+          {
+            "event_id": "76ea7113-4139-4513-946e-75c86986ba75",
+            "client_event_id": "review-2e7dd155-7c3b-485d-8e64-6ef31d49230e",
+            "kind": "followup_satisfaction",
+            "payload": {
+              "satisfaction": "dissatisfied",
+              "reference_event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df"
+            },
+            "received_at": "2026-11-12T01:48:36.113Z"
+          },
+          {
+            "event_id": "66769199-c82f-4670-834c-8deced8c4430",
+            "client_event_id": "review-52ca294e-be86-4cfc-81bf-fc8de10ae41c",
+            "kind": "dissatisfied",
+            "payload": {
+              "comment": "첫 번째 수정 이유",
+              "reference_event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df"
+            },
+            "received_at": "2026-11-12T01:48:36.158Z"
+          },
+          {
+            "event_id": "6fec025f-17b3-4944-93df-36de8e18cb55",
+            "client_event_id": "review-593615c5-7ebb-4ffd-bf4c-956767295df6",
+            "kind": "relabel_requested",
+            "payload": {
+              "reference_event_id": "66769199-c82f-4670-834c-8deced8c4430"
+            },
+            "received_at": "2026-11-12T01:48:36.174Z"
+          },
+          {
+            "event_id": "45057780-9687-491c-854c-e31a14cc7be7",
+            "client_event_id": "b32e01fa-db42-4d2d-89c3-1f58fdd7481a",
+            "kind": "relabel_result",
+            "payload": {
+              "video_match": "unverified",
+              "result_read_id": "00000000-0000-4000-8000-000000000584",
+              "reference_event_id": "6fec025f-17b3-4944-93df-36de8e18cb55"
+            },
+            "received_at": "2026-11-12T01:48:36.361Z"
+          },
+          {
+            "event_id": "da2fdc48-1a73-4e0e-b89b-dd9224ad122a",
+            "client_event_id": "review-7743f81f-7572-4962-be31-647d6ac0b1b4",
+            "kind": "followup_satisfaction",
+            "payload": {
+              "satisfaction": "dissatisfied",
+              "reference_event_id": "45057780-9687-491c-854c-e31a14cc7be7"
+            },
+            "received_at": "2026-11-12T01:48:36.428Z"
+          },
+          {
+            "event_id": "43e213e1-3e7f-4b27-b647-3753b734ad76",
+            "client_event_id": "review-d06fd76c-ffd9-45c6-938b-edc44b03fb3e",
+            "kind": "dissatisfied",
+            "payload": {
+              "comment": "두 번째 수정 이유",
+              "reference_event_id": "45057780-9687-491c-854c-e31a14cc7be7"
+            },
+            "received_at": "2026-11-12T01:48:36.466Z"
+          },
+          {
+            "event_id": "8fe76896-808f-4213-94a4-ed3f968cca4a",
+            "client_event_id": "review-f2119684-d2e4-47c3-a416-6fa6be9916cf",
+            "kind": "relabel_requested",
+            "payload": {
+              "reference_event_id": "43e213e1-3e7f-4b27-b647-3753b734ad76"
+            },
+            "received_at": "2026-11-12T01:48:36.480Z"
+          },
+          {
+            "event_id": "28d7295a-159b-4c62-ad37-ec6d1db74103",
+            "client_event_id": "a7c6203a-b996-46c1-956e-349fa3e2d10a",
+            "kind": "relabel_result",
+            "payload": {
+              "video_match": "unverified",
+              "result_read_id": "00000000-0000-4000-8000-000000000585",
+              "reference_event_id": "8fe76896-808f-4213-94a4-ed3f968cca4a"
+            },
+            "received_at": "2026-11-12T01:48:36.575Z"
+          }
+        ],
+        "revisions": [],
+        "revision_audit_version": 1
+      }
+    },
+    {
+      "url": "/reads/00000000-0000-4000-8000-000000000582/draft",
+      "status": 200,
+      "body": null,
+      "response": {
+        "read_id": "00000000-0000-4000-8000-000000000582",
+        "steps": [
+          {
+            "end_s": 4,
+            "label": "양파 손질",
+            "start_s": 0
+          },
+          {
+            "end_s": 10,
+            "label": "천천히 볶기",
+            "start_s": 4
+          }
+        ],
+        "steps_sha256": "2c3103eeeff4eff4b28b86d4ec7560d876a6a290815c5ef9b3cecbe1fcc894e0",
+        "postprocess_version": "fixture",
+        "record_client_id": "review-fixture-record",
+        "shown_at": null,
+        "registered_at": "2026-11-12T01:48:15.765Z"
+      }
+    },
+    {
+      "url": "/reads/00000000-0000-4000-8000-000000000584/draft",
+      "status": 200,
+      "body": null,
+      "response": {
+        "read_id": "00000000-0000-4000-8000-000000000584",
+        "steps": [
+          {
+            "end_s": 5,
+            "label": "재료 손질",
+            "start_s": 0
+          },
+          {
+            "end_s": 10,
+            "label": "볶기",
+            "start_s": 5
+          }
+        ],
+        "steps_sha256": "70d39ce79cf5c8f4657f8136b1fa0df9055457cc5e24035642c7cf79a8f0b4a0",
+        "postprocess_version": "fixture",
+        "record_client_id": "review-fixture-record",
+        "shown_at": null,
+        "registered_at": "2026-11-12T01:48:15.770Z"
+      }
+    },
+    {
+      "url": "/reads/00000000-0000-4000-8000-000000000585/draft",
+      "status": 200,
+      "body": null,
+      "response": {
+        "read_id": "00000000-0000-4000-8000-000000000585",
+        "steps": [
+          {
+            "end_s": 5,
+            "label": "재료 손질",
+            "start_s": 0
+          },
+          {
+            "end_s": 10,
+            "label": "볶기",
+            "start_s": 5
+          }
+        ],
+        "steps_sha256": "70d39ce79cf5c8f4657f8136b1fa0df9055457cc5e24035642c7cf79a8f0b4a0",
+        "postprocess_version": "fixture",
+        "record_client_id": "review-fixture-record",
+        "shown_at": null,
+        "registered_at": "2026-11-12T01:48:15.774Z"
+      }
+    },
+    {
+      "url": "/reviews/1c37217e-45e7-44d8-b2fd-854b9ae8b0a2",
+      "status": 200,
+      "body": null,
+      "response": {
+        "review_id": "1c37217e-45e7-44d8-b2fd-854b9ae8b0a2",
+        "read_id": "00000000-0000-4000-8000-000000000573",
+        "video_sha256": null,
+        "video_size_bytes": null,
+        "video_identity_source": "unknown",
+        "video_duration_s": 10,
+        "client_observed_at": "2026-11-12T01:48:34.992Z",
+        "created_at": "2026-11-12T01:48:35.849Z",
+        "previous_review_id": null,
+        "events": [
+          {
+            "event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9",
+            "client_event_id": "review-8eccd32e-282e-4bff-8331-06559ed8f738",
+            "kind": "dissatisfied",
+            "payload": {
+              "comment": "처음 다시 나누기",
+              "problem_seconds": []
+            },
+            "received_at": "2026-11-12T01:48:35.949Z"
+          },
+          {
+            "event_id": "12ab5172-a092-45a5-accb-e66005db77e3",
+            "client_event_id": "review-06d7c1b7-cb7b-45ba-82e2-b89073776bdf",
+            "kind": "relabel_requested",
+            "payload": {
+              "reference_event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9"
+            },
+            "received_at": "2026-11-12T01:48:35.978Z"
+          },
+          {
+            "event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df",
+            "client_event_id": "bf41e452-fb05-4565-9606-e9e2f881b626",
+            "kind": "relabel_result",
+            "payload": {
+              "video_match": "unverified",
+              "result_read_id": "00000000-0000-4000-8000-000000000582",
+              "reference_event_id": "12ab5172-a092-45a5-accb-e66005db77e3"
+            },
+            "received_at": "2026-11-12T01:48:36.030Z"
+          },
+          {
+            "event_id": "76ea7113-4139-4513-946e-75c86986ba75",
+            "client_event_id": "review-2e7dd155-7c3b-485d-8e64-6ef31d49230e",
+            "kind": "followup_satisfaction",
+            "payload": {
+              "satisfaction": "dissatisfied",
+              "reference_event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df"
+            },
+            "received_at": "2026-11-12T01:48:36.113Z"
+          },
+          {
+            "event_id": "66769199-c82f-4670-834c-8deced8c4430",
+            "client_event_id": "review-52ca294e-be86-4cfc-81bf-fc8de10ae41c",
+            "kind": "dissatisfied",
+            "payload": {
+              "comment": "첫 번째 수정 이유",
+              "reference_event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df"
+            },
+            "received_at": "2026-11-12T01:48:36.158Z"
+          },
+          {
+            "event_id": "6fec025f-17b3-4944-93df-36de8e18cb55",
+            "client_event_id": "review-593615c5-7ebb-4ffd-bf4c-956767295df6",
+            "kind": "relabel_requested",
+            "payload": {
+              "reference_event_id": "66769199-c82f-4670-834c-8deced8c4430"
+            },
+            "received_at": "2026-11-12T01:48:36.174Z"
+          },
+          {
+            "event_id": "45057780-9687-491c-854c-e31a14cc7be7",
+            "client_event_id": "b32e01fa-db42-4d2d-89c3-1f58fdd7481a",
+            "kind": "relabel_result",
+            "payload": {
+              "video_match": "unverified",
+              "result_read_id": "00000000-0000-4000-8000-000000000584",
+              "reference_event_id": "6fec025f-17b3-4944-93df-36de8e18cb55"
+            },
+            "received_at": "2026-11-12T01:48:36.361Z"
+          },
+          {
+            "event_id": "da2fdc48-1a73-4e0e-b89b-dd9224ad122a",
+            "client_event_id": "review-7743f81f-7572-4962-be31-647d6ac0b1b4",
+            "kind": "followup_satisfaction",
+            "payload": {
+              "satisfaction": "dissatisfied",
+              "reference_event_id": "45057780-9687-491c-854c-e31a14cc7be7"
+            },
+            "received_at": "2026-11-12T01:48:36.428Z"
+          },
+          {
+            "event_id": "43e213e1-3e7f-4b27-b647-3753b734ad76",
+            "client_event_id": "review-d06fd76c-ffd9-45c6-938b-edc44b03fb3e",
+            "kind": "dissatisfied",
+            "payload": {
+              "comment": "두 번째 수정 이유",
+              "reference_event_id": "45057780-9687-491c-854c-e31a14cc7be7"
+            },
+            "received_at": "2026-11-12T01:48:36.466Z"
+          },
+          {
+            "event_id": "8fe76896-808f-4213-94a4-ed3f968cca4a",
+            "client_event_id": "review-f2119684-d2e4-47c3-a416-6fa6be9916cf",
+            "kind": "relabel_requested",
+            "payload": {
+              "reference_event_id": "43e213e1-3e7f-4b27-b647-3753b734ad76"
+            },
+            "received_at": "2026-11-12T01:48:36.480Z"
+          },
+          {
+            "event_id": "28d7295a-159b-4c62-ad37-ec6d1db74103",
+            "client_event_id": "a7c6203a-b996-46c1-956e-349fa3e2d10a",
+            "kind": "relabel_result",
+            "payload": {
+              "video_match": "unverified",
+              "result_read_id": "00000000-0000-4000-8000-000000000585",
+              "reference_event_id": "8fe76896-808f-4213-94a4-ed3f968cca4a"
+            },
+            "received_at": "2026-11-12T01:48:36.575Z"
+          }
+        ],
+        "revisions": [],
+        "revision_audit_version": 1
+      }
+    }
+  ],
+  "events": [
+    {
+      "event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9",
+      "client_event_id": "review-8eccd32e-282e-4bff-8331-06559ed8f738",
+      "kind": "dissatisfied",
+      "payload": {
+        "comment": "처음 다시 나누기",
+        "problem_seconds": []
+      },
+      "received_at": "2026-11-12T01:48:35.949Z"
+    },
+    {
+      "event_id": "12ab5172-a092-45a5-accb-e66005db77e3",
+      "client_event_id": "review-06d7c1b7-cb7b-45ba-82e2-b89073776bdf",
+      "kind": "relabel_requested",
+      "payload": {
+        "reference_event_id": "a4c7b8b3-6a04-4af1-8e90-ada942c48de9"
+      },
+      "received_at": "2026-11-12T01:48:35.978Z"
+    },
+    {
+      "event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df",
+      "client_event_id": "bf41e452-fb05-4565-9606-e9e2f881b626",
+      "kind": "relabel_result",
+      "payload": {
+        "video_match": "unverified",
+        "result_read_id": "00000000-0000-4000-8000-000000000582",
+        "reference_event_id": "12ab5172-a092-45a5-accb-e66005db77e3"
+      },
+      "received_at": "2026-11-12T01:48:36.030Z"
+    },
+    {
+      "event_id": "76ea7113-4139-4513-946e-75c86986ba75",
+      "client_event_id": "review-2e7dd155-7c3b-485d-8e64-6ef31d49230e",
+      "kind": "followup_satisfaction",
+      "payload": {
+        "satisfaction": "dissatisfied",
+        "reference_event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df"
+      },
+      "received_at": "2026-11-12T01:48:36.113Z"
+    },
+    {
+      "event_id": "66769199-c82f-4670-834c-8deced8c4430",
+      "client_event_id": "review-52ca294e-be86-4cfc-81bf-fc8de10ae41c",
+      "kind": "dissatisfied",
+      "payload": {
+        "comment": "첫 번째 수정 이유",
+        "reference_event_id": "5a2f64bf-411e-4cc2-90fa-31be932663df"
+      },
+      "received_at": "2026-11-12T01:48:36.158Z"
+    },
+    {
+      "event_id": "6fec025f-17b3-4944-93df-36de8e18cb55",
+      "client_event_id": "review-593615c5-7ebb-4ffd-bf4c-956767295df6",
+      "kind": "relabel_requested",
+      "payload": {
+        "reference_event_id": "66769199-c82f-4670-834c-8deced8c4430"
+      },
+      "received_at": "2026-11-12T01:48:36.174Z"
+    },
+    {
+      "event_id": "45057780-9687-491c-854c-e31a14cc7be7",
+      "client_event_id": "b32e01fa-db42-4d2d-89c3-1f58fdd7481a",
+      "kind": "relabel_result",
+      "payload": {
+        "video_match": "unverified",
+        "result_read_id": "00000000-0000-4000-8000-000000000584",
+        "reference_event_id": "6fec025f-17b3-4944-93df-36de8e18cb55"
+      },
+      "received_at": "2026-11-12T01:48:36.361Z"
+    },
+    {
+      "event_id": "da2fdc48-1a73-4e0e-b89b-dd9224ad122a",
+      "client_event_id": "review-7743f81f-7572-4962-be31-647d6ac0b1b4",
+      "kind": "followup_satisfaction",
+      "payload": {
+        "satisfaction": "dissatisfied",
+        "reference_event_id": "45057780-9687-491c-854c-e31a14cc7be7"
+      },
+      "received_at": "2026-11-12T01:48:36.428Z"
+    },
+    {
+      "event_id": "43e213e1-3e7f-4b27-b647-3753b734ad76",
+      "client_event_id": "review-d06fd76c-ffd9-45c6-938b-edc44b03fb3e",
+      "kind": "dissatisfied",
+      "payload": {
+        "comment": "두 번째 수정 이유",
+        "reference_event_id": "45057780-9687-491c-854c-e31a14cc7be7"
+      },
+      "received_at": "2026-11-12T01:48:36.466Z"
+    },
+    {
+      "event_id": "8fe76896-808f-4213-94a4-ed3f968cca4a",
+      "client_event_id": "review-f2119684-d2e4-47c3-a416-6fa6be9916cf",
+      "kind": "relabel_requested",
+      "payload": {
+        "reference_event_id": "43e213e1-3e7f-4b27-b647-3753b734ad76"
+      },
+      "received_at": "2026-11-12T01:48:36.480Z"
+    },
+    {
+      "event_id": "28d7295a-159b-4c62-ad37-ec6d1db74103",
+      "client_event_id": "a7c6203a-b996-46c1-956e-349fa3e2d10a",
+      "kind": "relabel_result",
+      "payload": {
+        "video_match": "unverified",
+        "result_read_id": "00000000-0000-4000-8000-000000000585",
+        "reference_event_id": "8fe76896-808f-4213-94a4-ed3f968cca4a"
+      },
+      "received_at": "2026-11-12T01:48:36.575Z"
+    }
+  ]
+}

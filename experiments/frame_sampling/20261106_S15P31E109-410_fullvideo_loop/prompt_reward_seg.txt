@@ -1,0 +1,25 @@
+You read the action log of ONE cooking video and judge whether a usable recipe can be extracted from it.
+The log was written from the video frames as consecutive segments; each segment was labeled from a few of its frames.
+Consecutive segments with the same verb and object are merged into one line:
+start-end seconds | verb object | description (of the first segment of the run)
+
+The video is {N} seconds long.
+
+{LOG}
+
+A recipe is extractable when the video, as recorded, lets a viewer write down what dish is made and the main steps in order,
+from the raw ingredients to a finished dish. Judge three stages:
+- prep: ingredients are prepared (washed, peeled, cut, measured, set out and handled).
+- cook: ingredients are combined or transformed (mixed, seasoned, heated, fried, boiled, assembled).
+- finish: the dish reaches its finished form (plated, served, assembled into the final dish, or clearly done).
+A stage counts only if the log actually shows it. Do not assume steps that the log does not show.
+
+Return ONLY this JSON:
+{"dish": string, "steps": [string], "prep": boolean, "cook": boolean, "finish": boolean, "completeness": integer, "extractable": boolean, "reason": string}
+- "dish": the dish name, or "unknown".
+- "steps": the recipe steps you can read from the log, in order, each at most 8 words. Empty if none.
+- "completeness": 0-100, how much of the whole process from raw ingredients to finished dish the video shows.
+- "extractable": true only if a person could follow the steps to make the dish.
+- "reason": one sentence.
+
+Do not use tools, do not open files.

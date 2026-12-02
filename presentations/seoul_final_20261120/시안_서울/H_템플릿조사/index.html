@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>발표 템플릿 조사 10</title>
+<style>
+body { margin: 0; background: #fff; color: #111; font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; line-height: 1.55; word-break: keep-all; }
+.wrap { max-width: 1480px; margin: 0 auto; padding: 32px 24px 80px; }
+h1 { font-size: 28px; margin: 0 0 6px; }
+.ask { font-size: 22px; font-weight: 800; margin: 10px 0 6px; }
+.lead { color: #555; font-size: 15px; margin: 0 0 8px; }
+.toc { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 15px; margin: 14px 0 0; padding: 12px 0; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; }
+.toc a { color: #111; text-decoration: none; }
+.toc b { display: inline-block; width: 26px; }
+section { padding: 34px 0 30px; border-bottom: 1px solid #ddd; }
+.hd { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.no { font-size: 40px; font-weight: 900; line-height: 1; }
+.hd h2 { font-size: 24px; margin: 0; }
+.kind { font-size: 13px; border: 1px solid #111; padding: 1px 8px; border-radius: 20px; }
+.meta { font-size: 14px; color: #444; margin: 8px 0 14px; display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; }
+.meta dt { color: #888; }
+.meta dd { margin: 0; }
+.meta a { color: #111; word-break: break-all; }
+.lab { font-size: 13px; color: #888; margin: 14px 0 6px; font-weight: 700; }
+.row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.row img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; display: block; border: 1px solid #ddd; background: #f4f4f4; }
+.row figure { margin: 0; }
+.row figcaption { font-size: 12.5px; color: #777; margin-top: 4px; }
+.note { font-size: 15px; margin: 14px 0 0; max-width: 1100px; }
+.note b { font-weight: 800; }
+/* 와이어프레임: 회색 상자와 선 */
+.wf { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border: 1px solid #bbb; background: #fff; }
+.wf > div { position: absolute; box-sizing: border-box; white-space: pre-line; }
+.wf.bk { background: #161616; } .wf.dg { background: #3b3b3b; } .wf.cr { background: #efece6; } .wf.bl { background: #6f8fc9; } .wf.ol { background: #7a8063; } .wf.br { background: #5a4a40; } .wf.gy { background: #8a8a8a; }
+.ph { background-color: #cfcfcf; background-image: linear-gradient(to top right, transparent calc(50% - .5px), #aaa, transparent calc(50% + .5px)), linear-gradient(to top left, transparent calc(50% - .5px), #aaa, transparent calc(50% + .5px)); color: #444; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 1.9cqw; padding: 1cqw; }
+.ph span { background: #cfcfcf; padding: .2cqw .6cqw; }
+.bx { background: #dcdcdc; } .dk { background: #555; color: #fff; } .k { background: #111; color: #fff; } .wh { background: #fff; } .lt { background: #f3f3f3; }
+.bd { border: .25cqw solid #888; }
+.rd { border-radius: 1.6cqw; }
+.ci { border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; }
+.T { font-weight: 800; line-height: 1.12; color: #111; }
+.W { color: #fff; }
+.s { color: #555; line-height: 1.35; }
+.sw { color: #ddd; line-height: 1.35; }
+.c { text-align: center; } .r { text-align: right; }
+.serif { font-family: "Noto Serif KR", "Batang", serif; font-weight: 700; }
+.it { font-style: italic; }
+.ac { color: #b3261e; }
+.ln { background: repeating-linear-gradient(#999 0 .45cqw, transparent .45cqw 1.5cqw); opacity: .7; }
+.lnw { background: repeating-linear-gradient(#bbb 0 .45cqw, transparent .45cqw 1.5cqw); opacity: .6; }
+.rule { border-top: .2cqw solid #222; }
+.rulew { border-top: .2cqw solid #ccc; }
+.out { color: transparent; -webkit-text-stroke: .12cqw #fff; font-weight: 900; }
+.flex { display: flex; align-items: center; justify-content: center; text-align: center; }
+.tiny { font-size: 1.5cqw; }
+.foot { font-size: 14px; color: #666; margin-top: 30px; }
+@media (max-width: 900px) { .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>발표 디자인 참고 자료 10개</h1>
+  <p class="ask">번호로 골라 주세요. 둘을 섞어도 됩니다.</p>
+  <p class="lead">작업 H · 2026-11-20. 사람이 만든 실제 템플릿과 실제 발표 자료를 웹에서 직접 열어 찍었습니다. 번호마다 위 줄은 <b>실제 화면 갈무리</b>, 아래 줄은 <b>그 배치 규칙으로 우리 발표를 놓아 본 거친 그림</b>(표지 · 기업과의 대화 한 장 · 결과)입니다. 거친 그림은 회색 상자와 선이고, 템플릿 고유의 색은 옅게만 남겼습니다. 사진 자리에는 들어갈 사진을 적었습니다.</p>
+  <div class="toc" id="toc"></div>
+  <div id="list"></div>
+  <p class="foot">함께 열어 봤지만 넣지 않은 것: 미리캔버스 보고서 검색 결과(홍보 팝업이 화면을 가리고, 보이는 템플릿이 행사·홍보물 위주라 진중한 기업 보고에 맞는 것을 고르지 못함), Canva 템플릿 목록(404 화면), Slidesgo 잡지형(무료판은 학생 포트폴리오 느낌이 강함). 로그인·결제가 필요한 과정은 진행하지 않았습니다. 사진 갈무리는 <code>shots/</code> 폴더에 있습니다.</p>
+</div>
+
+<script>
+// 와이어프레임 상자: [종류, 왼쪽%, 위%, 너비%, 높이%, 글, 글자크기(cqw)]
+// 종류: ph 사진 자리, bx 옅은 상자, dk 짙은 상자, k 검정 상자, wh 흰 상자, T 제목, s 작은 글, ln 글줄 표시, rule 선 등. 여러 개는 공백으로 이어 씀
+var D = [
+{ no: '01', name: 'Apple Basic', kind: '템플릿 · HTML', who: 'Slidev 공식 테마, 제작 Jeremy Meissner', url: 'https://github.com/slidevjs/themes/tree/main/packages/theme-apple-basic',
+  cost: '무료, MIT 라이선스(상업 사용 가능)', fmt: 'Slidev (Markdown → HTML 덱)', look: '사진이 화면을 가득 채움',
+  shots: [['01_apple_1.jpg','표지(사진 가득, 왼쪽 아래 제목)'],['01_apple_2.jpg','본문: 글 왼쪽 + 사진 오른쪽'],['01_apple_3.jpg','본문: 사진 세 장']],
+  wf: [
+    { bg: '', els: [['ph',0,0,100,100,'창원 로봇 주방 실사 (화면 가득)',2.2],['T W',4,64,62,18,'사람의 요리가\n로봇의 데이터가 되기까지',4],['sw',4,86,50,5,'요리 영상 자동 라벨 파이프라인',1.8],['sw',4,4,40,5,'E109 · 2026.11',1.6]] },
+    { bg: '', els: [['T',5,26,40,16,'4주차,\n점수가 0.7에서 멈췄다',3.4],['s',5,52,40,40,'막힌 곳 · F1 0.7 초반\n기업과 나눈 대화 · “무엇을 놓치나”\n깨달음 · 사람끼리도 0.81~0.86\n바꾼 것 · 평가 기준',1.9],['ph',50,8,45,84,'멘토링 현장 사진\n(얼굴 없는 컷)',2]] },
+    { bg: '', els: [['ph',5,10,43,80,'파이프라인 도식',2],['ph',52,10,43,38,'요구: 단계 라벨 결과',1.8],['ph',52,52,43,38,'+α: 앱 · 수집 이벤트',1.8]] } ],
+  note: '<b>인상</b>: 애플 발표처럼 사진 한 장과 짧은 제목, 넓은 여백. 차분하고 고급스럽습니다. <b>맞는 곳</b>: 요리 시연·영상과 같은 결의 실사 사진이 주인공이 됩니다. <b>안 맞는 곳</b>: 도식·수치 장 규칙이 거의 없어 기업과의 대화 세 번을 근거와 함께 보여 주기 약하고, 좋은 실제 사진이 많이 필요합니다(지금은 부족). <b>품</b>: 원래 HTML 덱이라 가장 적게 듭니다. 장 종류 6개 정도를 CSS로 옮기면 되어 반나절 이내입니다.' },
+
+{ no: '02', name: 'Takahashi', kind: '템플릿 · HTML', who: 'Slidev 커뮤니티 테마, 제작 kecrily (다카하시 발표법)', url: 'https://github.com/kecrily/slidev-theme-takahashi',
+  cost: '무료 공개 저장소. 라이선스 표기는 확인 못 함', fmt: 'Slidev (Markdown → HTML 덱)', look: '글자가 주인공',
+  shots: [['02_takahashi_1.jpg','한 장에 한 줄, 화살표만 강조색'],['02_takahashi_2.jpg','큰 글자 + 회색 보조 줄'],['02_takahashi_3.jpg','두 줄 중 한 줄만 빨강']],
+  wf: [
+    { bg: '', els: [['T c',5,30,90,30,'요리 → 데이터',10],['s c',20,72,60,6,'로봇 회사와 함께한 7주',2.2]] },
+    { bg: '', els: [['lt bd flex T',4,6,44,40,'0.7에서\n멈춤',4.2],['lt bd flex T',52,6,44,40,'“무엇을\n놓치나?”',4.2],['lt bd flex T',4,52,44,40,'사람끼리도\n0.86',4.2],['lt bd flex T ac',52,52,44,40,'기준을\n바꿈',4.2]] },
+    { bg: '', els: [['T c',5,26,90,34,'요구 + α',13],['s c',10,70,80,8,'파이프라인 + 앱 · 수집 이벤트 · 회사 이관',2.2]] } ],
+  wfnote: ['', '대화 한 번 = 네 장을 빠르게 넘김(위는 네 장을 한 화면에 모은 것)', ''],
+  note: '<b>인상</b>: 한 장에 큰 글자 한두 마디를 빠르게 넘겨 리듬을 만듭니다. 대담하고 기억에 남습니다. <b>맞는 곳</b>: 기업과 나눈 대화를 “0.7에서 멈춤 → 무엇을 놓치나 → 사람끼리도 0.86 → 기준을 바꿈”처럼 짧게 끊어 말하기 좋습니다. <b>안 맞는 곳</b>: 사진·도식·수치 근거를 놓을 자리가 없어 심사 질문용 장이 따로 필요하고, 발표자의 말에 많이 기댑니다. <b>품</b>: 가장 쉽습니다(CSS 몇 줄). 대신 장 수가 2~3배로 늘어납니다.' },
+
+{ no: '03', name: 'Minimal Photojournalist Portfolio', kind: '템플릿 · Google Slides/PPT', who: 'SlidesCarnival', url: 'https://www.slidescarnival.com/template/photojournalist-portfolio/127694',
+  cost: '무료. 출처 표기 조건(크레딧 장을 두거나 SlidesCarnival 표기)', fmt: 'Google Slides, PowerPoint, Canva', look: '흑백 기록 사진 + 굵은 대문자',
+  shots: [['03_photojournalist_1.jpg','표지'],['03_photojournalist_2.jpg','사진 + 검은 띠 설명'],['03_photojournalist_3.jpg','사진 위 큰 숫자']],
+  wf: [
+    { bg: '', els: [['ph',0,0,100,100,'흑백: 요리하는 손과 카메라',2.2],['T W',3,5,80,16,'사람의 요리가 로봇의 데이터로',5],['sw',3,90,30,5,'SSAFY 기업연계',1.7],['sw r',67,90,30,5,'2026.11',1.7]] },
+    { bg: 'bk', els: [['wh flex T',8,16,7,12,'01',2.6],['sw',17,16,32,26,'막힌 곳\nF1이 0.7 초반에서 멈춤',2],['wh flex T',54,16,7,12,'02',2.6],['sw',63,16,32,26,'기업과 나눈 대화\n“무엇을 놓치는지가 중요”',2],['wh flex T',8,56,7,12,'03',2.6],['sw',17,56,32,26,'깨달음\n사람끼리도 0.81~0.86',2],['wh flex T',54,56,7,12,'04',2.6],['sw',63,56,32,26,'바꾼 것\n평가 기준을 다시 정함',2]] },
+    { bg: '', els: [['T c',0,4,100,10,'요구한 것 + 알파',3.6],['ph',7,20,27,64,'흑백: 파이프라인 화면',1.7],['ph',37,20,27,64,'흑백: 앱 화면',1.7],['ph',67,20,27,64,'흑백: 수집 이벤트',1.7],['wh bd s',9,70,23,18,'요구\nS1~S4 파이프라인',1.6],['wh bd s',39,70,23,18,'+α\n쿠킹테이블 앱',1.6],['wh bd s',69,70,23,18,'+α\n수집 이벤트 약 90편',1.6]] } ],
+  note: '<b>인상</b>: 흑백 기록 사진과 굵은 대문자. 다큐멘터리처럼 진지합니다. <b>맞는 곳</b>: 7주의 현장(창원 방문, 촬영, 수집 이벤트)을 취재 기록처럼 보여 주기 좋고, 01~04 번호 장에 “막힌 곳 → 대화 → 깨달음 → 바꾼 것”이 그대로 들어갑니다. <b>안 맞는 곳</b>: 흑백은 음식이 맛있어 보이지 않아 요리 시연 장은 색을 살려야 하고, 굵은 영문 대문자 느낌을 낼 한글 글꼴을 골라야 합니다. <b>품</b>: 파일이 Slides/PPT라 배치를 보고 HTML로 다시 그려야 합니다. 장 종류 6~8개, 하루 안쪽입니다.' },
+
+{ no: '04', name: 'Research Presentation', kind: '템플릿 · Pitch', who: 'Pitch', url: 'https://pitch.com/templates/Research-Presentation-0zGipd3ectj54tFLie0YiCAj',
+  cost: '무료 템플릿. 편집·내보내기는 로그인 필요(진행 안 함)', fmt: 'Pitch (웹 발표 도구)', look: '밝은 색면 + 둥근 카드',
+  shots: [['04_pitch_1.jpg','표지: 파란 색면, 둥근 카드 줄'],['04_pitch_2.jpg','본문 장들(크림색·짙은 장 섞임)']],
+  wf: [
+    { bg: 'bl', els: [['lt rd',5,10,14,32,'',1],['ph rd',21,10,30,32,'현장 사진',1.8],['lt rd',53,10,14,32,'',1],['lt rd',69,10,14,32,'',1],['T W',5,56,80,22,'사람의 요리가\n로봇의 데이터가 되기까지',4.4],['sw',5,86,40,5,'E109 · SSAFY 서울 본선',1.7]] },
+    { bg: 'cr', els: [['T',5,9,50,18,'4주차:\n점수가 멈췄을 때',3.6],['wh rd s',5,44,21,46,'막힌 곳\n\nF1 0.7 초반',1.8],['wh rd s',28,44,21,46,'기업과 나눈 대화\n\n“무엇을 놓치나”',1.8],['dk rd',51,44,21,46,'깨달음\n\n사람끼리도\n0.81~0.86',1.8],['wh rd s',74,44,21,46,'바꾼 것\n\n평가 기준',1.8]] },
+    { bg: 'bl', els: [['wh rd',5,12,43,78,'',1],['T',8,17,36,8,'요구한 것',2.8],['ln',8,32,36,30,'',1],['wh rd',52,12,43,78,'',1],['T',55,17,36,8,'+α 우리가 더한 것',2.8],['bx',56,70,6,12,'',1],['bx',64,58,6,24,'',1],['bx',72,44,6,38,'',1],['dk',80,30,6,52,'',1]] } ],
+  note: '<b>인상</b>: 밝은 파랑 색면과 둥근 카드. 친근하고 정돈된 연구 보고입니다. <b>맞는 곳</b>: 방법 → 결과 → 토론 순서의 연구 발표 장이 이미 있어 기업 과제 보고 뼈대로 쓰기 쉽습니다. <b>안 맞는 곳</b>: 밝고 가벼워 “진중하게”와 거리가 있고, 둥근 카드가 앱 화면과 섞이면 다시 앱 중심처럼 보일 수 있습니다. <b>품</b>: 원본 파일은 로그인 뒤에만 받을 수 있어 확인하지 못했습니다. 화면을 보고 HTML로 다시 그려야 하며, 하루 안쪽입니다.' },
+
+{ no: '05', name: 'The Grid Deck', kind: '템플릿 · Figma/Keynote/PPT', who: 'Katya Kovalenko (발표 디자인 전문 독립 디자이너)', url: 'https://kkovalenko.gumroad.com/l/thegriddecktemplate',
+  cost: '유료. 판매 페이지 표시가 ₩65,387 (Figma판, Keynote·PPT판 따로)', fmt: 'Figma · Figma Slides / Keynote / PowerPoint', look: '편집 격자, 가는 선, 큰 번호',
+  shots: [['05_griddeck_3.jpg','표지'],['05_griddeck_2.jpg','장 묶음: 격자, 큰 숫자 줄, 01 번호'],['05_griddeck_1.jpg','사진과 색을 넣은 예시']],
+  wf: [
+    { bg: 'gy', els: [['k',8,10,84,80,'',1],['T W',12,16,60,30,'사람의 요리가\n로봇의 데이터가 되기까지',4.6],['sw',12,80,50,5,'E109 · SSAFY 서울 본선 · 2026.11',1.6]] },
+    { bg: '', els: [['s',4,4,40,5,'02  함께 풀어간 과정',1.6],['s r',56,4,40,5,'멘토링 4주차 · 10/26',1.6],['rule',4,11,92,1,'',1],['T',80,14,16,20,'02',9],['T',4,16,60,14,'점수가 멈췄을 때',3.4],['rule',4,46,21,1,'',1],['rule',27,46,21,1,'',1],['rule',50,46,21,1,'',1],['rule',73,46,23,1,'',1],['s',4,48,21,6,'막힌 곳',1.6],['s',27,48,21,6,'기업과 나눈 대화',1.6],['s',50,48,21,6,'깨달음',1.6],['s',73,48,21,6,'바꾼 것',1.6],['T',4,56,21,8,'F1 0.7',2.6],['T',27,56,21,8,'“무엇을 놓치나”',2.2],['T',50,56,21,8,'0.81~0.86',2.6],['T',73,56,21,8,'평가 기준',2.6],['ln',4,70,19,18,'',1],['ln',27,70,19,18,'',1],['ln',50,70,19,18,'',1],['ln',73,70,19,18,'',1]] },
+    { bg: '', els: [['rule',4,10,92,1,'',1],['T',4,14,28,14,'59가지',5.4],['T',36,14,28,14,'약 90편',5.4],['T',68,14,28,14,'7회',5.4],['s',4,30,28,6,'비교한 경계 찾기 방법',1.6],['s',36,30,28,6,'수집 이벤트 영상(예상)',1.6],['s',68,30,28,6,'로보터블 멘토링',1.6],['rule',4,46,92,1,'',1],['s',4,49,44,5,'요구한 것',1.7],['s',52,49,44,5,'+α',1.7],['ln',4,58,40,28,'',1],['ln',52,58,40,28,'',1]] } ],
+  note: '<b>인상</b>: 엄격한 격자, 가는 선, 작은 머리글과 큰 번호. 디자인 회사 보고서처럼 정밀합니다. <b>맞는 곳</b>: 같은 격자에 “막힌 곳 / 대화 / 깨달음 / 바꾼 것” 네 칸을 고정하면 세 번의 대화가 같은 틀로 반복되어 비교하기 쉽고, 숫자 장이 강합니다. <b>안 맞는 곳</b>: 원래 글자가 작아 큰 발표장에 맞게 키우면 격자가 성겨지고, 유료입니다. <b>품</b>: 사면 Figma를 보고 격자를 CSS로 옮기는 데 하루 정도 걸립니다. 사지 않고 판매 페이지 화면만 보고 따라 할 수도 있습니다.' },
+
+{ no: '06', name: 'Trends – Artificial Intelligence (2025)', kind: '실제 자료 · 투자사 보고서', who: 'BOND (Mary Meeker 외)', url: 'https://www.bondcap.com/report/pdf/Trends_Artificial_Intelligence.pdf',
+  cost: '공개 PDF. 템플릿 아님(배치 규칙만 참고)', fmt: 'PDF 339장', look: '차트 한 장 + 결론 한 줄',
+  shots: [['06_bond_1.jpg','표지'],['06_bond_2.jpg','파란 띠 제목 + 차트 넷 / 글 장'],['06_bond_3.jpg','파란 띠 제목 + 차트 하나 + 각주']],
+  wf: [
+    { bg: 'bk', els: [['sw c',45,18,10,8,'○',3],['T W c serif',15,38,70,22,'사람의 요리가\n로봇의 데이터가 되기까지',3.6],['sw c',35,72,30,8,'E109\n2026.11',1.6]] },
+    { bg: '', els: [['dk',0,0,100,11,'',1],['T W',2,2.5,94,7,'4주차 · F1이 0.7 초반에서 멈춤 → 무엇을 놓치나',2.3],['s c',12,15,52,5,'방법별 F1 (사람 라벨 기준)',1.6],['bd',12,22,52,60,'',1],['ln',16,40,44,4,'',1],['bd s',68,26,28,40,'사람끼리도\n0.81~0.86\n\n→ 평가 기준을\n다시 정함',1.8],['s',2,86,90,5,'출처: 실험 기록 · 사람 라벨 기준. 멘토링 4주차 피드백',1.3],['s',2,93,20,5,'E109',1.3]] },
+    { bg: '', els: [['T c',10,34,80,24,'로보터블 요구 + α\n= 계속 들어오는 데이터',4],['rule',35,62,30,1,'',1],['s',2,93,20,5,'E109',1.3]] } ],
+  note: '<b>인상</b>: 장마다 파란 띠에 결론 한 줄, 아래에 차트와 출처를 다는 투자 보고서입니다. 근거가 탄탄해 보입니다. <b>맞는 곳</b>: 59가지 비교, F1, 사람끼리의 일치 같은 숫자를 장마다 출처와 함께 보여 줄 수 있어 기업 쪽 질문에 강합니다. <b>안 맞는 곳</b>: 글이 작고 많아 말로 하는 발표보다 읽는 자료에 가깝고, 시연·영상과 결이 다릅니다. <b>품</b>: 띠·차트·각주 규칙만 CSS로 따라 하면 되어 쉽습니다. 차트 그리기가 주된 품입니다.' },
+
+{ no: '07', name: '토스 SLASH 21 · 「토스 서비스를 구성하는 서버 기술」', kind: '실제 자료 · 국내 IT 콘퍼런스', who: '토스(비바리퍼블리카) 개발자 콘퍼런스', url: 'https://toss.im/slash-21/sessions/1-3',
+  cost: '공개 발표 자료(PDF 다운로드). 템플릿 아님', fmt: 'PDF 28장', look: '도식 중심',
+  shots: [['07_toss_1.jpg','표지'],['07_toss_2.jpg','목차: 흰 네모 번호'],['07_toss_3.jpg','본문: 상자와 선 도식']],
+  wf: [
+    { bg: 'bk', els: [['dk',0,64,100,36,'',1],['T W',4,28,44,18,'사람의 요리가\n로봇의 데이터가 되기까지',3.2],['sw',60,28,34,10,'발표자 이름\n역할',1.7],['lnw',4,72,56,12,'',1],['sw r',80,90,16,5,'E109',1.6]] },
+    { bg: 'bk', els: [['T W c',10,6,80,8,'4주차 · 점수가 멈췄을 때',2.8],['dk flex',5,36,18,24,'막힌 곳\nF1 0.7',1.9],['sw flex',23,36,5,24,'→',2.4],['dk flex',28,36,18,24,'기업과의 대화\n“무엇을 놓치나”',1.9],['sw flex',46,36,5,24,'→',2.4],['wh flex T',51,36,18,24,'깨달음\n사람끼리 0.86',1.9],['sw flex',69,36,5,24,'→',2.4],['dk flex',74,36,21,24,'바꾼 것\n평가 기준',1.9],['sw c',5,70,90,8,'상자를 한 칸씩 밝히며 넘김',1.6]] },
+    { bg: 'bk', els: [['T W c',10,6,80,8,'요구한 것과 알파',2.8],['sw c',8,20,38,6,'요구',1.8],['dk flex',8,28,38,14,'S1~S4 파이프라인',1.8],['dk flex',8,46,38,14,'사람 라벨 기준 수치',1.8],['dk flex',8,64,38,14,'방법 59가지 비교',1.8],['sw c',54,20,38,6,'+α',1.8],['wh flex T',54,28,38,14,'쿠킹테이블 앱',1.8],['wh flex T',54,46,38,14,'수집 이벤트 약 90편',1.8],['wh flex T',54,64,38,14,'회사 이관 준비',1.8]] } ],
+  note: '<b>인상</b>: 어두운 바탕 위 상자와 화살표로 기술 구조를 한 칸씩 쌓아 설명하는 국내 개발 콘퍼런스 방식입니다. <b>맞는 곳</b>: 파이프라인과 데이터 흐름을 도식으로 쌓아 가며 말하기에 가장 직접적이고, 한글 발표 자료라 글자 크기와 밀도를 그대로 참고할 수 있습니다. <b>안 맞는 곳</b>: 어두운 바탕이라 지난 남색 시안과 결이 비슷하고, 사람·요리 이야기는 차갑게 보일 수 있습니다. <b>품</b>: 상자 도식은 HTML/SVG로 옮기기 쉬워 반나절 정도입니다.' },
+
+{ no: '08', name: 'AgTech Investor Pitch Deck (Herdwell)', kind: '실제 자료 · 디자이너 사례', who: 'Evelina Kuznetsova (Behance)', url: 'https://www.behance.net/gallery/258133939/AgTech-Investor-Pitch-Deck-Fundraising-Presentation',
+  cost: '사례 작업. 템플릿 아님(파일 판매 없음)', fmt: 'Behance 소개 이미지(장 목업 묶음)', look: '흙빛 색면 + 현장 사진 + 명조',
+  shots: [['08_agtech_1.jpg','크림색 장: 명조 제목, 주황 원 안 큰 숫자, 농장 사진'],['08_agtech_2.jpg','층을 쌓는 매출 도식, 팀 장']],
+  wf: [
+    { bg: 'cr', els: [['ph',0,0,100,62,'로봇 주방 실사 (넓게)',2.2],['T serif',5,68,64,16,'사람의 요리가\n로봇의 데이터로',3.8],['s',5,88,30,5,'E109',1.6]] },
+    { bg: 'cr', els: [['T serif',5,9,48,22,'막힌 곳에서\n기업과 나눈 대화',3.6],['s',5,40,42,44,'막힌 곳 · F1이 0.7 초반\n대화 · “무엇을 놓치나”\n깨달음 · 사람끼리도 다 안 맞음\n바꾼 것 · 평가 기준',1.9],['dk ci T W',56,18,18,32,'0.7',3.6],['bx ci T',74,46,20,36,'0.86',3.8],['s c',56,52,18,6,'AI와 사람',1.5],['s c',74,84,20,6,'사람끼리',1.5]] },
+    { bg: 'cr', els: [['T serif',5,10,42,24,'요구 위에\nα를 쌓았다',3.8],['s',5,42,40,20,'로보터블이 요구한 파이프라인 위에\n데이터가 계속 들어오는 길을 더함',1.7],['dk flex',52,72,44,13,'요구 · S1~S4 파이프라인',1.7],['bx flex',52,57,36,13,'+ 쿠킹테이블 앱',1.7],['bx flex',52,42,28,13,'+ 수집 이벤트',1.7],['bx flex',52,27,20,13,'+ 회사 이관',1.6]] } ],
+  note: '<b>인상</b>: 흙빛 갈색 바탕 위 크림색 장, 농장 사진, 명조 제목, 주황 원 안의 큰 숫자. 현장 산업을 따뜻하지만 진지하게 보여 줍니다. <b>맞는 곳</b>: “로봇 주방이라는 현장 + 사람의 요리”를 한 결로 묶기 좋고, 층을 쌓는 도식이 “요구 위에 α” 이야기와 같은 모양입니다. <b>안 맞는 곳</b>: 공개 이미지가 목업 묶음이라 장 단위 규칙 일부는 추정입니다. 사진 품질이 받쳐 줘야 합니다. <b>품</b>: 템플릿이 아니라 색·글꼴·장 종류를 HTML로 새로 짜야 해서 하루 정도 걸립니다.' },
+
+{ no: '09', name: 'Food & Beverage Retail Pitch Deck (ZOOZ)', kind: '실제 자료 · 디자이너 사례', who: 'Evelina Kuznetsova (Behance)', url: 'https://www.behance.net/gallery/257845311/Food-Beverage-Pitch-Deck-Retail-Presentation-Design',
+  cost: '사례 작업. 템플릿 아님(파일 판매 없음)', fmt: 'Behance 소개 이미지 (9장짜리 B2B 제안서)', look: '잡지 지면, 음식 사진',
+  shots: [['09_food_1.jpg','표지: 사진 위 큰 제목 + 기울인 명조'],['09_food_2.jpg','크림색 장: 작은 글 네 칸 + 사진'],['09_food_3.jpg','큰 숫자 두 개 + 사진 띠']],
+  wf: [
+    { bg: '', els: [['ph',0,0,100,100,'요리 장면 클로즈업 (색 그대로)',2.2],['T W',4,4,92,16,'사람의 요리가 로봇의 데이터로',5],['sw c serif it',25,30,50,8,'한 끼의 요리가 학습 데이터가 되기까지',2]] },
+    { bg: 'ol', els: [['lt',3,6,94,88,'',1],['T',6,11,30,16,'4주차의\n대화',3.4],['s',40,11,13,24,'막힌 곳\nF1 0.7',1.5],['s',54,11,13,24,'대화\n“무엇을\n놓치나”',1.5],['s',68,11,13,24,'깨달음\n사람끼리\n0.86',1.5],['s',82,11,13,24,'바꾼 것\n평가 기준',1.5],['ln',6,40,28,40,'',1],['ph',40,42,54,46,'멘토링 현장 사진',1.8]] },
+    { bg: 'ol', els: [['lt',3,6,94,88,'',1],['T',6,10,40,14,'59가지',5.2],['T',50,10,40,14,'약 90편',5.2],['s',6,25,40,5,'비교한 방법',1.6],['s',50,25,40,5,'수집 이벤트 영상(예상)',1.6],['ph',6,34,88,32,'수집 이벤트 영상 장면 띠',1.8],['T',6,72,70,12,'요구한 것 + 알파',3.4]] } ],
+  note: '<b>인상</b>: 올리브 색면, 음식 사진, 굵은 산세리프 제목 안에 기울인 명조 한 단어. 식음료 잡지 같습니다. <b>맞는 곳</b>: 요리·시연 장면이 가장 맛있게 보이고, 9장짜리 B2B 제안서 구조라 “기업에 제안했다”는 이야기와 맞습니다. <b>안 맞는 곳</b>: 기술 도식·실험 수치 장 예시가 적고, 잡지 느낌이 강해 기술 신뢰는 약해질 수 있습니다(08과 같은 디자이너지만 결은 다름). <b>품</b>: 다시 그려야 합니다. 좋은 요리 사진 촬영이 관건입니다.' },
+
+{ no: '10', name: 'HARMIA Architectural Pitch Deck & Tender Proposal', kind: '실제 자료 · 디자인 사례 발표', who: 'Maria Moroz (Behance)', url: 'https://www.behance.net/gallery/257122779/Architectural-Pitch-Deck-Tender-Proposal-Design',
+  cost: '사례 작업. 템플릿 아님', fmt: 'Behance 사례 소개 (Figma·PowerPoint로 만든 25장 덱)', look: '사례 연구 구조, 돌·흑백 톤',
+  shots: [['10_arch_1.jpg','표지 + ABOUT THE PROJECT, 큰 숫자(7일·25장)'],['10_arch_2.jpg','THE CHALLENGE ↘'],['10_arch_3.jpg','PRESENTATION DESIGN / RESULT ↘']],
+  wf: [
+    { bg: 'dg', els: [['ph',0,0,100,100,'로봇 주방 사진 (어둡게)',2.2],['out',4,30,92,26,'ROBOTABLE × E109',7.4],['sw',4,4,30,5,'사례 발표',1.6],['sw r',66,4,30,5,'2026',1.6],['sw',4,90,40,5,'SSAFY 서울 본선',1.6]] },
+    { bg: 'dg', els: [['T W',4,6,70,9,'THE CHALLENGE ↘  막힌 곳',3],['lnw',4,18,40,14,'',1],['ph',20,38,58,50,'실험 화면 / 오류 유형 도식',1.8],['sw',70,18,26,16,'기업과 나눈 대화\n“무엇을 놓치나” (4주차)',1.6],['sw',4,90,40,5,'멘토링 4주차 · 10/26',1.5]] },
+    { bg: 'dg', els: [['T W',4,6,50,9,'RESULT ↘',3],['T W',4,52,12,22,'7',9],['sw',4,78,14,8,'멘토링',1.6],['T W',20,52,18,22,'59',9],['sw',20,78,18,8,'비교한 방법',1.6],['T W',40,52,18,22,'≈90',8],['sw',40,78,18,8,'수집 영상(예상)',1.6],['ph',62,14,34,72,'앱 · 납품 결과물',1.8]] } ],
+  note: '<b>인상</b>: 돌·흑백 톤에 좁은 대문자 제목과 ↘ 표시, “ABOUT → CHALLENGE → STRATEGY → RESULT” 순서의 사례 연구 발표입니다. <b>맞는 곳</b>: 이야기 뼈대가 우리 흐름(과제 → 막힌 곳 → 대화로 바꾼 방법 → 결과)과 같아 장 순서를 그대로 빌릴 수 있고, 큰 숫자 줄(7일·25장)이 “멘토링 7회·59가지”에 대응합니다. <b>안 맞는 곳</b>: 어둡고 건축 홍보 목업이 많아 실제 장 배치는 일부만 보입니다. 진중하지만 무겁습니다. <b>품</b>: 다시 그려야 하며 반나절~하루입니다.' }
+];
+
+var toc = document.getElementById('toc'), list = document.getElementById('list');
+var labels = ['표지', '기업과의 대화 한 장', '결과'];
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+D.forEach(function (d) {
+  toc.insertAdjacentHTML('beforeend', '<a href="#n' + d.no + '"><b>' + d.no + '</b>' + esc(d.name) + ' <span style="color:#888">· ' + d.look + '</span></a>');
+  var shots = d.shots.map(function (s) { return '<figure><img loading="lazy" src="shots/' + s[0] + '" alt="' + esc(s[1]) + '"><figcaption>' + esc(s[1]) + '</figcaption></figure>'; }).join('');
+  var wfs = d.wf.map(function (f, i) {
+    var els = f.els.map(function (e) {
+      var cls = e[0].split(' ').map(function (c) { return c === 'T' ? 'T' : c; }).join(' ');
+      var st = 'left:' + e[1] + '%;top:' + e[2] + '%;width:' + e[3] + '%;height:' + e[4] + '%;font-size:' + e[6] + 'cqw';
+      var txt = e[5];
+      if (cls.indexOf('ph') >= 0) txt = '<span>' + esc(txt) + '</span>'; else txt = esc(txt);
+      return '<div class="' + cls + '" style="' + st + '">' + txt + '</div>';
+    }).join('');
+    var cap = labels[i] + ((d.wfnote && d.wfnote[i]) ? ' · ' + d.wfnote[i] : '');
+    return '<figure><div class="wf ' + (f.bg || '') + '">' + els + '</div><figcaption>' + esc(cap) + '</figcaption></figure>';
+  }).join('');
+  list.insertAdjacentHTML('beforeend',
+    '<section id="n' + d.no + '"><div class="hd"><span class="no">' + d.no + '</span><h2>' + esc(d.name) + '</h2><span class="kind">' + d.kind + '</span><span class="kind">' + d.look + '</span></div>' +
+    '<dl class="meta"><dt>만든 곳</dt><dd>' + esc(d.who) + '</dd><dt>주소</dt><dd><a href="' + d.url + '">' + esc(d.url) + '</a></dd><dt>비용·조건</dt><dd>' + esc(d.cost) + '</dd><dt>형식</dt><dd>' + esc(d.fmt) + '</dd></dl>' +
+    '<div class="lab">실제 화면 (직접 열어 찍음)</div><div class="row">' + shots + '</div>' +
+    '<div class="lab">이 배치 규칙으로 우리 발표를 놓으면</div><div class="row">' + wfs + '</div>' +
+    '<p class="note">' + d.note + '</p></section>');
+});
+</script>
+</body>
+</html>

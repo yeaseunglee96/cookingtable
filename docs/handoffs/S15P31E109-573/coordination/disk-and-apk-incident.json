@@ -1,0 +1,67 @@
+{
+  "updated_at_kst": "2026-11-11T21:35:17+09:00",
+  "scope": "task-created APK build cache only",
+  "observed": [
+    "First short-source Gradle build session ended without recoverable exit output; daemon absent and APK absent",
+    "Root rerun log root-assemble-20261111-204225.log: exit1, Ninja header in long Gradle cache exceeded260characters",
+    "Copying task Gradle cache to new C:/r573g hit ERROR112 disk full; stopped own copy session39684",
+    "App state.tsx write failed and became0bytes; app restored exact HEAD bytes and verified no diff",
+    "Changed/untracked source scan subsequently found zero empty files"
+  ],
+  "preservation": [
+    "No user source or original Gradle cache deleted by root",
+    "No DB directory deleted",
+    "C:/r573g recursive deletion was automatically rejected: blocked by policy; no detailed reason returned; user confirmation pending",
+    "NTFS compression preserves content in duplicate cache and original task cache; duplicate922792517bytes stored in487941243bytes",
+    "Task build copy C:/a compression completed; source content preserved"
+  ],
+  "space_limit": "Pause large tests/builds until measured space is sufficient; no broad cleanup",
+  "safer_short_path": "C:/r573j is a new junction to original task Gradle home. Java21 canonical-path probe preserves the short junction path. No cache copy is needed for this approach.",
+  "apk_status": "No successful APK observed yet. Current in-flight build uses f6c8b50177, not final e7b8014953.",
+  "current_remote": "c7248459b3",
+  "recovery": "Content-preserving NTFS compression recovered several GiB; no cache/DB deletion by root. New builds monitor free disk every2seconds and stop their own process tree below1GiB.",
+  "build_findings": [
+    "Short Gradle junction plus regeneration is needed because old CMake dependency caches retain long absolute paths",
+    "CMAKE_OBJECT_PATH_MAX=128 was below some target base paths and failed;240 used in the next trial",
+    "Six task-generated .cxx directories were renamed within C:/a to preserve old evidence and regenerate the short-home configuration"
+  ],
+  "current_build": "root-source-build-20261111-212214, source f6c8b50177, arm64-v8a, CMAKE_OBJECT_PATH_MAX240, in progress; latest app cc836ffa81 not yet incorporated",
+  "sources": [
+    "https://cmake.org/cmake/help/latest/variable/CMAKE_OBJECT_PATH_MAX.html",
+    "https://github.com/ninja-build/ninja/releases/tag/v1.12.0"
+  ],
+  "apk_final_observation": {
+    "observed_at_kst": "2026-11-11T21:37:29+09:00",
+    "build": "root-source-build-20261111-212214",
+    "exit_code": 0,
+    "gradle": "9.4.1",
+    "duration": "14m5s",
+    "tasks": {
+      "executed": 524,
+      "up_to_date": 119
+    },
+    "source_commit": "f6c8b50177577def124bdeac1bdf195dad35a5f1",
+    "apk": "docs/handoffs/S15P31E109-573/coordination/artifacts/TEST-ONLY-f6c8b50177-arm64.apk",
+    "bytes": 112419100,
+    "sha256": "8d37d65e55e5bccbd994b3c62975e2b0973335fd8629093f502e4259bc1610d1",
+    "package": "com.robotable.cooking",
+    "version_name": "0.4.0",
+    "version_code": 1,
+    "min_sdk": 24,
+    "target_sdk": 36,
+    "compile_sdk": 37,
+    "abi": [
+      "arm64-v8a"
+    ],
+    "signing": "Android Debug test certificate; apksigner verify succeeded",
+    "certificate_sha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+    "distribution_ready": false,
+    "limitations": [
+      "Older than final app e7b8014953; final source rebuild required",
+      "No physical device installation, native runtime, OAuth or user video analysis verified",
+      "Production V20 lacks new review API; no deployment performed",
+      "Only arm64-v8a; iPhone cannot install APK"
+    ],
+    "disk_free_at_exit": 21606035456
+  }
+}

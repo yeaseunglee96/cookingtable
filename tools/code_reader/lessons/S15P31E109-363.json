@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-363",
+  "title": "결과 화면 모두 맞아요·단계별 고치기, confirm_mode",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-363",
+  "snapshot": {
+    "head": "32ddbfe6d593ddd17095d686d346bd21a74667ff",
+    "dirty": false,
+    "digest": "44dbfaa26bc0a7c9b997d1bf3bb830c0478c4dab048fae2ad6a93f8f30389bc2",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "mig": {
+      "path": "services/app-service/src/main/resources/db/migration/V5__confirm_mode.sql",
+      "sha256": "717dc27b52a0a97c7c49b50a6e3546cdea96d1f68d89ff4c3d509736033f5abb",
+      "start_line": 3,
+      "end_line": 3
+    }
+  },
+  "steps": [
+    {
+      "id": "mig",
+      "title": "확인 방식 칸",
+      "source_ids": [
+        "mig"
+      ],
+      "explanation": "all(모두 맞아요 한 번)과 step(단계별로 보거나 고침)을 나눠 남깁니다. 예전 행은 NULL.",
+      "input": "POST steps",
+      "output": "step_revision.confirm_mode",
+      "reason": "진미리: 한 번에 누른 확인과 단계별 확인은 증거 무게가 다름",
+      "question": "다른 값은?",
+      "answer": "400으로 거절합니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open"
+  },
+  "limitations": []
+}

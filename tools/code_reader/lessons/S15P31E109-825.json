@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-825",
+  "title": "완료 옆에서 한 번씩 되돌리기",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-825",
+  "snapshot": {
+    "head": "2ac03d9213e43b5ab4cf8807a9fa2846e1a2eb05",
+    "dirty": false,
+    "digest": "1a2c20f8c76c4f8987f5ce093d9baf64351cff5fbe1eb4027d62e60ec92240d5",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "history": {
+      "path": "apps/cooking_app/src/lib/stepHistory.ts",
+      "sha256": "b0db55fa08e70dfea06ed327ce168295e94087077f0eebce1a34b26e7b788b7f",
+      "start_line": 45,
+      "end_line": 52
+    },
+    "toolbar": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "sha256": "2ac93438b38ea14c49bfb376c550c2cbce4e72fe8e68053699b25415752c264c",
+      "start_line": 611,
+      "end_line": 617
+    }
+  },
+  "steps": [
+    {
+      "id": "history",
+      "title": "수정 한 번마다 이력 한 개",
+      "explanation": "같은 버튼의 빠른 연속 수정도 합치지 않는다. 현재 초안의 이력을 자르지 않아 초기 수정과 세션 시작점까지 되돌릴 수 있다.",
+      "source_ids": [
+        "history"
+      ],
+      "question": "한 번의 수정이 어떻게 직전 상태로 돌아가는가?",
+      "answer": "같은 버튼의 빠른 연속 수정도 합치지 않는다. 현재 초안의 이력을 자르지 않아 초기 수정과 세션 시작점까지 되돌릴 수 있다.",
+      "next": [
+        "toolbar"
+      ]
+    },
+    {
+      "id": "toolbar",
+      "title": "완료 왼쪽에 항상 보이는 되돌리기",
+      "explanation": "기존 undoOne과 리뷰 저널 복원을 재사용한다. 되돌릴 내용이 없거나 저장 중이면 비활성화한다. 다시 하기는 수정 내용 아래에서 유지한다.",
+      "source_ids": [
+        "toolbar"
+      ],
+      "question": "한 번의 수정이 어떻게 직전 상태로 돌아가는가?",
+      "answer": "기존 undoOne과 리뷰 저널 복원을 재사용한다. 되돌릴 내용이 없거나 저장 중이면 비활성화한다. 다시 하기는 수정 내용 아래에서 유지한다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "history",
+      "to": "toolbar",
+      "kind": "reading_order",
+      "source_ids": [
+        "history",
+        "toolbar"
+      ],
+      "explanation": "이력 단위를 수정 조작에 맞추고 기존 복원 함수를 고정 버튼에 연결한다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-825",
+    "walkthrough_id": "S15P31E109-825",
+    "snapshot_digest": "1a2c20f8c76c4f8987f5ce093d9baf64351cff5fbe1eb4027d62e60ec92240d5"
+  },
+  "limitations": [
+    "현재 열린 초안의 메모리 이력이다. 앱 재시작 뒤의 수정 이력 복원은 이번 변경 범위에 포함하지 않는다."
+  ]
+}

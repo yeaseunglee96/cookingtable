@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-273",
+  "title": "앱 서비스는 미션·동의·내 정보를 어떻게 처리하는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-273",
+  "snapshot": {
+    "head": "21ecd0f70fadfe3835d17e465e3fe7ea88cd0f76",
+    "dirty": true,
+    "digest": "e09bad1bb6acd519fca0f8b14ed765349a1b7ff4bd43dca49a3b961cb6b1e3bc",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "rotation": {
+      "path": "services/app-service/src/main/java/com/robotable/app/Missions.java",
+      "sha256": "c622b2875e4768be74a10fa5ef5dc827e1afd142f296f583b09721f45343b3f4",
+      "start_line": 34,
+      "end_line": 37
+    },
+    "award": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "cbc0902527f72ce34dbfac097f66bd23fb61314da8101e53f92c2c36c960ddc4",
+      "start_line": 83,
+      "end_line": 86
+    },
+    "consent": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "cbc0902527f72ce34dbfac097f66bd23fb61314da8101e53f92c2c36c960ddc4",
+      "start_line": 150,
+      "end_line": 158
+    }
+  },
+  "steps": [
+    {
+      "id": "rotation",
+      "title": "앱과 같은 주간 미션 순환",
+      "source_ids": [
+        "rotation"
+      ],
+      "explanation": "그 주 월요일의 1970-01-01부터 날 수를 7로 나눈 주 번호에서 미션 목록의 n*3, n*3+1, n*3+2번째를 고릅니다. 앱 missions.ts의 thisWeek와 같은 계산이라 휴대폰과 서버가 같은 미션 3개를 봅니다(통합 시험에서 2026-10-26 주 = rice·soup·egg 확인).",
+      "input": "월요일 날짜",
+      "output": "미션 3개",
+      "reason": "서버가 미션 보너스와 참여자 수를 맡아도 앱 화면과 어긋나지 않게 합니다.",
+      "question": "운영자가 바꾸려면?",
+      "answer": "그 주가 처음 조회될 때 mission 표에 쓰이므로, 표의 행을 고치면 됩니다.",
+      "next": [
+        "award"
+      ]
+    },
+    {
+      "id": "award",
+      "title": "기록 저장 때 미션 보너스",
+      "source_ids": [
+        "award"
+      ],
+      "explanation": "기록을 저장한 뒤 그 기록이 속한 주의 미션마다 진행 수(PostgreSQL 정규식 dish ~ 패턴으로 센 이번 주 기록 수)가 목표 이상이면 'mission:<주>:<id>' 키로 보너스를 넣습니다. 키가 이미 있으면 다시 주지 않습니다.",
+      "input": "기록, 그 주 미션",
+      "output": "awarded에 '미션 · 제목'",
+      "reason": "앱 화면의 '축하해요!'와 같은 보상을 서버 점수로 남깁니다.",
+      "question": "정규식은 앱과 같나요?",
+      "answer": "같은 패턴 문자열을 씁니다(JS와 PostgreSQL 공통 문법만 사용).",
+      "next": [
+        "consent"
+      ]
+    },
+    {
+      "id": "consent",
+      "title": "학습 동의 이력",
+      "source_ids": [
+        "consent"
+      ],
+      "explanation": "동의를 바꿀 때마다 기록을 잠그고 다음 순번(seq)으로 새 행을 넣습니다. 지우거나 덮어쓰지 않아 언제 동의·철회했는지 남고, 최신 행이 현재 상태입니다.",
+      "input": "기록, train 값",
+      "output": "seq",
+      "reason": "학습 데이터 추출 때 철회한 기록을 정확히 빼기 위해서입니다.",
+      "question": "남의 기록은?",
+      "answer": "recordId가 내 기록에서만 찾으므로 404입니다(시험).",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "rotation",
+      "to": "award",
+      "kind": "calls",
+      "source_ids": [
+        "rotation",
+        "award"
+      ],
+      "explanation": "missions.week가 rotation으로 그 주 미션을 만듭니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-273",
+    "walkthrough_id": "S15P31E109-273",
+    "snapshot_digest": "e09bad1bb6acd519fca0f8b14ed765349a1b7ff4bd43dca49a3b961cb6b1e3bc"
+  },
+  "limitations": [
+    "검증: mvnw test 통합 시험 6/6 — 기존 4개 + 미션(앱과 같은 3개, 진행·참여자 수, 두 번째 볶음밥류로 '볶음밥 두 번' 완료), 동의 이력 seq 1→2·남의 기록 404, /me 포인트 합계 320. 로컬 전용(X-Owner-Id), 배포·운영 인증 없음.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

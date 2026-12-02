@@ -1,0 +1,602 @@
+{
+  "schema_version": "1.1",
+  "id": "upload-resumable-story",
+  "title": "끊겨도 이어 올리는 영상 업로드 API",
+  "issues": [
+    {
+      "key": "S15P31E109-280",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-280",
+      "relation": "구현"
+    },
+    {
+      "key": "S15P31E109-288",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-288",
+      "relation": "읽기 자료 시연"
+    }
+  ],
+  "snapshot": {
+    "head": "81f2c9dbd01a6864135c4cc049319ad8566a5032",
+    "dirty": false,
+    "digest": "07a61724f2991cd6868816ae5872b701df0173c1f2fcad92edfb1b4ecf7de940",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "api-routes": {
+      "path": "services/request-service/src/main/java/com/robotable/service/Api.java",
+      "sha256": "3293d9a24d4fe859e459f6b744dc026d4005644f23ab43754ea85d1566fc5d10",
+      "start_line": 42,
+      "end_line": 50
+    },
+    "create": {
+      "path": "services/request-service/src/main/java/com/robotable/service/UploadSessions.java",
+      "sha256": "95cc8eae0b4b46f89f9a400f48b325d911dca7c09786b71f978896a8fbab0614",
+      "start_line": 94,
+      "end_line": 110
+    },
+    "put-part": {
+      "path": "services/request-service/src/main/java/com/robotable/service/UploadSessions.java",
+      "sha256": "95cc8eae0b4b46f89f9a400f48b325d911dca7c09786b71f978896a8fbab0614",
+      "start_line": 117,
+      "end_line": 161
+    },
+    "status": {
+      "path": "services/request-service/src/main/java/com/robotable/service/UploadSessions.java",
+      "sha256": "95cc8eae0b4b46f89f9a400f48b325d911dca7c09786b71f978896a8fbab0614",
+      "start_line": 84,
+      "end_line": 91
+    },
+    "finalize": {
+      "path": "services/request-service/src/main/java/com/robotable/service/UploadSessions.java",
+      "sha256": "95cc8eae0b4b46f89f9a400f48b325d911dca7c09786b71f978896a8fbab0614",
+      "start_line": 170,
+      "end_line": 191
+    },
+    "verify-probe": {
+      "path": "services/request-service/src/main/java/com/robotable/service/MediaInputs.java",
+      "sha256": "2e40f1b3548e7bebff06760b1601d9c323b10c6035a2e1b20421713a711b2f10",
+      "start_line": 142,
+      "end_line": 144
+    },
+    "verify-parts": {
+      "path": "services/request-service/src/main/java/com/robotable/service/MediaInputs.java",
+      "sha256": "2e40f1b3548e7bebff06760b1601d9c323b10c6035a2e1b20421713a711b2f10",
+      "start_line": 178,
+      "end_line": 189
+    },
+    "worker-open": {
+      "path": "services/request-service/src/main/java/com/robotable/service/MediaInputs.java",
+      "sha256": "2e40f1b3548e7bebff06760b1601d9c323b10c6035a2e1b20421713a711b2f10",
+      "start_line": 196,
+      "end_line": 203
+    },
+    "worker-route": {
+      "path": "services/request-service/src/main/java/com/robotable/service/Api.java",
+      "sha256": "3293d9a24d4fe859e459f6b744dc026d4005644f23ab43754ea85d1566fc5d10",
+      "start_line": 68,
+      "end_line": 71
+    },
+    "migration": {
+      "path": "services/request-service/src/main/resources/db/migration/V7__resumable_upload_parts.sql",
+      "sha256": "8336aae8b9998e765d85aba977f24d879efa32ad2a9394872d709c67850cdb09",
+      "start_line": 4,
+      "end_line": 37
+    },
+    "real-test": {
+      "path": "services/request-service/src/test/java/com/robotable/service/RealVideoResumableUploadTest.java",
+      "sha256": "401af16925df45f3469af3add955a2a709739430ce81c4f308c5831838f8098d",
+      "start_line": 70,
+      "end_line": 90
+    },
+    "old-limits": {
+      "path": "services/request-service/src/main/java/com/robotable/service/MediaInputs.java",
+      "sha256": "f189a6edfd042791fe4cf1d996162ea10a2c6d819d0bd23bb730781bd8f44ece",
+      "start_line": 25,
+      "end_line": 25,
+      "commit": "c0e8a8e7aeaf24b3f1540303099fb1d9c25c570b"
+    },
+    "old-upload": {
+      "path": "services/request-service/src/main/java/com/robotable/service/MediaInputs.java",
+      "sha256": "f189a6edfd042791fe4cf1d996162ea10a2c6d819d0bd23bb730781bd8f44ece",
+      "start_line": 72,
+      "end_line": 76,
+      "commit": "c0e8a8e7aeaf24b3f1540303099fb1d9c25c570b"
+    },
+    "old-duration": {
+      "path": "services/request-service/src/main/java/com/robotable/service/MediaInputs.java",
+      "sha256": "f189a6edfd042791fe4cf1d996162ea10a2c6d819d0bd23bb730781bd8f44ece",
+      "start_line": 122,
+      "end_line": 122,
+      "commit": "c0e8a8e7aeaf24b3f1540303099fb1d9c25c570b"
+    },
+    "old-read": {
+      "path": "services/request-service/src/main/java/com/robotable/service/MediaInputs.java",
+      "sha256": "f189a6edfd042791fe4cf1d996162ea10a2c6d819d0bd23bb730781bd8f44ece",
+      "start_line": 153,
+      "end_line": 157,
+      "commit": "c0e8a8e7aeaf24b3f1540303099fb1d9c25c570b"
+    },
+    "old-worker": {
+      "path": "services/request-service/src/main/java/com/robotable/service/Api.java",
+      "sha256": "0cc371f0258a9061e61434bc55f396fb1075cd31aa7eddb1b92963641d8766f9",
+      "start_line": 57,
+      "end_line": 57,
+      "commit": "c0e8a8e7aeaf24b3f1540303099fb1d9c25c570b"
+    },
+    "limits": {
+      "path": "services/request-service/src/main/java/com/robotable/service/UploadSessions.java",
+      "sha256": "95cc8eae0b4b46f89f9a400f48b325d911dca7c09786b71f978896a8fbab0614",
+      "start_line": 29,
+      "end_line": 30
+    },
+    "expected": {
+      "path": "services/request-service/src/main/java/com/robotable/service/UploadSessions.java",
+      "sha256": "95cc8eae0b4b46f89f9a400f48b325d911dca7c09786b71f978896a8fbab0614",
+      "start_line": 80,
+      "end_line": 80
+    },
+    "cors": {
+      "path": "services/request-service/src/main/java/com/robotable/service/LocalSecurity.java",
+      "sha256": "8e7c6e595f448fb3d11ec9117553c8bcc9a8743b3f46491eba50718a0a93a4a7",
+      "start_line": 45,
+      "end_line": 47
+    },
+    "replay-guard": {
+      "path": "services/request-service/src/main/java/com/robotable/service/UploadSessions.java",
+      "sha256": "95cc8eae0b4b46f89f9a400f48b325d911dca7c09786b71f978896a8fbab0614",
+      "start_line": 164,
+      "end_line": 167
+    }
+  },
+  "steps": [
+    {
+      "id": "routes",
+      "title": "앱이 부르는 네 개의 주소",
+      "source_ids": [
+        "api-routes"
+      ],
+      "explanation": "앱은 ① 파일 전체의 크기·sha256을 알리고(POST /api/v1/uploads), ② 16MiB 조각을 번호와 함께 PUT하고, ③ 끊기면 GET으로 서버가 받은 조각 목록을 묻고, ④ 다 보내면 finalize합니다. Api.java는 사용자 이름(Principal)과 요청 본문을 UploadSessions에 넘기기만 합니다. 조각 PUT은 본문을 InputStream 그대로 넘겨 16MiB를 한 번에 메모리에 올리지 않습니다.",
+      "input": "HTTP 요청(CUSTOMER 인증, JSON 또는 application/octet-stream 본문, X-Part-Sha256 헤더)",
+      "output": "UploadSessions 메서드 호출 결과를 JSON으로",
+      "reason": "기존 /api/v1/inputs는 32MiB 한 파일만 받아 20분짜리 720p 영상(약 400MB)을 올릴 수 없었습니다.",
+      "question": "조각 PUT이 같은 내용으로 다시 오면 상태 코드가 무엇인가요?",
+      "answer": "stored.created()가 false라 200입니다. 처음 저장이면 201입니다.",
+      "next": [
+        "create"
+      ]
+    },
+    {
+      "id": "create",
+      "title": "세션 만들기: 한도와 디스크 여유를 먼저 본다",
+      "source_ids": [
+        "create",
+        "migration"
+      ],
+      "explanation": "크기(1~419,430,400)와 sha256 형식을 확인하고, 조각 수 = 올림(크기 ÷ 16MiB)을 계산합니다. advisory lock(280) 안에서 이 사용자와 전체의 누적 선언 크기를 더해 10GiB·200GiB를 넘으면 413, 디스크 여유가 크기+20GiB보다 작으면 507을 냅니다. 통과하면 uploads/<id>/ 폴더와 upload_session 행을 만듭니다.",
+      "input": "actor, size_bytes, sha256",
+      "output": "upload_session 행(state=receiving, expires_at=+24시간)과 빈 조각 목록",
+      "reason": "이 서비스에는 삭제(purge)가 없어 한도가 평생 누적이므로, 디스크가 차기 전에 막아야 합니다.",
+      "question": "한도 계산에 이미 finalize된 세션도 들어가나요?",
+      "answer": "네. 파일을 지우지 않으므로 upload_session의 모든 행의 size_bytes를 더합니다.",
+      "next": [
+        "put-part"
+      ]
+    },
+    {
+      "id": "put-part",
+      "title": "조각 하나 저장: 임시 파일 → 검증 → 행 삽입 → 원자적 이동",
+      "source_ids": [
+        "put-part"
+      ],
+      "explanation": "번호에 맞는 기대 크기(마지막 조각만 짧음)를 넘으면 413, 모자라면 422, sha256이 헤더와 다르면 422입니다. 같은 번호가 이미 있으면 바이트가 같을 때 200(replay), 다르면 409입니다. 검증된 임시 파일은 세션 행을 FOR UPDATE로 잠근 트랜잭션 안에서 upload_part 행을 넣은 뒤 <index>.part로 원자적 이동합니다. 실패하면 finally에서 임시 파일만 지웁니다.",
+      "input": "조각 바이트 스트림, 번호, X-Part-Sha256",
+      "output": "uploads/<id>/<index>.part 파일과 upload_part 행(offset = index×16MiB)",
+      "reason": "연결이 중간에 끊긴 조각은 기록되지 않아야 이어 올리기가 안전합니다.",
+      "question": "조각을 받다 연결이 끊기면 서버에 무엇이 남나요?",
+      "answer": "아무것도 남지 않습니다. 크기 불일치나 IO 오류로 행을 넣기 전에 끝나고, 임시 파일은 finally에서 지워집니다. 실제 720p 시험에서 5MiB에서 끊은 조각이 목록·파일에 없음을 확인했습니다.",
+      "next": [
+        "status"
+      ]
+    },
+    {
+      "id": "status",
+      "title": "이어 올리기의 기준은 서버의 조각 목록",
+      "source_ids": [
+        "status",
+        "real-test"
+      ],
+      "explanation": "GET 응답은 upload_part 행을 번호순으로 읽어 [{index, offset, size_bytes, sha256}]를 돌려줍니다. 새로 연결한 앱은 자기 기억이 아니라 이 목록을 보고 빠진 번호만 보냅니다. 실제 시험은 8조각 중 4개를 보내고 5번째를 끊은 뒤 새 HttpClient로 이 목록을 받아 나머지 4개를 보냈습니다.",
+      "input": "upload_id",
+      "output": "받은 조각 목록, 받은 개수, 전체 조각 수, 만료 시각, finalize 뒤에는 input_ref",
+      "reason": "앱이 죽었다 다시 켜져도 같은 결과를 얻게 하려면 진실은 서버에 있어야 합니다.",
+      "question": "만료된 세션의 GET은 무엇을 돌려주나요?",
+      "answer": "행은 남아 있어 200으로 state=expired를 보여 주고, PUT·finalize는 410입니다.",
+      "next": [
+        "finalize"
+      ]
+    },
+    {
+      "id": "finalize",
+      "title": "finalize: 합치지 않고 manifest 순서로 이어 읽기",
+      "source_ids": [
+        "finalize",
+        "verify-parts",
+        "verify-probe"
+      ],
+      "explanation": "모든 조각이 있어야 하고(아니면 409), 조각별 sha256과 전체 sha256을 번호순으로 이어 계산해 확인합니다. 첫 조각의 ftyp 상표를 보고, ffprobe에 concat:0.part|1.part|…를 조각 폴더 기준 상대 이름으로 넘겨 하나의 영상처럼 읽게 합니다. 길이 ≤1290초·1280×720 이하 등 한도를 통과하면 media_input 행(id = upload_id, storage_kind=parts)을 넣고 input_ref = media:<upload_id>를 돌려줍니다.",
+      "input": "조각 파일들과 upload_part 행",
+      "output": "media_input 행과 최상위 input_ref",
+      "reason": "400MB 영상을 한 파일로 합치면 디스크를 두 배 씁니다. concat은 moov가 끝에 있는 MP4도 조각 경계를 넘어 탐색합니다.",
+      "question": "concat 경로에 절대 경로 대신 상대 이름을 쓰는 이유는?",
+      "answer": "Windows 드라이브 문자(C:)가 프로토콜 이름처럼 읽히지 않게 ProcessBuilder 작업 폴더를 조각 폴더로 두고 0.part 같은 이름만 넘깁니다.",
+      "next": [
+        "worker"
+      ]
+    },
+    {
+      "id": "worker",
+      "title": "요청과 워커: 같은 media: 참조, 스트리밍 전달",
+      "source_ids": [
+        "worker-open",
+        "worker-route"
+      ],
+      "explanation": "기존 POST /api/v1/requests가 media:<id>를 그대로 받습니다. 워커 입력 주소는 MediaInputs.open이 검증한 뒤 조각 파일들을 SequenceInputStream으로 이어 정확한 Content-Length와 함께 흘려보냅니다. 한 파일 입력도 같은 방식으로 스트리밍합니다.",
+      "input": "attempt id·lease epoch(워커 인증)",
+      "output": "원본과 같은 바이트 스트림(실제 시험 128,759,434바이트, sha256 일치)",
+      "reason": "이전 구현은 입력 전체를 byte[]로 읽어 32MiB를 넘는 입력에서 메모리를 크게 썼습니다.",
+      "question": "워커 쪽 코드를 바꿔야 하나요?",
+      "answer": "아니요. 주소와 응답 형식(video/mp4 바이트)은 같습니다. 다만 워커의 실제 처리 시간은 이번 작업에서 재지 않았습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "routes",
+      "to": "create",
+      "kind": "calls",
+      "source_ids": [
+        "api-routes",
+        "create"
+      ],
+      "explanation": "호출: 앱이 부르는 네 개의 주소 → 세션 만들기: 한도와 디스크 여유를 먼저 본다"
+    },
+    {
+      "from": "routes",
+      "to": "put-part",
+      "kind": "calls",
+      "source_ids": [
+        "api-routes",
+        "put-part"
+      ],
+      "explanation": "호출: 앱이 부르는 네 개의 주소 → 조각 하나 저장: 임시 파일 → 검증 → 행 삽입 → 원자적 이동"
+    },
+    {
+      "from": "routes",
+      "to": "status",
+      "kind": "calls",
+      "source_ids": [
+        "api-routes",
+        "status"
+      ],
+      "explanation": "호출: 앱이 부르는 네 개의 주소 → 이어 올리기의 기준은 서버의 조각 목록"
+    },
+    {
+      "from": "routes",
+      "to": "finalize",
+      "kind": "calls",
+      "source_ids": [
+        "api-routes",
+        "finalize"
+      ],
+      "explanation": "호출: 앱이 부르는 네 개의 주소 → finalize: 합치지 않고 manifest 순서로 이어 읽기"
+    },
+    {
+      "from": "put-part",
+      "to": "status",
+      "kind": "data_flow",
+      "source_ids": [
+        "put-part",
+        "status"
+      ],
+      "explanation": "데이터 흐름: 조각 하나 저장: 임시 파일 → 검증 → 행 삽입 → 원자적 이동 → 이어 올리기의 기준은 서버의 조각 목록"
+    },
+    {
+      "from": "finalize",
+      "to": "worker",
+      "kind": "data_flow",
+      "source_ids": [
+        "finalize",
+        "worker-open"
+      ],
+      "explanation": "데이터 흐름: finalize: 합치지 않고 manifest 순서로 이어 읽기 → 요청과 워커: 같은 media: 참조, 스트리밍 전달"
+    },
+    {
+      "from": "status",
+      "to": "finalize",
+      "kind": "reading_order",
+      "source_ids": [
+        "finalize"
+      ],
+      "explanation": "읽기 순서: 이어 올리기의 기준은 서버의 조각 목록 → finalize: 합치지 않고 manifest 순서로 이어 읽기"
+    }
+  ],
+  "story": {
+    "lede": "20분짜리 720p 조리 영상을 휴대폰에서 올리다가 연결이 끊기면 어떻게 될까요? 이 글은 한 번에 32MiB만 받던 업로드를 **번호 매긴 16MiB 조각**으로 바꾼 과정을 문제 → 설계 → 코드 → 효과 순서로 따라갑니다. 밑줄 친 말에 마우스를 올리면 그 문장의 근거가 된 코드 줄이 뜹니다.",
+    "checks": [
+      {
+        "id": "quota-under-lock",
+        "kinds": [
+          "limit"
+        ],
+        "reason": "누적 크기를 advisory lock 안에서 더해야 동시에 들어온 세션들이 함께 한도를 넘지 못합니다. 정리 기능이 없어 평생 누적입니다."
+      },
+      {
+        "id": "disk-reserve-once",
+        "kinds": [
+          "limit"
+        ],
+        "reason": "남은 디스크는 세션을 만들 때 한 번만 봅니다. 여러 세션이 동시에 조각을 보낼 때도 이 검사로 충분한지 확인 필요."
+      },
+      {
+        "id": "part-size-while-reading",
+        "kinds": [
+          "limit"
+        ],
+        "reason": "받는 도중에 크기를 세어 끊습니다. 다 받은 뒤에 비교하면 큰 본문이 먼저 디스크를 채웁니다."
+      },
+      {
+        "id": "part-owner-lock",
+        "kinds": [
+          "security",
+          "data-write"
+        ],
+        "reason": "owned(actor, id, true)가 소유자 확인과 행 잠금을 함께 합니다. 빠지면 남의 세션에 조각을 쓰거나 같은 번호가 두 번 기록됩니다."
+      },
+      {
+        "id": "part-row-then-move",
+        "kinds": [
+          "data-write",
+          "failure"
+        ],
+        "reason": "행을 넣은 뒤에 이름을 바꾸고, 이동이 실패하면 503으로 트랜잭션을 되돌립니다. 순서가 바뀌면 행과 파일이 어긋납니다."
+      },
+      {
+        "id": "finalize-hashes",
+        "kinds": [
+          "failure"
+        ],
+        "reason": "조각별 해시와 전체 해시가 모두 맞아야 확정됩니다. 하나라도 건너뛰면 앱이 보낸 것과 다른 바이트가 영상으로 확정됩니다."
+      },
+      {
+        "id": "finalize-owner-row",
+        "kinds": [
+          "data-write",
+          "security"
+        ],
+        "reason": "확정 행의 owner_id가 이후 소유자 격리의 기준입니다. actor가 그대로 들어가는지 봅니다."
+      },
+      {
+        "id": "worker-fence",
+        "kinds": [
+          "security"
+        ],
+        "reason": "requests.input이 lease_epoch와 워커 이름으로 시도를 확인(fence)한 뒤에만 영상을 엽니다. 빠지면 다른 워커가 영상을 받습니다."
+      }
+    ],
+    "chapters": [
+      {
+        "id": "problem",
+        "kicker": "문제",
+        "title": "한 번에 32MiB, 끊기면 처음부터",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "기존 서버는 영상을 multipart 한 덩어리로 받았습니다. 받을 수 있는 크기는 [[MAX_BYTES=33554432|old-limits]], 즉 32MiB였고, 영상 길이도 [[60초|old-duration]]를 넘으면 거절했습니다. 업로드 함수도 [[파일 크기부터 한도와 비교|old-upload:74]]합니다."
+          },
+          {
+            "type": "p",
+            "text": "실제 조리 영상은 720p·2.5Mbps로 20분이면 약 375MB입니다. 한도의 열 배가 넘습니다. 게다가 한 요청으로 보내는 구조라, 모바일 연결이 중간에 끊기면 이미 보낸 바이트를 버리고 처음부터 다시 보내야 했습니다."
+          },
+          {
+            "type": "p",
+            "text": "받은 뒤도 문제였습니다. 워커가 입력을 가져갈 때 서버는 [[파일 전체를 byte 배열로 읽어|old-read:155]] 응답에 담았고, 워커 주소도 `ResponseEntity<byte[]>` [[한 덩어리 응답|old-worker]]을 돌려줬습니다. 32MiB에서는 버틸 수 있지만 400MiB 영상이면 요청 하나가 서버 메모리를 크게 차지합니다."
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "text": "정리하면 세 가지입니다. 크기 한도가 작고, 끊기면 처음부터이며, 워커에게 넘길 때 전체를 메모리에 올립니다."
+          }
+        ]
+      },
+      {
+        "id": "design",
+        "kicker": "설계",
+        "title": "조각에 번호를 매기고, 서버의 목록을 기준으로 이어 올린다",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "해결 방향은 단순합니다. 파일을 고정 크기 조각으로 나누고, 조각마다 번호와 sha256을 붙여 따로 보냅니다. 끊기면 앱이 자기 기억이 아니라 **서버가 받았다고 기록한 조각 목록**을 물어 빠진 번호만 다시 보냅니다."
+          },
+          {
+            "type": "flow",
+            "items": [
+              "앱이 파일 전체의 크기와 sha256을 알립니다. `POST /api/v1/uploads` → [[세션 생성|api-routes:43]]",
+              "조각을 번호와 함께 보냅니다. `PUT …/parts/{index}` + 헤더 [[X-Part-Sha256|api-routes:44-45]]",
+              "끊기면 서버의 조각 목록을 묻습니다. [[GET /api/v1/uploads/{id}|api-routes:49]]",
+              "다 보냈으면 확정합니다. [[finalize|api-routes:50]] → `input_ref: media:<id>`",
+              "기존 요청 생성 API가 그 참조를 그대로 받고, 워커는 조각을 순서대로 스트리밍으로 받습니다."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "한도도 새로 정했습니다. 조각은 [[16MiB, 한 편은 400MiB|limits]]입니다. 조각 수는 크기를 16MiB로 나눠 올림한 값이고, [[마지막 조각만 짧습니다|expected]]."
+          },
+          {
+            "type": "p",
+            "text": "중요한 결정은 **조각을 하나로 합치지 않는 것**입니다. 합본을 만들면 400MiB 영상에 디스크가 두 배 필요합니다. 대신 검사할 때와 워커에게 줄 때 모두 조각을 번호순으로 이어 읽습니다."
+          },
+          {
+            "type": "p",
+            "text": "DB는 새 마이그레이션 하나로만 바꿨습니다. [[upload_session|migration:4-14]]과 [[upload_part|migration:16-24]] 테이블을 만들고, 기존 `media_input`에 [[storage_kind|migration:26]] 열을 더했습니다. 32MiB였던 크기 CHECK는 [[file은 32MiB, parts는 400MiB로 교체|migration:28-36]]합니다."
+          }
+        ]
+      },
+      {
+        "id": "session",
+        "kicker": "코드 ①",
+        "title": "세션을 만들기 전에 한도와 디스크부터 본다",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "`create`는 먼저 [[크기와 sha256 형식|create:95-96]]을 확인하고 [[조각 수를 계산|create:97]]합니다. 그다음 [[advisory lock 280|create:99]]을 잡은 트랜잭션 안에서 이 사용자와 전체의 누적 선언 크기를 더해 [[10GiB·200GiB를 넘으면 413|create:101-103|!quota-under-lock]]을 냅니다."
+          },
+          {
+            "type": "p",
+            "text": "디스크도 미리 봅니다. 남은 공간이 [[영상 크기 + 20GiB보다 작으면 507|create:104|!disk-reserve-once]]입니다. 통과하면 조각 폴더와 [[upload_session 행|create:108-109]]을 만듭니다."
+          },
+          {
+            "type": "callout",
+            "text": "이 서비스에는 정리(purge) 기능이 없어서 보관 한도를 평생 누적으로 셉니다. 주석에도 [[그 이유|create:100]]가 적혀 있습니다."
+          },
+          {
+            "type": "code",
+            "ref": "create",
+            "caption": "세션 만들기 전체. 잠금 → 한도 → 디스크 → 폴더 → 행 순서입니다."
+          }
+        ]
+      },
+      {
+        "id": "part",
+        "kicker": "코드 ②",
+        "title": "조각 하나를 저장하는 네 단계",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "`putPart`가 이 기능의 중심입니다. 조각은 곧바로 최종 이름으로 쓰지 않고 [[임시 파일|put-part:128]]에 먼저 씁니다."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**받으면서 센다.** 64KiB씩 읽으며 [[기대 크기를 넘는 순간 413|put-part:133-136|!part-size-while-reading]]으로 끊고, 다 받은 뒤 [[fsync|put-part:137]]합니다.",
+              "**검증한다.** 크기가 [[모자라면 422|put-part:138]], sha256이 [[헤더와 다르면 422|put-part:141]]입니다.",
+              "**행을 넣는다.** 세션 행을 [[FOR UPDATE로 잠근 트랜잭션|put-part:142-147|!part-owner-lock]] 안에서 [[upload_part 행|put-part:149]]을 넣습니다.",
+              "**이름을 바꾼다.** 행이 들어간 뒤에야 [[원자적 이동|put-part:151|!part-row-then-move]]으로 `<index>.part`가 됩니다."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "같은 번호가 이미 있으면 [[replay로 처리|put-part:125-126]]합니다. 바이트가 같으면 200으로 그대로 성공시키고, 다르면 [[409 part_conflict|replay-guard]]입니다. 실패하면 [[finally에서 임시 파일만|put-part:158-161]] 지웁니다. 그래서 중간에 끊긴 조각은 기록도 파일도 남지 않습니다."
+          },
+          {
+            "type": "code",
+            "ref": "put-part",
+            "caption": "임시 파일 → 검증 → 행 삽입 → 원자적 이동. 이 순서가 \"기록된 조각 = 검증된 파일\"을 보장합니다."
+          }
+        ]
+      },
+      {
+        "id": "resume",
+        "kicker": "코드 ③",
+        "title": "이어 올리기의 기준은 서버의 목록",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "상태 조회는 upload_part 행을 번호순으로 읽어 [[parts 목록|status:89]]을 돌려줍니다. 각 항목에는 index·offset·size_bytes·sha256이 있습니다. 위에서 본 저장 순서 덕분에 이 목록에 있는 조각은 디스크에도 검증된 상태로 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "실제 영상 시험은 이 흐름을 그대로 재현합니다. 앞 절반을 보낸 뒤 [[다음 조각을 5MiB에서 끊고|real-test:70-76]], [[새 HttpClient로 목록을 물어|real-test:80-86]] [[끊긴 조각이 기록되지 않았는지 확인|real-test:88-90]]합니다."
+          }
+        ]
+      },
+      {
+        "id": "finalize",
+        "kicker": "코드 ④",
+        "title": "합치지 않고 이어 읽어서 확정한다",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "`finalizeUpload`는 [[모든 조각이 있어야|finalize:176-177]] 진행합니다. [[조각별 sha256과 전체 sha256|finalize:180|!finalize-hashes]]을 번호순으로 이어 계산하고, 첫 조각의 [[MP4 상표|finalize:181]]를 봅니다."
+          },
+          {
+            "type": "p",
+            "text": "영상 정보는 ffprobe에 `concat:0.part|1.part|…` 형태의 [[이어 읽기 주소|verify-probe:143]]를 넘겨 하나의 파일처럼 읽게 합니다. 합본 파일은 만들지 않습니다. 길이 1290초·1280×720 이하를 통과하면 [[media_input 행을 parts로|finalize:186-188|!finalize-owner-row]] 넣고 `input_ref`를 돌려줍니다."
+          },
+          {
+            "type": "code",
+            "ref": "verify-parts",
+            "caption": "조각 파일 하나를 읽으면서 조각 해시와 전체 해시를 동시에 갱신합니다."
+          }
+        ]
+      },
+      {
+        "id": "worker",
+        "kicker": "코드 ⑤",
+        "title": "워커에게는 스트림으로 넘긴다",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "처음 문제였던 메모리 사용은 `open`이 해결합니다. 검증한 뒤 조각 파일마다 스트림을 열고 [[SequenceInputStream으로 이어|worker-open:201-202]] 돌려줍니다. 워커 주소는 이것을 [[InputStreamResource와 정확한 Content-Length|worker-route:70-71|!worker-fence]]로 응답합니다."
+          },
+          {
+            "type": "p",
+            "text": "앱 쪽 변경은 하나 더 있습니다. 브라우저에서 PUT과 새 헤더를 보내려면 CORS가 허용해야 해서 [[두 줄을 더했습니다|cors]]."
+          }
+        ]
+      },
+      {
+        "id": "effect",
+        "kicker": "효과",
+        "title": "실제 영상으로 끊고 이어 올려 봤다",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "사람 검수 원본 하나를 720p·30fps·2.5Mbps로 변환한 128,759,434바이트(420초) 영상을 16MiB 8조각으로 올렸습니다. 같은 PC의 loopback에서 한 번 실행한 결과입니다."
+          },
+          {
+            "type": "flow",
+            "items": [
+              "조각 0~3을 보냄 → 서버 목록 4개",
+              "조각 4를 5MiB에서 끊음 → 서버 목록은 여전히 4개, 임시 파일 없음",
+              "새 연결로 빠진 조각 4~7만 보냄",
+              "finalize → 1280×720·30fps·419.968초, `input_ref` 발급",
+              "요청 생성(queued) → 워커가 128,759,434바이트를 받음, sha256 일치"
+            ]
+          },
+          {
+            "type": "p",
+            "text": "변경 전 전체 테스트 55개가 통과했습니다. 변경 후 전체 실행에서 실패한 1개는 마이그레이션 수 기대값(V7 추가로 예상된 변화)이어서 고친 뒤 그 클래스 5개가 통과했습니다. 새 통합 테스트 4개(이어 올리기·replay 200·충돌 409·크기와 해시 오류·만료·권한·워커 스트림)도 통과했습니다."
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "text": "시간은 네트워크 지연이 없는 loopback 한 번의 값이라 실제 모바일 업로드 시간이나 목표치로 쓰지 않습니다. 실제 서버의 Nginx 본문 크기 제한과 배포는 이 변경의 범위 밖입니다."
+          },
+          {
+            "type": "qa",
+            "question": "조각 4를 보내는 중에 연결이 끊겼습니다. 서버의 조각 목록에 4번이 나타날 수 있을까요?",
+            "answer": "없습니다. 행은 크기·sha256 검증이 끝난 뒤에만 들어가고, 끊긴 요청은 검증 전에 실패해 finally에서 임시 파일까지 지웁니다. 실제 시험에서도 끊은 뒤 목록은 4개였습니다."
+          },
+          {
+            "type": "qa",
+            "question": "400MiB 영상을 검사하려면 디스크가 얼마나 필요할까요?",
+            "answer": "영상 크기만큼입니다. finalize와 워커 전달 모두 조각을 번호순으로 이어 읽고 합본 파일을 만들지 않습니다."
+          }
+        ]
+      }
+    ]
+  },
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/upload-resumable-story",
+    "walkthrough_id": "upload-resumable-story",
+    "snapshot_digest": "07a61724f2991cd6868816ae5872b701df0173c1f2fcad92edfb1b4ecf7de940"
+  },
+  "limitations": [
+    "정적 읽기 자료입니다. 호출 관계는 코드에서 확인한 것이며, 실행 관찰은 ResumableUploadIntegrationTest와 RealVideoResumableUploadTest 결과로만 뒷받침합니다.",
+    "워커의 실제 디코드 처리와 Nginx·EC2 배포 경로는 이번 범위가 아니며 읽기 자료에도 없습니다.",
+    "LocalSecurity.java의 CORS 두 줄(PUT, X-Part-Sha256 허용)은 단계로 다루지 않았습니다.",
+    "변경 전 코드(old-*)는 280 직전 커밋 c0e8a8e7ae에, 나머지는 280 브랜치 커밋 81f2c9dbd0에 고정했습니다. 두 커밋이 이 저장소에 없으면 409로 보여 주지 않습니다.",
+    "효과 절의 수치는 services/request-service/validation/S15P31E109-280-real-video-resumable.json 의 loopback 1회 측정입니다."
+  ]
+}

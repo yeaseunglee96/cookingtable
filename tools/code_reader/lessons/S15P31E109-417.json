@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-417",
+  "title": "쇼츠 컷 목록: 앱 예시 분할과 판독 단계 비교",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-417",
+  "snapshot": {
+    "head": "5db6f446bf3f4d1e56f3ea8de00d3e2ccf6014ee",
+    "dirty": false,
+    "digest": "f461669c9f6e0199be122b1a23a6c05bdc6f7418d8f577e2123d5640ad4d355e",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "app": {
+      "path": "experiments/frame_sampling/20261105_S15P31E109-417_shorts_cuts/shorts.py",
+      "sha256": "23c234f4700f8e86c9b86cf19d48fa17a57c531dc50760945541e627d960b7ea",
+      "start_line": 50,
+      "end_line": 63,
+      "commit": "5db6f446bf3f4d1e56f3ea8de00d3e2ccf6014ee"
+    },
+    "cuts": {
+      "path": "experiments/frame_sampling/20261105_S15P31E109-417_shorts_cuts/shorts.py",
+      "sha256": "23c234f4700f8e86c9b86cf19d48fa17a57c531dc50760945541e627d960b7ea",
+      "start_line": 66,
+      "end_line": 75,
+      "commit": "5db6f446bf3f4d1e56f3ea8de00d3e2ccf6014ee"
+    },
+    "pair": {
+      "path": "experiments/frame_sampling/20261105_S15P31E109-417_shorts_cuts/shorts.py",
+      "sha256": "23c234f4700f8e86c9b86cf19d48fa17a57c531dc50760945541e627d960b7ea",
+      "start_line": 106,
+      "end_line": 134,
+      "commit": "5db6f446bf3f4d1e56f3ea8de00d3e2ccf6014ee"
+    },
+    "outcome": {
+      "path": "experiments/frame_sampling/20261105_S15P31E109-417_shorts_cuts/shorts.py",
+      "sha256": "23c234f4700f8e86c9b86cf19d48fa17a57c531dc50760945541e627d960b7ea",
+      "start_line": 188,
+      "end_line": 212,
+      "commit": "5db6f446bf3f4d1e56f3ea8de00d3e2ccf6014ee"
+    }
+  },
+  "steps": [
+    {
+      "id": "app",
+      "title": "세 조건의 단계 만들기",
+      "source_ids": [
+        "app"
+      ],
+      "explanation": "app_steps는 앱 domain.ts의 exampleSteps를 그대로 옮겼습니다. 영상 길이로 3~6등분하고 고정 이름 6개 중에서 고르며, 컷 시각은 60% 지점(keyTime)입니다. r3_steps는 409 keyframe.candidates로 402 판독 단계를 읽고, 10개를 넘으면 긴 10개를 시간 순서대로 남깁니다. which로 60% 지점(pos60)이나 판독 기반 시각(read)을 고릅니다.",
+      "input": "영상 길이 n초 / 클립 ID와 시각 종류",
+      "output": "단계 dict 목록: 이름, 시작·끝, 컷 시각 t",
+      "reason": "앱 입력 형식(label·start·end + 컷 시각)을 지키면서 단계 출처만 바꿔야, 결과가 좋을 때 앱의 예시 분할 자리에 그대로 넣을 수 있습니다.",
+      "question": "앱 이름은 왜 영어로 바꾸나요?",
+      "answer": "판독 단계 이름이 영어라서, 한국어 그대로 두면 판정자가 언어 차이로 고를 수 있습니다. 6개 이름을 고정 번역(APP_LABELS)했습니다.",
+      "next": [
+        "cuts"
+      ]
+    },
+    {
+      "id": "cuts",
+      "title": "앱과 같은 컷 구간과 판정용 프레임",
+      "source_ids": [
+        "cuts"
+      ],
+      "explanation": "컷 시작은 앱 short.web.ts와 같이 max(s, min(t − 1.3, e − 2.6))입니다. 쌍 비교용으로 그 구간의 1초 프레임 3장(frames)을, 컷별 판정용으로 가운데 1장(mid)을 기록합니다. 모두 영상 끝 프레임을 넘지 않게 자릅니다.",
+      "input": "단계 목록, 영상 길이 n",
+      "output": "단계 dict + a(컷 시작), frames, mid",
+      "reason": "앱 숏폼이 실제로 보여 주는 구간과 같은 순간을 판정해야 합니다.",
+      "question": "단계가 2.6초보다 짧으면요?",
+      "answer": "e − 2.6이 s보다 작아져 a = s가 됩니다. 컷이 단계 밖으로 조금 넘어가는데, 앱도 똑같이 동작합니다.",
+      "next": [
+        "pair"
+      ]
+    },
+    {
+      "id": "pair",
+      "title": "숏폼 두 개를 나란히 보여 주는 쌍 비교",
+      "source_ids": [
+        "pair"
+      ],
+      "explanation": "order 0이면 a를 X, b를 Y로, order 1이면 반대로 놓습니다. 컷마다 프레임 3장과 자막을 'Short X, cut k of K' 줄로 붙여 한 호출에 보냅니다. 조건 이름은 보내지 않습니다. 답 형식이 틀리면 한 번 더 묻고, winner에는 조건 이름으로 바꿔 저장합니다.",
+      "input": "클립 ID, plan, 비교할 조건 a·b, 순서",
+      "output": "runs/v1/<클립>/pair_<a>_vs_<b>_o<순서>/result.json",
+      "reason": "숏폼 하나만 보고 점수를 매기면 클립마다 점수 수준이 달라 비교가 흐려집니다(410에서 본 문제). 같은 호출 안에서 두 개를 비교하게 했습니다.",
+      "question": "앞에 보인 쪽을 더 좋아하는 편향은 어떻게 막나요?",
+      "answer": "같은 쌍을 순서만 바꿔 두 번 묻습니다. 채점에서 두 번 다 같은 조건을 골라야 승으로 셉니다.",
+      "next": [
+        "outcome"
+      ]
+    },
+    {
+      "id": "outcome",
+      "title": "클립 승패와 부트스트랩",
+      "source_ids": [
+        "outcome"
+      ],
+      "explanation": "pair_outcome은 두 순서의 winner가 모두 a면 +1, 모두 b면 −1, 그 밖은 0(무승부)입니다. 순서 일관성과 따라가기 점수 차도 함께 냅니다. pair_stats는 (승 − 패) / 클립 수와 클립 부트스트랩 2000회 95% 구간을 냅니다.",
+      "input": "클립별 쌍 비교 결과",
+      "output": "wins·losses·ties, net, net_ci95, follow_diff, order_consistent",
+      "reason": "사전 등록한 주 지표가 `r3_read` vs `app`의 net입니다. 95% 구간이 0보다 위면 앱 교체를 제안합니다.",
+      "question": "답이 빠진 순서는 어떻게 세나요?",
+      "answer": "winner가 None이 되어 그 클립은 무승부로 셉니다. 빠진 순서 수는 missing_orders로 따로 보고합니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "app",
+      "to": "cuts",
+      "kind": "data_flow",
+      "source_ids": [
+        "app",
+        "cuts"
+      ]
+    },
+    {
+      "from": "cuts",
+      "to": "pair",
+      "kind": "data_flow",
+      "source_ids": [
+        "cuts",
+        "pair"
+      ]
+    },
+    {
+      "from": "pair",
+      "to": "outcome",
+      "kind": "data_flow",
+      "source_ids": [
+        "pair",
+        "outcome"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-417",
+    "walkthrough_id": "S15P31E109-417",
+    "snapshot_digest": "f461669c9f6e0199be122b1a23a6c05bdc6f7418d8f577e2123d5640ad4d355e"
+  },
+  "limitations": [
+    "정답 없음: 단계 이름·판독·판정이 모두 Luna이고 사람 검수가 아닙니다.",
+    "실제 숏폼(움직이는 영상·스타일 카드)이 아니라 컷마다 정지 프레임 3장으로 판정합니다.",
+    "컷별 판정(run_cuts)과 cut_stats·cost는 이 자료에서 따라 읽지 않습니다. 402·409·410 MR(!347·!348·!349)이 먼저 들어가야 합니다."
+  ]
+}

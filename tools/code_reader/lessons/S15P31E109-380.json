@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-380",
+  "title": "운영 점검 화면 정리",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-380",
+  "snapshot": {
+    "head": "7a04e3b1c5b0bbd6f12b8f2ac6ea27c8160722da",
+    "dirty": false,
+    "digest": "33c935c64c428ca4413bdb3308c03d327e85034f45c651e8a96acb950c5eb31d",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "podium": {
+      "path": "apps/cooking_app/src/app/ranking.tsx",
+      "sha256": "48661b549e0c65eea8ac47efe5d603d0a5a6985fbeab09ee8fe75b223b40ff4d",
+      "start_line": 51,
+      "end_line": 97,
+      "commit": "7a04e3b1c5b0bbd6f12b8f2ac6ea27c8160722da"
+    },
+    "mission": {
+      "path": "apps/cooking_app/src/app/(tabs)/index.tsx",
+      "sha256": "0b0bcc49c8ef4091858dfe56a57be0d1c6bf9531404cfb9c1d880d0541caaf40",
+      "start_line": 104,
+      "end_line": 112,
+      "commit": "7a04e3b1c5b0bbd6f12b8f2ac6ea27c8160722da"
+    },
+    "profile": {
+      "path": "apps/cooking_app/src/app/(tabs)/settings.tsx",
+      "sha256": "0bf53b1fc9a2cdbc510432aee35fc6f1e686074a06ed3c0ba8e5d1be52b0ef24",
+      "start_line": 109,
+      "end_line": 118,
+      "commit": "7a04e3b1c5b0bbd6f12b8f2ac6ea27c8160722da"
+    }
+  },
+  "steps": [
+    {
+      "id": "podium",
+      "title": "시상대는 점수 있는 사람만",
+      "source_ids": [
+        "podium"
+      ],
+      "explanation": "서버 순위(rows)에는 내 줄이 항상 들어갑니다. 이번 주에 아무도 점수가 없으면 0점인 내가 1위 자리에 있어서, 시상대 1위에 올라간 채로 아래 카드는 \"아직 순위가 없어요\"라고 말했습니다. podium은 score > 0인 줄만 앞에서 세 개 고르고, 비어 있으면 셰프와 \"1위 자리가 비어 있어요\" 안내를 보여 줍니다.",
+      "input": "서버 rankings 응답(top, me) 또는 로컬 예시 순위",
+      "output": "시상대 0~3칸, 빈 안내",
+      "reason": "운영 점검에서 0P 요리사4439가 1위 단상에 표시됨",
+      "question": "아래 목록(4위 이하)은요?",
+      "answer": "원래도 내 점수가 0이면 목록에서 내 줄을 빼고 있었습니다(!(r.me && mine === 0)). 이번에 시상대도 같은 기준이 됐습니다."
+    },
+    {
+      "id": "mission",
+      "title": "미션 참여 인원 0명 숨김",
+      "source_ids": [
+        "mission"
+      ],
+      "explanation": "참여 인원 값이 있으면(undefined가 아니면) 0이어도 \"0명 참여 중\"을 붙였습니다. 이제 1명 이상일 때만 붙입니다.",
+      "input": "missionJoins 응답",
+      "output": "미션 설명 줄",
+      "reason": "\"0명\"은 아무도 안 한다는 신호라 시작하려는 사람의 의욕을 꺾음",
+      "question": "서버가 연결 안 됐을 때는요?",
+      "answer": "값이 없으니 전과 같이 아무것도 붙지 않습니다."
+    },
+    {
+      "id": "profile",
+      "title": "설정 프로필 두 줄",
+      "source_ids": [
+        "profile"
+      ],
+      "explanation": "\"Lv.1 새싹 요리사 · 기록이 안전하게 보관돼요\"를 한 줄에 이어 쓰니 390px에서 \"기록이\" 뒤에서 끊겼습니다. 레벨 줄과 \"기록이 서버에 안전하게 보관돼요\" 줄로 나눴습니다.",
+      "input": "로그인·가입 상태",
+      "output": "프로필 아래 두 줄",
+      "reason": "진미리 줄바꿈 기준: 뜻 단위로 나누기",
+      "question": "로그인만 하고 가입 전이면요?",
+      "answer": "svc.registered가 false라 레벨 줄만 보입니다."
+    }
+  ],
+  "edges": [
+    {
+      "from": "podium",
+      "to": "mission",
+      "kind": "reading_order",
+      "source_ids": [
+        "podium",
+        "mission"
+      ]
+    },
+    {
+      "from": "mission",
+      "to": "profile",
+      "kind": "reading_order",
+      "source_ids": [
+        "mission",
+        "profile"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-380",
+    "walkthrough_id": "S15P31E109-380",
+    "snapshot_digest": "33c935c64c428ca4413bdb3308c03d327e85034f45c651e8a96acb950c5eb31d"
+  },
+  "limitations": [
+    "0점만 있는 시상대는 운영 서버 데이터에서만 생겨 로컬에서는 예시 순위로만 확인했습니다. 배포 뒤 운영에서 확인합니다."
+  ]
+}

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기업과 주고받은 이야기</title>
+<style>
+:root{
+  --bg:#0f1b33; --bg2:#16264a; --line:#2b3d66; --text:#ffffff; --muted:#a9b6cf; --accent:#ff8a3d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y mandatory;background:#081022}
+body{background:#081022;color:var(--text);font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;line-height:1.4}
+.page{height:100vh;scroll-snap-align:start;display:flex;align-items:center;justify-content:center}
+.slide{width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);position:relative;container-type:inline-size;overflow:hidden;padding:4.2cqw 5cqw 3.6cqw;display:flex;flex-direction:column}
+/* 위 띠: 멘토링 주차 표시 */
+.top{display:flex;align-items:center;gap:1.6cqw;font-size:1.35cqw;color:var(--muted)}
+.wk{background:var(--accent);color:#1a0d00;font-weight:700;padding:.35cqw 1.1cqw;border-radius:2cqw}
+.ticks{display:flex;gap:.5cqw;margin-left:auto;align-items:center}
+.ticks i{display:block;width:2.6cqw;height:.45cqw;background:var(--line);border-radius:1cqw}
+.ticks i.on{background:var(--accent)}
+.ticks span{margin-right:.6cqw}
+h1{font-size:3.5cqw;line-height:1.25;margin-top:2.4cqw;font-weight:700}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:2cqw;color:var(--muted);margin-top:1.2cqw}
+/* 기업의 말 → 우리의 결정 → 생긴 것 */
+.chain{display:grid;grid-template-columns:1fr 2.4cqw 1fr 2.4cqw 1fr;gap:0;margin:auto 0;align-items:stretch}
+.box{background:var(--bg2);border:.12cqw solid var(--line);border-radius:1cqw;padding:1.6cqw 1.6cqw 1.8cqw;position:relative;display:flex;flex-direction:column}
+.box.co{border-color:var(--accent)}
+.box .lab{font-size:1.3cqw;color:var(--accent);font-weight:700;margin-bottom:.9cqw;letter-spacing:.02em}
+.box.we .lab,.box.got .lab{color:var(--muted)}
+.box p{font-size:2.25cqw;line-height:1.42}
+.box .src{margin-top:auto;padding-top:1cqw;font-size:1.1cqw;color:var(--muted)}
+.box.todo{border-style:dashed;background:transparent}
+.box.todo p{color:var(--muted)}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:2.4cqw}
+.qmark{position:absolute;top:-1.1cqw;right:1.2cqw;background:var(--bg);border:.12cqw dashed var(--accent);color:var(--accent);font-size:1cqw;padding:.2cqw .8cqw;border-radius:1cqw}
+.foot{position:absolute;left:5cqw;right:5cqw;bottom:1.4cqw;display:flex;justify-content:space-between;font-size:1.05cqw;color:var(--muted)}
+.num{color:var(--muted)}
+/* 표지 */
+.cover{justify-content:center}
+.cover .kicker{font-size:1.8cqw;color:var(--accent);font-weight:700}
+.cover h1{font-size:5.4cqw;margin-top:1.4cqw}
+.cover .lead{font-size:2.3cqw;margin-top:2cqw}
+.cover .tag{position:absolute;left:5cqw;bottom:4cqw;font-size:1.5cqw;color:var(--muted)}
+/* 시간 축 */
+.tl{margin-top:2cqw;display:grid;grid-template-columns:9cqw 1fr 1fr;row-gap:.55cqw;column-gap:1.4cqw;font-size:1.95cqw;align-items:baseline}
+.tl .h{font-size:1.35cqw;color:var(--muted);padding-bottom:.4cqw;border-bottom:.12cqw solid var(--line)}
+.tl .w{color:var(--accent);font-weight:700;white-space:nowrap}
+.tl .w small{display:block;color:var(--muted);font-weight:400;font-size:1.2cqw}
+.tl .c{padding:.5cqw 0;border-bottom:.08cqw solid var(--line)}
+.tl .d{padding:.5cqw 0;border-bottom:.08cqw solid var(--line);color:var(--muted)}
+/* 앱 장 */
+.flow{display:flex;gap:1.2cqw;margin:auto 0;align-items:stretch}
+.step{flex:1;background:var(--bg2);border:.12cqw solid var(--line);border-radius:1cqw;padding:1.4cqw;display:flex;flex-direction:column;gap:.8cqw}
+.step .when{font-size:1.25cqw;color:var(--accent);font-weight:700}
+.step p{font-size:2.2cqw;line-height:1.4}
+.step.hl{border-color:var(--accent)}
+.step .who{font-size:1.15cqw;color:var(--muted);margin-top:auto}
+.pills{display:flex;gap:.8cqw;flex-wrap:wrap;margin-top:.6cqw}
+.pill{font-size:1.4cqw;border:.12cqw solid var(--line);border-radius:3cqw;padding:.3cqw 1cqw;color:var(--muted)}
+.pill.none{border-style:dashed;border-color:var(--accent);color:var(--accent)}
+.big{font-size:3.5cqw;font-weight:700;color:var(--accent);line-height:1}
+.big small{font-size:1.6cqw;color:var(--muted);font-weight:400;margin-left:.6cqw}
+/* 감사 */
+.thanks{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;margin-top:3cqw}
+.mentor{display:flex;gap:1.8cqw;align-items:center}
+.photo{width:15cqw;aspect-ratio:3/4;border:.15cqw dashed var(--accent);border-radius:1cqw;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.15cqw;color:var(--accent);padding:1cqw}
+.mentor .nm{font-size:2.6cqw;font-weight:700}
+.mentor .nm span{display:block;font-size:1.6cqw;color:var(--muted);font-weight:400;margin-top:.5cqw}
+.slot{border-bottom:.15cqw dashed var(--accent);color:var(--accent);font-size:2cqw;padding-bottom:.3cqw;min-width:18cqw;display:inline-block}
+.team{margin-top:auto;font-size:1.6cqw;color:var(--muted)}
+.team b{color:var(--text);font-weight:700;margin-right:1.2cqw}
+.note{position:fixed;right:12px;bottom:10px;font-size:12px;color:#7d8bab;background:#081022cc;padding:4px 8px;border-radius:6px}
+@media print{html{scroll-snap-type:none}.page{height:auto;page-break-after:always}.note{display:none}}
+</style>
+</head>
+<body>
+
+<!-- 1. 표지 -->
+<section class="page"><div class="slide cover">
+  <div class="kicker">로보터블 연계 프로젝트 · E109</div>
+  <h1>기업이 이렇게 말했고,<br><em>우리는 이렇게 바꿨습니다</em></h1>
+  <p class="lead">멘토링 7회 동안 로보터블과 주고받은 이야기</p>
+  <div class="tag">시안 B · 장 구성과 문장 확인용 (디자인은 작업 D 시안을 따름)</div>
+  <div class="foot"><span></span><span class="num">1</span></div>
+</div></section>
+
+<!-- 2. 시간 축 -->
+<section class="page"><div class="slide">
+  <div class="top"><span class="wk">멘토링 1~7주차</span><span>2026-10-06 ~ 11-17</span>
+    <div class="ticks"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+  <h1>7번 만나며 <em>들은 말</em>과 <em>바꾼 것</em></h1>
+  <div class="tl">
+    <div class="h">주차</div><div class="h">로보터블이 한 말 (일지 요약)</div><div class="h">우리가 바꾼 것</div>
+    <div class="w">1주<small>10/6 화상</small></div><div class="c">경계는 재료 투입 시점, 후보는 넉넉해도 된다</div><div class="d">사람이 붙인 라벨과 비교해 평가하기로</div>
+    <div class="w">2주<small>10/12 창원</small></div><div class="c">모델보다 데이터를 계속 만드는 구조가 필요하다</div><div class="d">여러 방법을 섞는 파이프라인, 앱의 출발점</div>
+    <div class="w">3주<small>10/19 온라인</small></div><div class="c">실험 정리 페이지를 계속 보고 싶다</div><div class="d">모든 실험을 같은 양식으로 기록·공개</div>
+    <div class="w">4주<small>10/26</small></div><div class="c">점수 하나보다 무엇을 놓치는지가 중요하다</div><div class="d">놓친 경계와 토큰 사용량을 함께 분석</div>
+    <div class="w">5주<small>11/5</small></div><div class="c">로봇은 주로 가열, 라이브보다 연출로</div><div class="d">시연을 연출로, 주인공은 사람의 요리</div>
+    <div class="w">6주<small>11/11 창원</small></div><div class="c">리워드와 파이프라인을 분리해서 생각하라</div><div class="d">리워드를 수집 이벤트로 따로 설계</div>
+    <div class="w">7주<small>11/17</small></div><div class="c">노이즈 거르기는 전수조사 없인 근거가 약하다</div><div class="d">수집 이벤트에서 사람 단위로 걸러 확인하기로</div>
+  </div>
+  <div class="foot"><span>근거: 멘토링 일지 1~7주차</span><span class="num">2</span></div>
+</div></section>
+
+<!-- 3. 일화: 1·2·4주차 -->
+<section class="page"><div class="slide">
+  <div class="top"><span class="wk">멘토링 1·2·4주차</span>
+    <div class="ticks"><span>7회 중</span><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i></div></div>
+  <h1>“놓치지 말 것” — <em>첫 단계는 넉넉하게 찾고, 뒤에서 고른다</em></h1>
+  <div class="chain">
+    <div class="box co"><span class="qmark">인터뷰 확인 후 인용으로 교체</span>
+      <div class="lab">로보터블이 한 말</div>
+      <p>경계는 재료를 넣는 순간이고, 변화가 생기는 모든 지점이 경계다. 첫 단계 후보는 많아도 된다.</p>
+      <div class="src">1·2주차 일지 요약</div></div>
+    <div class="arrow">→</div>
+    <div class="box we"><div class="lab">우리의 결정</div>
+      <p>첫 단계(S1)는 후보를 최대한 많이 잡고 조절할 수 있게 했다. 고르는 일은 뒤 단계로 넘겼다.</p>
+      <div class="src">4주차 합의</div></div>
+    <div class="arrow">→</div>
+    <div class="box got"><div class="lab">생긴 것</div>
+      <p>6주차에 로보터블은 목표한 완성본까지 무리가 없는 상태라고 평가했다.</p>
+      <div class="src">6주차 일지 · 이진욱 기술이사</div></div>
+  </div>
+  <div class="foot"><span>S1 = 요리 영상에서 단계가 바뀌는 순간의 후보를 찾는 첫 단계</span><span class="num">3</span></div>
+</div></section>
+
+<!-- 4. 일화: 2주차 -->
+<section class="page"><div class="slide">
+  <div class="top"><span class="wk">멘토링 2주차 · 창원 방문</span>
+    <div class="ticks"><span>7회 중</span><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <h1>모델 하나보다, <em>데이터를 계속 만드는 구조</em></h1>
+  <div class="chain">
+    <div class="box co"><span class="qmark">인터뷰 확인 후 인용으로 교체</span>
+      <div class="lab">로보터블이 한 말</div>
+      <p>범용 인지에 필요한 것은 모델 학습보다 학습 데이터를 계속 만드는 자동화 파이프라인과 레시피 아카이브다.</p>
+      <div class="src">2주차 일지 요약</div></div>
+    <div class="arrow">→</div>
+    <div class="box we"><div class="lab">우리의 결정</div>
+      <p>파이프라인에 더해, 사람이 찍은 요리 영상이 원본 그대로 쌓이는 통로를 만들기로 했다.</p>
+      <div class="src">→ 앱 이야기(8~10장)</div></div>
+    <div class="arrow">→</div>
+    <div class="box got"><div class="lab">생긴 것</div>
+      <p><span class="big">15편 → 약 90편</span></p>
+      <p style="font-size:1.6cqw;color:var(--muted);margin-top:.8cqw">받은 영상 15편에서, 수집 이벤트로 약 90편을 모을 것으로 예상(7주차).</p>
+      <div class="src">실제 편수 확인 중</div></div>
+  </div>
+  <div class="foot"><span>근거: 멘토링 1·2·7주차 일지</span><span class="num">4</span></div>
+</div></section>
+
+<!-- 5. 일화: 3·4주차 -->
+<section class="page"><div class="slide">
+  <div class="top"><span class="wk">멘토링 3·4주차</span>
+    <div class="ticks"><span>7회 중</span><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+  <h1>우리의 실험 기록이 <em>회사의 자료</em>가 됐다</h1>
+  <div class="chain">
+    <div class="box co"><span class="qmark">인터뷰 확인 후 인용으로 교체</span>
+      <div class="lab">로보터블이 한 말</div>
+      <p>실험 정리 페이지를 계속 보고 싶다. 지금까지 만든 자료를 전부 공유해 달라.</p>
+      <div class="src">3·4주차 일지 요약</div></div>
+    <div class="arrow">→</div>
+    <div class="box we"><div class="lab">우리의 결정</div>
+      <p>방법마다 원리·조건·결과·한계를 같은 양식으로 적고, 실패한 조건도 남겼다.</p>
+      <div class="src">3주차 공유 자료</div></div>
+    <div class="arrow">→</div>
+    <div class="box got"><div class="lab">생긴 것</div>
+      <p>그 기록이 로보터블 최종 연구일지의 근거 자료로 쓰이게 됐다.</p>
+      <div class="src">4주차 일지</div></div>
+  </div>
+  <div class="foot"><span>3주차 일지는 초안 상태 · 무게는 4주차 문장에</span><span class="num">5</span></div>
+</div></section>
+
+<!-- 6. 일화: 4주차 -->
+<section class="page"><div class="slide">
+  <div class="top"><span class="wk">멘토링 4주차</span>
+    <div class="ticks"><span>7회 중</span><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div></div>
+  <h1>점수보다, <em>무엇을 놓치는가</em></h1>
+  <div class="chain">
+    <div class="box co"><span class="qmark">인터뷰 확인 후 인용으로 교체</span>
+      <div class="lab">로보터블이 한 말</div>
+      <p>F1이 0.7 초반에서 멈췄을 때, 숫자 하나보다 어떤 행동과 경계를 놓치는지가 더 중요하다고 했다.</p>
+      <div class="src">4주차 일지 요약</div></div>
+    <div class="arrow">→</div>
+    <div class="box we"><div class="lab">우리의 결정</div>
+      <p>놓친 경계와 토큰 사용량을 함께 분석해, 정확도와 비용을 같이 보기로 했다.</p>
+      <div class="src">4주차 합의</div></div>
+    <div class="arrow">→</div>
+    <div class="box got todo"><div class="lab">생긴 것</div>
+      <p>오류 유형 분석 결과와 사람끼리 라벨 일치도를 넣을 자리</p>
+      <div class="src">작업 A 출처 확인 후 채움</div></div>
+  </div>
+  <div class="foot"><span>F1 = AI가 찾은 경계가 사람 라벨과 얼마나 맞는지(0~1, 1이 완벽)</span><span class="num">6</span></div>
+</div></section>
+
+<!-- 7. 일화: 5주차 -->
+<section class="page"><div class="slide">
+  <div class="top"><span class="wk">멘토링 5주차</span>
+    <div class="ticks"><span>7회 중</span><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i></div></div>
+  <h1>로봇 대신, <em>사람의 요리</em>를 무대에</h1>
+  <div class="chain">
+    <div class="box co"><span class="qmark">인터뷰 확인 후 인용으로 교체</span>
+      <div class="lab">로보터블이 한 말</div>
+      <p>로봇은 주로 가열을 해서 보여 줄 장면이 적다. 라이브보다 연출로 구성하라.</p>
+      <div class="src">5주차 일지 요약</div></div>
+    <div class="arrow">→</div>
+    <div class="box we"><div class="lab">우리의 결정</div>
+      <p>로봇 라이브 시연 대신, 사람이 요리하는 장면을 연출해 보여 주기로 했다.</p>
+      <div class="src">11/19 팀 결정</div></div>
+    <div class="arrow">→</div>
+    <div class="box got"><div class="lab">생긴 것</div>
+      <p>오늘의 시연: 사람의 요리가 로보터블의 데이터가 되는 순간.</p>
+      <div class="src">작업 C 영상과 연결</div></div>
+  </div>
+  <div class="foot"><span>로봇 영상 촬영은 필요한 만큼 지원받기로 함(5주차)</span><span class="num">7</span></div>
+</div></section>
+
+<!-- 8. 앱 이야기 1 -->
+<section class="page"><div class="slide">
+  <div class="top"><span class="wk">앱 이야기 1 · 멘토링 1·2주차</span>
+    <div class="ticks"><span>7회 중</span><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <h1>처음 받은 과제에 <em>앱은 없었습니다</em></h1>
+  <div class="flow">
+    <div class="step"><div class="when">1주차 · 받은 과제</div>
+      <div class="pills"><span class="pill">전 구간 탐색</span><span class="pill">후보 도출</span><span class="pill">조밀 판독</span><span class="pill">성능 평가</span><span class="pill none">앱 없음</span></div>
+      <p>과제는 요리 영상을 단계로 나누는 네 단계 파이프라인이었고, 받은 영상은 15편이었습니다.</p></div>
+    <div class="step hl"><div class="when">2주차 · 창원 방문</div>
+      <p>로보터블은 모델보다 학습 데이터를 계속 만드는 구조가 필요하다고 했습니다.</p>
+      <div class="who">2주차 일지 요약 · 인터뷰 확인 후 인용으로 교체</div></div>
+  </div>
+  <div class="foot"><span>근거: 멘토링 1·2주차 일지</span><span class="num">8</span></div>
+</div></section>
+
+<!-- 9. 앱 이야기 2 -->
+<section class="page"><div class="slide">
+  <div class="top"><span class="wk">앱 이야기 2 · 멘토링 4·5주차</span>
+    <div class="ticks"><span>7회 중</span><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+  <h1>우리는 그 구조를 <em>리워드 앱</em>이라는 형태로 풀어 가져갔습니다</h1>
+  <div class="flow">
+    <div class="step"><div class="when">우리의 제안</div>
+      <p>사람들이 집에서 요리를 찍어 올리면 원본 영상·레시피·올린 사람 정보가 함께 쌓입니다.</p>
+      <div class="who">5주차에 로보터블이 저장 형태를 직접 확인</div></div>
+    <div class="step hl"><div class="when">4주차 · 로보터블</div>
+      <p>대시보드보다 소비자용 앱이 더 필요할 수 있고, 앱의 핵심 가치는 촬영 가이드라고 했습니다.</p>
+      <div class="who">4주차 일지 요약 · 인터뷰 확인 후 인용으로 교체</div></div>
+  </div>
+  <div class="foot"><span>앱 이름은 확정 전(일지 표기: 쿠킹테이블)</span><span class="num">9</span></div>
+</div></section>
+
+<!-- 10. 앱 이야기 3 -->
+<section class="page"><div class="slide">
+  <div class="top"><span class="wk">앱 이야기 3 · 멘토링 5·6·7주차</span>
+    <div class="ticks"><span>7회 중</span><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+  <h1>리워드는 따로 떼고, 앱은 <em>영상이 데이터가 되는 통로</em>로</h1>
+  <div class="flow">
+    <div class="step hl"><div class="when">6주차 · 이진욱 기술이사</div>
+      <p>리워드는 원본 영상을 얻는 수단이니 파이프라인과 따로 생각하라고 했습니다.</p>
+      <div class="who">6주차 일지 요약 · 인터뷰 확인 후 인용으로 교체</div></div>
+    <div class="step"><div class="when">우리의 결정</div>
+      <p>리워드는 영상 수집 이벤트로 떼어 내고, 앱은 영상을 모아 라벨링으로 잇는 구조에 집중했습니다.</p>
+      <div class="who">5주차 일지 · 6~7주차</div></div>
+    <div class="step"><div class="when">앱이 한 일</div>
+      <p>올라온 요리가 원본 영상·레시피·올린 사람 정보로 쌓이고, 수집 이벤트로 약 90편이 모일 것으로 예상합니다.</p>
+      <div class="who">5·7주차 일지 · 실제 편수 확인 중</div></div>
+  </div>
+  <div class="foot"><span>근거: 멘토링 5·6·7주차 일지</span><span class="num">10</span></div>
+</div></section>
+
+<div class="note">↑↓ 또는 PageUp/PageDown으로 넘김 · 10장</div>
+<script>
+(function(){
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  function cur(){var y=window.scrollY,b=0;pages.forEach(function(p,i){if(p.offsetTop-5<=y)b=i});return b}
+  document.addEventListener('keydown',function(e){
+    var k=e.key,i=cur();
+    if(k==='ArrowDown'||k==='PageDown'||k===' '){i=Math.min(i+1,pages.length-1)}
+    else if(k==='ArrowUp'||k==='PageUp'){i=Math.max(i-1,0)}
+    else if(k==='Home'){i=0}else if(k==='End'){i=pages.length-1}else return;
+    e.preventDefault();pages[i].scrollIntoView({behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>

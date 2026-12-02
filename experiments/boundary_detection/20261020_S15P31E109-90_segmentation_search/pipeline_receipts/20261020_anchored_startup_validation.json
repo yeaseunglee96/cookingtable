@@ -1,0 +1,55 @@
+{
+  "status": "verified_live_not_complete",
+  "checked_utc": "2026-10-20T05:20:30.132149+00:00",
+  "processes": {
+    "producer": {
+      "pid": 23776,
+      "create_time": 1792473554.692129,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "anchored_profile_search.py",
+        "--run-id",
+        "20261020_wave47_anchored_profiles32"
+      ],
+      "status": "running",
+      "cpu_seconds": 73.65625,
+      "rss_bytes": 780308480
+    },
+    "postprocess": {
+      "pid": 28000,
+      "create_time": 1792473561.8748543,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "postprocess_proposal_job.py",
+        "20261020_wave47_anchored_profiles32",
+        "--producer-pid",
+        "23776"
+      ],
+      "status": "running",
+      "cpu_seconds": 0.53125,
+      "rss_bytes": 96624640
+    }
+  },
+  "protocol_sha256": "e505fda8d279ad491c7141f51ed2963115fe493a3b62047e359a1000c1c3afe1",
+  "initial_validation_sha256": "cd6b942a9e7fc8da98d103e3efab7d7b7a88e30c97c68a8150e4000296eeddb0",
+  "labels_checked": 32,
+  "labels_unchanged": true,
+  "source_dependencies_unchanged": true,
+  "initial_banks": 512,
+  "initial_reference_pools": 128,
+  "initial_candidates": 6807,
+  "completed_query_events": 0,
+  "completed_curve_events": 22,
+  "last_event": {
+    "event": "curve_ready",
+    "fold": 0,
+    "video": "03c4a9ca683f",
+    "representation": "warp2",
+    "window": 2,
+    "negative": "proposals",
+    "elapsed_seconds": 74.26315810000233
+  },
+  "model_calls": 0,
+  "paid_calls": 0,
+  "scope": "Startup snapshot only;live process identity and immutable inputs checked. Mutable logs/score streams are not published as terminal results."
+}

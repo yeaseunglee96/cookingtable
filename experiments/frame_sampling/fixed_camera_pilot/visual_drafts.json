@@ -1,0 +1,47 @@
+{
+  "reference_kind": "codex_visual_draft",
+  "is_independent_human_ground_truth": false,
+  "annotation_complete": false,
+  "scope": "Three short ingredient-addition examples, not complete clip segmentation",
+  "method": "Current Codex inspected chronological overview and refined local image sheets; no external VLM calls",
+  "time_origin": "clip seconds; add source_offset_s for original-video time",
+  "examples": [
+    {
+      "clip_id": "FC01",
+      "source_offset_s": 0,
+      "label": "ingredient_addition",
+      "label_ko": "잘게 썬 재료를 여러 차례 투입",
+      "start_interval_s": [18, 19],
+      "end_interval_s": [28, 29],
+      "evidence": "18초에는 그릇이 팬 위로 접근하고, 19초에는 흰 조각이 팬 안에 보인다. 23초에는 붉은 조각이 추가되고, 28초에는 흰 조각을 다시 넣는다. 29초에는 투입하는 손이 물러나 있다.",
+      "inspection_image": "FC01/inspect_10_30_1.jpg",
+      "uncertainty": "개별 투입을 한 동작 구간으로 묶을지 따로 나눌지는 라벨링 기준 합의가 필요하다. 정확한 재료명은 확정하지 않았다.",
+      "status": "needs_human_review"
+    },
+    {
+      "clip_id": "FC06",
+      "source_offset_s": 49,
+      "label": "ingredient_addition",
+      "label_ko": "밝은색 얇은 조각 투입",
+      "start_interval_s": [22, 23],
+      "end_interval_s": [23, 24],
+      "evidence": "22초에는 팬 안에 조각이 없고, 23초에는 밝은색 조각이 모여 있다. 24초에는 도마가 물러나고 조각이 팬 안에 남아 있다.",
+      "inspection_image": "FC06/inspect_20_30_0.5.jpg",
+      "uncertainty": "연속 영상 검토 전의 시각 초안이며, 샘플 사이 정확한 첫 투입 순간과 마지막 조각의 도착 시점은 확정하지 않았다.",
+      "status": "needs_human_review",
+      "development_observation": "center_roi_hist_3pm has no proposal within 5 seconds of this start interval. Sparse frames at 20 and 30 seconds still cover it, with a wide temporal bracket."
+    },
+    {
+      "clip_id": "FC09",
+      "source_offset_s": 98,
+      "label": "ingredient_addition",
+      "label_ko": "국자로 흰색 재료 투입",
+      "start_interval_s": [18, 19],
+      "end_interval_s": [19, 20],
+      "evidence": "18초에는 국자가 접근하고, 19초에는 국자 아래 흰 재료가 팬 안으로 들어간다. 20초에는 국자가 물러난 뒤 흰 재료가 팬 안에 남아 있다.",
+      "inspection_image": "FC09/inspect_14_28_1.jpg",
+      "uncertainty": "재료명을 자막으로 확정하지 않았다. 투입 이후 볶거나 펴는 동작의 경계는 별도 검토가 필요하다.",
+      "status": "needs_human_review"
+    }
+  ]
+}

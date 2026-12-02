@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-378",
+  "title": "레시픽 시안 선택 반영과 화면 정리",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-378",
+  "snapshot": {
+    "head": "ec0c5616b9f8b4b7480fb7517f977d97d47b2d78",
+    "dirty": false,
+    "digest": "878515141cc539aef2307741b72d82715adccfa3b811f2c140e960ac45bc33c5",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "tabs": {
+      "path": "apps/cooking_app/src/app/(tabs)/_layout.tsx",
+      "sha256": "09972267c415b700ab9a67cf8f55c1398b50c6a7f557d744fb1e2a766322c2a3",
+      "start_line": 30,
+      "end_line": 60,
+      "commit": "ec0c5616b9f8b4b7480fb7517f977d97d47b2d78"
+    },
+    "remind": {
+      "path": "apps/cooking_app/src/components/RemindSheet.tsx",
+      "sha256": "035ccb7e88b5c8970537e5fc61504f7e9f4404f3d30a49989b195ff49ce9c58c",
+      "start_line": 1,
+      "end_line": 58,
+      "commit": "ec0c5616b9f8b4b7480fb7517f977d97d47b2d78"
+    },
+    "sort": {
+      "path": "apps/cooking_app/src/app/(tabs)/explore.tsx",
+      "sha256": "4909ac2cb94addc5e81a89f7574c41bffd4553c00ed87598917bfa4361456a5b",
+      "start_line": 59,
+      "end_line": 99,
+      "commit": "ec0c5616b9f8b4b7480fb7517f977d97d47b2d78"
+    },
+    "cover": {
+      "path": "apps/cooking_app/src/app/(tabs)/explore.tsx",
+      "sha256": "4909ac2cb94addc5e81a89f7574c41bffd4553c00ed87598917bfa4361456a5b",
+      "start_line": 100,
+      "end_line": 130,
+      "commit": "ec0c5616b9f8b4b7480fb7517f977d97d47b2d78"
+    },
+    "timeline": {
+      "path": "apps/cooking_app/src/components/Timeline.tsx",
+      "sha256": "cce1a34e21f863a3aa2a9981d07bd00f60aee2cbbb3b64103238abda0445dbb5",
+      "start_line": 60,
+      "end_line": 100,
+      "commit": "ec0c5616b9f8b4b7480fb7517f977d97d47b2d78"
+    },
+    "result": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "sha256": "86021ea37179df2b10ec94d50e6dafff22917ba7762bf30a8457670cd6251d81",
+      "start_line": 30,
+      "end_line": 66,
+      "commit": "ec0c5616b9f8b4b7480fb7517f977d97d47b2d78"
+    },
+    "me": {
+      "path": "apps/cooking_app/src/app/(tabs)/me.tsx",
+      "sha256": "f8c0b72779f35b39eae33dd8dd51c16d59b67f07fae1e4732abc8ac813726c77",
+      "start_line": 34,
+      "end_line": 100,
+      "commit": "ec0c5616b9f8b4b7480fb7517f977d97d47b2d78"
+    }
+  },
+  "steps": [
+    {
+      "id": "tabs",
+      "title": "떠 있는 탭바",
+      "source_ids": [
+        "tabs"
+      ],
+      "explanation": "하단 탭을 화면 아래에 붙은 막대 대신 가운데 떠 있는 둥근 막대(시안 D)로 바꿨습니다. 칸마다 높이를 고정하면 글자가 6px만 보이던 문제가 있어 아이콘 24px, 글자 줄높이 16px, 칸 안쪽 여백 0으로 맞췄습니다. 가운데 촬영 칸은 44px 주황 원이고 글자는 없습니다.",
+      "input": "진미리 시안 선택 D, 확인 중 받은 \"탭 글자 잘림\" 지적",
+      "output": "모든 탭 화면의 하단 막대",
+      "reason": "고정 높이 안에서 react-navigation 기본 여백이 글자를 밀어냄",
+      "question": "왜 촬영 칸만 글자가 없나요?",
+      "answer": "가운데 원 하나가 \"찍기\"라는 뜻을 충분히 전하고, 글자를 넣으면 원이 막대 위로 튀어나와야 해서 정렬이 깨집니다."
+    },
+    {
+      "id": "remind",
+      "title": "알림 버튼 → 알림 시트",
+      "source_ids": [
+        "remind"
+      ],
+      "explanation": "홈의 종 버튼이 설정 화면으로 이동하던 것을 그 자리에서 열리는 아래쪽 시트로 바꿨습니다. 매일 알림 켜기와 시간 칩만 있습니다. 넓은 창에서 시트가 왼쪽에 붙던 문제는 바깥 dock으로 가운데 정렬했습니다.",
+      "input": "홈 종 버튼",
+      "output": "Modal 시트(최대 폭 520)",
+      "reason": "진미리: 종을 눌렀는데 설정으로 가는 건 버그처럼 보임",
+      "question": "빨간 점은 왜 없앴나요?",
+      "answer": "점은 \"새 알림이 있다\"로 읽혀서, 알림이 꺼져 있다는 뜻으로 쓰면 오해를 부릅니다."
+    },
+    {
+      "id": "sort",
+      "title": "둘러보기 정렬 메뉴",
+      "source_ids": [
+        "sort"
+      ],
+      "explanation": "정렬 글자를 누를 때마다 기준이 몰래 바뀌던 방식을 없애고, 누르면 모든 기준이 목록으로 펼쳐져 현재 기준에 체크가 붙게 했습니다. 인기순은 따라 한 수를 서버에서 받아 왔을 때만 보입니다.",
+      "input": "sort 상태, followCounts 결과",
+      "output": "rest 목록 순서",
+      "reason": "진미리: \"순서도 누르면 뭐뭐 있는지 보여야 하는데 그냥 바뀌네\"",
+      "question": "메뉴가 아래 영상 위에 겹치나요?",
+      "answer": "네. 머리 줄과 감싸는 View에 zIndex 10을 줘서 메뉴가 영상 사진 위에 뜹니다."
+    },
+    {
+      "id": "cover",
+      "title": "표지 이미지와 예시 레시피 줄",
+      "source_ids": [
+        "cover"
+      ],
+      "explanation": "웹에서 require()로 넣은 이미지는 원본 크기(240px)로 고정돼 큰 카드의 절반이 검게 보였습니다. fill 스타일에 width·height 100%를 직접 줘서 해결했습니다. 원본 영상에 검은 띠가 있는 표지(letterbox)는 zoom으로 가운데를 확대합니다. 예시 레시피는 아래로 쌓인 목록 대신 가로로 넘기는 150px 카드 한 줄입니다.",
+      "input": "feed의 cover·letterbox",
+      "output": "꽉 찬 표지, 짧아진 화면",
+      "reason": "StyleSheet.absoluteFill만으로는 RN web Image의 인라인 크기를 이기지 못함",
+      "question": "zoom 176%는 어디서 나온 값인가요?",
+      "answer": "불고기 표지 240px 중 좌우 52px씩이 검은 띠라 내용 폭은 136px입니다. 240÷136≈1.76입니다."
+    },
+    {
+      "id": "timeline",
+      "title": "결과 화면 재생 위치",
+      "source_ids": [
+        "timeline"
+      ],
+      "explanation": "Timeline에 now(재생 위치)를 넘겨 막대 위로 재생선이 움직이고, 지금 단계 칸이 주황으로 칠해지며 머리에 \"지금 n단계 · m:ss\"가 뜹니다.",
+      "input": "Player onTime → now",
+      "output": "재생선, 현재 단계 강조",
+      "reason": "진미리: 타임라인이 실제 위치를 보여 주지 않음",
+      "question": "끌고 있을 때는요?",
+      "answer": "경계를 끄는 동안(drag)은 재생선을 숨기고 경계 시각을 보여 줍니다."
+    },
+    {
+      "id": "result",
+      "title": "결과 화면 단계 줄",
+      "source_ids": [
+        "result"
+      ],
+      "explanation": "단계마다 \"고치기\" 버튼이 따로 한 줄을 차지해 스크롤이 길었습니다. 버튼을 단계 줄 오른쪽으로 올려 단계당 한 줄이 됩니다. 재생 중인 단계는 왼쪽 주황 선과 \"재생 중 · \" 표시가 붙습니다.",
+      "input": "steps, playing",
+      "output": "단계 목록",
+      "reason": "진미리: 화면마다 스크롤이 너무 많음",
+      "question": "맞아요/틀렸어요 표시는 어디로 갔나요?",
+      "answer": "고른 경우에만 단계 이름 아래 작은 글자로 보입니다. 고르지 않은 단계는 빈 줄을 만들지 않습니다."
+    },
+    {
+      "id": "me",
+      "title": "기록장 줄이기",
+      "source_ids": [
+        "me"
+      ],
+      "explanation": "배지 7개를 3줄 격자 대신 가로로 넘기는 한 줄로 바꾸고 설명은 화면 읽기용 이름에만 넣었습니다. 전체 폭 \"주간 랭킹 보기\" 버튼은 레벨 카드 안 작은 링크가 됐습니다. 진행 막대는 60px로 줄여 옆 배지 막대와 이어져 보이지 않게 했습니다.",
+      "input": "BADGES, badgeProgress",
+      "output": "배지 가로 줄",
+      "reason": "기록장이 세 화면 넘게 길었음",
+      "question": "배지 설명은 어디서 보나요?",
+      "answer": "지금은 화면 읽기 이름에만 있습니다. 눌러서 설명을 띄우는 건 후속 후보입니다."
+    }
+  ],
+  "edges": [
+    {
+      "from": "tabs",
+      "to": "remind",
+      "kind": "reading_order",
+      "source_ids": [
+        "tabs",
+        "remind"
+      ]
+    },
+    {
+      "from": "remind",
+      "to": "sort",
+      "kind": "reading_order",
+      "source_ids": [
+        "remind",
+        "sort"
+      ]
+    },
+    {
+      "from": "sort",
+      "to": "cover",
+      "kind": "reading_order",
+      "source_ids": [
+        "sort",
+        "cover"
+      ]
+    },
+    {
+      "from": "cover",
+      "to": "timeline",
+      "kind": "reading_order",
+      "source_ids": [
+        "cover",
+        "timeline"
+      ]
+    },
+    {
+      "from": "timeline",
+      "to": "result",
+      "kind": "reading_order",
+      "source_ids": [
+        "timeline",
+        "result"
+      ]
+    },
+    {
+      "from": "result",
+      "to": "me",
+      "kind": "reading_order",
+      "source_ids": [
+        "result",
+        "me"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-378",
+    "walkthrough_id": "S15P31E109-378",
+    "snapshot_digest": "878515141cc539aef2307741b72d82715adccfa3b811f2c140e960ac45bc33c5"
+  },
+  "limitations": [
+    "웹 390px(개발 서버)로만 확인했습니다. 휴대폰 실기기와 운영 /app 배포 화면은 아직 확인하지 않았습니다.",
+    "로그인은 운영 주소의 등록된 redirect URI에서만 동작해 개발 서버에서는 확인하지 못했습니다.",
+    "공유 화면 4종은 이번 스크롤 정리 뒤 다시 보지 않았습니다."
+  ]
+}

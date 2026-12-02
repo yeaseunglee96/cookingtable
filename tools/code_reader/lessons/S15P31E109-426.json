@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-426",
+  "title": "커널 네트워크 설정 강화",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-426",
+  "snapshot": {
+    "head": "8b5faee8386693cf8a1222aa3c669ac435dd22c3",
+    "dirty": false,
+    "digest": "711aba31d73c41742d9ac2fa7331754c6f5741d52cab0b494d5c3e1667d4698b",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "sysctl": {
+      "path": "infra/network/server/sysctl/99-k15e109-network.conf",
+      "sha256": "95d63ceddbd830562b301b030d81f29b543b24e8300594144445f185392ecebf",
+      "start_line": 1,
+      "end_line": 15,
+      "commit": "8b5faee8386693cf8a1222aa3c669ac435dd22c3"
+    }
+  },
+  "steps": [
+    {
+      "id": "sysctl",
+      "title": "redirect 끄기와 엄격한 출발지 검사",
+      "source_ids": [
+        "sysctl"
+      ],
+      "explanation": "send_redirects는 \"다른 길로 보내라\"는 ICMP 안내를 보낼지 정합니다. 이 서버는 라우터가 아니라 보낼 일이 없어 0입니다. all이나 인터페이스 중 하나라도 1이면 보내므로 all·default·ens5를 모두 0으로 둡니다. rp_filter는 들어온 패킷의 출발지로 되돌아가는 길이 그 인터페이스인지 봅니다. 1은 엄격, 2는 느슨(Ubuntu 기본)입니다. 커널은 all과 인터페이스 중 큰 값을 쓰므로 ens5도 1로 둡니다.",
+      "input": "커널 설정",
+      "output": "all·default·ens5: send 0, rp 1",
+      "reason": "보안 점검 I에서 기준(send 0, rp 1)과 달랐습니다.",
+      "question": "엄격으로 바꾸면 정상 패킷이 버려질 수 있나요?",
+      "answer": "인터페이스가 여러 개이거나 Docker·VPN처럼 길이 비대칭일 때 그렇습니다. 이 서버는 ens5 하나뿐이고, 적용 뒤 DB·API·메타데이터·외부 HTTPS가 모두 됐습니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-426",
+    "walkthrough_id": "S15P31E109-426",
+    "snapshot_digest": "711aba31d73c41742d9ac2fa7331754c6f5741d52cab0b494d5c3e1667d4698b"
+  },
+  "limitations": [
+    "재부팅 뒤 값은 아직 확인하지 않았습니다(다음 재부팅 때 server_report.sh로 확인)."
+  ]
+}

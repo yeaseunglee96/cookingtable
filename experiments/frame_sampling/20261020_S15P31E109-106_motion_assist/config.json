@@ -1,0 +1,17 @@
+{
+  "run_id": "20261020_v1",
+  "jira": "S15P31E109-106",
+  "source_experiment": "experiments/frame_sampling/20261020_S15P31E109-100_real_gemini_pilot",
+  "videos": [
+    { "key": "bulgogi3", "pilot_config": "config.json", "pilot_run": "20261020_v1" },
+    { "key": "risotto2", "pilot_config": "config_v2.json", "pilot_run": "20261020_v2_risotto2" }
+  ],
+  "motion": {
+    "offset_s": 0.5,
+    "width_px": 160,
+    "regions": { "full": [0, 0, 1, 1], "center60": [0.2, 0.2, 0.8, 0.8] },
+    "primary_region": "full"
+  },
+  "pairs": [["볶기", "저어서 볶기"], ["끓이기", "저어서 끓이기"]],
+  "tolerances_s": [1, 2, 5]
+}

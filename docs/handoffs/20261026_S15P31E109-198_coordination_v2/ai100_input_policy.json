@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "decision_date": "2026-10-26",
+  "coordination_task": "S15P31E109-198",
+  "research_task": "S15P31E109-200",
+  "source": "explicit current user instruction",
+  "manifest": "data/ai_training_100_20261021/manifest.json",
+  "dataset_scope": "AI100, 100 originals / 129 selected clips",
+  "user_statement": "ai100은 의도적으로 사람검수를 안한거야 그냥 진행해도 돼 사람의 오차나 모델의 편향된 오차나 6명의 오차로 흩어질바엔 그냥 모델 오차를 허용하고 높은 신뢰도는 이미 검증해서 그걸로 가는거야",
+  "decision": "AI100은 의도적으로 AI 참조와 그 오차를 허용하는 데이터 정책이다. 이 자료의 의사라벨 학습·검증·평가·방법 조합 탐색을 진행한다.",
+  "rationale": "사용자는 기존의 높은 신뢰도 검증과 다인 작성 오차의 분산 대신 일관된 모델 참조를 선택한 취지를 명시했다. 이 기록은 사용자의 정책 결정이며 이번 조율 세션의 새 신뢰도 측정 결과를 뜻하지 않는다.",
+  "permissions": {
+    "pseudo_label_training": true,
+    "validation_and_evaluation": true,
+    "method_combination_experiments": true,
+    "requires_human_review_for_ai100": false,
+    "repeat_approval_for_same_review_status": false
+  },
+  "preserve": {
+    "reviewed_flags": "unchanged, including reviewed:false",
+    "ai_provenance": true,
+    "annotation_history": true,
+    "declared_splits_and_source_groups": true,
+    "exposure_and_policy_search_history": true,
+    "support_masks_and_measured_tradeoffs": true,
+    "failed_attempts": true
+  },
+  "boundaries": {
+    "relabel_as_human_ground_truth": false,
+    "change_other_datasets_review_rules": false,
+    "operating_model_replacement": "separate decision",
+    "deployment": "separate authorization",
+    "additional_paid_calls": "not added by this instruction"
+  },
+  "supersedes": "Pending clarification and temporary hold on additional AI100 label fitting. Earlier records remain as decision history; this explicit user instruction resolves the scope and resumes research."
+}

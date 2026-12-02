@@ -1,0 +1,9 @@
+QA-ERROR-REPORT-001 추가 격리 실행 요약
+실행: 2026-11-12 01:23:38~01:24:11 KST · Codex
+소스: 7f2d1735ef1cca0d951de86d63b2baae215abb4b의 services/app-service. 현 573 고정 b97738a209의 ClientErrors.java, ErrorReports.java, ErrorReportsIntegrationTest.java는 Git diff상 동일.
+환경: Windows x86_64, Temurin JDK 21.0.11, 임시 PostgreSQL 16, loopback HTTP. 운영 DB·실제 비밀 미사용.
+명령: mvnw.cmd -q -Dtest=ErrorReportsIntegrationTest test (임시 사본의 테스트 전용 메서드 1개 추가)
+결과: Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 19.42 s. 추가 메서드는 동일 합성 메시지 두 번의 202·두 행·한 fingerprint, 합성 표식의 원문 저장, 임시 표 이름 변경으로 저장 실패 시 202와 복원 후 해당 행 0을 assertion으로 확인했다.
+추가 메서드 SHA-256: 22156abad36213a0de6ccdc497ec821b3cb7a8b69a663580ae79133caaebd707.
+Surefire XML SHA-256: e6ec96575b65c310c1f074da7a32d14c1da55616d6ecc5a54c580cacc1d4cb81. 원본 XML은 실행 PC 임시 폴더에 보존.
+범위: 단일 합성 표식과 의도된 테이블 부재. 모든 종류의 민감정보·모든 저장 장애나 운영 설정을 포괄하지 않는다.

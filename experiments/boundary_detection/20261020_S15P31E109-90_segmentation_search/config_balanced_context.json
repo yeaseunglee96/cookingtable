@@ -1,0 +1,63 @@
+{
+  "task": "S15P31E109-90",
+  "feature_set": "20261020_local_clip_dino_2fps",
+  "spatial_feature_set": "20261020_dino_spatial_tiles_2fps_v1",
+  "spatial_projection_seed": 90,
+  "spatial_projection_dim": 256,
+  "spatial_feature_key": "dino_spatial_rp256",
+  "seed": "S15P31E109-90-v1",
+  "encoders": [
+    "clip",
+    "dino_mean",
+    "dino_spatial_rp256"
+  ],
+  "windows_s": [
+    1,
+    2
+  ],
+  "descriptors": [
+    "transition"
+  ],
+  "pooling": [
+    "pooled_nearest"
+  ],
+  "hsv_gate_power": [
+    0,
+    0.5
+  ],
+  "peak_distance_s": [
+    1,
+    3
+  ],
+  "thresholds": [
+    "budget_3",
+    "budget_6",
+    "absolute_0.35",
+    "absolute_0.45",
+    "absolute_0.5",
+    "absolute_0.55",
+    "absolute_0.6"
+  ],
+  "offsets_s": [
+    -0.5,
+    0,
+    0.5
+  ],
+  "refine_radius_s": [
+    0,
+    1
+  ],
+  "paid_api_calls_allowed": false,
+  "new_encoder_training": false,
+  "new_trainable_head": false,
+  "scope": "Same frozen descriptors,nearest1/3/7 distances and source-group exclusion as W29. Compare all versus equal-size training example classes per reference/window. Extra raw-ratio floors;no query GT counts,new inference,fitted weights or head training. All W29 controls retained.",
+  "neighbors": [
+    1,
+    3,
+    7
+  ],
+  "reference_balances": [
+    "all",
+    "balanced"
+  ]
+}

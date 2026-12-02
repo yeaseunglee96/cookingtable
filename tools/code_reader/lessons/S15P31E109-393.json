@@ -1,0 +1,254 @@
+{
+ "schema_version": "1.0",
+ "id": "S15P31E109-393",
+ "title": "캐스케이드 1단계는 어떻게 다시 돌렸고, 정답과 얼마나 맞는지 무엇으로 쟀나?",
+ "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-393",
+ "issues": [
+  {
+   "key": "S15P31E109-393",
+   "url": "https://ssafy.atlassian.net/browse/S15P31E109-393",
+   "relation": "implements"
+  }
+ ],
+ "snapshot": {
+  "head": "5185bfbd598cc0606d93b73faf5c14f96577d345",
+  "dirty": false,
+  "mode": "worktree-file-hashes",
+  "digest": "47d1349135baa08f1f29448585e8cf2e6eeb55e86e11ce34c4053dee424c2d9e"
+ },
+ "sources": {
+  "sets": {
+   "path": "experiments/boundary_detection/20261103_S15P31E109-393_s1_cascade/stage1.py",
+   "sha256": "1220308c3a1a822242434b7d090429944ad19061e5b232de3acac7dd2c562690",
+   "start_line": 39,
+   "end_line": 46
+  },
+  "run": {
+   "path": "experiments/boundary_detection/20261103_S15P31E109-393_s1_cascade/stage1.py",
+   "sha256": "1220308c3a1a822242434b7d090429944ad19061e5b232de3acac7dd2c562690",
+   "start_line": 77,
+   "end_line": 101
+  },
+  "one": {
+   "path": "experiments/boundary_detection/20261103_S15P31E109-393_s1_cascade/stage1.py",
+   "sha256": "1220308c3a1a822242434b7d090429944ad19061e5b232de3acac7dd2c562690",
+   "start_line": 59,
+   "end_line": 74
+  },
+  "low-features": {
+   "path": "experiments/boundary_detection/20261028_S15P31E109-301_s1_method_families/extract.py",
+   "sha256": "49b1f42012046410e48b74ff17d36ebefde0003c68c5fca76cee7d069a7c1bc3",
+   "start_line": 62,
+   "end_line": 136
+  },
+  "kts": {
+   "path": "experiments/boundary_detection/20261028_S15P31E109-301_s1_method_families/methods.py",
+   "sha256": "2dce98f17fbb13ff051ee056f0332abd33dbade750cdafa4dd60d48835437055",
+   "start_line": 20,
+   "end_line": 31
+  },
+  "kts-call": {
+   "path": "experiments/boundary_detection/20261028_S15P31E109-301_s1_method_families/methods.py",
+   "sha256": "2dce98f17fbb13ff051ee056f0332abd33dbade750cdafa4dd60d48835437055",
+   "start_line": 95,
+   "end_line": 96
+  },
+  "reproduce": {
+   "path": "experiments/boundary_detection/20261103_S15P31E109-393_s1_cascade/stage1.py",
+   "sha256": "1220308c3a1a822242434b7d090429944ad19061e5b232de3acac7dd2c562690",
+   "start_line": 147,
+   "end_line": 162
+  },
+  "score": {
+   "path": "experiments/boundary_detection/20261103_S15P31E109-393_s1_cascade/stage1.py",
+   "sha256": "1220308c3a1a822242434b7d090429944ad19061e5b232de3acac7dd2c562690",
+   "start_line": 163,
+   "end_line": 201
+  },
+  "helpers": {
+   "path": "experiments/boundary_detection/20261103_S15P31E109-393_s1_cascade/stage1.py",
+   "sha256": "1220308c3a1a822242434b7d090429944ad19061e5b232de3acac7dd2c562690",
+   "start_line": 117,
+   "end_line": 145
+  },
+  "counts-for": {
+   "path": "experiments/boundary_detection/20261028_S15P31E109-301_s1_method_families/run.py",
+   "sha256": "9901b681c867a9f4e26ff9faeb82ede906af947b6ec84ddca3de97bd696dcdd6",
+   "start_line": 104,
+   "end_line": 118
+  },
+  "crosscheck": {
+   "path": "experiments/boundary_detection/20261103_S15P31E109-393_s1_cascade/stage1.py",
+   "sha256": "1220308c3a1a822242434b7d090429944ad19061e5b232de3acac7dd2c562690",
+   "start_line": 202,
+   "end_line": 212
+  }
+ },
+ "steps": [
+  {
+   "id": "sets",
+   "title": "1. 정답 세트: A 16편, B 14편",
+   "source_ids": [
+    "sets"
+   ],
+   "explanation": "benchmarks()는 301의 C.benchmarks()를 그대로 받은 뒤 B(로보터블 시트)에서 필라프3(e65db103d9c6)만 뺍니다. A는 박재현·장효준이 라벨하지 않은 현재 Dataset/manifest.csv 16편입니다. 1단계 후보 계산은 이 목록과 상관없이 20편 전체에 대해 합니다.",
+   "input": "Dataset/manifest.csv, 시트 manifest.csv",
+   "output": "{'A': 16편, 'B': 14편} 경계 목록",
+   "reason": "사용자가 2026-11-03에 지정한 평가 세트입니다.",
+   "question": "A의 필라프_3과 B의 필라프3은 같은 영상인데 왜 한쪽만 빠지나요?",
+   "answer": "사용자 지정입니다. A는 라벨 작성자(이예승)가 제외 대상이 아니라 남고, B는 로보터블 시트 목록에서만 뺐습니다. 영상 자체의 1단계 후보는 둘 다 계산합니다.",
+   "next": [
+    "run"
+   ]
+  },
+  {
+   "id": "run",
+   "title": "2. stage1.py run: 영상마다 새로 계산하고 시간 재기",
+   "source_ids": [
+    "run",
+    "one"
+   ],
+   "explanation": "cmd_run은 301의 C.videos()로 20편을 고르고, ProcessPoolExecutor(--jobs)로 one()을 돌립니다. one()은 extract.CACHE를 이 실행 폴더로 바꿔 캐시 없이 새로 계산하게 하고, low_features 시간(feature_s)과 z-score·KTS 시간(kts_s)을 따로 잽니다. 캐시가 있으면 assert로 멈춥니다. 결과는 candidates/<key>.json, 시간은 run.json에 모입니다.",
+   "input": "영상 원본(20편), --jobs 1 또는 4",
+   "output": "후보 분당 2·4·8개, 영상별 feature_s·kts_s, 전체 wall_s",
+   "reason": "저장 후보를 그대로 믿지 않고 이 PC에서 같은 코드로 다시 만들어 재현과 비용을 함께 기록합니다.",
+   "question": "영상 1초당 비용 0.229초는 어떤 시간인가요?",
+   "answer": "작업자 1개 실행(s1_jobs1)의 전체 벽시계 1,340초를 영상 5,857초로 나눈 값입니다. 대부분 low_features(디코딩과 특징 계산)이고 KTS는 영상당 0.1초 미만입니다.",
+   "next": [
+    "features"
+   ]
+  },
+  {
+   "id": "features",
+   "title": "3. 301 low_features와 KTS: 36개 신호 → 후보",
+   "source_ids": [
+    "low-features",
+    "kts",
+    "kts-call"
+   ],
+   "explanation": "low_features는 ffmpeg로 4fps 320×180 프레임을 받아 프레임마다 광류 14개, 3×3 타일 차이 9개, 배경차분 2개, 피부색 2개, Lab 색 6개, 선명도·밝기·채도 3개를 계산해 low_4hz.npz에 씁니다. one()은 이를 to_1hz로 1초 평균하고 zscore 후 kts로 예산 개수의 경계를 고릅니다. 이 계산은 methods.N12_lowlevel_kts와 같습니다.",
+   "input": "4fps 프레임",
+   "output": "(프레임 수, 36) 배열 → 1초 z-score → KTS 경계 시각",
+   "reason": "301 코드를 고치지 않고 불러 써야 저장 후보와 같은 방법임을 보장합니다.",
+   "question": "어떤 부분이 시간을 가장 많이 쓰나요?",
+   "answer": "분리해 재지 않았습니다. 같은 1080p에서도 8.6~22.7초/분으로 달라 원본 비트레이트에 따른 디코딩 비용이 클 것으로 추정하지만, 광류(Farneback)·배경차분 비용과 나눠 보지 않았습니다.",
+   "next": [
+    "reproduce"
+   ]
+  },
+  {
+   "id": "reproduce",
+   "title": "4. evaluate ①: 저장 후보와 같은가",
+   "source_ids": [
+    "reproduce"
+   ],
+   "explanation": "이번 실행 후보와 301 families_v1 저장 후보를 영상·예산마다 소수 셋째 자리까지 비교해 reproduction.csv에 b2/b4/b8_same과 바뀐 개수를 씁니다.",
+   "input": "runs/<id>/candidates, 301 runs/families_v1/candidates",
+   "output": "reproduction.csv",
+   "reason": "같은 환경(Python 3.10.18, OpenCV 4.11, ffmpeg 7.1)에서 같은 코드가 같은 결과를 내는지가 \"1단계가 데이터와 맞는다\"는 기록의 출발점입니다.",
+   "question": "결과는?",
+   "answer": "두 실행(작업자 1·4개) 모두 20편 × 3개 예산이 전부 같았습니다.",
+   "next": [
+    "score"
+   ]
+  },
+  {
+   "id": "score",
+   "title": "5. evaluate ②: 단독 성능과 거름망 성능",
+   "source_ids": [
+    "score",
+    "helpers",
+    "counts-for"
+   ],
+   "explanation": "단독 성능은 301 counts_for·prf로 합산 정밀도·재현율·F1을 냅니다. 거름망 성능은 분당 8개 후보에 대해 정답 경계가 ±r초 안에 있는 비율(cover), IVN 전 구간 후보(분당 4개)가 ±3초로 맞힌 경계가 남는 비율(ivn_keep), ±r초 창이 영상에서 차지하는 비율(timeline)을 셉니다. IVN 후보는 저장 IVN 특징에 창 변화(2초)를 적용해 만듭니다.",
+   "input": "A·B 경계, 후보 4종(이번·저장·균일·IVN)",
+   "output": "detect_metrics.csv, filter_metrics.csv",
+   "reason": "캐스케이드의 1단계는 재현율(놓치지 않음)이 중요하고, 정밀도는 IVN이 볼 영상 비율로 비용에만 영향을 줍니다.",
+   "question": "F1이 0.5대인데 왜 1단계로 쓸 수 있나요?",
+   "answer": "F1은 1단계를 단독 검출기로 볼 때의 값입니다. 거름망으로는 분당 8개 ±2초에서 정답 덮개 A 0.783 · B 0.851, IVN 적중 유지 0.977 · 0.987이 기준이며, 균일 간격(0.55 안팎)보다 훨씬 높습니다.",
+   "next": [
+    "crosscheck"
+   ]
+  },
+  {
+   "id": "crosscheck",
+   "title": "6. evaluate ③: 채점 코드가 301과 같은가",
+   "source_ids": [
+    "crosscheck"
+   ],
+   "explanation": "저장 후보로 낸 A 9개 행(분당 2·4·8개 × ±1·3·5초)의 F1을 301 metrics.csv와 비교합니다. B는 301이 15편으로 채점해 목록이 달라 비교하지 않습니다. 요약과 정답 파일 해시를 evaluate_summary.json에 씁니다.",
+   "input": "detect_metrics, 301 families_v1/metrics.csv",
+   "output": "evaluate_summary.json(scorer_matches_301_rows 9/9)",
+   "reason": "새 채점 코드가 기존 결과와 같은 숫자를 내야 새 수치(B 14편, IVN 비교)를 믿을 수 있습니다.",
+   "question": "label_sha256은 왜 남기나요?",
+   "answer": "정답 파일이 나중에 바뀌어도 이 결과가 어떤 정답으로 채점됐는지 추적하기 위해서입니다.",
+   "next": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "sets",
+   "to": "run",
+   "kind": "reading_order",
+   "source_ids": [
+    "sets",
+    "run"
+   ],
+   "explanation": "평가 세트를 본 뒤 후보 계산으로 갑니다."
+  },
+  {
+   "from": "run",
+   "to": "features",
+   "kind": "calls",
+   "source_ids": [
+    "one",
+    "low-features",
+    "kts-call"
+   ],
+   "explanation": "one()이 E.low_features와 MT.kts를 호출합니다."
+  },
+  {
+   "from": "features",
+   "to": "reproduce",
+   "kind": "data_flow",
+   "source_ids": [
+    "run",
+    "reproduce"
+   ],
+   "explanation": "run이 쓴 candidates/*.json을 evaluate가 읽습니다."
+  },
+  {
+   "from": "reproduce",
+   "to": "score",
+   "kind": "reading_order",
+   "source_ids": [
+    "reproduce",
+    "score"
+   ],
+   "explanation": "같은 cmd_evaluate 안 다음 부분입니다."
+  },
+  {
+   "from": "score",
+   "to": "crosscheck",
+   "kind": "calls",
+   "source_ids": [
+    "score",
+    "counts-for"
+   ],
+   "explanation": "counts_for·prf(301 run.py)로 낸 값을 301 저장 값과 대조합니다."
+  }
+ ],
+ "action": {
+  "type": "code_reading.open",
+  "method": "GET",
+  "href": "/read/S15P31E109-393",
+  "walkthrough_id": "S15P31E109-393",
+  "snapshot_digest": "47d1349135baa08f1f29448585e8cf2e6eeb55e86e11ce34c4053dee424c2d9e"
+ },
+ "limitations": [
+  "설명과 호출 관계는 에이전트가 코드를 보고 작성한 읽기 지도입니다. 자동 호출 그래프가 아닙니다.",
+  "이 단계는 1단계 검증까지입니다. 2단계(IVN 창 안 재선택) 코드는 아직 없습니다.",
+  "처리 시간의 디코딩·특징 계산 몫은 분리해 재지 않았습니다.",
+  "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+ ]
+}

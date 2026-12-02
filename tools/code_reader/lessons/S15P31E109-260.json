@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-260",
+  "title": "배지와 매일 알림은 어떤 코드로 동작하는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-260",
+  "snapshot": {
+    "head": "8bc4d4b536af5c8ff828c2eaaaadf802da7e0d17",
+    "dirty": true,
+    "digest": "ad90ee6370d3ae0da646cc4bd7b27afc9401ae917f380b5229aee3c7b851d7a3",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "rules": {
+      "path": "apps/cooking_app/src/lib/rewards.ts",
+      "sha256": "766add517dceb0c5475c2aa4f8d317c29c51ea6ac230bb5962274c3a0f80ecad",
+      "start_line": 21,
+      "end_line": 29
+    },
+    "award": {
+      "path": "apps/cooking_app/src/lib/state.tsx",
+      "sha256": "a75636c413349af191c7aedc8651dad1d382d9a546c50cfa09bb11c1f34294d3",
+      "start_line": 55,
+      "end_line": 63
+    },
+    "remind": {
+      "path": "apps/cooking_app/src/lib/remind.ts",
+      "sha256": "fa384b208391726e7c9b7a7383f81139c64a1119504e65ef8c3b8e7198c271c9",
+      "start_line": 16,
+      "end_line": 31
+    }
+  },
+  "steps": [
+    {
+      "id": "rules",
+      "title": "배지 규칙(순수 함수)",
+      "source_ids": [
+        "rules"
+      ],
+      "explanation": "배지 7개(첫 기록, 5·10편, 3·7·14일 연속, 경계 10곳 고침)와 포인트를 정의합니다. 연속 기록은 오늘 기준이 아니라 전체 기록에서 가장 긴 연속 일수(best)로 판단해, 지난주에 7일 연속했으면 배지를 받습니다.",
+      "input": "저장된 기록 목록",
+      "output": "획득 조건",
+      "reason": "사람들이 다시 와서 찍게 만드는 보상입니다.",
+      "question": "날짜는 어떤 시각 기준?",
+      "answer": "기록의 date(YYYY-MM-DD, 저장한 날)를 씁니다.",
+      "next": [
+        "award"
+      ]
+    },
+    {
+      "id": "award",
+      "title": "저장할 때 한 번만 지급",
+      "source_ids": [
+        "award"
+      ],
+      "explanation": "기록을 저장하는 commit 안에서 newBadges로 새로 얻은 배지를 찾고, 그 포인트를 더하고 badges에 id를 남깁니다. 이미 있는 id는 다시 주지 않습니다. 새 배지 목록을 돌려줘 카드 화면이 '새 배지!'를 보여 줍니다.",
+      "input": "기록, 기본 포인트",
+      "output": "저장된 데이터(점수·배지), 새 배지 목록",
+      "reason": "같은 배지가 두 번 지급되지 않게 합니다(단위 시험).",
+      "question": "기록을 지우면 배지도 없어지나요?",
+      "answer": "아니요. 한 번 얻은 배지와 포인트는 남습니다(전체 지우기만 초기화).",
+      "next": [
+        "remind"
+      ]
+    },
+    {
+      "id": "remind",
+      "title": "매일 촬영 알림",
+      "source_ids": [
+        "remind"
+      ],
+      "explanation": "expo-notifications로 정한 시각(매일 hour:00)에 휴대폰 알림을 예약합니다. 다시 예약하기 전에 같은 id를 취소해 한 개만 남기고, 권한이 없으면 false를 돌려줘 설정 화면이 '권한을 허용해 주세요'를 보여 줍니다. 서버로는 아무것도 보내지 않습니다.",
+      "input": "켜기/끄기, 시각",
+      "output": "예약된 로컬 알림",
+      "reason": "매일 찍는 습관을 만들기 위해서입니다.",
+      "question": "웹에서는?",
+      "answer": "예약 알림이 없어 설정 스위치를 꺼 두고 안내만 합니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "award",
+      "to": "rules",
+      "kind": "calls",
+      "source_ids": [
+        "award",
+        "rules"
+      ],
+      "explanation": "saveRecord가 newBadges를 호출합니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-260",
+    "walkthrough_id": "S15P31E109-260",
+    "snapshot_digest": "ad90ee6370d3ae0da646cc4bd7b27afc9401ae917f380b5229aee3c7b851d7a3"
+  },
+  "limitations": [
+    "검증: 단위 시험 14/14(배지 규칙 5건 추가), tsc 0, 웹 내보내기 Edge 헤드리스로 기록 저장 → '새 배지! 첫 기록 +50P'·포인트 170·기록장 배지 1/7 확인. 휴대폰이 연결되지 않아 알림 예약은 실기기 미확인.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

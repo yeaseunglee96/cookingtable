@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-335",
+  "title": "분석 결과 형식 v1 5절",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-335",
+  "snapshot": {
+    "head": "07043a33640ae40e362dbb8480c420091c794d8b",
+    "dirty": true,
+    "digest": "874990bfa06f77063cecac7eaf9784a520c7fa4313a4dc2f874d89a281ddb58a",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "mig": {
+      "path": "services/app-service/src/main/resources/db/migration/V4__step_provenance.sql",
+      "sha256": "77220d32afc3cc46e9f3781fb737341422b8815f5b9363a5d70184b42c94be3f",
+      "start_line": 3,
+      "end_line": 7
+    },
+    "api": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "e34a5f09f5a391b8c102a9f1f6ba1d8cc4835b1219d828656c4e8b46ed58a929",
+      "start_line": 59,
+      "end_line": 60
+    },
+    "app": {
+      "path": "apps/cooking_app/src/lib/appsvc.ts",
+      "sha256": "3fe3e35aedae443c4d9eab8226b78e3e8ab2c9d8a2d3f2318c1a685ca97c6671",
+      "start_line": 56,
+      "end_line": 61
+    },
+    "confirm": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "sha256": "a68c51d8c0effc4c88c91e7a14dd322f4571128fb7cb7c57770dca060d065192",
+      "start_line": 54,
+      "end_line": 55
+    }
+  },
+  "steps": [
+    {
+      "id": "mig",
+      "title": "단계 기록에 출처 칸 추가",
+      "source_ids": [
+        "mig"
+      ],
+      "explanation": "S15P31E109-309 v1 5절에 따라 사용자 수정 한 벌마다 어느 AI 결과(request_id·artifact_id)를 어떤 기기·촬영 조건에서 고쳤는지 남깁니다. 예전 행은 비워 둡니다.",
+      "input": "POST /records/{id}/steps",
+      "output": "step_revision 행",
+      "reason": "학습 후보로 쓰려면 무엇을 어떤 조건에서 고쳤는지 이어져야 함(-309)",
+      "question": "기기 고유번호도 남기나요?",
+      "answer": "아니요. 기종명·OS·앱 버전만 받습니다(6절).",
+      "next": [
+        "api"
+      ]
+    },
+    {
+      "id": "api",
+      "title": "받는 형식과 검사",
+      "source_ids": [
+        "api"
+      ],
+      "explanation": "새 칸은 모두 선택이라 예전 앱의 요청도 그대로 받습니다. request_id와 artifact_id는 함께 오거나 함께 비어야 합니다(아니면 422).",
+      "input": "JSON 요청",
+      "output": "검사된 값",
+      "reason": "앱 임시 분할은 둘 다 null(v1 결정)",
+      "question": "orientation은 아무 값이나 되나요?",
+      "answer": "portrait·landscape만 받습니다(아니면 400).",
+      "next": [
+        "app"
+      ]
+    },
+    {
+      "id": "app",
+      "title": "앱이 보내는 출처",
+      "source_ids": [
+        "app"
+      ],
+      "explanation": "아직 AI 결과가 없으므로 analyzer=app-placeholder, request_id·artifact_id=null로 보내고, 기기는 안드로이드 기종명(웹은 null)·OS·앱 버전만 보냅니다.",
+      "input": "Platform, 앱 설정",
+      "output": "요청에 붙는 칸",
+      "reason": "예전에는 analyzer=example-split만 보냈습니다",
+      "question": "capture는요?",
+      "answer": "카메라가 촬영 크기를 알려 주는 단계가 아직 없어 보내지 않습니다(한계).",
+      "next": [
+        "confirm"
+      ]
+    },
+    {
+      "id": "confirm",
+      "title": "맞아요를 누른 단계만 confirmed",
+      "source_ids": [
+        "confirm"
+      ],
+      "explanation": "예전에는 '틀렸어요'를 안 누른 단계와 '맞아요'를 누른 단계가 같았습니다. 이제 맞아요를 눌러야 confirmed=true가 됩니다.",
+      "input": "버튼 누름",
+      "output": "steps[].confirmed",
+      "reason": "-309 5절(이예승 의견 15:03)",
+      "question": "나눈 단계는요?",
+      "answer": "새로 생긴 뒤쪽 단계는 confirmed=false로 시작합니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-335",
+    "walkthrough_id": "S15P31E109-335",
+    "snapshot_digest": "874990bfa06f77063cecac7eaf9784a520c7fa4313a4dc2f874d89a281ddb58a"
+  },
+  "limitations": [
+    "capture(촬영 크기·방향)는 아직 보내지 않음",
+    "2절 AI 결과 받기·표시는 워커와 워커 인증(-309 8절 1번)이 생긴 뒤",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

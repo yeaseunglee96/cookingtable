@@ -1,0 +1,70 @@
+{
+  "event_id": "reviewed-resume-round-handoff-20261026",
+  "occurred_at": "2026-10-26T01:05:04.792894+00:00",
+  "producer_thread": null,
+  "producer_thread_reason": "not exposed to this session environment",
+  "jira_key": "S15P31E109-193",
+  "kind": "bounded_round_handoff",
+  "run_id": "paper_rescue_v1",
+  "attempt_id": "attempt001",
+  "code_identity": {
+    "run.py": "0f3529ebf1f7687a931848037ee210790bc91c99fb4ad9b381bc43b8408dfa4c",
+    "train_heads.py": "217a81f60cedb2e9c505f3419df6d41ea8a278d45f0dfbee4f1a6e3a76fcb39d",
+    "paper_phase.py": "3a17dd714e876e451b4dc5a23af8ebe76fe611acb14642d3ed929eb852c65e3d",
+    "rescue_phase.py": "39faea2cdf3cf6432328f76eb7a4f32eeb1ac09318827cfdf6b1ac6aa15d1430"
+  },
+  "artifact_path": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/method_report.html",
+  "artifact_sha256": "fe19b7d08da682043a7da1c3aca2fd1afe7a9cb22d55eddded5ef9a7fc6fb8a9",
+  "observed": {
+    "baseline_F1": 0.5026455026455027,
+    "rescue_F1": 0.5222772277227723,
+    "tp_delta": 21,
+    "fp_delta": 31,
+    "precision_delta": -4.07597619629e-05,
+    "round_status": "COMPLETE",
+    "promotion_allowed": false
+  },
+  "interpretation": "development internal recall/F1 increase only; earlier calibration and2supervised heads failed to improve; no final generalization claim",
+  "validation_scope": "source-reviewed masks/feature lineage; frozen TCN CUDA replay; group-CV; independent matching and signal checks; DOM exact430/1440 with injected generated HTML, not native navigation; originals8 SHA and8pointer-only",
+  "open_question": "source identity and FP/FN visual causes; final evaluation remains sealed",
+  "recipient_role": [
+    "git_jira",
+    "spring_db"
+  ],
+  "artifacts": {
+    "method_report.md": "b5f1c5257cc33e546c1f36a5aa27fdc34d52c7c52ca6272cbc43d00ab62ca482",
+    "method_report.html": "fe19b7d08da682043a7da1c3aca2fd1afe7a9cb22d55eddded5ef9a7fc6fb8a9",
+    "report.md": "4464347eb57e180a4091788de3dc00eea5560f4479e9f2f7994e2dfe9582896a",
+    "report.html": "07ee3b7b1e8900d79b7b6ff1d6871df9d51dc2b6a96c76fac33bdfa0a8a03627",
+    "summary_paper.json": "27bef3cf7c70b024508a873f2b5ca2d165ba92e11acdfec3fcb100180f2e980b",
+    "summary.json": "234dc07169beb77f938628ee360abd369549dbf06ed53ea11bc3f98552fe29aa",
+    "verification.json": "981304c1271b552d41a7f3b161807ab65693c8b5e9914ced66b8348f5773b311",
+    "verification_paper.json": "c2e104338b846f443d93ba72a737e8a87da4b9d49a25b3177107e2dbe79a5006",
+    "synthetic_rtp_verification.json": "f89089d3a50f985e45d3f0fc27896011ab16d75ee2b9e91ae7f07c1b46e126ba",
+    "browser_verification.json": "92da9145c83449e0edaff62064f5c451147423d739ff9249f2fc40fe62283803",
+    "artifact_manifest.json": "344b20abff4610dd2dc2eb67eb134b684a040edebec48e5ab35ab59e64968312",
+    "artifact_manifest_paper.json": "1151192e7fe8ba1581932d346784b2ce99b79cf3057005d9dd610ab7457d35fe",
+    "fold_summary.json": "19563b3d30ce4fca3cd2b562d8611daeb87a86318e5281aae370258a1edfc323",
+    "paper_candidates.json": "b07e46d9b9f8162ab20fa067e04c9b0700e47cdfba03664b91886a77dca92b62",
+    "runs/paper_rescue_v1/protocol.json": "8a002e8331f7cd5c982587421f704a5f934ccc2581140c11eaaca7af98deb06c",
+    "runs/paper_rescue_v1/results.json": "767788fdc6efac87ac651c6ec5f45e82235299078d8ced455e4738962978aeb4",
+    "runs/paper_rescue_v1/completion.json": "fb852a4692a2ea2c8da159faf9c84a9a12b64e369770c1b610973693f3d459e3",
+    "index_row.csv": "910e543b034b1b74e4b24caf25184555f7c4c5340171d7c15fd50f19b68382c3"
+  },
+  "source_manifest_count": 19,
+  "remaining": [
+    "independent generalization",
+    "full video decode/RTF",
+    "complete-run recovery",
+    "new FP/FN visual inspection",
+    "Git sharing not authorized in this round"
+  ],
+  "ui_qa_limitations": [
+    "native file/HTTP Page.navigate aborted in this debugger environment",
+    "CDP screenshot capture timed out; separate CLI screenshots were visually inspected",
+    "does not validate native browser navigation or external links"
+  ],
+  "local_uncommitted": true,
+  "remote_shared": false,
+  "research_finished": false
+}

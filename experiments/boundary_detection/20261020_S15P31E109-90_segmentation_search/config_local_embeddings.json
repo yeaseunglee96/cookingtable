@@ -1,0 +1,19 @@
+{
+  "task": "S15P31E109-90",
+  "feature_set": "20261020_local_clip_dino_2fps",
+  "authorization": "User explicitly approved free local CLIP/DINO feature extraction on 2026-10-20",
+  "paid_api_calls_allowed": false,
+  "new_generative_model_allowed": false,
+  "fps": 2,
+  "windows_s": [0.5, 1, 2, 3, 5, 8],
+  "peak_distance_s": [0.5, 1, 2, 4],
+  "thresholds": ["prom_q50", "prom_q75", "prom_q90", "height_q85", "height_q95", "budget_3", "budget_6"],
+  "time_offsets_s": [-0.5, 0, 0.5],
+  "cpd_kernels": ["rbf", "linear"],
+  "cpd_penalties": [0.1, 0.5, 1, 2, 4, 8],
+  "cpd_min_segment_s": [1, 2, 4],
+  "refine_radius_s": [0, 1],
+  "seed": "S15P31E109-90-v1",
+  "group_folds": 4,
+  "partial_pilot_policy": "Pilot freezes currently available IDs and is compared only with same-video numerical baselines; full cohort results require all 32 feature receipts."
+}

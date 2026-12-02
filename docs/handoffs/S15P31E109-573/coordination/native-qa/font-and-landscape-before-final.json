@@ -1,0 +1,13 @@
+{
+  "observed_at": "2026-11-11T23:56:00+09:00",
+  "source_commit": "a37b77131e00131c8f8c9bceb8938d49a359ee0e",
+  "environment": "API36 x86_64 에뮬레이터,density480,31초 합성 영상의 수정 중 수동 초안,네트워크 차단",
+  "checks": [
+    {"setting":"1080×2340,font_scale1.3","result":"시스템 글꼴 변경으로 activity 재생성 후 단계1_RESTORE·영상·0/1미확인 유지. 확대된 단계명과 버튼 노출","evidence":["51-manual-font130.png","52-manual-font130-step.png"]},
+    {"setting":"1080×2340,font_scale2.0","result":"스크롤로 단계 행에 접근 가능. 단계 이름이 한 줄 말줄임되어 행에서 전체 문자열을 읽을 수 없는 문제 발견. 편집 진입 자체가 불가능하다고 판정한 것은 아님","evidence":["53-manual-font200.png","54-manual-font200-scroll.png","55-manual-font200-step.png"]},
+    {"setting":"2448×1848,font_scale1.0","result":"가로 펼침 근사 크기로 바뀐 뒤 같은 수정 초안·영상·0/1미확인 유지. 스크롤로 단계 행과 하단 버튼에 접근,관측 화면에서 가로 넘침 없음","evidence":["56-fold-natural-landscape.png","57-fold-natural-step.png","58-fold-natural-step-visible.png"]}
+  ],
+  "restoration": "font_scale1.0 및 wm size reset으로1080×2340 복원 후 에뮬레이터 정상 종료",
+  "followup": "f2b308a4b6에서 이름 줄바꿈·좁은 단계 행 보강. 웹 회귀 통과이며 최신 native 재빌드 검증은 별도 기록 예정",
+  "limitations": ["실제 Fold8·힌지·OneUI 이벤트 아님","글꼴1.3/2.0 시험은 전체 앱 모든 화면을 포함하지 않음","실제 기기의 DPR·논리 해상도 확인 아님"]
+}

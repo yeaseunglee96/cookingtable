@@ -1,0 +1,69 @@
+{
+  "status": "verified_complete_feature_preparation_only",
+  "observed_utc": "2026-10-20T20:37:58.887355+00:00",
+  "feature_publication_sha256": "7611419ebd0d438ea8375af47508783f41cc2592a7396471d710f5f74b566147",
+  "terminal_supervisor_receipt_sha256": "675e96c5862e720ec18bad665f465319a6473a78d8af5ad6d25aae8117d2fa43",
+  "metadata_and_log_hashes_checked": 71,
+  "local_cache_files_checked": 64,
+  "local_cache_records": 32,
+  "videos": 32,
+  "native_frames": 35524,
+  "native_descriptor_coordinates_independently_compared": 14209600,
+  "original_gray_pairs_flow_and_descriptors_exact": 96,
+  "maximum_sampled_float64_error": 1.2789769243681803e-13,
+  "maximum_sampled_serialization_error": 1.8081751989029726e-06,
+  "next_original_processes": {
+    "20261021_motion_boundary_inputs_chain_v1": {
+      "status": "running_prep",
+      "original_process": {
+        "pid": 29516,
+        "create_time": 1792522270.655404,
+        "command": [
+          "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+          "-u",
+          "watch_motion_boundary_inputs.py"
+        ]
+      },
+      "original_process_live": true,
+      "current_step": {
+        "name": "prep",
+        "command": [
+          "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+          "-u",
+          "run_motion_boundary_input_prep.py"
+        ],
+        "pid": 11768,
+        "create_time": 1792528562.340952,
+        "stdout": "pipeline_receipts/motion_inputs_chain_v1_prep_stdout.txt",
+        "stderr": "pipeline_receipts/motion_inputs_chain_v1_prep_stderr.txt"
+      }
+    },
+    "20261021_motion_appearance_chain_v1": {
+      "status": "running_prep",
+      "original_process": {
+        "pid": 28924,
+        "create_time": 1792525712.170753,
+        "command": [
+          "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+          "-u",
+          "watch_motion_appearance_preparation.py"
+        ]
+      },
+      "original_process_live": true,
+      "current_step": {
+        "name": "prep",
+        "command": [
+          "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+          "-u",
+          "run_motion_appearance_preparation.py"
+        ],
+        "pid": 26540,
+        "create_time": 1792528562.3336413,
+        "stdout": "pipeline_receipts/motion_appearance_chain_v1_prep_stdout.txt",
+        "stderr": "pipeline_receipts/motion_appearance_chain_v1_prep_stderr.txt"
+      }
+    }
+  },
+  "completed_detector_benchmark": false,
+  "paid_calls": 0
+}

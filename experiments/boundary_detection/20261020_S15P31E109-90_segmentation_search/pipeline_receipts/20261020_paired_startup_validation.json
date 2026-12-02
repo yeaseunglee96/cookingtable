@@ -1,0 +1,119 @@
+{
+  "status": "six_exact_processes_verified_live_not_completed",
+  "checked_utc": "2026-10-20T05:38:52.373061+00:00",
+  "processes": {
+    "W47/producer": {
+      "pid": 23776,
+      "create_time": 1792473554.692129,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "anchored_profile_search.py",
+        "--run-id",
+        "20261020_wave47_anchored_profiles32"
+      ],
+      "status": "running",
+      "cpu_seconds": 1154.1875,
+      "rss_bytes": 883232768
+    },
+    "W47/postprocess": {
+      "pid": 28000,
+      "create_time": 1792473561.8748543,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "postprocess_proposal_job.py",
+        "20261020_wave47_anchored_profiles32",
+        "--producer-pid",
+        "23776"
+      ],
+      "status": "running",
+      "cpu_seconds": 0.8125,
+      "rss_bytes": 96776192
+    },
+    "W47/extra": {
+      "pid": 14244,
+      "create_time": 1792473848.3492732,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "postprocess_anchored_extra_job.py",
+        "20261020_wave47_anchored_profiles32"
+      ],
+      "status": "running",
+      "cpu_seconds": 0.625,
+      "rss_bytes": 96374784
+    },
+    "W48/producer": {
+      "pid": 5440,
+      "create_time": 1792474654.1167862,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "paired_profile_search.py",
+        "--run-id",
+        "20261020_wave48_paired_profiles32"
+      ],
+      "status": "running",
+      "cpu_seconds": 82.640625,
+      "rss_bytes": 822898688
+    },
+    "W48/postprocess": {
+      "pid": 22516,
+      "create_time": 1792474660.984203,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "postprocess_paired_job.py",
+        "20261020_wave48_paired_profiles32",
+        "--producer-pid",
+        "5440"
+      ],
+      "status": "running",
+      "cpu_seconds": 0.515625,
+      "rss_bytes": 96391168
+    },
+    "W48/extra": {
+      "pid": 23516,
+      "create_time": 1792474661.019307,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "postprocess_paired_extra_job.py",
+        "20261020_wave48_paired_profiles32"
+      ],
+      "status": "running",
+      "cpu_seconds": 0.5625,
+      "rss_bytes": 96567296
+    }
+  },
+  "progress": {
+    "W47": {
+      "run_id": "20261020_wave47_anchored_profiles32",
+      "completed_queries": 10,
+      "last_event": {
+        "event": "curve_ready",
+        "fold": 0,
+        "video": "4dfe8fdaf17a",
+        "representation": "diag2",
+        "window": 4,
+        "negative": "proposals",
+        "elapsed_seconds": 1176.6766543999984
+      }
+    },
+    "W48": {
+      "run_id": "20261020_wave48_paired_profiles32",
+      "completed_queries": 16,
+      "last_event": {
+        "event": "paired_profile_query",
+        "outer_fold": 0,
+        "video_id": "88e8fadb0580",
+        "configs": 4036,
+        "unique_cut_sets": 1143
+      }
+    }
+  },
+  "labels_unchanged": true,
+  "producer_and_both_postprocess_sources_unchanged": true,
+  "initial_banks": 512,
+  "initial_reference_pools": 128,
+  "initial_candidates": 6807,
+  "initial_validation_sha256": "40e98239839325d85fae30cde237f5db39794b27677d86c7f9f54ee6f86bd17a",
+  "new_model_forwards": 0,
+  "paid_calls": 0,
+  "scope": "W47 retained original producer and waits,W48 new producer and waits live. Startup checks only;no new completed benchmark score."
+}

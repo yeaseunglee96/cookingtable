@@ -1,0 +1,12 @@
+{
+  "task": "S15P31E109-90",
+  "seed": "S15P31E109-90-v1",
+  "source_runs": ["20261020_wave1_peaks_cpd", "20261020_wave2_activity_slopes", "20261020_wave3_spatial8", "20261020_wave6_state_activity_fusion", "20261020_wave12_local_flow", "20261020_wave17_audio_fusion"],
+  "base_selection": ["target", "density_macro_f1"],
+  "radii_s": [0.5, 1, 2],
+  "positions": ["first", "median", "last"],
+  "minimum_votes": [1, 2, 3],
+  "minimum_distance_s": [0.5, 1, 2],
+  "cap_per_min": [0, 3, 6],
+  "note": "Only label-blind leaf detectors are included. For each outer fold, leaf selection AND fusion hyperparameter selection use outer-training labels only. Identical per-video time lists count as one source; votes are correlated evidence, not probabilities. Existing cohort development-exposed."
+}

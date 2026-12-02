@@ -1,0 +1,293 @@
+<title>Robotable 보고서 양식 D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Pretendard:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: bento board. Hero card, then a 2-column grid of rounded cards (ask / metric / dot matrix / timeline / table), chrome banner at the end. Mono uppercase labels, big mono numbers. */
+:root {
+  --bg: #edecea;
+  --card: #ffffff;
+  --ink: #111111;
+  --ink-2: #4a4a48;
+  --ink-3: #8d8c88;
+  --line: #e6e5e2;
+  --soft: #f6f6f4;
+  --pos: #1f9d55;
+  --dot-off: #d9d8d4;
+  --shadow: 0 1px 2px rgba(17,17,17,.04), 0 8px 24px -12px rgba(17,17,17,.14);
+  --mono: "IBM Plex Mono", Consolas, monospace;
+  --sans: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121212; --card: #1b1b1b; --ink: #f2f2f0; --ink-2: #c2c1bd; --ink-3: #8a8985; --line: #2c2c2b; --soft: #232322;
+  --pos: #4cc985; --dot-off: #343433; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.6); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #121212; --card: #1b1b1b; --ink: #f2f2f0; --ink-2: #c2c1bd; --ink-3: #8a8985; --line: #2c2c2b; --soft: #232322;
+  --pos: #4cc985; --dot-off: #343433; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.6); color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+.board { max-width: 980px; margin: 0 auto; padding-block: 36px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 22px 24px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.span2 { grid-column: 1 / -1; }
+.eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.big { font-family: var(--mono); font-size: 44px; font-weight: 400; letter-spacing: -.02em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.delta { font-family: var(--mono); font-size: 13px; color: var(--pos); }
+.foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.foot b { color: var(--ink); font-weight: 500; }
+
+/* chips & pills */
+.chip { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); white-space: nowrap; }
+.chip.ko, .btn.ko { font-family: var(--sans); letter-spacing: 0; font-size: 13.5px; font-weight: 500; }
+.chip.solid { background: var(--ink); color: var(--card); border-color: var(--ink); }
+.chip .orb { width: 16px; height: 16px; border-radius: 4px; background: conic-gradient(from 210deg, #0d0d0d, #f3f1ff, #6b6b6b, #ffe1c6, #101010); }
+.chip .live { width: 8px; height: 8px; border-radius: 50%; background: var(--pos); }
+.ph { display: inline; font-family: var(--sans); font-size: .92em; white-space: nowrap; color: var(--ink-3); border: 1px dashed var(--ink-3); border-radius: 6px; padding: 0 6px; }
+
+/* hero */
+.hero { padding: 48px 28px; align-items: center; text-align: center; gap: 22px; }
+.hero h1 { margin: 0; font-size: clamp(28px, 4.4vw, 42px); line-height: 1.25; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; max-width: 22ch; }
+.hero p { margin: 0; color: var(--ink-2); max-width: 54ch; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.btn { font-family: var(--mono); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; padding: 12px 20px; border-radius: 10px; border: 1px solid var(--ink); background: var(--card); color: var(--ink); cursor: pointer; }
+.btn.solid { background: var(--ink); color: var(--card); }
+.btn:focus-visible { outline: 2px solid var(--pos); outline-offset: 2px; }
+.btn.sq { padding: 12px 15px; }
+
+/* ask card */
+.ask-head { display: flex; align-items: center; gap: 10px; font-weight: 600; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin: 0 -24px; padding-inline: 24px; }
+.ask-head .orb { width: 22px; height: 22px; border-radius: 6px; background: conic-gradient(from 210deg, #0d0d0d, #f3f1ff, #6b6b6b, #ffe1c6, #101010); }
+.q { justify-self: end; background: var(--ink); color: var(--card); border-radius: 12px 12px 4px 12px; padding: 9px 14px; font-size: 14px; max-width: 85%; }
+.a { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 14.5px; color: var(--ink-2); }
+.a .orb { width: 22px; height: 22px; border-radius: 6px; background: conic-gradient(from 210deg, #0d0d0d, #f3f1ff, #6b6b6b, #ffe1c6, #101010); }
+.a b { color: var(--ink); }
+.src { display: flex; gap: 8px; flex-wrap: wrap; }
+.next { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+.src span.ko { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: 12.5px; background: var(--soft); }
+.src span { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; color: var(--ink-2); }
+
+/* sparkline */
+.spark { width: 100%; height: 80px; display: block; }
+
+/* dot matrix */
+.matrix { display: grid; grid-template-columns: repeat(14, 1fr); gap: 7px 6px; }
+.matrix i { aspect-ratio: 1; max-width: 9px; border-radius: 1px; background: var(--dot-off); }
+.matrix i.on { background: var(--ink); }
+.matrix i.top { background: var(--ink); box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px var(--ink); border-radius: 50%; }
+
+/* stage strip */
+.strip { display: grid; gap: 10px; }
+.strip .lane { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: center; }
+.strip .lane > span { font-family: var(--mono); font-size: 12px; color: var(--ink-2); }
+.strip .lane { grid-template-columns: 130px minmax(0, 1fr); }
+.bar { position: relative; display: flex; height: 22px; border-radius: 6px; overflow: hidden; }
+.bar i { height: 100%; border-right: 2px solid var(--card); display: flex; align-items: center; padding-left: 6px; overflow: hidden; white-space: nowrap; font-style: normal; font-size: 11px; font-weight: 500; }
+.bar { height: 26px; }
+.bar i:last-child { border-right: 0; }
+.ticks { position: absolute; inset: 0; pointer-events: none; }
+.ticks b { position: absolute; top: -3px; bottom: -3px; border-left: 1.5px solid var(--pos); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--ink-2); }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+.legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+
+/* table */
+.tbl { overflow-x: auto; margin: 0 -24px; padding: 0 24px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); padding: 0 12px 10px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td.n, th.n { text-align: right; font-family: var(--mono); }
+tr.hot td { font-weight: 600; }
+tr.hot td:first-child::before { content: "●"; color: var(--pos); margin-right: 6px; font-size: 9px; vertical-align: 2px; }
+
+/* defs */
+dl.kv { margin: 0; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 0; }
+dl.kv dt, dl.kv dd { margin: 0; padding: 9px 0; border-top: 1px solid var(--line); }
+dl.kv dt:first-of-type, dl.kv dt:first-of-type + dd { border-top: 0; }
+dl.kv dt { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); padding-top: 11px; }
+dl.kv dd { font-size: 14px; min-width: 0; overflow-wrap: anywhere; }
+dl.kv code { font-family: var(--mono); font-size: 13px; }
+ul.notes { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; color: var(--ink-2); }
+ul.notes li { display: grid; grid-template-columns: 18px 1fr; }
+ul.notes li::before { content: "→"; font-family: var(--mono); color: var(--ink-3); }
+
+/* chrome banner */
+.chrome { position: relative; overflow: hidden; min-height: 170px; padding: 36px 24px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0e0e0e; }
+.chrome canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.glass { position: relative; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; padding: 12px; border-radius: 14px; background: rgba(255,255,255,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 10px 30px -10px rgba(0,0,0,.4); }
+.glass .chip { background: #ffffff; color: #111111; border-color: #e6e5e2; }
+.glass .btn { background: #111111; color: #ffffff; border-color: #111111; }
+.copied { position: relative; font-family: var(--mono); font-size: 12px; color: #ffffff; min-height: 18px; text-align: center; }
+.chrome { gap: 10px; }
+
+@media (max-width: 720px) {
+  .board { grid-template-columns: 1fr; }
+  .big { font-size: 36px; }
+  .strip .lane { grid-template-columns: 1fr; gap: 4px; }
+  dl.kv { grid-template-columns: 1fr; }
+  dl.kv dd { border-top: 0; padding-top: 0; }
+  .matrix { grid-template-columns: repeat(11, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .chrome canvas { display: none; } .chrome { background: linear-gradient(120deg, #0e0e0e, #cfcde0 30%, #3c3c3c 50%, #f1dcc8 70%, #0e0e0e); } }
+</style>
+
+<div class="board">
+  <section class="card hero span2" aria-label="표지">
+    <span class="chip"><span class="orb" aria-hidden="true"></span>Benchmark · S15P31E109-31</span>
+    <h1>경계 탐지 방법 77개 조건 비교</h1>
+    <p>불고기 영상 1편(986초) · gemini-3.8-flash, thinking medium · 2026-10-13 · 작성자 <span class="ph">실제 작성자</span></p>
+    <div class="row">
+      <span class="chip ko">상태 · 검토 중</span>
+      <span class="chip ko">참조 · 사람 정답 아님</span>
+      <a class="btn solid ko" href="#results" style="text-decoration:none">결과 보기 ↓</a>
+    </div>
+  </section>
+
+  <section class="card" aria-label="연구 질문과 요약">
+    <div class="ask-head"><span class="orb" aria-hidden="true"></span>연구 질문 · 요약</div>
+    <div class="q">같은 토큰 예산에서 어떤 방법이 조리 단계 경계를 가장 잘 찾나?</div>
+    <div class="a"><span class="orb" aria-hidden="true"></span>
+      <div><b>tw_finch_level0</b>이 종합 <b>0.941</b>로 1위였다. 균등 추출 기준(<b>0.926</b>)보다 <b>0.015</b> 높지만, 상위 10개가 0.91~0.94에 몰려 있어 아직 채택하지 않는다.</div>
+    </div>
+    <div class="src"><span>▤ ranking.csv</span><span>▤ reference.json</span></div>
+    <p style="margin:0;font-size:14px;color:var(--ink-2)">권고 · <span class="ph">다음 실험 한 줄</span></p>
+    <div class="next">
+      <div class="eyebrow">남은 확인</div>
+      <div class="src"><span class="ko">영상 10편으로 재확인</span><span class="ko">사람 검수 라벨로 재평가</span><span class="ko">조건당 3회 반복</span></div>
+    </div>
+  </section>
+
+  <div style="display:grid;gap:16px;min-width:0">
+    <section class="card" aria-label="1위 종합 점수">
+      <div class="eyebrow">Composite · Rank 1</div>
+      <div class="big">0.941</div>
+      <div class="delta">+0.015 vs uniform_frames 기준</div>
+      <svg class="spark" id="spark" viewBox="0 0 300 80" preserveAspectRatio="none" role="img" aria-label="1~30위 종합 점수 추세"></svg>
+      <div class="foot"><span>Rank 1 → 30</span><span><b>0.941</b> → 0.880</span></div>
+    </section>
+
+    <section class="card" aria-label="77개 조건 분포">
+      <div class="eyebrow">Conditions ≥ 0.90</div>
+      <div class="big">12<span style="font-size:22px;color:var(--ink-3)"> / 77</span></div>
+      <div class="matrix" id="matrix" aria-hidden="true"></div>
+      <div class="foot"><span>● 1위 · ■ 0.90 이상</span><span>나머지 <b>65</b></span></div>
+    </section>
+  </div>
+
+  <section class="card span2" id="results" aria-label="단계 타임라인">
+    <div class="eyebrow">Stage timeline · 0–986 s</div>
+    <div class="strip" id="strip"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="card" aria-label="조건별 결과">
+    <div class="eyebrow">Ranking · Top 6</div>
+    <div class="tbl"><table>
+      <thead><tr><th>조건</th><th class="n">F1</th><th class="n">IoU</th><th class="n">종합</th></tr></thead>
+      <tbody id="rank"></tbody>
+    </table></div>
+    <div class="foot"><span>F1 = 경계 ±5초</span><span>종합 = (F1+IoU+1−누락)/3</span></div>
+  </section>
+
+  <section class="card" aria-label="설정과 한계">
+    <div class="eyebrow">Setup</div>
+    <dl class="kv">
+      <dt>Model</dt><dd><code>gemini-3.8-flash · medium</code></dd>
+      <dt>Video</dt><dd>불고기 986초 · 후보 422장 · <span class="ph">OID 12자리</span></dd>
+      <dt>Budget</dt><dd>조건당 8회 호출 · 15.6만~26.4만 토큰</dd>
+      <dt>Repeat</dt><dd>조건당 1회</dd>
+    </dl>
+    <div class="eyebrow" style="margin-top:6px">Limits</div>
+    <ul class="notes">
+      <li>영상 1편, 반복 측정 없음</li>
+      <li>참조 경계는 Codex 시각 검토 결과로, 사람 정답 아님</li>
+      <li><span>다음 단계 · <span class="ph">채울 자리</span></span></li>
+    </ul>
+  </section>
+
+  <section class="card span2" aria-label="작성 규칙">
+    <div class="eyebrow">Writing rules · 제출본에서 삭제</div>
+    <ul class="notes">
+      <li>카드 순서 고정: 표지 → 질문·요약 → 핵심 숫자 → 분포 → 타임라인 → 표 → 설정·한계 → 재현.</li>
+      <li>라벨은 고정폭 영문 대문자(IBM Plex Mono), 본문은 Pretendard. 숫자는 큰 고정폭.</li>
+      <li>색은 흑백. 녹색은 "기준보다 좋음"과 참조 경계 표시에만 쓴다.</li>
+      <li><span><span class="ph">점선 칩</span>은 채울 자리. 기록이 없으면 "미기록"으로 쓴다.</span></li>
+    </ul>
+  </section>
+
+  <section class="card chrome span2" aria-label="재현 정보">
+    <canvas id="chrome" aria-hidden="true"></canvas>
+    <div class="glass">
+      <span class="chip"><span class="live" aria-hidden="true"></span>Reproduce</span>
+      <span class="chip">ranking.csv ✓</span>
+      <span class="chip">runner_final.py</span>
+      <button class="btn solid ko" id="copy" type="button">실행 경로 복사</button>
+    </div>
+    <div class="copied" id="copied" aria-live="polite"></div>
+    <div hidden>
+    </div>
+  </section>
+</div>
+
+<script>
+// Values: experiments/boundary_detection/all_methods_20261013 (ranking.csv, reference.json, results/*/result.json)
+const scores = [.941,.931,.931,.928,.926,.926,.925,.925,.914,.910,.890,.888,.888,.887,.886,.885,.884,.881,.881,.881,.880,.880,.875,.874,.859,.857,.844,.841,.835,.829];
+(function spark() {
+  const W = 300, H = 80, lo = .87, hi = .95;
+  const pts = scores.map((v, i) => [i / (scores.length - 1) * W, H - 6 - (v - lo) / (hi - lo) * (H - 12)]);
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + Math.max(2, p[1]).toFixed(1)).join(' ');
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  document.getElementById('spark').innerHTML =
+    `<defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${css('--ink')}" stop-opacity=".12"/><stop offset="1" stop-color="${css('--ink')}" stop-opacity="0"/></linearGradient></defs>` +
+    `<path d="${d} L${W} ${H} L0 ${H} Z" fill="url(#sg)"/><path d="${d}" fill="none" stroke="${css('--ink')}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>` +
+    `<circle cx="${pts[0][0] + 3}" cy="${Math.max(3, pts[0][1])}" r="3" fill="${css('--ink')}"/>`;
+})();
+
+// 77 conditions (ranking.csv rows): 1 top, 11 more >= 0.90, rest below
+document.getElementById('matrix').innerHTML = Array.from({ length: 77 }, (_, i) => `<i class="${i === 0 ? 'top' : i < 12 ? 'on' : ''}"></i>`).join('');
+
+const DUR = 986;
+// stage tones alternate dark/light so neighbours always contrast; text color follows the tone
+const STAGE = { empty_pan: ['빈 팬', '#e4e3df', '#6b6a66'], beef_cooking: ['고기 볶기', '#111111', '#ffffff'], beef_removal: ['고기 건지기', '#b9b7b0', '#111111'],
+  vegetables_cooking: ['채소 볶기', '#8a8983', '#ffffff'], beef_vegetables_cooking: ['고기+채소', '#2f2f2d', '#ffffff'], sauce_cooking: ['양념 졸이기', '#5f5e59', '#ffffff'], butter_finish: ['버터 마무리', '#cfcdc6', '#111111'] };
+const order = ['empty_pan','beef_cooking','beef_removal','empty_pan','vegetables_cooking','beef_vegetables_cooking','sauce_cooking','butter_finish'];
+const ref = [26.375, 340.75, 397.25, 426.25, 597.25, 683.25, 921.75];
+const lanes = [['참조', ref], ['tw_finch_level0', [22.25, 341.75, 397.25, 425.75, 596.25, 685.25, 915.0]], ['uniform_frames', [26.75, 338.25, 375.75, 427.25, 598.25, 684.75, 921.25]]];
+const pct = (s) => (s / DUR * 100).toFixed(3) + '%';
+document.getElementById('strip').innerHTML = lanes.map(([name, cuts]) => {
+  const segs = order.map((l, i) => [i ? cuts[i - 1] : 0, i < cuts.length ? cuts[i] : DUR, l]);
+  return `<div class="lane"><span>${name}</span><div class="bar">${segs.map(([a, b, l]) => `<i title="${STAGE[l][0]} ${a}–${b}s" style="width:${pct(b - a)};background:${STAGE[l][1]};color:${STAGE[l][2]}">${(b - a) / DUR > 0.12 ? STAGE[l][0] : ''}</i>`).join('')}<div class="ticks">${ref.map((t) => `<b style="left:${pct(t)}"></b>`).join('')}</div></div></div>`;
+}).join('');
+document.getElementById('legend').innerHTML = Object.values(STAGE).map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('') + `<span><i style="background:var(--pos);width:2px"></i>참조 경계</span>`;
+
+const TOP_ROWS = [['tw_finch_level0',.857,.965,.941],['clip_two_window_5s',.857,.936,.931],['visual_change_peaks',.857,.935,.931],['uniform_input_w320_pack4',.857,.926,.928],['kmeans_temporal_tree',.800,.978,.926],['uniform_frames (기준)',.857,.921,.926]];
+document.getElementById('rank').innerHTML = TOP_ROWS.map((r, i) => `<tr class="${i ? '' : 'hot'}"><td>${r[0]}</td><td class="n">${r[1].toFixed(3)}</td><td class="n">${r[2].toFixed(3)}</td><td class="n">${r[3].toFixed(3)}</td></tr>`).join('');
+
+document.getElementById('copy').addEventListener('click', () => {
+  const text = 'experiments/boundary_detection/all_methods_20261013/runner_final.py';
+  const out = document.getElementById('copied');
+  const done = () => { out.textContent = '복사했습니다 · ' + text; };
+  try { navigator.clipboard.writeText(text).then(done, () => { out.textContent = text; }); } catch (e) { out.textContent = text; }
+});
+
+// chrome banner: soft diagonal metallic bands
+(function chrome() {
+  const c = document.getElementById('chrome'); if (!c) return;
+  const ctx = c.getContext('2d');
+  const stops = ['#0b0b0c', '#f4f2ff', '#5d5c62', '#ffe2c8', '#151517', '#cfd3ff', '#1a1a1a'];
+  let t = 0, raf;
+  function draw() {
+    const w = c.clientWidth, h = c.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (c.width !== w * dpr) { c.width = w * dpr; c.height = h * dpr; }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const span = w * 0.55;
+    for (let x = -w; x < w * 2; x += span) {
+      const g = ctx.createLinearGradient(x + t, 0, x + t + span, h * .6);
+      stops.forEach((s, i) => g.addColorStop(i / (stops.length - 1), s));
+      ctx.fillStyle = g; ctx.fillRect(x + t, 0, span + 1, h);
+    }
+    ctx.filter = 'none';
+    t = (t + .25) % span;
+    raf = requestAnimationFrame(draw);
+  }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) draw();
+})();
+</script>

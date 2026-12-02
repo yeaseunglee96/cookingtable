@@ -1,0 +1,31 @@
+{
+  "jira": "S15P31E109-193",
+  "study_state": "active_until_user_stop",
+  "stop_condition": "explicit_user_stop",
+  "per_attempt_max_seconds": 1800,
+  "baseline_seed": 104,
+  "verifier_seeds": [104,205,306],
+  "stage1_steps": 300,
+  "verifier_steps": 800,
+  "proposal_threshold": 0.10,
+  "proposal_nms_s": 1.0,
+  "positive_tolerance_s": 1.0,
+  "precision_floor": 0.60,
+  "recall_floor": 0.40,
+  "audit_policy": "previously_exposed_development_only",
+  "test4_and_final": "sealed",
+  "reference_status": "unreviewed_ai_only",
+  "direct_api_calls": 0,
+  "runpod_calls": 0,
+  "hypotheses": [
+    "OOF stage1 candidate training avoids in-sample verifier leakage",
+    "before-vs-after compact temporal contrast rejects persistent stirring and transient motion",
+    "MLP confirmation may improve precision without dense high-dimensional head inference",
+    "all rejected and proposal-missed references remain in final FN"
+  ],
+  "sources": [
+    {"url":"https://openaccess.thecvf.com/content/CVPR2022/html/Kang_UBoCo_Unsupervised_Boundary_Contrastive_Learning_for_Generic_Event_Boundary_Detection_CVPR_2022_paper.html","read_scope":"abstract","use":"local self-similarity contrast inspiration; not RTP/BoCo reproduction"},
+    {"url":"https://arxiv.org/abs/2407.12622","read_scope":"abstract","use":"efficiency and temporal difference inspiration; no pretrained reproduction"},
+    {"url":"https://openaccess.thecvf.com/content/CVPR2022/html/Li_End-to-End_Compressed_Video_Representation_Learning_for_Generic_Event_Boundary_Detection_CVPR_2022_paper.html","read_scope":"abstract","use":"temporal contrastive motivation; no compressed-video model reproduction"}
+  ]
+}

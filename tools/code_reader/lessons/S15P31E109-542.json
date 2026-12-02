@@ -1,0 +1,181 @@
+{
+ "schema_version": "1.0",
+ "id": "S15P31E109-542",
+ "title": "계정 삭제 앱 서버 쪽: 차단 표와 차단·지우기 내부 API",
+ "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-542",
+ "issues": [
+  {
+   "key": "S15P31E109-542",
+   "url": "https://ssafy.atlassian.net/browse/S15P31E109-542",
+   "relation": "implements"
+  }
+ ],
+ "snapshot": {
+  "head": "7fa6352aefd8b13458346c1e511bb3d1ab5ed5b1",
+  "dirty": false,
+  "digest": "ea059c6f1f25cbc299835c1102c0098b1713f7f64c0e5fd236cad66332b5ac67",
+  "mode": "commit-blob-hashes"
+ },
+ "sources": {
+  "v17": {
+   "path": "services/app-service/src/main/resources/db/migration/V18__owner_deletion.sql",
+   "sha256": "3cc70376da6f61b7b6373b2a3137070a42a780272c5b05c22b589b33af516afd",
+   "start_line": 1,
+   "end_line": 18
+  },
+  "caller": {
+   "path": "services/app-service/src/main/java/com/robotable/app/Caller.java",
+   "sha256": "0815a7f386166f93284e087b830526007450ead3d95fc3619b3cb2ff72457fd1",
+   "start_line": 64,
+   "end_line": 120
+  },
+  "jwt": {
+   "path": "services/app-service/src/main/java/com/robotable/app/ProdJwt.java",
+   "sha256": "12dadf43a74fcb0b12582d684d5c806ee1c0621d2d6440262d4d6507dc65fbca",
+   "start_line": 52,
+   "end_line": 59
+  },
+  "api": {
+   "path": "services/app-service/src/main/java/com/robotable/app/OwnerDeletionApi.java",
+   "sha256": "04c0622595869479ccb014a74866780761f2a1166bea33cc6b70171bd8a2d972",
+   "start_line": 1,
+   "end_line": 56
+  },
+  "purge": {
+   "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+   "sha256": "b9c2003594a9d86c011dda9dc920b8e2143dce2be8480abfc4dee210b4c211a2",
+   "start_line": 243,
+   "end_line": 281
+  },
+  "test": {
+   "path": "services/app-service/src/test/java/com/robotable/app/OwnerDeletionIntegrationTest.java",
+   "sha256": "d25312e7b71b6f309ba652adbd286eb6b0e8874356e96026b5f9e84c987b607e",
+   "start_line": 64,
+   "end_line": 110
+  }
+ },
+ "steps": [
+  {
+   "id": "v17",
+   "title": "V18: 차단 표와 되살림 막기",
+   "source_ids": [
+    "v17"
+   ],
+   "explanation": "owner_tombstone에 차단한 owner_id와 차단·지우기 시각을 둡니다. 트리거가 차단된 owner_id로 app_user 행을 새로 만들려 하면 account_deleted로 거절합니다.",
+   "input": "V1~V17",
+   "output": "표 1, 트리거 1",
+   "reason": "지운 뒤에 남은 접근 토큰이나 늦게 온 요청으로 데이터가 다시 생기지 않게 하려는 것입니다(설계 522 원칙 2).",
+   "question": "기존 데이터에 영향이 있나요?",
+   "answer": "없습니다. 표를 더하고, 새 app_user 행을 넣을 때만 검사합니다.",
+   "next": [
+    "caller"
+   ]
+  },
+  {
+   "id": "caller",
+   "title": "Caller: 차단된 사람 410, 삭제 처리기 판별",
+   "source_ids": [
+    "caller",
+    "jwt"
+   ],
+   "explanation": "@Caller.Owner로 들어온 사람이 차단 표에 있으면 410(account_deleted)을 던집니다. 새 @Caller.Deletion은 운영에서는 roles에 DELETION이 있는 토큰의 sub를, 로컬 시험에서는 허용된 호출자의 X-Deletion-Owner를 돌려줍니다. ProdJwt.deletion은 일반 로그인 토큰과 같은 JWKS 검증을 씁니다.",
+   "input": "Authorization 또는 dev 헤더",
+   "output": "owner_id / 410 / 403",
+   "reason": "새 비밀값이나 네트워크 설정 없이 로그인 서버의 서명만으로 서비스 사이 호출을 인증하려는 것입니다.",
+   "question": "운영자(Admin) 호출도 막히나요?",
+   "answer": "아니요. 차단 검사는 사용자 호출(@Caller.Owner)에만 붙였습니다.",
+   "next": [
+    "api"
+   ]
+  },
+  {
+   "id": "api",
+   "title": "내부 API: block, purge",
+   "source_ids": [
+    "api"
+   ],
+   "explanation": "block은 차단 표에 넣고(이미 있으면 그대로) 처음 차단 시각을 돌려줍니다. purge는 차단이 먼저 돼 있어야 하고(아니면 409), 그 owner_id의 사용자를 지운 뒤 purged_at을 남깁니다. 토큰의 sub와 경로의 owner가 다르면 403입니다.",
+   "input": "POST /internal/owners/{id}/block|purge",
+   "output": "{result: done}",
+   "reason": "조정자가 실패하면 그냥 다시 부르도록, 두 호출 모두 몇 번을 불러도 결과가 같게 했습니다.",
+   "question": "출금 중인 사람은요?",
+   "answer": "purgeUser가 409를 던지고, 조정자가 나중에 다시 부릅니다.",
+   "next": [
+    "purge"
+   ]
+  },
+  {
+   "id": "purge",
+   "title": "AppApi: DELETE /me를 purgeUser로 나눔",
+   "source_ids": [
+    "purge"
+   ],
+   "explanation": "기존 DELETE /me의 지우기 본문을 purgeUser(user)로 옮겨 내부 API와 함께 씁니다. 리워드에 참여한 사람은 전처럼 가명 처리하고, 사용자 행이 남는 그 경우에도 tts_usage를 지우도록 한 줄을 더했습니다. 549가 넣은 목소리(my_voice, voice_job) 삭제도 같은 본문에 있어 내부 지우기 API도 목소리를 지웁니다.",
+   "input": "user id",
+   "output": "지워진 데이터",
+   "reason": "같은 범위를 두 곳에 따로 쓰면 어긋나기 쉽습니다.",
+   "question": "DELETE /me는 그대로인가요?",
+   "answer": "네. 시험 ④에서 확인했습니다.",
+   "next": [
+    "test"
+   ]
+  },
+  {
+   "id": "test",
+   "title": "통합 시험",
+   "source_ids": [
+    "test"
+   ],
+   "explanation": "① 사용자·다른 owner 이름의 호출 403, 차단 전 purge 409 ② block 두 번 같은 시각, 남은 토큰 410, 다른 사람 영향 없음, DB가 되살림 거절 ③ purge로 데이터 0, 다시 불러도 성공, 같은 owner 재가입 410 ④ 기존 DELETE /me. 지우기 뒤 목소리 0건도 확인합니다.",
+   "input": "실제 HTTP, 임시 PostgreSQL 16",
+   "output": "4/4, 전체 142",
+   "reason": "설계 522가 요구한 차단 → 지우기 순서와 멱등성을 앱 서버에서 확인합니다.",
+   "question": "운영 토큰(roles=DELETION) 경로도 시험했나요?",
+   "answer": "아니요. 로그인 서버가 아직 그 토큰을 발급하지 않아 dev-header로만 시험했습니다.",
+   "next": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "v17",
+   "to": "caller",
+   "kind": "data_flow",
+   "source_ids": [
+    "v17",
+    "caller"
+   ],
+   "explanation": "Caller가 차단 표를 읽습니다."
+  },
+  {
+   "from": "api",
+   "to": "purge",
+   "kind": "calls",
+   "source_ids": [
+    "api",
+    "purge"
+   ],
+   "explanation": "purge가 AppApi.purgeUser를 부릅니다."
+  },
+  {
+   "from": "caller",
+   "to": "api",
+   "kind": "reading_order",
+   "source_ids": [
+    "caller",
+    "api"
+   ],
+   "explanation": "호출자 판별 뒤 API입니다."
+  }
+ ],
+ "action": {
+  "type": "code_reading.open",
+  "method": "GET",
+  "href": "/read/S15P31E109-542",
+  "walkthrough_id": "S15P31E109-542",
+  "snapshot_digest": "ea059c6f1f25cbc299835c1102c0098b1713f7f64c0e5fd236cad66332b5ac67"
+ },
+ "limitations": [
+  "로그인 서버의 조정자와 DELETION 토큰 발급, 분석 요청 서비스 몫은 아직이라 운영에서는 아직 쓰이지 않습니다.",
+  "운영 토큰 경로는 dev-header로만 시험했습니다."
+ ]
+}

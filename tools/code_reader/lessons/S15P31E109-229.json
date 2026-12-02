@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-229",
+  "title": "How does public worker health preserve truthful liveness without leaking a customer request identity?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-229",
+  "sources": {
+    "api": {
+      "path": "services/request-service/src/main/java/com/robotable/service/Api.java",
+      "sha256": "0cc371f0258a9061e61434bc55f396fb1075cd31aa7eddb1b92963641d8766f9",
+      "start_line": 1,
+      "end_line": 82
+    },
+    "projection": {
+      "path": "services/request-service/src/main/java/com/robotable/service/LocalMediaSupervisor.java",
+      "sha256": "fe14a915786eaae84f9e070189a59bcad15d73f1d9216107a7647d6969702dcc",
+      "start_line": 1,
+      "end_line": 107
+    },
+    "tests": {
+      "path": "services/request-service/src/test/java/com/robotable/service/PublicWorkerPrivacyIntegrationTest.java",
+      "sha256": "e63a610a5b16edddae32dc1120d47daccda3562b3b230fbaaa68b178b32ede7f",
+      "start_line": 1,
+      "end_line": 29
+    },
+    "contract": {
+      "path": "docs/handoffs/S15P31E109-229/CONTRACT.md",
+      "sha256": "1f94d3698c98189b187adf8f021450edbaee58a6c249f8d1da377b66a8a99c0e",
+      "start_line": 1,
+      "end_line": 9
+    }
+  },
+  "steps": [
+    {
+      "id": "api",
+      "title": "1. Follow the two public call sites and unchanged OPS full diagnostic",
+      "source_ids": [
+        "api"
+      ],
+      "explanation": "Follow the two public call sites and unchanged OPS full diagnostic. The change does not run or cancel a worker and does not change stored requests.",
+      "question": "Does owner404 prevent a UUID leak through unrelated public health?",
+      "answer": "No. Public diagnostics must independently omit the request identity. OPS keeps the full trace, and public fields remain truthful.",
+      "input": "Global supervisor diagnostic and role-specific API",
+      "output": "Public last_request_id:null; OPS retains the actual UUID",
+      "reason": "A global public status must not disclose another customer request identity",
+      "next": [
+        "projection"
+      ]
+    },
+    {
+      "id": "projection",
+      "title": "2. Inspect a fresh public map with a compatible null request identifier",
+      "source_ids": [
+        "projection"
+      ],
+      "explanation": "Inspect a fresh public map with a compatible null request identifier. The change does not run or cancel a worker and does not change stored requests.",
+      "question": "Does owner404 prevent a UUID leak through unrelated public health?",
+      "answer": "No. Public diagnostics must independently omit the request identity. OPS keeps the full trace, and public fields remain truthful.",
+      "input": "Global supervisor diagnostic and role-specific API",
+      "output": "Public last_request_id:null; OPS retains the actual UUID",
+      "reason": "A global public status must not disclose another customer request identity",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "3. Read actual isolated HTTP privacy checks with explicitly injected diagnostic state",
+      "source_ids": [
+        "tests"
+      ],
+      "explanation": "Read actual isolated HTTP privacy checks with explicitly injected diagnostic state. The change does not run or cancel a worker and does not change stored requests.",
+      "question": "Does owner404 prevent a UUID leak through unrelated public health?",
+      "answer": "No. Public diagnostics must independently omit the request identity. OPS keeps the full trace, and public fields remain truthful.",
+      "input": "Global supervisor diagnostic and role-specific API",
+      "output": "Public last_request_id:null; OPS retains the actual UUID",
+      "reason": "A global public status must not disclose another customer request identity",
+      "next": [
+        "contract"
+      ]
+    },
+    {
+      "id": "contract",
+      "title": "4. Separate public global liveness from owner request identity and OPS tracing",
+      "source_ids": [
+        "contract"
+      ],
+      "explanation": "Separate public global liveness from owner request identity and OPS tracing. The change does not run or cancel a worker and does not change stored requests.",
+      "question": "Does owner404 prevent a UUID leak through unrelated public health?",
+      "answer": "No. Public diagnostics must independently omit the request identity. OPS keeps the full trace, and public fields remain truthful.",
+      "input": "Global supervisor diagnostic and role-specific API",
+      "output": "Public last_request_id:null; OPS retains the actual UUID",
+      "reason": "A global public status must not disclose another customer request identity",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "limitations": [
+    "Original pinned source/CONTRACT records the earlier pre-adoption checkpoint. Actual local adoption now verified in composite226/228/229/233 instance482af7d0 with unchanged229 compiled classes. See local-adoption.json; no source repin.",
+    "One actual isolated HTTP test uses an explicitly injected diagnostic UUID, not a real worker/media/model job.",
+    "No endpoint, CORS, role, source pin, migration, merge, EC2 or CI change."
+  ],
+  "snapshot": {
+    "head": "d93bebd08b3885094d2503619d91e8977ad376d5",
+    "dirty": false,
+    "digest": "2c3899c3feae2761143e240a9732a3635bba0ce117de5047847e03026c7bfc05",
+    "mode": "worktree-file-hashes"
+  },
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-229",
+    "walkthrough_id": "S15P31E109-229",
+    "snapshot_digest": "2c3899c3feae2761143e240a9732a3635bba0ce117de5047847e03026c7bfc05"
+  }
+}

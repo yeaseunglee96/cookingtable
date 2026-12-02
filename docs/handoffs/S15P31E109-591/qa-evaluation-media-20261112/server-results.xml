@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites evidence="로컬 합성 시험 요약; 시스템 속성 및 로그 제외">
+  <testsuite name="com.robotable.app.EvaluationMediaIntegrationTest" tests="1" failures="0" errors="0" skipped="0" time="71.749" timestamp="">
+    <testcase name="모집자료등록과학습경계를분리한다(Path)" classname="com.robotable.app.EvaluationMediaIntegrationTest" time="71.696" />
+  </testsuite>
+  <testsuite name="com.robotable.app.RecruitmentRewardIntegrationTest" tests="1" failures="0" errors="0" skipped="0" time="46.163" timestamp="">
+    <testcase name="기존과모집정책을분리하고동의를만들지않는다" classname="com.robotable.app.RecruitmentRewardIntegrationTest" time="46.159" />
+  </testsuite>
+  <testsuite name="com.robotable.app.RecruitmentRewardUpgradeTest" tests="1" failures="0" errors="0" skipped="0" time="42.877" timestamp="">
+    <testcase name="기존캠페인과동의및원장을보존한다" classname="com.robotable.app.RecruitmentRewardUpgradeTest" time="42.874" />
+  </testsuite>
+  <testsuite name="com.robotable.app.RewardConcurrencyTest" tests="16" failures="0" errors="0" skipped="0" time="62.573" timestamp="">
+    <testcase name="releaseAndApprovalAtOnceDoNotDeadlock" classname="com.robotable.app.RewardConcurrencyTest" time="1.507" />
+    <testcase name="theSameSubmissionIdAtOnceSubmitsOnceAndAnswersTheSame" classname="com.robotable.app.RewardConcurrencyTest" time="0.033" />
+    <testcase name="theSameBonusIdQueuedAtTheCampaignAnswersTheSame" classname="com.robotable.app.RewardConcurrencyTest" time="1.275" />
+    <testcase name="payoutRequestsNeverTakeMoreThanTheBalance" classname="com.robotable.app.RewardConcurrencyTest" time="0.04" />
+    <testcase name="theSameRecordTwiceAtOnceIsReviewedOnce" classname="com.robotable.app.RewardConcurrencyTest" time="0.192" />
+    <testcase name="twoReleaseRunsAtOnceReleaseEachOnce" classname="com.robotable.app.RewardConcurrencyTest" time="0.04" />
+    <testcase name="paidAndFailedAtOnceSettleOnceAndGiveBackAtMostOnce" classname="com.robotable.app.RewardConcurrencyTest" time="0.14" />
+    <testcase name="theSameAchievementWithTwoIdsIsRefusedWithTheUsualCode" classname="com.robotable.app.RewardConcurrencyTest" time="1.289" />
+    <testcase name="theSameIdempotencyKeyMakesOnePayout" classname="com.robotable.app.RewardConcurrencyTest" time="0.019" />
+    <testcase name="cancelAndSendAtOnceDoOnlyOne" classname="com.robotable.app.RewardConcurrencyTest" time="0.112" />
+    <testcase name="bonusesAndApprovalsShareOneBudget" classname="com.robotable.app.RewardConcurrencyTest" time="0.051" />
+    <testcase name="releaseAndApprovalQueuedAtTheCampaignDoNotDeadlock" classname="com.robotable.app.RewardConcurrencyTest" time="1.083" />
+    <testcase name="theSameBonusIdAtOnceGrantsOnceAndAnswersTheSame" classname="com.robotable.app.RewardConcurrencyTest" time="0.142" />
+    <testcase name="theSameSubmissionIdQueuedAtTheRecordAnswersTheSame" classname="com.robotable.app.RewardConcurrencyTest" time="1.138" />
+    <testcase name="approvingTheSameSubmissionAtOnceAccruesOnce" classname="com.robotable.app.RewardConcurrencyTest" time="0.029" />
+    <testcase name="approvalsStopAtTheBudget" classname="com.robotable.app.RewardConcurrencyTest" time="0.057" />
+  </testsuite>
+  <testsuite name="com.robotable.app.VideoDeliveryIntegrationTest" tests="10" failures="0" errors="0" skipped="1" time="46.697" timestamp="">
+    <testcase name="registrationChecksTheRecordTheConsentAndWhoOwnsTheUpload" classname="com.robotable.app.VideoDeliveryIntegrationTest" time="0.683" />
+    <testcase name="anExportHoldsVideoStepsAndManifestAndRecordsEveryItem" classname="com.robotable.app.VideoDeliveryIntegrationTest" time="0.52" />
+    <testcase name="withdrawingConsentDeletesTheServerCopiesAtOnce" classname="com.robotable.app.VideoDeliveryIntegrationTest" time="0.088" />
+    <testcase name="thirtyDaysAfterTheExportBothCopiesGo" classname="com.robotable.app.VideoDeliveryIntegrationTest" time="0.308" />
+    <testcase name="deletingTheAccountDeletesTheVideos" classname="com.robotable.app.VideoDeliveryIntegrationTest" time="0.272" />
+    <testcase name="ifRequestServiceIsDownTheWithdrawalStandsAndTheDeletionIsRetried" classname="com.robotable.app.VideoDeliveryIntegrationTest" time="0.128" />
+    <testcase name="anUploadThatNeverFinishedIsDroppedButOneThatDidIsKept" classname="com.robotable.app.VideoDeliveryIntegrationTest" time="0.132" />
+    <testcase name="withoutTheKeyTheFeatureIsOffAndSaysSo" classname="com.robotable.app.VideoDeliveryIntegrationTest" time="0.056" />
+    <testcase name="theSweepOnlyEverTouchesUuidNamedVideosInsideTheExportRoot" classname="com.robotable.app.VideoDeliveryIntegrationTest" time="0.0">
+      <skipped message="" />
+    </testcase>
+    <testcase name="deletingARecordDeletesItsServerVideoAtOnceAndNoMoreCanBeAdded" classname="com.robotable.app.VideoDeliveryIntegrationTest" time="0.124" />
+  </testsuite>
+</testsuites>

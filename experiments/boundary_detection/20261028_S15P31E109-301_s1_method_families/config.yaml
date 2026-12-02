@@ -1,0 +1,108 @@
+# S1 후보 검출 새 방법 계열 비교 — 사전 고정 설정
+# 이 파일은 정답 채점 전에 작성했다(2026-10-28). 채점 후 값을 바꾸면 새 run으로 기록하고 이 파일의 원본 해시를 보존한다.
+# 모든 방법은 라벨을 읽지 않는다. 모델 API 호출 없음(로컬 CPU·GPU만).
+
+benchmarks:
+  A_dataset16:
+    source: Dataset/manifest.csv            # 2026-10-23 기준 16편, 개인 사람 검수(팀 합의 아님)
+    boundaries: starts                      # s1bench load_boundaries(mode="starts"): 첫 구간을 뺀 모든 구간 시작
+    bootstrap_cluster: source_group
+  B_sheet15:
+    source: experiments/boundary_detection/20261020_s1bench_unified/references/spreadsheet/manifest.csv
+    boundaries: starts                      # 첫 행을 뺀 모든 행 시작, 중복·0초 제외(NOTES.md 규칙)
+    bootstrap_cluster: dish                 # 요리 5종 × 3편
+
+budgets_per_min: [2, 4, 8]                  # k = round(rate * duration_s / 60), s1bench와 같음
+tolerances_s: [0.5, 1, 2, 3, 5]
+matching: s1bench.evaluate.match            # 일대일, 매칭 수 최대 → 오차 합 최소
+primary:
+  metric: pooled F1
+  budget: 4
+  tolerance: 3
+secondary:
+  - {metric: pooled recall, budget: 8, tolerance: 3}   # S1은 후보 생성기라 높은 예산의 재현율도 본다
+  - {metric: pooled F1, budget: 4, tolerance: 5}
+comparison:
+  reference: egemma_kts_1fps                # s1bench 저장 후보(Gemma · KTS)
+  control: uniform
+  bootstrap: {resamples: 2000, seed: 20261028, ci: 0.95}
+  claim_rule: "하한 > 0 일 때만 '앞선다', 상한 < 0 일 때만 '뒤진다', 그 외 '차이 확인 안 됨'"
+
+decode:
+  low_fps: 4                                # 저수준 신호: 320×180(세로 180×320) 전체 프레임
+  flow_size: [160, 90]                      # Farneback 입력(세로는 90×160)
+  det_fps: 2                                # YOLO 손·COCO 객체
+  clip_fps: 1                               # CLIP 제로샷
+  roi_frac: [0.08125, 0.07778, 0.859375, 0.93889]   # s1bench ROI_FRAC (26/320,14/180,275/320,169/180)
+
+candidates:
+  peak_gap_s: 3.0                           # s1bench ranked_peaks 와 같은 최소 간격
+  kts_min_len: 3                            # s1bench kts_boundaries 와 같음, 1Hz 특징
+
+features:
+  flow: {pyr_scale: 0.5, levels: 3, winsize: 15, iterations: 3, poly_n: 5, poly_sigma: 1.2, moving_px: 1.0, dir_bins: 8}
+  tiles: {grid: 3, diff_threshold: 20}
+  mog2: {history: 200, var_threshold: 25, shadows: false, warmup_frames: 8}
+  skin_ycrcb: {cr: [135, 180], cb: [85, 135]}
+  yolo_hand: {weights: "Bingsu/adetailer hand_yolov8n.pt sha256 3991202eb69e9ddc…", conf: 0.25, imgsz: 640}
+  yolo_coco: {weights: "ultralytics yolov8n.pt v8.3.0 sha256 f59b3d833e2ff32e…", conf: 0.25, imgsz: 640}
+  clip: {model: openai/clip-vit-base-patch32, input: full frame center crop, template: "a photo of {}."}
+  clip_prompts:
+    - an empty pan on a stove
+    - oil being poured into a pan
+    - raw ingredients being added into a pan
+    - a hand stirring food in a pan with a spatula
+    - food frying in a pan with nobody touching it
+    - liquid sauce being poured into a pan
+    - seasoning being sprinkled onto food
+    - a lid covering a pot
+    - boiling water in a pot
+    - noodles being put into boiling water
+    - cooked food being plated onto a dish
+    - a person cutting ingredients on a cutting board
+    - a hand holding a bowl over a pan
+    - a close-up of cooked food in a pan
+  periodicity: {window_s: 4, lags_s: [0.5, 2.0]}
+
+methods:                                    # 창(w)은 앞뒤 각각의 길이
+  N01_bgs_onset:      {signal: mog2 fg ratio ROI, smooth_s: 1, onset_median_s: 4}
+  N02_bgs_window:     {signal: [fg_full, fg_roi], window_s: 3}
+  N03_skin_window:    {signal: [skin_full, skin_roi], window_s: 2}
+  N04_hand_window:    {signal: [hand_count, hand_area, hand_maxconf], window_s: 2}
+  N05_hand_onset:     {signal: hand_area, smooth_s: 1, onset_median_s: 4}
+  N06_object_window:  {signal: coco 80-class max confidence, window_s: 3, distance: cosine}
+  N07_flow_window:    {signal: flow descriptor 14d z-score, window_s: 3}
+  N08_flow_kts:       {signal: flow descriptor 1Hz mean z-score}
+  N09_rotation_window: {signal: [curl_abs, curl_signed, divergence], window_s: 3}
+  N10_rhythm_window:  {signal: periodicity 5d at 1Hz z-score, window_s: 3}
+  N11_rhythm_kts:     {signal: periodicity 5d at 1Hz z-score}
+  N12_lowlevel_kts:   {signal: all low-level 36d at 1Hz z-score}
+  N13_lowlevel_window: {signal: all low-level 36d z-score, window_s: 3}
+  N14_lowlevel_hmm:   {signal: low-level PCA 8d, states: 5, covariance: diag, switch_penalty: 8.0, rank: responsibility jump ±2s, fill: N13}
+  N15_lowlevel_bocpd: {signal: low-level PCA 3d, hazard: 0.0333, rmax: 300, score: "P(run length < 3)"}
+  N16_zeroshot_window: {signal: CLIP prompt probabilities, window_s: 3, distance: jensen-shannon}
+  N17_zeroshot_kts:   {signal: sqrt(prob) Hellinger embedding}
+  N18_zeroshot_switch: {signal: argmax of 3-sample mean probability, rank: N16 score, fill: N16}
+  N19_clip_full_kts:  {signal: CLIP full-frame image embedding L2-normalized, note: embedding reference computed for all videos}
+  N20_fusion_new:     {members: [N02, N04, N07, N10, N16], resample: 1Hz max-pool, normalise: per-video percentile rank, weights: equal}
+  N21_fusion_all:     {members: [N02, N04, N07, N10, N16, clip_full_window_change], weights: equal}
+
+references_from_s1bench:                    # runs/20261019_unified/candidates 그대로 재채점(A 16편·B 13편)
+  - uniform
+  - egemma_kts_1fps
+  - egemma_window_change_1fps
+  - clip_kts_1fps
+  - frame_difference_4fps
+  - optical_flow_4fps
+  - e109_pmsc_full_w5
+  - e109_lab_tw5
+  - flowgebd_ensemble
+
+event_types:                                # 경계 직후 구간 라벨의 키워드로 사건 분류(분석용, 라벨 수정 없음). 위에서부터 먼저 맞는 유형, 소문자 비교
+  # 2026-10-28 첫 채점 뒤 영어 키워드 추가: A(Dataset) 라벨이 영어라 286개가 모두 other 로 분류됨. 후보·주 지표와 무관(정정 이력 참조)
+  heat: [불, 예열, 끄기, 켜기, 화력, heat, stove, turning on, turning off, turn on, turn off]
+  adding: [넣, 투입, 붓, 부어, 뿌리, 추가, 올리, add, pour, sprinkl, put, drop in, season]
+  stirring: [젓, 볶, 섞, 뒤집, 저어, stir, mix, fry, flip, toss, tilt, saut, shak]
+  waiting: [끓, 익히, 기다, 졸이, 두기, 그대로, boil, simmer, cook, wait, rest, let, reduc]
+  plating: [담, 플레이팅, 완성, 그릇, plat, serv, dish, transfer, remov]
+  other: []

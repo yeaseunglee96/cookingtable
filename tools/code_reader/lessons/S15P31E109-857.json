@@ -1,0 +1,369 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-857",
+  "title": "거절된 확인 완료와 후속 답변이 결과 화면을 떠난 뒤에도 나가고, 한 기록의 실패가 다른 기록을 막지 않게 고친 길",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-857",
+  "issues": [
+    {
+      "key": "S15P31E109-857",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-857",
+      "relation": "implements"
+    },
+    {
+      "key": "S15P31E109-852",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-852",
+      "relation": "relates"
+    }
+  ],
+  "snapshot": {
+    "head": "a055e23a39ae4543c5d29546b11e037efab2d327",
+    "dirty": false,
+    "digest": "b70780231e52d044ec7f3ec370aae0ca0c0f778164dc80370f4bcbc2aabe6f70",
+    "mode": "commit-blob-hashes"
+  },
+  "sources": {
+    "start": {
+      "path": "apps/cooking_app/src/lib/state.tsx",
+      "sha256": "01ad7a63d1a498431732c592d23fbf8af7ef0e62a78c0e40ee7e6d08a6607b7c",
+      "start_line": 143,
+      "end_line": 143,
+      "commit": "a055e23a39ae4543c5d29546b11e037efab2d327"
+    },
+    "front": {
+      "path": "apps/cooking_app/src/lib/state.tsx",
+      "sha256": "01ad7a63d1a498431732c592d23fbf8af7ef0e62a78c0e40ee7e6d08a6607b7c",
+      "start_line": 297,
+      "end_line": 302,
+      "commit": "a055e23a39ae4543c5d29546b11e037efab2d327"
+    },
+    "ask": {
+      "path": "apps/cooking_app/src/lib/state.tsx",
+      "sha256": "01ad7a63d1a498431732c592d23fbf8af7ef0e62a78c0e40ee7e6d08a6607b7c",
+      "start_line": 283,
+      "end_line": 290,
+      "commit": "a055e23a39ae4543c5d29546b11e037efab2d327"
+    },
+    "after-sync": {
+      "path": "apps/cooking_app/src/lib/state.tsx",
+      "sha256": "01ad7a63d1a498431732c592d23fbf8af7ef0e62a78c0e40ee7e6d08a6607b7c",
+      "start_line": 399,
+      "end_line": 401,
+      "commit": "a055e23a39ae4543c5d29546b11e037efab2d327"
+    },
+    "old-resend": {
+      "path": "apps/cooking_app/src/lib/reviewqueue.ts",
+      "sha256": "d66258ec4940d8038901191c644c35017004287e0333e9cb961f694cdd618943",
+      "start_line": 387,
+      "end_line": 403,
+      "commit": "7c9f20ca87130727fcc7020aab71b596469b9b12"
+    },
+    "resend-head": {
+      "path": "apps/cooking_app/src/lib/reviewqueue.ts",
+      "sha256": "9b6abd0b3b84406aba18451da78dd3c62c596a58a35de5895d00cbe2028b76a8",
+      "start_line": 388,
+      "end_line": 409,
+      "commit": "a055e23a39ae4543c5d29546b11e037efab2d327"
+    },
+    "resend-loop": {
+      "path": "apps/cooking_app/src/lib/reviewqueue.ts",
+      "sha256": "9b6abd0b3b84406aba18451da78dd3c62c596a58a35de5895d00cbe2028b76a8",
+      "start_line": 410,
+      "end_line": 436,
+      "commit": "a055e23a39ae4543c5d29546b11e037efab2d327"
+    },
+    "pick": {
+      "path": "apps/cooking_app/src/lib/reviewaudit.ts",
+      "sha256": "42be28c4b1d4d129a8ea02c80fbfc306d43e3c8c4de611b07fe5c09d865e7407",
+      "start_line": 54,
+      "end_line": 80,
+      "commit": "a055e23a39ae4543c5d29546b11e037efab2d327"
+    },
+    "verdict": {
+      "path": "apps/cooking_app/src/lib/reviewaudit.ts",
+      "sha256": "42be28c4b1d4d129a8ea02c80fbfc306d43e3c8c4de611b07fe5c09d865e7407",
+      "start_line": 42,
+      "end_line": 52,
+      "commit": "a055e23a39ae4543c5d29546b11e037efab2d327"
+    },
+    "pauses": {
+      "path": "apps/cooking_app/src/lib/reviewaudit.ts",
+      "sha256": "42be28c4b1d4d129a8ea02c80fbfc306d43e3c8c4de611b07fe5c09d865e7407",
+      "start_line": 30,
+      "end_line": 40,
+      "commit": "a055e23a39ae4543c5d29546b11e037efab2d327"
+    },
+    "follow-send": {
+      "path": "apps/cooking_app/src/lib/reviewqueue.ts",
+      "sha256": "9b6abd0b3b84406aba18451da78dd3c62c596a58a35de5895d00cbe2028b76a8",
+      "start_line": 219,
+      "end_line": 236,
+      "commit": "a055e23a39ae4543c5d29546b11e037efab2d327"
+    },
+    "repeat-send": {
+      "path": "apps/cooking_app/src/lib/reviewqueue.ts",
+      "sha256": "9b6abd0b3b84406aba18451da78dd3c62c596a58a35de5895d00cbe2028b76a8",
+      "start_line": 239,
+      "end_line": 262,
+      "commit": "a055e23a39ae4543c5d29546b11e037efab2d327"
+    },
+    "button": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "sha256": "2ac93438b38ea14c49bfb376c550c2cbce4e72fe8e68053699b25415752c264c",
+      "start_line": 641,
+      "end_line": 643,
+      "commit": "a055e23a39ae4543c5d29546b11e037efab2d327"
+    },
+    "test-s22": {
+      "path": "apps/cooking_app/tests/reviewresend.integration.test.cjs",
+      "sha256": "32ce0603b62fa425cc0541515c565774765a6667ec943b7dc1f05b2b09b63de9",
+      "start_line": 125,
+      "end_line": 137,
+      "commit": "a055e23a39ae4543c5d29546b11e037efab2d327"
+    },
+    "test-ladder": {
+      "path": "apps/cooking_app/tests/reviewresend.integration.test.cjs",
+      "sha256": "32ce0603b62fa425cc0541515c565774765a6667ec943b7dc1f05b2b09b63de9",
+      "start_line": 139,
+      "end_line": 157,
+      "commit": "a055e23a39ae4543c5d29546b11e037efab2d327"
+    },
+    "test-starve": {
+      "path": "apps/cooking_app/tests/reviewresend.integration.test.cjs",
+      "sha256": "32ce0603b62fa425cc0541515c565774765a6667ec943b7dc1f05b2b09b63de9",
+      "start_line": 180,
+      "end_line": 193,
+      "commit": "a055e23a39ae4543c5d29546b11e037efab2d327"
+    },
+    "test-followup": {
+      "path": "apps/cooking_app/tests/reviewresend.integration.test.cjs",
+      "sha256": "32ce0603b62fa425cc0541515c565774765a6667ec943b7dc1f05b2b09b63de9",
+      "start_line": 232,
+      "end_line": 245,
+      "commit": "a055e23a39ae4543c5d29546b11e037efab2d327"
+    }
+  },
+  "steps": [
+    {
+      "id": "entry",
+      "title": "1. 별점이 다시 보내지는 자리에서 부른다",
+      "source_ids": [
+        "start",
+        "front",
+        "ask",
+        "after-sync"
+      ],
+      "explanation": "앱이 시작될 때(start), 앞으로 올 때(front), 웹에서 다시 온라인이 될 때, 기록을 지운 뒤, 동기화가 끝난 뒤(after-sync)에 askAgain이 돕니다. askAgain은 별점(flushRatings)을 다시 보낸 다음 flushPendingReviews를 부릅니다. 이번 Task는 이 호출에 기록을 남길 함수(reportError)를 함께 넘기는 것만 바꿨습니다. 호출 자리와 기기에 보관한 줄(cooking-review-queue-v1)의 형식은 -852 그대로입니다.",
+      "input": "앱 시작, 앞으로 옴, 다시 온라인(웹), 기록 삭제, 동기화 끝",
+      "output": "flushPendingReviews(기록 찾기 함수, 기록 남길 함수)",
+      "reason": "별점과 같은 길에 붙여 새 시작점이나 타이머를 만들지 않습니다. 보관본의 형식이 그대로라, 이미 거절된 채 기기에 남은 확인 완료(S22의 rmwikfeet 등)가 따로 옮기지 않아도 같은 길로 나갑니다.",
+      "question": "이미 거절된 채 보관된 확인 완료는 앱을 고친 뒤 어떻게 나가나요?",
+      "answer": "보관본은 -852 이전 빌드가 쓴 그대로입니다. 업데이트한 앱이 시작하면 askAgain이 한 번 돌고, flushPendingReviews가 그 줄을 찾아 같은 검수 세션에 같은 client_event_id로 보냅니다(시험 '-852 이전 빌드가 남긴 저장 줄…').",
+      "next": [
+        "before"
+      ]
+    },
+    {
+      "id": "before",
+      "title": "2. -852 그대로일 때 남은 빈틈",
+      "source_ids": [
+        "old-resend"
+      ],
+      "explanation": "-852의 flushPendingReviews는 기다리는 확인 완료·사유·다시 판독 요청이 있는 기록에 flushReview를 부릅니다. 서버가 거절해 status가 있으면 그 기록만 건너뛰지만, status가 없으면 무엇이든 이번 차례를 멈춥니다(catch의 break). 서버에 닿지 못한 경우뿐 아니라 앱이 스스로 던진 오류(다른 기기가 먼저 연 첫 검수와 영상이 달라요)도 status가 없어서, 그 기록 뒤의 기록이 모두 막힙니다. 후속 답변과 다시 나누기 요청은 고르지 않고, 거절된 기록을 얼마나 자주 다시 보내는지 한도도 기록도 없습니다.",
+      "input": "-852가 병합된 master 7c9f20ca87의 flushPendingReviews",
+      "output": "고칠 점 셋: 후속 답변 누락, 한 기록의 실패가 뒤를 막음, 한도·기록 없음",
+      "reason": "-852 병합 시점(Jira -852 결과)에는 이 코드를 담은 APK가 아직 없습니다. 앱으로 나가기 전에 고치면 기기에서 이미 도는 동작을 바꾸지 않습니다.",
+      "question": "한 기록의 실패가 뒤를 막는다는 것을 어떻게 확인했나요?",
+      "answer": "서버가 첫 검수 만들기를 409로 거절하고 영상이 다르다고 답하게 한 시험으로 확인했습니다. -852 코드에서는 뒤의 기록으로 요청이 한 번도 가지 않았고, 이 Task의 코드에서는 뒤의 기록이 들어갑니다(시험 '한 기록이 앱 안에서 실패해도…').",
+      "next": [
+        "pick"
+      ]
+    },
+    {
+      "id": "pick",
+      "title": "3. 무엇을 보낼지 고른다",
+      "source_ids": [
+        "resend-head",
+        "pick"
+      ],
+      "explanation": "flushPendingReviews는 기기 대기열을 한 번 읽어 두 가지 일을 만듭니다. review 일은 -852 그대로 waitingReviews가 고른 기록이고 flushReview를 부릅니다. followup 일은 이번에 더했습니다. waitingFollowups가 같은 기록·판독의 마지막 줄 가운데 서버 검수가 열렸고(reviewId·ownerId) 다시 판독 요청이 접수된(relabel이고 requestSent) 줄에서, 아직 들어가지 않은 후속 답변과 끝나지 않은 다시 나누기 요청을 모읍니다. 이 줄을 고르는 식은 secondRoundRow 하나이고 결과 화면이 쓰는 reviewRow도 같은 함수를 부릅니다. 이미 끝났거나 지워진 일의 간격 기록은 이때 잊습니다.",
+      "input": "기기 대기열의 줄들, 앱 상태의 기록",
+      "output": "jobs: part가 review 또는 followup인 일 목록(기록이 지금도 있고 판독이 같은 것만 보냄)",
+      "reason": "후속 답변을 isWaiting에 합치지 않고 별도의 일로 둔 까닭: isWaiting은 flushReview가 '다음 줄'을 고르는 데도 쓰이는데 flushReview는 후속 답변을 보내지 않으므로, 합치면 후속 답변만 남은 줄을 계속 다음 줄로 고르게 될 수 있습니다.",
+      "question": "지운 기록이나 판독이 바뀐 기록의 후속 답변은 어떻게 되나요?",
+      "answer": "-852와 같이 보내지 않고 기기에 둡니다(recordOf가 없거나 readId가 다르면 continue). 다른 판독의 기록에 보내지 않기 위해서입니다.",
+      "next": [
+        "verdict"
+      ]
+    },
+    {
+      "id": "verdict",
+      "title": "4. 실패를 세 가지로 가른다",
+      "source_ids": [
+        "verdict",
+        "resend-loop"
+      ],
+      "explanation": "try 안에서 던져진 오류를 resendVerdict가 가릅니다. unreachable: netfail.ts의 noAnswer(상태 0, TypeError, 'fetch failed')이거나 AbortError·TimeoutError, 곧 서버에 닿지 못한 것이라 이번 차례를 멈춥니다(break). refused: 상태 코드가 0보다 크고 401·403이 아닌 것, 곧 서버가 거절한 것이라 그 기록만 간격을 두고 다음 기록으로 갑니다. held: 상태 코드가 없는 앱 안 오류와 401·403이며, 간격 없이 건너뛰고 다음 기록으로 갑니다.",
+      "input": "flushReview·sendFollowup·requestRepeatRelabel이 던진 오류",
+      "output": "unreachable, refused, held 중 하나",
+      "reason": "401·403은 로그인이 바뀌면 바로 풀리는 문제라 간격을 두면 올바른 계정으로 돌아온 뒤에도 기다리게 됩니다. 앱 안 보류(영상이 다름, 다른 계정)도 같은 까닭입니다.",
+      "question": "시간 초과로 끊긴 요청은 어디에 속하나요?",
+      "answer": "unreachable입니다. flushReview는 10초 뒤 요청을 끊고(abort) 그 오류는 이름이 AbortError라서 resendVerdict가 알아봅니다. 그렇지 않으면 기록마다 10초씩 기다리게 될 수 있습니다.",
+      "next": [
+        "pause"
+      ]
+    },
+    {
+      "id": "pause",
+      "title": "5. 거절된 기록은 간격을 두고 다시 보낸다",
+      "source_ids": [
+        "pauses",
+        "resend-loop"
+      ],
+      "explanation": "refused일 때 refusedAgain이 횟수를 하나 올리고 다음 시도 시각을 1분, 5분, 30분, 2시간(마지막 값 반복)으로 정합니다. 이 표(refused Map)는 메모리에만 있어서 앱을 다시 켜면 비고, 그때는 바로 다시 보냅니다. resendDue는 시계를 뒤로 돌려도 가장 긴 간격(2시간)보다 오래 기다리지 않게 합니다. 상태·코드가 처음이거나 바뀔 때만 report가 reportError로 '상태·코드·횟수'를 서버에 남깁니다(단계 내용은 없음). 보내는 데 성공하면 그 기록의 간격은 지웁니다.",
+      "input": "refused일 때의 오류(status, code)와 지금 시각(now)",
+      "output": "다음 시도 시각, 서버에 남길 한 줄(review.resend)",
+      "reason": "2026-11-16의 422는 서버 결함이었고 뒤에 고쳐졌습니다. 그래서 어떤 거절도 영구로 보지 않고 기기 사본은 지우지 않으며 간격만 늘립니다.",
+      "question": "간격 안에 바로 다시 보내고 싶으면요?",
+      "answer": "앱을 다시 켜면 표가 비어 바로 시도합니다. 결과 화면의 '확인 내용 다시 보내기' 버튼은 이 표를 보지 않고 바로 보냅니다.",
+      "next": [
+        "send"
+      ]
+    },
+    {
+      "id": "send",
+      "title": "6. 보내는 일은 기존 함수가 한다",
+      "source_ids": [
+        "follow-send",
+        "repeat-send",
+        "button"
+      ],
+      "explanation": "후속 답변은 sendFollowup, 다시 나누기 요청은 requestRepeatRelabel이 보내며 둘 다 이번에 바꾸지 않았습니다. 저장해 둔 같은 client_event_id로 보내고, 이미 들어간 단계(sent, feedbackEventId, requestEventId)는 건너뛰며, 보내기 전에 현재 계정(/me)이 보관한 줄의 주인인지 확인합니다. 결과 화면의 '확인 내용 다시 보내기' 버튼은 flushReview를 그대로 직접 부릅니다.",
+      "input": "후속 답변 {resultEventId, satisfaction}, 다시 나누기 요청 {resultEventId, comment}",
+      "output": "서버의 검수 사건 한 줄(같은 client_event_id는 한 번만 남음)",
+      "reason": "새 전송 코드를 쓰면 화면의 버튼과 동작이 달라질 수 있어서, 이미 시험된 함수를 그대로 씁니다.",
+      "question": "화면의 버튼과 자동 재전송이 동시에 보내면 두 번 가나요?",
+      "answer": "아닙니다. 대기열 작업은 exclusive로 한 줄로 돌고 매번 대기열을 새로 읽어 이미 들어간 것은 건너뜁니다. 서버도 같은 client_event_id를 한 번만 받습니다.",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "7. 시험이 지키는 것",
+      "source_ids": [
+        "test-s22",
+        "test-ladder",
+        "test-starve",
+        "test-followup"
+      ],
+      "explanation": "S22 기록과 같은 모양의 저장 줄을 글자 그대로 넣어 같은 검수 세션(reviewId)에 같은 본문으로 나가는지, 거절이 1분·5분·30분·2시간 간격으로만 되풀이되는지, 한 기록의 앱 안 실패가 뒤를 막지 않는지, 후속 답변이 같은 ID로 나가는지를 확인합니다. 간격은 시계를 넘겨서 시험합니다. 서버 호출과 기기 저장만 바꿔 끼우고 실제 reviewqueue.ts를 묶어 돌립니다.",
+      "input": "기기 저장과 서버 호출을 바꿔 끼운 실제 reviewqueue.ts",
+      "output": "reviewresend.integration.test.cjs 17개(새 11개), reviewaudit.test.ts 9개(새 4개)",
+      "reason": "간격과 계정 전환처럼 시간과 순서에 기대는 동작은 서버 없이 시계를 넘겨야 같은 결과를 되풀이해 볼 수 있습니다.",
+      "question": "새 시험이 새 동작을 정말 잡나요?",
+      "answer": "-852 그대로의 코드로 돌리면 새 통합 시험 11개 중 7개가 실패합니다(간격, 한 기록의 실패, 기록 남기기, 후속 답변, 다시 나누기 요청, 후속 답변 간격, 다른 계정). 나머지 4개(글자 그대로의 S22 줄, 버튼, 연결 없음, 기록 함수 실패)는 -852에서도 통과하는, 지켜야 할 기존 동작입니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "entry",
+      "to": "before",
+      "kind": "reading_order",
+      "source_ids": [
+        "ask",
+        "old-resend"
+      ],
+      "explanation": "askAgain이 부르는 flushPendingReviews의 고치기 전 모습으로"
+    },
+    {
+      "from": "before",
+      "to": "pick",
+      "kind": "reading_order",
+      "source_ids": [
+        "old-resend",
+        "resend-head"
+      ],
+      "explanation": "빈틈을 메운 새 함수의 앞부분으로"
+    },
+    {
+      "from": "entry",
+      "to": "pick",
+      "kind": "calls",
+      "source_ids": [
+        "ask",
+        "after-sync",
+        "resend-head"
+      ],
+      "explanation": "askAgain과 동기화 뒤 코드가 flushPendingReviews를 직접 부른다"
+    },
+    {
+      "from": "pick",
+      "to": "verdict",
+      "kind": "reading_order",
+      "source_ids": [
+        "resend-head",
+        "resend-loop"
+      ],
+      "explanation": "고른 일을 하나씩 보내다 실패했을 때"
+    },
+    {
+      "from": "verdict",
+      "to": "pause",
+      "kind": "data_flow",
+      "source_ids": [
+        "verdict",
+        "pauses",
+        "resend-loop"
+      ],
+      "explanation": "refused로 가른 오류의 status·code가 간격과 기록으로 이어진다"
+    },
+    {
+      "from": "pick",
+      "to": "send",
+      "kind": "calls",
+      "source_ids": [
+        "resend-loop",
+        "follow-send",
+        "repeat-send"
+      ],
+      "explanation": "일 종류에 따라 flushReview, sendFollowup, requestRepeatRelabel을 부른다"
+    },
+    {
+      "from": "pause",
+      "to": "send",
+      "kind": "reading_order",
+      "source_ids": [
+        "resend-loop",
+        "button"
+      ],
+      "explanation": "간격을 보지 않는 결과 화면의 버튼으로"
+    },
+    {
+      "from": "send",
+      "to": "tests",
+      "kind": "reading_order",
+      "source_ids": [
+        "follow-send",
+        "test-followup"
+      ],
+      "explanation": "이 길을 지키는 시험으로"
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-857",
+    "walkthrough_id": "S15P31E109-857",
+    "snapshot_digest": "b70780231e52d044ec7f3ec370aae0ca0c0f778164dc80370f4bcbc2aabe6f70"
+  },
+  "limitations": [
+    "S22 실제 기록(rmwikfeet, 검수 세션 02a50e9c)이 서버에 들어가는지는 새 APK를 설치한 뒤 확인합니다. 이 자료는 코드와 시험으로 확인한 것입니다.",
+    "reportError가 서버에 닿아 관리 화면에 보이는지는 실제 서버로 확인하지 않았습니다. 시험은 남기는 함수를 바꿔 끼웠고, 요청 모양은 기존 호출(draft.reopen)과 같습니다.",
+    "간격 표는 메모리에만 있습니다. 앱을 다시 켜기 전까지 가장 긴 간격은 2시간이라, 앱을 켜 둔 채 서버가 고쳐지면 최대 그만큼 늦게 보냅니다.",
+    "판독이 바뀐 기록에 남은 옛 판독의 확인 완료와 후속 답변은 이번에도 기기에만 남습니다(-852와 같음).",
+    "후속 답변과 다시 나누기 요청은 서버 호출을 바꿔 끼운 통합 시험으로만 확인했습니다(실기기·실제 서버 관찰 없음).",
+    "화면 밖에서 다시 보낸 결과를 앱 화면에 따로 알리지 않습니다(별점·-852와 같음).",
+    "old-resend 구간은 -852가 병합된 master 7c9f20ca87에 고정했습니다."
+  ]
+}

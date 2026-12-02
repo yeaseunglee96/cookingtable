@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+</head>
+<body>
+<title>로보터블 실험 보고서 양식</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: 화면에서는 A4 종이를 세로로 쌓고, 종이 안 글자는 cqw로 종이 폭에 비례. 색은 데이터에만. */
+:root{
+  --desk:#e9ebef; --ui-ink:#14181f; --ui-muted:#5b6472; --ui-card:#ffffff;
+  --paper:#ffffff; --ink:#14181f; --ink-2:#434b58; --muted:#7a828f;
+  --line:#e2e5ea; --line-2:#c3c9d2; --tint:#f3f5f8;
+  --s-base:#9aa1ab; --s-color:#eb6834; --s-embed:#2a78d6; --s-multi:#1baf7a;
+  --g-c:#5b6472; --mk:#2a78d6;
+  --sans:"IBM Plex Sans KR","Pretendard","Malgun Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,"Malgun Gothic",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--desk:#0e1014;--ui-ink:#eef0f3;--ui-muted:#8a929e;--ui-card:#171a1f;color-scheme:dark}}
+:root[data-theme="dark"]{--desk:#0e1014;--ui-ink:#eef0f3;--ui-muted:#8a929e;--ui-card:#171a1f;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--desk);color:var(--ui-ink);font-family:var(--sans);margin:0;-webkit-font-smoothing:antialiased}
+.desk{max-width:860px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+.intro{display:grid;gap:10px;max-width:66ch;margin-bottom:8px}
+.intro .k{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ui-muted)}
+.intro h1{margin:0;font-size:24px;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+.intro p{margin:0;font-size:14.5px;line-height:1.65;color:var(--ui-muted)}
+.toggle{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--ui-muted)}
+.toggle input{width:16px;height:16px;accent-color:var(--s-embed)}
+.pnum{font-family:var(--mono);font-size:12px;color:var(--ui-muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}
+.notes{list-style:none;margin:0 auto;padding:14px 18px;max-width:794px;width:100%;background:var(--ui-card);border-radius:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;font-size:13px;line-height:1.5;color:var(--ui-muted)}
+.notes li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start}
+.notes b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--mk);color:#fff;font-family:var(--mono);font-size:11px;font-weight:500}
+.notes span{color:var(--ui-ink)}
+body:not(.show) .notes,body:not(.show) .mk{display:none}
+
+/* ── 종이 ── */
+.page{container-type:inline-size;width:100%;max-width:794px;margin:0 auto;aspect-ratio:210/297;background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(10,14,20,.06),0 18px 40px -20px rgba(10,14,20,.35);position:relative;overflow:hidden;color-scheme:light}
+.sheet{position:absolute;inset:0;padding:6.8cqw 7cqw 5cqw;display:grid;grid-template-rows:auto 1fr auto;gap:2.6cqw;font-size:1.58cqw;line-height:1.62}
+.sheet p{margin:0}
+.body{display:grid;gap:2.6cqw;align-content:start;min-height:0}
+.run{display:flex;justify-content:space-between;align-items:center;gap:2cqw;font-family:var(--mono);font-size:1.22cqw;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-bottom:1.4cqw;border-bottom:.12cqw solid var(--ink)}
+.run b{font-weight:500;color:var(--ink)}
+.state{display:inline-flex;align-items:center;gap:.7cqw;color:var(--ink)}
+.state i{width:1cqw;height:1cqw;border-radius:50%;background:var(--ink)}
+.foot{display:flex;justify-content:space-between;gap:2cqw;font-family:var(--mono);font-size:1.16cqw;color:var(--muted);border-top:.1cqw solid var(--line);padding-top:1.2cqw}
+
+.title{display:grid;gap:1.4cqw}
+.title h1{margin:0;font-size:3.75cqw;line-height:1.22;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.answer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.6cqw;align-items:baseline;font-size:1.8cqw;line-height:1.55;color:var(--ink);font-weight:500}
+.answer span{font-family:var(--mono);font-size:1.2cqw;letter-spacing:.08em;color:var(--muted);font-weight:400}
+
+.grid2{display:grid;grid-template-columns:24% minmax(0,1fr);gap:3.4cqw;min-height:0}
+.meta{display:grid;gap:1.7cqw;align-content:start;border-right:.1cqw solid var(--line);padding-right:2.6cqw}
+.meta div{display:grid;gap:.25cqw}
+.meta small,.lab{font-family:var(--mono);font-size:1.12cqw;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.meta span{font-size:1.42cqw;line-height:1.45;color:var(--ink)}
+.meta .m{font-family:var(--mono);font-size:1.3cqw}
+.meta .sub{font-size:1.22cqw;color:var(--ink-2)}
+.grade{display:inline-flex;align-items:center;gap:.6cqw;font-family:var(--mono);font-size:1.2cqw;color:var(--g-c);border:.1cqw solid currentColor;border-radius:.5cqw;padding:.1cqw .7cqw .1cqw .25cqw;width:max-content}
+.grade i{font-style:normal;display:inline-grid;place-items:center;width:1.7cqw;height:1.7cqw;border-radius:.3cqw;background:currentColor;color:#fff;font-size:1.1cqw;font-weight:600}
+
+.col{display:grid;gap:2.4cqw;align-content:start;min-width:0}
+.sec{display:grid;gap:1.1cqw;min-width:0}
+.h{display:flex;align-items:baseline;gap:1.2cqw;font-size:1.95cqw;font-weight:600;letter-spacing:-.01em;margin:0}
+.h em{font-style:normal;font-family:var(--mono);font-size:1.2cqw;font-weight:400;color:var(--muted);min-width:2.2cqw}
+.sec>p{color:var(--ink-2)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4cqw}
+.kpi{border:.1cqw solid var(--line-2);border-radius:.8cqw;padding:1.5cqw 1.7cqw 1.3cqw;display:grid;gap:.5cqw;align-content:start}
+.kpi .v{font-family:var(--mono);font-size:3.3cqw;line-height:1;font-weight:500;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi .v small{font-size:1.6cqw;color:var(--muted);letter-spacing:0}
+.kpi .n{display:flex;align-items:center;gap:.8cqw;font-size:1.32cqw;color:var(--ink-2)}
+.kpi .n i{width:1.1cqw;height:1.1cqw;border-radius:.2cqw;flex:none}
+.kpi .p{font-family:var(--mono);font-size:1.18cqw;color:var(--muted)}
+.fig{display:grid;gap:.9cqw;margin:0;min-width:0}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{display:flex;justify-content:space-between;gap:2cqw;font-size:1.25cqw;color:var(--muted)}
+.fig figcaption b{color:var(--ink);font-weight:600}
+.fig .tagl{font-family:var(--mono);font-size:1.12cqw;color:var(--muted);white-space:nowrap}
+.takeaway{background:var(--tint);border-radius:.8cqw;padding:1.7cqw 2cqw;display:grid;gap:.9cqw}
+.takeaway ol{margin:0;padding-left:2.4cqw;display:grid;gap:.55cqw;color:var(--ink)}
+.takeaway ol li::marker{font-family:var(--mono);color:var(--muted)}
+.sv-t{font-family:var(--sans);font-size:11px;fill:var(--ink-2)}
+.sv-m{font-family:var(--mono);font-size:9.5px;fill:var(--muted)}
+.sv-v{font-family:var(--mono);font-size:10px;fill:var(--ink)}
+.sv-g{stroke:var(--line);stroke-width:1}
+.sv-b{stroke:var(--line-2);stroke-width:1}
+
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:.1cqw solid var(--line)}
+.kv div{display:grid;gap:.2cqw;padding:.9cqw 1.4cqw .9cqw 0;border-bottom:.1cqw solid var(--line);min-width:0}
+.kv span{font-size:1.45cqw;color:var(--ink)}
+.kv .m{font-family:var(--mono);font-size:1.38cqw}
+table.t{width:100%;border-collapse:collapse;font-size:1.36cqw;font-variant-numeric:tabular-nums}
+.t th{font-family:var(--mono);font-weight:400;font-size:1.08cqw;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right;padding:.7cqw .8cqw;border-bottom:.12cqw solid var(--ink);white-space:nowrap}
+.t th:first-child,.t td:first-child{text-align:left;padding-left:0}
+.t td{padding:.5cqw .8cqw;border-bottom:.1cqw solid var(--line);text-align:right;font-family:var(--mono);font-size:1.3cqw;color:var(--ink-2);white-space:nowrap}
+.t td:first-child{font-family:var(--sans);font-size:1.4cqw;color:var(--ink)}
+.t td:first-child i{display:inline-block;width:1cqw;height:1cqw;border-radius:.2cqw;margin-right:.9cqw;vertical-align:.05cqw}
+.t td:first-child code{font-family:var(--mono);font-size:1.1cqw;color:var(--muted);margin-left:.9cqw}
+.t td.best{color:var(--ink);font-weight:500}
+.t tr.basel td{color:var(--muted)}
+.t .note{font-family:var(--sans);font-size:1.15cqw;color:var(--muted);text-align:left;border-bottom:0;padding-top:1cqw;white-space:normal}
+.lim{margin:0;padding:0;list-style:none;display:grid;gap:.7cqw}
+.lim li{display:grid;grid-template-columns:2cqw minmax(0,1fr);color:var(--ink-2)}
+.lim li::before{content:"—";color:var(--muted)}
+pre.cmd{margin:0;font-family:var(--mono);font-size:1.22cqw;line-height:1.7;background:var(--tint);border-radius:.8cqw;padding:1.4cqw 1.8cqw;color:var(--ink-2);white-space:pre-wrap;overflow:hidden}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3cqw}
+.formula{font-family:var(--mono);font-size:1.45cqw;background:var(--tint);border-radius:.8cqw;padding:1.5cqw 1.8cqw;color:var(--ink);line-height:1.7}
+.callout{border-left:.35cqw solid var(--ink);padding:.4cqw 0 .4cqw 1.8cqw;color:var(--ink);font-weight:500}
+
+/* 양식 설명 표식: 여백에만 놓아 본문을 가리지 않음 */
+.mk{position:absolute;z-index:2;display:grid;place-items:center;width:2.6cqw;height:2.6cqw;border-radius:50%;background:var(--mk);color:#fff;font-family:var(--mono);font-size:1.3cqw;font-weight:500;box-shadow:0 0 0 .35cqw #fff}
+.mk.l{left:2.2cqw}.mk.r{right:2.2cqw}
+
+.md{display:grid;gap:10px;margin-top:22px}
+.md .head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.md h2{margin:0;font-size:18px;font-weight:600}
+.md p{margin:0;font-size:14px;color:var(--ui-muted);max-width:64ch;line-height:1.6}
+.md pre{margin:0;background:#fff;color:#434b58;border-radius:8px;padding:18px 20px;font-family:var(--mono);font-size:12.5px;line-height:1.65;overflow-x:auto;max-height:420px;color-scheme:light}
+button.copy{font-family:var(--mono);font-size:12px;background:var(--ui-ink);color:var(--desk);border:0;border-radius:6px;padding:7px 13px;cursor:pointer}
+button.copy:focus-visible{outline:2px solid var(--s-embed);outline-offset:2px}
+@media (max-width:560px){.notes{grid-template-columns:minmax(0,1fr)}}
+
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}.desk{padding:0;gap:0;max-width:none}.intro,.md,.pnum,.notes,.mk{display:none!important}
+  .page{box-shadow:none;max-width:none;width:210mm;break-after:page}
+}
+</style>
+
+<div class="desk">
+  <div class="intro">
+    <span class="k">E109 연구 라이브러리 · 양식 v1.0 · 진미리 · 2026-10-19</span>
+    <h1>실험 보고서와 방법론 카드, 실제 결과로 채운 견본</h1>
+    <p>S15P31E109-31 주말 벤치마크의 저장된 결과를 새 양식에 옮겼습니다. 보고서는 요약 · S1 근거 · S2와 비용 세 쪽, 방법론 카드는 한 쪽입니다. 수치는 runs/20261016_initial의 CSV·JSON 값 그대로입니다.</p>
+    <p><a href="library.html" style="color:var(--ui-ink);font-weight:500">← 연구 라이브러리에서 다른 기록 보기</a>. 라이브러리에서 기록을 펼치면 이 보고서 1쪽 머리와 같은 칸이 보입니다.</p>
+    <label class="toggle" for="notes"><input type="checkbox" id="notes" checked> 양식 설명 표식 보기</label>
+  </div>
+
+  <!-- ───────── 보고서 1쪽 ───────── -->
+  <div class="pnum"><span>실험 보고서 1/3 · 요약</span><span>이 쪽만 읽어도 결론과 한계가 나오게</span></div>
+  <article class="page" id="p1" aria-label="실험 보고서 1쪽">
+    <div class="sheet">
+      <div class="run" id="p1-run"><span>실험 보고서 · S1 경계 검출</span><span><b>S15P31E109-31</b></span><span class="state"><i></i>완료</span></div>
+
+      <div class="body">
+        <div class="title" id="p1-title">
+          <h1>같은 관측 예산에서 어떤 특징이<br>조리 경계를 더 많이 보여주나</h1>
+          <div class="answer" id="p1-answer"><span>답</span><p>임베딩 앞뒤 비교는 경계 213개 중 114개를 관측해 균일 샘플링(35개)의 3.3배였다. 그러나 S2 탐색 3편에서는 적응형 방식 4개 모두 균일보다 구간 mIoU가 낮아, 아직 채택하지 않는다.</p></div>
+        </div>
+
+        <div class="grid2">
+          <aside class="meta" id="p1-meta">
+            <div><small>지라</small><span class="m">S15P31E109-31</span></div>
+            <div><small>작성</small><span class="m">janghyojoon</span></div>
+            <div><small>실행 · 문서</small><span>2026-10-16 실행<br><span class="sub">문서 v1.0 · 2026-10-19</span></span></div>
+            <div><small>데이터</small><span>13편 · 64.42분<br><span class="sub">개발 2편 (경계 43)<br>평가 11편 (경계 213)</span></span></div>
+            <div><small>정답 등급</small><span class="grade"><i>C</i>사람 검수 AI 포함</span><span class="sub">평가 중 사람 3편, 검수 AI 8편</span></div>
+            <div><small>주 지표</small><span>S1 경계 관측률<br><span class="sub">S2 구간 mIoU</span></span></div>
+            <div><small>비용</small><span>S1 모델 호출 0회<br><span class="sub">S2 요청 95회 · 1,354,038토큰</span></span></div>
+            <div><small>커밋</small><span class="m">7abcd807</span></div>
+          </aside>
+
+          <div class="col">
+            <div class="sec">
+              <h2 class="h"><em>01</em>질문</h2>
+              <p>판독 모델에 보낼 프레임 수를 고정했을 때, 어떤 특징으로 후보를 고르면 조리 경계의 앞뒤를 가장 많이 볼 수 있는가. 그렇게 고른 프레임이 S2 판독 결과도 낫게 만드는가.</p>
+            </div>
+            <div class="sec" id="p1-kpi">
+              <h2 class="h"><em>04</em>결과</h2>
+              <div class="kpis">
+                <div class="kpi"><div class="v">114<small>/213</small></div><div class="n"><i style="background:var(--s-embed)"></i>S1 관측 · DINOv2 앞뒤</div><div class="p">53.5% · 0.5장/초</div></div>
+                <div class="kpi"><div class="v">35<small>/213</small></div><div class="n"><i style="background:var(--s-base)"></i>S1 관측 · 균일</div><div class="p">16.4% · 0.5장/초</div></div>
+                <div class="kpi"><div class="v">0.26<small> vs 0.39</small></div><div class="n"><i style="background:var(--s-embed)"></i>S2 mIoU · DINOv2 vs 균일</div><div class="p">3편 평균 · 1회</div></div>
+              </div>
+            </div>
+            <figure class="fig" id="p1-fig">
+              <figcaption><b>그림 1 · 방법별 경계 관측률 (S1)</b><span class="tagl">평가 11편 · 0.5장/초 · 양쪽 1초 · C</span></figcaption>
+              <svg id="f1" viewBox="0 0 480 252" role="img" aria-label="방법별 경계 관측률 가로 막대"></svg>
+              <figcaption><span>색 = 특징 · 회색 = 기준선 · 값순 · 0에서 시작</span><span class="tagl">all_conditions.csv</span></figcaption>
+            </figure>
+            <div class="takeaway" id="p1-take">
+              <h2 class="h" style="font-size:1.75cqw"><em>05</em>해석과 권장</h2>
+              <ol>
+                <li>S1 관측 기회는 임베딩 앞뒤 비교가 가장 높지만, S2 판독 결과와 방향이 다르다. 채택은 보류한다.</li>
+                <li>다음 실험: S2를 영상 수와 반복을 늘려 다시 비교한다. 지금 S2는 3편·1회 탐색이다.</li>
+                <li>균일 10초 안전망은 유지한다. 투입 구간 포착은 균일이 74/82로 가장 높았다.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot"><span>experiments/boundary_detection/20261016_S15P31E109-31_weekend</span><span>보고서 1 / 3</span></div>
+    </div>
+    <span class="mk r" data-at="#p1-run">A</span>
+    <span class="mk r" data-at="#p1-title">B</span>
+    <span class="mk l" data-at="#p1-meta">C</span>
+    <span class="mk r" data-at="#p1-kpi">D</span>
+    <span class="mk r" data-at="#p1-fig">E</span>
+    <span class="mk r" data-at="#p1-take">F</span>
+  </article>
+  <ol class="notes">
+    <li><b>A</b><span>러닝 헤더: 문서 종류 · 지라 · 실험 상태. 모든 쪽 동일</span></li>
+    <li><b>B</b><span>제목은 질문, 바로 밑에 한 문장 답. 좋은 결과와 반대 결과를 같이 쓴다</span></li>
+    <li><b>C</b><span>메타 칸: 숫자를 믿을 근거(데이터·분할·등급·비용·커밋)를 한곳에</span></li>
+    <li><b>D</b><span>핵심 수치 3개. 항상 n/N 또는 비교 대상과 함께</span></li>
+    <li><b>E</b><span>그림 위에 꼬리표(분할·예산·허용오차·등급), 아래에 출처 파일</span></li>
+    <li><b>F</b><span>해석은 "그래서 무엇을 하나". 채택·보류·다음 실험 중 하나로 끝낸다</span></li>
+  </ol>
+
+  <!-- ───────── 보고서 2쪽 ───────── -->
+  <div class="pnum"><span>실험 보고서 2/3 · S1 근거</span><span>검산하려는 사람을 위한 쪽</span></div>
+  <article class="page" id="p2" aria-label="실험 보고서 2쪽">
+    <div class="sheet">
+      <div class="run"><span>실험 보고서 · S1 경계 검출</span><span><b>S15P31E109-31</b></span><span class="state"><i></i>완료</span></div>
+
+      <div class="body">
+        <div class="sec" id="p2-cond">
+          <h2 class="h"><em>02</em>조건</h2>
+          <div class="kv">
+            <div><small class="lab">특징 추출</small><span>2fps · 종횡비 유지</span></div>
+            <div><small class="lab">관측 예산</small><span>초당 0.25 · 0.5 · 1장</span></div>
+            <div><small class="lab">안전망</small><span>10초마다 1장 (공통)</span></div>
+            <div><small class="lab">후보 문맥</small><span>후보 ±2초 우선 배정</span></div>
+            <div><small class="lab">관측 판정</small><span>경계 양쪽 프레임 간격 ≤1초</span></div>
+            <div><small class="lab">파라미터</small><span>개발 2편으로 사전 고정</span></div>
+          </div>
+        </div>
+
+        <div class="two">
+          <div class="sec" id="p2-gt">
+            <h2 class="h"><em>03</em>정답과 영상별 결과</h2>
+            <figure class="fig">
+              <figcaption><b>그림 2 · 영상별 관측 경계</b><span class="tagl">0.5장/초 · 양쪽 1초</span></figcaption>
+              <svg id="f2" viewBox="0 0 300 222" role="img" aria-label="영상별 균일 대비 DINOv2 앞뒤 비교 관측 수"></svg>
+              <figcaption><span><span style="color:var(--s-base)">●</span> 균일 → <span style="color:var(--s-embed)">●</span> DINOv2 앞뒤 · 굵은 이름 = 사람 라벨 · 11편 모두 DINOv2가 많음</span></figcaption>
+            </figure>
+          </div>
+          <div class="sec">
+            <h2 class="h"><em>04</em>예산별 결과</h2>
+            <figure class="fig">
+              <figcaption><b>그림 3 · 예산을 늘릴 때</b><span class="tagl">평가 11편 · C</span></figcaption>
+              <svg id="f3" viewBox="0 0 300 222" role="img" aria-label="예산별 경계 관측률 선 그래프"></svg>
+              <figcaption><span>x = 모델에 보내는 프레임(비용). 초당 1장에서는 HSV가 가장 높다</span></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <table class="t" id="p2-table" aria-label="예산별 전체 결과">
+          <thead><tr><th>방법 · 코드명</th><th>0.25장/초</th><th>0.5장/초</th><th>1장/초</th><th>투입 포착 (0.5)</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="foot"><span>runs/20261016_initial · aggregate_scores.csv · all_conditions.csv</span><span>보고서 2 / 3</span></div>
+    </div>
+    <span class="mk r" data-at="#p2-cond">G</span>
+    <span class="mk l" data-at="#p2-gt">H</span>
+    <span class="mk r" data-at="#p2-table">I</span>
+  </article>
+  <ol class="notes">
+    <li><b>G</b><span>조건은 문장 대신 칸으로. 다른 실험과 나란히 비교되게</span></li>
+    <li><b>H</b><span>평균만 쓰지 않고 영상 단위로. 정답 등급도 영상별로 보이게</span></li>
+    <li><b>I</b><span>전체 표: 코드명을 같이 써서 결과 파일과 바로 맞춰 볼 수 있게. 각 열 최댓값만 굵게</span></li>
+  </ol>
+
+  <!-- ───────── 보고서 3쪽 ───────── -->
+  <div class="pnum"><span>실험 보고서 3/3 · S2·비용·한계·재현</span><span>결론을 뒤집을 수 있는 정보를 숨기지 않게</span></div>
+  <article class="page" id="p3" aria-label="실험 보고서 3쪽">
+    <div class="sheet">
+      <div class="run"><span>실험 보고서 · S1 경계 검출</span><span><b>S15P31E109-31</b></span><span class="state"><i></i>완료</span></div>
+
+      <div class="body">
+        <div class="sec" id="p3-s2">
+          <h2 class="h"><em>04</em>S2 탐색: 고른 프레임으로 실제 판독하면</h2>
+          <p style="color:var(--ink-2)">S1 개발 결과로 고른 방식과 균일을 같은 3편, 0.25장/초 상당 예산에서 Gemini로 판독했다. 거친 행동 분류(투입 · 조작 · 대기·가열)와 단순 시간 유지 복원으로 구간을 만들었다.</p>
+          <p class="callout">세 영상 모두에서 적응형 방식 4개가 균일보다 구간 mIoU가 낮았다.</p>
+          <div class="two" style="align-items:start">
+            <figure class="fig">
+              <figcaption><b>그림 4 · 방법별 S2 구간 mIoU</b><span class="tagl">3편 · 1회 · C</span></figcaption>
+              <svg id="f4" viewBox="0 0 300 170" role="img" aria-label="방법별 S2 mIoU, 막대는 3편 평균, 점은 영상별"></svg>
+              <figcaption><span>막대 = 3편 평균 · 점 = 영상별</span><span class="tagl">s2_comparison_summary.json</span></figcaption>
+            </figure>
+            <table class="t" aria-label="S2 영상별 mIoU">
+              <thead><tr><th>방법</th><th>계란볶음</th><th>리조또</th><th>파스타</th><th>평균</th></tr></thead>
+              <tbody id="s2body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec" id="p3-cost">
+          <h2 class="h"><em>04</em>비용</h2>
+          <div class="kv">
+            <div><small class="lab">S1 모델 호출</small><span class="m">0회</span></div>
+            <div><small class="lab">S1 보낸 프레임 (0.5장/초)</small><span class="m">1,658 / 6,612장 (25%)</span></div>
+            <div><small class="lab">S2 요청</small><span class="m">95회 (성공 90 · 실패 5)</span></div>
+            <div><small class="lab">S2 입력 토큰</small><span class="m">1,215,956</span></div>
+            <div><small class="lab">S2 출력 · 생각 토큰</small><span class="m">15,651 · 122,431</span></div>
+            <div><small class="lab">사전 점검 (별도)</small><span class="m">1회 · 1,508토큰</span></div>
+          </div>
+        </div>
+
+        <div class="two">
+          <div class="sec" id="p3-lim">
+            <h2 class="h"><em>06</em>한계</h2>
+            <ul class="lim">
+              <li>S1 수치는 관측 기회이며, 모델이 사건을 맞게 읽었다는 뜻이 아니다.</li>
+              <li>S2는 3편·1회·거친 분류라 방법 우열을 일반화하지 않는다.</li>
+              <li>CLIP·DINOv2는 중앙 crop, 색 특징은 전체 화면이라 특징만의 효과로 분리되지 않는다.</li>
+              <li>파라미터는 개발 2편으로 고정해 다른 요리로 일반화를 확인하지 않았다.</li>
+              <li>CPU 작업이 겹쳐 처리 시간은 배포 지연으로 해석하지 않는다.</li>
+            </ul>
+          </div>
+          <div class="sec" id="p3-rep">
+            <h2 class="h"><em>07</em>재현</h2>
+<pre class="cmd">python test_protocol.py
+python run.py --run-id 20261016_initial
+python embed.py
+python s2_probe.py --finalists
+python summarize.py
+python validate_run.py</pre>
+            <p style="font-size:1.25cqw;color:var(--muted)">입력 라벨 해시 13개, 특징·임베딩 캐시는 runs/…/protocol.json, features/, embedding/에 있다. 모델: gemini-3.8-flash · thinking medium.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot"><span>runs/20261016_initial · s2_comparison_summary.json</span><span>보고서 3 / 3</span></div>
+    </div>
+    <span class="mk r" data-at="#p3-s2">J</span>
+    <span class="mk r" data-at="#p3-cost">K</span>
+    <span class="mk l" data-at="#p3-lim">L</span>
+  </article>
+  <ol class="notes">
+    <li><b>J</b><span>결론과 반대되는 결과는 별도 섹션으로, 굵은 한 줄로 먼저 말한다</span></li>
+    <li><b>K</b><span>비용은 실제 기록값만. 기록이 없으면 0이 아니라 "미기록". 대시보드의 토큰 절약률과 같은 숫자</span></li>
+    <li><b>L</b><span>한계·재현은 빼지 않는 필수 칸</span></li>
+  </ol>
+
+  <!-- ───────── 방법론 카드 ───────── -->
+  <div class="pnum"><span>방법론 카드 · 한 방법 한 장</span><span>결과 수치는 넣지 않고 보고서로 연결</span></div>
+  <article class="page" id="p4" aria-label="방법론 카드">
+    <div class="sheet">
+      <div class="run"><span>방법론 카드 · S1 후보 생성</span><span><b>methods/two_window</b></span><span class="state"><i></i>실험 중</span></div>
+
+      <div class="body" style="gap:3cqw">
+        <div class="title" id="p4-title">
+          <h1>앞뒤 구간 비교<br><span style="font-weight:500;color:var(--muted);font-size:2.6cqw">Two-window · GEBD 계열</span></h1>
+          <div class="answer"><span>정의</span><p>시점 t의 앞 5초와 뒤 5초 특징 평균이 얼마나 다른지를 경계 점수로 쓴다. 점수가 높은 순서로 프레임 예산을 채운다.</p></div>
+        </div>
+
+        <div class="grid2">
+          <aside class="meta">
+            <div><small>단계</small><span>S1 후보 생성</span></div>
+            <div><small>입력 특징</small><span>Lab · HSV<br>CLIP ViT-B-16<br>DINOv2</span></div>
+            <div><small>파라미터</small><span>창 5초 (2fps 10장)<br>NMS 4초<br>후보 ±2초</span></div>
+            <div><small>비용</small><span>특징 추출 이후<br>점수 계산은 CPU<br><span class="sub">모델 호출 없음</span></span></div>
+            <div><small>코드</small><span class="m">run.py: tw, tw_hist<br>embed.py: cos_tw</span></div>
+            <div><small>쓴 실험</small><span class="m">S15P31E109-19<br>S15P31E109-31</span></div>
+            <div><small>작성 · 수정</small><span>진미리<br><span class="sub">2026-10-19</span></span></div>
+          </aside>
+
+          <div class="col">
+            <div class="sec">
+              <h2 class="h"><em>01</em>아이디어</h2>
+              <p>재료를 넣거나 조리 단계가 바뀌면 화면 상태가 바뀐 채 몇 초 이상 유지된다. 인접 프레임 차이는 손이나 국자가 한 번 지나가도 크게 튀지만, 5초 평균끼리 비교하면 순간 가림에 덜 흔들리고 남아 있는 변화에 반응한다.</p>
+            </div>
+            <div class="sec" id="p4-calc">
+              <h2 class="h"><em>02</em>계산</h2>
+              <div class="formula">a = mean f[t−w, t) &nbsp;·&nbsp; b = mean f[t, t+w)<br>임베딩&nbsp; s(t) = 1 − cos(a, b)<br>Lab&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; s(t) = ‖b − a‖ / √d &nbsp;(robust scale 후)<br>HSV&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; s(t) = Bhattacharyya(a, b)</div>
+            </div>
+            <figure class="fig">
+              <figcaption><b>그림 · 점수가 생기는 방식</b><span class="tagl">개념도 · 실제 데이터 아님</span></figcaption>
+              <svg id="f5" viewBox="0 0 480 150" role="img" aria-label="앞 창과 뒤 창 비교 개념도"></svg>
+            </figure>
+            <div class="two" style="gap:2.4cqw">
+              <div class="sec">
+                <h2 class="h"><em>03</em>잘 맞는 경우</h2>
+                <p>색·질감이 크게 바뀌는 투입(소스, 채소), 화면 전환, 조리 도구 교체.</p>
+              </div>
+              <div class="sec">
+                <h2 class="h"><em>04</em>약점</h2>
+                <p>창보다 짧은 연속 투입은 하나로 합쳐진다. 흰색 계열 재료는 Lab 변화가 작다.</p>
+              </div>
+            </div>
+            <div class="takeaway" id="p4-link">
+              <h2 class="h" style="font-size:1.75cqw"><em>05</em>결과는 보고서에서</h2>
+              <p style="color:var(--ink-2)">S15P31E109-19 (볶음밥·스테이크·리조또) · S15P31E109-31 (13편 동일 예산, S2 탐색 포함). 방법론 카드에는 수치를 복사하지 않는다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot"><span>methods/two_window/METHOD.md</span><span>카드 1 / 1</span></div>
+    </div>
+    <span class="mk r" data-at="#p4-title">M</span>
+    <span class="mk r" data-at="#p4-calc">N</span>
+    <span class="mk r" data-at="#p4-link">O</span>
+  </article>
+  <ol class="notes">
+    <li><b>M</b><span>제목은 방법 이름, 밑에 한 문장 정의. 상태는 실험 중 · 채택 · 보류 · 폐기</span></li>
+    <li><b>N</b><span>계산은 코드와 같은 식으로, 코드 위치를 메타 칸에</span></li>
+    <li><b>O</b><span>수치 없음. 결과는 보고서로만 연결해 숫자가 두 곳에서 어긋나지 않게</span></li>
+  </ol>
+
+  <div class="md">
+    <div class="head"><h2>README.md 빈 양식</h2><button class="copy" id="copyBtn" type="button">복사</button></div>
+    <p>Git에서는 이 마크다운이 원본입니다. 섹션 번호는 PDF와 같습니다.</p>
+<pre id="tpl"># &lt;질문 형태의 제목&gt;
+
+&gt; **답:** &lt;한두 문장. 핵심 수치는 n/N (비율)로. 반대 결과가 있으면 함께&gt;
+
+| 지라 | 작성 | 실행 · 문서 | 실험 상태 |
+|---|---|---|---|
+| S15P31E109-XX | &lt;Git 작성자 또는 README 이름&gt; | YYYY-MM-DD · &lt;run-id&gt; · 문서 v1.0 | 완료 / 부분 완료 / 무효 출력 보존 / 철회 |
+
+| 데이터 | 분할 | 정답 등급 | 주 지표 | 비용 | 커밋 |
+|---|---|---|---|---|---|
+| N편 · 총 M분 | 개발 a편 (경계 x) / 평가 b편 (경계 y) | A 합의 / B 사람 개인 / C 사람 검수 AI / D 기계·AI 참조 | &lt;지표 사전 이름&gt; | 모델 요청 n회 · 토큰 t (기록 없으면 "미기록") | &lt;sha&gt; |
+
+## 01 질문
+무엇을 비교해서 무엇을 정하려는가. 1–3문장.
+
+## 02 조건
+| 항목 | 값 |
+|---|---|
+| 특징 추출 | |
+| 관측 예산 | |
+| 허용오차 / 관측 판정 | |
+| 파라미터 고정 방법 | 개발 영상으로 사전 고정 |
+
+## 03 정답
+| 영상 | 길이 | 정답 출처 | 등급 | 경계 수 |
+|---|---|---|---|---|
+
+## 04 결과
+핵심 수치 3개 (n/N, 비율) → 그림 1–2개 → 전체 표 (방법 이름 + 코드명).
+그림마다 제목 아래 꼬리표: `분할 · 예산 · 허용오차 · 등급`, 아래 출처 파일.
+결론과 반대되는 결과는 따로 소제목을 두고 굵은 한 줄로 먼저 쓴다.
+
+### 비용
+모델 요청 수(성공/실패), 입력·출력·생각 토큰, 보낸 프레임 수. 기록이 없으면 "미기록".
+
+## 05 해석과 권장
+채택 / 보류 / 다음 실험 중 무엇인지. 번호 목록 2–3개.
+
+## 06 한계
+이 숫자가 뜻하지 않는 것. 최소 한 줄.
+
+## 07 재현
+```
+명령
+```
+입력 OID · 라벨 해시 · 캐시 위치 · 모델과 설정.</pre>
+  </div>
+</div>
+
+<script>
+(function(){
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const tx=(p,x,y,s,c,an,st)=>{const e=el("text",{x,y,class:c,"text-anchor":an||"start"},p);if(st)e.setAttribute("style",st);e.textContent=s;return e};
+const C={base:"var(--s-base)",color:"var(--s-color)",embed:"var(--s-embed)",multi:"var(--s-multi)"};
+const N=213;
+// [이름, 특징군, 0.25, 0.5, 1.0, 투입포착(0.5)/82, 코드명]  평가 11편 집계
+const M=[
+ ["Foote·DINOv2","embed",57,115,161,70,"foote_style_dino"],
+ ["앞뒤 비교·DINOv2","embed",57,114,161,70,"dino_tw5"],
+ ["앞뒤 비교·CLIP","embed",60,112,156,68,"clip_tw5"],
+ ["앞뒤 비교·HSV","color",40,102,164,68,"hsv_tw5"],
+ ["앞뒤 비교·Lab","color",43,101,156,63,"lab_tw5"],
+ ["PMSC 창 3초","multi",41,99,157,63,"pmsc_full_w3"],
+ ["PELT·Lab","color",48,85,159,71,"pelt_lab_fixed_grid"],
+ ["기존 흑백 차분","base",27,57,127,60,"gray_adjacent"],
+ ["균일 샘플링","base",0,35,129,74,"uniform"]];
+
+// 그림 1
+(function(){
+  const s=document.getElementById("f1"),L=118,R=440,T=4,rh=25.5,bh=14,n=M.length,x=v=>L+(R-L)*v;
+  [0,.25,.5,.75,1].forEach(v=>{el("line",{x1:x(v),x2:x(v),y1:T,y2:T+rh*n,class:"sv-g"},s);tx(s,x(v),T+rh*n+14,v*100+"%","sv-m","middle")});
+  M.forEach((d,i)=>{const y=T+i*rh+(rh-bh)/2,v=d[3]/N,w=x(v)-L;
+    tx(s,L-8,y+bh/2+4,d[0],"sv-t","end");
+    el("path",{d:`M${L},${y} h${w-3} a3,3 0 0 1 3,3 v${bh-6} a3,3 0 0 1 -3,3 h${-(w-3)} z`,fill:C[d[1]]},s);
+    tx(s,x(v)+5,y+bh/2+3.5,`${d[3]}/${N}  ${(v*100).toFixed(1)}%`,"sv-v")});
+  el("line",{x1:L,x2:L,y1:T,y2:T+rh*n,class:"sv-b"},s);
+})();
+
+// 그림 2 덤벨: [이름, DINO, 균일, 경계 수, 사람 라벨 여부]
+(function(){
+  const V=[["김치우동",17,3,24,0],["리조또 6m35s",15,5,31,1],["파스타 6m01s",13,6,27,0],["리조또 7m10s",11,2,21,1],["파스타 6m03s",10,3,18,0],["불고기 4m18s",9,3,18,0],["불고기 4m12s",9,4,15,0],["계란채소치즈볶음",8,2,18,0],["파스타 4m30s",8,3,19,0],["청경채볶음",7,2,12,1],["필라프 3",7,2,10,0]];
+  V.sort((a,b)=>b[1]/b[3]-a[1]/a[3]);
+  const s=document.getElementById("f2"),L=100,R=262,T=4,rh=18.5,x=v=>L+(R-L)*v;
+  [0,.5,1].forEach(v=>{el("line",{x1:x(v),x2:x(v),y1:T,y2:T+rh*V.length,class:"sv-g"},s);tx(s,x(v),T+rh*V.length+14,v*100+"%","sv-m","middle")});
+  V.forEach((d,i)=>{const y=T+i*rh+rh/2,a=x(d[2]/d[3]),b=x(d[1]/d[3]);
+    tx(s,L-8,y+3.5,d[0],"sv-t","end",d[4]?"font-weight:600;fill:var(--ink)":"");
+    el("line",{x1:a,x2:b,y1:y,y2:y,stroke:"var(--line-2)","stroke-width":2},s);
+    el("circle",{cx:a,cy:y,r:4,fill:C.base,stroke:"#fff","stroke-width":1.5},s);
+    el("circle",{cx:b,cy:y,r:4.5,fill:C.embed,stroke:"#fff","stroke-width":1.5},s);
+    tx(s,b+8,y+3.5,`${d[1]}/${d[3]}`,"sv-v")});
+})();
+
+// 그림 3 선
+(function(){
+  const S=[M[1],M[3],M[5],M[8]],s=document.getElementById("f3"),L=34,R=196,T=8,B=196,x=i=>L+(R-L)*i/2,y=v=>B-(B-T)*v;
+  [0,.25,.5,.75,1].forEach(v=>{el("line",{x1:L,x2:R,y1:y(v),y2:y(v),class:"sv-g"},s);tx(s,L-6,y(v)+3.5,v*100+"%","sv-m","end")});
+  el("line",{x1:L,x2:R,y1:B,y2:B,class:"sv-b"},s);
+  ["0.25","0.5","1"].forEach((b,i)=>tx(s,x(i),B+15,b+"장/초","sv-m","middle"));
+  const ends=S.map(d=>({d,y:y(d[4]/N)})).sort((a,b)=>a.y-b.y);
+  for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<13)ends[i].y=ends[i-1].y+13;
+  S.forEach(d=>{const p=[d[2],d[3],d[4]].map((v,i)=>[x(i),y(v/N)]);
+    el("polyline",{points:p.map(q=>q.join(",")).join(" "),fill:"none",stroke:C[d[1]],"stroke-width":2,"stroke-linejoin":"round"},s);
+    p.forEach(q=>el("circle",{cx:q[0],cy:q[1],r:3.5,fill:C[d[1]],stroke:"#fff","stroke-width":1.5},s));
+    const e=ends.find(o=>o.d===d);tx(s,R+7,e.y+3.5,d[0].replace("앞뒤 비교·",""),"sv-t","start","font-size:10px")});
+})();
+
+// 표 (S1)
+(function(){
+  const tb=document.getElementById("tbody"),best=[2,3,4,5].map(k=>Math.max(...M.map(d=>d[k])));
+  const f=(v,k)=>{const p=k===5?(v/82*100).toFixed(0):(v/N*100).toFixed(1);return `${v} <span style="color:var(--muted)">${p}%</span>`};
+  M.forEach(d=>{const tr=document.createElement("tr");if(d[1]==="base")tr.className="basel";
+    tr.innerHTML=`<td><i style="background:${C[d[1]]}"></i>${d[0]}<code>${d[6]}</code></td>`+[2,3,4,5].map((k,j)=>`<td class="${d[k]===best[j]?"best":""}">${f(d[k],k)}</td>`).join("");tb.appendChild(tr)});
+  const tr=document.createElement("tr");tr.innerHTML=`<td colspan="5" class="note">분모: 관측률 경계 213개 · 투입 포착 82구간. 같은 예산이면 프레임 수 동일 (0.5장/초 = 1,658장).</td>`;tb.appendChild(tr);
+})();
+
+// S2: [이름, 특징군, 계란채소치즈볶음, 리조또 7m10s, 파스타 4m30s]
+const S2=[["균일 샘플링","base",.361,.522,.295],["앞뒤 비교·CLIP","embed",.322,.331,.171],["앞뒤 비교·Lab","color",.304,.306,.167],["앞뒤 비교·DINOv2","embed",.280,.327,.166],["PMSC 창 5초","multi",.289,.294,.147]];
+const mean=d=>(d[2]+d[3]+d[4])/3;
+(function(){
+  const s=document.getElementById("f4"),L=96,R=286,T=4,rh=29,bh=13,x=v=>L+(R-L)*v/0.6;
+  [0,.2,.4,.6].forEach(v=>{el("line",{x1:x(v),x2:x(v),y1:T,y2:T+rh*S2.length,class:"sv-g"},s);tx(s,x(v),T+rh*S2.length+14,v.toFixed(1),"sv-m","middle")});
+  S2.forEach((d,i)=>{const y=T+i*rh+(rh-bh)/2,m=mean(d),w=x(m)-L;
+    tx(s,L-8,y+bh/2+4,d[0],"sv-t","end");
+    el("path",{d:`M${L},${y} h${w-3} a3,3 0 0 1 3,3 v${bh-6} a3,3 0 0 1 -3,3 h${-(w-3)} z`,fill:C[d[1]],"fill-opacity":.85},s);
+    [d[2],d[3],d[4]].forEach(v=>el("circle",{cx:x(v),cy:y+bh/2,r:2.6,fill:"#fff",stroke:"var(--ink)","stroke-width":1.1},s));
+  });
+  el("line",{x1:L,x2:L,y1:T,y2:T+rh*S2.length,class:"sv-b"},s);
+})();
+(function(){
+  const tb=document.getElementById("s2body");
+  S2.forEach(d=>{const tr=document.createElement("tr");
+    const m=mean(d),cells=[d[2],d[3],d[4]].map((v,j)=>{const top=Math.max(...S2.map(r=>r[j+2]));return `<td class="${v===top?"best":""}">${v.toFixed(3)}</td>`}).join("");
+    tr.innerHTML=`<td><i style="background:${C[d[1]]}"></i>${d[0]}</td>${cells}<td class="${d[1]==="base"?"best":""}">${m.toFixed(3)}</td>`;tb.appendChild(tr)});
+  const tr=document.createElement("tr");tr.innerHTML=`<td colspan="5" class="note">프레임 수: 계란채소치즈볶음 27 · 리조또 7m10s 108 · 파스타 4m30s 68장 (방법 간 동일).</td>`;tb.appendChild(tr);
+})();
+
+// 개념도
+(function(){
+  const s=document.getElementById("f5"),L=10,R=470,mid=240,y0=96;
+  let d="",rng=7;const r=()=>{rng=(rng*9301+49297)%233280;return rng/233280};
+  for(let i=0;i<=92;i++){const xx=L+(R-L)*i/92,base=i<46?70:40,spike=(i===20?-22:0)+(i===68?18:0);const yy=base+spike+(r()-.5)*8;d+=(i?"L":"M")+xx.toFixed(1)+","+yy.toFixed(1)}
+  el("rect",{x:mid-110,y:20,width:110,height:76,fill:"var(--s-embed)","fill-opacity":.08},s);
+  el("rect",{x:mid,y:20,width:110,height:76,fill:"var(--s-color)","fill-opacity":.08},s);
+  el("path",{d,fill:"none",stroke:"var(--ink-2)","stroke-width":1.5},s);
+  el("line",{x1:mid-110,x2:mid,y1:70,y2:70,stroke:"var(--s-embed)","stroke-width":2.5},s);
+  el("line",{x1:mid,x2:mid+110,y1:40,y2:40,stroke:"var(--s-color)","stroke-width":2.5},s);
+  el("line",{x1:mid,x2:mid,y1:14,y2:y0+4,stroke:"var(--ink)","stroke-width":1,"stroke-dasharray":"3 3"},s);
+  tx(s,mid-55,14,"앞 창 평균 a","sv-m","middle");tx(s,mid+55,14,"뒤 창 평균 b","sv-m","middle");
+  tx(s,mid,y0+18,"t","sv-v","middle");
+  el("line",{x1:L,x2:R,y1:y0+4,y2:y0+4,class:"sv-b"},s);
+  tx(s,L+(R-L)*20/92,y0+18,"손 가림: 평균에 묻힘","sv-m","middle");
+  tx(s,L+(R-L)*68/92,y0+18,"국자: 평균에 묻힘","sv-m","middle");
+  tx(s,mid,y0+40,"s(t) = a와 b의 거리 → 상태가 바뀐 채 남는 곳에서 커짐","sv-t","middle");
+})();
+
+// 설명 표식 위치: 대상 요소의 윗선에 맞춤
+function place(){document.querySelectorAll(".mk").forEach(m=>{const pg=m.closest(".page"),t=pg.querySelector(m.dataset.at);if(!t)return;
+  m.style.top=(t.getBoundingClientRect().top-pg.getBoundingClientRect().top)+"px"})}
+const cb=document.getElementById("notes"),apply=()=>{document.body.classList.toggle("show",cb.checked);place()};
+cb.addEventListener("change",apply);apply();
+if(window.ResizeObserver)new ResizeObserver(place).observe(document.querySelector(".desk"));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
+
+document.getElementById("copyBtn").addEventListener("click",async e=>{const b=e.currentTarget,t=document.getElementById("tpl").textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent="복사됨"}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById("tpl"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="선택됨 · Ctrl+C"}
+  setTimeout(()=>b.textContent="복사",1800)});
+})();
+</script>
+</body>
+</html>

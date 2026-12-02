@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "task": "S15P31E109-198",
+  "date": "2026-10-26",
+  "verification_scope": "Coordinator read existing result files and computed SHA256; did not rerun experiments.",
+  "root": "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/runs/diagnostic_v3",
+  "files": [
+    {"path":"completion.json","sha256":"593ce28fe0a47783b6562156d217cbdd67f948cbb858c1d50298e6aef5b9426b"},
+    {"path":"cuda_replay.json","sha256":"bc5ca97cccd6d5ad18b8eef58e3c3ae4b87b10e6e2dddb6016261153e4b8d23f"},
+    {"path":"baseline_replay.json","sha256":"0f5b6281851bfe84e9c70e818056a921266de7eb236eae9061fd7f16f52f2ef0"}
+  ],
+  "observed": {
+    "attempt_status": "COMPLETE",
+    "promotion_allowed": false,
+    "research_complete": false,
+    "all_cuda_prediction_times_equal": true,
+    "max_cuda_score_error": 0.00000035762786865234375,
+    "baseline_tolerance3": {"tp":190,"fp":333,"fn":96},
+    "timing_excludes": ["decode","encoder","cache I/O","startup"]
+  },
+  "availability": "Local uncommitted/unshared worker artifacts; no remote URLs asserted."
+}

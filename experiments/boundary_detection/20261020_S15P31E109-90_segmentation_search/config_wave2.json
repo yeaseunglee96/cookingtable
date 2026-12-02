@@ -1,0 +1,21 @@
+{
+  "task": "S15P31E109-90",
+  "prior_wave": "20261020_wave1_peaks_cpd",
+  "hypothesis_status": "post-hoc development after wave1 scores and original frame review",
+  "paid_calls_allowed": false,
+  "model_inference_allowed": false,
+  "activity_sources": ["hsv_full", "gray_adjacent", "center_motion", "fusion_motion_color"],
+  "smoothing_s": [0, 0.5, 1],
+  "high_quantiles": [0.5, 0.65, 0.8],
+  "low_threshold_factors": [0.3, 0.6],
+  "bridge_quiet_gaps_s": [0, 0.5, 1],
+  "minimum_activity_s": 0.5,
+  "event_modes": ["onset", "offset", "both"],
+  "event_time_offsets_s": [-0.5, 0, 0.5],
+  "slope_sources": ["hsv_full", "hist_w1", "full_color_mean_w1", "center_all_mean_w1", "gray_adjacent", "multi_short_mean"],
+  "peak_distance_s": [0.5, 1, 2],
+  "prominence_quantiles": [0.5, 0.75, 0.9],
+  "slope_modes": ["peak", "left50", "left75", "right50", "right75", "both50"],
+  "seed": "S15P31E109-90-v1",
+  "group_folds": 4
+}

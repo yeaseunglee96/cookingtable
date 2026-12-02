@@ -1,0 +1,11 @@
+{
+  "_note": "JSON is valid YAML; kept JSON so run.py needs only the standard library.",
+  "jira": "S15P31E109-124",
+  "base_simulator": "experiments/frame_sampling/20261020_S15P31E109-94_s2_oracle_budget/run.py (data loading, oracle, matching; its own config.yaml selects the S1 candidates)",
+  "tolerances_s": [1, 2, 5],
+  "recommended": {"floor_s": 8, "refine_to_s": 1, "s1_window_s": 2, "s1_step_s": 1},
+  "confirm_offset_s": [1, 2],
+  "uniform_fps": [1],
+  "noise": {"independent_misread_rates": [0.0, 0.05, 0.1, 0.2, 0.3], "burst_misread_rates": [0.1, 0.2], "burst_len_s": 3, "seeds": [0, 1, 2]},
+  "out_of_scope": "stopping interval and score-based allocation belong to S15P31E109-98"
+}

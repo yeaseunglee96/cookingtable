@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "jira": "S15P31E109-105",
+  "status": "completed_with_documented_checkpoint_score_repeatability_failure",
+  "baseline_commit": "8f56c35ac5c3144a8aba0f30c47fa789c78356b0",
+  "local_head_at_start": "ee3956e3322f7d34a3621e9bcb8320395d5c359d",
+  "roles": {
+    "coordinator": "01a157d7-f2de-7542-a802-4d336943ea63",
+    "methodology": "01a157d7-d9ce-7bc1-9100-bd2d84a767c8",
+    "model_development": "01a157d7-f9dc-7220-9aa7-8dcfeea82a01"
+  },
+  "paths": {
+    "contract": "contract/",
+    "model_owner": [
+      "run.py",
+      "config.json",
+      "README.md",
+      "runs/",
+      "source_snapshot/"
+    ],
+    "coordinator": [
+      "coordination.json",
+      "validation/"
+    ]
+  },
+  "validation_intent": [
+    "Compare common full OIDs and reviewed reference hashes",
+    "Validate source-group OOF train/validation/test separation receipts",
+    "Recompute baseline matching under immutable existing candidate predictions",
+    "Independently recompute model metrics and candidate budgets"
+  ],
+  "authorization": {
+    "local_existing_outputs_evaluation": true,
+    "new_training": false,
+    "paid_api": false,
+    "downloads": false,
+    "git_commit_push_merge": false
+  },
+  "artifact_state": "local uncommitted; original reference runs remain read-only",
+  "gpu_at_start": {
+    "name": "RTX 4050 Laptop",
+    "used_mib": 0,
+    "utilization_percent": 0
+  },
+  "paid_model_calls": 0,
+  "run": "20261020_cpu_cross_v1",
+  "frozen_contract_sha256": "3f973359c6ed3ac04f7ce0cbc94a3c0c47f9d794b80cf84452ffae0e234edb93",
+  "results": {
+    "videos": 32,
+    "reviewed_true_segments": 451,
+    "boundaries": 419,
+    "model_selector_and_baseline_variants": 15,
+    "summary_conditions": 180,
+    "video_conditions": 5760,
+    "selector_conditions": 960,
+    "baseline_mismatches": 0,
+    "independent_metric_mismatches": 0,
+    "at_four_candidates_per_minute": {
+      "gemma_kts": {
+        "f1_at_1s": 0.45499505440158255,
+        "f1_at_5s": 0.5776458951533137
+      },
+      "mobile_fusion_native": {
+        "f1_at_1s": 0.3659742828882295,
+        "f1_at_5s": 0.47873392680514343
+      },
+      "mobile_fusion_center_diagnostic": {
+        "f1_at_1s": 0.4411473788328388,
+        "f1_at_5s": 0.5776458951533137
+      }
+    }
+  },
+  "checkpoint_smoke": {
+    "run": "20261020_cpu_weight_smoke_v1",
+    "status": "failed",
+    "videos": 32,
+    "checkpoint_loads": 8,
+    "seed_forwards": 64,
+    "maximum_absolute_score_error": 0.0006195306777954102,
+    "predeclared_absolute_tolerance": 0.00001,
+    "candidate_lists_compared": 192,
+    "candidate_mismatches": 0,
+    "baseline_results_unchanged": true,
+    "observed_original_torch": "2.7.1+cu128",
+    "observed_current_torch": "2.14.1+cpu",
+    "cause": "Unresolved; environment differences observed but causation not established. Failure preserved without threshold change."
+  },
+  "validation": {
+    "hungarian_baseline": "validation/baseline_hungarian.json",
+    "hungarian_cross": "validation/cross_hungarian.json",
+    "methodology_independent": "contract/20261020_cpu_cross_v1_independent_validation.json",
+    "index": "validation/index_registration.json",
+    "experiment_layout_tests_passed": 5,
+    "experiment_index_validation": "passed:45 rows/6 families/414 aliases",
+    "plot": "validation/f1_budget_comparison.png",
+    "plot_visual_qa": "readable; Pretendard font bundled; SVG uses glyph paths"
+  },
+  "configuration": {
+    "executed": "config.json",
+    "layout_mirror": "config.yaml",
+    "mirror_format": "JSON syntax valid in YAML1.2; exact content mirror, not a post-measurement configuration change"
+  },
+  "index_registration": "Task105 row appended; all original preceding bytes preserved; initial unregistered baseline dependency removed only from own depends_on cell",
+  "conclusion": "Native observation-time selection underperforms GemmaKTS as boundary candidates. Prespecified center-only diagnostic narrows the gap without retraining. No equivalence, adoption, untouched generalization or speed claim.",
+  "remaining_research": [
+    "Resolve strict checkpoint score repeatability under a matched environment",
+    "Evaluate boundary-center selection on an independent source-group collection"
+  ],
+  "git_state": "local uncommitted/unpushed; frozen baseline read from Git objects"
+}

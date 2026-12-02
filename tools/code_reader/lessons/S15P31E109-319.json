@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-319",
+  "title": "요리 레벨과 이번 주 진행도",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-319",
+  "snapshot": {
+    "head": "a3fb422480bf02c0ef12437be4a2117bd3cf80bf",
+    "dirty": true,
+    "digest": "f612a0b6e2a41ae02af8ec7b6dd0526bea7eef2d6d70f999b90d0b701de8bdd1",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "lv": {
+      "path": "apps/cooking_app/src/lib/rewards.ts",
+      "sha256": "6be1921b943afae3c642db1fa25d5442388bdcb3190928063c7db38f08a295f7",
+      "start_line": 47,
+      "end_line": 47
+    },
+    "dots": {
+      "path": "apps/cooking_app/src/lib/rewards.ts",
+      "sha256": "6be1921b943afae3c642db1fa25d5442388bdcb3190928063c7db38f08a295f7",
+      "start_line": 55,
+      "end_line": 55
+    },
+    "saved": {
+      "path": "apps/cooking_app/src/app/card.tsx",
+      "sha256": "2343fdc36506dee70e77b17c0c8ffb173df8c895b47f3de0f0a15b9511f08a94",
+      "start_line": 77,
+      "end_line": 77
+    },
+    "first": {
+      "path": "apps/cooking_app/src/app/(tabs)/index.tsx",
+      "sha256": "30881683da00aec749ebe7d5f826093706961445b3404c6d918dcf69bb7f7021",
+      "start_line": 45,
+      "end_line": 45
+    }
+  },
+  "steps": [
+    {
+      "id": "lv",
+      "title": "요리 레벨",
+      "source_ids": [
+        "lv"
+      ],
+      "explanation": "저장한 기록 수로 레벨(1~6)과 칭호(새싹 요리사 → 레시픽 셰프), 다음 레벨까지 남은 편수를 돌려줍니다. 기준은 0·1·3·7·15·30편입니다.",
+      "input": "기록 목록",
+      "output": "{lv, title, toNext}",
+      "reason": "와이어프레임 10의 'Lv.3 집밥 요리사 · Lv.4까지 3편'",
+      "question": "포인트가 아니라 편수인가요?",
+      "answer": "포인트는 배지·미션으로 크게 뛰어서, 꾸준히 찍은 횟수가 더 정직한 기준이라 편수로 정했습니다.",
+      "next": [
+        "dots"
+      ]
+    },
+    {
+      "id": "dots",
+      "title": "이번 주 점",
+      "source_ids": [
+        "dots"
+      ],
+      "explanation": "이번 주 월~일 각각 기록이 있는지와 오늘이 어디인지 돌려줍니다. 날짜는 기록과 같은 현지 YYYY-MM-DD로 비교합니다.",
+      "input": "기록·오늘",
+      "output": "7개 점",
+      "reason": "저장 직후 '연속 기록'이 눈에 보이게(와이어프레임 05b)",
+      "question": "테스트는요?",
+      "answer": "tests/rewards.test.ts에 레벨 경계와 월~일 점 테스트 2개를 더했습니다.",
+      "next": [
+        "saved"
+      ]
+    },
+    {
+      "id": "saved",
+      "title": "저장 후 진행도",
+      "source_ids": [
+        "saved"
+      ],
+      "explanation": "저장 축하 아래에 다음 배지 목표, 이번 주 월~일 점, 주간 랭킹 순위와 바로 위까지 남은 포인트를 보여 주고 누르면 랭킹으로 갑니다.",
+      "input": "기록·미션",
+      "output": "카드",
+      "reason": "저장 순간 다음 목표를 보여 줘 다시 오게",
+      "question": "랭킹의 다른 사람은 진짜인가요?",
+      "answer": "팀 서버 랭킹 연결 전에는 '예시' 참가자와 비교합니다(기존 ranking.ts 규칙).",
+      "next": [
+        "first"
+      ]
+    },
+    {
+      "id": "first",
+      "title": "처음 홈",
+      "source_ids": [
+        "first"
+      ],
+      "explanation": "기록이 하나도 없으면 촬영 카드 대신 '반가워요! 첫 요리를 찍어 볼까요?', 첫 요리 찍기 +50P, 포인트가 쌓이는 3단계, 둘러보기 링크를 보여 줍니다.",
+      "input": "기록 수",
+      "output": "첫 홈 카드",
+      "reason": "와이어프레임 01a",
+      "question": "기록이 생기면요?",
+      "answer": "예전 촬영 카드로 돌아갑니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-319",
+    "walkthrough_id": "S15P31E109-319",
+    "snapshot_digest": "f612a0b6e2a41ae02af8ec7b6dd0526bea7eef2d6d70f999b90d0b701de8bdd1"
+  },
+  "limitations": [
+    "기록장 배지의 획득일·진행도는 다음 묶음",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

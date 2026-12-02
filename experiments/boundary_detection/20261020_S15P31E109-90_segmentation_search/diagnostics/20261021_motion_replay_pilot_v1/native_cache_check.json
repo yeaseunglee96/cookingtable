@@ -1,0 +1,45 @@
+{
+  "video_id": "03c4a9ca683f",
+  "samples": 864,
+  "frame_size": [
+    256,
+    144
+  ],
+  "native_values_checked": 345600,
+  "source_sha256": "8840d089ee3f82a7df1c2256ef175969723ad0974b102f7534fe773cf5bf8dfd",
+  "sample_sha256": "2d4e360a10741b1cf3fcf0a06a5fbf5107855ab2a6b6cb7cf356775d7624934a",
+  "native_timestamps_exact": true,
+  "first_frame_zero": true,
+  "view_layouts_exact": true,
+  "active_fraction_range": [
+    0.0,
+    1.0
+  ],
+  "maximum_hof_value": 69.93524169921875,
+  "maximum_mbh_value": 2.2888472080230713,
+  "replay_frames": 3,
+  "maximum_sampled_serialization_error": 8.927857670926187e-07,
+  "decoder_command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe",
+    "-v",
+    "error",
+    "-threads",
+    "1",
+    "-filter_threads",
+    "1",
+    "-i",
+    "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\video\\0. 박재현\\청경채볶음_720p_03m36s_03c4a9ca683f\\청경채볶음_720p_03m36s_03c4a9ca683f.mp4",
+    "-vf",
+    "fps=4:start_time=0,scale=256:144:flags=area,select='eq(n,0)+eq(n,1)+eq(n,431)+eq(n,432)+eq(n,862)+eq(n,863)'",
+    "-vsync",
+    "0",
+    "-f",
+    "rawvideo",
+    "-pix_fmt",
+    "gray",
+    "-"
+  ],
+  "decoder_stderr": "diagnostics/20261021_motion_replay_pilot_v1/decoder_logs/03c4a9ca683f.err.txt",
+  "decoder_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "seconds": 29.894034500001
+}

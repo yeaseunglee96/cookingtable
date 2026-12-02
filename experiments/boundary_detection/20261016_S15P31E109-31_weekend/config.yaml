@@ -1,0 +1,40 @@
+experiment_id: 20261016_S15P31E109-31_weekend
+jira_key: S15P31E109-31
+run_id: 20261016_initial
+mode: offline
+sample_fps: 2
+final_frame_budget_per_second: [0.25, 0.5, 1.0]
+candidate_diagnostic_per_minute: 3
+candidate_matching_tolerance_seconds: [1, 2, 5]
+score_method_nms_seconds: 4
+pelt_native_min_segment_seconds: 2
+pelt_union_additional_nms: false
+half_union_global_nms: false
+dense_radius_seconds: 2
+guard_interval_seconds: 10
+boundary_observation_max_pair_gap_seconds: 1
+short_addition_label_max_duration_seconds: 5
+window_default_seconds: 5
+development_video_sha256_prefixes: [ae125f5dd5b3, 42eb79bb7b8d]
+reference_types: [human, human_reviewed_ai]
+require_reviewed_completed_matching_csv_json: true
+same_label_splits_as_boundaries: false
+central_ellipse_proxy: [0.5, 0.55, 0.32, 0.35]
+pan_detection_tracking_evaluated: false
+model_policy:
+  generative_model: gemini-3.8-flash
+  thinking_level: medium
+  credential_source: workspace_root/.env
+  no_automatic_model_fallback: true
+  embedding_exception: explicitly_approved_by_user_20261016_for_this_benchmark
+  clip: ViT-B-16/laion2b_s34b_b88k
+  dino: facebook/dinov2-base
+  dino_pooling: normalized_mean_patch_tokens
+  device: cpu
+s2_probe:
+  video_sha256_prefixes: [dccab305e722, ca2f567d41c9, 4dfe8fdaf17a]
+  frame_budget_per_second: 0.25
+  batch_size: 12
+  repeats: 1
+  shortlist: top_two_completed_main_methods_on_development_at_freeze_time
+  taxonomy: coarse_action_categories_via_explicit_label_rules

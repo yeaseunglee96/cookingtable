@@ -1,0 +1,257 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-787",
+  "title": "기존 대시보드 인증을 모집 조회와 선정의 내부 프록시로 연결하는 흐름",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-787",
+  "snapshot": {
+    "head": "3044a87734f7e66ceadb9516ac7bae037e8fda64",
+    "dirty": false,
+    "digest": "6123211daed02c2cd85434e9f713a6f1f4e90340c1f3e05c10db63d63521547f",
+    "mode": "git-blob-hashes"
+  },
+  "sources": {
+    "browser": {
+      "path": "tools/admin_dashboard/recruitment.js",
+      "sha256": "2024195801807f08a5a3ed05cefe1cfe794c1beb7753b8a191f27c0eb4642d10",
+      "start_line": 81,
+      "end_line": 98
+    },
+    "proxy-read": {
+      "path": "infra/network/server/nginx/snippets/k15e109-dashboard-participation.conf",
+      "sha256": "aa7cd03894f81627d39b566b3ace2d5b6f6c5733679de5079fc7259055df4ba5",
+      "start_line": 5,
+      "end_line": 23
+    },
+    "proxy-write": {
+      "path": "infra/network/server/nginx/snippets/k15e109-dashboard-participation.conf",
+      "sha256": "aa7cd03894f81627d39b566b3ace2d5b6f6c5733679de5079fc7259055df4ba5",
+      "start_line": 24,
+      "end_line": 48
+    },
+    "configuration": {
+      "path": "services/app-service/src/main/java/com/robotable/app/DashboardParticipation.java",
+      "sha256": "af92b5cbe2c6753ecb6540e56007f50866c72a1b456201b38738c228b656b6fb",
+      "start_line": 31,
+      "end_line": 53
+    },
+    "authentication": {
+      "path": "services/app-service/src/main/java/com/robotable/app/DashboardParticipation.java",
+      "sha256": "af92b5cbe2c6753ecb6540e56007f50866c72a1b456201b38738c228b656b6fb",
+      "start_line": 70,
+      "end_line": 98
+    },
+    "delegation": {
+      "path": "services/app-service/src/main/java/com/robotable/app/DashboardParticipation.java",
+      "sha256": "af92b5cbe2c6753ecb6540e56007f50866c72a1b456201b38738c228b656b6fb",
+      "start_line": 53,
+      "end_line": 70
+    },
+    "server-tests": {
+      "path": "services/app-service/src/test/java/com/robotable/app/DashboardParticipationTest.java",
+      "sha256": "f7633b776f55cf271f2a630deb9b6cbd94c7de75095a7dc1984ebe8be9120043",
+      "start_line": 48,
+      "end_line": 126
+    },
+    "nginx-tests": {
+      "path": "tools/admin_dashboard/test_dashboard_proxy.py",
+      "sha256": "13768c53ec482740c946361cdefe28e29f8ddd89f97515a5706c11974dbd609d",
+      "start_line": 94,
+      "end_line": 123
+    },
+    "deployment": {
+      "path": "tools/admin_dashboard/handoff/S15P31E109-787/prepare_server_key.py",
+      "sha256": "bdd63a3c29adafca84203b2fe6d098959d59a01bc7b85fde3c15b7329944084e",
+      "start_line": 10,
+      "end_line": 40
+    }
+  },
+  "steps": [
+    {
+      "id": "browser",
+      "title": "1. 브라우저는 기존 Basic 경로만 호출",
+      "source_ids": [
+        "browser"
+      ],
+      "explanation": "기존 토큰 갱신 호출을 없애고 같은 origin의 /admin/api/participation만 조회합니다. Bearer나 서버 키를 만들거나 저장하지 않습니다.",
+      "input": "기존 대시보드 인증 브라우저",
+      "output": "모집 응답 또는 연락처 없는 오류 화면",
+      "reason": "Google 재로그인을 요구하지 않으면서 서버 비밀을 브라우저에 주지 않습니다.",
+      "question": "이 단계의 인증 또는 개인정보 경계를 확인했나요?",
+      "answer": "Google 재로그인을 요구하지 않으면서 서버 비밀을 브라우저에 주지 않습니다.",
+      "next": [
+        "proxy-read"
+      ]
+    },
+    {
+      "id": "proxy-read",
+      "title": "2. Nginx가 Basic 검증 후 헤더를 다시 구성",
+      "source_ids": [
+        "proxy-read"
+      ],
+      "explanation": "기존 htpasswd 검사를 통과한 요청에만 서버 키와 실제 Basic 사용자를 넣어 loopback으로 전달합니다. 브라우저 헤더를 그대로 넘기지 않습니다.",
+      "input": "Basic 인증된 GET",
+      "output": "서버 키·실제 actor만 있는 내부 요청",
+      "reason": "브라우저의 위조 키·actor·Authorization·Cookie가 내부 권한으로 이어지지 않게 합니다.",
+      "question": "이 단계의 인증 또는 개인정보 경계를 확인했나요?",
+      "answer": "브라우저의 위조 키·actor·Authorization·Cookie가 내부 권한으로 이어지지 않게 합니다.",
+      "next": [
+        "proxy-write"
+      ]
+    },
+    {
+      "id": "proxy-write",
+      "title": "3. 선정·취소는 정확한 UUID 경로만 전달",
+      "source_ids": [
+        "proxy-write"
+      ],
+      "explanation": "POST·DELETE만 허용하고 Origin과 JSON 형식을 서버로 전달합니다. 임의 관리자 경로를 프록시하지 않으며 공개 /internal/dashboard/는 404입니다.",
+      "input": "선정/취소 UUID와 JSON",
+      "output": "제한된 내부 URL 요청",
+      "reason": "일반 관리자 프록시나 공개 내부 경로로 넓어지지 않게 합니다.",
+      "question": "이 단계의 인증 또는 개인정보 경계를 확인했나요?",
+      "answer": "일반 관리자 프록시나 공개 내부 경로로 넓어지지 않게 합니다.",
+      "next": [
+        "configuration"
+      ]
+    },
+    {
+      "id": "configuration",
+      "title": "4. 키 파일과 정확한 사이트 설정",
+      "source_ids": [
+        "configuration"
+      ],
+      "explanation": "키 파일이 없도록 설정하면 내부 기능만 503으로 닫힙니다. 설정된 키 길이·문자와 Origin 형식을 검증하고 키를 출력하지 않습니다.",
+      "input": "서버 전용 키 파일과 사이트 Origin",
+      "output": "검증된 메모리 키 또는 시작 실패",
+      "reason": "브라우저 자산·환경 값에 서버 키를 실수로 넣지 않습니다.",
+      "question": "이 단계의 인증 또는 개인정보 경계를 확인했나요?",
+      "answer": "브라우저 자산·환경 값에 서버 키를 실수로 넣지 않습니다.",
+      "next": [
+        "authentication"
+      ]
+    },
+    {
+      "id": "authentication",
+      "title": "5. loopback·키·actor·Origin 확인",
+      "source_ids": [
+        "authentication"
+      ],
+      "explanation": "실제 연결 peer를 검사하고 X-Forwarded-For를 믿지 않습니다. 키는 일정 시간 비교하며 actor는 한 값만 받습니다. 변경 요청은 정확한 Origin과 JSON이어야 합니다.",
+      "input": "Nginx 내부 요청",
+      "output": "dashboard-basic 사용자 또는 거부",
+      "reason": "서버 내부 인증과 브라우저 CSRF 방어가 모두 끝난 뒤에만 기존 API를 호출합니다.",
+      "question": "이 단계의 인증 또는 개인정보 경계를 확인했나요?",
+      "answer": "서버 내부 인증과 브라우저 CSRF 방어가 모두 끝난 뒤에만 기존 API를 호출합니다.",
+      "next": [
+        "delegation"
+      ]
+    },
+    {
+      "id": "delegation",
+      "title": "6. 기존 개인정보·선정 거래 bean에 위임",
+      "source_ids": [
+        "delegation"
+      ],
+      "explanation": "인증 뒤 기존 ParticipationAdmin bean의 조회·선정·취소를 호출합니다. 공개 API의 Caller ADMIN JWT 경로를 바꾸지 않습니다. 다른 bean을 통해 기존 거래 프록시를 호출합니다.",
+      "input": "검증된 Basic actor와 기존 입력 DTO",
+      "output": "기존 no-store 응답·감사 이력",
+      "reason": "동일한 복호화·폐기·선정 상한·중복 규칙을 복제하지 않고 재사용합니다.",
+      "question": "이 단계의 인증 또는 개인정보 경계를 확인했나요?",
+      "answer": "동일한 복호화·폐기·선정 상한·중복 규칙을 복제하지 않고 재사용합니다.",
+      "next": [
+        "server-tests"
+      ]
+    },
+    {
+      "id": "server-tests",
+      "title": "7. 서버 거부와 공개 경로 회귀 검증",
+      "source_ids": [
+        "server-tests"
+      ],
+      "explanation": "합성 키로 미설정·위조·외부 peer·actor·Origin 거부와 정상 위임을 검사합니다. 공개 API가 내부 헤더를 ADMIN 대신 받지 않는지도 확인합니다.",
+      "input": "11개 보안·설정 사례",
+      "output": "실패 0의 로컬 JUnit 결과",
+      "reason": "실제 DB나 신청자 개인정보를 검증에 사용하지 않습니다.",
+      "question": "이 단계의 인증 또는 개인정보 경계를 확인했나요?",
+      "answer": "실제 DB나 신청자 개인정보를 검증에 사용하지 않습니다.",
+      "next": [
+        "nginx-tests"
+      ]
+    },
+    {
+      "id": "nginx-tests",
+      "title": "8. 실제 Nginx로 헤더와 URI 확인",
+      "source_ids": [
+        "nginx-tests"
+      ],
+      "explanation": "격리된 Nginx와 합성 Java upstream을 사용해 인증 거부·위조 헤더 제거·JSON 전달·임의 경로 차단을 검사합니다. 운영 컨테이너를 건드리지 않습니다.",
+      "input": "테스트 전용 Basic 자격·합성 요청",
+      "output": "4개 통과 결과",
+      "reason": "단순 설정 문자열 검사와 실제 프록시 동작 검증을 구분합니다.",
+      "question": "이 단계의 인증 또는 개인정보 경계를 확인했나요?",
+      "answer": "단순 설정 문자열 검사와 실제 프록시 동작 검증을 구분합니다.",
+      "next": [
+        "deployment"
+      ]
+    },
+    {
+      "id": "deployment",
+      "title": "9. 운영 키와 후보 소스 준비",
+      "source_ids": [
+        "deployment"
+      ],
+      "explanation": "운영 담당자가 Linux root로 실행하면 전용 키를 출력 없이 만들거나 재사용하고 제한된 파일 권한으로 Nginx에 전달합니다. 서비스를 재시작하지 않습니다.",
+      "input": "담당자가 실행하는 서버 준비 도구",
+      "output": "전용 비밀 파일·설정 이름",
+      "reason": "운영 적용은 조율 세션이 후보 JAR·nginx -t·실제 수락을 확인한 뒤 수행합니다.",
+      "question": "이 단계의 인증 또는 개인정보 경계를 확인했나요?",
+      "answer": "운영 적용은 조율 세션이 후보 JAR·nginx -t·실제 수락을 확인한 뒤 수행합니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "to": "proxy-read",
+      "kind": "http",
+      "source_ids": [
+        "browser",
+        "proxy-read"
+      ],
+      "explanation": "동일 origin Basic 보호 API 조회",
+      "from": "browser"
+    },
+    {
+      "to": "authentication",
+      "kind": "http",
+      "source_ids": [
+        "proxy-read",
+        "authentication"
+      ],
+      "explanation": "loopback 내부 인증",
+      "from": "proxy-read"
+    },
+    {
+      "to": "authentication",
+      "kind": "calls",
+      "source_ids": [
+        "delegation",
+        "authentication"
+      ],
+      "explanation": "기존 API 호출 전에 검증",
+      "from": "delegation"
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-787",
+    "walkthrough_id": "S15P31E109-787",
+    "snapshot_digest": "6123211daed02c2cd85434e9f713a6f1f4e90340c1f3e05c10db63d63521547f"
+  },
+  "limitations": [
+    "서버 11개·기존 JWT 7개·실제 Nginx 4개는 합성 자격·요청으로 검증했습니다. 실제 운영 개인정보·선정·취소는 실행하지 않았습니다.",
+    "기존 ParticipationAdmin의 SQL·트랜잭션은 수정하지 않았고 이번 검증은 새 경계와 위임을 검사했습니다. 실제 운영 DB 수락 검증은 별도입니다.",
+    "배포 후보는 운영 소스 a2f8e2a677에 새 클래스만 얹은 JAR입니다. MR 기준 origin/master와 후보 운영 기준은 구분합니다.",
+    "운영 배포·병합은 이 세션에서 수행하지 않았습니다."
+  ]
+}

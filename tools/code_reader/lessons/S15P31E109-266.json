@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-266",
+  "title": "앱 서비스 뼈대는 기록·단계 수정·랭킹을 어떻게 처리하는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-266",
+  "snapshot": {
+    "head": "888753a8c495e455ac6424a7f6f542bb2742b8f9",
+    "dirty": true,
+    "digest": "be8233fa7119cc2c9fe3b7a6caf45a7d3c205733dd1a4ca07574af275170be27",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "records": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "f9a16e09a00c0d3d38a62f9f6db0581c1fabb4f00b79dcc2eff6652d0308207c",
+      "start_line": 67,
+      "end_line": 83
+    },
+    "steps": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "f9a16e09a00c0d3d38a62f9f6db0581c1fabb4f00b79dcc2eff6652d0308207c",
+      "start_line": 100,
+      "end_line": 122
+    },
+    "rank": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "f9a16e09a00c0d3d38a62f9f6db0581c1fabb4f00b79dcc2eff6652d0308207c",
+      "start_line": 132,
+      "end_line": 147
+    }
+  },
+  "steps": [
+    {
+      "id": "records",
+      "title": "기록 저장과 한 번만 주는 점수",
+      "source_ids": [
+        "records"
+      ],
+      "explanation": "앱의 기록 id(clientId)로 저장합니다. 같은 id를 다시 보내면 INSERT … ON CONFLICT로 같은 행을 갱신하므로 재전송해도 기록이 하나입니다. 점수는 award()가 score_event에 dedupe_key('record:<id>', 'mark:<id>')로 넣고, 이미 있으면 DO NOTHING이라 두 번 주지 않습니다. 이번에 새로 받은 점수만 awarded로 돌려줍니다.",
+      "input": "X-Owner-Id 헤더, 기록 정보",
+      "output": "record_id, awarded 목록",
+      "reason": "휴대폰 네트워크가 불안정해 같은 저장을 다시 보내도 안전하게 합니다.",
+      "question": "X-Owner-Id는 운영에서도 쓰나요?",
+      "answer": "아니요. 로컬 뼈대 전용이며, 장효준님과 정할 운영 인증으로 바꿉니다.",
+      "next": [
+        "steps"
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "사용자 단계 수정: 버전으로 쌓기",
+      "source_ids": [
+        "steps"
+      ],
+      "explanation": "기록을 FOR UPDATE로 잠그고 단계 시간을 검사한 뒤(순서·겹침·영상 길이, checkSteps), 앱이 알고 있던 최신 버전(base_revision)이 서버 최신과 같을 때만 새 버전을 넣습니다. 다르면 409로 '다른 기기에서 먼저 고침'을 알립니다. 고친 단계가 있으면 기록당 한 번 +50점입니다. 이전 버전은 지우지 않습니다.",
+      "input": "기록, base_revision, analyzer, steps",
+      "output": "revision, fixed_count, awarded",
+      "reason": "팀에 가장 중요한 사람 검수 후보 데이터를 덮어쓰지 않고 출처와 함께 쌓습니다. Dataset 라벨로 자동 승격하지 않습니다.",
+      "question": "잠금은 왜?",
+      "answer": "두 기기에서 동시에 보내도 같은 버전 번호가 두 번 생기지 않게 합니다.",
+      "next": [
+        "rank"
+      ]
+    },
+    {
+      "id": "rank",
+      "title": "주간 랭킹",
+      "source_ids": [
+        "rank"
+      ],
+      "explanation": "요청한 날짜가 속한 주의 월요일을 구해 weekly_score 뷰(배지 제외 점수 합계)에서 rank() 순위를 매기고, 상위 N명과 내 순위를 돌려줍니다. 기록이 없으면 내 순위는 마지막+1, 점수 0입니다.",
+      "input": "주(선택), limit",
+      "output": "week_start, top, me",
+      "reason": "앱의 예시 참가자 랭킹을 실제 사용자 순위로 바꿀 자리입니다.",
+      "question": "동점은?",
+      "answer": "rank()라 같은 순위를 받고, 이름순으로 나열합니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "records",
+      "to": "rank",
+      "kind": "data_flow",
+      "source_ids": [
+        "records",
+        "rank"
+      ],
+      "explanation": "기록 저장이 score_event를 쌓고 랭킹이 그것을 합산합니다."
+    },
+    {
+      "from": "steps",
+      "to": "rank",
+      "kind": "data_flow",
+      "source_ids": [
+        "steps",
+        "rank"
+      ],
+      "explanation": "단계 고침 점수도 같은 score_event로 들어갑니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-266",
+    "walkthrough_id": "S15P31E109-266",
+    "snapshot_digest": "be8233fa7119cc2c9fe3b7a6caf45a7d3c205733dd1a4ca07574af275170be27"
+  },
+  "limitations": [
+    "검증: mvnw test — 임시 PostgreSQL 16 + Flyway V1 + 실제 HTTP로 통합 시험 4개 통과(닉네임 중복 409·미등록 401, 재저장 시 점수 한 번, 단계 버전 쌓기·409 충돌·422 겹침·404 남의 기록, 주간 합계·지난주 제외·순위). 로컬 전용(X-Owner-Id), 서버 배포·운영 인증 없음.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "at": "2026-10-26T02:07:26.549489+00:00",
+  "jira": "S15P31E109-200",
+  "schema": "exposure-correction-v1",
+  "historical_test4": {
+    "finding": "Task128 performed test4 evaluation after frozen validation selection and published results. Task193 did not newly evaluate those four. Current test4 selection exclusion does not imply historical non-exposure. Do not claim an independent holdout.",
+    "evidence": [
+      {
+        "path": "experiments/boundary_detection/20261022_S15P31E109-128_modular_ai50/README.md",
+        "sha256": "da013c7960bab15b5c6dc07686f1477726be29ca73639b4319c282f13b180e6e",
+        "bytes": 8746,
+        "last_commit": "f1724067e14558b652511a434ed7d795ce192ec0",
+        "head_blob": "fb253308b4aaf157a4a64c3ca6b60da9f8fedce3",
+        "contents_read_this_audit": true
+      },
+      {
+        "path": "experiments/boundary_detection/20261022_S15P31E109-128_modular_ai50/reports/worker2.md",
+        "sha256": "d5ee254e299cd6c996bf7e33818f709543a0df98dda5ae990a7fb50e45614fd2",
+        "bytes": 15596,
+        "last_commit": "f1724067e14558b652511a434ed7d795ce192ec0",
+        "head_blob": "50bc8f5c80ab5212a44b572f204adaab55144222",
+        "contents_read_this_audit": true
+      },
+      {
+        "path": "experiments/boundary_detection/20261022_S15P31E109-128_modular_ai50/runs/ai50_fixed400_v1/selection.json",
+        "sha256": "d445e3a532b4f1381c99c3b1433a0e41401b3a166ff23958bb35aaa020f4242b",
+        "bytes": 3262,
+        "last_commit": "f1724067e14558b652511a434ed7d795ce192ec0",
+        "head_blob": "d2335e603d8b4a84f9ffdf5bae6864ff4e24fba7",
+        "contents_read_this_audit": false
+      },
+      {
+        "path": "experiments/boundary_detection/20261022_S15P31E109-128_modular_ai50/runs/ai50_fixed400_v1/test_results.json",
+        "sha256": "0a707f9815947335776cb0671efb6cccbef73f36aa11e95052fc4ccff3769267",
+        "bytes": 231983,
+        "last_commit": "f1724067e14558b652511a434ed7d795ce192ec0",
+        "head_blob": "2a66c18d32208e1216a8ed7e55a1d62c9c9ad2d1",
+        "contents_read_this_audit": false
+      }
+    ],
+    "new_test_metric_values_read": false
+  },
+  "new_clip_vs_original_correction": {
+    "fresh_clips": 64,
+    "distinct_originals_in_fresh_clips": 52,
+    "originals_absent_from_ai50": 50,
+    "already_ai50_originals_with_additional_clips": [
+      "57cdbfbf6967785cb6986571cfa39eef41baf04b6fed38a7d4b16faa750807d1",
+      "8aedc4945b53efa3f983d9025925577b2fbd1dbbc301352289993f49b61127a1"
+    ],
+    "by_split": {
+      "train": {
+        "fresh_clips": 61,
+        "originals_absent_from_ai50": 47,
+        "all_originals_in_fresh_clips": 49
+      },
+      "validation": {
+        "fresh_clips": 3,
+        "originals_absent_from_ai50": 3,
+        "all_originals_in_fresh_clips": 3
+      },
+      "test": {
+        "fresh_clips": 0,
+        "originals_absent_from_ai50": 0,
+        "all_originals_in_fresh_clips": 0
+      }
+    },
+    "correction": "64 new clips span52 originals:50 newly added originals plus2 previously known train originals. Earlier 64clips/50originals shorthand counted added originals only; no group leakage introduced."
+  },
+  "allocation_v1_failure": {
+    "phase": "allocation summary before any quality/feature compute",
+    "cause": "filtered null prior_ai50_split using a display string new_to_ai50, producing an empty list; max() raised ValueError",
+    "corrective_action": "allocation_v2 identifies membership by exact clip id against original AI50 dataset; failed v1 directory preserved"
+  },
+  "final6": {
+    "registry": "unknown",
+    "disjointness_guaranteed": false,
+    "usage": "AI100 development comparison only, never official final evaluation; no separate final dataset opened"
+  },
+  "exposure_limit": "Flora output filenames establish some prior inference exposure; no-result clips are not established fresh. Annotation generation itself exposed all inputs to an AI provider. Historical result content and model-selection influence beyond documented records not exhaustively established."
+}

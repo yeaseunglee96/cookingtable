@@ -1,0 +1,300 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-376-ai100-reference",
+  "title": "Luna 1초 판독 기준을 S1이 얼마나 재현하는지 재는 벤치마크 코드 읽기",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-376",
+  "issues": [
+    {
+      "key": "S15P31E109-376",
+      "relation": "작업"
+    }
+  ],
+  "snapshot": {
+    "head": "b2e1637c47b358ce728bb07cc7696d177af5d715",
+    "dirty": false,
+    "digest": "dea1d04874f0060eee74a2de8c6b11fa1f1187f0211ae5ffe7309b348c54cbb1",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "split": {
+      "path": "experiments/boundary_detection/20261102_ai100_luna_reference_benchmark/bench.py",
+      "sha256": "4edf823accb39b8bf5499a233be5178f5f85f7c2862984f61a005ba69baf7270",
+      "start_line": 56,
+      "end_line": 61
+    },
+    "ref": {
+      "path": "experiments/boundary_detection/20261102_ai100_luna_reference_benchmark/bench.py",
+      "sha256": "4edf823accb39b8bf5499a233be5178f5f85f7c2862984f61a005ba69baf7270",
+      "start_line": 76,
+      "end_line": 90
+    },
+    "peaks": {
+      "path": "experiments/boundary_detection/20261102_ai100_luna_reference_benchmark/bench.py",
+      "sha256": "4edf823accb39b8bf5499a233be5178f5f85f7c2862984f61a005ba69baf7270",
+      "start_line": 149,
+      "end_line": 172
+    },
+    "frozen": {
+      "path": "experiments/boundary_detection/20261102_ai100_luna_reference_benchmark/bench.py",
+      "sha256": "4edf823accb39b8bf5499a233be5178f5f85f7c2862984f61a005ba69baf7270",
+      "start_line": 244,
+      "end_line": 252
+    },
+    "methods": {
+      "path": "experiments/boundary_detection/20261102_ai100_luna_reference_benchmark/bench.py",
+      "sha256": "4edf823accb39b8bf5499a233be5178f5f85f7c2862984f61a005ba69baf7270",
+      "start_line": 255,
+      "end_line": 288
+    },
+    "kts": {
+      "path": "experiments/boundary_detection/20261102_ai100_luna_reference_benchmark/bench.py",
+      "sha256": "4edf823accb39b8bf5499a233be5178f5f85f7c2862984f61a005ba69baf7270",
+      "start_line": 128,
+      "end_line": 146
+    },
+    "summary": {
+      "path": "experiments/boundary_detection/20261102_ai100_luna_reference_benchmark/bench.py",
+      "sha256": "4edf823accb39b8bf5499a233be5178f5f85f7c2862984f61a005ba69baf7270",
+      "start_line": 185,
+      "end_line": 218
+    },
+    "luna": {
+      "path": "experiments/boundary_detection/20261102_ai100_luna_reference_benchmark/run_luna_local.py",
+      "sha256": "6847f4c3bebbe7a08fb17fbb33cee4f4a700f4d1fb72ca44010e6bf983496a59",
+      "start_line": 29,
+      "end_line": 51
+    }
+  },
+  "steps": [
+    {
+      "id": "split",
+      "title": "1. 시험 20클립을 고정하고 나머지를 개발로 쓰기",
+      "source_ids": [
+        "split"
+      ],
+      "explanation": "split은 split.json을 읽어 시험 20클립(376이 고정한 selection_ai100_real.json)과 개발 101클립을 돌려줍니다. 시험 클립과 출처가 같은 8클립은 split.json을 만들 때 이미 빠졌습니다.",
+      "input": "split.json",
+      "output": "{dev: [...], test: [...]} 클립 목록",
+      "reason": "설정은 개발에서만 고르고 시험은 한 번만 채점하려고",
+      "question": "시험 클립과 출처가 같은 클립을 왜 개발에서도 뺐나요?",
+      "answer": "같은 유튜브 영상에서 자른 클립은 화면이 비슷해서, 개발에서 고른 설정이 시험에 유리하게 새어 들어갈 수 있기 때문입니다.",
+      "next": [
+        "ref"
+      ]
+    },
+    {
+      "id": "ref",
+      "title": "2. 기준 강도: Luna 1초 판독 라벨만, S1 없음",
+      "source_ids": [
+        "ref"
+      ],
+      "explanation": "luna_part는 Luna 라벨에서 대상과 행위가 바뀐 곳(3초 평활)에 가중치를 주고, 라벨 글(대상, 동사+대상)의 CLIP 글 의미 거리를 더합니다. ref_score는 이것을 120장 1초 판독(b120f)에 적용한 값이 곧 기준이고, ref376_score만 S1 항을 더합니다.",
+      "input": "클립 id, 초 수 n, 판독 종류(b120f·rr·e3·sim3 등)",
+      "output": "초마다 경계 강도 배열",
+      "reason": "S1을 기준에 넣으면 S1이 자기 자신과 비교되는 순환이 생기기 때문에",
+      "question": "ref376_score로 낸 점수는 왜 '순환'이라고 표시하나요?",
+      "answer": "기준 안에 S1(CLIP 창 3초) 항이 들어 있어서, S1 방법이 그 기준과 겹치는 만큼 점수가 부풀기 때문입니다.",
+      "next": [
+        "peaks"
+      ]
+    },
+    {
+      "id": "peaks",
+      "title": "3. 강도를 분당 개수만큼 경계로 바꾸고 맞추기",
+      "source_ids": [
+        "peaks"
+      ],
+      "explanation": "k_of는 분당 개수 d와 길이 n으로 경계 수 k를 정합니다. peaks는 lab.pick으로 2초 억제하며 봉우리 k개를 고르고, counts는 369 match_boundaries(±2초 일대일)로 맞은 수를 셉니다. random_counts는 같은 k개를 고르게 뽑기를 200번 반복한 평균입니다.",
+      "input": "강도 배열, n, 기준 경계",
+      "output": "{분당 개수: (맞은 수, 예측 수, 기준 수)}",
+      "reason": "방법마다 경계 수를 같게 맞춰 정밀도와 재현율을 한 F1로 비교하려고",
+      "question": "무작위 시드에 클립 id와 분당 개수를 넣는 이유는?",
+      "answer": "실행 순서가 바뀌어도 같은 클립·같은 굵기에는 늘 같은 무작위 경계가 나오게 해서 결과를 다시 만들 수 있게 하려는 것입니다.",
+      "next": [
+        "frozen"
+      ]
+    },
+    {
+      "id": "frozen",
+      "title": "4. 기준 경계를 파일로 고정하기(정정)",
+      "source_ids": [
+        "frozen"
+      ],
+      "explanation": "CLIP 글 인코더를 GPU 묶음으로 돌리면 실행마다 기준 봉우리가 아주 조금 달라졌습니다(시험 6,338개 중 15개). --frozen-ref를 주면 runs/ref/reference_boundaries.json의 경계를 그대로 써서 모든 실행이 같은 기준으로 채점됩니다.",
+      "input": "클립 id, n, (선택) 고정 기준 파일",
+      "output": "분당 개수별 기준 경계",
+      "reason": "다른 세션과 다시 돌린 실행이 같은 기준을 쓰도록",
+      "question": "정정 실행으로 결론이 바뀌었나요?",
+      "answer": "아니요. 모든 값 차이가 0.002 이하였고 판정도 같았습니다. 결과는 runs/test_frozenref에 있습니다.",
+      "next": [
+        "methods"
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "5. 방법 후보를 모두 만들어 채점하기",
+      "source_ids": [
+        "methods"
+      ],
+      "explanation": "gather는 클립마다 기준 경계, 무작위, 위쪽 기준(같은 설정 다시 읽기 rr 등)을 계산하고, 후보 방법(CLIP 창 바뀜 s1cos, CLIP·KTS, Luna 3초마다+S1, Luna 1초+S1 lfuse)을 같은 기준으로 채점합니다.",
+      "input": "클립 목록",
+      "output": "rows[기준][방법][클립] 맞은 수 표",
+      "reason": "모든 방법을 같은 기준·같은 경계 수로 줄 세우려고",
+      "question": "개발에서 고른 설정은 어디에 고정되나요?",
+      "answer": "choice.json입니다. test 단계는 choice.json이 커밋되지 않았으면 실행을 거부합니다.",
+      "next": [
+        "kts"
+      ]
+    },
+    {
+      "id": "kts",
+      "title": "6. KTS는 271 실험 코드를 그대로 불러 쓰기",
+      "source_ids": [
+        "kts"
+      ],
+      "explanation": "kts271_all은 271 실험 run.py의 코사인 KTS(kts_all_counts)를 importlib로 불러 절단 수 0..k 결과를 한 번에 얻고, kts271_peaks는 절단 j를 경계 j-0.5초로 바꿉니다.",
+      "input": "1초 임베딩 [n, 차원], 최소 구간 길이",
+      "output": "분당 개수별 경계",
+      "reason": "KTS 구현을 새로 쓰지 않고 저장소에 있는 것과 같게 하려고",
+      "question": "짧은 클립에서 필요한 절단 수가 가능한 수보다 크면?",
+      "answer": "min(k, 가능한 최대 절단 수)로 줄입니다. 그래서 짧은 클립은 예측 수가 기준보다 적을 수 있습니다.",
+      "next": [
+        "summary"
+      ]
+    },
+    {
+      "id": "summary",
+      "title": "7. 위치 비율과 부트스트랩 구간",
+      "source_ids": [
+        "summary"
+      ],
+      "explanation": "summarize는 굵기별 F1을 듬성(1·2), 4개, 자세히(6·8·12)로 평균 내고, 위치 비율 (방법-무작위)/(위쪽-무작위)을 계산합니다. 클립을 2000번 다시 뽑아 95% 구간을 냅니다.",
+      "input": "방법별·무작위·위쪽 기준 맞은 수 표",
+      "output": "{방법: {d1..d12, sparse, dense, ratio_*: {v, ci}}}",
+      "reason": "사전 등록 판정(구간 위 끝 0.5 미만이면 한계, 아래 끝 0.8 이상이면 충분)에 쓰려고",
+      "question": "부트스트랩에서 무작위와 위쪽 기준도 같이 다시 뽑나요?",
+      "answer": "네. stats(sample)이 같은 표본으로 방법·무작위·위쪽 기준을 모두 다시 계산하므로 비율의 불확실성이 함께 반영됩니다.",
+      "next": [
+        "luna"
+      ]
+    },
+    {
+      "id": "luna",
+      "title": "8. Luna 판독 실행 감싸개",
+      "source_ids": [
+        "luna"
+      ],
+      "explanation": "run_luna_local.py는 369 run_luna.py를 고치지 않고 프레임 함수만 바꿉니다. c0의 _done.json을 기다리고, 370의 장수와 1장 넘게 다르면 멈추며, 확인 결과를 runs/frame_check.jsonl에 남깁니다.",
+      "input": "클립 id",
+      "output": "1fps 프레임 파일 목록",
+      "reason": "다시 읽기·3초마다 판독이 370과 같은 프레임을 보게 하려고",
+      "question": "장수가 2장 이상 다르면 어떻게 되나요?",
+      "answer": "RuntimeError로 그 클립 판독을 멈춥니다. 실제로는 121클립 모두 장수가 정확히 같았습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "split",
+      "to": "ref",
+      "kind": "reading_order",
+      "source_ids": [
+        "split"
+      ]
+    },
+    {
+      "from": "ref",
+      "to": "peaks",
+      "kind": "reading_order",
+      "source_ids": [
+        "ref"
+      ]
+    },
+    {
+      "from": "peaks",
+      "to": "frozen",
+      "kind": "reading_order",
+      "source_ids": [
+        "peaks"
+      ]
+    },
+    {
+      "from": "frozen",
+      "to": "methods",
+      "kind": "reading_order",
+      "source_ids": [
+        "frozen"
+      ]
+    },
+    {
+      "from": "methods",
+      "to": "kts",
+      "kind": "reading_order",
+      "source_ids": [
+        "methods"
+      ]
+    },
+    {
+      "from": "kts",
+      "to": "summary",
+      "kind": "reading_order",
+      "source_ids": [
+        "kts"
+      ]
+    },
+    {
+      "from": "summary",
+      "to": "luna",
+      "kind": "reading_order",
+      "source_ids": [
+        "summary"
+      ]
+    },
+    {
+      "from": "ref",
+      "to": "peaks",
+      "kind": "data_flow",
+      "source_ids": [
+        "ref",
+        "frozen"
+      ]
+    },
+    {
+      "from": "methods",
+      "to": "kts",
+      "kind": "calls",
+      "source_ids": [
+        "methods"
+      ]
+    },
+    {
+      "from": "methods",
+      "to": "frozen",
+      "kind": "calls",
+      "source_ids": [
+        "methods"
+      ]
+    },
+    {
+      "from": "methods",
+      "to": "peaks",
+      "kind": "calls",
+      "source_ids": [
+        "methods"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-376-ai100-reference",
+    "walkthrough_id": "S15P31E109-376-ai100-reference",
+    "snapshot_digest": "dea1d04874f0060eee74a2de8c6b11fa1f1187f0211ae5ffe7309b348c54cbb1"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "375 lab.py·zeroshot.py, 369 run_luna.py·ek_eval, 271 run.py는 고치지 않고 불러 쓰므로 이 자료에서 다시 설명하지 않습니다.",
+    "프레임·임베딩·Luna 판독 원본은 저장소 밖 shared-data에 있어 이 자료만으로 다시 실행할 수 없습니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

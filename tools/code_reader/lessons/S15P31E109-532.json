@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-532",
+  "title": "인스타그램 캐러셀 게시 전 처리 완료 대기",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-532",
+  "snapshot": {
+    "head": "8960fcddf6d32bf46496e20eeab568e465370a6f",
+    "dirty": false,
+    "digest": "599f1ddb3eada13954fa5fb981420dc3116d066a3bcc4840da02833e511d3f37",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "carousel": {
+      "path": "services/app-service/src/main/java/com/robotable/app/InstagramPublish.java",
+      "sha256": "b970091e6868cf5d52bb7c85877ab2d0bf26a3185a35df43b2ce2aee2b48c847",
+      "start_line": 229,
+      "end_line": 251,
+      "commit": "8960fcddf6d32bf46496e20eeab568e465370a6f"
+    }
+  },
+  "steps": [
+    {
+      "id": "carousel",
+      "title": "1. 캐러셀 컨테이너를 만든 뒤 FINISHED까지 기다리기",
+      "source_ids": [
+        "carousel"
+      ],
+      "explanation": "carousel()은 사진마다 자식 컨테이너를 만들고 CAROUSEL 컨테이너를 만든 뒤 finish()로 media_publish를 부릅니다. 그 사이에 릴스·스토리와 같은 waitFinished()를 넣어, Instagram이 사진을 다 처리한 뒤에 게시합니다.",
+      "input": "자식 사진 컨테이너 ID 목록",
+      "output": "게시된 게시물 주소",
+      "reason": "2026-11-10 사진 9장 캐러셀이 9007 Media ID is not available로 거절됨(서버 로그)",
+      "question": "처리가 끝나지 않으면?",
+      "answer": "waitFinished가 3초 간격으로 최대 60번 상태를 보고, ERROR·EXPIRED면 502를 돌려줍니다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-532",
+    "walkthrough_id": "S15P31E109-532",
+    "snapshot_digest": "599f1ddb3eada13954fa5fb981420dc3116d066a3bcc4840da02833e511d3f37"
+  },
+  "issues": [
+    {
+      "key": "S15P31E109-532",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-532",
+      "relation": "이 작업"
+    }
+  ],
+  "limitations": [
+    "Instagram 실제 게시는 배포 뒤 휴대폰으로 확인합니다."
+  ]
+}

@@ -1,0 +1,443 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-557",
+  "title": "전체 QA에서 찾은 앱 버그 10건 수정 (기록 전송·삭제·로그인 복귀·없는 기록 화면 등)",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-557",
+  "snapshot": {
+    "head": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307",
+    "dirty": false,
+    "digest": "e1bbf0481f5a2a77c31ae0d94988c6268acdffc381e80cc6a697616d215002d4",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "retry-once": {
+      "path": "apps/cooking_app/src/lib/state.tsx",
+      "sha256": "a9bd33f7448600a8d27861996b8ef664d29753b05c112f30668a463897d02659",
+      "start_line": 96,
+      "end_line": 110,
+      "commit": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307"
+    },
+    "merge-run": {
+      "path": "apps/cooking_app/src/lib/syncqueue.ts",
+      "sha256": "0c30a26f99fc8699d4242bfa7856b6d9efab23067686ec659645df1d82eaf50a",
+      "start_line": 38,
+      "end_line": 52,
+      "commit": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307"
+    },
+    "flush": {
+      "path": "apps/cooking_app/src/lib/syncqueue.ts",
+      "sha256": "0c30a26f99fc8699d4242bfa7856b6d9efab23067686ec659645df1d82eaf50a",
+      "start_line": 18,
+      "end_line": 36,
+      "commit": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307"
+    },
+    "retry-loop": {
+      "path": "apps/cooking_app/src/lib/state.tsx",
+      "sha256": "a9bd33f7448600a8d27861996b8ef664d29753b05c112f30668a463897d02659",
+      "start_line": 59,
+      "end_line": 73,
+      "commit": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307"
+    },
+    "sync-to-service": {
+      "path": "apps/cooking_app/src/lib/state.tsx",
+      "sha256": "a9bd33f7448600a8d27861996b8ef664d29753b05c112f30668a463897d02659",
+      "start_line": 151,
+      "end_line": 158,
+      "commit": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307"
+    },
+    "sync-note": {
+      "path": "apps/cooking_app/src/lib/syncqueue.ts",
+      "sha256": "0c30a26f99fc8699d4242bfa7856b6d9efab23067686ec659645df1d82eaf50a",
+      "start_line": 54,
+      "end_line": 60,
+      "commit": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307"
+    },
+    "deleted-lib": {
+      "path": "apps/cooking_app/src/lib/deleted.ts",
+      "sha256": "1175545b3a89ec8addd0282e1b42e8a2da98cb53e904dad4448a20cbb5231344",
+      "start_line": 1,
+      "end_line": 15,
+      "commit": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307"
+    },
+    "store-data": {
+      "path": "apps/cooking_app/src/lib/store.ts",
+      "sha256": "4d119824c7799ad5d54bb7aaf65e49849b66f4bd66bf20d212f24d536d2e75d2",
+      "start_line": 12,
+      "end_line": 14,
+      "commit": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307"
+    },
+    "delete-actions": {
+      "path": "apps/cooking_app/src/lib/state.tsx",
+      "sha256": "a9bd33f7448600a8d27861996b8ef664d29753b05c112f30668a463897d02659",
+      "start_line": 161,
+      "end_line": 168,
+      "commit": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307"
+    },
+    "restore-fn": {
+      "path": "apps/cooking_app/src/lib/state.tsx",
+      "sha256": "a9bd33f7448600a8d27861996b8ef664d29753b05c112f30668a463897d02659",
+      "start_line": 76,
+      "end_line": 94,
+      "commit": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307"
+    },
+    "card-effect": {
+      "path": "apps/cooking_app/src/app/card.tsx",
+      "sha256": "408ab72c7a615a6fb02d1a34fbf53f0fe1c4aed95bbf87143e42be7931a06403",
+      "start_line": 92,
+      "end_line": 105,
+      "commit": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307"
+    },
+    "card-save": {
+      "path": "apps/cooking_app/src/app/card.tsx",
+      "sha256": "408ab72c7a615a6fb02d1a34fbf53f0fe1c4aed95bbf87143e42be7931a06403",
+      "start_line": 128,
+      "end_line": 134,
+      "commit": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307"
+    },
+    "rename-sheet": {
+      "path": "apps/cooking_app/src/components/RenameSheet.tsx",
+      "sha256": "782bcecf75988aa9427c1addbd3746ff806120d41260730952dab47b07f0661a",
+      "start_line": 26,
+      "end_line": 33,
+      "commit": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307"
+    },
+    "retry-401": {
+      "path": "apps/cooking_app/src/lib/authcore.ts",
+      "sha256": "68c4ec07d7f19c0542516565605b6a3daeaa99a66f81abf3b6b247d83ab5ac90",
+      "start_line": 36,
+      "end_line": 46,
+      "commit": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307"
+    },
+    "call-401": {
+      "path": "apps/cooking_app/src/lib/appsvc.ts",
+      "sha256": "5cef0acaf21e1af322bddd6ad6b250303d0fc6577bcb609249d6dfec65eeb251",
+      "start_line": 43,
+      "end_line": 58,
+      "commit": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307"
+    },
+    "to-login": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "5e2d24fdb9ad742f3010a71bc9aaf96317cc2ac9b64d1020cb67eada5003e7d5",
+      "start_line": 75,
+      "end_line": 80,
+      "commit": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307"
+    },
+    "login-button": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "5e2d24fdb9ad742f3010a71bc9aaf96317cc2ac9b64d1020cb67eada5003e7d5",
+      "start_line": 190,
+      "end_line": 190,
+      "commit": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307"
+    },
+    "check-fail": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "5e2d24fdb9ad742f3010a71bc9aaf96317cc2ac9b64d1020cb67eada5003e7d5",
+      "start_line": 81,
+      "end_line": 81,
+      "commit": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307"
+    },
+    "zero-length": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "5e2d24fdb9ad742f3010a71bc9aaf96317cc2ac9b64d1020cb67eada5003e7d5",
+      "start_line": 106,
+      "end_line": 120,
+      "commit": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307"
+    },
+    "cash-length-fn": {
+      "path": "apps/cooking_app/src/lib/cashpoints.ts",
+      "sha256": "4354971981988f1f7f225b53b739483c38b2811ff1d96577ca09439c522bd8bd",
+      "start_line": 50,
+      "end_line": 59,
+      "commit": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307"
+    },
+    "cash-checks": {
+      "path": "apps/cooking_app/src/lib/cashpoints.ts",
+      "sha256": "4354971981988f1f7f225b53b739483c38b2811ff1d96577ca09439c522bd8bd",
+      "start_line": 111,
+      "end_line": 120,
+      "commit": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307"
+    },
+    "cash-failed": {
+      "path": "apps/cooking_app/src/lib/cashpoints.ts",
+      "sha256": "4354971981988f1f7f225b53b739483c38b2811ff1d96577ca09439c522bd8bd",
+      "start_line": 122,
+      "end_line": 127,
+      "commit": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307"
+    },
+    "card-missing": {
+      "path": "apps/cooking_app/src/app/card.tsx",
+      "sha256": "408ab72c7a615a6fb02d1a34fbf53f0fe1c4aed95bbf87143e42be7931a06403",
+      "start_line": 39,
+      "end_line": 55,
+      "commit": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307"
+    },
+    "share-missing": {
+      "path": "apps/cooking_app/src/app/share/[kind].tsx",
+      "sha256": "80062912883ab687b118fca70468e545c11c29814d44848411a7a2c9d2a0096e",
+      "start_line": 187,
+      "end_line": 189,
+      "commit": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307"
+    },
+    "missing-comp": {
+      "path": "apps/cooking_app/src/components/Missing.tsx",
+      "sha256": "1e6d5dc5d67dcef7fbe5369c97c729cfe896e1a26c99b10a3030ca3bd93d146b",
+      "start_line": 11,
+      "end_line": 28,
+      "commit": "f7a3cf8e97f5fb52bd06c6ceacfc105db9801307"
+    }
+  },
+  "steps": [
+    {
+      "id": "queue-run",
+      "title": "1. 대기 목록을 한 번 보내는 동안 새로 쌓인 기록 지키기",
+      "source_ids": [
+        "retry-once",
+        "merge-run",
+        "flush"
+      ],
+      "explanation": "서버에 보내지 못한 기록은 대기 목록(pending)에 번호로 쌓입니다. retryOnce는 보내기 시작할 때의 목록(started)을 flush에 넘기고, flush는 기록을 하나씩 서버로 보냅니다. 네트워크가 오래 걸리는 동안 다른 기록이 대기 목록에 들어올 수 있는데, 예전에는 끝난 뒤 flush의 결과 목록을 대기 목록 자리에 통째로 써서 그 기록이 지워졌습니다(보내지도 않았는데 목록에서 사라짐). 지금은 mergeRun이 현재 대기 목록을 훑으면서 시작할 때 있던 기록만 flush 결과로 바꾸고, 시작한 뒤에 쌓인 기록은 그대로 남깁니다.",
+      "input": "시작할 때의 대기 목록(started), flush의 결과 목록(queue), 지금의 대기 목록(d.pending)",
+      "output": "새 대기 목록: 보냈거나 버린 기록은 빠지고, 실패한 기록은 시도 횟수가 늘고, 그 사이 쌓인 기록은 그대로 남음",
+      "reason": "QA에서 확인한 문제: 기록 A를 보내는 동안 기록 B를 저장하면 B가 서버로 영영 가지 않았습니다. 웹 브라우저에 가짜 서버를 붙여 재현했을 때 B의 요청이 한 번도 나가지 않았고, 고친 뒤에는 나갔습니다.",
+      "question": "\"기록을 모두 지우기\"로 대기 목록이 비워졌는데 보내던 기록이 되살아나나요?",
+      "answer": "아니요. mergeRun은 지금의 대기 목록(live)만 훑어 남길 것을 고르기 때문에, 이미 비워진 목록에 보내던 기록을 다시 넣지 않습니다.",
+      "next": [
+        "queue-answer"
+      ]
+    },
+    {
+      "id": "queue-answer",
+      "title": "2. \"서버에도 저장했어요\"는 정말 보낸 기록에만",
+      "source_ids": [
+        "retry-loop",
+        "sync-to-service",
+        "sync-note"
+      ],
+      "explanation": "retry()는 한 번에 한 번만 돌고, 도는 중에 부탁이 또 오면 한 번 더 돌게 표시만 합니다. 이번에는 돌 때마다 retryOnce가 돌려준 보낸 기록(sent)과 버린 기록(dropped)을 모아서 함께 돌려줍니다. syncToService는 그 결과로 syncNote를 불러, 보낸 기록이면 \"서버에도 저장했어요\", 아직 대기 중이면 \"인터넷이 연결되면 다시 저장할게요\", 서버가 거절했거나(409) 너무 여러 번 실패해 버려졌으면 \"서버에는 저장하지 못했어요\"라고 합니다. 예전에는 대기 목록에 없기만 하면 모두 저장했다고 말했습니다.",
+      "input": "기록 번호, 이번 묶음에서 보낸·버린 기록 목록, 지금 대기 중인지",
+      "output": "카드 화면 오른쪽 위의 한 줄 안내",
+      "reason": "버려진 기록을 저장했다고 말하면 사용자는 서버에 있는 줄 압니다.",
+      "question": "서버 연결이 꺼져 있으면 어떤 글이 나오나요?",
+      "answer": "빈 글입니다. svcConfig().enabled가 거짓이면 대기 목록에 넣지도 않고 빈 글을 돌려주어 카드에 아무것도 보이지 않습니다.",
+      "next": [
+        "deleted"
+      ]
+    },
+    {
+      "id": "deleted",
+      "title": "3. 폰에서 지운 기록이 서버에서 되살아나지 않게",
+      "source_ids": [
+        "deleted-lib",
+        "store-data",
+        "delete-actions",
+        "restore-fn"
+      ],
+      "explanation": "앱 서버에는 기록 한 건을 지우는 API가 없습니다(계정 삭제만 있음). 그래서 폰에서 기록을 지워도 서버에는 남고, 앱을 켜거나 로그인할 때 도는 기록 되살리기(restore)가 \"폰에 없는 서버 기록\"을 도로 가져왔습니다. 이제 deleteRecord와 모두 지우기(resetAll)가 지운 기록 번호를 저장 데이터의 deleted 목록에 남기고(markDeleted), restore는 서버 기록에서 그 번호들을 먼저 걸러 냅니다(withoutDeleted). deleted는 다른 데이터와 같이 휴대폰 저장소에 저장됩니다.",
+      "input": "지운 기록 번호, 서버가 돌려준 기록 목록",
+      "output": "폰의 deleted 목록, 되살릴 기록(폰에도 없고 지운 적도 없는 것)",
+      "reason": "\"지운 기록은 되돌릴 수 없어요\"라고 알렸는데 다시 나타나면 안 됩니다.",
+      "question": "같은 계정으로 다른 휴대폰에서 로그인하면 지운 기록은 어떻게 되나요?",
+      "answer": "다른 휴대폰에는 deleted 목록이 없어서 되살아납니다. 서버에 기록 한 건을 지우는 API가 생겨야 풀립니다(후속 과제).",
+      "next": [
+        "mark-sync"
+      ]
+    },
+    {
+      "id": "mark-sync",
+      "title": "4. 저장한 기록의 공유 표시를 바꾸면 서버에도 다시 보내기",
+      "source_ids": [
+        "card-effect",
+        "card-save",
+        "rename-sheet"
+      ],
+      "explanation": "서버가 기록과 함께 보관하는 것은 요리 이름, 날짜, 길이, 공유 표시(share_mark), 단계, 학습 동의입니다. 이름은 RenameSheet가 바꿀 때 이미 syncToService를 부릅니다. 카드 화면의 스위치는 0.5초 기다렸다가 휴대폰에 저장하고(updateRecord), 학습 동의가 바뀌면 syncConsent를 보냅니다. 공유 표시가 바뀐 경우만 서버에 다시 보내지 않아서, 이번에 같은 자리에서 syncToService를 부르게 했습니다. 재료·인분·팁 같은 메모와 표지 사진은 서버에 받는 칸이 없고, 보낼 때마다 서버에 단계 개정이 하나씩 늘어나므로 보내지 않습니다.",
+      "input": "카드 화면의 공유 표시 스위치(mark)",
+      "output": "서버의 PUT /records/{id} 요청에 담기는 share_mark",
+      "reason": "QA에서는 \"이름·메모를 고쳐도 서버에 안 간다\"고 했지만, 이름은 이미 가고 메모는 서버에 칸이 없습니다. 실제로 빠져 있던 것은 공유 표시였습니다.",
+      "question": "재료를 고칠 때마다 서버에 보내면 안 되나요?",
+      "answer": "서버는 단계가 같아도 보낼 때마다 새 개정을 쌓고 재료는 받지 않습니다. 보내 봐야 개정만 늘어납니다.",
+      "next": [
+        "login-gone"
+      ]
+    },
+    {
+      "id": "login-gone",
+      "title": "5. 로그인이 풀렸을 때 빈 신분으로 다시 요청하지 않기",
+      "source_ids": [
+        "retry-401",
+        "call-401"
+      ],
+      "explanation": "서버가 401(로그인 확인 실패)을 돌려주면 call()은 토큰을 한 번 새로 받아 다시 보냅니다. 새로 받을 토큰이 없을 때(null) 예전에는 그대로 다시 보내서 빈 X-Owner-Id 헤더로 요청했고, 이어서 \"다시 가입\"도 \"Bearer null\"로 보냈습니다. 지금은 retryAfter401이 토큰이 없으면 아무것도 다시 보내지 않고 첫 401을 그대로 돌려줍니다(token은 null). call()은 token이 없으면 다시 가입도 건너뛰고, 아래의 오류 처리가 \"앱 서비스 오류(401)\"를 던집니다.",
+      "input": "첫 응답, 처음 보낸 토큰, 토큰을 새로 받는 함수, 보내는 함수",
+      "output": "쓸 응답과 그 응답에 쓴 토큰(로그인이 없으면 null)",
+      "reason": "어차피 실패할 요청이고, 시험 서버(X-Owner-Id 방식)에서는 엉뚱한 사용자로 보일 수 있습니다.",
+      "question": "토큰을 새로 받았는데도 401이면?",
+      "answer": "새 토큰을 돌려주고, call()이 이 로그인에 서버 계정이 없다고 보고 한 번만 /users로 다시 가입한 뒤 다시 보냅니다(기존 동작).",
+      "next": [
+        "video-screen"
+      ]
+    },
+    {
+      "id": "video-screen",
+      "title": "6. 영상 화면: 로그인 뒤 돌아오기, 확인 실패, 길이 0초",
+      "source_ids": [
+        "to-login",
+        "login-button",
+        "check-fail",
+        "zero-length"
+      ],
+      "explanation": "analyze.tsx의 세 가지입니다. (4) \"로그인하고 자동으로 나누기\" 버튼이 /analyze만 넘겨서, 로그인을 마치고 돌아오면 영상 길이(ms)·종류(mime)·크기(bytes)·요리 이름(dish)을 잃었습니다. 이제 아래쪽 버튼이 쓰던 toLogin()을 그대로 씁니다. (7) 영상 확인(checkVideo)이 예외로 끝나면 아무 일도 없었는데, 이제 \"이 파일은 영상으로 열리지 않아요\" 화면을 보여 줍니다. (8) Media.duration은 파일에서 길이를 읽고, 못 읽으면 고르기 화면이 준 ms를 씁니다. 둘 다 없어 0이면 0초짜리 기록이 저장되던 것을 막고 같은 화면을 보여 줍니다.",
+      "input": "고른 영상 주소(draftUri), 주소의 ms·mime·bytes·dish",
+      "output": "로그인 뒤 같은 정보로 돌아오는 주소, 또는 열리지 않는 영상 안내 화면",
+      "reason": "로그인에서 돌아오면 길이를 다시 몰라 단계 나누기가 잘못될 수 있었고, 길이 0 기록은 이후 모든 화면에서 이상하게 보입니다.",
+      "question": "샘플 체험(sample)에서 길이가 0이면 어떻게 되나요?",
+      "answer": "샘플은 이 확인에서 뺐습니다. 샘플 기록은 저장하지 않고 카드의 단계로 진행합니다.",
+      "next": [
+        "cash-length"
+      ]
+    },
+    {
+      "id": "cash-length",
+      "title": "7. 리워드 최소 영상 길이를 캠페인 값 그대로 말하기",
+      "source_ids": [
+        "cash-length-fn",
+        "cash-checks",
+        "cash-failed"
+      ],
+      "explanation": "리워드 신청 화면은 서버 캠페인의 min_duration_s(초)를 받아 \"○ 넘는 영상만 받을 수 있어요\"라고 알려 줍니다. 예전에는 분으로 반올림해서 90초가 \"2분\"이었고, 서버가 거절한 뒤 보여 주는 문구는 \"1분\"으로 고정이었습니다. 이제 lengthText가 60초는 \"1분\", 90초는 \"1분 30초\", 45초는 \"45초\"로 말하고(소수점 초는 올림), 신청 전 확인(applyChecks)과 거절 뒤 문구(failedGates)가 같은 함수를 씁니다. 캠페인 값을 아직 모르면 서버 기본값 60초를 씁니다.",
+      "input": "캠페인의 min_duration_s(초), 실패한 조건 목록",
+      "output": "\"1분 30초 넘는 영상만 받을 수 있어요\" 같은 문구",
+      "reason": "문구가 실제 조건과 다르면 사용자가 영상을 다시 찍어도 신청하지 못합니다.",
+      "question": "min_duration_s가 59.2초이면?",
+      "answer": "올려서 \"1분\"이라고 합니다. 올림이라 문구가 서버의 실제 조건보다 낮아지지 않고, 조금 더 엄격하게 말하는 쪽입니다.",
+      "next": [
+        "not-found"
+      ]
+    },
+    {
+      "id": "not-found",
+      "title": "8. 없는 기록 주소는 안내 화면으로",
+      "source_ids": [
+        "card-missing",
+        "share-missing",
+        "missing-comp"
+      ],
+      "explanation": "기록은 앱이 켜진 뒤에 휴대폰(웹은 브라우저) 저장소에서 읽어 옵니다(useApp().ready). 읽기 전에는 아무것도 그리지 않고, 읽은 뒤에도 그 번호의 기록이 없으면 Missing 화면을 \"기록을 찾을 수 없어요\"와 \"기록장으로 가기\" 버튼(toRecords)으로 보여 줍니다. 공유 화면은 예전에 null을 돌려줘서 흰 화면이었고, 카드 화면은 말없이 홈으로 보냈습니다. 카드에서 기록을 지우면 기록이 갑자기 사라지는데, 이때는 was(한 번 보였음)로 구분해서 예전처럼 이동만 하게 두었습니다.",
+      "input": "주소의 id, 저장소에서 읽은 기록 목록, ready",
+      "output": "카드·공유 화면 또는 \"기록을 찾을 수 없어요\" 화면",
+      "reason": "다른 휴대폰이나 브라우저에서 만든 기록의 주소, 지운 기록의 주소를 열면 이유를 알려 주고 갈 곳을 줘야 합니다.",
+      "question": "id 없이 /card를 열면?",
+      "answer": "보여 줄 기록도 고치는 중인 기록(draft)도 없으므로 전과 같이 홈으로 보냅니다. 없는 기록을 가리키는 id가 있을 때만 안내 화면을 보여 줍니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "queue-run",
+      "to": "queue-answer",
+      "kind": "data_flow",
+      "source_ids": [
+        "retry-once",
+        "retry-loop"
+      ],
+      "explanation": "retryOnce가 돌려주는 sent·dropped를 retry()가 모아 syncToService에 넘깁니다."
+    },
+    {
+      "from": "mark-sync",
+      "to": "queue-run",
+      "kind": "calls",
+      "source_ids": [
+        "card-effect",
+        "sync-to-service"
+      ],
+      "explanation": "카드 화면이 syncToService를 부르면 기록이 대기 목록에 들어가 1번의 실행으로 이어집니다."
+    },
+    {
+      "from": "queue-answer",
+      "to": "deleted",
+      "kind": "reading_order",
+      "source_ids": [
+        "sync-to-service",
+        "delete-actions"
+      ],
+      "explanation": "보내기 쪽을 다 읽은 뒤, 지우기와 되살리기 쪽을 읽습니다."
+    },
+    {
+      "from": "deleted",
+      "to": "mark-sync",
+      "kind": "reading_order",
+      "source_ids": [
+        "restore-fn",
+        "card-effect"
+      ],
+      "explanation": "서버와 폰의 기록이 어긋나지 않게 하는 두 번째 변경으로 넘어갑니다."
+    },
+    {
+      "from": "mark-sync",
+      "to": "login-gone",
+      "kind": "reading_order",
+      "source_ids": [
+        "card-effect",
+        "call-401"
+      ],
+      "explanation": "서버 요청이 실패하는 경우(로그인 풀림)를 읽습니다."
+    },
+    {
+      "from": "login-gone",
+      "to": "video-screen",
+      "kind": "reading_order",
+      "source_ids": [
+        "call-401",
+        "to-login"
+      ],
+      "explanation": "로그인과 관련된 화면 쪽 변경을 읽습니다."
+    },
+    {
+      "from": "video-screen",
+      "to": "cash-length",
+      "kind": "reading_order",
+      "source_ids": [
+        "zero-length",
+        "cash-length-fn"
+      ],
+      "explanation": "영상 길이와 관련된 문구를 읽습니다."
+    },
+    {
+      "from": "cash-length",
+      "to": "not-found",
+      "kind": "reading_order",
+      "source_ids": [
+        "cash-failed",
+        "card-missing"
+      ],
+      "explanation": "마지막으로 없는 기록 화면을 읽습니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-557",
+    "walkthrough_id": "S15P31E109-557",
+    "snapshot_digest": "e1bbf0481f5a2a77c31ae0d94988c6268acdffc381e80cc6a697616d215002d4"
+  },
+  "issues": [
+    {
+      "key": "S15P31E109-557",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-557",
+      "relation": "이 작업"
+    },
+    {
+      "key": "S15P31E109-556",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-556",
+      "relation": "전체 QA 작업(참조)"
+    }
+  ],
+  "limitations": [
+    "휴대폰 실기기와 APK로는 확인하지 않았습니다. 웹 빌드를 로컬에서 만들어 가짜 서버로 흐름을 확인했고, 휴대폰 전용 코드(로그인 뒤 돌아오기 등)는 코드와 타입 검사로만 확인했습니다.",
+    "analyze.tsx의 영상 확인 실패·길이 0 화면은 웹 브라우저에서 직접 만들어 내지 못해 코드 검토와 타입 검사로만 확인했습니다.",
+    "같은 기록을 서버로 보내는 도중에 같은 번호로 다시 보내 달라고 하면(예: 보내는 중에 이름 바꾸기) 이미 대기 중인 것으로 합쳐져 새 내용이 서버에 가지 않습니다. 이번 범위 밖입니다.",
+    "서버에 기록 한 건을 지우는 API가 없어서 다른 휴대폰에서는 지운 기록이 되살아납니다.",
+    "카드에서 기록을 지우면 기록장이 아니라 홈으로 갑니다(원래 동작이고 운영 fa751e01d4에서도 같음). 이번에 고치지 않았습니다.",
+    "리워드 서버가 꺼져 있어 최소 길이 문구는 실제 서버 응답이 아니라 단위 시험의 값으로 확인했습니다."
+  ]
+}

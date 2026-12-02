@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 B · 흰 지면 보고서</title>
+<style>
+@font-face { font-family: "Pretendard"; src: url("fonts/Pretendard-sub.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "NotoSerifKR"; src: url("fonts/NotoSerifKR-sub.ttf") format("truetype"); font-weight: 200 900; }
+:root { --paper: #F3F1EC; --ink: #1D1E21; --mute: #5A5D64; --light: #B4B2AC; --rule: #1D1E21; --red: #C8102E; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #2a2a2a; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; }
+.slide { position: absolute; inset: 0; display: none; overflow: hidden; background: var(--paper); color: var(--ink);
+  font-family: "Pretendard", sans-serif; letter-spacing: -0.015em; word-break: keep-all; }
+.slide.on { display: block; }
+.deck-counter { position: fixed; right: 14px; bottom: 10px; font: 13px sans-serif; color: #999; }
+h1, h2, h3, p { margin: 0; }
+.serif { font-family: "NotoSerifKR", serif; letter-spacing: -0.03em; }
+.ph { border: 3px dashed var(--light); display: flex; align-items: center; justify-content: center; text-align: center; color: var(--mute); font-size: 26px; padding: 20px; box-sizing: border-box; }
+
+/* 머리글: 보고서처럼 위에 가는 줄 */
+.run { position: absolute; left: 96px; right: 96px; top: 46px; display: flex; justify-content: space-between; align-items: center;
+  font-size: 24px; color: var(--mute); padding-bottom: 14px; border-bottom: 3px solid var(--rule); }
+.run b { color: var(--ink); }
+.run .side { display: flex; gap: 18px; align-items: center; }
+.run .side span { display: inline-flex; gap: 8px; align-items: center; color: var(--light); font-weight: 700; }
+.run .side span::before { content: ""; width: 16px; height: 16px; border: 2px solid var(--light); }
+.run .side span.on { color: var(--ink); }
+.run .side span.on::before { background: var(--red); border-color: var(--red); }
+
+/* 왼쪽 세로 진행 표시: 멘토링 7회 */
+.spine { position: absolute; left: 96px; top: 150px; bottom: 70px; width: 210px; border-right: 1px solid var(--light); }
+.spine .sec { font-size: 26px; font-weight: 800; line-height: 1.35; margin-bottom: 30px; }
+.spine .sec .serif { display: block; font-size: 64px; color: var(--red); font-weight: 700; line-height: 1.05; }
+.spine .lab { font-size: 22px; color: var(--mute); margin-bottom: 10px; font-weight: 700; }
+.spine ol { list-style: none; margin: 0; padding: 0; }
+.spine li { font-size: 25px; padding: 7px 0 7px 18px; color: var(--light); border-left: 4px solid transparent; font-weight: 600; }
+.spine li.done { color: var(--ink); }
+.spine li.now { color: var(--red); border-left-color: var(--red); font-weight: 800; }
+.main { position: absolute; left: 360px; right: 96px; top: 150px; bottom: 70px; }
+.main h2 { font-size: 62px; line-height: 1.25; font-weight: 700; }
+.main h2 em { font-style: normal; color: var(--red); }
+.kick { font-size: 28px; font-weight: 800; color: var(--red); margin-bottom: 14px; }
+.cap { font-size: 23px; color: var(--mute); margin-top: 10px; line-height: 1.4; }
+.cap b { color: var(--ink); }
+
+/* 1. 표지 */
+.cv-top { position: absolute; left: 96px; right: 96px; top: 90px; border-top: 8px solid var(--ink); padding-top: 18px; display: flex; justify-content: space-between; font-size: 26px; font-weight: 700; }
+.cv-top span:last-child { color: var(--mute); font-weight: 500; }
+.cv-title { position: absolute; left: 96px; top: 230px; font-size: 108px; line-height: 1.18; font-weight: 700; }
+.cv-title em { font-style: normal; color: var(--red); }
+.cv-sub { position: absolute; left: 100px; top: 640px; font-size: 36px; color: var(--mute); line-height: 1.45; }
+.cv-photo { position: absolute; right: 96px; top: 190px; width: 720px; height: 560px; background: url("img/robot_b.jpg") center/cover; }
+.cv-cap { position: absolute; right: 96px; top: 762px; width: 720px; font-size: 23px; color: var(--mute); }
+.cv-toc { position: absolute; left: 96px; right: 96px; bottom: 80px; border-top: 2px solid var(--ink); padding-top: 22px; display: grid; grid-template-columns: repeat(5, 1fr); font-size: 28px; font-weight: 700; }
+.cv-toc span .serif { color: var(--red); margin-right: 12px; font-size: 34px; }
+.cv-toc span:last-child { text-align: right; color: var(--mute); font-weight: 500; }
+
+/* 2. 기준 그림 */
+.fig { position: absolute; left: 0; right: 0; top: 200px; height: 560px; display: grid; grid-template-columns: 370px 140px 1fr 140px 370px; }
+.party .img { height: 250px; background-size: cover; background-position: center; filter: saturate(.85); }
+.party .who { font-size: 24px; color: var(--red); font-weight: 800; margin-top: 18px; }
+.party h3 { font-size: 40px; font-weight: 700; margin: 4px 0 10px; }
+.party p { font-size: 27px; line-height: 1.5; color: var(--mute); }
+.party p b { color: var(--ink); }
+.nodes { position: relative; padding: 18px 0 0; }
+.nodes .lbl { font-size: 24px; color: var(--mute); font-weight: 800; text-align: center; margin-bottom: 18px; }
+.node { position: relative; display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 16px; height: 96px; }
+.node i { width: 60px; height: 60px; border-radius: 50%; border: 3px solid var(--ink); display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 30px; font-weight: 700; background: var(--paper); z-index: 1; }
+.node b { font-size: 31px; font-weight: 800; }
+.node:not(:last-child)::after { content: ""; position: absolute; left: 31px; top: 78px; height: 36px; border-left: 3px solid var(--ink); }
+.node.last i { background: var(--ink); color: var(--paper); }
+.gut { position: relative; }
+.gut .fl { position: absolute; left: 10px; right: 10px; text-align: center; font-size: 24px; font-weight: 800; line-height: 1.3; }
+.gut .fl s { text-decoration: none; display: block; font-size: 40px; color: var(--red); line-height: 1; }
+.figcap { position: absolute; left: 0; right: 0; bottom: 20px; border-top: 1px solid var(--light); padding-top: 16px; font-size: 25px; color: var(--mute); }
+.figcap b { color: var(--ink); }
+
+/* 3. 트러블슈팅 */
+.rows { position: absolute; left: 0; top: 260px; width: 830px; }
+.row { display: grid; grid-template-columns: 120px 1fr; gap: 20px; padding: 20px 0; border-top: 1px solid var(--light); }
+.row:first-child { border-top: 3px solid var(--ink); }
+.row .k { font-size: 30px; color: var(--red); font-weight: 700; }
+.row h3 { font-size: 34px; font-weight: 800; margin-bottom: 6px; }
+.row p { font-size: 27px; line-height: 1.45; color: var(--mute); }
+.row p b { color: var(--ink); }
+.chart { position: absolute; right: 0; top: 260px; width: 560px; }
+.chart .t { font-size: 25px; font-weight: 800; border-top: 3px solid var(--ink); padding-top: 14px; }
+.axis { position: relative; height: 330px; margin-top: 26px; }
+.axis .tick { position: absolute; bottom: 0; font-size: 22px; color: var(--mute); transform: translateX(-50%); }
+.axis .base { position: absolute; left: 0; right: 0; bottom: 34px; border-top: 2px solid var(--ink); }
+.axis .grid { position: absolute; bottom: 34px; top: 0; border-left: 1px dashed var(--light); }
+.axis .lane { position: absolute; left: 0; right: 0; height: 110px; }
+.axis .lane .nm { position: absolute; left: 0; top: 0; font-size: 25px; font-weight: 800; }
+.axis .band { position: absolute; top: 40px; height: 44px; background: var(--red); }
+.axis .dot { position: absolute; top: 40px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); transform: translateX(-50%); }
+.axis .val { position: absolute; top: 44px; font-size: 30px; font-weight: 800; white-space: nowrap; }
+.pull { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: baseline; gap: 28px; border-top: 3px solid var(--ink); padding-top: 22px; }
+.pull q { font-size: 36px; font-weight: 700; quotes: "“" "”"; }
+.pull span { font-size: 24px; color: var(--mute); }
+.pull .dec { margin-left: auto; font-size: 28px; font-weight: 800; color: var(--red); }
+
+/* 4. 결과 */
+.tbl { position: absolute; left: 0; right: 260px; top: 270px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+.tbl .hd { font-size: 30px; font-weight: 800; padding-bottom: 14px; border-bottom: 3px solid var(--ink); display: flex; gap: 12px; align-items: baseline; }
+.tbl .hd.a { color: var(--red); border-bottom-color: var(--red); }
+.tbl .cell { padding: 20px 0; border-bottom: 1px solid var(--light); min-height: 100px; }
+.tbl .cell h3 { font-size: 33px; font-weight: 800; }
+.tbl .cell p { font-size: 25px; color: var(--mute); margin-top: 6px; line-height: 1.4; }
+.tbl .cell .n { font-family: "NotoSerifKR", serif; color: var(--red); font-weight: 700; margin-right: 10px; }
+.tbl .cell.empty { color: var(--light); font-size: 25px; display: flex; align-items: center; }
+.shot { position: absolute; right: 0; top: 250px; width: 210px; }
+.shot img { width: 210px; display: block; border: 1px solid var(--ink); }
+</style>
+</head>
+<body>
+<div class="stage">
+
+<!-- 1. 표지 -->
+<section class="slide">
+  <div class="cv-top"><span>로보터블 기업연계 프로젝트 · 최종 발표</span><span>SSAFY 서울 본선</span></div>
+  <h1 class="cv-title serif">사람의 요리가<br><em>로봇의 데이터</em>가<br>되기까지</h1>
+  <p class="cv-sub">요리 영상을 단계별로 나누고 이름을 붙이는<br>자동 라벨 파이프라인 · E109 쿠킹테이블 팀</p>
+  <div class="cv-photo"></div>
+  <div class="cv-cap"><b>사진 1</b> 로보터블 조리 로봇. 로보터블 소개 영상에서 갈무리</div>
+  <div class="cv-toc">
+    <span><span class="serif">Ⅰ</span>받은 과제</span>
+    <span><span class="serif">Ⅱ</span>함께 풀어간 과정</span>
+    <span><span class="serif">Ⅲ</span>결과</span>
+    <span><span class="serif">Ⅳ</span>시연</span>
+    <span>멘토링 7회 · 10/6~11/17</span>
+  </div>
+</section>
+
+<!-- 2. 기준 그림 -->
+<section class="slide">
+  <div class="run"><span><b>로보터블 × E109</b> · 서울 본선</span><span class="side">이 장은 <span class="on">기업</span><span class="on">사람</span></span></div>
+  <div class="spine">
+    <div class="sec"><span class="serif">0</span>한눈에 보기</div>
+    <div class="lab">멘토링</div>
+    <ol><li>1주 10/6</li><li>2주 10/12</li><li>3주 10/19</li><li>4주 10/26</li><li>5주 11/5</li><li>6주 11/11</li><li>7주 11/17</li></ol>
+  </div>
+  <div class="main">
+    <h2 class="serif">파이프라인 하나가 <em>로봇 회사</em>와<br><em>요리하는 사람</em>을 잇습니다</h2>
+    <div class="fig">
+      <div class="party">
+        <div class="img" style="background-image:url(img/robot_noodle.jpg)"></div>
+        <div class="who">기업</div><h3>로보터블</h3>
+        <p>조리 로봇과 주방을 만드는 회사.<br>필요한 것: <b>요리 단계 라벨</b></p>
+      </div>
+      <div class="gut"><div class="fl" style="top:330px"><s>←</s>학습용 라벨</div></div>
+      <div class="nodes">
+        <div class="lbl">우리가 만든 자동 파이프라인</div>
+        <div class="node"><i class="serif">1</i><b>요리 영상 받기</b></div>
+        <div class="node"><i class="serif">2</i><b>단계가 바뀌는 순간 찾기</b></div>
+        <div class="node"><i class="serif">3</i><b>단계마다 이름 붙이기</b></div>
+        <div class="node last"><i class="serif">4</i><b>라벨 · 레시피 보관</b></div>
+      </div>
+      <div class="gut"><div class="fl" style="top:70px"><s>←</s>요리 영상</div><div class="fl" style="top:330px"><s>→</s>레시피 · 리워드</div></div>
+      <div class="party">
+        <div class="img" style="background-image:url(img/kitchen_pasta.jpg)"></div>
+        <div class="who">사람</div><h3>집에서 요리하는 사용자</h3>
+        <p>앱 <b>쿠킹테이블</b>로 요리를 찍고<br>정리된 레시피와 <b>리워드</b>를 받음</p>
+      </div>
+    </div>
+    <div class="figcap"><b>그림 1</b> 덱 전체의 기준 그림. 장마다 머리글 오른쪽에 지금이 기업 쪽인지, 사람 쪽인지 표시합니다.</div>
+  </div>
+</section>
+
+<!-- 3. 트러블슈팅 T2 -->
+<section class="slide">
+  <div class="run"><span><b>로보터블 × E109</b> · Ⅱ 함께 풀어간 과정 · T2</span><span class="side">이 장은 <span class="on">기업</span><span>사람</span></span></div>
+  <div class="spine">
+    <div class="sec"><span class="serif">Ⅱ</span>함께 풀어간 과정</div>
+    <div class="lab">멘토링</div>
+    <ol><li class="done">1주 10/6</li><li class="done">2주 10/12</li><li class="done">3주 10/19</li><li class="now">4주 10/26</li><li>5주 11/5</li><li>6주 11/11</li><li>7주 11/17</li></ol>
+  </div>
+  <div class="main">
+    <div class="kick">멘토링 4주차 · 10월 26일</div>
+    <h2 class="serif">점수가 0.7에서 멈췄을 때,<br><em>무엇을 놓치는지</em>부터 다시 봤습니다</h2>
+    <div class="rows">
+      <div class="row"><span class="k serif">문제</span><div><h3>F1이 0.7 초반에서 멈춤</h3><p>F1은 AI가 찾은 단계 경계가 <b>사람 라벨과 맞는 정도</b>입니다. 1이면 완전히 같습니다.</p></div></div>
+      <div class="row"><span class="k serif">제약</span><div><h3>점수 하나로는 안 보임</h3><p>숫자만으로는 <b>어디서 왜</b> 틀리는지 알 수 없었습니다.</p></div></div>
+      <div class="row"><span class="k serif">해결</span><div><h3>틀린 경계를 유형별로 분석</h3><p>AI는 <b>너무 잘게</b> 자르고, 어느 경계를 고를지가 막히는 지점이었습니다.</p></div></div>
+    </div>
+    <div class="chart">
+      <div class="t">수치 · 단계 경계 일치 점수 (1이 완전 일치)</div>
+      <div class="axis">
+        <div class="grid" style="left:0"></div><div class="grid" style="left:40%"></div><div class="grid" style="left:80%"></div>
+        <div class="lane" style="top:10px"><span class="nm">사람 ↔ 사람</span>
+          <div class="band" style="left:62%;width:10%"></div><span class="val" style="left:74%;color:var(--red)">0.81~0.86</span></div>
+        <div class="lane" style="top:150px"><span class="nm">AI ↔ 사람</span>
+          <div class="dot" style="left:44%"></div><span class="val" style="left:50%">0.7 초반</span></div>
+        <div class="base"></div>
+        <span class="tick" style="left:0">0.5</span><span class="tick" style="left:40%">0.7</span><span class="tick" style="left:80%">0.9</span>
+      </div>
+      <p class="cap"><b>사람끼리도 다 맞지 않습니다.</b> 사람 라벨은 하나뿐인 정답이 아니라 묶는 방식의 예시였습니다.</p>
+    </div>
+    <div class="pull"><q>단일 수치보다 무엇을 놓치는지가 중요합니다.</q><span>로보터블 멘토, 4주차</span><span class="dec">→ 평가 기준을 다시 정함</span></div>
+  </div>
+</section>
+
+<!-- 4. 결과 -->
+<section class="slide">
+  <div class="run"><span><b>로보터블 × E109</b> · Ⅲ 결과</span><span class="side">이 장은 <span class="on">기업</span><span class="on">사람</span></span></div>
+  <div class="spine">
+    <div class="sec"><span class="serif">Ⅲ</span>결과</div>
+    <div class="lab">멘토링</div>
+    <ol><li class="done">1주 10/6</li><li class="done">2주 10/12</li><li class="done">3주 10/19</li><li class="done">4주 10/26</li><li class="done">5주 11/5</li><li class="done">6주 11/11</li><li class="now">7주 11/17</li></ol>
+  </div>
+  <div class="main">
+    <h2 class="serif">요구한 것을 채우고,<br><em>데이터가 계속 들어오는 길</em>을 더했습니다</h2>
+    <div class="tbl">
+      <div class="hd">로보터블이 요구한 것</div><div class="hd a">우리가 더한 것 +α</div>
+      <div class="cell"><h3><span class="n">1</span>S1~S4 네 단계 파이프라인</h3><p>영상에서 단계를 나누고 이름을 붙이는 과정 전체</p></div>
+      <div class="cell"><h3><span class="n">1</span>앱 쿠킹테이블</h3><p>명세에 없던 제안. 리워드는 로보터블이 후원</p></div>
+      <div class="cell"><h3><span class="n">2</span>사람 라벨로 잰 정확도</h3><p>AI 결과를 사람이 붙인 라벨과 비교한 수치</p></div>
+      <div class="cell"><h3><span class="n">2</span>수집 이벤트 약 90편</h3><p>실제 요리 영상이 회사 데이터로 들어오는 길</p></div>
+      <div class="cell"><h3><span class="n">3</span>방법 비교 기록</h3><p>경계 찾기 방법 59가지를 같은 양식으로 비교</p></div>
+      <div class="cell"><h3><span class="n">3</span>회사로 넘길 준비</h3><p>플레이스토어 계정 이관, GitLab 코드 반출</p></div>
+    </div>
+    <div class="shot"><img src="img/app_edit.jpg" alt="쿠킹테이블 앱 단계 편집 화면"><p class="cap"><b>사진 2</b> 앱에서 AI가 나눈 단계를 고치는 화면</p></div>
+  </div>
+</section>
+
+</div>
+<script src="deck.js"></script>
+</body>
+</html>

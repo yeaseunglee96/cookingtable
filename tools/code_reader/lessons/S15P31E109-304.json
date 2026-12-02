@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-304",
+  "title": "앱 이름 레시픽은 어디에서 보이는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-304",
+  "snapshot": {
+    "head": "95ef25de12502cd6c42fdbaa7f7cbd2ec1c57fab",
+    "dirty": false,
+    "digest": "58db5173c1c6c952894eed1d0918f0ce37e68ba6f57bcd3e2405c2e900eae5e7",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "app": {
+      "path": "apps/cooking_app/app.json",
+      "sha256": "d36eb7853a8a5b67b576f736468c49c0eba24317da6a9da3d5b8e8e7c7d6f065",
+      "start_line": 3,
+      "end_line": 3
+    },
+    "home": {
+      "path": "apps/cooking_app/src/app/(tabs)/index.tsx",
+      "sha256": "b7c94178cbb3b789efc1e1f59c0b5e0d9c0da78ae9d789771cf123760c6d1764",
+      "start_line": 33,
+      "end_line": 33
+    },
+    "share": {
+      "path": "apps/cooking_app/src/lib/domain.ts",
+      "sha256": "18edb016685cb4c0d2bc6b3ae324489d789a053ffd273278f6d932783cc7982f",
+      "start_line": 160,
+      "end_line": 160
+    }
+  },
+  "steps": [
+    {
+      "id": "app",
+      "title": "앱·웹 표시 이름",
+      "source_ids": [
+        "app"
+      ],
+      "explanation": "설치된 앱 아이콘 아래 이름과 웹 탭 제목이 이 값에서 나옵니다. slug·scheme(cooking-record)·패키지(com.robotable.cooking)는 기술 식별자라 바꾸지 않았습니다.",
+      "input": "app.json",
+      "output": "앱·웹 이름",
+      "reason": "사용자 결정(10-29)과 약관의 서비스 이름을 맞추려고",
+      "question": "왜 slug는 그대로인가요?",
+      "answer": "바꾸면 링크·설치 식별이 달라져 기존 설치와 이어지지 않습니다.",
+      "next": [
+        "home"
+      ]
+    },
+    {
+      "id": "home",
+      "title": "홈 화면 제목",
+      "source_ids": [
+        "home"
+      ],
+      "explanation": "로고 옆 글자를 레시픽으로 바꿨습니다.",
+      "input": "없음",
+      "output": "홈 제목",
+      "reason": "사용자가 처음 보는 이름",
+      "question": "웹에서도 같나요?",
+      "answer": "네, 같은 화면 코드라 웹·안드로이드 모두 레시픽으로 보입니다.",
+      "next": [
+        "share"
+      ]
+    },
+    {
+      "id": "share",
+      "title": "공유물 앱 표시 문구",
+      "source_ids": [
+        "share"
+      ],
+      "explanation": "공유물에 앱 표시를 켠 경우에만 '레시픽으로 단계별 사진을 정리했어요'를 붙입니다. 끈 경우에는 이름이 나오지 않는다는 시험(domain.test.ts 80줄)을 유지합니다. 해시태그 '요리기록'은 요리 기록이라는 뜻이라 그대로 둡니다.",
+      "input": "rec.mark",
+      "output": "블로그 글",
+      "reason": "공유물 표시 설정을 지키려고",
+      "question": "SNS 카드·숏폼은요?",
+      "answer": "SnsCards.tsx, snscards.web.ts, short.web.ts의 같은 문구도 바꿨습니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-304",
+    "walkthrough_id": "S15P31E109-304",
+    "snapshot_digest": "58db5173c1c6c952894eed1d0918f0ce37e68ba6f57bcd3e2405c2e900eae5e7"
+  },
+  "limitations": [
+    "검증: tsc 통과, npm test 38/38. 로컬 웹 홈 제목이 레시픽으로 보임(웹 탭 제목은 개발 서버가 시작 때 읽은 값이라 재시작 전엔 이전 이름). APK 재빌드 후 휴대폰 앱 이름 확인 예정.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

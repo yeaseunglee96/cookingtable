@@ -1,0 +1,15 @@
+jira: S15P31E109-91
+cohort: runs/20261020_cohort_audit_v2/cohort.json
+review_policy: individual_segment_reviewed_true_only
+sampling_fps: 2
+budgets_fps_equivalent: [0.05, 0.1, 0.15, 0.2, 0.25, 0.35, 0.5, 0.75, 1.0, 1.5, 2.0]
+baseline_methods: [uniform_frames, uniform_pairs, raw_difference, dino_novelty, dino_pelt_rbf]
+report_cohorts: [common_32_original_references, expanded_41_all_current_references]
+primary_comparison: learned_s1_vs_uniform_pairs_and_dino_pelt_rbf_at_equal_unique_frame_budget
+max_bracket_gap_s: 1.0
+paid_model_calls: 0
+semantic_segmentation_evaluation: false
+endpoint_exclusion_tolerance_s: 0.001
+official_report: runs/20261020_full41_comparison_v2/report.md
+final_model_protocol: runs/20261020_final41_s1_v1/protocol.json
+status: completed_s1_development_comparison

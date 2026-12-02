@@ -1,0 +1,222 @@
+{
+ "schema_version": "1.0",
+ "id": "S15P31E109-314",
+ "title": "AI100 확인 평가는 어떤 코드를 거쳐 판정이 나오는가?",
+ "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-314",
+ "issues": [
+  {
+   "key": "S15P31E109-314",
+   "url": "https://ssafy.atlassian.net/browse/S15P31E109-314",
+   "relation": "task"
+  },
+  {
+   "key": "S15P31E109-302",
+   "url": "https://ssafy.atlassian.net/browse/S15P31E109-302",
+   "relation": "predecessor"
+  }
+ ],
+ "snapshot": {
+  "head": "eeffa3162e4ae1f987dc79faeaf1ea8259fca3aa",
+  "dirty": false,
+  "digest": "1f171dde6a148c07480caf5f0008b4df34fca94ead1514c82e71af15dcdbd0cc",
+  "mode": "worktree-file-hashes"
+ },
+ "sources": {
+  "clips": {
+   "path": "experiments/boundary_detection/20261029_S15P31E109-314_s1_ai100_confirm/ai100.py",
+   "sha256": "e8cd8363ec576e70e1322e60a75969dd1859cfc193a4c13c44379f61d4e4ee5c",
+   "start_line": 34,
+   "end_line": 60
+  },
+  "refs": {
+   "path": "experiments/boundary_detection/20261029_S15P31E109-314_s1_ai100_confirm/ai100.py",
+   "sha256": "e8cd8363ec576e70e1322e60a75969dd1859cfc193a4c13c44379f61d4e4ee5c",
+   "start_line": 63,
+   "end_line": 82
+  },
+  "ivn": {
+   "path": "experiments/boundary_detection/20261029_S15P31E109-314_s1_ai100_confirm/extract_ai100.py",
+   "sha256": "9309b7b0815580c67eee5c42c824a05f6f3f47f17a8e8100924d5fceeb2ea42c",
+   "start_line": 135,
+   "end_line": 164
+  },
+  "cands": {
+   "path": "experiments/boundary_detection/20261029_S15P31E109-314_s1_ai100_confirm/run.py",
+   "sha256": "4b98b588016b4bc9c00949b9b1f24d753fd23996f41df6d7a1ffd1ccaf417406",
+   "start_line": 39,
+   "end_line": 86
+  },
+  "evaluate": {
+   "path": "experiments/boundary_detection/20261029_S15P31E109-314_s1_ai100_confirm/run.py",
+   "sha256": "4b98b588016b4bc9c00949b9b1f24d753fd23996f41df6d7a1ffd1ccaf417406",
+   "start_line": 88,
+   "end_line": 146
+  },
+  "replicate": {
+   "path": "experiments/boundary_detection/20261029_S15P31E109-314_s1_ai100_confirm/analyze.py",
+   "sha256": "41dc49ace08d5ef3939e41cde3f9951de696d107e680775f5c79b59f3bcce84a",
+   "start_line": 74,
+   "end_line": 85
+  }
+ },
+ "steps": [
+  {
+   "id": "clips",
+   "title": "1. 클립 목록과 알 수 없음 구간",
+   "source_ids": [
+    "clips"
+   ],
+   "explanation": "ai100.py의 clips()는 manifest.json에서 129클립의 영상 경로·길이·원본 묶음만 읽고, 사용 길이 used_s를 min(길이, 120초)로 정합니다. masks()는 boundary-supervision.json의 알 수 없음 구간(30초 이음매 ±1초, 양 끝 ±1초)에 120초에서 잘린 클립의 119~120초를 더합니다. 이 단계는 정답(labels.ai.csv)을 읽지 않습니다.",
+   "input": "data/ai_training_100_20261021/manifest.json, boundary-supervision.json, config_v2.yaml(cap_s 120)",
+   "output": "{key: 경로·used_s·cluster}, {key: [(a, b), ...]} 마스크",
+   "reason": "특징 추출과 후보 생성이 정답을 보지 않도록 목록과 정답 읽기를 분리했습니다.",
+   "question": "클립이 120초보다 길면 마스크에 무엇이 더해지나요?",
+   "answer": "(CAP − 1, CAP) = 119~120초 구간입니다. 잘린 끝에서 생기는 가짜 변화를 채점에서 빼려는 것입니다.",
+   "next": [
+    "ivn"
+   ]
+  },
+  {
+   "id": "ivn",
+   "title": "2. IVN 특징 추출과 배치 크기",
+   "source_ids": [
+    "ivn"
+   ],
+   "explanation": "run_ivn은 원 실험(20261021 IVN) extract.py의 load_model·features를 그대로 불러, 4fps·짧은 변 224·중앙 224 프레임으로 초마다 4초 16장 창 벡터를 만듭니다. 행 수는 같은 클립 Gemma 특징 행 수와 120초 프레임 수 중 작은 값입니다. 이번 변경은 features(..., batch=IVN_BATCH) 한 곳이고, 기본값 4는 그대로 두고 --ivn-batch 2로 실행했습니다. 로그에 batch를 함께 씁니다.",
+   "input": "원본 영상(LFS), cache/<key>/gemma.npz(행 수 기준), --ivn-batch",
+   "output": "cache/<key>/ivn.npz, runs/extract_log.jsonl의 batch 필드",
+   "reason": "6GB GPU에서 batch 4는 VRAM 5.29GB까지 올라 공유 메모리로 넘쳐 영상 1초당 약 18.5초가 걸렸습니다. batch 2는 0.65초이고 값은 행별 코사인 1.000000으로 같았습니다(README).",
+   "question": "ivn.npz가 이미 있거나 gemma.npz가 없으면 어떻게 되나요?",
+   "answer": "continue로 건너뜁니다. 그래서 중단 뒤 다시 실행하면 남은 클립만 이어서 뽑고, Gemma가 없는 클립은 IVN도 만들지 않습니다.",
+   "next": [
+    "cands"
+   ]
+  },
+  {
+   "id": "cands",
+   "title": "3. 라벨 없이 후보 고정",
+   "source_ids": [
+    "cands"
+   ],
+   "explanation": "cmd_candidates는 클립마다 분당 2·4·8개 예산을 개수로 바꾸고(budget_counts), 방법마다 features()로 정규화 특징을 만든 뒤 -302 run_enc.decode(KTS·창 변화)로 후보 시각을 고정합니다. 조합(gemma+ivn+pecore)은 인코더별로 정규화해 이어 붙이고 다시 정규화합니다. 특징이 하나라도 없는 클립은 missing에 남기고 후보를 쓰지 않습니다. run.json에 git HEAD와 코드·설정 파일 SHA-256, labels_read=false를 기록합니다.",
+   "input": "cache/<key>/{gemma,ivn,pecore}.npz, config_v2.yaml의 methods·budgets",
+   "output": "runs/ai100_v2/candidates/<key>.json, runs/ai100_v2/run.json",
+   "reason": "후보를 정답과 분리해 먼저 고정해야 사전 고정 평가가 됩니다.",
+   "question": "이번 실행에서 특징이 빠져 후보를 못 만든 클립은 몇 개였나요?",
+   "answer": "0개입니다. candidates: 129 clips, missing 0이 출력됐습니다.",
+   "next": [
+    "refs"
+   ]
+  },
+  {
+   "id": "refs",
+   "title": "4. 정답 읽기(채점 단계에서만)",
+   "source_ids": [
+    "refs"
+   ],
+   "explanation": "references()는 각 클립 labels.ai.csv에서 첫 구간을 뺀 구간 시작 시각을 경계로 읽고, boundary_candidates.at_s와 같은지 assert로 확인합니다. 그 뒤 0 < t < used_s이고 마스크 밖인 경계만 남깁니다. 이번 129클립에서는 앞 120초 안 경계 1,162개 중 327개가 마스크에 걸려 835개가 채점됐습니다.",
+   "input": "각 클립 labels.ai.csv(미검수 AI 참조), boundary-supervision.json",
+   "output": "[{key, cluster, boundaries, all_boundaries, label_sha256}]",
+   "reason": "정답 파일이 두 곳(라벨 CSV, supervision JSON)에 있어 서로 같은지 먼저 확인합니다.",
+   "question": "docstring에는 '300초 밖 제외'라고 되어 있는데 실제로 쓰는 길이는?",
+   "answer": "CAP입니다. CAP은 config_v2.yaml의 cap_s 120을 읽으므로 120초입니다. docstring은 v1 때 문구가 남은 것입니다.",
+   "next": [
+    "evaluate"
+   ]
+  },
+  {
+   "id": "evaluate",
+   "title": "5. 채점과 부트스트랩 판정",
+   "source_ids": [
+    "evaluate"
+   ],
+   "explanation": "load_candidates는 후보 중 사용 길이 밖이거나 마스크 안인 것을 뺍니다(개수는 이미 마스크 전에 정해짐). cmd_evaluate는 방법·예산·허용 오차마다 -301 counts_for로 일대일 매칭 TP를 세고 합산 P/R/F1을 냅니다. 이어서 주·보조 지표마다 Gemma · KTS와 원본 묶음 부트스트랩 2,000회(seed 20261029)로 차이와 95% 구간을 구하고, 하한 > 0 앞섬, 상한 < 0 뒤짐, 그 외 차이 확인 안 됨으로 판정합니다.",
+   "input": "runs/ai100_v2/candidates/, references(), config_v2.yaml의 primary·secondary·comparison",
+   "output": "metrics.csv, per_clip_b4_t3.csv, deltas.csv, summary.json",
+   "reason": "같은 클립 집합에서 짝지어 비교하고, 같은 원본의 클립을 한 묶음으로 뽑아 클립 간 상관을 반영합니다.",
+   "question": "주 지표에서 H1·H2의 판정은?",
+   "answer": "둘 다 차이 확인 안 됨입니다. H1 Δ −0.012(−0.033 ~ +0.010), H2 Δ −0.008(−0.035 ~ +0.023)입니다(summary.json).",
+   "next": [
+    "replicate"
+   ]
+  },
+  {
+   "id": "replicate",
+   "title": "6. -302 결과와 나란히 놓기",
+   "source_ids": [
+    "replicate"
+   ],
+   "explanation": "analyze.py의 마지막 부분은 -302 runs/combo_v2·enc_v2의 deltas.csv에서 같은 두 방법의 A·B 차이를 읽고, 이번 AI100 차이와 한 표(report/data/replication.csv)로 묶습니다. 보고서 5.4절 표가 이 파일입니다.",
+   "input": "-302 runs/{combo_v2,enc_v2}/deltas.csv, runs/ai100_v2/deltas.csv",
+   "output": "report/data/replication.csv, 그림 report/figures/*.svg",
+   "reason": "결과를 보고 고른 세트의 앞섬이 다른 자료에서도 나오는지 한눈에 보려는 것입니다.",
+   "question": "세 자료의 Δ를 평균 내도 되나요?",
+   "answer": "아니요. 정답의 성격(사람 검수·회사 시트·AI 참조)과 밀도가 달라 방향만 비교하고 수치는 합치지 않습니다.",
+   "next": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "clips",
+   "to": "ivn",
+   "kind": "data_flow",
+   "source_ids": [
+    "clips",
+    "ivn"
+   ],
+   "explanation": "extract_ai100.main이 clips() 목록을 정렬해 run_ivn(vs)에 넘깁니다."
+  },
+  {
+   "from": "ivn",
+   "to": "cands",
+   "kind": "data_flow",
+   "source_ids": [
+    "ivn",
+    "cands"
+   ],
+   "explanation": "run_ivn이 쓴 cache/<key>/ivn.npz를 run.py load()가 읽습니다."
+  },
+  {
+   "from": "cands",
+   "to": "evaluate",
+   "kind": "data_flow",
+   "source_ids": [
+    "cands",
+    "evaluate"
+   ],
+   "explanation": "candidates/<key>.json을 load_candidates가 읽습니다."
+  },
+  {
+   "from": "refs",
+   "to": "evaluate",
+   "kind": "calls",
+   "source_ids": [
+    "evaluate"
+   ],
+   "explanation": "cmd_evaluate가 references()를 호출해 채점 항목을 만듭니다."
+  },
+  {
+   "from": "evaluate",
+   "to": "replicate",
+   "kind": "data_flow",
+   "source_ids": [
+    "evaluate",
+    "replicate"
+   ],
+   "explanation": "analyze.py가 runs/ai100_v2/deltas.csv를 읽습니다."
+  }
+ ],
+ "action": {
+  "type": "code_reading.open",
+  "method": "GET",
+  "href": "/read/S15P31E109-314",
+  "walkthrough_id": "S15P31E109-314",
+  "snapshot_digest": "1f171dde6a148c07480caf5f0008b4df34fca94ead1514c82e71af15dcdbd0cc"
+ },
+ "limitations": [
+  "실험 폴더의 실제 코드를 보고 작성한 읽기 순서입니다. 저장소 전체를 분석한 자동 호출 그래프가 아닙니다.",
+  "-301 counts_for·boot_delta와 -302 run_enc.decode 내부는 이 자료에서 펼치지 않았습니다. 각 Task의 읽기 자료(S15P31E109-301, -302)를 봅니다.",
+  "단계의 수치는 runs/ai100_v2 실행 결과에서 가져왔습니다. 코드 줄을 실행 관찰한 기록은 아닙니다.",
+  "코드 파일이 바뀌면 409로 멈춥니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+ ]
+}

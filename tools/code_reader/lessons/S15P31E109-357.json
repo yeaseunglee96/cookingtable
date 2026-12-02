@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-357",
+  "title": "처리방침에 계정 삭제·되살리기·친구 반영",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-357",
+  "snapshot": {
+    "head": "002c57522061e6c217dce202216b68bb695a1d62",
+    "dirty": false,
+    "digest": "f3d114c96d929fb8c4c31d7cc6198d1ae331488c711bac292b3b75eb292321d6",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "collect": {
+      "path": "infra/network/server/www/legal/privacy.html",
+      "sha256": "c7c0f468e5a08f5c999ae1a8b0880ded645ab41edd110bfab91f75c5bedbdcd6",
+      "start_line": 24,
+      "end_line": 31,
+      "commit": "002c57522061e6c217dce202216b68bb695a1d62"
+    },
+    "delete-api": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "59afae444c555684d6e81a60af45de566d72501bc210a566eabaf5b68146f28f",
+      "start_line": 205,
+      "end_line": 222,
+      "commit": "002c57522061e6c217dce202216b68bb695a1d62"
+    },
+    "policy": {
+      "path": "infra/network/server/www/legal/privacy.html",
+      "sha256": "c7c0f468e5a08f5c999ae1a8b0880ded645ab41edd110bfab91f75c5bedbdcd6",
+      "start_line": 44,
+      "end_line": 53,
+      "commit": "002c57522061e6c217dce202216b68bb695a1d62"
+    }
+  },
+  "steps": [
+    {
+      "id": "collect",
+      "title": "수집 항목에 친구·되살리기 더하기",
+      "source_ids": [
+        "collect"
+      ],
+      "explanation": "2절 표의 \"팀 앱 서비스\" 줄에 친구 코드와 친구 관계를, 목적에 다른 휴대폰에서 로그인했을 때 기록 되살리기를 더했습니다. 아래 문단의 \"친구 목록은 받지 않음\"은 카카오·구글 친구 목록이라는 뜻으로 좁히고, 앱 친구는 친구 코드로 직접 맺은 관계만 저장한다고 밝혔습니다.",
+      "input": "-351(GET /records)·-352(친구 코드)로 서버가 새로 다루게 된 정보",
+      "output": "처리방침 2절의 수집 항목과 목적",
+      "reason": "새 기능이 서버에 저장하는 정보가 방침에 빠져 있었음",
+      "question": "친구 기능 때문에 카카오 친구 목록 동의가 필요한가요?",
+      "answer": "아니요. 카카오·구글에 친구 목록을 요청하지 않고, 사용자가 친구 코드를 서로 넣어야만 관계가 생깁니다."
+    },
+    {
+      "id": "delete-api",
+      "title": "계정 삭제가 실제로 지우는 것",
+      "source_ids": [
+        "delete-api"
+      ],
+      "explanation": "DELETE /me는 app_service 스키마의 동의 이력, 단계 수정본, 점수, 기록, 팔로우, 친구 관계(양방향), 친구 코드, 사용자 행을 지웁니다. 로그인 서비스(auth_service)의 계정 연결과 요청 서비스에 올라간 영상은 건드리지 않습니다.",
+      "input": "로그인한 사용자의 소유자 번호",
+      "output": "app_service의 내 행 전부 삭제(204)",
+      "reason": "방침 문구를 코드가 실제로 하는 일에 맞추기 위해",
+      "question": "같은 카카오 계정으로 다시 로그인하면 예전 기록이 돌아오나요?",
+      "answer": "아니요. 연결 정보는 남지만 app_service 행이 없어서 빈 계정으로 새로 시작합니다. 통합 시험 nicknameCanChangeButNotToOneInUse가 이 흐름을 확인합니다."
+    },
+    {
+      "id": "policy",
+      "title": "지워지는 것과 남는 것을 나눠 적기",
+      "source_ids": [
+        "policy"
+      ],
+      "explanation": "5절의 \"삭제를 요청하면 지웁니다\" 한 줄을 둘로 나눴습니다. 앱 안 계정 삭제가 바로 지우는 정보, 그리고 계정 삭제로는 남는 로그인 연결 정보와 서버로 보낸 영상(메일 요청 필요)입니다. 14일 백업 문구는 그대로 둡니다.",
+      "input": "deleteMe의 실제 삭제 범위",
+      "output": "처리방침 5절 문구",
+      "reason": "\"계정 삭제\"라는 버튼 이름만 보면 전부 지워진다고 오해할 수 있음",
+      "question": "로그인 연결 정보까지 앱에서 지우게 할 수는 없나요?",
+      "answer": "로그인 서비스에 연결 삭제 API가 필요합니다. 그건 후속 작업으로 효준님과 정할 일이고, 그 전까지는 메일 요청으로 처리합니다."
+    }
+  ],
+  "edges": [
+    {
+      "from": "collect",
+      "to": "delete-api",
+      "kind": "reading_order",
+      "source_ids": [
+        "collect",
+        "delete-api"
+      ]
+    },
+    {
+      "from": "delete-api",
+      "to": "policy",
+      "kind": "reading_order",
+      "source_ids": [
+        "delete-api",
+        "policy"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-357",
+    "walkthrough_id": "S15P31E109-357",
+    "snapshot_digest": "f3d114c96d929fb8c4c31d7cc6198d1ae331488c711bac292b3b75eb292321d6"
+  },
+  "limitations": [
+    "처리방침 공개(서버 반영)는 사용자 확인 뒤에 합니다. 로그인 연결 정보 삭제 API는 아직 없습니다."
+  ]
+}

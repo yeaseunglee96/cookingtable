@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-312",
+  "title": "레시픽 브랜드 적용",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-312",
+  "snapshot": {
+    "head": "2b78d2d3b236a2a5d8dfafeb2a1a913d12830764",
+    "dirty": true,
+    "digest": "2e71cef8da8f37ccc595f9cc9061b07e00aa54c8ea3f8368b5cb825b718f9d82",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "pal": {
+      "path": "apps/cooking_app/src/lib/theme.ts",
+      "sha256": "c30a9157346e96e43af5b56d982b79d85d695e831ed2ac38f7a79c466c6a3107",
+      "start_line": 5,
+      "end_line": 5
+    },
+    "chef": {
+      "path": "apps/cooking_app/src/components/ui.tsx",
+      "sha256": "88954878e30112cf22f82fd6a8e2ffec9b80092f2b07143cc5e334a07a0a0b45",
+      "start_line": 40,
+      "end_line": 40
+    },
+    "home": {
+      "path": "apps/cooking_app/src/app/(tabs)/index.tsx",
+      "sha256": "acb3312504cefdff93824f953ad35bc1f58005293c27cdf04cbebd2dce18a96a",
+      "start_line": 33,
+      "end_line": 33
+    }
+  },
+  "steps": [
+    {
+      "id": "pal",
+      "title": "레시픽 색 팔레트",
+      "source_ids": [
+        "pal"
+      ],
+      "explanation": "모든 화면이 쓰는 색 토큰을 와이어프레임 v1의 따뜻한 크림 바탕·코코아 글자·당근 주황으로 바꿨습니다. 카드는 흰색(C.card)으로 바탕과 구분합니다. 토큰 이름은 그대로라 각 화면 코드는 고치지 않아도 됩니다.",
+      "input": "없음",
+      "output": "색 토큰",
+      "reason": "브랜드를 화면 전체에 한 번에 적용하려고",
+      "question": "초록은 왜 그대로인가요?",
+      "answer": "학습 동의·완료 표시는 의미 색이라 그대로 둡니다.",
+      "next": [
+        "chef"
+      ]
+    },
+    {
+      "id": "chef",
+      "title": "요리사 캐릭터와 로고",
+      "source_ids": [
+        "chef"
+      ],
+      "explanation": "진미리 님 와이어프레임 속 캐릭터 4종(기쁨·환호·당황·걱정)과 Recipick 로고를 assets/brand에 300×360으로 줄여 넣고, 상황에 맞는 표정을 고르는 Chef 부품과 Wordmark 부품을 만들었습니다.",
+      "input": "mood",
+      "output": "이미지",
+      "reason": "다음 단계(분석 실패·저장 완료 등)에서 표정으로 상태를 보여 주려고",
+      "question": "원본 파일은요?",
+      "answer": "와이어프레임 HTML 안의 이미지를 썼고, 원본 PNG/SVG가 있으면 바꿔 넣기로 진미리 님께 물어봤습니다.",
+      "next": [
+        "home"
+      ]
+    },
+    {
+      "id": "home",
+      "title": "홈 머리와 히어로",
+      "source_ids": [
+        "home"
+      ],
+      "explanation": "홈 왼쪽 위 글자를 Recipick 로고로, 촬영 카드의 팬 그림을 요리사 캐릭터로 바꿨습니다.",
+      "input": "없음",
+      "output": "홈 화면",
+      "reason": "첫 화면에서 브랜드가 보이게",
+      "question": "다른 화면은요?",
+      "answer": "색은 토큰으로 모든 화면에 바로 적용됩니다. 화면 구성 변경은 다음 Task들에서 합니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-312",
+    "walkthrough_id": "S15P31E109-312",
+    "snapshot_digest": "2e71cef8da8f37ccc595f9cc9061b07e00aa54c8ea3f8368b5cb825b718f9d82"
+  },
+  "limitations": [
+    "앱 아이콘·시작 화면 이미지는 아직 옛 팬 그림",
+    "캐릭터 원본 파일 확인 대기",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

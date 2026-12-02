@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "job_id": "276115a77d94_0000_b9846c3fa9",
+  "requested_model": "gpt-6-luna",
+  "actual_model": null,
+  "actual_model_source": "unknown",
+  "segments": [
+    {
+      "start_s": 0,
+      "end_s": 1,
+      "description": "A round pan with scattered droplets rests on the stovetop; no clear cooking action is visible.",
+      "reviewed": false
+    },
+    {
+      "start_s": 1,
+      "end_s": 7,
+      "description": "A hand turns the control beside the pan while an orange flame is visible beneath the empty pan.",
+      "reviewed": false
+    },
+    {
+      "start_s": 7,
+      "end_s": 11,
+      "description": "A green bottle is tipped over the pan; a stream of clear liquid pours in and forms a broad pool.",
+      "reviewed": false
+    },
+    {
+      "start_s": 11,
+      "end_s": 30,
+      "description": "The liquid remains spread across the center of the pan above the burner; no food or utensil action is visible.",
+      "reviewed": false
+    }
+  ],
+  "boundaries": [
+    {
+      "time_s": 1,
+      "kind": "cooking_event",
+      "confidence": 0.92,
+      "uncertain": false
+    },
+    {
+      "time_s": 7,
+      "kind": "cooking_event",
+      "confidence": 0.9,
+      "uncertain": false
+    },
+    {
+      "time_s": 11,
+      "kind": "cooking_event",
+      "confidence": 0.89,
+      "uncertain": false
+    }
+  ],
+  "quality_notes": [
+    "All 32 request frames were readable, SHA-256 verified, and 1280x720; the fixed overhead view has no visible scene cut.",
+    "A green bottle is cropped at the top edge; the liquid identity is not established from the frames.",
+    "After the pour, the pan and liquid remain nearly unchanged through the end of the core window.",
+    "The 1 fps sampling limits event timing to sampled seconds; no sub-second precision is claimed."
+  ],
+  "created_utc": "2026-10-20T07:58:37.019456+00:00"
+}

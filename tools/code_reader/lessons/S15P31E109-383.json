@@ -1,0 +1,253 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-383",
+  "title": "토스식 반응·랭킹 화면·쏘카식 하단바",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-383",
+  "snapshot": {
+    "head": "688c4589825445063f52a9bcf2ab3aab334f586f",
+    "dirty": false,
+    "digest": "9195c0c2f2dceb37c0c56287661e69394f94115bf3a68f877e51799e2430a64f",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "toast": {
+      "path": "apps/cooking_app/src/components/ui.tsx",
+      "sha256": "36e9f7cbab1a99f9b5d2425158da28b2c2024553cf5950e095d0e84cfdef3e66",
+      "start_line": 103,
+      "end_line": 168,
+      "commit": "688c4589825445063f52a9bcf2ab3aab334f586f"
+    },
+    "share": {
+      "path": "apps/cooking_app/src/app/share/[kind].tsx",
+      "sha256": "6f85080428cf2032188111f421baffb649a90c30b1d5e75664461069cd11a092",
+      "start_line": 70,
+      "end_line": 95,
+      "commit": "688c4589825445063f52a9bcf2ab3aab334f586f"
+    },
+    "press": {
+      "path": "apps/cooking_app/src/lib/theme.ts",
+      "sha256": "32f95330a7ce4bd5b335115da0219c7b1feff6842aa343f6fdc5f0b8ba027ca6",
+      "start_line": 19,
+      "end_line": 23,
+      "commit": "688c4589825445063f52a9bcf2ab3aab334f586f"
+    },
+    "skeleton": {
+      "path": "apps/cooking_app/src/components/ui.tsx",
+      "sha256": "36e9f7cbab1a99f9b5d2425158da28b2c2024553cf5950e095d0e84cfdef3e66",
+      "start_line": 111,
+      "end_line": 129,
+      "commit": "688c4589825445063f52a9bcf2ab3aab334f586f"
+    },
+    "ranking": {
+      "path": "apps/cooking_app/src/app/ranking.tsx",
+      "sha256": "450809d096ca2fab8db81e5a301da4113ce17342ccfee96bbd5016ae204eb16e",
+      "start_line": 28,
+      "end_line": 53,
+      "commit": "688c4589825445063f52a9bcf2ab3aab334f586f"
+    },
+    "hero": {
+      "path": "apps/cooking_app/src/app/ranking.tsx",
+      "start_line": 59,
+      "end_line": 84,
+      "sha256": "450809d096ca2fab8db81e5a301da4113ce17342ccfee96bbd5016ae204eb16e",
+      "commit": "688c4589825445063f52a9bcf2ab3aab334f586f"
+    },
+    "avatar": {
+      "path": "apps/cooking_app/src/app/ranking.tsx",
+      "start_line": 187,
+      "end_line": 197,
+      "sha256": "450809d096ca2fab8db81e5a301da4113ce17342ccfee96bbd5016ae204eb16e",
+      "commit": "688c4589825445063f52a9bcf2ab3aab334f586f"
+    },
+    "tabbar": {
+      "path": "apps/cooking_app/src/app/(tabs)/_layout.tsx",
+      "start_line": 8,
+      "end_line": 89,
+      "sha256": "e971b8e31ea128a9e6b49617ccb90bb556ec3d6d1b85b797cfb729bcc7011ee2",
+      "commit": "688c4589825445063f52a9bcf2ab3aab334f586f"
+    }
+  },
+  "steps": [
+    {
+      "id": "toast",
+      "title": "토스트: 화면 아래에 잠깐 뜨는 알림",
+      "source_ids": [
+        "toast"
+      ],
+      "explanation": "toast()를 부르면 루트 레이아웃에 한 번 붙여 둔 ToastHost가 어두운 알약 모양 알림을 아래에서 띄우고, 2초 뒤 스스로 사라집니다. 오류는 이유를 읽을 시간이 필요해 3.2초 동안 남습니다. 탭 화면에서는 떠 있는 탭바 위(아래에서 100px)에, 나머지 화면에서는 아래에서 24px에 뜹니다. 웹에서 notify()는 브라우저 경고창 대신 이 토스트를 씁니다.",
+      "input": "toast(\"글을 복사했어요\") 또는 notify(제목, 이유)",
+      "output": "초록 체크/주황 느낌표 아이콘과 문구, 2~3.2초 뒤 사라짐",
+      "reason": "복사 결과가 긴 미리보기 맨 아래 글자로 나와 버튼을 누른 사람이 보지 못했습니다.",
+      "question": "토스트가 버튼을 누르는 것을 막지 않나요?",
+      "answer": "감싸는 View가 pointerEvents=\"none\"이라 아래 화면을 그대로 누를 수 있습니다."
+    },
+    {
+      "id": "share",
+      "title": "공유 글 화면의 결과 알림",
+      "source_ids": [
+        "share"
+      ],
+      "explanation": "화면 맨 아래 msg 글자를 없애고 say()로 토스트를 띄웁니다. 영상이 없거나 카드 저장에 실패한 경우는 \"error\"를 붙여 다른 아이콘으로 보입니다. SnsCards의 onMsg도 같은 say를 받습니다.",
+      "input": "글 복사, 영상·카드 저장",
+      "output": "누른 직후 화면 아래 토스트",
+      "reason": "결과를 보려고 스크롤해야 했습니다.",
+      "question": "숏폼 만드는 진행 글자도 토스트인가요?",
+      "answer": "아니요. 진행 상태는 숏폼 칸 안에 계속 보여야 해서 그대로 둡니다."
+    },
+    {
+      "id": "press",
+      "title": "누름 반응 스타일",
+      "source_ids": [
+        "press"
+      ],
+      "explanation": "s.pressed(투명도 0.6)는 글자·아이콘·설정 줄에, s.pressedCard(0.85와 0.98배)는 카드·로그인 버튼·촬영 버튼처럼 큰 것에 씁니다. 반응이 없던 Pressable 36곳의 style을 ({ pressed }) => [원래 스타일, pressed && …]로 바꿨습니다.",
+      "input": "손가락·마우스로 누르는 동안",
+      "output": "흐려지거나 살짝 들어감",
+      "reason": "눌렸는지 알 수 없어 두 번 누르게 됩니다(토스 앱은 모든 누름에 반응).",
+      "question": "원래 스타일이 바뀌나요?",
+      "answer": "누르지 않을 때는 같은 배열을 그대로 씁니다. 누르는 동안에만 스타일이 하나 더 붙습니다."
+    },
+    {
+      "id": "skeleton",
+      "title": "불러오는 중 자리(Skeleton)",
+      "source_ids": [
+        "skeleton"
+      ],
+      "explanation": "연한 상자가 0.7초 간격으로 숨 쉬듯 흐려졌다 돌아옵니다. 휴대폰이 움직임 줄이기를 켰으면 움직이지 않습니다. 모양은 쓰는 쪽이 style로 정합니다.",
+      "input": "style(크기·모양)",
+      "output": "반복해서 흐려지는 상자",
+      "reason": "빈 화면이나 틀린 내용 대신 곧 올 내용의 자리를 보여 줍니다.",
+      "question": "화면을 떠나도 계속 도나요?",
+      "answer": "아니요. 화면이 사라질 때 loop.stop()으로 멈춥니다."
+    },
+    {
+      "id": "ranking",
+      "title": "랭킹: 받을 때까지 예시를 보이지 않기",
+      "source_ids": [
+        "ranking"
+      ],
+      "explanation": "ready는 서버 연결이 꺼져 있다고 확인했거나, 서버 순위를 받았거나, 실패했을 때 true가 됩니다. 그 전에는 시상대·내 순위·순위 줄 자리를 Skeleton으로 그립니다. 예전에는 로그인한 사람에게도 \"예시 · 집밥러\" 같은 가상 순위가 먼저 보였다가 실제 순위로 바뀌었습니다.",
+      "input": "svcConfig, serverRanking 결과",
+      "output": "불러오는 중 자리 → 실제 순위 (실패하면 이 휴대폰 기록과 안내)",
+      "reason": "틀린 순위가 잠깐 보이면 내 순위가 바뀐 것처럼 읽힙니다.",
+      "question": "친구 탭으로 바꿀 때도 다시 비나요?",
+      "answer": "아니요. 처음 한 번만 비우고, 탭을 바꿀 때는 앞의 순위를 보여 준 채 새 순위로 바꿉니다."
+    },
+    {
+      "id": "hero",
+      "title": "랭킹: 말하는 셰프",
+      "source_ids": [
+        "hero"
+      ],
+      "explanation": "시상대 1위 위에 56px로 떠 있던 셰프를 주 제목 아래로 옮겨 88px로 키우고, 흰 말풍선으로 다음 할 일을 한 줄 말하게 했습니다. 순위가 없으면 \"첫 요리를 찍으면 바로 순위에 올라가요\", 순위가 있으면 다음 순위까지 남은 점수, 1위면 지키자는 말입니다. 예시 데이터일 때는 이름마다 붙던 \"예시 ·\" 대신 주 제목 옆에 \"예시 순위\" 표시를 한 번 둡니다.",
+      "input": "ready, mine, gap, me.rank",
+      "output": "셰프 + 말풍선 한 줄",
+      "reason": "연한 주황 바탕에서 작은 흰 셰프가 잘 보이지 않았습니다(진미리). 배민·게임 로비처럼 캐릭터가 말을 걸게 했습니다.",
+      "question": "셰프 표정은 언제 바뀌나요?",
+      "answer": "내가 1위일 때만 기뻐하는(joy) 표정이고, 그 밖에는 기본 표정입니다."
+    },
+    {
+      "id": "avatar",
+      "title": "랭킹: 얼굴 원과 다음 순위 막대",
+      "source_ids": [
+        "avatar",
+        "hero"
+      ],
+      "explanation": "Avatar는 이름 첫 글자를 둥근 원에 넣습니다. 시상대에서는 금·은·동 테두리와 작은 트로피 배지를 붙이고, 아래 순위 줄에도 36px 원을 둡니다. 내 순위 카드에는 다음 순위까지 막대(내 점수 / (내 점수 + 남은 점수))를, 순위가 없으면 \"요리 찍고 순위 올리기\" 버튼을 둡니다.",
+      "input": "이름, 점수",
+      "output": "얼굴 원, 진행 막대, 바로 찍기 버튼",
+      "reason": "숫자만 있으면 누가 누구인지, 얼마나 남았는지 한눈에 들어오지 않습니다.",
+      "question": "프로필 사진은 안 쓰나요?",
+      "answer": "서버에 사진이 없어서 첫 글자를 씁니다. 사진이 생기면 Avatar 안만 바꾸면 됩니다."
+    },
+    {
+      "id": "tabbar",
+      "title": "쏘카식 하단바: 찍기 원 분리",
+      "source_ids": [
+        "tabbar"
+      ],
+      "explanation": "찍기는 이동할 곳이 아니라 할 일이라 알약 막대에서 빼고, 오른쪽에 66px 주황 원(▶ + 찍기)으로 따로 띄웠습니다. 막대 폭은 원 크기와 간격 10만큼 줄었습니다. record 경로는 예전 링크를 위해 남기되 막대에서는 숨깁니다(href: null). 기록이 하나도 없으면 홈에서만 원 위에 \"여기서 요리를 찍어요\" 말풍선이 뜹니다.",
+      "input": "탭 화면",
+      "output": "네 칸 막대 + 찍기 원",
+      "reason": "쏘카(쏘픽)·배민처럼 핵심 행동을 엄지가 닿는 오른쪽 아래에 따로 두면 다른 탭과 헷갈리지 않습니다(진미리 제안).",
+      "question": "말풍선이 화면을 가리지 않나요?",
+      "answer": "홈에서만, 기록이 없을 때만 뜹니다. 누를 수 없게(pointerEvents none) 해서 아래 내용을 누르는 데 방해하지 않습니다."
+    }
+  ],
+  "edges": [
+    {
+      "from": "toast",
+      "to": "share",
+      "kind": "reading_order",
+      "source_ids": [
+        "toast",
+        "share"
+      ]
+    },
+    {
+      "from": "share",
+      "to": "press",
+      "kind": "reading_order",
+      "source_ids": [
+        "share",
+        "press"
+      ]
+    },
+    {
+      "from": "press",
+      "to": "skeleton",
+      "kind": "reading_order",
+      "source_ids": [
+        "press",
+        "skeleton"
+      ]
+    },
+    {
+      "from": "skeleton",
+      "to": "ranking",
+      "kind": "reading_order",
+      "source_ids": [
+        "skeleton",
+        "ranking"
+      ]
+    },
+    {
+      "from": "ranking",
+      "to": "hero",
+      "kind": "reading_order",
+      "source_ids": [
+        "ranking",
+        "hero"
+      ]
+    },
+    {
+      "from": "hero",
+      "to": "avatar",
+      "kind": "reading_order",
+      "source_ids": [
+        "hero",
+        "avatar"
+      ]
+    },
+    {
+      "from": "avatar",
+      "to": "tabbar",
+      "kind": "reading_order",
+      "source_ids": [
+        "avatar",
+        "tabbar"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-383",
+    "walkthrough_id": "S15P31E109-383",
+    "snapshot_digest": "9195c0c2f2dceb37c0c56287661e69394f94115bf3a68f877e51799e2430a64f"
+  },
+  "limitations": [
+    "개발 서버 웹 390×844에서만 확인했습니다. 휴대폰 실기기의 누름 반응·토스트·찍기 원 위치(홈 표시줄)는 보지 않았습니다.",
+    "랭킹 불러오기 모양은 응답을 일부러 5초 늦춰 확인했습니다. 운영 서버에서 로그인한 상태로는 아직 보지 않았습니다."
+  ]
+}

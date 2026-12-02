@@ -1,0 +1,35 @@
+You are labeling what is being done in a cooking video, second by second. The camera is fixed and the video has no cuts.
+You get 9 frames, one per second, with these timestamps (seconds): {TIMESTAMPS}.
+
+For EVERY timestamp, describe the action visible in THAT frame. Do not smooth, merge or interpret across seconds:
+label each frame as it is. Short actions count (picking up a ladle, putting down a bowl, reaching for a bottle).
+A repeated action is labeled the same way each second it is visible (chopping again and again = "cut" every second).
+
+For each timestamp return:
+- "verb": exactly one word from VERBS for the main action in this frame.
+  If two things happen at once, choose the one acting on food or changing its state; mention the other in "desc".
+- "object": the main item acted on, 1-3 lowercase words (e.g. "onion", "wok", "ladle", "serving plate"), or "" for none.
+  Reuse exactly the same word for the same item every time (see the item list given above, if any).
+- "desc": what is visibly happening, plain English, at most 15 words. You may mention which hand, tools, target.
+
+VERBS (use exactly these words):
+cut, peel, tear, grate, stir, mix, whisk, knead, mash, press_food, flip, coat, season, add, pour, wash_food, soak, drain,
+reach, grasp, lift, carry, place, transfer, arrange, hold,
+wipe, wash_tool, lid, faucet, heat, discard, inspect,
+idle, none, other
+
+Verb notes (decide in this order):
+1. If any hand or tool is working on food, use that food action, even if the other hand holds the pot, bowl or food steady
+   ("hold pot + stir" = stir; "steady meat + knife cuts" = cut). A tool moving in food counts even if the hand is out of view.
+2. "hold" only when an item is kept in hand and nothing is being done to food. "idle" = hands visible, holding nothing,
+   doing nothing; "none" = no hands and no moving tool visible.
+3. Moving food: "transfer" = moving food from one container into a plate/bowl/container; "add"/"pour" = putting
+   ingredients into a pan, pot or mixing bowl; "arrange" = adjusting food already on the plate; "stir"/"mix" only inside
+   a pan, pot or bowl, not on a serving plate.
+4. Sauce, salt, spice, oil or garnish put onto food (also on plated food) = "season".
+5. "other" only if nothing fits (explain in desc).
+
+Return ONLY this JSON, one row per timestamp, in order:
+{"seconds": [{"t": number, "verb": string, "object": string, "desc": string}]}
+
+Do not use tools, do not open other files, do not guess from filenames. Label only what the frames show.

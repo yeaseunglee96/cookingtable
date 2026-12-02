@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-313",
+  "title": "첫 방문 안내와 시작 화면",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-313",
+  "snapshot": {
+    "head": "55ba67354470d5e5c840a5a953e645359b25b4ab",
+    "dirty": true,
+    "digest": "683d63f3fd4da8242d31c4904de02e8344432d6648f5903d3b9745c33a92b28b",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "pages": {
+      "path": "apps/cooking_app/src/app/welcome.tsx",
+      "sha256": "44a958ad902e98616a47cfdd3d28bbf3c5a3dff6d72242f92ce39557ebbd0077",
+      "start_line": 20,
+      "end_line": 20
+    },
+    "login": {
+      "path": "apps/cooking_app/src/app/welcome.tsx",
+      "sha256": "44a958ad902e98616a47cfdd3d28bbf3c5a3dff6d72242f92ce39557ebbd0077",
+      "start_line": 24,
+      "end_line": 24
+    },
+    "once": {
+      "path": "apps/cooking_app/src/lib/onboard.ts",
+      "sha256": "fb416d9ce27143bd9aeab382e77c3fc4c54cf8be9bec87049b2e8ef86480e899",
+      "start_line": 6,
+      "end_line": 6
+    }
+  },
+  "steps": [
+    {
+      "id": "pages",
+      "title": "안내 3장과 시작 화면",
+      "source_ids": [
+        "pages"
+      ],
+      "explanation": "요리사 캐릭터와 함께 앱이 하는 일을 3장으로 보여 주고(건너뛰기 가능), 마지막에 카카오·Google로 시작하기와 '로그인 없이 먼저 써 보기'를 둡니다. 휴대폰 앱은 아직 로그인이 없어 '시작하기' 하나만 보입니다.",
+      "input": "없음",
+      "output": "안내 화면",
+      "reason": "와이어프레임 v1의 00·00b·00c를 한 화면 흐름으로 합침. '화면을 누르면 시작' 단계는 한 번 더 누르게만 해서 뺐습니다.",
+      "question": "약관 동의는요?",
+      "answer": "아래 문구에서 약관·처리방침 링크를 열 수 있고, 영상은 동의 전까지 기기 밖으로 나가지 않는다고 알립니다.",
+      "next": [
+        "login"
+      ]
+    },
+    {
+      "id": "login",
+      "title": "로그인으로 시작",
+      "source_ids": [
+        "login"
+      ],
+      "explanation": "팀 서비스를 먼저 켜 저장하고 안내를 끝낸 뒤, 로그인에서 돌아올 곳을 설정 화면으로 정합니다. 설정 화면이 열리면 S15P31E109-310의 자동 연결이 가입까지 합니다.",
+      "input": "provider",
+      "output": "로그인 이동",
+      "reason": "로그인한 사람이 따로 스위치·연결하기를 누르지 않게",
+      "question": "auth.ts는 왜 바뀌었나요?",
+      "answer": "login에 돌아올 주소를 넘길 수 있게 두 번째 인자(to)를 더했습니다.",
+      "next": [
+        "once"
+      ]
+    },
+    {
+      "id": "once",
+      "title": "한 번만 보이기",
+      "source_ids": [
+        "once"
+      ],
+      "explanation": "이 기기에서 안내를 끝냈는지 저장합니다. 저장소가 막힌 브라우저는 끝낸 것으로 봐서 안내에 갇히지 않게 합니다. 홈은 기록이 없고 안내 전이면 /welcome으로 보냅니다.",
+      "input": "AsyncStorage",
+      "output": "true/false",
+      "reason": "기존 사용자가 갑자기 안내를 보지 않게(기록이 있으면 건너뜀)",
+      "question": "기기를 바꾸면요?",
+      "answer": "새 기기에서는 한 번 다시 보입니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-313",
+    "walkthrough_id": "S15P31E109-313",
+    "snapshot_digest": "683d63f3fd4da8242d31c4904de02e8344432d6648f5903d3b9745c33a92b28b"
+  },
+  "limitations": [
+    "휴대폰 앱 로그인(딥링크+PKCE)은 다음 Task",
+    "와이어프레임의 '화면을 누르면 시작' 단계는 일부러 뺌",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

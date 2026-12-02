@@ -1,0 +1,12 @@
+{
+  "status": "posthoc_count_arithmetic_completed_not_detector_performance",
+  "source_per_video_sha256": "37a24c5b187a8affca4bdd04dc3fcd3b4d12a59328b316981bf871b91b36f366",
+  "output_sha256": "208d93c90441cdac4f44bc5bc3b18f0e1ec76a3fd033b8ae69b70f983764be84",
+  "policies": 18,
+  "formula": "UpperTP=sum_video min(n_pred_video,n_GT_video);UpperF1=2UpperTP/(totalNP+totalNG);targetTP=ceil(.85*(totalNP+totalNG)/2). Allows arbitrary timestamps and impossible geometry;optimistic count-only bound,not achieved F1.",
+  "query_gt_used_for_diagnosis_only": true,
+  "configuration_selection_repeated": false,
+  "labels_or_predictions_changed": false,
+  "paid_calls": 0,
+  "scope": "Posthoc arithmetic supplement to fixed-tolerance evaluation;not predeclared detector experiment. Any value below85pct proves fixed per-video counts alone preclude85pct even with arbitrary movement. A higher bound proves no deployable method."
+}

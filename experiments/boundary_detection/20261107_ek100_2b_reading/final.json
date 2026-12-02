@@ -1,0 +1,47 @@
+{
+ "declared_at": "2026-11-07 21:12 KST, 잠금 점수 계산 전",
+ "rule": "preregistration.md 절차 2: 개발에서 고른 층별 d를 그대로 잠금 35편에 1회 적용. 쌍 부트스트랩 2,000회 seed 20261107.",
+ "methods": {
+  "base": {
+   "role": "출발점 S1",
+   "dev_main": 0.5331,
+   "d_action": 15,
+   "d_object": 10
+  },
+  "lfuse:b120f": {
+   "role": "Luna 1초 결합(375 잠금 0.623의 같은 식)",
+   "dev_main": 0.5769,
+   "d_action": 12,
+   "d_object": 8
+  },
+  "lfuse:luna_e3": {
+   "role": "Luna 3초 솎음 결합(같은 3초 대조군)",
+   "dev_main": 0.5909,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:lora_e3": {
+   "role": "2B LoRA 3초 결합(앱 설정, 개발 2B 최고)",
+   "dev_main": 0.5558,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:lora_e1": {
+   "role": "2B LoRA 1초 결합",
+   "dev_main": 0.5551,
+   "d_action": 15,
+   "d_object": 8
+  },
+  "lfuse:base_e3": {
+   "role": "2B base 3초 결합",
+   "dev_main": 0.529,
+   "d_action": 15,
+   "d_object": 12
+  }
+ },
+ "compare_to": [
+  "base",
+  "lfuse:b120f",
+  "lfuse:luna_e3"
+ ]
+}

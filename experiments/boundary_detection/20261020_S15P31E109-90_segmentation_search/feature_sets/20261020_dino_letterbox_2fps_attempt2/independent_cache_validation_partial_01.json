@@ -1,0 +1,80 @@
+{
+  "status": "partial_cache_checks_passed_not_full_completion",
+  "created_utc": "2026-10-20T02:16:54.022456+00:00",
+  "videos_checked": 1,
+  "expected_videos": 32,
+  "receipt_snapshot": {
+    "03c4a9ca683f": {
+      "source": "experiments/boundary_detection/20261020_S15P31E109-90_segmentation_search/feature_sets/20261020_dino_letterbox_2fps_attempt2/features/03c4a9ca683f.npz",
+      "sha256": "dda3254dbf36c5b9b3440d7620d1c58521a7112121843f4a2963496b27a2077e",
+      "samples": 432,
+      "tile_shape": [
+        432,
+        16,
+        768
+      ],
+      "batches": 27,
+      "elapsed_seconds": 100.86928579999949,
+      "source_crop_cache_sha256": "c8ea8b1dc4f7bd6d2df59e1bcef34705ed51e3f7da6f569c4c1c952329f9d11f",
+      "maximum_global_difference_from_crop": 0.16258443892002106,
+      "maximum_tile_unit_norm_error": 6.538629531860352e-05,
+      "original_video_sha256": "03c4a9ca683fe81a4134a6f30a52eacab1e8b9c3b0543f8ee93acfcf7b6db86a",
+      "geometry": {
+        "input_width": 320,
+        "input_height": 180,
+        "resized_width": 224,
+        "resized_height": 126,
+        "left": 0,
+        "top": 49,
+        "side": 224,
+        "fill_rgb": [
+          124,
+          116,
+          104
+        ],
+        "resample": "PIL BICUBIC",
+        "complete_frame_before_resampling": true
+      },
+      "sample_check": "experiments/boundary_detection/20261020_S15P31E109-90_segmentation_search/feature_sets/20261020_dino_letterbox_2fps_attempt2/checks/03c4a9ca683f.npz",
+      "sample_check_sha256": "f7e6e4251e560dc9383af9acff7364152e813d032f33bfd6b9a9fde4f6f26684",
+      "model": "facebook/dinov2-base",
+      "weight_sha256": "d73036b56966966d07975d696bde331762f37297e2f095de8cea0040c3aa0841",
+      "thinking_level": null,
+      "paid_api_calls": 0
+    }
+  },
+  "usage_snapshot": {
+    "status": "video_cached",
+    "completed_videos": 1,
+    "total_videos": 32,
+    "in_progress_video": "03c4a9ca683f",
+    "completed_cached_frames": 432,
+    "new_letterbox_image_frames": 432,
+    "original_crop_control_image_frames": 16,
+    "total_successful_image_frames": 448,
+    "batch_forward_calls": 28,
+    "attempted_image_frames": 448,
+    "decoded_frames": 432,
+    "elapsed_seconds": 103.08960720000323,
+    "paid_api_calls": 0
+  },
+  "checks": [
+    {
+      "video_id": "03c4a9ca683f",
+      "samples": 432,
+      "batches": 27,
+      "cache_sha256": "dda3254dbf36c5b9b3440d7620d1c58521a7112121843f4a2963496b27a2077e",
+      "sample_sha256": "f7e6e4251e560dc9383af9acff7364152e813d032f33bfd6b9a9fde4f6f26684",
+      "maximum_global_difference_from_crop": 0.16258443892002106
+    }
+  ],
+  "maximum_sample_pixel_error": 2.0435878234081883e-07,
+  "maximum_sample_serialized_tile_error": 5.774783084241952e-05,
+  "maximum_sample_global_pool_error": 5.241646591769289e-08,
+  "source_protocol_sha256": "908c3e923304014b8a21cfc78cc5ef09bebfe375af332ae1a53230ea4da25f45",
+  "original_crop_control_sha256": "f11b3437c271558783565ec031015944a23f9913ab8bcb0de319c9ad5d6bb14a",
+  "verifier_sha256": "052c5e0cc568332b107767e1e4b1374c65cdc1d3e7d6ced9c79429b614e02f34",
+  "scope": "All saved cache bytes,time grids,norms,usage and frozen provenance;one saved decoded/letterboxed/pixel/patch sample per completed video independently transformed and pooled. Full mode hashes original videos. No encoder rerun,no full-video independent decoding,semantic/human review or detector accuracy.",
+  "new_model_forwards_in_verifier": 0,
+  "paid_calls": 0
+}

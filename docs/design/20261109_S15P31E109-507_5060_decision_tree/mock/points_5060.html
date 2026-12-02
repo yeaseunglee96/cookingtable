@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>포인트 5060안</title>
+<!-- ?v=one (one total) | ?v=steps (in review -> pending until a date -> available, progress to the 5,000P minimum).
+     States, 1P = 1 KRW and the 5,000P minimum come from S15P31E109-484 (RewardApi /rewards/me, application.properties). Amounts are sample values. -->
+<style>
+@font-face{font-family:"Pretendard";src:url(../assets/PretendardVariable.woff2) format("woff2");font-weight:100 900}
+:root{--bg:#fbf7f3;--card:#fff;--sunk:#f4eee8;--ink:#2b1d14;--ink2:#5e4a3f;--line:#ede3da;--brand:#c9440d;--brandSoft:#fdece2;--green:#1f7a52;--pad:20px}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+button,a{font-family:inherit;color:inherit;text-decoration:none}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard",sans-serif;word-break:keep-all;overflow:hidden}
+.main{height:100%;overflow:auto;padding:14px var(--pad) 24px}.inner{max-width:560px;margin:0 auto}
+.back{height:48px;display:flex;align-items:center;font-size:18px;font-weight:600}
+.total{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px}
+.total small{font-size:16px;color:var(--ink2);font-weight:600}
+.total .amt{font-size:36px;font-weight:800;letter-spacing:-.8px;display:block;margin:2px 0 6px}
+.bar{height:14px;border-radius:7px;background:var(--sunk);overflow:hidden}.bar i{display:block;height:100%;background:var(--brand)}
+.barl{font-size:16px;color:var(--ink2);margin-top:6px}
+.go{height:60px;border-radius:16px;background:var(--brand);color:#fff;font-size:19px;font-weight:700;border:0;width:100%;margin-top:14px}
+.go[disabled]{background:#e9ddd3;color:#6b564a}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6.4em),1fr));gap:8px;margin:14px 0 4px}
+.steps div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 10px;text-align:center}
+.steps b{display:block;font-size:20px}.steps span{font-size:15px;color:var(--ink2)}
+.steps em{display:block;font-style:normal;font-size:14px;color:var(--ink2);margin-top:2px}
+h2{font-size:20px;margin:18px 0 4px}
+.mon{font-size:16px;font-weight:700;color:var(--ink2);margin:12px 0 2px}
+.row{display:flex;justify-content:space-between;align-items:center;min-height:64px;border-bottom:1px solid var(--line);gap:10px}
+.row b{display:block;font-size:18px}.row span{font-size:15px;color:var(--ink2)}
+.row .v{font-size:19px;font-weight:800;white-space:nowrap}.row .v.plus{color:var(--green)}
+.tag{font-size:14px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--sunk);color:var(--ink2);margin-left:6px}
+body.v-one .steps{display:none}body.v-one .tag{display:none}
+</style></head><body data-page="points"><div class="main"><div class="inner">
+<a class="back" role="button">‹ 내 포인트</a>
+<div class="total"><small id="tl">받을 수 있는 포인트</small><span class="amt" id="amt">3,200P</span>
+<div class="bar"><i style="width:64%"></i></div><div class="barl">5,000P부터 받을 수 있어요 · <b>1,800P</b> 남음</div>
+<button class="go" disabled>5,000P 모이면 받기</button></div>
+<div class="steps"><div><span>심사 중</span><b>1,000P</b><em>2건</em></div><div><span>확정 대기</span><b>1,500P</b><em>11월 14일 확정</em></div><div><span>받을 수 있음</span><b>3,200P</b><em>1P = 1원</em></div></div>
+<h2>내역</h2>
+<div class="mon">2026년 11월</div>
+<div class="row"><div><b>된장찌개 영상 <span class="tag">심사 중</span></b><span>11월 6일 오후 6:20</span></div><span class="v plus">+500P</span></div>
+<div class="row"><div><b>계란말이 영상 <span class="tag">확정 대기</span></b><span>11월 5일 오전 8:10 · 14일 확정</span></div><span class="v plus">+500P</span></div>
+<div class="row"><div><b>감자조림 영상 <span class="tag">받을 수 있음</span></b><span>11월 3일 오후 5:40</span></div><span class="v plus">+700P</span></div>
+</div></div>
+<script>
+const v=new URLSearchParams(location.search).get('v')||'steps'; document.body.classList.add('v-'+v);
+if(v==='one'){document.getElementById('tl').textContent='내 포인트';document.getElementById('amt').textContent='5,700P';
+ document.querySelector('.bar i').style.width='100%';document.querySelector('.barl').textContent='5,000P부터 받을 수 있어요';document.querySelector('.go').textContent='아직 받을 수 없어요';}
+</script><script src="opts.js"></script>
+</body></html>

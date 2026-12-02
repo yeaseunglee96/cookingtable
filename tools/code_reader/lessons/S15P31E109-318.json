@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-318",
+  "title": "휴대폰 로그인(딥링크+PKCE)",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-318",
+  "snapshot": {
+    "head": "9be7e4f6dc962e0af17704005fcdf11d1141ac5d",
+    "dirty": false,
+    "digest": "02b37595a3bcbdf4fbec20adac74ab2d5b50dfb58ed001509150273a7fedb4f1",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "pkce": {
+      "path": "apps/cooking_app/src/lib/auth.native.ts",
+      "sha256": "5f24ef687defee934a9f060e113ea845d9e50e7d9a9ad23eee4bcd0d5322098a",
+      "start_line": 52,
+      "end_line": 52
+    },
+    "keep": {
+      "path": "apps/cooking_app/src/lib/auth.native.ts",
+      "sha256": "5f24ef687defee934a9f060e113ea845d9e50e7d9a9ad23eee4bcd0d5322098a",
+      "start_line": 34,
+      "end_line": 34
+    },
+    "ui": {
+      "path": "apps/cooking_app/src/app/(tabs)/settings.tsx",
+      "sha256": "c70fc77c2f7bce282ebcb5dcbdf3a4d96f5b4551b58e08557424ce335687e51b",
+      "start_line": 54,
+      "end_line": 54
+    }
+  },
+  "steps": [
+    {
+      "id": "pkce",
+      "title": "휴대폰 로그인(딥링크+PKCE)",
+      "source_ids": [
+        "pkce"
+      ],
+      "explanation": "무작위 verifier와 그 SHA-256(challenge)을 만들고, 앱 안 브라우저로 카카오·구글 로그인을 엽니다. cooking-record://auth?code=… 로 돌아오면 code와 verifier를 /api/auth/app/token에 보내 토큰을 받습니다. 가로챈 code만으로는 verifier가 없어 토큰을 받을 수 없습니다.",
+      "input": "provider",
+      "output": "로그인 여부(true/false)",
+      "reason": "진미리 님이 10-29 14:51에 올린 앱 로그인 서버 흐름",
+      "question": "웹과 무엇이 다른가요?",
+      "answer": "웹은 HttpOnly 쿠키, 휴대폰은 refresh 토큰을 SecureStore에 둡니다. 화면 코드는 같은 함수(auth.ts/auth.native.ts)를 씁니다.",
+      "next": [
+        "keep"
+      ]
+    },
+    {
+      "id": "keep",
+      "title": "로그인 유지",
+      "source_ids": [
+        "keep"
+      ],
+      "explanation": "방금 로그인한 토큰은 한 번 그대로 쓰고, 그 뒤에는 SecureStore의 refresh 토큰으로 새 access 토큰을 받습니다. 서버가 refresh를 거절하면 저장된 토큰을 지워 로그아웃 상태로 둡니다.",
+      "input": "SecureStore",
+      "output": "access 토큰(메모리)",
+      "reason": "앱을 껐다 켜도 로그인 유지",
+      "question": "실기기 확인은요?",
+      "answer": "10-29 18:54 갤럭시에서 카카오 로그인 → 연결됨(예승·290P·기록 2편), 앱 재시작 뒤 refresh 200·로그인 유지 확인.",
+      "next": [
+        "ui"
+      ]
+    },
+    {
+      "id": "ui",
+      "title": "화면 연결",
+      "source_ids": [
+        "ui"
+      ],
+      "explanation": "로그인 버튼이 웹은 페이지를 떠나고, 휴대폰은 결과를 기다렸다가 성공하면 '로그인했어요'로 바꿉니다. 그러면 S15P31E109-310의 자동 연결이 이어집니다.",
+      "input": "provider",
+      "output": "로그인 상태",
+      "reason": "웹·휴대폰 같은 화면 코드",
+      "question": "실패하면요?",
+      "answer": "code가 없거나 교환이 실패하면 '로그인하지 못했어요' 문구가 나옵니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-318",
+    "walkthrough_id": "S15P31E109-318",
+    "snapshot_digest": "02b37595a3bcbdf4fbec20adac74ab2d5b50dfb58ed001509150273a7fedb4f1"
+  },
+  "limitations": [
+    "iOS는 미확인",
+    "구글 로그인 휴대폰 왕복은 미확인(카카오만 확인)",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-205",
+  "title": "저장소 정리 계획과 관리 범위 읽기",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-205",
+  "snapshot": {
+    "head": "6fb8d4ed3d28f5dd03a6e5895f0fd7e2eefd46c1",
+    "dirty": true,
+    "digest": "d0872f4945449a7014f905eb4fd69e7cffed9981e2f8a4c7cc2a691698eb894f",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "plan": {
+      "path": "docs/coordination/20261026_S15P31E109-205_workspace_layout/body.md",
+      "sha256": "f31b5d0ea0caa0f8e6a4899d340e42effd51c294e79731794496ba41ef08e986",
+      "start_line": 1,
+      "end_line": 45
+    },
+    "role": {
+      "path": "docs/coordination/20261026_S15P31E109-205_workspace_layout/storage_role.json",
+      "sha256": "ee098a82f871feeffca4f3fee0d090546c00691ad5a966c3bf9074ce9d425e55",
+      "start_line": 1,
+      "end_line": 44
+    },
+    "validation": {
+      "path": "docs/coordination/20261026_S15P31E109-205_workspace_layout/validation.json",
+      "sha256": "45ef3b561ac433481a043e72ea3ea90840b0c0eb481f9cc065ea38299713818a",
+      "start_line": 1,
+      "end_line": 45
+    }
+  },
+  "steps": [
+    {
+      "id": "plan",
+      "title": "정리 계획부터 읽기",
+      "explanation": "원본·사람 검토·AI 생성물의 출처를 구분하고 실제 이동 전 의존성과 단계별 검증을 정리합니다.",
+      "source_ids": [
+        "plan"
+      ],
+      "input": "기존 작업 상태와 사용자 지시",
+      "output": "공유 가능한 정리 계획과 검증 근거",
+      "reason": "이동 전 영향과 남은 작업을 확인합니다.",
+      "question": "이미 파일을 이동했나요?",
+      "answer": "아니요. 현재 변경은 정리 계획과 재고 근거입니다.",
+      "next": [
+        "role"
+      ]
+    },
+    {
+      "id": "role",
+      "title": "저장소 관리 범위",
+      "explanation": "로컬·Runpod S3·EC2·Git LFS 관리 범위와 사용자 정정을 기록합니다. 사람 검토 여부를 품질 가중치로 단정하지 않습니다.",
+      "source_ids": [
+        "role"
+      ],
+      "input": "기존 작업 상태와 사용자 지시",
+      "output": "공유 가능한 정리 계획과 검증 근거",
+      "reason": "이동 전 영향과 남은 작업을 확인합니다.",
+      "question": "검토된 16개가 전체 학습 대상인가요?",
+      "answer": "아니요. 기존 AI100 사용 허가와 출처·검토 상태를 별도로 보존합니다.",
+      "next": [
+        "validation"
+      ]
+    },
+    {
+      "id": "validation",
+      "title": "검증과 한계",
+      "explanation": "문서 검사와 산출물 해시를 확인합니다. 브라우저 시각 검증은 승인 거절로 수행하지 못했습니다.",
+      "source_ids": [
+        "validation"
+      ],
+      "input": "기존 작업 상태와 사용자 지시",
+      "output": "공유 가능한 정리 계획과 검증 근거",
+      "reason": "이동 전 영향과 남은 작업을 확인합니다.",
+      "question": "정적 검사 통과가 화면 확인을 뜻하나요?",
+      "answer": "아니요. 시각 검증과 실제 스토리지 재배치는 남은 작업입니다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-205",
+    "walkthrough_id": "S15P31E109-205",
+    "snapshot_digest": "d0872f4945449a7014f905eb4fd69e7cffed9981e2f8a4c7cc2a691698eb894f"
+  },
+  "limitations": [
+    "문서의 읽기 순서이며 실제 파일 재배치나 자동 호출 그래프가 아닙니다.",
+    "브라우저 시각 검증 미실시."
+  ]
+}

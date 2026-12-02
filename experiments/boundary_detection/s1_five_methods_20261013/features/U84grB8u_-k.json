@@ -1,0 +1,61 @@
+{
+  "video_id": "U84grB8u_-k",
+  "samples": 138,
+  "source_sha256": "10b48d988190f2dfa0b690a297aaf4f5542f68e6fea658b6804312f710887850",
+  "native_fps": 25.0,
+  "native_frame_count": 3432,
+  "timestamps": "integer second s; selected native frame round(s*native_fps)",
+  "feature_sha256": "4a3b89fdad3eb667a87e56e083e73e217fc27ceb165794401bb939a4717a44cf",
+  "feature_config": {
+    "model": "facebook/dinov2-base",
+    "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+    "representation": "L2-normalized CLS token, 768 dimensions",
+    "scan_fps": 1,
+    "input_pixels": [
+      224,
+      224
+    ],
+    "aspect_ratio": "preserved by letterbox, no crop",
+    "resize": "FFmpeg Lanczos",
+    "padding": "black",
+    "image_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "image_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "inference_dtype": "CUDA float16 autocast",
+    "torch": "2.7.1+cu128",
+    "transformers": "4.52.4",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "annotation_inputs": false
+  },
+  "elapsed_s": 2.875,
+  "command": [
+    "C:\\Users\\SSAFY\\miniforge3\\envs\\computer_vision\\Library\\bin\\ffmpeg.exe",
+    "-nostdin",
+    "-hide_banner",
+    "-loglevel",
+    "error",
+    "-hwaccel",
+    "cuda",
+    "-hwaccel_output_format",
+    "cuda",
+    "-i",
+    "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\video\\U84grB8u_-k.mp4",
+    "-an",
+    "-vf",
+    "select=eq(n\\,round(round(n/25)*25)),hwdownload,format=nv12,scale=224:224:force_original_aspect_ratio=decrease:flags=lanczos,pad=224:224:(ow-iw)/2:(oh-ih)/2:black,format=rgb24",
+    "-fps_mode",
+    "passthrough",
+    "-pix_fmt",
+    "rgb24",
+    "-f",
+    "rawvideo",
+    "pipe:1"
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "jira": "S15P31E109-105",
+  "status": "cross_evaluation_and_independent_validation_completed",
+  "run": "20261020_cpu_cross_v1",
+  "contract_sha256": "3f973359c6ed3ac04f7ce0cbc94a3c0c47f9d794b80cf84452ffae0e234edb93",
+  "primary": "native_observation_times",
+  "diagnostic": "center_adapter",
+  "conclusion": "Current mobile fusion TCN native observation times underperform Gemma KTS as boundary candidates at all three budgets at both +/-1 and +/-5 seconds. Prespecified center adapter reaches similar F1: equal at 2/min +/-1 and 4/min +/-5, slightly lower or higher elsewhere. This supports separating paired-observation selection from boundary-center selection; it does not establish equivalence or adoption.",
+  "comparison": [
+    {
+      "method": "mobile_fusion_tcn__native_observation_times",
+      "budget_per_min": 2,
+      "tolerance_s": 1,
+      "f1": 0.31520223152022314,
+      "gemma_kts_f1": 0.41283124128312415,
+      "delta_f1": -0.09762900976290101,
+      "actual_candidates": 298,
+      "baseline_actual_candidates": 298
+    },
+    {
+      "method": "mobile_fusion_tcn__native_observation_times",
+      "budget_per_min": 2,
+      "tolerance_s": 5,
+      "f1": 0.41283124128312415,
+      "gemma_kts_f1": 0.5299860529986052,
+      "delta_f1": -0.11715481171548109,
+      "actual_candidates": 298,
+      "baseline_actual_candidates": 298
+    },
+    {
+      "method": "mobile_fusion_tcn__native_observation_times",
+      "budget_per_min": 4,
+      "tolerance_s": 1,
+      "f1": 0.3659742828882295,
+      "gemma_kts_f1": 0.45499505440158255,
+      "delta_f1": -0.08902077151335308,
+      "actual_candidates": 592,
+      "baseline_actual_candidates": 592
+    },
+    {
+      "method": "mobile_fusion_tcn__native_observation_times",
+      "budget_per_min": 4,
+      "tolerance_s": 5,
+      "f1": 0.47873392680514343,
+      "gemma_kts_f1": 0.5776458951533137,
+      "delta_f1": -0.09891196834817023,
+      "actual_candidates": 592,
+      "baseline_actual_candidates": 592
+    },
+    {
+      "method": "mobile_fusion_tcn__native_observation_times",
+      "budget_per_min": 8,
+      "tolerance_s": 1,
+      "f1": 0.33707865168539325,
+      "gemma_kts_f1": 0.36352279825109307,
+      "delta_f1": -0.026444146565699822,
+      "actual_candidates": 1183,
+      "baseline_actual_candidates": 1182
+    },
+    {
+      "method": "mobile_fusion_tcn__native_observation_times",
+      "budget_per_min": 8,
+      "tolerance_s": 5,
+      "f1": 0.41573033707865165,
+      "gemma_kts_f1": 0.4659587757651467,
+      "delta_f1": -0.05022843868649507,
+      "actual_candidates": 1183,
+      "baseline_actual_candidates": 1182
+    },
+    {
+      "method": "mobile_fusion_tcn__center_adapter",
+      "budget_per_min": 2,
+      "tolerance_s": 1,
+      "f1": 0.41283124128312415,
+      "gemma_kts_f1": 0.41283124128312415,
+      "delta_f1": 0.0,
+      "actual_candidates": 298,
+      "baseline_actual_candidates": 298
+    },
+    {
+      "method": "mobile_fusion_tcn__center_adapter",
+      "budget_per_min": 2,
+      "tolerance_s": 5,
+      "f1": 0.5355648535564853,
+      "gemma_kts_f1": 0.5299860529986052,
+      "delta_f1": 0.00557880055788007,
+      "actual_candidates": 298,
+      "baseline_actual_candidates": 298
+    },
+    {
+      "method": "mobile_fusion_tcn__center_adapter",
+      "budget_per_min": 4,
+      "tolerance_s": 1,
+      "f1": 0.4411473788328388,
+      "gemma_kts_f1": 0.45499505440158255,
+      "delta_f1": -0.013847675568743778,
+      "actual_candidates": 592,
+      "baseline_actual_candidates": 592
+    },
+    {
+      "method": "mobile_fusion_tcn__center_adapter",
+      "budget_per_min": 4,
+      "tolerance_s": 5,
+      "f1": 0.5776458951533137,
+      "gemma_kts_f1": 0.5776458951533137,
+      "delta_f1": 0.0,
+      "actual_candidates": 592,
+      "baseline_actual_candidates": 592
+    },
+    {
+      "method": "mobile_fusion_tcn__center_adapter",
+      "budget_per_min": 8,
+      "tolerance_s": 1,
+      "f1": 0.379525593008739,
+      "gemma_kts_f1": 0.36352279825109307,
+      "delta_f1": 0.016002794757645933,
+      "actual_candidates": 1183,
+      "baseline_actual_candidates": 1182
+    },
+    {
+      "method": "mobile_fusion_tcn__center_adapter",
+      "budget_per_min": 8,
+      "tolerance_s": 5,
+      "f1": 0.47066167290886385,
+      "gemma_kts_f1": 0.4659587757651467,
+      "delta_f1": 0.004702897143717133,
+      "actual_candidates": 1183,
+      "baseline_actual_candidates": 1182
+    },
+    {
+      "method": "dino_fusion_tcn__center_adapter",
+      "budget_per_min": 2,
+      "tolerance_s": 1,
+      "f1": 0.44072524407252434,
+      "gemma_kts_f1": 0.41283124128312415,
+      "delta_f1": 0.027894002789400185,
+      "actual_candidates": 298,
+      "baseline_actual_candidates": 298
+    },
+    {
+      "method": "dino_fusion_tcn__center_adapter",
+      "budget_per_min": 2,
+      "tolerance_s": 5,
+      "f1": 0.5495118549511855,
+      "gemma_kts_f1": 0.5299860529986052,
+      "delta_f1": 0.019525801952580246,
+      "actual_candidates": 298,
+      "baseline_actual_candidates": 298
+    },
+    {
+      "method": "dino_fusion_tcn__center_adapter",
+      "budget_per_min": 4,
+      "tolerance_s": 1,
+      "f1": 0.4530168150346192,
+      "gemma_kts_f1": 0.45499505440158255,
+      "delta_f1": -0.0019782393669633414,
+      "actual_candidates": 592,
+      "baseline_actual_candidates": 592
+    },
+    {
+      "method": "dino_fusion_tcn__center_adapter",
+      "budget_per_min": 4,
+      "tolerance_s": 5,
+      "f1": 0.5816023738872403,
+      "gemma_kts_f1": 0.5776458951533137,
+      "delta_f1": 0.003956478733926683,
+      "actual_candidates": 592,
+      "baseline_actual_candidates": 592
+    },
+    {
+      "method": "dino_fusion_tcn__center_adapter",
+      "budget_per_min": 8,
+      "tolerance_s": 1,
+      "f1": 0.37827715355805247,
+      "gemma_kts_f1": 0.36352279825109307,
+      "delta_f1": 0.014754355306959399,
+      "actual_candidates": 1183,
+      "baseline_actual_candidates": 1182
+    },
+    {
+      "method": "dino_fusion_tcn__center_adapter",
+      "budget_per_min": 8,
+      "tolerance_s": 5,
+      "f1": 0.4681647940074906,
+      "gemma_kts_f1": 0.4659587757651467,
+      "delta_f1": 0.002206018242343899,
+      "actual_candidates": 1183,
+      "baseline_actual_candidates": 1182
+    }
+  ],
+  "actual_budget_exceptions": [
+    {
+      "method": "egemma_kts_1fps",
+      "budget_per_min": "8",
+      "video_id": "sha256-d9d173a08b13",
+      "candidates": "48",
+      "target_candidates": "49"
+    },
+    {
+      "method": "clip_rbf_pelt_budget",
+      "budget_per_min": "2",
+      "video_id": "sha256-085047651fea",
+      "candidates": "11",
+      "target_candidates": "12"
+    },
+    {
+      "method": "clip_rbf_pelt_budget",
+      "budget_per_min": "2",
+      "video_id": "sha256-186b1f42f355",
+      "candidates": "10",
+      "target_candidates": "11"
+    },
+    {
+      "method": "clip_rbf_pelt_budget",
+      "budget_per_min": "2",
+      "video_id": "sha256-237df28acd31",
+      "candidates": "11",
+      "target_candidates": "12"
+    },
+    {
+      "method": "clip_rbf_pelt_budget",
+      "budget_per_min": "2",
+      "video_id": "sha256-6d874b80721c",
+      "candidates": "7",
+      "target_candidates": "8"
+    },
+    {
+      "method": "clip_rbf_pelt_budget",
+      "budget_per_min": "2",
+      "video_id": "sha256-96ffb03004b1",
+      "candidates": "8",
+      "target_candidates": "9"
+    },
+    {
+      "method": "clip_rbf_pelt_budget",
+      "budget_per_min": "2",
+      "video_id": "sha256-cb17d5707819",
+      "candidates": "6",
+      "target_candidates": "7"
+    },
+    {
+      "method": "clip_rbf_pelt_budget",
+      "budget_per_min": "2",
+      "video_id": "sha256-cd3537d8be76",
+      "candidates": "8",
+      "target_candidates": "9"
+    },
+    {
+      "method": "clip_rbf_pelt_budget",
+      "budget_per_min": "2",
+      "video_id": "sha256-e423d5a17307",
+      "candidates": "6",
+      "target_candidates": "7"
+    },
+    {
+      "method": "clip_rbf_pelt_budget",
+      "budget_per_min": "2",
+      "video_id": "sha256-f33ff2f89802",
+      "candidates": "8",
+      "target_candidates": "9"
+    },
+    {
+      "method": "clip_rbf_pelt_budget",
+      "budget_per_min": "4",
+      "video_id": "sha256-186b1f42f355",
+      "candidates": "21",
+      "target_candidates": "22"
+    },
+    {
+      "method": "clip_rbf_pelt_budget",
+      "budget_per_min": "4",
+      "video_id": "sha256-237df28acd31",
+      "candidates": "23",
+      "target_candidates": "24"
+    },
+    {
+      "method": "clip_rbf_pelt_budget",
+      "budget_per_min": "4",
+      "video_id": "sha256-42eb79bb7b8d",
+      "candidates": "16",
+      "target_candidates": "17"
+    },
+    {
+      "method": "clip_rbf_pelt_budget",
+      "budget_per_min": "4",
+      "video_id": "sha256-6ab41cfcdba4",
+      "candidates": "14",
+      "target_candidates": "15"
+    },
+    {
+      "method": "clip_rbf_pelt_budget",
+      "budget_per_min": "4",
+      "video_id": "sha256-cd3537d8be76",
+      "candidates": "17",
+      "target_candidates": "18"
+    },
+    {
+      "method": "clip_rbf_pelt_budget",
+      "budget_per_min": "4",
+      "video_id": "sha256-f33ff2f89802",
+      "candidates": "16",
+      "target_candidates": "17"
+    },
+    {
+      "method": "clip_rbf_pelt_budget",
+      "budget_per_min": "8",
+      "video_id": "sha256-07562391322b",
+      "candidates": "33",
+      "target_candidates": "34"
+    },
+    {
+      "method": "clip_rbf_pelt_budget",
+      "budget_per_min": "8",
+      "video_id": "sha256-379f8c1ca4fe",
+      "candidates": "42",
+      "target_candidates": "43"
+    },
+    {
+      "method": "clip_rbf_pelt_budget",
+      "budget_per_min": "8",
+      "video_id": "sha256-42eb79bb7b8d",
+      "candidates": "32",
+      "target_candidates": "33"
+    },
+    {
+      "method": "clip_rbf_pelt_budget",
+      "budget_per_min": "8",
+      "video_id": "sha256-4c842639d8f5",
+      "candidates": "37",
+      "target_candidates": "36"
+    },
+    {
+      "method": "clip_rbf_pelt_budget",
+      "budget_per_min": "8",
+      "video_id": "sha256-714664eea0a8",
+      "candidates": "15",
+      "target_candidates": "16"
+    },
+    {
+      "method": "clip_rbf_pelt_budget",
+      "budget_per_min": "8",
+      "video_id": "sha256-bcc32180ef0c",
+      "candidates": "30",
+      "target_candidates": "31"
+    },
+    {
+      "method": "clip_rbf_pelt_budget",
+      "budget_per_min": "8",
+      "video_id": "sha256-d9d173a08b13",
+      "candidates": "48",
+      "target_candidates": "49"
+    },
+    {
+      "method": "e109_lab_tw5",
+      "budget_per_min": "8",
+      "video_id": "sha256-d9d173a08b13",
+      "candidates": "48",
+      "target_candidates": "49"
+    },
+    {
+      "method": "frame_difference_4fps",
+      "budget_per_min": "8",
+      "video_id": "sha256-d9d173a08b13",
+      "candidates": "48",
+      "target_candidates": "49"
+    },
+    {
+      "method": "uniform",
+      "budget_per_min": "8",
+      "video_id": "sha256-d9d173a08b13",
+      "candidates": "48",
+      "target_candidates": "49"
+    }
+  ],
+  "limitations": [
+    "Development data already exposed; OOF is group-disjoint per frozen receipts, not independent final-test generalization.",
+    "A paired-observation objective and a boundary-F1 objective differ. Neither action semantics nor interval IoU is evaluated.",
+    "Native and center results must remain separately labeled; diagnostic is not promoted to primary after seeing results.",
+    "At 8/min Gemma KTS stores 1182 candidates vs mobile 1183. Original baseline candidates are preserved; compare actual counts as well as requested rate.",
+    "Separate CPU checkpoint smoke is pending with model developer; current cross-evaluation reuses audited OOF scores and does not verify checkpoint loading or CPU score regeneration.",
+    "No new training, inference, paid calls, downloads, or Git writes in methodology work."
+  ],
+  "evidence": [
+    "contract/input_audit.json",
+    "contract/20261020_cpu_cross_v1_independent_validation.json",
+    "validation/cross_hungarian.json",
+    "runs/20261020_cpu_cross_v1/execution_receipt.json"
+  ],
+  "artifact_state": "local uncommitted"
+}

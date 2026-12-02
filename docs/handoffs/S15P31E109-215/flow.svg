@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 210" role="img" aria-labelledby="reader-flow-title reader-flow-desc">
+ <title id="reader-flow-title">Read-only source pipeline</title><desc id="reader-flow-desc">A Jira walkthrough selects a declared source, the API validates its path and whole-file hash, and fixed lexical tokens become text-only spans. No code runs.</desc>
+ <defs><marker id="reader-flow-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8" fill="#8050b9"/></marker></defs>
+ <rect width="1080" height="210" fill="white"/>
+ <g font-family="Pretendard,sans-serif" fill="#28242e" text-anchor="middle">
+  <g data-step="1" data-label="Pinned lesson"><rect x="10" y="30" width="230" height="110" rx="8" fill="#f5f1fa" stroke="#8050b9"/><text x="125" y="66" font-size="18">Jira + pinned lesson</text><text x="125" y="98" font-size="14">source ID / declared range</text></g>
+  <g data-step="2" data-label="Hash boundary"><rect x="285" y="30" width="230" height="110" rx="8" fill="#f5f1fa" stroke="#8050b9"/><text x="400" y="66" font-size="18">GET + path / SHA check</text><text x="400" y="98" font-size="14">changed source = 409</text></g>
+  <g data-step="3" data-label="Lexical colours"><rect x="560" y="30" width="230" height="110" rx="8" fill="#f5f1fa" stroke="#8050b9"/><text x="675" y="66" font-size="18">Conservative lexer</text><text x="675" y="98" font-size="14">roundtrip preserves text</text></g>
+  <g data-step="4" data-label="Read-only DOM"><rect x="835" y="30" width="230" height="110" rx="8" fill="#f5f1fa" stroke="#8050b9"/><text x="950" y="66" font-size="18">textContent spans</text><text x="950" y="98" font-size="14">Pretendard / tabs / lines</text></g>
+  <text x="540" y="184" font-size="14">Source is never HTML, an executable command, or automatic review approval.</text>
+ </g>
+ <g stroke="#8050b9" stroke-width="2" fill="none" marker-end="url(#reader-flow-arrow)"><path class="flow-line" d="M240 85H278"/><path class="flow-line" d="M515 85H553"/><path class="flow-line" d="M790 85H828"/></g>
+</svg>

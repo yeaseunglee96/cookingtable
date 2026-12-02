@@ -1,0 +1,260 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-213",
+  "title": "How does current research stay separate from history and comparable measurements?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-213",
+  "snapshot": {
+    "head": "9f98ad2f9ae0d9172768dc82d6c215d9efe61889",
+    "dirty": true,
+    "digest": "e2daab7bec2f7efbe6c2df26cfc6f78ffd19fe885e2f35cae8df3870266dd53a",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "entry": {
+      "path": "tools/admin_dashboard/dashboard.js",
+      "sha256": "acfa4c3bcdfe54785c817033d2b10123f6651c6464d099e9671ecc5e4aaff3c5",
+      "start_line": 1,
+      "end_line": 87
+    },
+    "transport": {
+      "path": "tools/admin_dashboard/runtime.js",
+      "sha256": "55c22d524cc83b1084b8565bca20f2c96473dc471d63f40582f41c304910e725",
+      "start_line": 1,
+      "end_line": 99
+    },
+    "source": {
+      "path": "tools/admin_dashboard/research_snapshot.js",
+      "sha256": "a866fea2c36a7783a35bf87b60fcb04ec392f0c93a7e5bd634cad280c965f1a8",
+      "start_line": 1,
+      "end_line": 444
+    },
+    "normalize": {
+      "path": "tools/admin_dashboard/research_contract.js",
+      "sha256": "069016a134b7717d359cdb3d70ec8e07de3408627337529fa7de0ceb4d081770",
+      "start_line": 1,
+      "end_line": 27
+    },
+    "compare": {
+      "path": "tools/admin_dashboard/research_contract.js",
+      "sha256": "069016a134b7717d359cdb3d70ec8e07de3408627337529fa7de0ceb4d081770",
+      "start_line": 1,
+      "end_line": 27
+    },
+    "screen": {
+      "path": "tools/admin_dashboard/research.js",
+      "sha256": "a756b9ed1214839c1d70283f6583e2b8570cd18e8c953ade1c473b998ab1625a",
+      "start_line": 1,
+      "end_line": 40
+    },
+    "checks": {
+      "path": "tools/admin_dashboard/verification/task213-actual-refresh-checks.json",
+      "sha256": "ccd160e32f82e85561654239dbc03ef9c8fee2c456215c0975371669c11a237e",
+      "start_line": 1,
+      "end_line": 23
+    },
+    "capture": {
+      "path": "tools/admin_dashboard/capture_runtime.py",
+      "sha256": "83b57e92c0f49724fb5f550cbbe9fa28164b0c6ecea4a7a15d0d44a82d22d0b2",
+      "start_line": 1,
+      "end_line": 77
+    }
+  },
+  "steps": [
+    {
+      "id": "entry",
+      "title": "1. Current research entry",
+      "source_ids": [
+        "entry"
+      ],
+      "explanation": "The default research route unmounts previous observers and mounts the current-research view. Historical catalog and runtime remain separate.",
+      "input": "Menu/hash",
+      "output": "Research mount",
+      "reason": "Avoid mixing populations",
+      "question": "Does43mean current jobs?",
+      "answer": "No. It is a historical catalog count.",
+      "next": [
+        "transport"
+      ]
+    },
+    {
+      "id": "transport",
+      "title": "2. Read research without exposing auth",
+      "source_ids": [
+        "transport"
+      ],
+      "explanation": "The closure owns OPS auth and only fixed GET routes. readResearch handles forbidden sessions separately from missing measurements. Optional reconciliation failure does not turn a successful media request into a failed job.",
+      "input": "Current memory session",
+      "output": "Safe response or missing-auth error",
+      "reason": "Keep worker/auth rights out of components",
+      "question": "Can research UI start a worker?",
+      "answer": "No. Its only transport is GET.",
+      "next": [
+        "source"
+      ]
+    },
+    {
+      "id": "source",
+      "title": "3. Exact dated owner snapshot",
+      "source_ids": [
+        "source"
+      ],
+      "explanation": "The model owner supplied this safe actual observation. A disconnected view labels its original timestamp and never claims live server observation.",
+      "input": "Owner observation",
+      "output": "Dated current/groups",
+      "reason": "Do not invent current progress or measured quality",
+      "question": "Is107frames a quality score?",
+      "answer": "No. It is labeled AI draft processing evidence.",
+      "next": [
+        "normalize"
+      ]
+    },
+    {
+      "id": "normalize",
+      "title": "4. Safe nullable observation contract",
+      "source_ids": [
+        "normalize"
+      ],
+      "explanation": "Normalization preserves nullable axes, campaign/observation IDs, condition fingerprints and four distinct clocks: evidence, producer report, DB receipt and API query. No API clock becomes a heartbeat.",
+      "input": "Exact current/groups JSON",
+      "output": "Normalized nullable axes",
+      "reason": "Preserve missing vs real zero and draft trust",
+      "question": "Does unknown billing become zero?",
+      "answer": "No. Zero new calls and unknown billed amount remain separate.",
+      "next": [
+        "compare"
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "5. Strict same-condition comparison",
+      "source_ids": [
+        "compare"
+      ],
+      "explanation": "Comparison requires an explicitly eligible complete actual-provider condition signature, distinct successful run IDs and matching metric boundaries. Unknown provider, truncated rows, duplicate refreshes and method profiles cannot imply longitudinal improvement.",
+      "input": "Eligible group and measured axes",
+      "output": "Delta or null",
+      "reason": "Prevent invalid cross-dataset/model/label comparisons",
+      "question": "Can audit time be compared with media E2E?",
+      "answer": "No. Scopes and conditions differ.",
+      "next": [
+        "screen"
+      ]
+    },
+    {
+      "id": "screen",
+      "title": "6. Short summary and collapsible proof",
+      "source_ids": [
+        "screen"
+      ],
+      "explanation": "The visible summary explains current work/latest result/next attempt. Exact owner text, conditions, metrics and hashes remain under disclosures. Evidence review opens and scrolls to actual condition details.",
+      "input": "Normalized observation",
+      "output": "Readable summary and inspectable evidence",
+      "reason": "Address blind usability feedback without hiding limitations",
+      "question": "Does a live transport failure mean research failed?",
+      "answer": "No. Dated last evidence remains and connection status is separate.",
+      "next": [
+        "capture"
+      ]
+    },
+    {
+      "id": "capture",
+      "title": "7. Capture independent GET sources",
+      "source_ids": [
+        "capture"
+      ],
+      "explanation": "Fixed approved-origin GETs preserve available runtime evidence even when optional reconciliation or research fails. Error strings are restricted; credentials and arbitrary exceptions are never serialized.",
+      "input": "Existing OPS memory authorization",
+      "output": "Actual bodies, body hashes and safe source_errors",
+      "reason": "Distinguish source availability from processing failure",
+      "question": "Does optional HTTP503 erase successful runtime evidence?",
+      "answer": "No. Only that source is null; other actual responses remain.",
+      "next": [
+        "checks"
+      ]
+    },
+    {
+      "id": "checks",
+      "title": "8. Independently observed natural refresh",
+      "source_ids": [
+        "checks"
+      ],
+      "explanation": "Actual GET evidence advanced from2groups/5records to3groups/6records with a new observation and four advanced clocks. PG start and prior HSV score remained unchanged. AI draft completion still has null human quality and no automatic delta.",
+      "input": "Actual captures006 and007",
+      "output": "Independent refresh assertions",
+      "reason": "Prove real integration without synthetic stage delays or model calls",
+      "question": "Does registry registration mean customer publication or improved quality?",
+      "answer": "No. It is internal research evidence; customer publication and human quality require separate contracts.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "entry",
+      "to": "screen",
+      "kind": "calls",
+      "source_ids": [
+        "entry"
+      ],
+      "explanation": "render calls ResearchObserver.mount."
+    },
+    {
+      "from": "screen",
+      "to": "transport",
+      "kind": "calls",
+      "source_ids": [
+        "screen",
+        "transport"
+      ],
+      "explanation": "refresh calls RuntimeObserver.readResearch; the transport performs the fixed HTTP GET."
+    },
+    {
+      "from": "screen",
+      "to": "normalize",
+      "kind": "calls",
+      "source_ids": [
+        "screen"
+      ],
+      "explanation": "owner/server JSON is normalized before display."
+    },
+    {
+      "from": "screen",
+      "to": "compare",
+      "kind": "calls",
+      "source_ids": [
+        "screen"
+      ],
+      "explanation": "group rows request a guarded delta."
+    },
+    {
+      "from": "source",
+      "to": "screen",
+      "kind": "data_flow",
+      "source_ids": [
+        "source",
+        "screen"
+      ],
+      "explanation": "the dated safe owner record is the explicit non-live fallback."
+    },
+    {
+      "from": "capture",
+      "to": "checks",
+      "kind": "data_flow",
+      "source_ids": [
+        "capture",
+        "checks"
+      ],
+      "explanation": "Captured actual source snapshots are inputs to independent natural-refresh assertions."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-213",
+    "walkthrough_id": "S15P31E109-213",
+    "snapshot_digest": "e2daab7bec2f7efbe6c2df26cfc6f78ffd19fe885e2f35cae8df3870266dd53a"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

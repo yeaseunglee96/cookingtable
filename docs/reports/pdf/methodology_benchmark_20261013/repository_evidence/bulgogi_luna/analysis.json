@@ -1,0 +1,1432 @@
+{
+  "model": "gpt-6-luna",
+  "backend": "Codex CLI image inputs using existing Codex authentication",
+  "candidate_count": 26,
+  "candidate_mentions": 36,
+  "model_sessions": 6,
+  "classification_counts": {
+    "state_change": 4,
+    "same_state_motion": 21,
+    "uncertain": 1
+  },
+  "method_counts": {
+    "gray_diff": {
+      "state_change": 1,
+      "same_state_motion": 11
+    },
+    "hsv_hist": {
+      "state_change": 3,
+      "same_state_motion": 8,
+      "uncertain": 1
+    },
+    "center_roi_hist": {
+      "state_change": 3,
+      "same_state_motion": 8,
+      "uncertain": 1
+    }
+  },
+  "method_recommendations": {
+    "gray_diff": {
+      "keep": 1,
+      "reject": 11
+    },
+    "hsv_hist": {
+      "keep": 3,
+      "reject": 8,
+      "review": 1
+    },
+    "center_roi_hist": {
+      "keep": 3,
+      "reject": 8,
+      "review": 1
+    }
+  },
+  "review_notes": [
+    "원본 Luna 응답은 batches 폴더에 보존했습니다. 아래 수치는 모델의 후보 판정 건수이며 실제 경계 정밀도·재현율이 아닙니다.",
+    "26:22.25(C01)는 Luna가 고기 추가 시작으로 분류했지만, 마지막 프레임에서는 고기가 담긴 그릇이 팬 위로 접근하는 모습이 보입니다. 실제 팬으로 옮겨지는 장면이 확인되지 않아 유지 권고를 확정 경계로 받아들이면 안 됩니다.",
+    "31:51.25와 32:11.25는 같은 고기 덜어내기 과정 안에 있습니다. 상태 변화 후보 4개가 서로 다른 조리 단계 경계 4개를 뜻하지 않습니다.",
+    "판정 보류 후보에서 경계 범위가 함께 출력된 경우에는 모순 검토 메모를 표시했습니다. 원응답을 수정하지 않았으며 해당 범위를 확정 경계로 사용하지 않습니다."
+  ],
+  "usage_events": [
+    {
+      "input_tokens": 25247,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1211,
+      "reasoning_output_tokens": 0
+    },
+    {
+      "input_tokens": 25247,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1285,
+      "reasoning_output_tokens": 0
+    },
+    {
+      "input_tokens": 25247,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1319,
+      "reasoning_output_tokens": 0
+    },
+    {
+      "input_tokens": 25247,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1238,
+      "reasoning_output_tokens": 108
+    },
+    {
+      "input_tokens": 25247,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1237,
+      "reasoning_output_tokens": 0
+    },
+    {
+      "input_tokens": 17855,
+      "cached_input_tokens": 14080,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 324,
+      "reasoning_output_tokens": 63
+    }
+  ],
+  "is_ground_truth": false,
+  "context": "Each candidate independently reviewed from nine sampled frames in a +/-2s window; detections and prior manual notes were not supplied.",
+  "analyses": [
+    {
+      "candidate_id": "C01",
+      "clip_time_s": 22.25,
+      "source_time_s": 1582.25,
+      "source_stamp": "26:22.25",
+      "detectors": [
+        {
+          "method": "gray_diff",
+          "score": 0.13055889161220044
+        },
+        {
+          "method": "hsv_hist",
+          "score": 0.5145924402272561
+        },
+        {
+          "method": "center_roi_hist",
+          "score": 0.6362259153147735
+        }
+      ],
+      "frame_source_times_s": [
+        1580.25,
+        1580.75,
+        1581.25,
+        1581.75,
+        1582.25,
+        1582.75,
+        1583.25,
+        1583.75,
+        1584.25
+      ],
+      "image": "windows/C01.jpg",
+      "image_sha256": "2317c30542295fa8e4fc2525a53eaae0808d928a9c224904b900027f46685248",
+      "decision": "state_change",
+      "change_kind": "ingredient_added",
+      "confidence": "high",
+      "state_before": "팬에 기름이 얇게 퍼져 있다.",
+      "state_after": "팬에 생고기 덩어리가 들어오기 시작한다.",
+      "reason": "기름만 보이던 팬에 고기가 담긴 그릇이 들어와 고기 추가가 시작되며, 마지막 프레임에서 고기가 팬 위에 보인다.",
+      "uncertainty": "고기가 팬으로 실제 옮겨지는 장면은 아직 가려져 있어 추가 완료량은 알 수 없다.",
+      "recommendation": "keep",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "팬 바닥에 얇은 기름 자국이 보이고 고기는 없다."
+        },
+        {
+          "frame_index": 7,
+          "observation": "팬 안에는 여전히 기름만 보인다."
+        },
+        {
+          "frame_index": 9,
+          "observation": "왼쪽에서 생고기가 담긴 그릇이 팬 위로 들어온다."
+        }
+      ],
+      "boundary_interval_offset_s": [
+        1,
+        2
+      ],
+      "review_flags": [
+        "고기 그릇의 접근은 보이지만 실제 팬 투입은 표본 안에서 확정되지 않습니다. Luna의 높은 확신도와 별개로 추가 확인이 필요합니다."
+      ]
+    },
+    {
+      "candidate_id": "C02",
+      "clip_time_s": 111.25,
+      "source_time_s": 1671.25,
+      "source_stamp": "27:51.25",
+      "detectors": [
+        {
+          "method": "hsv_hist",
+          "score": 0.313625381982431
+        },
+        {
+          "method": "center_roi_hist",
+          "score": 0.3832830747947323
+        }
+      ],
+      "frame_source_times_s": [
+        1669.25,
+        1669.75,
+        1670.25,
+        1670.75,
+        1671.25,
+        1671.75,
+        1672.25,
+        1672.75,
+        1673.25
+      ],
+      "image": "windows/C02.jpg",
+      "image_sha256": "98763c08a1466390ec957cfae6387e11d337bc72374bf4807aaf5420c8105035",
+      "decision": "same_state_motion",
+      "change_kind": "none",
+      "confidence": "high",
+      "state_before": "팬에 분홍색과 갈색이 섞인 다진 고기가 흩어져 있다.",
+      "state_after": "같은 고기가 팬 안에서 뒤집히고 흩어져 있다.",
+      "reason": "조리 도구가 고기를 계속 긁고 섞지만, 새 재료가 들어오거나 고기가 팬 밖으로 빠져나가는 모습은 없다.",
+      "uncertainty": "짧은 구간에서 고기 색의 작은 변화는 보이나, 뚜렷한 조리 상태 경계를 확인하기 어렵다.",
+      "recommendation": "reject",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "팬에 생고기 덩어리와 갈색으로 익은 부분이 함께 보인다."
+        },
+        {
+          "frame_index": 5,
+          "observation": "도구가 고기를 팬 중앙에서 밀고 뒤집는다."
+        },
+        {
+          "frame_index": 9,
+          "observation": "같은 고기가 계속 팬 안에 남아 있고 도구가 섞고 있다."
+        }
+      ],
+      "boundary_interval_offset_s": null,
+      "review_flags": []
+    },
+    {
+      "candidate_id": "C03",
+      "clip_time_s": 188.75,
+      "source_time_s": 1748.75,
+      "source_stamp": "29:08.75",
+      "detectors": [
+        {
+          "method": "hsv_hist",
+          "score": 0.33468421509258584
+        }
+      ],
+      "frame_source_times_s": [
+        1746.75,
+        1747.25,
+        1747.75,
+        1748.25,
+        1748.75,
+        1749.25,
+        1749.75,
+        1750.25,
+        1750.75
+      ],
+      "image": "windows/C03.jpg",
+      "image_sha256": "32c48f0a1123b48811f11b118576d58108a037a93e019b0a1a0cbd70ac4c7882",
+      "decision": "same_state_motion",
+      "change_kind": "none",
+      "confidence": "high",
+      "state_before": "팬에 잘게 부서진 고기가 넓게 퍼져 있고 일부 분홍색 부분이 보인다.",
+      "state_after": "같은 고기가 팬에 퍼진 채 놓여 있고 일부 분홍색 부분이 남아 있다.",
+      "reason": "팬과 고기의 배치가 거의 유지되며, 팔과 주걱의 위치 변화 외에 뚜렷한 내용물 변화가 보이지 않는다.",
+      "uncertainty": "표면의 미세한 익힘 변화는 이 표본만으로 분명히 판별되지 않는다.",
+      "recommendation": "reject",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "고기가 팬 바닥 대부분을 덮고 작은 분홍색 부분들이 보인다."
+        },
+        {
+          "frame_index": 5,
+          "observation": "주걱이 팬 안에 놓여 있고 고기는 넓게 퍼져 있다."
+        },
+        {
+          "frame_index": 9,
+          "observation": "고기의 분포와 분홍색 부분이 대체로 그대로 보인다."
+        }
+      ],
+      "boundary_interval_offset_s": null,
+      "review_flags": []
+    },
+    {
+      "candidate_id": "C04",
+      "clip_time_s": 271.75,
+      "source_time_s": 1831.75,
+      "source_stamp": "30:31.75",
+      "detectors": [
+        {
+          "method": "gray_diff",
+          "score": 0.11611975762527234
+        }
+      ],
+      "frame_source_times_s": [
+        1829.75,
+        1830.25,
+        1830.75,
+        1831.25,
+        1831.75,
+        1832.25,
+        1832.75,
+        1833.25,
+        1833.75
+      ],
+      "image": "windows/C04.jpg",
+      "image_sha256": "69bbe352106e24833c888b130967c84983456ae92009e3be1b0fd780c7967c9f",
+      "decision": "same_state_motion",
+      "change_kind": "none",
+      "confidence": "high",
+      "state_before": "갈색으로 부서진 고기가 팬 안에 넓게 퍼져 있다.",
+      "state_after": "같은 고기가 팬 안에 다시 넓게 퍼져 있다.",
+      "reason": "주걱으로 고기를 긁어 모으고 재배치한 뒤 팬을 흔드는 동작이 보인다. 고기가 팬 밖으로 제거되는 지속적 변화는 없다.",
+      "uncertainty": "프레임 6에서 팬이 기울지만 내용물이 옮겨지는 목적지나 팬 밖으로 빠지는 고기는 보이지 않는다.",
+      "recommendation": "reject",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "부서진 고기가 팬 안에 넓게 퍼져 있다."
+        },
+        {
+          "frame_index": 4,
+          "observation": "주걱으로 고기를 한쪽에 모으는 중이다."
+        },
+        {
+          "frame_index": 9,
+          "observation": "고기가 팬 안에 다시 퍼져 있고 팬 밖에 내용물은 보이지 않는다."
+        }
+      ],
+      "boundary_interval_offset_s": null,
+      "review_flags": []
+    },
+    {
+      "candidate_id": "C05",
+      "clip_time_s": 343.75,
+      "source_time_s": 1903.75,
+      "source_stamp": "31:43.75",
+      "detectors": [
+        {
+          "method": "hsv_hist",
+          "score": 0.27669297400556786
+        },
+        {
+          "method": "center_roi_hist",
+          "score": 0.37867434790087606
+        }
+      ],
+      "frame_source_times_s": [
+        1901.75,
+        1902.25,
+        1902.75,
+        1903.25,
+        1903.75,
+        1904.25,
+        1904.75,
+        1905.25,
+        1905.75
+      ],
+      "image": "windows/C05.jpg",
+      "image_sha256": "a12bf8e039a76c0e801098f8b235a01d69a25617abc368e1f28ac84a5d9de627",
+      "decision": "uncertain",
+      "change_kind": "unknown",
+      "confidence": "medium",
+      "state_before": "팬 안에 갈색으로 부서진 고기가 여러 무더기로 남아 있다.",
+      "state_after": "일부 고기가 팬 밖으로 옮겨지는 듯 보이나, 제거량과 최종 상태는 불분명하다.",
+      "reason": "팬의 내용물을 주걱으로 모아 가장자리 위로 들어 올리는 동작이 이어진다. 일부 고기가 팬 밖으로 이동할 가능성이 있지만, 프레임만으로 지속적인 제거인지 확인하기 어렵다.",
+      "uncertainty": "프레임 7–8에서 고기가 팬 가장자리 밖으로 올라가지만 받는 용기나 실제 낙하 장면은 명확하지 않다.",
+      "recommendation": "review",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "갈색 고기가 팬 안 여러 곳에 남아 있다."
+        },
+        {
+          "frame_index": 6,
+          "observation": "주걱에 고기 한 무더기를 떠 올린다."
+        },
+        {
+          "frame_index": 7,
+          "observation": "주걱과 고기가 팬 위쪽 가장자리 너머로 올라가며, 이후 프레임에서도 팬 안에 고기가 남아 있다."
+        }
+      ],
+      "boundary_interval_offset_s": [
+        1,
+        1.5
+      ],
+      "review_flags": [
+        "판정이 보류 또는 비전이인데 경계 범위가 제시됐습니다. 이 범위를 확정 경계로 사용하지 않습니다."
+      ]
+    },
+    {
+      "candidate_id": "C06",
+      "clip_time_s": 351.25,
+      "source_time_s": 1911.25,
+      "source_stamp": "31:51.25",
+      "detectors": [
+        {
+          "method": "hsv_hist",
+          "score": 0.33726379291182274
+        },
+        {
+          "method": "center_roi_hist",
+          "score": 0.44094823906165553
+        }
+      ],
+      "frame_source_times_s": [
+        1909.25,
+        1909.75,
+        1910.25,
+        1910.75,
+        1911.25,
+        1911.75,
+        1912.25,
+        1912.75,
+        1913.25
+      ],
+      "image": "windows/C06.jpg",
+      "image_sha256": "8f322bb3024932a6a2d1201a1ed5f133134ac1475a5a83cac005223b83d2f556",
+      "decision": "state_change",
+      "change_kind": "ingredient_removed",
+      "confidence": "high",
+      "state_before": "팬 안 왼쪽에 익힌 다진 소고기가 상당량 남아 있다.",
+      "state_after": "소고기가 팬에서 대부분 건져져 팬 바닥에는 기름과 작은 찌꺼기만 보인다.",
+      "reason": "프레임 1~2에는 고기가 팬 왼쪽에 남아 있고, 뒤쪽 프레임에서는 체로 옮겨져 팬 속 고기가 현저히 줄어든다.",
+      "uncertainty": "고기를 건져내는 동작이 이미 직전부터 진행 중이며 창 안에서 계속되므로, 전량 제거 완료 시점은 특정할 수 없다.",
+      "recommendation": "keep",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "팬 왼쪽과 아래쪽에 다진 고기가 넓게 남아 있다."
+        },
+        {
+          "frame_index": 5,
+          "observation": "체가 팬 위에 있고 고기가 팬 왼쪽에 아직 남아 있다."
+        },
+        {
+          "frame_index": 9,
+          "observation": "팬에는 기름 자국과 작은 부스러기만 보이고, 고기 덩어리는 더 이상 보이지 않는다."
+        }
+      ],
+      "boundary_interval_offset_s": [
+        0.5,
+        2
+      ],
+      "review_flags": [
+        "진행 중인 고기 제거 과정의 국소 변화입니다. 독립적인 조리 단계 시작 경계로 확정하지 않습니다."
+      ]
+    },
+    {
+      "candidate_id": "C07",
+      "clip_time_s": 360.25,
+      "source_time_s": 1920.25,
+      "source_stamp": "32:00.25",
+      "detectors": [
+        {
+          "method": "hsv_hist",
+          "score": 0.3339111107055602
+        }
+      ],
+      "frame_source_times_s": [
+        1918.25,
+        1918.75,
+        1919.25,
+        1919.75,
+        1920.25,
+        1920.75,
+        1921.25,
+        1921.75,
+        1922.25
+      ],
+      "image": "windows/C07.jpg",
+      "image_sha256": "c826385af5f864d70757f59c20157a05f4e08f61c7468efd5aa35384161646fb",
+      "decision": "same_state_motion",
+      "change_kind": "none",
+      "confidence": "medium",
+      "state_before": "팬 왼쪽에 다진 고기가 모여 있다.",
+      "state_after": "고기가 여전히 팬 왼쪽에 모여 있고 팬 바닥은 대체로 비어 있다.",
+      "reason": "고기 덩어리가 창 전반에 걸쳐 팬 안에 남아 있으며, 팔과 주걱이 가려지는 동안에도 팬 안 내용물이 눈에 띄게 줄었다고 확인되지 않는다.",
+      "uncertainty": "손과 주걱이 팬을 가리는 프레임이 많아 소량의 이동 여부는 판별하기 어렵다.",
+      "recommendation": "reject",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "고기가 팬 왼쪽 가장자리를 따라 모여 있다."
+        },
+        {
+          "frame_index": 3,
+          "observation": "고기 무리가 여전히 팬 왼쪽에 있고, 오른쪽 바닥은 비어 있다."
+        },
+        {
+          "frame_index": 9,
+          "observation": "주걱과 손이 일부 가리지만 고기 무리는 팬 왼쪽에 남아 있다."
+        }
+      ],
+      "boundary_interval_offset_s": null,
+      "review_flags": []
+    },
+    {
+      "candidate_id": "C08",
+      "clip_time_s": 371.25,
+      "source_time_s": 1931.25,
+      "source_stamp": "32:11.25",
+      "detectors": [
+        {
+          "method": "center_roi_hist",
+          "score": 0.3933949329243275
+        }
+      ],
+      "frame_source_times_s": [
+        1929.25,
+        1929.75,
+        1930.25,
+        1930.75,
+        1931.25,
+        1931.75,
+        1932.25,
+        1932.75,
+        1933.25
+      ],
+      "image": "windows/C08.jpg",
+      "image_sha256": "857d44ddd320c1448c728e237d7e170da6b042fb89f7283f5cc52d4dcd4cbab6",
+      "decision": "state_change",
+      "change_kind": "ingredient_removed",
+      "confidence": "high",
+      "state_before": "팬 왼쪽 위쪽에 다진 고기 덩어리가 남아 있다.",
+      "state_after": "팬 안의 고기가 대부분 사라지고 바닥에는 기름기와 부스러기만 남아 있다.",
+      "reason": "고기가 주걱으로 모이고 팬 밖으로 옮겨지는 모습이 이어지며, 마지막 프레임에는 팬 안에 고기가 거의 보이지 않는다.",
+      "uncertainty": "고기가 팬 밖으로 옮겨지는 일부 순간은 손과 도구에 가려져 있어 제거 완료의 정확한 시각은 불명확하다.",
+      "recommendation": "keep",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "팬 왼쪽 위에 고기 덩어리가 남아 있다."
+        },
+        {
+          "frame_index": 3,
+          "observation": "주걱에 고기가 모여 팬 가운데 쪽으로 옮겨진다."
+        },
+        {
+          "frame_index": 9,
+          "observation": "팬 바닥 대부분이 비어 있고, 왼쪽 아래에 소량의 고기만 보인다."
+        }
+      ],
+      "boundary_interval_offset_s": null,
+      "review_flags": [
+        "같은 고기 제거 과정의 다른 후보입니다. C06과 별개의 조리 단계 경계라고 단정하지 않습니다."
+      ]
+    },
+    {
+      "candidate_id": "C09",
+      "clip_time_s": 377.25,
+      "source_time_s": 1937.25,
+      "source_stamp": "32:17.25",
+      "detectors": [
+        {
+          "method": "hsv_hist",
+          "score": 0.27055316818161357
+        },
+        {
+          "method": "center_roi_hist",
+          "score": 0.44432799981730653
+        }
+      ],
+      "frame_source_times_s": [
+        1935.25,
+        1935.75,
+        1936.25,
+        1936.75,
+        1937.25,
+        1937.75,
+        1938.25,
+        1938.75,
+        1939.25
+      ],
+      "image": "windows/C09.jpg",
+      "image_sha256": "49891e204e18383451560bc1ff34f825d45e9772379ee3eb37b3d0d4ed927139",
+      "decision": "same_state_motion",
+      "change_kind": "none",
+      "confidence": "medium",
+      "state_before": "팬에는 기름 자국과 작은 고기 부스러기만 남아 있다.",
+      "state_after": "팬에는 계속 기름 자국과 작은 부스러기만 남아 있다.",
+      "reason": "처음부터 팬에 큰 고기 무리가 없으며, 주걱으로 소량의 찌꺼기를 모으거나 훑는 움직임만 보인다.",
+      "uncertainty": "주걱이나 손에 가려진 순간에 소량의 찌꺼기가 팬 밖으로 옮겨졌을 가능성은 있으나, 지속적인 내용물 변화는 뚜렷하지 않다.",
+      "recommendation": "reject",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "팬 바닥은 거의 비어 있고 작은 잔여물만 보인다."
+        },
+        {
+          "frame_index": 3,
+          "observation": "주걱 가장자리에 소량의 고기 조각이 붙어 있다."
+        },
+        {
+          "frame_index": 9,
+          "observation": "팬 왼쪽 아래에 소량의 부스러기가 남아 있다."
+        }
+      ],
+      "boundary_interval_offset_s": null,
+      "review_flags": []
+    },
+    {
+      "candidate_id": "C10",
+      "clip_time_s": 386.75,
+      "source_time_s": 1946.75,
+      "source_stamp": "32:26.75",
+      "detectors": [
+        {
+          "method": "hsv_hist",
+          "score": 0.33307414757730325
+        },
+        {
+          "method": "center_roi_hist",
+          "score": 0.4291378986342392
+        }
+      ],
+      "frame_source_times_s": [
+        1944.75,
+        1945.25,
+        1945.75,
+        1946.25,
+        1946.75,
+        1947.25,
+        1947.75,
+        1948.25,
+        1948.75
+      ],
+      "image": "windows/C10.jpg",
+      "image_sha256": "bafd71a6d3f3bef0d9101b203f296ad9eaf0983f9e2db503d89f37bf34de58aa",
+      "decision": "same_state_motion",
+      "change_kind": "none",
+      "confidence": "medium",
+      "state_before": "팬은 거의 비어 있고 바닥에 기름 자국과 작은 잔여물이 보인다.",
+      "state_after": "팬은 여전히 거의 비어 있으며 주걱이 바닥의 잔여물을 훑는다.",
+      "reason": "창 전체에서 큰 재료 무리가 보이지 않고, 주걱으로 팬 바닥을 반복해서 긁는 움직임이 이어진다.",
+      "uncertainty": "손과 주걱에 가려진 일부 프레임에서 작은 잔여물이 이동했을 수 있지만, 의미 있는 지속적 제거 변화는 확인되지 않는다.",
+      "recommendation": "reject",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "거의 빈 팬 바닥에 기름 자국과 미세한 잔여물이 보인다."
+        },
+        {
+          "frame_index": 5,
+          "observation": "팬 안에는 큰 재료가 없고 주걱이 바닥을 향한다."
+        },
+        {
+          "frame_index": 8,
+          "observation": "주걱에 약간의 찌꺼기가 묻어 있으나 팬은 여전히 거의 비어 있다."
+        }
+      ],
+      "boundary_interval_offset_s": null,
+      "review_flags": []
+    },
+    {
+      "candidate_id": "C11",
+      "clip_time_s": 397.25,
+      "source_time_s": 1957.25,
+      "source_stamp": "32:37.25",
+      "detectors": [
+        {
+          "method": "center_roi_hist",
+          "score": 0.36240558410632917
+        }
+      ],
+      "frame_source_times_s": [
+        1955.25,
+        1955.75,
+        1956.25,
+        1956.75,
+        1957.25,
+        1957.75,
+        1958.25,
+        1958.75,
+        1959.25
+      ],
+      "image": "windows/C11.jpg",
+      "image_sha256": "f9f530091281baa68d1256289fb34e94811ba2318ce1f7d347cb7e933edcb5b6",
+      "decision": "same_state_motion",
+      "change_kind": "none",
+      "confidence": "high",
+      "state_before": "팬 안에 소량의 기름과 갈색 잔여물이 보이고, 음식 재료는 보이지 않는다.",
+      "state_after": "팬 안의 잔여물 상태는 대체로 같고 음식 재료는 여전히 보이지 않는다.",
+      "reason": "주걱으로 팬을 긁고 들어 올리는 동작이 이어지지만, 팬 안의 내용물이 지속적으로 추가되거나 제거되는 변화는 확인되지 않는다.",
+      "uncertainty": "팬에서 긁어낸 잔여물을 화면 밖으로 옮겼는지는 보이지 않으며, 창 전체로는 내용물 상태의 지속적 변화가 드러나지 않는다.",
+      "recommendation": "reject",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "손과 주걱이 팬 안을 가리며 움직이고, 가장자리와 바닥에 소량의 갈색 흔적이 보인다."
+        },
+        {
+          "frame_index": 5,
+          "observation": "주걱이 팬 위로 들어 올려지지만, 음식 내용물은 보이지 않는다."
+        },
+        {
+          "frame_index": 9,
+          "observation": "주걱이 팬 안으로 다시 들어오며 갈색 잔여물이 남아 있다."
+        }
+      ],
+      "boundary_interval_offset_s": null,
+      "review_flags": []
+    },
+    {
+      "candidate_id": "C12",
+      "clip_time_s": 403.75,
+      "source_time_s": 1963.75,
+      "source_stamp": "32:43.75",
+      "detectors": [
+        {
+          "method": "center_roi_hist",
+          "score": 0.36155338645015656
+        }
+      ],
+      "frame_source_times_s": [
+        1961.75,
+        1962.25,
+        1962.75,
+        1963.25,
+        1963.75,
+        1964.25,
+        1964.75,
+        1965.25,
+        1965.75
+      ],
+      "image": "windows/C12.jpg",
+      "image_sha256": "ed09fe9b0b34c4f0df47d899199b6b11d648e7ed158e6e68a7d0a5300d4c833a",
+      "decision": "same_state_motion",
+      "change_kind": "none",
+      "confidence": "high",
+      "state_before": "팬 바닥에 소량의 갈색 잔여물이 흩어져 있다.",
+      "state_after": "팬 바닥의 잔여물 분포가 대체로 유지된다.",
+      "reason": "주걱이 팬을 오가는 뒤 화면 밖으로 나가고, 팬은 잠시 비어 보인다. 잔여물이 일관되게 사라지는 모습은 확인되지 않아 지속적 제거로 판단하기 어렵다.",
+      "uncertainty": "주걱에 일부 잔여물이 묻어 나갔을 수 있으나, 보이는 변화만으로 팬 내용물의 의미 있는 제거를 확정할 수 없다.",
+      "recommendation": "reject",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "주걱이 팬 왼쪽 안쪽에 놓여 있고 바닥에 갈색 잔여물이 보인다."
+        },
+        {
+          "frame_index": 4,
+          "observation": "주걱이 화면 밖으로 빠진 뒤에도 팬 바닥에 잔여물이 남아 있다."
+        },
+        {
+          "frame_index": 9,
+          "observation": "팬은 비어 보이며 바닥의 갈색 흔적이 여전히 남아 있다."
+        }
+      ],
+      "boundary_interval_offset_s": null,
+      "review_flags": []
+    },
+    {
+      "candidate_id": "C13",
+      "clip_time_s": 406.75,
+      "source_time_s": 1966.75,
+      "source_stamp": "32:46.75",
+      "detectors": [
+        {
+          "method": "hsv_hist",
+          "score": 0.34797874309941346
+        }
+      ],
+      "frame_source_times_s": [
+        1964.75,
+        1965.25,
+        1965.75,
+        1966.25,
+        1966.75,
+        1967.25,
+        1967.75,
+        1968.25,
+        1968.75
+      ],
+      "image": "windows/C13.jpg",
+      "image_sha256": "a7ff150d848bc3a07c3c4672d508dcaffee676c915e1083bca38b4b356245788",
+      "decision": "same_state_motion",
+      "change_kind": "none",
+      "confidence": "high",
+      "state_before": "팬 바닥에 소량의 갈색 잔여물이 보인다.",
+      "state_after": "팬 바닥의 잔여물이 대체로 같은 상태로 남아 있다.",
+      "reason": "팬은 대부분 정지해 있고, 한 프레임에서 손이 잠시 화면을 가린다. 내용물의 추가·제거 또는 조리 상태 변화는 보이지 않는다.",
+      "uncertainty": "손이 팬 일부를 가리는 순간 세부 잔여물 분포는 확인하기 어렵다.",
+      "recommendation": "reject",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "팬 바닥에 흩어진 갈색 흔적이 보이고 음식 재료는 보이지 않는다."
+        },
+        {
+          "frame_index": 5,
+          "observation": "팬 바닥의 흔적과 빈 상태가 앞선 프레임과 유사하다."
+        },
+        {
+          "frame_index": 7,
+          "observation": "손이 잠시 팬 일부를 가리지만 이후 팬 상태는 이전과 유사하다."
+        }
+      ],
+      "boundary_interval_offset_s": null,
+      "review_flags": []
+    },
+    {
+      "candidate_id": "C14",
+      "clip_time_s": 436.75,
+      "source_time_s": 1996.75,
+      "source_stamp": "33:16.75",
+      "detectors": [
+        {
+          "method": "hsv_hist",
+          "score": 0.2778823965342788
+        }
+      ],
+      "frame_source_times_s": [
+        1994.75,
+        1995.25,
+        1995.75,
+        1996.25,
+        1996.75,
+        1997.25,
+        1997.75,
+        1998.25,
+        1998.75
+      ],
+      "image": "windows/C14.jpg",
+      "image_sha256": "2a76821bbe08d04dca82700f809a5cd8728fda27ad26ce6cefa28336d64609d8",
+      "decision": "state_change",
+      "change_kind": "ingredient_added",
+      "confidence": "high",
+      "state_before": "팬 안에 기름이 보이며, 양파 조각이 팬 바닥에 놓여 있다.",
+      "state_after": "양파에 더해 빨강·주황색의 길쭉한 채소 조각이 팬에 들어와 함께 놓여 있다.",
+      "reason": "처음에는 양파만 보이다가 손이 채소 조각을 팬에 넣는 장면이 나타나고, 이후 조각들이 팬 안에 남아 있다.",
+      "uncertainty": "보이는 색과 모양만으로 채소의 종류는 특정하지 않는다.",
+      "recommendation": "keep",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "팬 바닥에 양파 조각이 있고, 빨강·주황색 조각은 보이지 않는다."
+        },
+        {
+          "frame_index": 6,
+          "observation": "손에서 빨강·주황색 조각들이 팬 안으로 들어오는 모습이 보인다."
+        },
+        {
+          "frame_index": 9,
+          "observation": "빨강·주황색 조각들이 양파와 함께 팬에 남아 있다."
+        }
+      ],
+      "boundary_interval_offset_s": [
+        0,
+        0.5
+      ],
+      "review_flags": []
+    },
+    {
+      "candidate_id": "C15",
+      "clip_time_s": 465.75,
+      "source_time_s": 2025.75,
+      "source_stamp": "33:45.75",
+      "detectors": [
+        {
+          "method": "gray_diff",
+          "score": 0.13528506263616558
+        },
+        {
+          "method": "center_roi_hist",
+          "score": 0.33743602798159333
+        }
+      ],
+      "frame_source_times_s": [
+        2023.75,
+        2024.25,
+        2024.75,
+        2025.25,
+        2025.75,
+        2026.25,
+        2026.75,
+        2027.25,
+        2027.75
+      ],
+      "image": "windows/C15.jpg",
+      "image_sha256": "95cddcbcf3ceb8bfa2617b399ffc82a854f4bb1ce946f840effcbf183e3d3cbe",
+      "decision": "same_state_motion",
+      "change_kind": "none",
+      "confidence": "high",
+      "state_before": "팬 안에 양파와 빨강·주황색 채소 조각이 흩어져 있다.",
+      "state_after": "같은 채소 조각들이 팬 안에서 위치를 바꾸며 섞여 있다.",
+      "reason": "조리 도구와 팬을 움직여 재료를 뒤섞지만, 재료가 팬에서 지속적으로 빠져나가거나 새로 들어오는 변화는 보이지 않는다.",
+      "uncertainty": "프레임 6에서 팬이 기울어지지만, 재료가 팬 밖으로 옮겨졌다는 가시적 증거는 없다.",
+      "recommendation": "reject",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "양파와 여러 색의 길쭉한 조각들이 팬 안 여러 곳에 흩어져 있다."
+        },
+        {
+          "frame_index": 6,
+          "observation": "팬이 기울고 재료가 한쪽으로 모이지만, 팬 안에 계속 보인다."
+        },
+        {
+          "frame_index": 9,
+          "observation": "재료들이 팬 안에서 다시 흩어져 있으며, 화면 밖으로 제거된 상태는 보이지 않는다."
+        }
+      ],
+      "boundary_interval_offset_s": null,
+      "review_flags": []
+    },
+    {
+      "candidate_id": "C16",
+      "clip_time_s": 477.25,
+      "source_time_s": 2037.25,
+      "source_stamp": "33:57.25",
+      "detectors": [
+        {
+          "method": "gray_diff",
+          "score": 0.14063282952069717
+        }
+      ],
+      "frame_source_times_s": [
+        2035.25,
+        2035.75,
+        2036.25,
+        2036.75,
+        2037.25,
+        2037.75,
+        2038.25,
+        2038.75,
+        2039.25
+      ],
+      "image": "windows/C16.jpg",
+      "image_sha256": "02f931e7551c1b97ee3d02c3e588a75a461e84f0dadfccb9b0809f9b1cf0ea94",
+      "decision": "same_state_motion",
+      "change_kind": "none",
+      "confidence": "high",
+      "state_before": "팬 안에 채 썬 채소가 흩어져 있다.",
+      "state_after": "채소가 팬 안에 흩어진 채 비슷한 상태로 남아 있다.",
+      "reason": "채소의 양과 구성이 거의 그대로이며, 손이 팬 가까이 움직이는 모습만 보인다.",
+      "uncertainty": "짧은 구간에서 작은 재료 이동은 있을 수 있으나 지속적인 추가나 제거는 확인되지 않는다.",
+      "recommendation": "reject",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "팬 안에 채소가 넓게 흩어져 있다."
+        },
+        {
+          "frame_index": 6,
+          "observation": "손과 팔이 화면 가장자리에 들어오지만 팬 속 내용물은 비슷하다."
+        },
+        {
+          "frame_index": 9,
+          "observation": "채소가 여전히 팬 안에 남아 있고 뚜렷한 양 변화는 보이지 않는다."
+        }
+      ],
+      "boundary_interval_offset_s": null,
+      "review_flags": []
+    },
+    {
+      "candidate_id": "C17",
+      "clip_time_s": 490.75,
+      "source_time_s": 2050.75,
+      "source_stamp": "34:10.75",
+      "detectors": [
+        {
+          "method": "gray_diff",
+          "score": 0.1213672385620915
+        }
+      ],
+      "frame_source_times_s": [
+        2048.75,
+        2049.25,
+        2049.75,
+        2050.25,
+        2050.75,
+        2051.25,
+        2051.75,
+        2052.25,
+        2052.75
+      ],
+      "image": "windows/C17.jpg",
+      "image_sha256": "90b539bc9fd0543c355f850d9e649ddc2490e54eeeda36452e656778933653aa",
+      "decision": "same_state_motion",
+      "change_kind": "none",
+      "confidence": "high",
+      "state_before": "팬 안에 채 썬 채소가 흩어져 있다.",
+      "state_after": "채소가 팬 안에 흩어진 채 비슷한 상태로 남아 있다.",
+      "reason": "손이 팬 옆으로 움직이지만 재료를 넣거나 빼는 장면은 보이지 않는다.",
+      "uncertainty": "손이 팬 일부를 가리는 순간이 있으나 내용물의 지속적인 변화는 확인되지 않는다.",
+      "recommendation": "reject",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "채소가 팬 바닥과 가장자리에 흩어져 있다."
+        },
+        {
+          "frame_index": 3,
+          "observation": "손이 왼쪽 가장자리에 보이나 팬 속 재료 구성은 비슷하다."
+        },
+        {
+          "frame_index": 9,
+          "observation": "채소가 팬 안에 계속 남아 있다."
+        }
+      ],
+      "boundary_interval_offset_s": null,
+      "review_flags": []
+    },
+    {
+      "candidate_id": "C18",
+      "clip_time_s": 515.25,
+      "source_time_s": 2075.25,
+      "source_stamp": "34:35.25",
+      "detectors": [
+        {
+          "method": "gray_diff",
+          "score": 0.14167463235294117
+        },
+        {
+          "method": "center_roi_hist",
+          "score": 0.3835991084515098
+        }
+      ],
+      "frame_source_times_s": [
+        2073.25,
+        2073.75,
+        2074.25,
+        2074.75,
+        2075.25,
+        2075.75,
+        2076.25,
+        2076.75,
+        2077.25
+      ],
+      "image": "windows/C18.jpg",
+      "image_sha256": "9ba1fb9b4228326bec05c87397dbb4eab8a07ea18f0f70c2fac42c95c9f5cb9a",
+      "decision": "same_state_motion",
+      "change_kind": "none",
+      "confidence": "high",
+      "state_before": "채 썬 채소가 팬 안에 여러 곳으로 흩어져 있다.",
+      "state_after": "채소가 주걱에 의해 팬 안에서 섞이고 위치가 달라져 있다.",
+      "reason": "주걱으로 채소를 긁고 섞으며 재료 위치가 바뀌지만 팬 밖으로 사라지는 지속적 제거는 보이지 않는다.",
+      "uncertainty": "주걱과 손이 일부 재료를 가리지만, 팬 안 내용물의 이동으로 설명되는 장면이다.",
+      "recommendation": "reject",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "채소가 팬의 여러 부분에 흩어져 있다."
+        },
+        {
+          "frame_index": 5,
+          "observation": "주걱과 팬 움직임으로 재료가 한쪽으로 밀려 있다."
+        },
+        {
+          "frame_index": 9,
+          "observation": "채소가 다시 팬 안에 모여 있으며 팬 밖으로 옮겨진 재료는 보이지 않는다."
+        }
+      ],
+      "boundary_interval_offset_s": null,
+      "review_flags": []
+    },
+    {
+      "candidate_id": "C19",
+      "clip_time_s": 527.75,
+      "source_time_s": 2087.75,
+      "source_stamp": "34:47.75",
+      "detectors": [
+        {
+          "method": "gray_diff",
+          "score": 0.12455657679738562
+        }
+      ],
+      "frame_source_times_s": [
+        2085.75,
+        2086.25,
+        2086.75,
+        2087.25,
+        2087.75,
+        2088.25,
+        2088.75,
+        2089.25,
+        2089.75
+      ],
+      "image": "windows/C19.jpg",
+      "image_sha256": "8662624f8b154da86f974562c12986a43856edc2192771c6114ae1dcde47b7d5",
+      "decision": "same_state_motion",
+      "change_kind": "none",
+      "confidence": "high",
+      "state_before": "채소가 팬 안에 넓게 흩어져 있다.",
+      "state_after": "채소가 주걱질로 팬 안쪽에 더 모여 있다.",
+      "reason": "주걱으로 팬 바닥을 긁으며 채소를 모으고 섞는 동작이다. 팬 안에서의 재배치만 보인다.",
+      "uncertainty": "손과 주걱이 내용물을 가리는 순간은 있지만, 재료 제거를 보여 주지는 않는다.",
+      "recommendation": "reject",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "채소가 팬 안쪽 여러 위치에 흩어져 있다."
+        },
+        {
+          "frame_index": 5,
+          "observation": "주걱이 채소를 팬 안쪽으로 밀고 있다."
+        },
+        {
+          "frame_index": 9,
+          "observation": "채소가 팬 중앙 부근에 모여 있지만 팬 안에 남아 있다."
+        }
+      ],
+      "boundary_interval_offset_s": null,
+      "review_flags": []
+    },
+    {
+      "candidate_id": "C20",
+      "clip_time_s": 550.75,
+      "source_time_s": 2110.75,
+      "source_stamp": "35:10.75",
+      "detectors": [
+        {
+          "method": "gray_diff",
+          "score": 0.14130984477124184
+        },
+        {
+          "method": "center_roi_hist",
+          "score": 0.34585520431031436
+        }
+      ],
+      "frame_source_times_s": [
+        2108.75,
+        2109.25,
+        2109.75,
+        2110.25,
+        2110.75,
+        2111.25,
+        2111.75,
+        2112.25,
+        2112.75
+      ],
+      "image": "windows/C20.jpg",
+      "image_sha256": "648c9b78a3a605aef51c9d7f04d7318be470afbe81afff7f61e8ace49bc0380a",
+      "decision": "same_state_motion",
+      "change_kind": "none",
+      "confidence": "high",
+      "state_before": "채 썬 채소가 팬 안에 흩어져 있고 주걱이 놓여 있다.",
+      "state_after": "채소가 주걱질과 팬 흔들림으로 위치를 바꾸며 팬 안에 남아 있다.",
+      "reason": "주걱으로 섞고 팬을 흔드는 동작이 이어진다. 재료의 지속적인 추가나 제거는 보이지 않는다.",
+      "uncertainty": "움직임과 흔들림 때문에 순간적인 배열 차이는 크지만 팬 안 재료의 상태 변화로 보이지 않는다.",
+      "recommendation": "reject",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "채소가 팬 안에 흩어져 있고 주걱이 놓여 있다."
+        },
+        {
+          "frame_index": 6,
+          "observation": "팬이 기울고 흔들리며 채소가 한쪽으로 이동한다."
+        },
+        {
+          "frame_index": 9,
+          "observation": "주걱으로 재료를 섞는 중이며 채소가 팬 안에 남아 있다."
+        }
+      ],
+      "boundary_interval_offset_s": null,
+      "review_flags": []
+    },
+    {
+      "candidate_id": "C21",
+      "clip_time_s": 617.25,
+      "source_time_s": 2177.25,
+      "source_stamp": "36:17.25",
+      "detectors": [
+        {
+          "method": "gray_diff",
+          "score": 0.1176776279956427
+        }
+      ],
+      "frame_source_times_s": [
+        2175.25,
+        2175.75,
+        2176.25,
+        2176.75,
+        2177.25,
+        2177.75,
+        2178.25,
+        2178.75,
+        2179.25
+      ],
+      "image": "windows/C21.jpg",
+      "image_sha256": "92043b222c6ca49d0404f1960f06531b82c347b58b91abaa787e5192c29282d2",
+      "decision": "same_state_motion",
+      "change_kind": "none",
+      "confidence": "high",
+      "state_before": "팬에 익힌 다진 고기와 채소가 함께 있다.",
+      "state_after": "같은 재료가 팬 안에서 섞여 있다.",
+      "reason": "창 전체에서 주걱으로 고기와 채소를 계속 뒤섞는다. 재료가 팬에 새로 들어오거나 팬 밖으로 빠져나가는 지속적 변화는 보이지 않는다.",
+      "uncertainty": "주걱과 손이 일부 재료를 가리지만, 내용물의 지속적 추가나 제거를 확인할 수 없다.",
+      "recommendation": "reject",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "다진 고기와 채소가 팬 안에 흩어져 있고 주걱이 내용물을 밀고 있다."
+        },
+        {
+          "frame_index": 5,
+          "observation": "같은 고기와 채소가 팬 안에 있으며 주걱으로 섞는 중이다."
+        },
+        {
+          "frame_index": 9,
+          "observation": "고기와 채소가 여전히 팬에 있고 손과 주걱의 위치만 달라졌다."
+        }
+      ],
+      "boundary_interval_offset_s": null,
+      "review_flags": []
+    },
+    {
+      "candidate_id": "C22",
+      "clip_time_s": 625.75,
+      "source_time_s": 2185.75,
+      "source_stamp": "36:25.75",
+      "detectors": [
+        {
+          "method": "gray_diff",
+          "score": 0.11830841503267973
+        }
+      ],
+      "frame_source_times_s": [
+        2183.75,
+        2184.25,
+        2184.75,
+        2185.25,
+        2185.75,
+        2186.25,
+        2186.75,
+        2187.25,
+        2187.75
+      ],
+      "image": "windows/C22.jpg",
+      "image_sha256": "5140a2c83c98b4906861f95cd4ba15fa1c02e2d1faee609111a656b484ef53a4",
+      "decision": "same_state_motion",
+      "change_kind": "none",
+      "confidence": "high",
+      "state_before": "팬에 고기와 채소가 함께 있다.",
+      "state_after": "같은 고기와 채소가 팬 안에 함께 있다.",
+      "reason": "주걱과 팬의 움직임으로 내용물이 재배치되지만, 창 내내 재료가 팬에 남아 있다. 지속적인 추가 또는 제거는 관찰되지 않는다.",
+      "uncertainty": "팬이 기울어진 순간 재료가 이동하지만 팬 밖으로 나가는 것은 보이지 않는다.",
+      "recommendation": "reject",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "고기와 채소가 팬 안에 있고 주걱이 재료를 밀고 있다."
+        },
+        {
+          "frame_index": 5,
+          "observation": "팬이 기울며 내용물이 한쪽으로 모이지만 팬 내부에 있다."
+        },
+        {
+          "frame_index": 9,
+          "observation": "고기와 채소가 팬 전체에 다시 퍼져 있고 주걱이 앞쪽에 놓여 있다."
+        }
+      ],
+      "boundary_interval_offset_s": null,
+      "review_flags": []
+    },
+    {
+      "candidate_id": "C23",
+      "clip_time_s": 648.75,
+      "source_time_s": 2208.75,
+      "source_stamp": "36:48.75",
+      "detectors": [
+        {
+          "method": "gray_diff",
+          "score": 0.11781774237472767
+        }
+      ],
+      "frame_source_times_s": [
+        2206.75,
+        2207.25,
+        2207.75,
+        2208.25,
+        2208.75,
+        2209.25,
+        2209.75,
+        2210.25,
+        2210.75
+      ],
+      "image": "windows/C23.jpg",
+      "image_sha256": "f5db2e16979636ae828c29b951a10c48d4f2342a80c0f28002158231bfe0570c",
+      "decision": "same_state_motion",
+      "change_kind": "none",
+      "confidence": "high",
+      "state_before": "팬에 고기와 채소가 섞여 있다.",
+      "state_after": "같은 고기와 채소가 팬 안에 섞여 있다.",
+      "reason": "주걱으로 계속 젓고 팬을 움직여 재료가 퍼지고 모인다. 팬 밖으로의 제거 또는 새 재료의 투입을 보여주는 변화는 없다.",
+      "uncertainty": "일부 프레임에서 주걱이 내용물을 가리지만, 보이는 재료의 양상은 창 전후로 대체로 같다.",
+      "recommendation": "reject",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "고기와 채소가 팬 안에 있고 주걱으로 가장자리를 긁으며 모은다."
+        },
+        {
+          "frame_index": 5,
+          "observation": "재료가 팬 안에 넓게 퍼져 있고 주걱이 중앙에 있다."
+        },
+        {
+          "frame_index": 9,
+          "observation": "고기와 채소가 팬에 남아 있으며 주걱으로 섞는 동작이 이어진다."
+        }
+      ],
+      "boundary_interval_offset_s": null,
+      "review_flags": []
+    },
+    {
+      "candidate_id": "C24",
+      "clip_time_s": 788.75,
+      "source_time_s": 2348.75,
+      "source_stamp": "39:08.75",
+      "detectors": [
+        {
+          "method": "hsv_hist",
+          "score": 0.3226290972542837
+        }
+      ],
+      "frame_source_times_s": [
+        2346.75,
+        2347.25,
+        2347.75,
+        2348.25,
+        2348.75,
+        2349.25,
+        2349.75,
+        2350.25,
+        2350.75
+      ],
+      "image": "windows/C24.jpg",
+      "image_sha256": "8bda64c77c89cf311e8e51d8216b393111ab9efa5269e6c01cfd116dc7b62e66",
+      "decision": "same_state_motion",
+      "change_kind": "none",
+      "confidence": "medium",
+      "state_before": "팬에 국물과 고기·채소 조각이 함께 보인다.",
+      "state_after": "같은 내용물이 팬 안에서 끓거나 움직이는 듯 보인다.",
+      "reason": "창 전반에 팬 속 국물과 건더기가 유지된다. 영상은 대체로 정지해 있으며 내용물의 지속적인 추가·제거 또는 뚜렷한 조리 상태 변화는 확인되지 않는다.",
+      "uncertainty": "증기와 어두운 영상 때문에 작은 움직임과 미세한 상태 변화는 판별하기 어렵다.",
+      "recommendation": "reject",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "국물과 건더기가 팬 안에 있고 주걱이 팬 앞쪽에 놓여 있다."
+        },
+        {
+          "frame_index": 5,
+          "observation": "국물과 건더기가 계속 팬에 보이며 손이 위쪽에 나타난다."
+        },
+        {
+          "frame_index": 9,
+          "observation": "팬의 내용물은 같은 상태로 남아 있고 눈에 띄는 투입·제거는 없다."
+        }
+      ],
+      "boundary_interval_offset_s": null,
+      "review_flags": []
+    },
+    {
+      "candidate_id": "C25",
+      "clip_time_s": 849.75,
+      "source_time_s": 2409.75,
+      "source_stamp": "40:09.75",
+      "detectors": [
+        {
+          "method": "hsv_hist",
+          "score": 0.3107782594816055
+        }
+      ],
+      "frame_source_times_s": [
+        2407.75,
+        2408.25,
+        2408.75,
+        2409.25,
+        2409.75,
+        2410.25,
+        2410.75,
+        2411.25,
+        2411.75
+      ],
+      "image": "windows/C25.jpg",
+      "image_sha256": "9daf273602d80d18cd7cd3846e185b796a88bf08b1330a0ff936a3f3063ecf26",
+      "decision": "same_state_motion",
+      "change_kind": "none",
+      "confidence": "medium",
+      "state_before": "팬에 국물과 고기·채소가 함께 있다.",
+      "state_after": "같은 국물과 고기·채소가 팬 안에 있다.",
+      "reason": "숟가락을 팬 쪽으로 가져가지만 내용물을 덜어내거나 넣는 장면은 보이지 않는다. 창 후반에는 팬 내용물이 대체로 그대로다.",
+      "uncertainty": "숟가락의 내용물이 작아 보이며 실제 투입 여부를 확정하기 어렵지만, 팬으로 떨어지는 변화는 관찰되지 않는다.",
+      "recommendation": "reject",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "숟가락이 팬 가장자리 가까이에 있고 팬에는 국물과 건더기가 있다."
+        },
+        {
+          "frame_index": 3,
+          "observation": "숟가락이 계속 팬 가까이 있지만 내용물이 팬에 추가되는 모습은 확인되지 않는다."
+        },
+        {
+          "frame_index": 9,
+          "observation": "팬 안의 국물과 건더기가 계속 남아 있고 손과 숟가락은 화면에서 벗어나 있다."
+        }
+      ],
+      "boundary_interval_offset_s": null,
+      "review_flags": []
+    },
+    {
+      "candidate_id": "C26",
+      "clip_time_s": 940.25,
+      "source_time_s": 2500.25,
+      "source_stamp": "41:40.25",
+      "detectors": [
+        {
+          "method": "gray_diff",
+          "score": 0.11886771514161219
+        }
+      ],
+      "frame_source_times_s": [
+        2498.25,
+        2498.75,
+        2499.25,
+        2499.75,
+        2500.25,
+        2500.75,
+        2501.25,
+        2501.75,
+        2502.25
+      ],
+      "image": "windows/C26.jpg",
+      "image_sha256": "67dabbbd93e016bcfd7dc7f2760b4e88d8a4678fb4dc5938471de3fccdc879fd",
+      "decision": "same_state_motion",
+      "change_kind": "none",
+      "confidence": "high",
+      "state_before": "팬에 볶은 고기와 채소, 버터 조각이 보인다.",
+      "state_after": "같은 재료가 팬 안에서 섞이고 버터가 일부 퍼져 보인다.",
+      "reason": "창 전체에서 팬 속 재료를 계속 저으며 섞는다. 재료가 팬에서 빠져나가거나 새로 들어오는 지속적인 변화는 보이지 않는다.",
+      "uncertainty": "버터가 저으면서 조금씩 퍼지지만, 별도의 재료 추가나 제거가 일어났다고 볼 근거는 없다.",
+      "recommendation": "reject",
+      "evidence": [
+        {
+          "frame_index": 1,
+          "observation": "팬 안에 볶은 재료와 여러 버터 조각이 보인다."
+        },
+        {
+          "frame_index": 5,
+          "observation": "주걱으로 팬 속 재료를 젓기 시작하며, 팬 안의 내용물이 움직인다."
+        },
+        {
+          "frame_index": 9,
+          "observation": "주걱으로 계속 섞고 있으며 재료는 여전히 팬 안에 있다."
+        }
+      ],
+      "boundary_interval_offset_s": null,
+      "review_flags": []
+    }
+  ]
+}

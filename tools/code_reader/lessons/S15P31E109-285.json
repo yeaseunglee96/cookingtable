@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-285",
+  "title": "조각 업로드를 실제 약속에 맞추기",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-285",
+  "snapshot": {
+    "head": "5e36b6af398814e31bd926f58be2b33bcf6bd400",
+    "dirty": false,
+    "digest": "dfc596888bfd9a5199bdc67019950d04f777cf38220a3defa18f44e549712adc",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "parts": {
+      "path": "apps/cooking_app/src/lib/chunkhttp.ts",
+      "sha256": "820d60ed3684e7d8f4993f051a60bf82d0cd001fb4cf8d43118d10cedc4a3b4b",
+      "start_line": 18,
+      "end_line": 19
+    },
+    "apply-caps": {
+      "path": "apps/cooking_app/src/lib/limits.ts",
+      "sha256": "b52c64b5448e97c355f9e214f1c857f57d9a2c156fa8285d0eda59c86017f8ca",
+      "start_line": 9,
+      "end_line": 22
+    },
+    "problems": {
+      "path": "apps/cooking_app/src/lib/limits.ts",
+      "sha256": "b52c64b5448e97c355f9e214f1c857f57d9a2c156fa8285d0eda59c86017f8ca",
+      "start_line": 40,
+      "end_line": 47
+    },
+    "check": {
+      "path": "apps/cooking_app/src/lib/upload.ts",
+      "sha256": "5ef6e7045c39ed0c41cdac7e6496800d9159e3073f921b020efa67c3763a55a6",
+      "start_line": 54,
+      "end_line": 59
+    }
+  },
+  "steps": [
+    {
+      "id": "parts",
+      "title": "받은 조각 목록 읽기",
+      "source_ids": [
+        "parts"
+      ],
+      "explanation": "서버 상태 응답의 parts는 {index, offset, size_bytes, sha256} 객체 목록입니다. 객체면 index를, 숫자면 그대로 읽고 정수가 아닌 값은 버립니다.",
+      "input": "GET /v1/uploads/{id} 응답",
+      "output": "조각 번호 배열",
+      "reason": "이전 코드는 객체를 숫자로 바꾸려다 NaN이 되어, 끊긴 뒤 이미 받은 조각까지 다시 보냈을 것입니다.",
+      "question": "숫자 목록도 받나요?",
+      "answer": "네. 예전 가정과 시험 서버를 위해 둘 다 받습니다.",
+      "next": [
+        "apply-caps"
+      ]
+    },
+    {
+      "id": "apply-caps",
+      "title": "서버 제한 반영",
+      "source_ids": [
+        "apply-caps"
+      ],
+      "explanation": "capabilities에 resumable_upload가 있으면 max_total_bytes(400MiB)와 max_duration_s(1290초)를 쓰고 true를 돌려줍니다. 없으면 예전 한 파일 방식의 바이트·60초 제한을 씁니다.",
+      "input": "/v1/capabilities 응답",
+      "output": "LIMITS 갱신, 조각 방식 여부",
+      "reason": "보내기 전에 너무 긴 영상을 앱에서 미리 알려 줍니다.",
+      "question": "기본값은요?",
+      "answer": "서버를 묻기 전에는 400MiB·1290초입니다.",
+      "next": [
+        "problems"
+      ]
+    },
+    {
+      "id": "problems",
+      "title": "보낼 수 없는 이유",
+      "source_ids": [
+        "problems"
+      ],
+      "explanation": "형식, 크기, 길이를 확인해 안내 문구를 만듭니다. 길이는 2분 이상이면 분(소수 한 자리)으로 보여 줍니다.",
+      "input": "영상 형식·크기·길이",
+      "output": "안내 문구 목록",
+      "reason": "'1290초'보다 '21.5분'이 읽기 쉽습니다.",
+      "question": "시험은?",
+      "answer": "1300초 영상에서 '21.5분 이하만 받아요(이 영상 21.7분)'을 확인합니다.",
+      "next": [
+        "check"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "capabilities 확인",
+      "source_ids": [
+        "check"
+      ],
+      "explanation": "서버 기능을 받아 applyCaps에 넘기고 조각 방식 여부와 조각 크기 상한을 기억합니다.",
+      "input": "서버 응답",
+      "output": "resumable, chunkMax",
+      "reason": "제한 판단을 순수 함수 한 곳에 모았습니다.",
+      "question": "왜 옮겼나요?",
+      "answer": "시험할 수 있게 하기 위해서입니다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-285",
+    "walkthrough_id": "S15P31E109-285",
+    "snapshot_digest": "dfc596888bfd9a5199bdc67019950d04f777cf38220a3defa18f44e549712adc"
+  },
+  "limitations": [
+    "가짜 서버로만 검증했습니다. 실제 서버(!190)는 아직 master·배포 전입니다.",
+    "휴대폰 실기기 시험은 하지 않았습니다."
+  ]
+}

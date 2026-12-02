@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-209",
+  "title": "Task209 fixture request lifecycle baseline; actual media extension is Task210",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-209",
+  "snapshot": {
+    "head": "54665d7dceaedceeb1d49c357da632f62a502ac9",
+    "dirty": false,
+    "digest": "51e52d4973e28de8ce8108adbc3ec5be2b2f579c3a7f40e75af97099782c1d30",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "entry": {
+      "path": "services/request-service/src/main/java/com/robotable/service/Api.java",
+      "sha256": "9e0950e7f8744e48e113e5e512da3b466639c261abc5c39f40ea0aa9b3b2e0d9",
+      "start_line": 28,
+      "end_line": 39
+    },
+    "register": {
+      "path": "services/request-service/src/main/java/com/robotable/service/Requests.java",
+      "sha256": "869110254b8fbc47ee36651498958ff8a8f9a944c0ab901ee0c3d1fbfdc72ce0",
+      "start_line": 50,
+      "end_line": 66
+    },
+    "fence": {
+      "path": "services/request-service/src/main/java/com/robotable/service/Requests.java",
+      "sha256": "869110254b8fbc47ee36651498958ff8a8f9a944c0ab901ee0c3d1fbfdc72ce0",
+      "start_line": 78,
+      "end_line": 109
+    },
+    "publish": {
+      "path": "services/request-service/src/main/java/com/robotable/service/Requests.java",
+      "sha256": "869110254b8fbc47ee36651498958ff8a8f9a944c0ab901ee0c3d1fbfdc72ce0",
+      "start_line": 111,
+      "end_line": 137
+    },
+    "projection": {
+      "path": "services/request-service/src/main/java/com/robotable/service/Requests.java",
+      "sha256": "869110254b8fbc47ee36651498958ff8a8f9a944c0ab901ee0c3d1fbfdc72ce0",
+      "start_line": 63,
+      "end_line": 86
+    },
+    "schema": {
+      "path": "services/request-service/src/main/resources/db/migration/V1__request_lifecycle.sql",
+      "sha256": "cdf43643a6710ea132cf4885dc4c6fbe114d8f96dd23c7136f29d8ed528099af",
+      "start_line": 2,
+      "end_line": 31
+    },
+    "tests": {
+      "path": "services/request-service/src/test/java/com/robotable/service/ServiceIntegrationTest.java",
+      "sha256": "207bd8b18f8b28979d954584028313b1594704eecb3e0cc3f728202d91c0ea3f",
+      "start_line": 113,
+      "end_line": 131
+    }
+  },
+  "steps": [
+    {
+      "id": "entry",
+      "title": "1. Request enters the customer API",
+      "source_ids": [
+        "entry"
+      ],
+      "explanation": "Authenticated principal and Idempotency-Key enter create. The strict input DTO accepts only fixture input_ref; the principal owns the request.",
+      "input": "POST input_ref + Idempotency-Key",
+      "output": "201 safe request projection",
+      "reason": "Prevent client-selected owners and implicit live processing.",
+      "question": "Does this endpoint upload a real video?",
+      "answer": "No. capabilities explicitly exposes fixture references and disables uploads.",
+      "next": [
+        "register"
+      ]
+    },
+    {
+      "id": "register",
+      "title": "2. Persist one request under duplicate submissions",
+      "source_ids": [
+        "register"
+      ],
+      "explanation": "The SQL owner/key uniqueness and ON CONFLICT serialize duplicate registration. The existing canonical input is checked before returning a projection after commit.",
+      "input": "Owner, key, immutable fixture input",
+      "output": "One public request ID or 409 conflict",
+      "reason": "Network response loss must not create another execution.",
+      "question": "Do two owners share idempotency keys?",
+      "answer": "No. The constraint includes owner_id; their resources stay independent.",
+      "next": [
+        "fence"
+      ]
+    },
+    {
+      "id": "fence",
+      "title": "3. Claim and fence a real attempt",
+      "source_ids": [
+        "fence"
+      ],
+      "explanation": "Claim locks the request, expires an old lease if needed and creates a new attempt/epoch. fence checks current attempt, worker, active state and database lease time.",
+      "input": "Request ID and worker principal",
+      "output": "Distinct attempt ID and lease epoch",
+      "reason": "Old or cancelled workers cannot publish current success.",
+      "question": "Does an old heartbeat revive an expired lease?",
+      "answer": "No. Heartbeat itself requires an unexpired current fence.",
+      "next": [
+        "publish"
+      ]
+    },
+    {
+      "id": "publish",
+      "title": "4. Publish bytes before conditional completion",
+      "source_ids": [
+        "publish"
+      ],
+      "explanation": "Completion locks the request, verifies a matching staged artifact, moves verified bytes, rechecks the lease after IO and commits artifact/attempt/request success together. SQL rollback can leave a recoverable published_pending_db file.",
+      "input": "Attempt/epoch plus artifact ID",
+      "output": "Public success after commit, or safe conflict",
+      "reason": "File and SQL are not a single transaction; ambiguous partial outcomes need reconciliation.",
+      "question": "Is historical research COMPLETE the same as this success?",
+      "answer": "No. This is a local fixture publication boundary; research files are untouched.",
+      "next": [
+        "projection"
+      ]
+    },
+    {
+      "id": "projection",
+      "title": "5. Serialize only the owner-safe result",
+      "source_ids": [
+        "projection"
+      ],
+      "explanation": "The explicit projection selects public request fields. Unknown progress and stale are null. Published artifacts get authenticated application download URLs, with no worker path or receipt passthrough.",
+      "input": "Owned request row",
+      "output": "Safe versioned customer DTO",
+      "reason": "Internal provenance and fixture output must not leak as live customer data.",
+      "question": "Does knowing an artifact ID authorize download?",
+      "answer": "No. Both request ownership and artifact membership are checked server-side.",
+      "next": [
+        "schema"
+      ]
+    },
+    {
+      "id": "schema",
+      "title": "6. Separate service lifecycle from research DB",
+      "source_ids": [
+        "schema"
+      ],
+      "explanation": "Flyway creates a dedicated service namespace with unique owner/key registration, request/attempt linkage, lease epochs, artifact state and action idempotency. Startup refuses research databases.",
+      "input": "Empty dedicated service DB",
+      "output": "Versioned constrained service tables",
+      "reason": "Existing recipe_pilot and label history remain untouched.",
+      "question": "Can a migration failure be fixed by dropping the label DB?",
+      "answer": "No. Tests use new temporary databases and verify transactional rollback and corrected retry.",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "7. Verify races, ownership and isolated recovery",
+      "source_ids": [
+        "tests"
+      ],
+      "explanation": "Two concurrent real HTTP requests race cancel and complete against PostgreSQL row locks. Other tests cover duplicate registration, cross-owner denial, stale leases, hash corruption, process restart and snapshot restore into a new database.",
+      "input": "Loopback HTTP + temporary PostgreSQL + temporary files",
+      "output": "JUnit evidence, no model calls",
+      "reason": "Fixture success is local verification rather than real worker or EC2 validation.",
+      "question": "Does local restore prove production RPO/RTO?",
+      "answer": "No. It demonstrates a quiesced logical fixture recovery; production coordination remains unimplemented.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "entry",
+      "to": "register",
+      "kind": "calls",
+      "source_ids": [
+        "entry"
+      ],
+      "explanation": "Api.create calls Requests.create."
+    },
+    {
+      "from": "publish",
+      "to": "projection",
+      "kind": "data_flow",
+      "source_ids": [
+        "publish",
+        "projection"
+      ],
+      "explanation": "Committed publication is exposed by later customer status/result queries, not a direct call."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-209",
+    "walkthrough_id": "S15P31E109-209",
+    "snapshot_digest": "51e52d4973e28de8ce8108adbc3ec5be2b2f579c3a7f40e75af97099782c1d30"
+  },
+  "limitations": [
+    "Committed frozen Task209 fixture baseline; MR110 is intermediate and separate from current live media/research runtime.",
+    "Fixture input/auth/worker adapter only; no real video/model/live worker in this baseline.",
+    "Latest explicit overnight user instruction authorized selective commit/push/MR; source read markers alone do not authorize merge/deployment.",
+    "Server accepted/published clocks are fixture baseline definitions; Task210 adds actual media/OPS contracts."
+  ]
+}

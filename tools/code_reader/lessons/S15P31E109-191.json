@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-191",
+  "title": "움직이는 문서는 어떤 코드를 거쳐 만들어지는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-191",
+  "snapshot": {
+    "head": "3b80526b26103964e35dd4208d43b39e5b4813eb",
+    "dirty": false,
+    "digest": "ffbd3a89f5312a0f98a9577054fcb07593c17c8e1992526cc4be1d77eae33ef8",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "command": {
+      "path": "tools/reports/md_report/build.js",
+      "sha256": "2c1efcadbcdb0eebbc81a9e66ffe0f6ca4fbe0ff829b619b90f11f22aea0cb0f",
+      "start_line": 18,
+      "end_line": 39
+    },
+    "orchestrate": {
+      "path": "tools/reports/md_report/build.js",
+      "sha256": "2c1efcadbcdb0eebbc81a9e66ffe0f6ca4fbe0ff829b619b90f11f22aea0cb0f",
+      "start_line": 36,
+      "end_line": 59
+    },
+    "parse": {
+      "path": "tools/reports/md_report/parse.js",
+      "sha256": "35dfee903dc2df3cdc5182984282e4aa35cbc07ffaa0078579e068acb6987062",
+      "start_line": 26,
+      "end_line": 70
+    },
+    "render": {
+      "path": "tools/reports/md_report/to_html.js",
+      "sha256": "764bc534bc39eb3debca36aa4bc73f9bd3d7fe14a96ae56b913916e0c96419a9",
+      "start_line": 104,
+      "end_line": 145
+    },
+    "font": {
+      "path": "tools/reports/md_report/paper.js",
+      "sha256": "2622709651ea176fb33a54503d5d13a6b64cfc69cebc6ad306b5e53f74472d11",
+      "start_line": 4,
+      "end_line": 10
+    },
+    "motion": {
+      "path": "tools/reports/md_report/motion.js",
+      "sha256": "a2147f0772f7169cdc3e2abab44b2e90197275a12972cda9f7feb256ee34d9c9",
+      "start_line": 16,
+      "end_line": 41
+    }
+  },
+  "steps": [
+    {
+      "id": "command",
+      "title": "1. 명령을 해석하는 시작점",
+      "source_ids": [
+        "command"
+      ],
+      "explanation": "node build.js 원고.md --html을 실행하면 명령줄 문자열을 파일 목록과 옵션으로 바꿉니다. 기본 theme은 P이고, --static은 움직임을 끕니다.",
+      "input": "process.argv의 파일명·옵션 문자열",
+      "output": "files, html, theme, motion을 가진 옵션 객체",
+      "reason": "모든 팀원이 같은 양식을 호출하게 합니다.",
+      "question": "--static을 붙이면 SVG도 없어질까요?",
+      "answer": "아니요. motion만 false가 되어 움직임 스크립트가 빠집니다. SVG와 내용은 남습니다.",
+      "next": [
+        "orchestrate"
+      ]
+    },
+    {
+      "id": "orchestrate",
+      "title": "2. 원고 읽기 → 해석 → 출력 호출",
+      "source_ids": [
+        "orchestrate"
+      ],
+      "explanation": "main은 Markdown을 읽고 check로 내용 규칙을 점검합니다. parse의 결과 blocks를 HTML 생성기에 전달합니다. build의 검사 경고는 생성을 막지 않으므로 strict 검사는 별도입니다.",
+      "input": "Markdown 파일의 텍스트",
+      "output": "parse(md)의 blocks와 생성된 HTML 경로",
+      "reason": "내용 검사와 디자인 생성을 분리합니다.",
+      "question": "HTML이 생겼다는 사실이 내용 검사 통과를 뜻하나요?",
+      "answer": "아니요. 제출 전 check.js 원고.md --strict로 오류가 없는지 별도로 확인해야 합니다.",
+      "next": [
+        "parse"
+      ]
+    },
+    {
+      "id": "parse",
+      "title": "3. 글을 구조화된 블록으로 바꾸기",
+      "source_ids": [
+        "parse"
+      ],
+      "explanation": "parse는 원고를 제목·문단·표·그림 등의 블록으로 나눕니다. HTML 렌더러는 문자열 전체를 추측하는 대신 이 블록의 type을 보고 배치합니다.",
+      "input": "Markdown 문자열",
+      "output": "type이 있는 블록 배열",
+      "reason": "다른 출력 형식도 같은 원고 구조를 재사용합니다.",
+      "question": "Markdown에 SVG 링크를 넣으면 왜 SVG 파일도 필요할까요?",
+      "answer": "parse는 그림 경로를 기록하고, 렌더러가 그 경로의 실제 파일을 읽기 때문입니다.",
+      "next": [
+        "render"
+      ]
+    },
+    {
+      "id": "render",
+      "title": "4. 첫 도식과 2단 본문 배치",
+      "source_ids": [
+        "render"
+      ],
+      "explanation": "toHtml은 블록을 HTML 조각으로 바꾸고, P이면 첫 그림과 캡션을 제목 아래로 이동합니다. 나머지는 paper-body에 넣습니다. require(./motion)의 CSS·JS도 여기서 합칩니다.",
+      "input": "blocks, baseDir, outFile, theme, motion",
+      "output": "지면·도식·컨트롤을 포함한 HTML",
+      "reason": "모든 작성자가 같은 공용 배치와 런타임을 사용합니다.",
+      "question": "생성된 HTML을 직접 수정하면 어떤 문제가 있나요?",
+      "answer": "원고에서 다시 생성할 때 수정이 사라지고 팀 공용 양식과도 달라집니다.",
+      "next": [
+        "font"
+      ]
+    },
+    {
+      "id": "font",
+      "title": "5. 프리텐다드를 파일 안에 담기",
+      "source_ids": [
+        "font"
+      ],
+      "explanation": "fontCss는 WOFF2와 OFL 라이선스를 읽고 data URL을 가진 @font-face를 만듭니다. HTML에 글꼴이 들어가므로 인터넷과 로컬 설치 없이 표시됩니다.",
+      "input": "PretendardVariable.woff2와 OFL.txt",
+      "output": "HTML에 들어갈 글꼴 CSS",
+      "reason": "다른 팀 컴퓨터에서도 도식·본문·코드의 글꼴을 통일합니다.",
+      "question": "Pretendard라는 이름만 CSS에 적으면 충분할까요?",
+      "answer": "아니요. 해당 컴퓨터에 글꼴이 없으면 다른 폰트로 바뀝니다. 그래서 폰트 데이터도 내장합니다.",
+      "next": [
+        "motion"
+      ]
+    },
+    {
+      "id": "motion",
+      "title": "6. SVG 속성을 재생 가능한 단계로 바꾸기",
+      "source_ids": [
+        "motion"
+      ],
+      "explanation": "브라우저 런타임은 figure 안의 data-step 그룹을 읽고 숫자순으로 재생합니다. 버튼은 timer를 멈추거나 current를 바꿉니다. 이것은 실제 서버 작업을 실행하는 코드가 아닙니다.",
+      "input": "SVG의 data-step·data-label과 사용자 클릭",
+      "output": "현재 단계 강조, 연결선 움직임, 단계 설명",
+      "reason": "작성자는 SVG 계약만 지키고 버튼 코드를 복제하지 않습니다.",
+      "question": "이 애니메이션이 RunPod 작업의 완료 상태를 보여 주나요?",
+      "answer": "아니요. 고정된 설명용 단계를 순서대로 보여 줍니다. 실제 상태 조회 API와는 다릅니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "orchestrate",
+      "to": "parse",
+      "kind": "calls",
+      "source_ids": [
+        "orchestrate"
+      ],
+      "explanation": "main이 parse(md)를 호출합니다."
+    },
+    {
+      "from": "orchestrate",
+      "to": "render",
+      "kind": "calls",
+      "source_ids": [
+        "orchestrate"
+      ],
+      "explanation": "main이 toHtml(blocks, options)를 호출합니다."
+    },
+    {
+      "from": "render",
+      "to": "font",
+      "kind": "calls",
+      "source_ids": [
+        "render"
+      ],
+      "explanation": "toHtml이 fontCss()를 호출해 글꼴을 내장합니다."
+    },
+    {
+      "from": "render",
+      "to": "motion",
+      "kind": "embeds",
+      "source_ids": [
+        "render"
+      ],
+      "explanation": "toHtml이 브라우저에서 나중에 실행될 motion 스크립트를 HTML에 삽입합니다. Node에서 이를 실행하지 않습니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-191",
+    "walkthrough_id": "S15P31E109-191",
+    "snapshot_digest": "ffbd3a89f5312a0f98a9577054fcb07593c17c8e1992526cc4be1d77eae33ef8"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

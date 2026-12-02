@@ -1,0 +1,37 @@
+/* 방법론 글의 「방법별 결과」 그림(점 = 값, 가로 막대 = 95% 구간, 세로 점선 = 기준선). 색은 표시점 하나에만 쓴다. */
+.mc-chart + .mc-chart { margin-top: 32px; }
+.mc-row { display: grid; grid-template-columns: 168px minmax(0, 1fr) 148px; gap: 12px; align-items: center; min-height: 40px; }
+.mc-label { font-size: 15px; line-height: 1.3; }
+.mc-label small { display: block; font-size: 13px; color: var(--on-surface-variant); }
+.mc-track { position: relative; height: 24px; }
+.mc-track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--outline-variant); }
+.mc-ref { position: absolute; top: -8px; bottom: -8px; border-left: 2px dashed var(--outline); }
+.mc-ref.alt { border-left-style: dotted; }
+.mc-ci { position: absolute; top: calc(50% - 1px); height: 2px; background: var(--primary); }
+.mc-dot { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 2px var(--surface); }
+.mc-val { font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.mc-val small { display: block; font-size: 13px; font-weight: 400; color: var(--on-surface-variant); }
+.mc-axis { display: grid; grid-template-columns: 168px minmax(0, 1fr) 148px; gap: 12px; margin-top: 4px; }
+.mc-ticks { position: relative; height: 20px; font-size: 13px; color: var(--on-surface-variant); font-variant-numeric: tabular-nums; }
+.mc-ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.mc-ticks span:last-child { transform: translateX(-100%); }
+.mc-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--on-surface-variant); }
+.mc-legend i { display: inline-block; width: 18px; margin-right: 6px; vertical-align: middle; border-top: 2px dashed var(--outline); }
+.mc-legend i.alt { border-top-style: dotted; }
+.mc-legend i.ci { border-top: 2px solid var(--primary); }
+@media (max-width: 560px) {
+  /* 좁은 화면은 이름 줄과 값을 트랙 위에 올려 트랙 폭을 지킨다 */
+  .mc-row { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 6px 0; }
+  .mc-track { grid-column: 1 / 3; grid-row: 2; }
+  .mc-val { text-align: right; }
+  .mc-axis { grid-template-columns: minmax(0, 1fr); }
+  .mc-axis > span:not(.mc-ticks) { display: none; }
+}
+/* 방법론 글 안의 「방법별 결과」 본문(story_methods.js) */
+.prose .sm-verdict { font-size: 20px; line-height: 1.6; }
+.prose .sm-charts { margin: 8px 0 20px; font-size: 16px; line-height: 1.4; }
+.prose .sm-chart-title { margin: 0 0 12px; font-size: 16px; font-weight: 500; }
+.prose .sm-small { font-size: 15px; line-height: 1.6; color: var(--on-surface-variant); overflow-wrap: anywhere; }
+.prose .mc-legend { padding-left: 0; }
+.prose .mc-legend li { margin: 0; }
+.prose tbody th { width: 9em; white-space: nowrap; }

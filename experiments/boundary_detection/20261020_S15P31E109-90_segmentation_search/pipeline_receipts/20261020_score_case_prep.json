@@ -1,0 +1,57 @@
+{
+  "status": "passed_preparation_only",
+  "execution_code_commit": "7dde4c2bbe63a0511fdfcb038b445cbeb54fc216",
+  "started_utc": "2026-10-20T12:56:09.260950+00:00",
+  "source_hashes": {
+    "config_score_case_prep.json": "7f7f2fc057c7f9d51a7722f824b2229c186e01ddafc5e501155e1e1474e269ff",
+    "SCORE_CASE_PROTOCOL.md": "e9273efeb07e4f755aa55c73e3d6ad8c6dc218e859d274d12f03cac426574cab",
+    "score_case_features.py": "582dd0932f18117e7039f9d1756b96352914d33760bb32df105f29e905ccb57d",
+    "score_case_neighbors.py": "086fb974d2d80d2f2aea6c2882b43021f13f328db0f4fad83f8bbda0956c11f0",
+    "score_case_inputs.py": "6f589b3d20cd981f8870f509a052d2cbe9945f9a1c3f2d3fff7ec77441b3c92e",
+    "test_score_cases.py": "71c99f8f3cfb8f313fb7d7f5e89054bdbf7bf075b7ee9b423037f491a39360f1",
+    "probe_score_cases.py": "c4a33aebb611f4e227a9de02d4e6596a04a7b672c855c17f02dab6d0ef03d8ca",
+    "run_score_case_prep.py": "9af4b6f93c82715134cd340d9b1e75ab376e33d3893220e39911a4eea4a51d03"
+  },
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "test_score_cases",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.8605931000056444,
+      "stdout": "pipeline_receipts/20261020_score_case_tests_stdout.txt",
+      "stderr": "pipeline_receipts/20261020_score_case_tests_stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "45125eacdd90cd59e11bf77279addbca68184404a2462c69c9c32a0eb0192b5c"
+    },
+    {
+      "name": "probe",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "probe_score_cases.py"
+      ],
+      "exit_code": 0,
+      "seconds": 10.439758399996208,
+      "stdout": "pipeline_receipts/20261020_score_case_probe_stdout.txt",
+      "stderr": "pipeline_receipts/20261020_score_case_probe_stderr.txt",
+      "stdout_sha256": "00618e926beffad489c849c0db00adb89c51ed998a4559752b90c53575268abe",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "paid_calls": 0,
+  "current_step": null,
+  "pid": 23864,
+  "command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "probe_score_cases.py"
+  ],
+  "seconds": 11.364242599986028,
+  "completed_utc": "2026-10-20T12:56:20.585135+00:00"
+}

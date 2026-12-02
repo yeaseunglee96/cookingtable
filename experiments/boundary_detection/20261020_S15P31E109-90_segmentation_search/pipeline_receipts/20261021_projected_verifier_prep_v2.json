@@ -1,0 +1,53 @@
+{
+  "status": "passed_verifier_preparation_only",
+  "execution_code_commit": "8b190528a304824ad44012e3fc212291b5a133c4",
+  "source_hashes": {
+    "probe_projected_cost_verifier.py": "3a8c5740cbdada4d09618121f4a1b2dcd5ca1e868d7488fad231d61fad78fb10",
+    "verify_projected_energy_tables.py": "6ec36c00f68adbadc9acd43d8da4d2a6c2c857f51af1db1d0e3b7d39becb86df",
+    "verify_projected_path_predictions.py": "88b115398def83dee80a1fe47cf6590102e53c7c8ed5e850bc82a6dc71bcbe85",
+    "verify_projected_path_selection.py": "066835be512039622be5e122ae07ee7810a1a166a8245139b07f0125d2578b92",
+    "verify_projected_path_job.py": "ed7a0a85629d72eb31fa296199cd6c0b545b31f3a420a5ddf4da911725cf7b1a",
+    "independent_segment_costs.py": "fbc74b69da6d94bff1239834b17b1bc508c0a6d972845b73e54a47d880b74343",
+    "test_independent_segment_costs.py": "c7d3e7db4387ef69bf69151fddc934580a98821aa263a987012868dfe01b4668",
+    "verify_segment_energy_tables.py": "24d4db7980ce58e0f54dc18cf88ee442b2de098faf8638fd8647c325257cce3b"
+  },
+  "started_utc": "2026-10-20T15:41:32.507310+00:00",
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "test_independent_segment_costs",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.8207057999970857,
+      "stdout": "pipeline_receipts/w56_verifier_v2_tests.out.txt",
+      "stderr": "pipeline_receipts/w56_verifier_v2_tests.err.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "edd7b1f6c29aa0a5da8d6e5ef2e6360fe79e4a6533c8f7e52cb750fc6297fcd5"
+    },
+    {
+      "name": "probe",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "probe_projected_cost_verifier.py",
+        "--diagnostic-id",
+        "20261021_projected_cost_verifier_v2"
+      ],
+      "exit_code": 0,
+      "seconds": 32.072937499993714,
+      "stdout": "pipeline_receipts/w56_verifier_v2_probe.out.txt",
+      "stderr": "pipeline_receipts/w56_verifier_v2_probe.err.txt",
+      "stdout_sha256": "e1c2ab206f0462e339bc6d767a3dda366149a920513515162a532a6ee384b4f0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "paid_calls": 0,
+  "previous_attempt": "20261021_projected_verifier_prep.json",
+  "numerical_threads": 2,
+  "completed_utc": "2026-10-20T15:42:05.401511+00:00"
+}

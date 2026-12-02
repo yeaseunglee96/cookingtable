@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-236",
+  "title": "작업 PC 종료와 다음 컴퓨터 인계",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-236",
+  "sources": {
+    "start": {
+      "path": "docs/handoffs/S15P31E109-236/README.md",
+      "sha256": "f293997f5bd05fdd5dff7d3509871b6c523d6d2645e0dff6e97a133d7c5078ef",
+      "start_line": 1,
+      "end_line": 76
+    },
+    "state": {
+      "path": "docs/handoffs/S15P31E109-236/resume-state.json",
+      "sha256": "20b7801b373b4b722f22f999cc4625f1cf84f76365e5af8b3cbea359f4ecf8db",
+      "start_line": 1,
+      "end_line": 166
+    },
+    "verify": {
+      "path": "docs/handoffs/S15P31E109-236/verify_bundle.py",
+      "sha256": "34b6c92aa12b4305624ac74b2aeccc84637555b9635d001c0595f2f4aebe277f",
+      "start_line": 1,
+      "end_line": 39
+    },
+    "archive": {
+      "path": "docs/handoffs/S15P31E109-236/archive-manifest.json",
+      "sha256": "48abf434b534d7bc6cfc39f8d239fbcdc2e063ab624c747e16db293c1724bab2",
+      "start_line": 1,
+      "end_line": 180
+    }
+  },
+  "steps": [
+    {
+      "id": "start",
+      "title": "다음 컴퓨터에서 시작하기",
+      "source_ids": [
+        "start"
+      ],
+      "explanation": "다음 컴퓨터에서 시작하기의 원문을 확인합니다. 이 자료는 자동 실행 지시가 아닙니다.",
+      "question": "이 자료만 열면 작업이 자동 재개되나요?",
+      "answer": "아니요. 원본과 중단 상태를 확인한 뒤 필요한 역할의 인계 절차를 따릅니다.",
+      "input": "고정된 Git 자료",
+      "output": "다음 PC에서의 재개 기준",
+      "reason": "누락과 과거 요청 중복 실행 방지",
+      "next": [
+        "state"
+      ]
+    },
+    {
+      "id": "state",
+      "title": "역할별 최종 코드와 중단 지점",
+      "source_ids": [
+        "state"
+      ],
+      "explanation": "역할별 최종 코드와 중단 지점의 원문을 확인합니다. 이 자료는 자동 실행 지시가 아닙니다.",
+      "question": "이 자료만 열면 작업이 자동 재개되나요?",
+      "answer": "아니요. 원본과 중단 상태를 확인한 뒤 필요한 역할의 인계 절차를 따릅니다.",
+      "input": "고정된 Git 자료",
+      "output": "다음 PC에서의 재개 기준",
+      "reason": "누락과 과거 요청 중복 실행 방지",
+      "next": [
+        "verify"
+      ]
+    },
+    {
+      "id": "verify",
+      "title": "보관 자료 무결성 확인",
+      "source_ids": [
+        "verify"
+      ],
+      "explanation": "보관 자료 무결성 확인의 원문을 확인합니다. 이 자료는 자동 실행 지시가 아닙니다.",
+      "question": "이 자료만 열면 작업이 자동 재개되나요?",
+      "answer": "아니요. 원본과 중단 상태를 확인한 뒤 필요한 역할의 인계 절차를 따릅니다.",
+      "input": "고정된 Git 자료",
+      "output": "다음 PC에서의 재개 기준",
+      "reason": "누락과 과거 요청 중복 실행 방지",
+      "next": [
+        "archive"
+      ]
+    },
+    {
+      "id": "archive",
+      "title": "공개 대화 보관 범위와 해시",
+      "source_ids": [
+        "archive"
+      ],
+      "explanation": "공개 대화 보관 범위와 해시의 원문을 확인합니다. 이 자료는 자동 실행 지시가 아닙니다.",
+      "question": "이 자료만 열면 작업이 자동 재개되나요?",
+      "answer": "아니요. 원본과 중단 상태를 확인한 뒤 필요한 역할의 인계 절차를 따릅니다.",
+      "input": "고정된 Git 자료",
+      "output": "다음 PC에서의 재개 기준",
+      "reason": "누락과 과거 요청 중복 실행 방지",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "snapshot": {
+    "head": "ef4e6bfb8bbbcc87d5f82c49626f5f431831f2ea",
+    "dirty": true,
+    "digest": "da4fc39b21b09a92ce3cc7a3ec2847e5f914d4e88c3481e75aa43e7d1fde2c6f",
+    "mode": "worktree-file-hashes"
+  },
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-236",
+    "walkthrough_id": "S15P31E109-236",
+    "snapshot_digest": "da4fc39b21b09a92ce3cc7a3ec2847e5f914d4e88c3481e75aa43e7d1fde2c6f"
+  }
+}

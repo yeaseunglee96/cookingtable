@@ -1,0 +1,84 @@
+{
+  "status": "producer_terminal_original_independent_checks_verified_live_review_pending",
+  "observed_utc": "2026-10-20T21:48:17.932300+00:00",
+  "producer_receipt_sha256": "d82cc672fe3d5faca0898ecc2b43865ad44901e2f9179e394c85d52d43995c39",
+  "producer_artifact_hashes": {
+    "protocol.json": "613cce9c21ac391ef857003e32a9d40121090c9aefe5411e6b6a5015a9ce3cb5",
+    "configurations.json": "1a97be8d57e4f5e2aa29aa2241f05936b05ea87649f13f5b1a6a1d4e09ecd437",
+    "predictions.jsonl.gz": "1b1187f5e25d823b442f6745fcf1944cbaf47a9423abf7384e4e19a286414204",
+    "gated_appearance_curves.jsonl.gz": "a70e189153ddc978160f508a50065e4db870b4de2054c4dc928469f0a764d932",
+    "crossfit_per_video_scores.csv": "854dd73172ce8fa32a158ca2a225a13b1146a2a2389c3ced5c536ae06254f4b0",
+    "selected_by_fold.json": "e34c1d78a8ebdf28a9cf04f77e70510f5efe0138851bbbce7e81d45c87a1dddb",
+    "crossfit_summary.json": "630710b86f47e3754d57b523dd11210d7076b38dc18eada95da42a4dfbeb52fa",
+    "per_video_scores.csv": "41e3588ef2f0ebaa1bf36c1adb7f2974048f6501bb90ce7e76443968812f4c68",
+    "all_cohort_development_scores.csv": "04be29fb810191d5f70018492e6b4888206d728ee389b897122f274d9aa36841",
+    "producer_control_checks.json": "f2e1fa29271ce7661086bb8dd6f4e3f5dbf068eec1def46a7e041606a370fcf0",
+    "frozen_controls_per_video.csv": "27b7134c94f0041702982e569ea9125c507faa6207e8740cd9958262a301b220",
+    "frozen_controls_summary.json": "51cadaccfbc237ba2ee770108ec700d26081acc1ce8d8858c1fa6856a94979ac",
+    "validation.json": "87ae96ad07ffd96782fce5cd1a53f58889e0bdba90c271b7d62f2697ddfecfb8",
+    "failures.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "outer_fold_0_selection_scores.csv": "2031d3991d86dfaa6ecee3d3d881d767bdbeba22783d108b79c3b4152851c85b",
+    "outer_fold_1_selection_scores.csv": "00acde0c176837578613484259b13792b2dde3d0d706c5bf7fd763a00e1eb8ad",
+    "outer_fold_2_selection_scores.csv": "8f168945a60f6c8a554cef2443d3eac5f1a8402b3f91c85592362d4fdebb0f9b",
+    "outer_fold_3_selection_scores.csv": "d53c2638b51f26f4a02de6b185fa405a9562711e332abab88ec315c308ff7e2b",
+    "family_conditions/protocol.json": "613cce9c21ac391ef857003e32a9d40121090c9aefe5411e6b6a5015a9ce3cb5",
+    "family_conditions/crossfit_per_video_scores.csv": "f40d9b09a5ad23176307d3ba4d1c8497b001b4de7e4fcc9d6b2c2f7706d6e027",
+    "family_conditions/selected_by_fold.json": "a138a2f85fd770efed00c7685dd36c516d2000386120122f4a81062ac559577d",
+    "family_conditions/summary.json": "5776a9a4d710d7b5cb08965cca22c03d76356129229f36d12b67e66b1db1e1c7",
+    "family_conditions/predictions.jsonl.gz": "0749ab3c5ca0c47a36a220238848d0799783dad9189b27323bd79364242f2d2d",
+    "family_conditions/receipt.json": "a77b7a6386fa8f3fd96e9a9b78c3d3120f703a7e2c20514d821da0cd41dd63fe"
+  },
+  "independent_check_job": {
+    "pid": 29076,
+    "create_time": 1792532759.854429,
+    "command": [
+      "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-u",
+      "verify_gated_appearance_job.py",
+      "--run-id",
+      "20261021_wave59_gated_appearance32"
+    ]
+  },
+  "current_check_child": {
+    "number": 1,
+    "name": "curves",
+    "args": [
+      "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-u",
+      "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_gated_appearance_curves.py",
+      "20261021_wave59_gated_appearance32"
+    ],
+    "pid": 32128,
+    "create_time": 1792532761.8119967,
+    "command": [
+      "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-u",
+      "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_gated_appearance_curves.py",
+      "20261021_wave59_gated_appearance32"
+    ],
+    "stdout": "pipeline_receipts/w59_verify/1.out.txt",
+    "stderr": "pipeline_receipts/w59_verify/1.err.txt"
+  },
+  "provisional_main_f1": 0.5257985257985258,
+  "provisional_conditional_high": {
+    "policy": "paired_profile/exact/uniform/boundary_f1",
+    "tp": 202,
+    "fp": 134,
+    "fn": 217,
+    "n_pred": 336,
+    "n_ref": 419,
+    "precision": 0.6011904761904762,
+    "recall": 0.4821002386634845,
+    "f1": 0.5350993377483444,
+    "f2": 0.5019880715705766,
+    "f0_5": 0.5728871242200794,
+    "videos": 32,
+    "f1_macro_video": 0.5061840569469476,
+    "gt_matched_miou_macro_video": 0.49529656077510936,
+    "gt_matched_miou_micro": 0.46658582985492186,
+    "symmetric_matched_iou_macro_video": 0.4556832950215066
+  },
+  "completed_detector_benchmark": false,
+  "agent_frame_review_complete": false,
+  "paid_calls": 0
+}

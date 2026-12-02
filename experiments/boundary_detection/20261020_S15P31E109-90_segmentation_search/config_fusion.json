@@ -1,0 +1,13 @@
+{
+  "task": "S15P31E109-90",
+  "feature_set": "20261020_spatial_8fps_v1",
+  "seed": "S15P31E109-90-v1",
+  "source_pairs": [["hsv", "state"], ["hsv", "onset"], ["hsv", "offset"], ["state_long", "onset"], ["state_long", "offset"], ["hsv", "state", "activity_change"]],
+  "coincidence_radius_s": [0, 0.5],
+  "fusion_modes": ["mean", "minimum", "geometric", "first25", "first75"],
+  "peak_distance_s": [1, 2, 4],
+  "thresholds": ["prom_q50", "prom_q75", "prom_q90", "height_q85", "height_q95", "budget_3", "budget_6"],
+  "offsets_s": [-0.5, 0, 0.5],
+  "paid_api_calls_allowed": false,
+  "model_inference_allowed": false
+}

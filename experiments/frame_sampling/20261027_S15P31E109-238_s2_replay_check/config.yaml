@@ -1,0 +1,18 @@
+{
+  "_note": "JSON으로 적은 YAML. 표준 라이브러리 json으로 읽는다. 모델 호출 없음.",
+  "run_id": "20261027_v1",
+  "source": {
+    "experiment": "experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net",
+    "run": "20261027_v1",
+    "full_condition": "full_s1batch"
+  },
+  "validate_conditions": ["m0_n15_b0", "m2_nnone_b0", "m2_n8_b0", "m5_nnone_b0", "m3_n5_b0"],
+  "grid": {"margins": [0, 1, 2, 3, 5], "safety_nets": [4, 6, 8, 10, 12, 16, 20, null]},
+  "bisect": [
+    {"base": "m2_n8_b0", "stop_s": 1},
+    {"base": "m1_n16_b0", "stop_s": 1},
+    {"base": "m1_n10_b0", "stop_s": 1},
+    {"base": "m0_n16_b0", "stop_s": 1}
+  ],
+  "bootstrap": {"reps": 2000, "seed": 20261027}
+}

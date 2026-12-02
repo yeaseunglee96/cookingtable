@@ -1,0 +1,128 @@
+{
+  "type": "object",
+  "properties": {
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "stir_mix",
+                "pan_toss",
+                "ingredient_addition",
+                "liquid_addition",
+                "transfer_out",
+                "flip_turn",
+                "lid_open",
+                "lid_close",
+                "pan_move",
+                "scrape_clean",
+                "season_sprinkle",
+                "idle",
+                "unknown"
+              ]
+            }
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "clear",
+              "partial",
+              "covered",
+              "offscreen"
+            ]
+          },
+          "pan_state": {
+            "type": "string",
+            "enum": [
+              "empty",
+              "contents",
+              "covered",
+              "unclear"
+            ]
+          },
+          "observation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "actions",
+          "visibility",
+          "pan_state",
+          "observation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "stir_mix",
+              "pan_toss",
+              "ingredient_addition",
+              "liquid_addition",
+              "transfer_out",
+              "flip_turn",
+              "lid_open",
+              "lid_close",
+              "pan_move",
+              "scrape_clean",
+              "season_sprinkle",
+              "idle",
+              "unknown"
+            ]
+          },
+          "start_id": {
+            "type": "string"
+          },
+          "end_id": {
+            "type": "string"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "direct_visible",
+              "before_after"
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "start_id",
+          "end_id",
+          "evidence_ids",
+          "basis"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "frames",
+    "events",
+    "note"
+  ],
+  "additionalProperties": false
+}

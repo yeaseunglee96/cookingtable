@@ -1,0 +1,154 @@
+{
+  "at": "2026-10-26T07:23:08.265004+00:00",
+  "status": "VERIFIED_DIAGNOSTIC_PRIMARY_UNCHANGED",
+  "summary": {
+    "full_annotation_context": {
+      "all_development": {
+        "eligible_samples": 17604,
+        "opportunity_matches_3s": 2546,
+        "references": 5008,
+        "metric3": {
+          "tp": 1196,
+          "fp": 685,
+          "fn": 3812,
+          "precision": 0.6358320042530569,
+          "recall": 0.2388178913738019,
+          "f1": 0.34722020612570764
+        }
+      },
+      "train": {
+        "eligible_samples": 15210,
+        "opportunity_matches_3s": 2253,
+        "references": 4427,
+        "metric3": {
+          "tp": 1054,
+          "fp": 581,
+          "fn": 3373,
+          "precision": 0.6446483180428134,
+          "recall": 0.2380844815902417,
+          "f1": 0.34774001979544705
+        }
+      },
+      "validation": {
+        "eligible_samples": 2394,
+        "opportunity_matches_3s": 293,
+        "references": 581,
+        "metric3": {
+          "tp": 142,
+          "fp": 104,
+          "fn": 439,
+          "precision": 0.5772357723577236,
+          "recall": 0.24440619621342513,
+          "f1": 0.343409915356711
+        }
+      }
+    },
+    "known_label_raw_context": {
+      "all_development": {
+        "eligible_samples": 56444,
+        "opportunity_matches_3s": 4884,
+        "references": 5008,
+        "metric3": {
+          "tp": 3509,
+          "fp": 2431,
+          "fn": 1499,
+          "precision": 0.5907407407407408,
+          "recall": 0.7006789137380192,
+          "f1": 0.6410303251735476
+        }
+      },
+      "train": {
+        "eligible_samples": 48807,
+        "opportunity_matches_3s": 4335,
+        "references": 4427,
+        "metric3": {
+          "tp": 3130,
+          "fp": 2080,
+          "fn": 1297,
+          "precision": 0.6007677543186181,
+          "recall": 0.7070250734131466,
+          "f1": 0.6495797447338383
+        }
+      },
+      "validation": {
+        "eligible_samples": 7637,
+        "opportunity_matches_3s": 549,
+        "references": 581,
+        "metric3": {
+          "tp": 379,
+          "fp": 351,
+          "fn": 202,
+          "precision": 0.5191780821917809,
+          "recall": 0.6523235800344234,
+          "f1": 0.5781845919145691
+        }
+      }
+    },
+    "legacy_point_only": {
+      "all_development": {
+        "eligible_samples": 58074,
+        "opportunity_matches_3s": 5008,
+        "references": 5008,
+        "metric3": {
+          "tp": 3624,
+          "fp": 2482,
+          "fn": 1384,
+          "precision": 0.5935145758270554,
+          "recall": 0.7236421725239617,
+          "f1": 0.6521504408853698
+        }
+      },
+      "train": {
+        "eligible_samples": 50159,
+        "opportunity_matches_3s": 4427,
+        "references": 4427,
+        "metric3": {
+          "tp": 3215,
+          "fp": 2120,
+          "fn": 1212,
+          "precision": 0.6026241799437676,
+          "recall": 0.7262254348317145,
+          "f1": 0.6586765007170662
+        }
+      },
+      "validation": {
+        "eligible_samples": 7915,
+        "opportunity_matches_3s": 581,
+        "references": 581,
+        "metric3": {
+          "tp": 409,
+          "fp": 362,
+          "fn": 172,
+          "precision": 0.5304798962386511,
+          "recall": 0.7039586919104991,
+          "f1": 0.6050295857988166
+        }
+      }
+    }
+  },
+  "verification": {
+    "status": "PASS",
+    "source_sha256": "622ac5921688f0b7c12c2d42437830fdd4a0630fabc8bee5f81984a5b21b4671",
+    "scalar_mask_checks": 375,
+    "proposal_final_peak_checks": 375,
+    "Hungarian_metric_checks": 1125,
+    "Hungarian_opportunity_checks": 375,
+    "input_source_SHA_unchanged": true,
+    "primary_changed": false,
+    "selection": false,
+    "historical4": false,
+    "paid_calls": 0,
+    "limitation": "Checks cached saved scores and scalar mask/peaks/matching; not an independent encoder/checkpoint numerical replay."
+  },
+  "control_equal_clips": {
+    "full_annotation_context": 125,
+    "legacy_point_only": 125
+  },
+  "outer_tracked": 122,
+  "inner_tracked": 30,
+  "new_condition": 1,
+  "replay_controls": 2,
+  "model_improvement_claim": false,
+  "coordination_delivery": "Not attempted while coordination fullyIdle:false; earlier unknown request preserved, no resend",
+  "MR": "https://lab.ssafy.com/s15-final/S15P31E109/-/merge_requests/96"
+}

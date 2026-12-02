@@ -1,0 +1,56 @@
+{
+  "author": "에이전트",
+  "human_reviewed": false,
+  "selected_checkpoint": "ep2",
+  "scope": {
+    "all_generated_recipes_structure": 30,
+    "selected_recipes_text_reviewed": 10,
+    "visual_human_ground_truth_review": false,
+    "same_s3_luna_and_2b_content_comparisons": 10,
+    "original_luna_reference_content_comparisons": 10
+  },
+  "findings": [
+    {
+      "kind": "improvement",
+      "detail": "10개 영상 모두 canonical F1±5 증가. 과잉분할 감소가 주된 변화이며 확인 matched 경계는20→19."
+    },
+    {
+      "kind": "residual_seam",
+      "clip": "ai100-886cc7d97a57",
+      "start": 240,
+      "detail": "231~249초 S3가 모두 cut meat이며 AI 참조173~323초가 한 단계인데 새 코어 경계를 만듦."
+    },
+    {
+      "kind": "upstream_wording",
+      "clip": "ai100-bfb2511bda67",
+      "start": 882,
+      "detail": "입력 verb/object=faucet/faucet을 S4도 그대로 옮김. 실제 영상 사실 검증은 하지 않음."
+    },
+    {
+      "kind": "fixed_implementation",
+      "clip": "ai100-bcf4b4eacff3",
+      "start": 345,
+      "end": 357,
+      "detail": "core240 first_step에 pour bowl이 있었으나 이전 stitch가 continuation 문구를 버림. summary_parts 보존·합치기로30개 모두 재조립했고 경계 배열과 점수는 불변."
+    },
+    {
+      "kind": "raw_contract",
+      "clip": "ai100-499881c091ea",
+      "start": 0,
+      "detail": "ep2 원시경계15개 중7개 중복. 공통 보정 전 확인 macroF1=.371795, 보정 후=.404202. 원문 보존."
+    },
+    {
+      "kind": "input_state",
+      "detail": "학습용 학생 관측9561행의 state가 전부빈값. 열·익음·수량을 보장하는 레시피로 승격할 근거 없음."
+    },
+    {
+      "kind": "recipe_content_followup",
+      "detail": "동일 S3의 Luna와 2B 모두 주요 손질·조리 흐름을 담고 있어 2B도 레시피 초안 재료로 가치가 있음. 내용 동등성 전부를 입증한 것은 아니며 명시적 투입·용기·코팅 관계와 반복 회차는 빠지거나 모호해짐. 원래 Luna 참조와의 차이 중 일부는 공유 S3 또는 참조/미디어 매칭 점검 대상임.",
+      "evidence": "recipe_content_review.json",
+      "corrected_previous_reasoning": "목록형 출력과 경계 점수만으로 레시피 가치까지 일괄 보류한 설명은 성급했다. 초안 활용 가능성과 검증된 완성 레시피 자동 제공의 근거 부족을 분리한다."
+    }
+  ],
+  "recommendation": "ep2 후보 유지. 2B의 레시피 초안 정보 가치를 인정하고, 검증된 완성 레시피 자동 제공 여부는 미입증으로 구분한다.",
+  "production_model_replaced": false,
+  "team_decision": "미합의·에이전트 제안"
+}

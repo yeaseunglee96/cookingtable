@@ -1,0 +1,781 @@
+{
+  "status": "automatic_postprocess_complete_agent_frame_review_pending",
+  "execution_code_commit": "d26e90b4b55b86390eb160b07b02712f8b2cdec9",
+  "started_utc": "2026-10-20T12:02:32.909047+00:00",
+  "pid": 13348,
+  "create_time": 1792497750.321093,
+  "command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "postprocess_reciprocal.py",
+    "--run-id",
+    "20261020_wave53_reciprocal_profiles32"
+  ],
+  "checked_pipeline_sha256": "7c9eebfa9cfe16c3d88120815b3a3ca20ab52e02074e90e48d3e266c3d4fcf1d",
+  "source_hashes": {
+    "evaluate_reciprocal_tolerances.py": "b43efec1822d9e27ac68d43c2ce6054f6316a1f158c175c35a399bfef3cd88c9",
+    "report_reciprocal_conditions.py": "9ec7469ae4062950be1e1ce1eef4f2db7d6c9b837e28c5b7724a0c0f619d0f41",
+    "export_reciprocal_condition.py": "750fff763780a1554d98eecd03805f70fbc0e1a4e60057b5c3ece330995e5786",
+    "verify_interval_matching.py": "3c26d71ead35274bb0eae8ec9a8770c9e984ed3dba3464dfcb5007079ae6d7d4",
+    "report_reciprocal_strata.py": "0c7ba1865ae7d47c181e05f0b3869cce57592cd1303861f3216799cc5969c0d5",
+    "analyze_run.py": "3eb682bb5219873fb5bb7d5db2a0b4be42a7fd857fbb3396cdc8efb2b060b45c",
+    "make_viewer.py": "1be6d18b7d22297e518e8ca386eca29e7322ec3ad0a3b32f0e365579410ac6f8",
+    "verify_viewer.cjs": "97ec6240c914c1bc9ef0919664a211f578773a8adeb265c1c5240d166215a398",
+    "extract_unmatched_predictions.py": "6d7a8c64c8086e80a7a911895fb5f6166fb0c00985d02e2c1e2e326d61c0da83",
+    "compare_runs.py": "ff3dbb9bfb431298caab0aea38d29236b768bc2851208c5931389b03b9f262e2",
+    "postprocess_reciprocal.py": "9be895868c4df90e9e72d729ee7e6cad25be533b38209e137fec492ff42afa01"
+  },
+  "planned_steps": 29,
+  "completed_steps": [
+    {
+      "number": 1,
+      "name": "fixed_tolerances",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\evaluate_reciprocal_tolerances.py",
+        "20261020_wave53_reciprocal_profiles32"
+      ],
+      "pid": 30432,
+      "create_time": 1792497752.9235218,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\evaluate_reciprocal_tolerances.py",
+        "20261020_wave53_reciprocal_profiles32"
+      ],
+      "stdout": "pipeline_receipts/w53_post/1.out.txt",
+      "stderr": "pipeline_receipts/w53_post/1.err.txt",
+      "exit_code": 0,
+      "seconds": 3.352711999992607,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 2,
+      "name": "condition_report",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\report_reciprocal_conditions.py",
+        "20261020_wave53_reciprocal_profiles32"
+      ],
+      "pid": 14868,
+      "create_time": 1792497756.2879355,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\report_reciprocal_conditions.py",
+        "20261020_wave53_reciprocal_profiles32"
+      ],
+      "stdout": "pipeline_receipts/w53_post/2.out.txt",
+      "stderr": "pipeline_receipts/w53_post/2.err.txt",
+      "exit_code": 0,
+      "seconds": 1.516326700002537,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 3,
+      "name": "export_reverse3",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\export_reciprocal_condition.py",
+        "20261020_wave53_reciprocal_profiles32",
+        "--family",
+        "reverse3",
+        "--short-name",
+        "c"
+      ],
+      "pid": 30824,
+      "create_time": 1792497757.8174813,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\export_reciprocal_condition.py",
+        "20261020_wave53_reciprocal_profiles32",
+        "--family",
+        "reverse3",
+        "--short-name",
+        "c"
+      ],
+      "stdout": "pipeline_receipts/w53_post/3.out.txt",
+      "stderr": "pipeline_receipts/w53_post/3.err.txt",
+      "exit_code": 0,
+      "seconds": 2.5107097000000067,
+      "stdout_sha256": "6b7de00673633d86c0aba86caa02508cac794e4efc0cfe5ccea11c37b14bedba",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 4,
+      "name": "export_reverse7",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\export_reciprocal_condition.py",
+        "20261020_wave53_reciprocal_profiles32",
+        "--family",
+        "reverse7",
+        "--short-name",
+        "b"
+      ],
+      "pid": 30968,
+      "create_time": 1792497760.3426535,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\export_reciprocal_condition.py",
+        "20261020_wave53_reciprocal_profiles32",
+        "--family",
+        "reverse7",
+        "--short-name",
+        "b"
+      ],
+      "stdout": "pipeline_receipts/w53_post/4.out.txt",
+      "stderr": "pipeline_receipts/w53_post/4.err.txt",
+      "exit_code": 0,
+      "seconds": 2.4950731999997515,
+      "stdout_sha256": "3947d64de71e9fd6b4d797a7a4fc31416a8874d74700acf4faa61193ce69835e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 5,
+      "name": "export_reverse1",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\export_reciprocal_condition.py",
+        "20261020_wave53_reciprocal_profiles32",
+        "--family",
+        "reverse1",
+        "--short-name",
+        "r"
+      ],
+      "pid": 13432,
+      "create_time": 1792497762.850768,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\export_reciprocal_condition.py",
+        "20261020_wave53_reciprocal_profiles32",
+        "--family",
+        "reverse1",
+        "--short-name",
+        "r"
+      ],
+      "stdout": "pipeline_receipts/w53_post/5.out.txt",
+      "stderr": "pipeline_receipts/w53_post/5.err.txt",
+      "exit_code": 0,
+      "seconds": 2.5240077000053134,
+      "stdout_sha256": "a32a76519c86cc80585a15945429fdc6a93a22926a8427997c51f4c7b9bb73d9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 6,
+      "name": "interval_exports",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_interval_matching.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\c",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\b",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\r"
+      ],
+      "pid": 18548,
+      "create_time": 1792497765.3865705,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_interval_matching.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\c",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\b",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\r"
+      ],
+      "stdout": "pipeline_receipts/w53_post/6.out.txt",
+      "stderr": "pipeline_receipts/w53_post/6.err.txt",
+      "exit_code": 0,
+      "seconds": 1.1826467999926535,
+      "stdout_sha256": "496687b2b37a9021ac661db9a427e2a33f5b9455ff88a82c812d344c7c1cc4ee",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 7,
+      "name": "all_strata",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\report_reciprocal_strata.py",
+        "20261020_wave53_reciprocal_profiles32"
+      ],
+      "pid": 7340,
+      "create_time": 1792497766.581127,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\report_reciprocal_strata.py",
+        "20261020_wave53_reciprocal_profiles32"
+      ],
+      "stdout": "pipeline_receipts/w53_post/7.out.txt",
+      "stderr": "pipeline_receipts/w53_post/7.err.txt",
+      "exit_code": 0,
+      "seconds": 3.2044918999890797,
+      "stdout_sha256": "740baecc3c5d781f815238752298c91c2b164a53731c5ed0cf7191645ef6cce4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 8,
+      "name": "main_analysis",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\analyze_run.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32"
+      ],
+      "pid": 21044,
+      "create_time": 1792497769.798096,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\analyze_run.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32"
+      ],
+      "stdout": "pipeline_receipts/w53_post/8.out.txt",
+      "stderr": "pipeline_receipts/w53_post/8.err.txt",
+      "exit_code": 0,
+      "seconds": 14.780809999996563,
+      "stdout_sha256": "05074a3fe187e2a94d3e825794b60a9647b1983317f92b04ed331e73b0c449e9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 9,
+      "name": "main_viewer",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\make_viewer.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32"
+      ],
+      "pid": 11152,
+      "create_time": 1792497784.5966148,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\make_viewer.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32"
+      ],
+      "stdout": "pipeline_receipts/w53_post/9.out.txt",
+      "stderr": "pipeline_receipts/w53_post/9.err.txt",
+      "exit_code": 0,
+      "seconds": 35.67080559999158,
+      "stdout_sha256": "fd598b83f1e32fd6acc3a9f139ab6eaf5024327ebe242aa95b1af2d4f771b0fd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 10,
+      "name": "main_dom",
+      "args": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_viewer.cjs",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\timeline_viewer.html"
+      ],
+      "pid": 10644,
+      "create_time": 1792497820.2899745,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_viewer.cjs",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\timeline_viewer.html"
+      ],
+      "stdout": "pipeline_receipts/w53_post/10.out.txt",
+      "stderr": "pipeline_receipts/w53_post/10.err.txt",
+      "exit_code": 0,
+      "seconds": 0.13404660001106095,
+      "stdout_sha256": "fb3c8033d0683a6c3a1fcfc2eab8b5fc0b284bc186dc9feb0ef7b936c78dfd66",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 11,
+      "name": "main_fp",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\extract_unmatched_predictions.py",
+        "20261020_wave53_reciprocal_profiles32"
+      ],
+      "pid": 33584,
+      "create_time": 1792497820.4417934,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\extract_unmatched_predictions.py",
+        "20261020_wave53_reciprocal_profiles32"
+      ],
+      "stdout": "pipeline_receipts/w53_post/11.out.txt",
+      "stderr": "pipeline_receipts/w53_post/11.err.txt",
+      "exit_code": 0,
+      "seconds": 17.971531599992886,
+      "stdout_sha256": "98a51ec2b5704f67660827bacd8671001ff6a737d06e47454fccd259af4f513f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 12,
+      "name": "main_before",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave42_joint_profiles32\\j",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32"
+      ],
+      "pid": 13676,
+      "create_time": 1792497838.429499,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave42_joint_profiles32\\j",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32"
+      ],
+      "stdout": "pipeline_receipts/w53_post/12.out.txt",
+      "stderr": "pipeline_receipts/w53_post/12.err.txt",
+      "exit_code": 0,
+      "seconds": 1.838290200001211,
+      "stdout_sha256": "f31067faf3a8231ba78815cfeca5cca9dad3d10869dbe7b15a701c70f1c66f6d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 13,
+      "name": "c_analysis",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\analyze_run.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\c"
+      ],
+      "pid": 448,
+      "create_time": 1792497840.2885423,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\analyze_run.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\c"
+      ],
+      "stdout": "pipeline_receipts/w53_post/13.out.txt",
+      "stderr": "pipeline_receipts/w53_post/13.err.txt",
+      "exit_code": 0,
+      "seconds": 9.806630100007169,
+      "stdout_sha256": "09a4f202733b092e345c95ac9e14d0610f3e64f168e6581aac0cab2d82a344d3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 14,
+      "name": "c_viewer",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\make_viewer.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\c"
+      ],
+      "pid": 19420,
+      "create_time": 1792497850.1057346,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\make_viewer.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\c"
+      ],
+      "stdout": "pipeline_receipts/w53_post/14.out.txt",
+      "stderr": "pipeline_receipts/w53_post/14.err.txt",
+      "exit_code": 0,
+      "seconds": 35.58215129999735,
+      "stdout_sha256": "d51f3499763134be8c2b63c732361c2a8f6f981835f9077f83a6882a7cda15b6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 15,
+      "name": "c_dom",
+      "args": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_viewer.cjs",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\c\\timeline_viewer.html"
+      ],
+      "pid": 8104,
+      "create_time": 1792497885.7086756,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_viewer.cjs",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\c\\timeline_viewer.html"
+      ],
+      "stdout": "pipeline_receipts/w53_post/15.out.txt",
+      "stderr": "pipeline_receipts/w53_post/15.err.txt",
+      "exit_code": 0,
+      "seconds": 0.13643369999772403,
+      "stdout_sha256": "fb3c8033d0683a6c3a1fcfc2eab8b5fc0b284bc186dc9feb0ef7b936c78dfd66",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 16,
+      "name": "c_fp",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\extract_unmatched_predictions.py",
+        "20261020_wave53_reciprocal_profiles32/c"
+      ],
+      "pid": 5792,
+      "create_time": 1792497885.861168,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\extract_unmatched_predictions.py",
+        "20261020_wave53_reciprocal_profiles32/c"
+      ],
+      "stdout": "pipeline_receipts/w53_post/16.out.txt",
+      "stderr": "pipeline_receipts/w53_post/16.err.txt",
+      "exit_code": 0,
+      "seconds": 23.619764300005045,
+      "stdout_sha256": "9730159b9aad8ea234745e1bbad83a302eccde8d6950aa60ded1d6746eda1963",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 17,
+      "name": "c_before",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave42_joint_profiles32\\j",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\c"
+      ],
+      "pid": 33496,
+      "create_time": 1792497909.4956007,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave42_joint_profiles32\\j",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\c"
+      ],
+      "stdout": "pipeline_receipts/w53_post/17.out.txt",
+      "stderr": "pipeline_receipts/w53_post/17.err.txt",
+      "exit_code": 0,
+      "seconds": 1.6521883999957936,
+      "stdout_sha256": "14d3b5610db6f2ab29d4f5d9d50b5fc145d9a75886111d47f49bb9b5e1714693",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 18,
+      "name": "b_analysis",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\analyze_run.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\b"
+      ],
+      "pid": 31544,
+      "create_time": 1792497911.1594858,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\analyze_run.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\b"
+      ],
+      "stdout": "pipeline_receipts/w53_post/18.out.txt",
+      "stderr": "pipeline_receipts/w53_post/18.err.txt",
+      "exit_code": 0,
+      "seconds": 14.279501199998776,
+      "stdout_sha256": "a9a8dda418efa2564a32270a1c1eef12186adb4958898f247b443f9ba95a6006",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 19,
+      "name": "b_viewer",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\make_viewer.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\b"
+      ],
+      "pid": 7648,
+      "create_time": 1792497925.4541392,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\make_viewer.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\b"
+      ],
+      "stdout": "pipeline_receipts/w53_post/19.out.txt",
+      "stderr": "pipeline_receipts/w53_post/19.err.txt",
+      "exit_code": 0,
+      "seconds": 35.40555779999704,
+      "stdout_sha256": "68331585bbebc7a67235a16c519451924e6d913c91fc504b83f43c049ed63a8c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 20,
+      "name": "b_dom",
+      "args": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_viewer.cjs",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\b\\timeline_viewer.html"
+      ],
+      "pid": 19940,
+      "create_time": 1792497960.8822365,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_viewer.cjs",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\b\\timeline_viewer.html"
+      ],
+      "stdout": "pipeline_receipts/w53_post/20.out.txt",
+      "stderr": "pipeline_receipts/w53_post/20.err.txt",
+      "exit_code": 0,
+      "seconds": 0.13654289999976754,
+      "stdout_sha256": "fb3c8033d0683a6c3a1fcfc2eab8b5fc0b284bc186dc9feb0ef7b936c78dfd66",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 21,
+      "name": "b_fp",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\extract_unmatched_predictions.py",
+        "20261020_wave53_reciprocal_profiles32/b"
+      ],
+      "pid": 27864,
+      "create_time": 1792497961.035966,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\extract_unmatched_predictions.py",
+        "20261020_wave53_reciprocal_profiles32/b"
+      ],
+      "stdout": "pipeline_receipts/w53_post/21.out.txt",
+      "stderr": "pipeline_receipts/w53_post/21.err.txt",
+      "exit_code": 0,
+      "seconds": 17.745567099991604,
+      "stdout_sha256": "0054594ef45734847ddd531ce42056da48d1ddcd2533afe3c8fc74757d27d800",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 22,
+      "name": "b_before",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave42_joint_profiles32\\j",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\b"
+      ],
+      "pid": 13752,
+      "create_time": 1792497978.794491,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave42_joint_profiles32\\j",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\b"
+      ],
+      "stdout": "pipeline_receipts/w53_post/22.out.txt",
+      "stderr": "pipeline_receipts/w53_post/22.err.txt",
+      "exit_code": 0,
+      "seconds": 1.7131240000016987,
+      "stdout_sha256": "621440062315adbd96d8e6ccf864c7a6a8456516ed2d041f23b0b0e4311a7b86",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 23,
+      "name": "r_analysis",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\analyze_run.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\r"
+      ],
+      "pid": 29720,
+      "create_time": 1792497980.5227284,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\analyze_run.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\r"
+      ],
+      "stdout": "pipeline_receipts/w53_post/23.out.txt",
+      "stderr": "pipeline_receipts/w53_post/23.err.txt",
+      "exit_code": 0,
+      "seconds": 15.065307400000165,
+      "stdout_sha256": "2afa04b5d8dd64402f7f447c4a6aebbaff1c5a223a29559fdcdaf1078f915838",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 24,
+      "name": "r_viewer",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\make_viewer.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\r"
+      ],
+      "pid": 16352,
+      "create_time": 1792497995.603011,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\make_viewer.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\r"
+      ],
+      "stdout": "pipeline_receipts/w53_post/24.out.txt",
+      "stderr": "pipeline_receipts/w53_post/24.err.txt",
+      "exit_code": 0,
+      "seconds": 35.54486980001093,
+      "stdout_sha256": "36f681f2f6563ed71f83e69f87aa2f7a31a92c34ddbd039b3650e039c3fb605b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 25,
+      "name": "r_dom",
+      "args": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_viewer.cjs",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\r\\timeline_viewer.html"
+      ],
+      "pid": 33420,
+      "create_time": 1792498031.1774056,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_viewer.cjs",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\r\\timeline_viewer.html"
+      ],
+      "stdout": "pipeline_receipts/w53_post/25.out.txt",
+      "stderr": "pipeline_receipts/w53_post/25.err.txt",
+      "exit_code": 0,
+      "seconds": 0.1449441000004299,
+      "stdout_sha256": "fb3c8033d0683a6c3a1fcfc2eab8b5fc0b284bc186dc9feb0ef7b936c78dfd66",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 26,
+      "name": "r_fp",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\extract_unmatched_predictions.py",
+        "20261020_wave53_reciprocal_profiles32/r"
+      ],
+      "pid": 10956,
+      "create_time": 1792498031.340214,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\extract_unmatched_predictions.py",
+        "20261020_wave53_reciprocal_profiles32/r"
+      ],
+      "stdout": "pipeline_receipts/w53_post/26.out.txt",
+      "stderr": "pipeline_receipts/w53_post/26.err.txt",
+      "exit_code": 0,
+      "seconds": 16.73484789999202,
+      "stdout_sha256": "ac7849b63789bb0ffdeec8c1f657683f4e6f4d09ff2480333ab9037ba03960ed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 27,
+      "name": "r_before",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave42_joint_profiles32\\j",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\r"
+      ],
+      "pid": 31588,
+      "create_time": 1792498048.0859728,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave42_joint_profiles32\\j",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\r"
+      ],
+      "stdout": "pipeline_receipts/w53_post/27.out.txt",
+      "stderr": "pipeline_receipts/w53_post/27.err.txt",
+      "exit_code": 0,
+      "seconds": 1.6445507999887923,
+      "stdout_sha256": "04f83046565147ad298082088a0f8c88eaca0a3b77a9b603b1fd8b3956b67e96",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 28,
+      "name": "reverse1_vs_oneway",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\family_conditions",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\r",
+        "--before-variant",
+        "one_way",
+        "--output-name",
+        "comparison_one_way"
+      ],
+      "pid": 13984,
+      "create_time": 1792498049.768003,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\family_conditions",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\r",
+        "--before-variant",
+        "one_way",
+        "--output-name",
+        "comparison_one_way"
+      ],
+      "stdout": "pipeline_receipts/w53_post/28.out.txt",
+      "stderr": "pipeline_receipts/w53_post/28.err.txt",
+      "exit_code": 0,
+      "seconds": 1.478473600000143,
+      "stdout_sha256": "70b9a35211e6500839725665907a2508453459c9e026e4c6673b059fbd4213f4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "number": 29,
+      "name": "reverse1_vs_prior_IoU",
+      "args": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave46_regional_joint32\\family_conditions",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\r",
+        "--before-variant",
+        "center75",
+        "--output-name",
+        "comparison_prior_best"
+      ],
+      "pid": 26324,
+      "create_time": 1792498051.24165,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave46_regional_joint32\\family_conditions",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave53_reciprocal_profiles32\\r",
+        "--before-variant",
+        "center75",
+        "--output-name",
+        "comparison_prior_best"
+      ],
+      "stdout": "pipeline_receipts/w53_post/29.out.txt",
+      "stderr": "pipeline_receipts/w53_post/29.err.txt",
+      "exit_code": 0,
+      "seconds": 1.495613899998716,
+      "stdout_sha256": "b50c11d5ea4ffe9b8be4bf302cc8aa38d476162c7f4ccf5e8b826f31e579ed8e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "current_step": null,
+  "extra_reverse1_review": "Posthoc extra inspection because reverse1 IoU policy has observed new IoU high;predeclared main/reverse3/reverse7 preserved. Not independent method selection.",
+  "agent_frame_review_complete": false,
+  "paid_calls": 0,
+  "seconds": 299.87424699999974,
+  "completed_utc": "2026-10-20T12:07:32.749235+00:00"
+}

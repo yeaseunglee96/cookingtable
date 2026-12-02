@@ -1,0 +1,11 @@
+{
+  "scope": "Timing field interpretation; raw measured values and receipts preserved",
+  "training_receipts_fit_wall_s": "Time across ten20-tree warm-start fit chunks plus between-chunk bookkeeping; excludes model serialization and later score prediction",
+  "training_receipts_fit_process_cpu_s": "Process CPU time across those fit chunks, may exceed wall time because multiple CPU threads run",
+  "training_receipts_score_125clips_wall_s": "In-memory restored-in-process model.predict on all125 cached18D arrays plus clip/cast/dict creation; no encoder, no model-load or score-file serialization time",
+  "verification_CPU_reload_predict125_wall_s": "Historical field name is broader than its timer: models WERE deserialized and replayed, but timer starts AFTER joblib.load. Values include reading saved scoreNPZ,125 restored-model predictions and comparison; they do NOT measure joblib deserialize latency",
+  "completion_wall_s": "Run body after initial source/input SHA prechecks and before completion receipt; includes support/load,threefits,model/score serialization and validation. Not Python process startup/import time, video decoding or encoder extraction",
+  "GPU_initialized": false,
+  "cloud_execution_or_upload": false,
+  "new_performance_measurement_in_this_addendum": false
+}

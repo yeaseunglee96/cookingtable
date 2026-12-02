@@ -1,0 +1,53 @@
+# S15P31E109-284: 로그인 담당(auth-service) systemd 유닛 템플릿. request-service(-289)와 같은 모양입니다.
+# 설치: sudo install -m 644 robotable-auth.service /etc/systemd/system/robotable-auth.service
+#       sudo systemd-analyze verify /etc/systemd/system/robotable-auth.service
+#       sudo systemctl daemon-reload && sudo systemctl enable --now robotable-auth
+[Unit]
+Description=Robotable auth-service (Kakao/Google login, JWT issuer, Spring Boot)
+# DB가 먼저 떠 있어야 Flyway 마이그레이션이 돌 수 있습니다. DB를 멈춰도 이 서비스를 함께 멈추지는 않습니다.
+After=network-online.target postgresql.service
+Wants=network-online.target
+# 5분 안에 5번 연속 실패하면 재시작을 멈춥니다(설정 오류로 계속 도는 것을 막음). journalctl 로 원인을 봅니다.
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=robotable-auth
+Group=robotable-auth
+# 키·비밀값 파일은 root:robotable-auth 640. 서비스는 읽기만 합니다.
+EnvironmentFile=/etc/robotable-auth/auth-service.env
+WorkingDirectory=/opt/robotable-auth
+# 토큰 서명과 DB 몇 줄이 전부라 힙은 작게 둡니다(16GB 서버를 request-service·app-service·PostgreSQL과 같이 씀).
+ExecStart=/usr/bin/java -Xms64m -Xmx256m -XX:+ExitOnOutOfMemoryError -jar /opt/robotable-auth/auth-service.jar
+# JVM 은 SIGTERM 에 143 으로 끝납니다. 정상 종료로 봅니다.
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+LimitNOFILE=4096
+
+# 이 서비스는 디스크에 쓸 곳이 없습니다(상태는 모두 DB). 파일 시스템 전체를 읽기 전용으로 둡니다.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-233",
+  "title": "How can saved quality be compared without changing immutable experiment identities?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-233",
+  "sources": {
+    "dto": {
+      "path": "services/request-service/src/main/java/com/robotable/service/ResearchDto.java",
+      "sha256": "b1d483a469c3d41cc2386656a0835003ac284af057b549c15cdd31e7a855bfff",
+      "start_line": 1,
+      "end_line": 107
+    },
+    "gate": {
+      "path": "services/request-service/src/main/java/com/robotable/service/MetricComparisons.java",
+      "sha256": "c6eea879f7b85dca98c19df77b4f49c49cc2077e83e402a79ad54f37bed9d90c",
+      "start_line": 1,
+      "end_line": 71
+    },
+    "registry": {
+      "path": "services/request-service/src/main/java/com/robotable/service/ResearchRegistry.java",
+      "sha256": "d650fa3d956df04d4289a4e69fc2ade9cf532d29b1f7b6f54446eb71a5a848e7",
+      "start_line": 1,
+      "end_line": 122
+    },
+    "migration": {
+      "path": "services/request-service/src/main/resources/db/migration/V6__saved_quality_metric_comparisons.sql",
+      "sha256": "143df3ce55676025522ab7bbe33be3a160a7cdbb4e0d34358e9023d3dbe4350e",
+      "start_line": 1,
+      "end_line": 11
+    },
+    "tests": {
+      "path": "services/request-service/src/test/java/com/robotable/service/MetricComparisonIntegrationTest.java",
+      "sha256": "4c79bbb1a37953a9ec359b7bf49e3e2a62d86456e2fe89b3ab0bd44ceda49fb3",
+      "start_line": 1,
+      "end_line": 65
+    },
+    "fixture": {
+      "path": "services/request-service/src/test/resources/metric-quality-producer-v2.json",
+      "sha256": "e1c17e735345229db88c1b126add9fe29a37b44a7a936e4a9cd78533eff48d8a",
+      "start_line": 1,
+      "end_line": 765
+    },
+    "contract": {
+      "path": "docs/handoffs/S15P31E109-233/CONTRACT.md",
+      "sha256": "95e4a293edd69b11d980dbc1ca7ab2fc2573de03788491e0c971d83fbb637c99",
+      "start_line": 1,
+      "end_line": 15
+    }
+  },
+  "steps": [
+    {
+      "id": "dto",
+      "title": "1. Optional field keeps historical canonical identity",
+      "source_ids": [
+        "dto"
+      ],
+      "explanation": "Optional field keeps historical canonical identity",
+      "question": "Can saved quality remain comparable when treatment methods differ and actual provider is unknown?",
+      "answer": "Yes, only with eight known/equal quality invariants and pinned saved scores. This does not enable latency/cost/resource or independent generalization.",
+      "input": "Existing owner/campaign source keys + typed metadata",
+      "output": "Validated metric-only verdict and right-minus-left or null",
+      "reason": "Avoid conflating invariant equality with deliberately varied treatments",
+      "next": [
+        "gate"
+      ]
+    },
+    {
+      "id": "gate",
+      "title": "2. Resolve stable source keys; separate invariant and treatment axes",
+      "source_ids": [
+        "gate"
+      ],
+      "explanation": "Resolve stable source keys; separate invariant and treatment axes",
+      "question": "Can saved quality remain comparable when treatment methods differ and actual provider is unknown?",
+      "answer": "Yes, only with eight known/equal quality invariants and pinned saved scores. This does not enable latency/cost/resource or independent generalization.",
+      "input": "Existing owner/campaign source keys + typed metadata",
+      "output": "Validated metric-only verdict and right-minus-left or null",
+      "reason": "Avoid conflating invariant equality with deliberately varied treatments",
+      "next": [
+        "registry"
+      ]
+    },
+    {
+      "id": "registry",
+      "title": "3. Validate existing references before atomic append",
+      "source_ids": [
+        "registry"
+      ],
+      "explanation": "Validate existing references before atomic append",
+      "question": "Can saved quality remain comparable when treatment methods differ and actual provider is unknown?",
+      "answer": "Yes, only with eight known/equal quality invariants and pinned saved scores. This does not enable latency/cost/resource or independent generalization.",
+      "input": "Existing owner/campaign source keys + typed metadata",
+      "output": "Validated metric-only verdict and right-minus-left or null",
+      "reason": "Avoid conflating invariant equality with deliberately varied treatments",
+      "next": [
+        "migration"
+      ]
+    },
+    {
+      "id": "migration",
+      "title": "4. Add metadata referencing existing run and observation rows",
+      "source_ids": [
+        "migration"
+      ],
+      "explanation": "Add metadata referencing existing run and observation rows",
+      "question": "Can saved quality remain comparable when treatment methods differ and actual provider is unknown?",
+      "answer": "Yes, only with eight known/equal quality invariants and pinned saved scores. This does not enable latency/cost/resource or independent generalization.",
+      "input": "Existing owner/campaign source keys + typed metadata",
+      "output": "Validated metric-only verdict and right-minus-left or null",
+      "reason": "Avoid conflating invariant equality with deliberately varied treatments",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "5. Actual isolated HTTP, historical replay, V5 upgrade and recovery",
+      "source_ids": [
+        "tests"
+      ],
+      "explanation": "Actual isolated HTTP, historical replay, V5 upgrade and recovery",
+      "question": "Can saved quality remain comparable when treatment methods differ and actual provider is unknown?",
+      "answer": "Yes, only with eight known/equal quality invariants and pinned saved scores. This does not enable latency/cost/resource or independent generalization.",
+      "input": "Existing owner/campaign source keys + typed metadata",
+      "output": "Validated metric-only verdict and right-minus-left or null",
+      "reason": "Avoid conflating invariant equality with deliberately varied treatments",
+      "next": [
+        "fixture"
+      ]
+    },
+    {
+      "id": "fixture",
+      "title": "6. Exact producer four saved quality records and six pairs",
+      "source_ids": [
+        "fixture"
+      ],
+      "explanation": "Exact producer four saved quality records and six pairs",
+      "question": "Can saved quality remain comparable when treatment methods differ and actual provider is unknown?",
+      "answer": "Yes, only with eight known/equal quality invariants and pinned saved scores. This does not enable latency/cost/resource or independent generalization.",
+      "input": "Existing owner/campaign source keys + typed metadata",
+      "output": "Validated metric-only verdict and right-minus-left or null",
+      "reason": "Avoid conflating invariant equality with deliberately varied treatments",
+      "next": [
+        "contract"
+      ]
+    },
+    {
+      "id": "contract",
+      "title": "7. Metric-only gate, INPUT15 and GET16 with output-only delta",
+      "source_ids": [
+        "contract"
+      ],
+      "explanation": "Metric-only gate, INPUT15 and GET16 with output-only delta",
+      "question": "Can saved quality remain comparable when treatment methods differ and actual provider is unknown?",
+      "answer": "Yes, only with eight known/equal quality invariants and pinned saved scores. This does not enable latency/cost/resource or independent generalization.",
+      "input": "Existing owner/campaign source keys + typed metadata",
+      "output": "Validated metric-only verdict and right-minus-left or null",
+      "reason": "Avoid conflating invariant equality with deliberately varied treatments",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "limitations": [
+    "Exact producer saved-output records in an isolated DB; no new model, experiment, worker or human review.",
+    "Four focused HTTP/PG tests passed,21.66s. Composite validation and local adoption are separately recorded.",
+    "Provider unknown restricts inference reproduction. Existing legacy global gate remains false; this metric is not causal superiority/generalization.",
+    "No merge, EC2, CI or network change."
+  ],
+  "snapshot": {
+    "head": "a770d06c80de61f78bd3cadf2e1dd59b662b0717",
+    "dirty": false,
+    "digest": "56b9a9bc409ae65016de2f430417855a33ac60c6b1a0a5f3c426d41257829c86",
+    "mode": "worktree-file-hashes"
+  },
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-233",
+    "walkthrough_id": "S15P31E109-233",
+    "snapshot_digest": "56b9a9bc409ae65016de2f430417855a33ac60c6b1a0a5f3c426d41257829c86"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "created_utc": "2026-10-20T04:45:02.343742+00:00",
+  "execution_code_commit": "f2bdf1505aedd71941b98ec7081711b9ee9ebdb5",
+  "source_hashes": {
+    "benchmark_anchored_kernel.py": "9de3cd08f5179e845e43831f64f1ada0dbb359ed68b2c5cbea86ff485f65cad0",
+    "anchored_profile_dtw.py": "e75b3a34c5437c00a3f561d1100a885b2e926e13370fd14aa80ba81a61a5562a"
+  },
+  "seed": 47,
+  "query_shape": [
+    256,
+    17,
+    8
+  ],
+  "reference_shape": [
+    256,
+    17,
+    8
+  ],
+  "dtype": "float64",
+  "bands": [
+    0,
+    1,
+    2
+  ],
+  "repetitions": 3,
+  "block_size": 64,
+  "python": "3.12.10",
+  "numpy": "1.26.4",
+  "concurrent_verified_jobs": [
+    {
+      "name": "producer",
+      "pid": 29812,
+      "create_time": 1792470868.0087485,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "regional_joint_search.py",
+        "--run-id",
+        "20261020_wave46_regional_joint32"
+      ]
+    },
+    {
+      "name": "postprocess",
+      "pid": 15280,
+      "create_time": 1792470875.0483873,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "postprocess_proposal_job.py",
+        "20261020_wave46_regional_joint32",
+        "--producer-pid",
+        "29812"
+      ]
+    }
+  ],
+  "scope": "Synthetic kernel runtime/consistency only. No video,feature-cache,label,score,prediction or hyperparameter selection. Concurrent jobs and hot-cache effects prevent full-run runtime guarantees.",
+  "completed_detector_benchmark": false,
+  "new_model_forwards": 0,
+  "new_decoded_frames": 0,
+  "paid_calls": 0
+}

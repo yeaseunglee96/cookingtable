@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>19장 다섯 안 비교</title>
+<style>
+@font-face{font-family:P;src:url(../assets/PretendardVariable.woff2) format("woff2");font-weight:100 900}
+:root{--paper:#FBF6EC;--ink:#2E1F14;--accent:#c9440d;--muted:#7a6656;--line:#e4d9c8}
+html,body{margin:0;height:100%;background:#111;overflow:hidden;font-family:P,sans-serif;color:var(--ink);word-break:keep-all}
+#deck{position:absolute;width:1920px;height:1080px;left:50%;top:50%;transform-origin:0 0;background:var(--paper);padding:44px 70px;box-sizing:border-box}
+h1{font-size:44px;margin:0;font-weight:800}
+.msg{font-size:32px;color:var(--muted);font-weight:600;margin:10px 0 22px;line-height:1.4}
+.msg b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 30px;width:1600px;margin:0 auto}
+figure{margin:0}
+figure img{width:100%;display:block;border-radius:12px;border:3px solid var(--line);aspect-ratio:16/9;object-fit:cover}
+figure.pick img{border:6px solid var(--accent)}
+figcaption{font-size:32px;font-weight:800;margin-top:8px;line-height:1.3}
+figcaption small{display:block;font-size:32px;font-weight:600;color:var(--muted)}
+.tag{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:0 16px;font-size:28px;margin-left:10px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div id="deck">
+  <h1>19장(임베딩) 다섯 안 · 넘겨 보기는 19_다섯안.html (→ 키)</h1>
+  <p class="msg">전할 한 문장: <b>임베딩도 결국 AI 모델이 장면을 읽고 남긴 숫자이고, 숫자가 확 달라지는 곳이 하는 일이 바뀐 곳이다.</b> 숫자는 실제 CLIP 512개 값(S15P31E109-31, 파스타 영상).</p>
+  <div class="grid">
+    <figure><img src="captures/19_지금_v2.jpg" alt="지금 19장"><figcaption>지금 19장<small>사진 셋은 개념도</small></figcaption></figure>
+    <figure class="pick"><img src="captures/19_안1.jpg" alt="①"><figcaption>① 장면 → AI 모델 → 숫자<span class="tag">추천</span><small>닮은 정도 0.93 / 0.72</small></figcaption></figure>
+    <figure><img src="captures/19_안2.jpg" alt="②"><figcaption>② 숫자 띠가 쌓여 무늬로<small>무늬가 바뀌는 곳 = 경계</small></figcaption></figure>
+    <figure><img src="captures/19_안3.jpg" alt="③"><figcaption>③ 점 지도<small>같은 일을 하는 장면끼리 모임</small></figcaption></figure>
+    <figure><img src="captures/19_안4.jpg" alt="④"><figcaption>④ 앞뒤 5초 숫자 띠 맞대기<small>0:42 양파에서 차이가 튐</small></figcaption></figure>
+    <figure><img src="captures/19_안5.jpg" alt="⑤"><figcaption>⑤ 색 차트와 같은 그림<small>색이 놓친 0:42·1:07을 잡음</small></figcaption></figure>
+  </div>
+</div>
+<script>
+(() => { const d = document.getElementById('deck'); const fit = () => { const s = Math.min(innerWidth / 1920, innerHeight / 1080); d.style.transform = `scale(${s}) translate(-50%,-50%)`; }; addEventListener('resize', fit); fit(); })();
+</script>
+</body>
+</html>

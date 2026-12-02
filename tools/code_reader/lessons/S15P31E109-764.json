@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-764",
+  "title": "둘러보기 표지는 어떻게 원본 영상에서 만들어져 흐림 없이 나오는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-764",
+  "snapshot": {
+    "head": "a8e59713806aa136b51c85f059789898adb9b6d0",
+    "dirty": false,
+    "digest": "131a84fcf5668df064d8764cb184a5847350ac4c2192fdc9749506f803ff7952",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "feature-image": {
+      "path": "apps/cooking_app/src/app/(tabs)/explore.tsx",
+      "sha256": "93f7e8e10e747ee97bf646c0677e53f6506b987f45312ced3266fe694a9508ca",
+      "start_line": 60,
+      "end_line": 60
+    },
+    "thumb-image": {
+      "path": "apps/cooking_app/src/app/(tabs)/explore.tsx",
+      "sha256": "93f7e8e10e747ee97bf646c0677e53f6506b987f45312ced3266fe694a9508ca",
+      "start_line": 103,
+      "end_line": 103
+    },
+    "top-pick": {
+      "path": "apps/cooking_app/src/app/(tabs)/explore.tsx",
+      "sha256": "93f7e8e10e747ee97bf646c0677e53f6506b987f45312ced3266fe694a9508ca",
+      "start_line": 32,
+      "end_line": 34
+    },
+    "card-styles": {
+      "path": "apps/cooking_app/src/app/(tabs)/explore.tsx",
+      "sha256": "93f7e8e10e747ee97bf646c0677e53f6506b987f45312ced3266fe694a9508ca",
+      "start_line": 130,
+      "end_line": 133
+    },
+    "cover-settings": {
+      "path": "apps/cooking_app/build_feed.py",
+      "sha256": "61376f0486b4749470e3613b763cb22acfbe825195e7d764eb6718acf557a0ec",
+      "start_line": 65,
+      "end_line": 73
+    },
+    "make-cover": {
+      "path": "apps/cooking_app/build_feed.py",
+      "sha256": "61376f0486b4749470e3613b763cb22acfbe825195e7d764eb6718acf557a0ec",
+      "start_line": 112,
+      "end_line": 125
+    },
+    "sharpness": {
+      "path": "apps/cooking_app/build_feed.py",
+      "sha256": "61376f0486b4749470e3613b763cb22acfbe825195e7d764eb6718acf557a0ec",
+      "start_line": 108,
+      "end_line": 110
+    },
+    "picture-box": {
+      "path": "apps/cooking_app/build_feed.py",
+      "sha256": "61376f0486b4749470e3613b763cb22acfbe825195e7d764eb6718acf557a0ec",
+      "start_line": 82,
+      "end_line": 92
+    },
+    "cover-window": {
+      "path": "apps/cooking_app/build_feed.py",
+      "sha256": "61376f0486b4749470e3613b763cb22acfbe825195e7d764eb6718acf557a0ec",
+      "start_line": 94,
+      "end_line": 106
+    },
+    "main-loop": {
+      "path": "apps/cooking_app/build_feed.py",
+      "sha256": "61376f0486b4749470e3613b763cb22acfbe825195e7d764eb6718acf557a0ec",
+      "start_line": 142,
+      "end_line": 155
+    },
+    "feed-entry": {
+      "path": "apps/cooking_app/src/lib/feed.web.ts",
+      "sha256": "81d705f988c31293da0854c3bcc9b755570de56fd10c44fe5811823d27c25ef7",
+      "start_line": 6,
+      "end_line": 7
+    }
+  },
+  "steps": [
+    {
+      "id": "screen",
+      "title": "화면: 큰 카드와 목록 썸네일은 같은 표지 한 장을 쓴다",
+      "source_ids": [
+        "feature-image",
+        "thumb-image",
+        "card-styles"
+      ],
+      "explanation": "둘러보기의 큰 '오늘의 영상' 카드(가로 전체, 2:1 상자 — 390px 폰에서 350x175)와 목록의 120x92 썸네일은 모두 coverSource(카드)로 얻은 표지를 resizeMode=\"cover\"로 채웁니다. 옛 표지는 240x240 정사각형이라 큰 카드가 그 가운데 절반만 가로 전체로 늘려 흐렸습니다. 새 표지는 1080x608(16:9)이라 큰 카드는 높이의 89%, 썸네일은 너비의 73%를 보여 줍니다. 목록의 확대(zoom) 스타일은 지웠습니다.",
+      "input": "Card.cover(assets/feed/<영상 8자리>.jpg), 상자 크기",
+      "output": "화면에 그려진 표지",
+      "reason": "큰 카드가 작은 사진을 4배 넘게 늘려 흐려 보이던 문제를 없애려고",
+      "question": "왜 목록 썸네일의 zoom(176%)을 없앴나요?",
+      "answer": "새 표지는 만들 때 검은 띠를 이미 잘라 냈기 때문입니다. zoom을 남기면 깨끗한 그림을 한 번 더 확대해 자르는 이중 자르기가 되어 요리가 잘립니다.",
+      "next": [
+        "pick"
+      ]
+    },
+    {
+      "id": "pick",
+      "title": "표지 장면 고르기: 가장 선명한 프레임",
+      "source_ids": [
+        "make-cover",
+        "sharpness",
+        "cover-settings"
+      ],
+      "explanation": "build_feed.py의 make_cover가 원본 영상(LFS)에서 마지막 단계 구간의 가운데 시각 t 근처(t-0.5초부터 0.1초 간격 11장)를 ffmpeg로 잘라 1080x608로 줄인 뒤, 회색 그림의 라플라시안 분산(sharpness)이 가장 큰 한 장을 고릅니다. 색은 HD 영상의 BT.709 기준으로 바꿉니다(색 태그가 없는 원본이 있어 ffmpeg가 BT.601로 추측하지 않게).",
+      "input": "원본 영상 경로, 크기, 길이, 시각 t, 높이 기준 FOCUS",
+      "output": "선명한 프레임 한 장(RGB)",
+      "reason": "움직임으로 흐려진 프레임이 표지가 되지 않게, 그리고 360p 사본이 아니라 원본의 해상도를 쓰려고",
+      "question": "선명함은 무엇으로 비교하나요?",
+      "answer": "3x3 라플라시안 필터를 적용한 회색 그림의 분산입니다. 가장자리가 또렷할수록 값이 큽니다.",
+      "next": [
+        "window"
+      ]
+    },
+    {
+      "id": "window",
+      "title": "검은 띠를 잘라 낸 16:9 창 만들기",
+      "source_ids": [
+        "picture-box",
+        "cover-window"
+      ],
+      "explanation": "picture_box는 영상 몇 군데 장면에서 40/255보다 밝은 픽셀이 하나라도 있는 열·행만 그림으로 보고 검은 띠를 뺀 상자를 구합니다. cover_window는 그 상자 안에서 가장 큰 16:9 창을 잡고(띠 가장자리 4px 안쪽), 16:9보다 좁은 그림(세로 영상)은 너비를 다 쓰고 FOCUS 높이를 중심으로 위아래를 자릅니다.",
+      "input": "영상 장면 몇 장, 원본 크기, FOCUS",
+      "output": "자를 창(x, y, 너비, 높이)",
+      "reason": "띠가 박힌 원본(불고기)의 표지에 검은 띠가 남거나 이중으로 잘리지 않게",
+      "question": "띠에 둘러싸인 세로 영상은 어떤 창이 되나요?",
+      "answer": "불고기는 그림 상자가 가로 656~1263(607px)이라 창이 약 598x336이 되고 FOCUS 0.56 높이를 중심으로 잘립니다. 1.8배 키워 쓰므로 다른 표지보다 조금 부드럽습니다.",
+      "next": [
+        "write"
+      ]
+    },
+    {
+      "id": "write",
+      "title": "JPEG로 쓰고 feed.web.ts로 잇기",
+      "source_ids": [
+        "main-loop",
+        "feed-entry"
+      ],
+      "explanation": "main-loop가 영상마다 make_cover를 부르고, 그림이 프레임의 90% 미만이면 letterbox로 표시해 큰 카드가 건너뛰게 합니다(explore.tsx top-pick). 표지는 품질 85 점진적 JPEG(150KB를 넘으면 3씩 낮춤)로 assets/feed/<id>.jpg에 쓰고, 같은 이름을 feed.ts·feed.web.ts의 require가 가리킵니다. 두 파일은 스크립트가 다시 써 주며 손으로 고치지 않습니다.",
+      "input": "manifest.csv 한 줄, 단계 라벨",
+      "output": "assets/feed/<id>.jpg와 feed.ts·feed.web.ts",
+      "reason": "다시 돌려도 같은 표지가 나오게(같은 입력에서 같은 JPEG 바이트)",
+      "question": "큰 카드는 어떤 영상을 고르나요?",
+      "answer": "letterbox가 아닌 첫 영상입니다(top-pick). 폰은 청경채 볶음, 공개 웹은 파스타입니다. 띠 영상은 목록에 나옵니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "pick",
+      "to": "window",
+      "kind": "calls",
+      "source_ids": [
+        "make-cover"
+      ]
+    },
+    {
+      "from": "write",
+      "to": "pick",
+      "kind": "calls",
+      "source_ids": [
+        "main-loop"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-764",
+    "walkthrough_id": "S15P31E109-764",
+    "snapshot_digest": "131a84fcf5668df064d8764cb184a5847350ac4c2192fdc9749506f803ff7952"
+  },
+  "limitations": [
+    "검증: tsc 통과, npm test 426/426. 웹 빌드(expo export)를 공개 웹용 feed.web.ts 4편과, feed.ts 9편(휴대폰과 같은 목록)으로 각각 만들어 Edge headless 390x844(@3x)로 수정 전·후 캡처해 큰 카드와 목록을 확인. 휴대폰 실기기와 APK는 확인하지 않음.",
+    "build_feed.py를 여러 번 다시 돌려 표지 9장의 JPEG 바이트가 같음을 확인(sha256 비교). 원본 9편의 SHA-256은 Dataset/manifest.csv의 oid와 일치.",
+    "표지 장면(마지막 단계 가운데 시각 +-0.5초)은 코드가 고르고, FOCUS(불고기 0.56, 볶음밥 0.65)는 사람이 눈으로 고른 값입니다. 선명도 지표는 장면의 좋고 나쁨을 판단하지 않습니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

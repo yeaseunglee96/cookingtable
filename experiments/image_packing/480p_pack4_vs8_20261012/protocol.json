@@ -1,0 +1,89 @@
+{
+  "model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "repeats": 2,
+  "fixed_source_frames": [
+    "W1-000",
+    "W1-001",
+    "W1-002",
+    "W1-003",
+    "W1-004",
+    "W1-005",
+    "W1-006",
+    "W1-007"
+  ],
+  "tile_pixels": [
+    480,
+    853
+  ],
+  "png_lossless": true,
+  "no_overlay": true,
+  "no_padding": true,
+  "job_configs": [
+    {
+      "id": "native8",
+      "label": "Native eight individual images",
+      "capacity": 8,
+      "individual": true,
+      "selection": [
+        0,
+        8
+      ]
+    },
+    {
+      "id": "pack4_a",
+      "label": "480p four frames A",
+      "capacity": 4,
+      "grid": [
+        2,
+        2
+      ],
+      "selection": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "pack4_b",
+      "label": "480p four frames B",
+      "capacity": 4,
+      "grid": [
+        2,
+        2
+      ],
+      "selection": [
+        4,
+        8
+      ]
+    },
+    {
+      "id": "pack8",
+      "label": "480p eight frames",
+      "capacity": 8,
+      "grid": [
+        4,
+        2
+      ],
+      "selection": [
+        0,
+        8
+      ]
+    },
+    {
+      "id": "pack4_two_sheets",
+      "label": "480p four frames per sheet, two sheets per call",
+      "capacity": 4,
+      "grid": [
+        2,
+        2
+      ],
+      "selection": [
+        0,
+        8
+      ]
+    }
+  ],
+  "reference_is_ground_truth": false,
+  "model_internal_image_preprocessing": "not measured",
+  "note": "4+4 separate calls versus one eight-frame call changes context; two four-frame sheets in one call controls this."
+}

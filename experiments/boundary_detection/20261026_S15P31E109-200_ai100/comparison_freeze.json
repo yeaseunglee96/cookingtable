@@ -1,0 +1,45 @@
+{
+  "at": "2026-10-26T02:13:46.905296+00:00",
+  "jira": "S15P31E109-200",
+  "source_sha256": {
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/compare.py": "5eecacf541465418dc1f946f86e44878532fd8710accae10d2caf76026a16d13",
+    "experiments/boundary_detection/20261022_S15P31E109-134_ai50_best_embedding_signals/ai50_model.py": "082c296ba3559b5da329ed3f5a136b7728376ab4b2fa31b7be81fe949159e9bf",
+    "experiments/boundary_detection/20261022_S15P31E109-134_ai50_best_embedding_signals/ai50_evaluate.py": "e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b",
+    "experiments/boundary_detection/20261026_S15P31E109-193_local_research/run.py": "e4a7749ce64bb827b0df5c86f43a4398c3ebf7646dca3c54cd90a2d02f890139",
+    "experiments/boundary_detection/20261026_S15P31E109-193_context_confirm/run.py": "776db928f9be707d26407b97a9f1f8e8b309d86272770234264b92717ca7725b",
+    "experiments/boundary_detection/20261026_S15P31E109-193_mobile_context/run.py": "6b9489e195e90e6f6c1dfb26e9a4430023709fdb0ae5ad88b5529be85b5c4c8c",
+    "experiments/boundary_detection/20261026_S15P31E109-193_reviewed_resume/paper_phase.py": "3a17dd714e876e451b4dc5a23af8ebe76fe611acb14642d3ed929eb852c65e3d"
+  },
+  "allocation_sha256": "8b0c5bc4743e73361d4300a1235299cc74425b68643b893097a40b566eb87d24",
+  "model_freeze": {
+    "baseline_checkpoint": "experiments\\boundary_detection\\20261026_S15P31E109-193_local_research\\runs\\night_v1\\trials\\trial001\\checkpoint.pt",
+    "baseline_checkpoint_sha256": "d8527d092451986a60e714563198dc1ae8f7a885a5124c9936c3b5c264334f90",
+    "mobile_checkpoint": "experiments\\boundary_detection\\20261026_S15P31E109-193_mobile_context\\runs\\mobile_v1\\attempts\\attempt001\\models\\mobilenet_short_cap1\\step0800.pt",
+    "mobile_checkpoint_sha256": "fced5d485b3a77bf640fddb4a1daf47e9e8cdd14863c01ca368dbc429cb251bb",
+    "baseline_selection": {
+      "threshold": 0.5499999999999999,
+      "nms_s": 3.0
+    },
+    "mobile_selection": {
+      "threshold": 0.25,
+      "nms_s": 3.0
+    },
+    "proposal_threshold": 0.1,
+    "proposal_nms_s": 1.0
+  },
+  "candidate": {
+    "parser": "recursive",
+    "width": 2,
+    "delta": 0.02,
+    "add_if_distance_from_frozen_mobile_gt_s": 3.0,
+    "selection": "fixed before AI100 quality; previous human16 folds selected this in5/6; sixth used localpeak width8/.02; no refitting or AI100 tuning"
+  },
+  "mask_primary": "COMMON support [sample i-11,sample i+8], entirely annotation-covered and no closed unknown overlap; require both edges exist and every difference-valid sample in support. Covers TCN layers ±7, difference derivative previous2, verifier base-score derivative previous1, neighboring localpeak ±1. Conservative index hull.",
+  "mask_secondary": "Historical point mask = previous/current difference support closed guard, difference_valid. Separate sensitivity only; same thresholds/weights/no selection. Mobile proposals recalculated for each fixed mask.",
+  "reference": "AI candidate times from boundary-supervision; point eligible after closed unknown/clip edge filtering; keep every eligible reference in FN denominator even if strict model context cannot predict near it. Short subset segments<=3s.",
+  "metric": "maximum-cardinality one-to-one ±1/3/5s; primary3s, split/original totals; FP per eligible sampled minute is a sample-count proxy, not exact continuous duration",
+  "scope": "125clip/96original development only (106 train +19 validation); historical exposed test4 not opened by this script; official final6 registry unknown; no independent generalization claim",
+  "compute_budget": "one FP32 frozen TCN/MLP and w2 novelty perclip; two fixed mask sensitivities; no training/sweeps/paid API/downloads; STOP between clips",
+  "novelty_support": "TSM diagonal width2 fixed MobileNet raw embeddings unit-normalized on GPU; parser accepts only common support valid positions; recursive node means use only valid candidates",
+  "posthoc_promotion_allowed": false
+}

@@ -1,0 +1,267 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-793",
+  "title": "L40 유휴 학습이 앱 요청을 받으면 27B로 복귀하는 경로",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-793",
+  "snapshot": {
+    "head": "abd130a832d8f1784cae8ac1da11ea0eae4b1575",
+    "dirty": false,
+    "digest": "c1c7354374d2aff47da2c91c1d63e87a8464a88c9ad75271d614caeaadadad93",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "launch": {
+      "path": "infra/runpod/27b-serving/serve.sh",
+      "sha256": "2f5b08e1d3313a6126172f819569ef6fa3c12698d1626f65384c6a26b7f794ce",
+      "start_line": 14,
+      "end_line": 14
+    },
+    "config": {
+      "path": "infra/runpod/27b-serving/idle_training.py",
+      "sha256": "0e241ee5d4c08ec7ffcdbab3557949206f95d76a8ef704551260522d1f06a718",
+      "start_line": 188,
+      "end_line": 205
+    },
+    "idle": {
+      "path": "infra/runpod/27b-serving/idle_training.py",
+      "sha256": "0e241ee5d4c08ec7ffcdbab3557949206f95d76a8ef704551260522d1f06a718",
+      "start_line": 136,
+      "end_line": 167
+    },
+    "route": {
+      "path": "infra/runpod/27b-serving/proxy.py",
+      "sha256": "0f50b4c8d36cad35f68fa589a81f5161e181125ddb2bb11d7e30afba8290311e",
+      "start_line": 75,
+      "end_line": 94
+    },
+    "preempt": {
+      "path": "infra/runpod/27b-serving/idle_training.py",
+      "sha256": "0e241ee5d4c08ec7ffcdbab3557949206f95d76a8ef704551260522d1f06a718",
+      "start_line": 105,
+      "end_line": 136
+    },
+    "release": {
+      "path": "infra/runpod/27b-serving/proxy.py",
+      "sha256": "0f50b4c8d36cad35f68fa589a81f5161e181125ddb2bb11d7e30afba8290311e",
+      "start_line": 95,
+      "end_line": 104
+    },
+    "pilot-input": {
+      "path": "experiments/boundary_detection/20261114_S15P31E109-793_idle_qlora/train_qlora_resume.py",
+      "sha256": "4ade9331a4385e6d7577ec139278ff51141d5ff683b9c9ea0ca694dc53ae4264",
+      "start_line": 48,
+      "end_line": 112
+    },
+    "pilot-save": {
+      "path": "experiments/boundary_detection/20261114_S15P31E109-793_idle_qlora/checkpoint_store.py",
+      "sha256": "477109a45841403662150fb36bb7942de0288c1089f50f51fe4dcd7d69ca5b44",
+      "start_line": 60,
+      "end_line": 98
+    }
+  },
+  "steps": [
+    {
+      "id": "launch",
+      "title": "1. 서빙 프로세스 시작",
+      "source_ids": [
+        "launch"
+      ],
+      "explanation": "의존성을 준비한 뒤 프록시를 시작한다. 기존의 직접 vLLM 실행은 조정기로 이동했다.",
+      "input": "Pod 환경 변수",
+      "output": "인증 프록시 프로세스",
+      "reason": "앱 요청과 학습이 같은 GPU를 쓰는 순서를 확인한다.",
+      "question": "이 단계가 실패하면 앱 판독과 학습은 어떻게 되나요?",
+      "answer": "운영에서 학습은 기본 꺼짐이며, 조정기가 판독 요청을 우선 처리한다. 실패 상태의 자동 학습은 중단한다.",
+      "next": [
+        "config"
+      ]
+    },
+    {
+      "id": "config",
+      "title": "2. 유휴 학습 설정 검사",
+      "source_ids": [
+        "config"
+      ],
+      "explanation": "학습은 기본 비활성이다. 활성화하면 명령 인자와 체크포인트 확인 파일 경로가 있어야 한다.",
+      "input": "모델·학습 환경 변수",
+      "output": "단일 GPU 조정기",
+      "reason": "앱 요청과 학습이 같은 GPU를 쓰는 순서를 확인한다.",
+      "question": "이 단계가 실패하면 앱 판독과 학습은 어떻게 되나요?",
+      "answer": "운영에서 학습은 기본 꺼짐이며, 조정기가 판독 요청을 우선 처리한다. 실패 상태의 자동 학습은 중단한다.",
+      "next": [
+        "idle"
+      ]
+    },
+    {
+      "id": "idle",
+      "title": "3. 유휴 시간이 지나면 학습 시작",
+      "source_ids": [
+        "idle"
+      ],
+      "explanation": "활성 요청과 잠금 대기 요청, 마지막 요청 시각을 확인한다. 모델을 내리는 동안 요청이 들어오면 학습을 건너뛰고 서빙을 다시 시작한다.",
+      "input": "활성·대기 요청 수와 유휴 시간",
+      "output": "학습 프로세스 또는 계속되는 서빙",
+      "reason": "앱 요청과 학습이 같은 GPU를 쓰는 순서를 확인한다.",
+      "question": "이 단계가 실패하면 앱 판독과 학습은 어떻게 되나요?",
+      "answer": "운영에서 학습은 기본 꺼짐이며, 조정기가 판독 요청을 우선 처리한다. 실패 상태의 자동 학습은 중단한다.",
+      "next": [
+        "pilot-input"
+      ]
+    },
+    {
+      "id": "pilot-input",
+      "title": "4. 고정 입력과 4비트 학습 후보",
+      "source_ids": [
+        "pilot-input"
+      ],
+      "explanation": "선택한 예제·사진·설정의 해시를 만들고 기존 체크포인트가 같은 입력인지 검사한다. 원본 27B를 NF4로 불러와 LoRA만 학습 대상으로 고른다. 합성 사진 한 장의 실제 L40 시험에서는 8걸음까지 진행했으며 품질 평가는 하지 않았다.",
+      "input": "원본 27B 경로, examples.json, 사진, 파일럿 상한",
+      "output": "입력 지문과 학습 후보 모델",
+      "reason": "서빙용 FP8 모델을 학습에 재사용하거나 다른 입력으로 잘못 재개하지 않기 위해서다.",
+      "question": "FP8 서빙 모델 파일을 이 파일럿의 입력으로 써도 되나요?",
+      "answer": "안 된다. 원본 27B에서 4비트 NF4를 새로 로드한 별도 파일럿이다. L40 시험의 최대 GPU 예약량은 27.53GiB였지만 실제 요리 영상 자료의 메모리는 미검증이다.",
+      "next": [
+        "pilot-save"
+      ]
+    },
+    {
+      "id": "pilot-save",
+      "title": "5. 완성 체크포인트만 공개",
+      "source_ids": [
+        "pilot-save"
+      ],
+      "explanation": "어댑터와 상태 파일을 임시 세대에 저장한 뒤 완성 폴더와 최신 포인터·확인 파일을 공개한다. 확인 파일까지 성공한 후에만 이전 세대를 정리해 최신 두 세대가 남는다. 정리 실패는 경고로 남기고 완성된 체크포인트를 버리지 않는다.",
+      "input": "LoRA 어댑터, 옵티마이저·스케줄러·난수·다음 위치",
+      "output": "완성 세대, latest.json, 확인 파일",
+      "reason": "요청이 학습을 끊더라도 중간 파일을 재개 가능한 상태로 오인하지 않기 위해서다.",
+      "question": "저장 도중 실패하면 조정기는 무엇을 보나요?",
+      "answer": "새 확인 파일이 없어 자동 재학습을 멈춘다. 이전 완성 세대는 확인 파일 저장이 끝나기 전에는 삭제되지 않는다.",
+      "next": [
+        "route"
+      ]
+    },
+    {
+      "id": "route",
+      "title": "6. 인증된 판독 요청 접수",
+      "source_ids": [
+        "route"
+      ],
+      "explanation": "정해진 경로·인증·요청 크기를 통과한 POST만 조정기에 예약한다.",
+      "input": "인증된 앱 판독 POST",
+      "output": "GPU 요청 예약 또는 4xx",
+      "reason": "앱 요청과 학습이 같은 GPU를 쓰는 순서를 확인한다.",
+      "question": "이 단계가 실패하면 앱 판독과 학습은 어떻게 되나요?",
+      "answer": "운영에서 학습은 기본 꺼짐이며, 조정기가 판독 요청을 우선 처리한다. 실패 상태의 자동 학습은 중단한다.",
+      "next": [
+        "preempt"
+      ]
+    },
+    {
+      "id": "preempt",
+      "title": "7. 학습 중단과 모델 복귀",
+      "source_ids": [
+        "preempt"
+      ],
+      "explanation": "잠금 대기 중에도 요청 수를 먼저 늘린다. 학습을 종료하고 확인 파일 갱신을 검사한 뒤 27B 준비를 기다린다. 확인 실패 시 자동 재학습을 막는다.",
+      "input": "대기 요청·학습 프로세스·체크포인트 확인 파일",
+      "output": "준비된 27B와 활성 요청 수",
+      "reason": "앱 요청과 학습이 같은 GPU를 쓰는 순서를 확인한다.",
+      "question": "이 단계가 실패하면 앱 판독과 학습은 어떻게 되나요?",
+      "answer": "운영에서 학습은 기본 꺼짐이며, 조정기가 판독 요청을 우선 처리한다. 실패 상태의 자동 학습은 중단한다.",
+      "next": [
+        "release"
+      ]
+    },
+    {
+      "id": "release",
+      "title": "8. 판독 전달과 요청 해제",
+      "source_ids": [
+        "release"
+      ],
+      "explanation": "프록시가 판독을 전달하고 예외가 나도 finally에서 활성 요청을 해제한다.",
+      "input": "요청 본문",
+      "output": "27B 응답·다음 유휴 시간 기준",
+      "reason": "앱 요청과 학습이 같은 GPU를 쓰는 순서를 확인한다.",
+      "question": "이 단계가 실패하면 앱 판독과 학습은 어떻게 되나요?",
+      "answer": "운영에서 학습은 기본 꺼짐이며, 조정기가 판독 요청을 우선 처리한다. 실패 상태의 자동 학습은 중단한다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "launch",
+      "to": "config",
+      "kind": "reading_order",
+      "source_ids": [
+        "launch"
+      ],
+      "explanation": "서빙 시작부터 요청 해제까지 읽는 순서다."
+    },
+    {
+      "from": "config",
+      "to": "idle",
+      "kind": "reading_order",
+      "source_ids": [
+        "config"
+      ],
+      "explanation": "서빙 시작부터 요청 해제까지 읽는 순서다."
+    },
+    {
+      "from": "route",
+      "to": "preempt",
+      "kind": "reading_order",
+      "source_ids": [
+        "route"
+      ],
+      "explanation": "서빙 시작부터 요청 해제까지 읽는 순서다."
+    },
+    {
+      "from": "preempt",
+      "to": "release",
+      "kind": "reading_order",
+      "source_ids": [
+        "preempt"
+      ],
+      "explanation": "서빙 시작부터 요청 해제까지 읽는 순서다."
+    },
+    {
+      "from": "idle",
+      "to": "pilot-input",
+      "kind": "reading_order",
+      "source_ids": [
+        "idle"
+      ],
+      "explanation": "요청 우선 복귀를 읽기 전에 학습 입력과 완성 체크포인트를 확인한다."
+    },
+    {
+      "from": "pilot-input",
+      "to": "pilot-save",
+      "kind": "reading_order",
+      "source_ids": [
+        "pilot-input"
+      ],
+      "explanation": "요청 우선 복귀를 읽기 전에 학습 입력과 완성 체크포인트를 확인한다."
+    },
+    {
+      "from": "pilot-save",
+      "to": "route",
+      "kind": "reading_order",
+      "source_ids": [
+        "pilot-save"
+      ],
+      "explanation": "요청 우선 복귀를 읽기 전에 학습 입력과 완성 체크포인트를 확인한다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-793",
+    "walkthrough_id": "S15P31E109-793",
+    "snapshot_digest": "c1c7354374d2aff47da2c91c1d63e87a8464a88c9ad75271d614caeaadadad93"
+  },
+  "limitations": [
+    "저장 실패·입력 변경과 두 세대 보관은 GPU 없이 시험했다. 두 세대 보관 코드는 아직 Pod에서 다시 실행하지 않았다.",
+    "실제 L40에서 합성 사진 한 장의 8걸음·요청 복귀 1건은 측정했다. 체크포인트에서 학습 재개, 연속 요청, 실제 앱 영상은 미검증이며 운영 유휴 학습은 비활성이다.",
+    "코드 읽음 표시는 Jira 완료나 운영 적용 승인이 아니다."
+  ]
+}

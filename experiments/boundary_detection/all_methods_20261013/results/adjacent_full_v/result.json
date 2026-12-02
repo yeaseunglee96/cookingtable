@@ -1,0 +1,299 @@
+{
+  "method": "adjacent_full_v",
+  "family": "adjacent_roi",
+  "alias_of": null,
+  "frames": 422,
+  "calls": 8,
+  "attempts": 8,
+  "input_tokens": 230657,
+  "output_tokens": 7549,
+  "cached_input_tokens": 125440,
+  "boundary_f1_5s": 0.6666666666666666,
+  "mean_action_segment_iou": 0.845263589649557,
+  "step_omission_rate": 0.16666666666666666,
+  "composite_score": 0.7817545298831857,
+  "steps": [
+    {
+      "reference": {
+        "start_s": 26.375,
+        "end_s": 340.75,
+        "label": "beef_cooking"
+      },
+      "prediction_index": 1,
+      "iou": 0.9972244250594766,
+      "missed": false,
+      "same_label_present": true
+    },
+    {
+      "reference": {
+        "start_s": 340.75,
+        "end_s": 397.25,
+        "label": "beef_removal"
+      },
+      "prediction_index": 2,
+      "iou": 0.7079646017699115,
+      "missed": false,
+      "same_label_present": true
+    },
+    {
+      "reference": {
+        "start_s": 426.25,
+        "end_s": 597.25,
+        "label": "vegetables_cooking"
+      },
+      "prediction_index": 4,
+      "iou": 0.9827089337175793,
+      "missed": false,
+      "same_label_present": true
+    },
+    {
+      "reference": {
+        "start_s": 597.25,
+        "end_s": 683.25,
+        "label": "beef_vegetables_cooking"
+      },
+      "prediction_index": 5,
+      "iou": 0.4797687861271676,
+      "missed": true,
+      "same_label_present": true
+    },
+    {
+      "reference": {
+        "start_s": 683.25,
+        "end_s": 921.75,
+        "label": "sauce_cooking"
+      },
+      "prediction_index": 7,
+      "iou": 0.954498448810755,
+      "missed": false,
+      "same_label_present": true
+    },
+    {
+      "reference": {
+        "start_s": 921.75,
+        "end_s": 986,
+        "label": "butter_finish"
+      },
+      "prediction_index": 8,
+      "iou": 0.9494163424124513,
+      "missed": false,
+      "same_label_present": true
+    }
+  ],
+  "boundary_metrics": [
+    {
+      "tolerance_s": 1,
+      "matched": 3,
+      "reference_boundaries": 7,
+      "predicted_boundaries": 8,
+      "precision": 0.375,
+      "recall": 0.42857142857142855,
+      "f1": 0.39999999999999997,
+      "mean_absolute_error_matched_s": 0.4583333333333333,
+      "matching": [
+        {
+          "prediction_index": 0,
+          "reference_index": 0,
+          "absolute_error_s": 0.875
+        },
+        {
+          "prediction_index": 1,
+          "reference_index": 1,
+          "absolute_error_s": 0.0
+        },
+        {
+          "prediction_index": 4,
+          "reference_index": 4,
+          "absolute_error_s": 0.5
+        }
+      ]
+    },
+    {
+      "tolerance_s": 2,
+      "matched": 3,
+      "reference_boundaries": 7,
+      "predicted_boundaries": 8,
+      "precision": 0.375,
+      "recall": 0.42857142857142855,
+      "f1": 0.39999999999999997,
+      "mean_absolute_error_matched_s": 0.4583333333333333,
+      "matching": [
+        {
+          "prediction_index": 0,
+          "reference_index": 0,
+          "absolute_error_s": 0.875
+        },
+        {
+          "prediction_index": 1,
+          "reference_index": 1,
+          "absolute_error_s": 0.0
+        },
+        {
+          "prediction_index": 4,
+          "reference_index": 4,
+          "absolute_error_s": 0.5
+        }
+      ]
+    },
+    {
+      "tolerance_s": 3,
+      "matched": 4,
+      "reference_boundaries": 7,
+      "predicted_boundaries": 8,
+      "precision": 0.5,
+      "recall": 0.5714285714285714,
+      "f1": 0.5333333333333333,
+      "mean_absolute_error_matched_s": 0.96875,
+      "matching": [
+        {
+          "prediction_index": 0,
+          "reference_index": 0,
+          "absolute_error_s": 0.875
+        },
+        {
+          "prediction_index": 1,
+          "reference_index": 1,
+          "absolute_error_s": 0.0
+        },
+        {
+          "prediction_index": 3,
+          "reference_index": 3,
+          "absolute_error_s": 2.5
+        },
+        {
+          "prediction_index": 4,
+          "reference_index": 4,
+          "absolute_error_s": 0.5
+        }
+      ]
+    },
+    {
+      "tolerance_s": 5,
+      "matched": 5,
+      "reference_boundaries": 7,
+      "predicted_boundaries": 8,
+      "precision": 0.625,
+      "recall": 0.7142857142857143,
+      "f1": 0.6666666666666666,
+      "mean_absolute_error_matched_s": 1.425,
+      "matching": [
+        {
+          "prediction_index": 0,
+          "reference_index": 0,
+          "absolute_error_s": 0.875
+        },
+        {
+          "prediction_index": 1,
+          "reference_index": 1,
+          "absolute_error_s": 0.0
+        },
+        {
+          "prediction_index": 3,
+          "reference_index": 3,
+          "absolute_error_s": 2.5
+        },
+        {
+          "prediction_index": 4,
+          "reference_index": 4,
+          "absolute_error_s": 0.5
+        },
+        {
+          "prediction_index": 7,
+          "reference_index": 6,
+          "absolute_error_s": 3.25
+        }
+      ]
+    },
+    {
+      "tolerance_s": 10,
+      "matched": 5,
+      "reference_boundaries": 7,
+      "predicted_boundaries": 8,
+      "precision": 0.625,
+      "recall": 0.7142857142857143,
+      "f1": 0.6666666666666666,
+      "mean_absolute_error_matched_s": 1.425,
+      "matching": [
+        {
+          "prediction_index": 0,
+          "reference_index": 0,
+          "absolute_error_s": 0.875
+        },
+        {
+          "prediction_index": 1,
+          "reference_index": 1,
+          "absolute_error_s": 0.0
+        },
+        {
+          "prediction_index": 3,
+          "reference_index": 3,
+          "absolute_error_s": 2.5
+        },
+        {
+          "prediction_index": 4,
+          "reference_index": 4,
+          "absolute_error_s": 0.5
+        },
+        {
+          "prediction_index": 7,
+          "reference_index": 6,
+          "absolute_error_s": 3.25
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "start_s": 0.0,
+      "end_s": 25.5,
+      "label": "empty_pan"
+    },
+    {
+      "start_s": 25.5,
+      "end_s": 340.75,
+      "label": "beef_cooking"
+    },
+    {
+      "start_s": 340.75,
+      "end_s": 380.75,
+      "label": "beef_removal"
+    },
+    {
+      "start_s": 380.75,
+      "end_s": 423.75,
+      "label": "empty_pan"
+    },
+    {
+      "start_s": 423.75,
+      "end_s": 596.75,
+      "label": "vegetables_cooking"
+    },
+    {
+      "start_s": 596.75,
+      "end_s": 638.75,
+      "label": "beef_vegetables_cooking"
+    },
+    {
+      "start_s": 638.75,
+      "end_s": 691.0,
+      "label": "butter_finish"
+    },
+    {
+      "start_s": 691.0,
+      "end_s": 925.0,
+      "label": "sauce_cooking"
+    },
+    {
+      "start_s": 925.0,
+      "end_s": 986,
+      "label": "butter_finish"
+    }
+  ],
+  "sum_call_elapsed_s": 146.10799999989104,
+  "unknown_frames": 0,
+  "composite_score_1s": 0.6928656409942969,
+  "composite_score_2s": 0.6928656409942969,
+  "label_absence_rate": 0.0,
+  "new_calls_this_condition": 8,
+  "measured_input_tokens_this_condition": 230657
+}

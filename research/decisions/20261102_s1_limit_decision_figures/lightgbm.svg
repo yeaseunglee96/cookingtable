@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 500" role="img" aria-labelledby="gbmfig-title gbmfig-desc">
+<title id="gbmfig-title">사진 + 움직임 학습(LightGBM)이 경계를 고르는 방법</title><desc id="gbmfig-desc">초마다 사진 변화와 움직임 숫자(프레임 차이·광류)를 입력으로, 작은 결정 나무를 차례로 쌓아 앞 나무의 실수를 다음 나무가 고치게 하고, 그 초가 경계일 확률을 낸다. 확률 높은 초부터 경계로 고른다.</desc>
+<defs><marker id="gbmfig-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6" fill="none" stroke="#8050b9"/></marker></defs>
+<g font-family="Pretendard,sans-serif" fill="#17121b">
+<g data-step="1" data-label="초마다 입력 숫자">
+<rect x="10" y="10" width="500" height="140" fill="white" stroke="#302638"/>
+<text x="24" y="38" font-size="17" font-weight="700">① 초마다 입력 숫자</text>
+<text x="24" y="64" font-size="15">· 사진 변화 점수(CLIP, 앞뒤 1~4초)</text>
+<text x="24" y="88" font-size="15">· 프레임 차이(1초에 4장, 화면 16칸별)</text>
+<text x="24" y="112" font-size="15">· 광류: 픽셀이 움직인 양과 방향(8방향)</text>
+<text x="24" y="136" font-size="15">· 위 숫자들이 1초 사이 바뀐 정도</text>
+<path class="flow-line" d="M260 150V172" fill="none" stroke="#8050b9" stroke-width="2" marker-end="url(#gbmfig-arrow)"/></g>
+<g data-step="2" data-label="작은 나무를 차례로">
+<rect x="10" y="178" width="500" height="180" fill="white" stroke="#302638"/>
+<text x="24" y="206" font-size="17" font-weight="700">② LightGBM: 작은 결정 나무를 차례로 쌓음</text>
+<g stroke="#302638" fill="none"><path d="M100 230L78 266M100 230L122 266"/><path d="M250 230L228 266M250 230L272 266"/><path d="M400 230L378 266M400 230L422 266"/></g>
+<circle cx="100" cy="230" r="8" fill="#efe9f6" stroke="#302638"/><circle cx="250" cy="230" r="8" fill="#efe9f6" stroke="#302638"/><circle cx="400" cy="230" r="8" fill="#efe9f6" stroke="#302638"/>
+<text x="100" y="290" font-size="14" text-anchor="middle">나무 1</text><text x="250" y="290" font-size="14" text-anchor="middle">나무 2</text><text x="400" y="290" font-size="14" text-anchor="middle">나무 3 …</text>
+<text x="24" y="320" font-size="15">나무 하나 = "움직임이 기준보다 큰가?" 같은 질문 몇 개.</text>
+<text x="24" y="344" font-size="15">뒤 나무는 앞 나무들이 틀린 초를 바로잡는다.</text>
+<path class="flow-line" d="M260 358V380" fill="none" stroke="#8050b9" stroke-width="2" marker-end="url(#gbmfig-arrow)"/></g>
+<g data-step="3" data-label="경계일 확률">
+<rect x="10" y="386" width="500" height="104" fill="white" stroke="#302638"/>
+<text x="24" y="414" font-size="17" font-weight="700">③ 초마다 "이 초가 경계일 확률"</text>
+<text x="24" y="440" font-size="15">예: 0:42 → 0.83. 높은 초부터 분당 정해진 개수만 고름.</text>
+<text x="24" y="466" font-size="15">학습 정답 = 개발 클립의 Luna 판독 경계(시험 클립 안 씀).</text></g>
+</g></svg>

@@ -1,0 +1,47 @@
+{
+  "jira_key": "S15P31E109-194",
+  "checked_at": "2026-10-26T03:35:09.416458+00:00",
+  "parent_commit": "e25bab72f070eac5e0057d3883371cf330516d1c",
+  "policy": "Only three declared source JSON files have text eol=lf; original19 frozen contract bytes unchanged",
+  "changes": "Byte-only LF normalization and lesson SHA/digest refresh; explanations, line ranges and contract semantics rechecked unchanged",
+  "api_db_adapter_tests": 0,
+  "intermediate_new_attributes_old_manifest": [
+    {
+      "source_id": "launch",
+      "manifest_sha256_before": "e908b6b1bfcb83f40eded658257b6275f03d17d54ebb06a9e182cbbc0cad972e",
+      "filtered_checkout_sha256_before": "6b9de1a0f598f77cf638575c9d13a19266b3df8574c72d8c1ab0f1fadf2c71c9",
+      "matched_before": false
+    },
+    {
+      "source_id": "adapter",
+      "manifest_sha256_before": "a0abd45763750f2fce9c6f9344d426f83221a549ff23c9fddc219fe190dd9a66",
+      "filtered_checkout_sha256_before": "a0abd45763750f2fce9c6f9344d426f83221a549ff23c9fddc219fe190dd9a66",
+      "matched_before": true
+    },
+    {
+      "source_id": "observed",
+      "manifest_sha256_before": "93daa3c23962b185dbd89f00cc8062b8ca84aa8adebc612c2184a109fdff4ba3",
+      "filtered_checkout_sha256_before": "5fddafad4e4ad18ef09bebc8011c9e68968026543e8edb7e93800f59800dfbdf",
+      "matched_before": false
+    }
+  ],
+  "before_scoped_attributes": [
+    {
+      "source_id": "launch",
+      "matches": true,
+      "filtered_sha256": "e908b6b1bfcb83f40eded658257b6275f03d17d54ebb06a9e182cbbc0cad972e"
+    },
+    {
+      "source_id": "adapter",
+      "matches": false,
+      "filtered_sha256": "93842b8b884d3ef5edf2fd36f40c0b971e6369e969c50116c9ac89cbb4624a86"
+    },
+    {
+      "source_id": "observed",
+      "matches": true,
+      "filtered_sha256": "93daa3c23962b185dbd89f00cc8062b8ca84aa8adebc612c2184a109fdff4ba3"
+    }
+  ],
+  "before_scoped_attributes_evidence": "Initial git cat-file --filters parent:path invocation before adding scoped attributes; after that Git uses current working-tree attributes.",
+  "interrupted_attempt": "Pre-commit check expected seven changed paths but Git normalized source blobs were already LF, leaving four actual changes. Assertion stopped before commit/push; corrected to exact allowed path set."
+}

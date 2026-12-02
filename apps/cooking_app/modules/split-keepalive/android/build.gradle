@@ -1,0 +1,20 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.robotable.cooking'
+version = '0.1.0'
+
+android {
+  namespace "expo.modules.splitkeepalive"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+  }
+}
+
+dependencies {
+  // HeadlessJsTaskService and Arguments come from React Native itself (same as expo-asset / expo-file-system)
+  implementation 'com.facebook.react:react-android'
+}

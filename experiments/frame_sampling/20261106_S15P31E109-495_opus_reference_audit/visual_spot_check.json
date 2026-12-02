@@ -1,0 +1,57 @@
+{
+  "type": "agent_visual_spot_check_not_human_review",
+  "selection": "First 4–30s Adding/Pouring interval in the first three shared clips in sorted finished list; not random accuracy sample",
+  "image_source": "Existing 3-second day1 cache; no new model call",
+  "checks": [
+    {
+      "clip": "ai100-28fc50c99abf",
+      "opus_interval": [
+        98,
+        110
+      ],
+      "label": "Adding salt and oil to pot water",
+      "viewed_seconds": [
+        96,
+        99,
+        102,
+        105
+      ],
+      "finding": "At99 hands are at the board; at102 a spoon is near seasoning containers; at105 a small bowl is brought toward the pot. Preparation is visible, but these four frames do not establish exact98 onset or both salt and oil identities.",
+      "verdict": "coarse context plausible; exact event onset and ingredients unverified"
+    },
+    {
+      "clip": "ai100-58f1dc67930d",
+      "opus_interval": [
+        123,
+        132
+      ],
+      "label": "Adding seasonings to minced pork",
+      "viewed_seconds": [
+        120,
+        123,
+        126,
+        129
+      ],
+      "finding": "Spoon and seasoning bottle preparation is visible, including filling/holding a spoon around126–129. These samples do not establish the exact instant seasoning enters the pork bowl.",
+      "verdict": "preparation and addition must not be treated as equivalent onset"
+    },
+    {
+      "clip": "ai100-8284ba8a664c",
+      "opus_interval": [
+        552,
+        559
+      ],
+      "label": "Pouring liquid from measuring cup into saucepan",
+      "viewed_seconds": [
+        549,
+        552,
+        555,
+        558
+      ],
+      "finding": "A measuring cup is held beside the saucepan at552 and moved over it at555. A transfer is plausible, but neither liquid identity nor precise first pouring time is resolved by this sparse check.",
+      "verdict": "plausible action; fine boundary remains unverified"
+    }
+  ],
+  "accuracy_estimate": null,
+  "human_reviewed": false
+}

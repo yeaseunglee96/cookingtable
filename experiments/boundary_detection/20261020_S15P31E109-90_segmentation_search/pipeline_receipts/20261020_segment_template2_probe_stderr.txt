@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "C:\Users\rlead\Desktop\git\robotable_hj_workspace\S15P31E109\experiments\boundary_detection\20261020_S15P31E109-90_segmentation_search\probe_segment_templates.py", line 96, in <module>
+    parser=argparse.ArgumentParser();parser.add_argument('--diagnostic-id',default='20261020_segment_templates_v1');main(parser.parse_args().diagnostic_id)
+                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rlead\Desktop\git\robotable_hj_workspace\S15P31E109\experiments\boundary_detection\20261020_S15P31E109-90_segmentation_search\probe_segment_templates.py", line 27, in main
+    cfg=json.loads((HERE/'config_segment_template_prep.json').read_text());archive=QueryScoreArchive(cfg['score_archive_run']);model=SegmentTemplateInputs(archive,cfg)
+                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rlead\Desktop\git\robotable_hj_workspace\S15P31E109\experiments\boundary_detection\20261020_S15P31E109-90_segmentation_search\segment_template_inputs.py", line 32, in __init__
+    integrals,squares,durations=self.moments[vid].spans(starts,ends)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rlead\Desktop\git\robotable_hj_workspace\S15P31E109\experiments\boundary_detection\20261020_S15P31E109-90_segmentation_search\segment_template_energy.py", line 28, in spans
+    a,b=self.at(starts);c,d=self.at(ends)
+                            ^^^^^^^^^^^^^
+  File "C:\Users\rlead\Desktop\git\robotable_hj_workspace\S15P31E109\experiments\boundary_detection\20261020_S15P31E109-90_segmentation_search\segment_template_energy.py", line 21, in at
+    t=np.asarray(points,float);assert t.ndim==1 and np.isfinite(t).all() and np.all((t>=0)&(t<=self.duration))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

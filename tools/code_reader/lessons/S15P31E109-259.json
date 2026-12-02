@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-259",
+  "title": "기술 글의 흐름과 화면 간격은 어떻게 적용하나요?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-259",
+  "snapshot": {
+    "head": "5021869b25de02c56d2a29220195beaff42eaa20",
+    "dirty": true,
+    "digest": "7098bf1e16eee8e006505b1f88a6197317d82d047add5897ea2bd14b333ef1cb",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "flow": {
+      "path": "docs/readable-writing-standard.md",
+      "sha256": "38f86874b1c4624ad9d55a09740c0226170e4a9841fd3b01fffa24e7926ddf9f",
+      "start_line": 7,
+      "end_line": 28
+    },
+    "style": {
+      "path": "docs/readable-writing-standard.md",
+      "sha256": "38f86874b1c4624ad9d55a09740c0226170e4a9841fd3b01fffa24e7926ddf9f",
+      "start_line": 35,
+      "end_line": 42
+    },
+    "platform": {
+      "path": "docs/readable-writing-standard.md",
+      "sha256": "38f86874b1c4624ad9d55a09740c0226170e4a9841fd3b01fffa24e7926ddf9f",
+      "start_line": 41,
+      "end_line": 42
+    }
+  },
+  "steps": [
+    {
+      "id": "flow",
+      "title": "1. 글의 흐름과 사례 설명",
+      "source_ids": [
+        "flow"
+      ],
+      "explanation": "결론과 배경에서 접근·근거·남은 판단으로 이어갑니다. 낯선 실험명·지표·제안은 글의 마지막에서 해당 맥락에 맞게 설명합니다.",
+      "input": "기술 작업과 독자의 질문",
+      "output": "근거가 연결된 설명",
+      "reason": "독자가 판단에 이르는 과정을 따라갈 수 있도록 합니다.",
+      "question": "짧은 댓글에도 모든 절이 필요한가요?",
+      "answer": "아닙니다. 필요한 맥락과 근거만 담습니다.",
+      "next": [
+        "style"
+      ]
+    },
+    {
+      "id": "style",
+      "title": "2. 참고 화면의 글꼴과 간격",
+      "source_ids": [
+        "style"
+      ],
+      "explanation": "참고 페이지에서 관측한 폰트 스택과 16px, 28px, -0.4px를 기록합니다. 직접 제어할 웹 문서는 Pretendard와 해당 간격을 출발점으로 사용합니다.",
+      "input": "참고 페이지의 계산 스타일",
+      "output": "화면별 적용 기준",
+      "reason": "좋아한 읽기 경험을 제어 가능한 웹 화면에 반영합니다.",
+      "question": "참고 글의 실제 폰트를 확정했나요?",
+      "answer": "아닙니다. 폰트 스택을 관측했으며 환경별 실제 글리프 폰트는 다를 수 있습니다.",
+      "next": [
+        "platform"
+      ]
+    },
+    {
+      "id": "platform",
+      "title": "3. Markdown과 렌더러의 역할",
+      "source_ids": [
+        "platform"
+      ],
+      "explanation": "GitLab과 Jira의 글꼴과 간격은 서비스 렌더러가 정합니다. 자체 웹 문서에는 공용 렌더러를 사용하고 Jira와 MR에는 필수 내용을 직접 남깁니다.",
+      "input": "Markdown 본문과 자체 웹 보고서",
+      "output": "플랫폼별로 실제 가능한 표현",
+      "reason": "읽는 사람이 다른 화면에서도 결론과 근거를 확인할 수 있게 합니다.",
+      "question": "Markdown이 글꼴과 자간을 보장하나요?",
+      "answer": "아닙니다. 해당 화면의 렌더러와 사용자 환경에 달려 있습니다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-259",
+    "walkthrough_id": "S15P31E109-259",
+    "snapshot_digest": "7098bf1e16eee8e006505b1f88a6197317d82d047add5897ea2bd14b333ef1cb"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

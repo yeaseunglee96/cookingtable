@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "verified_utc": "2026-10-20T08:50:47.352744+00:00",
+  "bundle": "portable_final_v1",
+  "commit": "4845dbe7475cddb6577fb500808e13957501b59c",
+  "inputs_verified": 346,
+  "lfs_files_from_fresh_remote_store": 14,
+  "ordinary_git_blobs": 332,
+  "source_inputs_total_bytes": 124000774,
+  "all_source_hashes_exact": true,
+  "restored_at": "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\.handoff-worktrees\\.remote-restored-108-final",
+  "recovery_training": {
+    "source_run": "stream_aux_v6",
+    "source_step": 400,
+    "actual_final_step": 401,
+    "test_not_evaluated": true,
+    "changed_weight_tensors": 8,
+    "optimizer_steps": [
+      401
+    ],
+    "recovered_checkpoint": {
+      "path": "checkpoints/step000401_home_1792486241884513700.pt",
+      "sha256": "546839771a5a61e8d1244d59d55eb2d46a8129e586a222c4bbfc632a470df287",
+      "step": 401
+    },
+    "command": [
+      "resume_home.py",
+      "--student-root",
+      "student",
+      "--context-root",
+      ".",
+      "--from-run",
+      "stream_aux_v6",
+      "--run",
+      "remote_recovery_smoke",
+      "--max-steps",
+      "401",
+      "--until",
+      "2026-10-21T02:00:00+09:00"
+    ]
+  },
+  "scope": "Remote Git+fresh remote LFS recovery on this machine's recorded Python/torch/NumPy; home environment not executed"
+}

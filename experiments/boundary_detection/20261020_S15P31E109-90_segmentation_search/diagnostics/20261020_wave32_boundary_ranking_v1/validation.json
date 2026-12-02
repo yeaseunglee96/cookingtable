@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "pooled_one_to_one_ap": 0.18640936470894287,
+  "macro_video_one_to_one_ap": 0.2786329727582055,
+  "all_equal_score_one_to_one_ap": 0.057225942829454306,
+  "maximum_one_to_one_recall": 0.964200477326969,
+  "covered_reference_boundaries": 404,
+  "global_threshold_groups": 6807,
+  "independent_solvers": "SciPy sparse maximum bipartite matching and NetworkX Hopcroft-Karp at every threshold group",
+  "density_slices": [
+    {
+      "density_bucket": "sparse",
+      "videos": 10,
+      "mean_video_average_precision": 0.23832854623400737
+    },
+    {
+      "density_bucket": "middle",
+      "videos": 15,
+      "mean_video_average_precision": 0.2929956456348342
+    },
+    {
+      "density_bucket": "dense",
+      "videos": 7,
+      "mean_video_average_precision": 0.30543356877142674
+    }
+  ],
+  "source_reconstruction_sha256": "a5fcae5e4ddacb4df8607fda1c3b736e47d519d12d2d3d0a1e6c05c8a987d02d",
+  "new_encoder_forwards": 0,
+  "paid_calls": 0,
+  "warning": "All-points precision-envelope AP on raw candidates before spacing/caps;duplicates compete. Pooled fold-selected scores are not cross-video calibrated. AP is not F1 or new detector performance;no GT-derived threshold deployed."
+}

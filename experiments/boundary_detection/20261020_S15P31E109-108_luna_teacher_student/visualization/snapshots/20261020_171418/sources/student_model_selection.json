@@ -1,0 +1,417 @@
+{
+  "jira": "S15P31E109-108",
+  "updated_local": "2026-10-20T17:12:37.361491+09:00",
+  "fixed_selection_rule": "Minimum validation human weighted BCE among completed controlled160 teacher-aux runs; tie lexical run name. Test not consulted.",
+  "baseline": "human_baseline_v1",
+  "selected_auxiliary": "teacher_aux_v2",
+  "selected_checkpoint": {
+    "path": "checkpoints/step000160_1792483518720076200.pt",
+    "sha256": "1148f2f0702d585dc8fa11faaa4eb54a3c097f44e3a9826bc2c6ecaf00ed7190",
+    "step": 160
+  },
+  "rows": [
+    {
+      "run": "human_baseline_v1",
+      "dataset": "human_v1",
+      "last_step": 160,
+      "best_step": 120,
+      "val_weighted_bce": 1.2354455292224884,
+      "best_checkpoint": {
+        "path": "checkpoints/step000120_1792482921778152900.pt",
+        "sha256": "1fa2c302adacc6083be1bf7962344ec7cd898d539db449d6e459bb3d9638e3a3",
+        "step": 120
+      },
+      "dataset_sha256": "711a8259e9407ce8005559d933217acabb799f57e2edf6e1e81b8895289cc4a0",
+      "teacher_jobs": [],
+      "teacher_samples": 0,
+      "teacher_actual_models": [],
+      "val_metrics": [
+        {
+          "split": "val",
+          "tolerance_s": 1.0,
+          "videos": 4,
+          "found": 65,
+          "labels": 84,
+          "candidates": 284,
+          "precision": 0.22887323943661972,
+          "recall": 0.7738095238095238,
+          "f1": 0.3532608695652174,
+          "macro_f1": 0.3863844321001579,
+          "A_hits": 61,
+          "A_total": 84,
+          "selected_frames": 759,
+          "available_frames": 1327
+        },
+        {
+          "split": "val",
+          "tolerance_s": 3.0,
+          "videos": 4,
+          "found": 78,
+          "labels": 84,
+          "candidates": 284,
+          "precision": 0.2746478873239437,
+          "recall": 0.9285714285714286,
+          "f1": 0.42391304347826086,
+          "macro_f1": 0.463517933679224,
+          "A_hits": 61,
+          "A_total": 84,
+          "selected_frames": 759,
+          "available_frames": 1327
+        },
+        {
+          "split": "val",
+          "tolerance_s": 5.0,
+          "videos": 4,
+          "found": 79,
+          "labels": 84,
+          "candidates": 284,
+          "precision": 0.27816901408450706,
+          "recall": 0.9404761904761905,
+          "f1": 0.4293478260869566,
+          "macro_f1": 0.471330433679224,
+          "A_hits": 61,
+          "A_total": 84,
+          "selected_frames": 759,
+          "available_frames": 1327
+        }
+      ]
+    },
+    {
+      "run": "teacher_aux_v1",
+      "dataset": "teacher_aux_v1",
+      "last_step": 160,
+      "best_step": 160,
+      "val_weighted_bce": 1.2399869114160538,
+      "best_checkpoint": {
+        "path": "checkpoints/step000160_1792483167696120500.pt",
+        "sha256": "dc86d223d9f7c08419363116a36334f3be97f9aa19d5966180871667a6d9f389",
+        "step": 160
+      },
+      "dataset_sha256": "3d30afe46a09fc7c045d00bfaaae7eda9ec03ae9bf6df5966299e1a8e267b0a0",
+      "teacher_jobs": [
+        "03c4a9ca683f_0000_5d82abc678",
+        "07562391322b_0000_bd702d514c",
+        "237df28acd31_0000_ce011de93a"
+      ],
+      "teacher_samples": 87,
+      "teacher_actual_models": [
+        null,
+        null,
+        null
+      ],
+      "val_metrics": [
+        {
+          "split": "val",
+          "tolerance_s": 1.0,
+          "videos": 4,
+          "found": 68,
+          "labels": 84,
+          "candidates": 246,
+          "precision": 0.2764227642276423,
+          "recall": 0.8095238095238095,
+          "f1": 0.41212121212121217,
+          "macro_f1": 0.4316220724040436,
+          "A_hits": 60,
+          "A_total": 84,
+          "selected_frames": 685,
+          "available_frames": 1327
+        },
+        {
+          "split": "val",
+          "tolerance_s": 3.0,
+          "videos": 4,
+          "found": 76,
+          "labels": 84,
+          "candidates": 246,
+          "precision": 0.3089430894308943,
+          "recall": 0.9047619047619048,
+          "f1": 0.4606060606060606,
+          "macro_f1": 0.4826919934169459,
+          "A_hits": 60,
+          "A_total": 84,
+          "selected_frames": 685,
+          "available_frames": 1327
+        },
+        {
+          "split": "val",
+          "tolerance_s": 5.0,
+          "videos": 4,
+          "found": 80,
+          "labels": 84,
+          "candidates": 246,
+          "precision": 0.3252032520325203,
+          "recall": 0.9523809523809523,
+          "f1": 0.4848484848484848,
+          "macro_f1": 0.5290482678481592,
+          "A_hits": 60,
+          "A_total": 84,
+          "selected_frames": 685,
+          "available_frames": 1327
+        }
+      ]
+    },
+    {
+      "run": "teacher_aux_v2",
+      "dataset": "teacher_aux_v2",
+      "last_step": 160,
+      "best_step": 160,
+      "val_weighted_bce": 1.220652088522911,
+      "best_checkpoint": {
+        "path": "checkpoints/step000160_1792483518720076200.pt",
+        "sha256": "1148f2f0702d585dc8fa11faaa4eb54a3c097f44e3a9826bc2c6ecaf00ed7190",
+        "step": 160
+      },
+      "dataset_sha256": "5355360df9fcbcaecda4b6d75c64479f6c93abad775bb8b6f6a151e380e7a203",
+      "teacher_jobs": [
+        "03c4a9ca683f_0000_5d82abc678",
+        "07562391322b_0000_bd702d514c",
+        "237df28acd31_0000_ce011de93a",
+        "276115a77d94_0000_b9846c3fa9",
+        "42eb79bb7b8d_0000_6da5eeca7f",
+        "a4662d08597e_0000_a5ceca660a"
+      ],
+      "teacher_samples": 174,
+      "teacher_actual_models": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "val_metrics": [
+        {
+          "split": "val",
+          "tolerance_s": 1.0,
+          "videos": 4,
+          "found": 67,
+          "labels": 84,
+          "candidates": 229,
+          "precision": 0.2925764192139738,
+          "recall": 0.7976190476190477,
+          "f1": 0.42811501597444085,
+          "macro_f1": 0.44698928121059267,
+          "A_hits": 62,
+          "A_total": 84,
+          "selected_frames": 653,
+          "available_frames": 1327
+        },
+        {
+          "split": "val",
+          "tolerance_s": 3.0,
+          "videos": 4,
+          "found": 77,
+          "labels": 84,
+          "candidates": 229,
+          "precision": 0.33624454148471616,
+          "recall": 0.9166666666666666,
+          "f1": 0.4920127795527156,
+          "macro_f1": 0.5136116615624813,
+          "A_hits": 62,
+          "A_total": 84,
+          "selected_frames": 653,
+          "available_frames": 1327
+        },
+        {
+          "split": "val",
+          "tolerance_s": 5.0,
+          "videos": 4,
+          "found": 79,
+          "labels": 84,
+          "candidates": 229,
+          "precision": 0.34497816593886466,
+          "recall": 0.9404761904761905,
+          "f1": 0.5047923322683706,
+          "macro_f1": 0.549325947276767,
+          "A_hits": 62,
+          "A_total": 84,
+          "selected_frames": 653,
+          "available_frames": 1327
+        }
+      ]
+    },
+    {
+      "run": "teacher_aux_v3",
+      "dataset": "teacher_aux_v3",
+      "last_step": 160,
+      "best_step": 160,
+      "val_weighted_bce": 1.2270128279924393,
+      "best_checkpoint": {
+        "path": "checkpoints/step000160_1792483694364741800.pt",
+        "sha256": "682189e37bbda4e83979a3198602e7db79288be74cbe01138e88cc147b6b9133",
+        "step": 160
+      },
+      "dataset_sha256": "8065b8733c3bbbf2f78f0de53ea34cd61642b6479f01113aa5447d4b6b158dd8",
+      "teacher_jobs": [
+        "03c4a9ca683f_0000_5d82abc678",
+        "07562391322b_0000_bd702d514c",
+        "237df28acd31_0000_ce011de93a",
+        "276115a77d94_0000_b9846c3fa9",
+        "42eb79bb7b8d_0000_6da5eeca7f",
+        "a4662d08597e_0000_a5ceca660a",
+        "ae125f5dd5b3_0000_b40d879b91",
+        "d9d173a08b13_0000_f9495a42b5",
+        "dccab305e722_0000_1c9fcd957f"
+      ],
+      "teacher_samples": 258,
+      "teacher_actual_models": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "val_metrics": [
+        {
+          "split": "val",
+          "tolerance_s": 1.0,
+          "videos": 4,
+          "found": 68,
+          "labels": 84,
+          "candidates": 239,
+          "precision": 0.28451882845188287,
+          "recall": 0.8095238095238095,
+          "f1": 0.4210526315789474,
+          "macro_f1": 0.4550397829859699,
+          "A_hits": 62,
+          "A_total": 84,
+          "selected_frames": 668,
+          "available_frames": 1327
+        },
+        {
+          "split": "val",
+          "tolerance_s": 3.0,
+          "videos": 4,
+          "found": 77,
+          "labels": 84,
+          "candidates": 239,
+          "precision": 0.32217573221757323,
+          "recall": 0.9166666666666666,
+          "f1": 0.4767801857585139,
+          "macro_f1": 0.5120292179829022,
+          "A_hits": 62,
+          "A_total": 84,
+          "selected_frames": 668,
+          "available_frames": 1327
+        },
+        {
+          "split": "val",
+          "tolerance_s": 5.0,
+          "videos": 4,
+          "found": 79,
+          "labels": 84,
+          "candidates": 239,
+          "precision": 0.3305439330543933,
+          "recall": 0.9404761904761905,
+          "f1": 0.48916408668730643,
+          "macro_f1": 0.533207605167263,
+          "A_hits": 62,
+          "A_total": 84,
+          "selected_frames": 668,
+          "available_frames": 1327
+        }
+      ]
+    },
+    {
+      "run": "teacher_aux_v4",
+      "dataset": "teacher_aux_v4",
+      "last_step": 160,
+      "best_step": 160,
+      "val_weighted_bce": 1.2381206154823303,
+      "best_checkpoint": {
+        "path": "checkpoints/step000160_1792483949951567400.pt",
+        "sha256": "ad0f32d39c911ff2f12b806161a9d9367f84df2fd4597dc7a070b7ab1c42192b",
+        "step": 160
+      },
+      "dataset_sha256": "dbed8d8a579ffc2398888c338f56fd4f10e8e1fd2850bafceac0a65ebd4c16aa",
+      "teacher_jobs": [
+        "03c4a9ca683f_0000_5d82abc678",
+        "03c4a9ca683f_0030_a7281a27a1",
+        "07562391322b_0000_bd702d514c",
+        "07562391322b_0030_9bfa522fe1",
+        "237df28acd31_0000_ce011de93a",
+        "237df28acd31_0030_aff5f9fe03",
+        "276115a77d94_0000_b9846c3fa9",
+        "276115a77d94_0030_ebca4fd058",
+        "42eb79bb7b8d_0000_6da5eeca7f",
+        "42eb79bb7b8d_0030_932f269312",
+        "a4662d08597e_0000_a5ceca660a",
+        "ae125f5dd5b3_0000_b40d879b91",
+        "d9d173a08b13_0000_f9495a42b5",
+        "dccab305e722_0000_1c9fcd957f"
+      ],
+      "teacher_samples": 405,
+      "teacher_actual_models": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "val_metrics": [
+        {
+          "split": "val",
+          "tolerance_s": 1.0,
+          "videos": 4,
+          "found": 68,
+          "labels": 84,
+          "candidates": 254,
+          "precision": 0.2677165354330709,
+          "recall": 0.8095238095238095,
+          "f1": 0.4023668639053255,
+          "macro_f1": 0.4202144914748398,
+          "A_hits": 61,
+          "A_total": 84,
+          "selected_frames": 702,
+          "available_frames": 1327
+        },
+        {
+          "split": "val",
+          "tolerance_s": 3.0,
+          "videos": 4,
+          "found": 77,
+          "labels": 84,
+          "candidates": 254,
+          "precision": 0.3031496062992126,
+          "recall": 0.9166666666666666,
+          "f1": 0.4556213017751479,
+          "macro_f1": 0.47347079126982067,
+          "A_hits": 61,
+          "A_total": 84,
+          "selected_frames": 702,
+          "available_frames": 1327
+        },
+        {
+          "split": "val",
+          "tolerance_s": 5.0,
+          "videos": 4,
+          "found": 80,
+          "labels": 84,
+          "candidates": 254,
+          "precision": 0.31496062992125984,
+          "recall": 0.9523809523809523,
+          "f1": 0.4733727810650887,
+          "macro_f1": 0.513793371914982,
+          "A_hits": 61,
+          "A_total": 84,
+          "selected_frames": 702,
+          "available_frames": 1327
+        }
+      ]
+    }
+  ],
+  "test_evaluations": 0
+}

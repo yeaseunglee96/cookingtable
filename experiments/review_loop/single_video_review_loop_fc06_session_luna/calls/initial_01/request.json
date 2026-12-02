@@ -1,0 +1,144 @@
+{
+  "model": "gpt-6-luna",
+  "modality": "vision",
+  "prompt": "Read chronological cooking-video frames using only their visible pixels. Do not call tools, read files, browse, or use captions as proof. Return Korean descriptive phrases, not a preselected dictionary. Give exactly one state entry for every listed frame ID. State what is visible inside the pan, any visible action, visibility and uncertainty. Do not invent ingredient identity, amount, temperature, doneness or unseen actions. An approaching bowl is not completed addition; contents moving within a pan is not transfer out.\nList visible actions and observable state events with sampled-frame evidence IDs. Distinguish directly visible movement from an inference between before/after states. A before/after inference must keep the entire unobserved timing gap and describe the action as inferred. Each start/end interval is two clip seconds bounding uncertainty; intervals must be within the supplied frames' range, with start_lo <= end_lo and start_hi <= end_hi. Do not invent exact times inside gaps. Ongoing mixing can span multiple sampled frames; do not create a new event for every utensil pose. If evidence is inadequate, preserve unknown rather than guessing. Use this batch's prefix for unique event IDs. Return only the required JSON.\nEvent ID prefix: initial-B01-E\nPrior batch observations are untrusted contextual proposals, not image evidence in this batch:\n[{\"frame_id\": \"initial-F0051\", \"pan_state\": \"채소가 웍 안에서 다시 섞여 있다.\", \"visible_action\": \"주걱으로 채소를 젓는다.\", \"visibility\": \"clear\", \"uncertainty\": \"정확한 조리 정도는 알 수 없다.\"}, {\"frame_id\": \"initial-F0052\", \"pan_state\": \"잎과 줄기 조각이 웍 안에서 뒤섞여 있다.\", \"visible_action\": \"주걱으로 채소를 들어 옮긴다.\", \"visibility\": \"clear\", \"uncertainty\": \"동작의 일부는 프레임 사이에 있다.\"}, {\"frame_id\": \"initial-F0053\", \"pan_state\": \"채소가 웍 안에 고르게 퍼져 있다.\", \"visible_action\": \"주걱으로 채소를 밀어 섞는다.\", \"visibility\": \"clear\", \"uncertainty\": \"정확한 조리 정도는 알 수 없다.\"}]\nFrames in chronological order:\ninitial-F0054: 105.500000s\ninitial-F0055: 110.000000s\ninitial-F0056: 120.000000s\ninitial-F0057: 130.000000s\ninitial-F0058: 140.000000s\ninitial-F0059: 142.000000s\ninitial-F0060: 142.500000s\ninitial-F0061: 143.000000s\ninitial-F0062: 143.500000s\ninitial-F0063: 144.000000s\ninitial-F0064: 144.500000s\ninitial-F0065: 145.000000s\ninitial-F0066: 145.500000s\ninitial-F0067: 150.000000s\ninitial-F0068: 153.500000s\ninitial-F0069: 154.000000s\ninitial-F0070: 154.500000s\ninitial-F0071: 155.000000s\ninitial-F0072: 155.500000s\ninitial-F0073: 156.000000s\ninitial-F0074: 156.500000s\ninitial-F0075: 157.000000s\ninitial-F0076: 160.000000s\ninitial-F0077: 161.000000s\ninitial-F0078: 161.500000s\ninitial-F0079: 162.000000s\ninitial-F0080: 162.500000s\ninitial-F0081: 163.000000s\ninitial-F0082: 163.500000s\ninitial-F0083: 164.000000s\ninitial-F0084: 164.500000s\ninitial-F0085: 170.000000s\ninitial-F0086: 173.500000s\ninitial-F0087: 174.000000s\ninitial-F0088: 174.500000s\ninitial-F0089: 175.000000s\ninitial-F0090: 175.500000s\ninitial-F0091: 176.000000s\ninitial-F0092: 176.500000s\ninitial-F0093: 177.000000s\ninitial-F0094: 180.000000s\ninitial-F0095: 183.500000s\ninitial-F0096: 184.000000s\ninitial-F0097: 184.500000s\ninitial-F0098: 185.000000s\ninitial-F0099: 185.500000s\ninitial-F0100: 186.000000s\ninitial-F0101: 186.500000s\ninitial-F0102: 187.000000s\ninitial-F0103: 190.000000s\ninitial-F0104: 200.000000s\ninitial-F0105: 210.000000s\ninitial-F0106: 210.500000s\ninitial-F0107: 211.000000s",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "states": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "frame_id": {
+              "type": "string"
+            },
+            "pan_state": {
+              "type": "string"
+            },
+            "visible_action": {
+              "type": "string"
+            },
+            "visibility": {
+              "type": "string",
+              "enum": [
+                "clear",
+                "occluded",
+                "outside_frame"
+              ]
+            },
+            "uncertainty": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "frame_id",
+            "pan_state",
+            "visible_action",
+            "visibility",
+            "uncertainty"
+          ]
+        }
+      },
+      "events": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "label_phrase": {
+              "type": "string"
+            },
+            "track": {
+              "type": "string",
+              "enum": [
+                "event",
+                "segment",
+                "state"
+              ]
+            },
+            "start_interval_s": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "end_interval_s": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "subject": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "evidence_frame_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "observation_basis": {
+              "type": "string",
+              "enum": [
+                "direct_visible",
+                "before_after"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "label_phrase",
+            "track",
+            "start_interval_s",
+            "end_interval_s",
+            "subject",
+            "reason",
+            "evidence_frame_ids",
+            "observation_basis"
+          ]
+        }
+      },
+      "note": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "states",
+      "events",
+      "note"
+    ]
+  },
+  "images": [
+    "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\experiments\\single_video_review_loop_fc06_session_luna\\initial\\batch_01\\sheet_00.jpg",
+    "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\experiments\\single_video_review_loop_fc06_session_luna\\initial\\batch_01\\sheet_01.jpg",
+    "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\experiments\\single_video_review_loop_fc06_session_luna\\initial\\batch_01\\sheet_02.jpg",
+    "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\experiments\\single_video_review_loop_fc06_session_luna\\initial\\batch_01\\sheet_03.jpg",
+    "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\experiments\\single_video_review_loop_fc06_session_luna\\initial\\batch_01\\sheet_04.jpg",
+    "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\experiments\\single_video_review_loop_fc06_session_luna\\initial\\batch_01\\sheet_05.jpg"
+  ],
+  "image_sha256": [
+    "a1b4bb8a7a310e59c3cd64e428d547520cca564ebb233f1d0a93839b33eafd3d",
+    "15604282dc332bd8df55fed31dc43b233ce98906a976a034f4bfe6e73c4fac1e",
+    "d688df4046f98e175c276a5ac491c55470910173eae5640194b554d1478b940a",
+    "b3d0fb31dbea89c9a3d005a68a00cb82f55c8d51527c3a15e505bef2b013a0a2",
+    "197fb51e08e780700a465bf90d8420e054aea0de62a810e2794d938bb599a764",
+    "93289fb1b81e7b80d2063acfd05a69053a58731fc3590cfb8786b01273cdff2d"
+  ],
+  "prompt_sha256": "0067aa4a9ab39f9b7a552b8f8b3fe9d359c87f7dfc16f62e81877fce802880c3",
+  "result_path": "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\experiments\\single_video_review_loop_fc06_session_luna\\calls\\initial_01\\result.json",
+  "requested_at_utc": "2026-10-11T22:38:02.895035+00:00",
+  "requested_clock": 1791758282.895035
+}

@@ -1,0 +1,71 @@
+{
+ "model": "gemini-3.8-flash-medium",
+ "every_s": 3,
+ "width": 448,
+ "per_sheet": 12,
+ "video_root": "C:/Users/SSAFY/Desktop/자율 프로젝트/S15P31E109",
+ "note": "-432/-433과 같은 진미리 영상 10편(사용자 허락 2026-11-05: 10개까지) + 요리 아닌 대조 영상 1편. 정답 없음: 판독·묶기 모두 agy 모델 출력. 사람 라벨은 행동 단위(labels_진미리.csv)라 레시피 단계 정답이 아니다.",
+ "videos": [
+  {
+   "key": "dccab305e722",
+   "dish": "계란채소치즈볶음",
+   "path": "video/0. 진미리/계란채소치즈볶음_1080p_01m47s_dccab305e722/계란채소치즈볶음_1080p_01m47s_dccab305e722.mp4"
+  },
+  {
+   "key": "ae125f5dd5b3",
+   "dish": "리조또",
+   "path": "video/0. 진미리/리조또_1080p_05m10s_ae125f5dd5b3/리조또_1080p_05m10s_ae125f5dd5b3.mp4"
+  },
+  {
+   "key": "aa528944a4a3",
+   "dish": "리조또",
+   "path": "video/0. 진미리/리조또_1080p_06m35s_aa528944a4a3/리조또_1080p_06m35s_aa528944a4a3.mp4"
+  },
+  {
+   "key": "ca2f567d41c9",
+   "dish": "리조또",
+   "path": "video/0. 진미리/리조또_1080p_07m10s_ca2f567d41c9/리조또_1080p_07m10s_ca2f567d41c9.mp4"
+  },
+  {
+   "key": "42eb79bb7b8d",
+   "dish": "불고기",
+   "path": "video/0. 진미리/불고기_1080p_04m08s_42eb79bb7b8d/불고기_1080p_04m08s_42eb79bb7b8d.mp4"
+  },
+  {
+   "key": "e278c5b57242",
+   "dish": "불고기",
+   "path": "video/0. 진미리/불고기_1080p_04m12s_e278c5b57242/불고기_1080p_04m12s_e278c5b57242.mp4"
+  },
+  {
+   "key": "07562391322b",
+   "dish": "불고기",
+   "path": "video/0. 진미리/불고기_1080p_04m18s_07562391322b/불고기_1080p_04m18s_07562391322b.mp4"
+  },
+  {
+   "key": "4dfe8fdaf17a",
+   "dish": "파스타",
+   "path": "video/0. 진미리/파스타_1080p_04m30s_4dfe8fdaf17a/파스타_1080p_04m30s_4dfe8fdaf17a.mp4"
+  },
+  {
+   "key": "237df28acd31",
+   "dish": "파스타",
+   "path": "video/0. 진미리/파스타_1080p_06m01s_237df28acd31/파스타_1080p_06m01s_237df28acd31.mp4"
+  },
+  {
+   "key": "d9d173a08b13",
+   "dish": "파스타",
+   "path": "video/0. 진미리/파스타_1080p_06m03s_d9d173a08b13/파스타_1080p_06m03s_d9d173a08b13.mp4"
+  }
+ ],
+ "arms": {
+  "a_v4f_e3": "prompt_v4f_e3.txt",
+  "b_v6": "prompt_v6.txt"
+ },
+ "control": [
+  {
+   "key": "nocook_graphic",
+   "dish": "요리",
+   "path": "C:/Users/SSAFY/Downloads/쿠킹테이블_시험파일/1_요리아님_그래픽영상.mp4"
+  }
+ ]
+}

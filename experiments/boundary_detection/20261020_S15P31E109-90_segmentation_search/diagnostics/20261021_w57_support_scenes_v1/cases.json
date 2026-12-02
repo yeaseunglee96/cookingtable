@@ -1,0 +1,79 @@
+[
+  {
+    "policy": "main",
+    "video_id": "03c4a9ca683f",
+    "reference_index": 2,
+    "time_s": 12.0,
+    "label": "Tilting the wok",
+    "state": "all_nearby_scores_at_or_below_floor",
+    "nominal_hit": false,
+    "minimum_hit": 0,
+    "maximum_hit": 0,
+    "anchors_within_1s": 4,
+    "positive_anchors_within_1s": 0,
+    "maximum_nearby_score": 0.4916757683279993,
+    "score_floor": 0.5,
+    "selected_neighbors": [],
+    "configuration": {
+      "family": "regrid_joint75",
+      "base_objective": "interval_iou",
+      "score_floor": 0.5,
+      "spacing_s": 2,
+      "cap_per_min": null
+    },
+    "image": "all_nearby_scores_at_or_below_floor.jpg",
+    "image_sha256": "067629c24f77efb0daab8281cab731e3b864bace771d7af40e8e7b7a7bb8e807",
+    "nominal_frame_targets_s": [
+      10.0,
+      11.0,
+      11.5,
+      12.0,
+      12.5,
+      13.0,
+      14.0
+    ],
+    "video_sha256": "03c4a9ca683fe81a4134a6f30a52eacab1e8b9c3b0543f8ee93acfcf7b6db86a",
+    "actual_agent_review_complete": false
+  },
+  {
+    "policy": "main",
+    "video_id": "07562391322b",
+    "reference_index": 14,
+    "time_s": 195.0,
+    "label": "Cooking beef and vegetables",
+    "state": "positive_candidate_without_selected_neighbor",
+    "nominal_hit": false,
+    "minimum_hit": 0,
+    "maximum_hit": 0,
+    "anchors_within_1s": 5,
+    "positive_anchors_within_1s": 3,
+    "maximum_nearby_score": 0.523251642402434,
+    "score_floor": 0.5,
+    "selected_neighbors": [],
+    "configuration": {
+      "family": "temporal_boundary",
+      "view": "positioned",
+      "half_width_s": 1,
+      "positive_mode": "augmented",
+      "negative_mode": "proposals",
+      "base_objective": "interval_iou",
+      "cue_weight": 0.25,
+      "score_floor": 0.5,
+      "spacing_s": 2,
+      "cap_per_min": null
+    },
+    "image": "positive_candidate_without_selected_neighbor.jpg",
+    "image_sha256": "246aff238b91c189fc4bd21c34c59c3fac8a05a54df0215c0773206cce1255ed",
+    "nominal_frame_targets_s": [
+      193.0,
+      194.0,
+      194.5,
+      195.0,
+      195.5,
+      196.0,
+      197.0
+    ],
+    "video_sha256": "07562391322b05b4b5fa0be99a7f5dd8de5cfcc41a1e0a1d72859c752d010b0f",
+    "actual_agent_review_complete": false
+  }
+]

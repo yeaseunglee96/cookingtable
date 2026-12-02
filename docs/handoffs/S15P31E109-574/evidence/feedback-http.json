@@ -1,0 +1,99 @@
+[
+  {
+    "path": "/client-errors",
+    "status": 202,
+    "request": {
+      "where": "draft.reopen",
+      "message": "scheme=http exists=true steps=2",
+      "app_version": "0.4.0",
+      "platform": "web"
+    },
+    "response": {
+      "logged": true
+    }
+  },
+  {
+    "path": "/reads/00000000-0000-4000-8000-000000000573/draft",
+    "status": 200,
+    "request": {
+      "steps": [
+        {
+          "label": "재료 손질",
+          "start_s": 0,
+          "end_s": 5
+        },
+        {
+          "label": "볶기",
+          "start_s": 5,
+          "end_s": 10
+        }
+      ],
+      "postprocess_version": "fixture",
+      "record_id": "review-fixture-record"
+    },
+    "response": {
+      "read_id": "00000000-0000-4000-8000-000000000573",
+      "steps_sha256": "70d39ce79cf5c8f4657f8136b1fa0df9055457cc5e24035642c7cf79a8f0b4a0",
+      "registered_at": "2026-11-11T11:03:41.139Z",
+      "duplicate": true
+    }
+  },
+  {
+    "path": "/reads/00000000-0000-4000-8000-000000000573/reviews",
+    "status": 201,
+    "request": {
+      "client_review_id": "review-2312f41a-a764-4c04-88e5-4981e67fcb72",
+      "read_id": "00000000-0000-4000-8000-000000000573",
+      "video_duration_s": 10,
+      "client_observed_at": "2026-11-11T11:13:28.083Z"
+    },
+    "response": {
+      "duration_source": "client_reported",
+      "video_identity_source": "unknown",
+      "review_id": "99f2606f-2715-4fbc-8c67-91e929a053f8",
+      "duplicate": false
+    }
+  },
+  {
+    "path": "/reviews/99f2606f-2715-4fbc-8c67-91e929a053f8/events",
+    "status": 201,
+    "request": {
+      "client_event_id": "review-804de8c8-5b2f-447e-a06c-0db465b8611b",
+      "kind": "dissatisfied",
+      "problem_seconds": [
+        {
+          "start_s": 2.591,
+          "end_s": 5.584
+        }
+      ],
+      "comment": "시험 구간 의견"
+    },
+    "response": {
+      "event_id": "d5132869-8563-4667-b9b4-b55c2d0dcd41",
+      "duplicate": false,
+      "problem_seconds_union": 2.993,
+      "video_duration_s": 10.0,
+      "reported_problem_frames_union": null,
+      "reported_frame_count": null,
+      "frame_ratio": null
+    }
+  },
+  {
+    "path": "/reviews/99f2606f-2715-4fbc-8c67-91e929a053f8/events",
+    "status": 201,
+    "request": {
+      "client_event_id": "review-b7ba4d61-e134-4474-a9f8-aeca1ccb1b24",
+      "kind": "relabel_requested",
+      "reference_event_id": "d5132869-8563-4667-b9b4-b55c2d0dcd41"
+    },
+    "response": {
+      "event_id": "9724f472-78d2-479b-ba55-c6063f8ad96c",
+      "duplicate": false,
+      "problem_seconds_union": null,
+      "video_duration_s": 10.0,
+      "reported_problem_frames_union": null,
+      "reported_frame_count": null,
+      "frame_ratio": null
+    }
+  }
+]

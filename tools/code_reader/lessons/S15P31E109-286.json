@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-286",
+  "title": "app-service 운영 토큰 검사",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-286",
+  "snapshot": {
+    "head": "0f10bb6c4c613a6182b6e630020ec36e8031d6bf",
+    "dirty": false,
+    "digest": "355e96ba3472d87ce8a0190991913ea3d60ea4eaa79437ef492c70b8a809b68d",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "resolve-argument": {
+      "path": "services/app-service/src/main/java/com/robotable/app/Caller.java",
+      "sha256": "449fba6f54d370f238b63457b56fac49fe074ce143a5bb89d4d744fc71406e81",
+      "start_line": 60,
+      "end_line": 63
+    },
+    "init": {
+      "path": "services/app-service/src/main/java/com/robotable/app/Caller.java",
+      "sha256": "449fba6f54d370f238b63457b56fac49fe074ce143a5bb89d4d744fc71406e81",
+      "start_line": 45,
+      "end_line": 47
+    },
+    "prod-jwt": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ProdJwt.java",
+      "sha256": "e7385875b8c7aacd1c994f3f7657e04339084e737e974127d7f3e3acd3cff56b",
+      "start_line": 32,
+      "end_line": 45
+    },
+    "owner": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ProdJwt.java",
+      "sha256": "e7385875b8c7aacd1c994f3f7657e04339084e737e974127d7f3e3acd3cff56b",
+      "start_line": 47,
+      "end_line": 55
+    }
+  },
+  "steps": [
+    {
+      "id": "resolve-argument",
+      "title": "주인 정하기",
+      "source_ids": [
+        "resolve-argument"
+      ],
+      "explanation": "prod-jwt 모드면 Authorization 헤더를 ProdJwt에 넘겨 owner_id를 받고, 아니면 예전처럼 dev-header·none 규칙을 씁니다.",
+      "input": "HTTP 요청",
+      "output": "owner_id 문자열",
+      "reason": "모든 엔드포인트가 @Owner 하나로 주인을 받으므로 엔드포인트 코드는 바뀌지 않습니다.",
+      "question": "X-Owner-Id는요?",
+      "answer": "prod-jwt에서는 읽지 않습니다. 시험에서 헤더만 보내면 401입니다.",
+      "next": [
+        "init"
+      ]
+    },
+    {
+      "id": "init",
+      "title": "시작할 때 준비",
+      "source_ids": [
+        "init"
+      ],
+      "explanation": "prod-jwt 모드일 때 ProdJwt를 만듭니다. JWKS 주소가 없으면 서버가 아예 시작하지 않습니다.",
+      "input": "설정값",
+      "output": "ProdJwt",
+      "reason": "잘못된 설정을 첫 요청이 아니라 시작 단계에서 알아챕니다.",
+      "question": "설정 이름은?",
+      "answer": "APP_AUTH_MODE, APP_AUTH_JWKS_URI, APP_AUTH_ISSUER, APP_AUTH_ALLOW_LOCAL_TEST_KEYS입니다.",
+      "next": [
+        "prod-jwt"
+      ]
+    },
+    {
+      "id": "prod-jwt",
+      "title": "검사 규칙",
+      "source_ids": [
+        "prod-jwt"
+      ],
+      "explanation": "RS256만 받고(none·HS256 거절), 60초 오차의 만료, iss, aud에 robotable-app, sub가 UUID인지, 시험 키(local-test-)가 아닌지 봅니다. 장효준 request-service 검사기와 같은 규칙입니다.",
+      "input": "JWKS 주소, iss, aud",
+      "output": "검사기",
+      "reason": "서비스마다 규칙이 달라지면 한쪽에서만 통과하는 토큰이 생깁니다.",
+      "question": "키를 바꾸면요?",
+      "answer": "모르는 kid가 오면 JWKS를 다시 받습니다. 시험 aNewKeyInTheJwksIsPickedUpByKid로 확인했습니다.",
+      "next": [
+        "owner"
+      ]
+    },
+    {
+      "id": "owner",
+      "title": "토큰에서 owner_id 꺼내기",
+      "source_ids": [
+        "owner"
+      ],
+      "explanation": "Bearer 토큰을 검사해 실패하면 401, 통과했지만 CUSTOMER 역할이 없으면 403, 통과하면 sub를 소문자로 돌려줍니다.",
+      "input": "Authorization 헤더 값",
+      "output": "owner_id",
+      "reason": "같은 사람이 언제나 같은 owner_id 문자열을 갖게 합니다.",
+      "question": "401과 403 차이는?",
+      "answer": "401은 누군지 모름, 403은 누군지 알지만 권한 없음입니다(약속 초안 기준).",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-286",
+    "walkthrough_id": "S15P31E109-286",
+    "snapshot_digest": "355e96ba3472d87ce8a0190991913ea3d60ea4eaa79437ef492c70b8a809b68d"
+  },
+  "limitations": [
+    "실제 auth-service(진미리 !191)와 연결 시험은 배포 후에 합니다. 시험은 이 PC에서 만든 키와 루프백 JWKS로만 했습니다.",
+    "토큰 약속 v0.1은 팀 합의 진행 중이라 바뀌면 같이 고칩니다.",
+    "/api/app/ 외부 공개는 진미리 Nginx 작업입니다."
+  ]
+}

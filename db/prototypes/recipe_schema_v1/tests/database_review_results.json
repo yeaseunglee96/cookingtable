@@ -1,0 +1,596 @@
+{
+  "started_at_utc": "2026-10-11T21:48:25.192Z",
+  "engine": "PGlite in-memory",
+  "schema_sha256": "6113e218e73615c391ac4b56344a2134984d47620e9b43d0c3598da1d22b0b47",
+  "seed_sha256": "dd100db15c41f667a2b412109df8a4f74b53a9a93d8158c8b403d1fc5a0d81ba",
+  "fixture_sha256": "ad3b18de363054e100ee32c9dcac89a775c6263e5ebe5fd9c349f7951e658ad2",
+  "environment": {
+    "version": "PostgreSQL 18.3 (PGlite 0.5.8) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.74 (1092ec30a3fb1d46b1782ff1b4db5094d3d06ae5), 32-bit"
+  },
+  "checks": [
+    {
+      "id": "exact_ddl_application",
+      "expected": "accept",
+      "passed": true
+    },
+    {
+      "id": "qualified_insert_without_session_search_path",
+      "expected": "accept",
+      "passed": true,
+      "setupComplete": true,
+      "error": null
+    },
+    {
+      "id": "same_valid_insert_with_session_search_path",
+      "expected": "accept",
+      "passed": true,
+      "setupComplete": true,
+      "error": null
+    },
+    {
+      "id": "cross_video_evidence",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "insert or update on table \"annotation_evidence\" violates foreign key constraint \"annotation_evidence_observation_id_video_id_vocabulary_id_fkey\"",
+        "code": "23503",
+        "constraint": "annotation_evidence_observation_id_video_id_vocabulary_id_fkey"
+      }
+    },
+    {
+      "id": "roi_of_wrong_frame_same_video",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "insert or update on table \"observation_sample\" violates foreign key constraint \"observation_sample_roi_id_sample_id_video_id_fkey\"",
+        "code": "23503",
+        "constraint": "observation_sample_roi_id_sample_id_video_id_fkey"
+      }
+    },
+    {
+      "id": "unknown_temperature_populated",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "new row for relation \"observation\" violates check constraint \"observation_check2\"",
+        "code": "23514",
+        "constraint": "observation_check2"
+      }
+    },
+    {
+      "id": "impossible_roi_bounds",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "ROI exceeds original frame bounds",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "negative_roi_origin",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "new row for relation \"sample_roi\" violates check constraint \"sample_roi_x_px_check\"",
+        "code": "23514",
+        "constraint": "sample_roi_x_px_check"
+      }
+    },
+    {
+      "id": "sample_outside_clip",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "Sample/candidate PTS exceeds clip",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "partial_native_pts_metadata",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "new row for relation \"frame_sample\" violates check constraint \"frame_sample_check\"",
+        "code": "23514",
+        "constraint": "frame_sample_check"
+      }
+    },
+    {
+      "id": "partial_native_pts_denominator",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "new row for relation \"frame_sample\" violates check constraint \"frame_sample_check\"",
+        "code": "23514",
+        "constraint": "frame_sample_check"
+      }
+    },
+    {
+      "id": "nonfinite_video_duration",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "new row for relation \"video\" violates check constraint \"finite_duration_s\"",
+        "code": "23514",
+        "constraint": "finite_duration_s"
+      }
+    },
+    {
+      "id": "backwards_observation_time",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "new row for relation \"observation\" violates check constraint \"observation_check\"",
+        "code": "23514",
+        "constraint": "observation_check"
+      }
+    },
+    {
+      "id": "run_overwrite",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "append-only run permits only false-to-true sealing",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "sealed_run_late_input_sample",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "Run input/output snapshot is sealed",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "parent_video_duration_mutation",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "video is append-only; create a new version or result",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "same_fact_second_track_annotation",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "duplicate key value violates unique constraint \"annotation_set_id_fact_id_track_key\"",
+        "code": "23505",
+        "constraint": "annotation_set_id_fact_id_track_key"
+      }
+    },
+    {
+      "id": "duplicate_semantic_fact_new_identity",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "duplicate key value violates unique constraint \"annotation_exact_duplicate\"",
+        "code": "23505",
+        "constraint": "annotation_exact_duplicate"
+      }
+    },
+    {
+      "id": "wrong_vocabulary_term",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "insert or update on table \"annotation\" violates foreign key constraint \"annotation_vocabulary_id_term_code_track_fkey\"",
+        "code": "23503",
+        "constraint": "annotation_vocabulary_id_term_code_track_fkey"
+      }
+    },
+    {
+      "id": "wrong_vocabulary_version",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "insert or update on table \"annotation\" violates foreign key constraint \"annotation_set_id_video_id_vocabulary_id_fkey\"",
+        "code": "23503",
+        "constraint": "annotation_set_id_video_id_vocabulary_id_fkey"
+      }
+    },
+    {
+      "id": "boundary_estimate_outside_uncertainty",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "new row for relation \"annotation\" violates check constraint \"annotation_check\"",
+        "code": "23514",
+        "constraint": "annotation_check"
+      }
+    },
+    {
+      "id": "annotation_end_before_start",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "new row for relation \"annotation\" violates check constraint \"annotation_check2\"",
+        "code": "23514",
+        "constraint": "annotation_check2"
+      }
+    },
+    {
+      "id": "internal_boundary_marked_as_truncated",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "Truncated start must be the clip-start edge",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "observed_set_sealed_without_evidence",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "Observed labels require frame evidence before sealing",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "frozen_set_child_append",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "Set is sealed; create a new annotation set",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "independent_gt_with_parent_correction",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "new row for relation \"annotation_set\" violates check constraint \"annotation_set_check\"",
+        "code": "23514",
+        "constraint": "annotation_set_check"
+      }
+    },
+    {
+      "id": "human_reference_model_annotation",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "Independent references cannot use machine-produced labels/evidence",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "independent_gt_hidden_supersedes_lineage",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "Correction must supersede an annotation in its parent set",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "independent_gt_reuses_another_observer",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "Independent reference evidence must come from its own human reviewer",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "valid_original_pixel_roi_touching_bounds",
+      "expected": "accept",
+      "passed": true,
+      "setupComplete": true,
+      "error": null
+    },
+    {
+      "id": "valid_overlapping_boundary_uncertainty",
+      "expected": "accept",
+      "passed": true,
+      "setupComplete": true,
+      "error": null
+    },
+    {
+      "id": "exact_seed_application",
+      "expected": "accept",
+      "passed": true
+    },
+    {
+      "id": "sparse_coverage_cannot_prove_recipe_absence",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "Absence needs continuous visible coverage of the entire opportunity window",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "conditional_unknown_cannot_prove_recipe_absence",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "new row for relation \"recipe_step_assessment\" violates check constraint \"recipe_step_assessment_check1\"",
+        "code": "23514",
+        "constraint": "recipe_step_assessment_check1"
+      }
+    },
+    {
+      "id": "observed_alignment_contradicts_recipe_absence",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "Absence conflicts with aligned observations",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "same_fact_assigned_to_two_occurrences",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "Same fact cannot become another occurrence of the same step",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "same_fact_second_track_assigned_to_two_occurrences",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "Same fact cannot become another occurrence of the same step",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "wrong_action_tag_recipe_alignment",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "Confirmed alignment must match the canonical expected term",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "known_performance_without_observed_alignment",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "Performed assessment needs observed alignment",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "corrected_set_cannot_be_evaluation_reference",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "Evaluation needs sealed prediction and independent full-video reference",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "zero_matches_with_invented_mae",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "new row for relation \"evaluation_result\" violates check constraint \"evaluation_result_check3\"",
+        "code": "23514",
+        "constraint": "evaluation_result_check3"
+      }
+    },
+    {
+      "id": "matched_error_exceeds_tolerance",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "new row for relation \"evaluation_result\" violates check constraint \"evaluation_result_check4\"",
+        "code": "23514",
+        "constraint": "evaluation_result_check4"
+      }
+    },
+    {
+      "id": "future_frame_training_leak",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "Training input is after cutoff; future information leakage",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "cutoff_after_earliest_target_start",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "Next action cutoff must precede earliest possible action start",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "cutoff_at_action_start_is_not_before_action",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "Next action cutoff must precede earliest possible action start",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "unknown_label_is_not_next_action_target",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "Next action target must be an observed upcoming action",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "sealed_reference_late_evidence_sample",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "Observation evidence is frozen by a sealed set",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "frozen_reference_overwrite",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "annotation is append-only; create a new version or result",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "correction_supersedes_unrelated_set",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "Correction must supersede an annotation in its parent set",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "same_person_is_not_interannotator_agreement",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "Human agreement requires two independent full-video human reviewers",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "adjudication_sources_same_person",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "Adjudication needs at least two independent human reviewers",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "cv_signal_alone_cannot_seal_semantic_label",
+      "expected": "reject",
+      "passed": true,
+      "setupComplete": true,
+      "error": {
+        "message": "CV motion alone cannot support a semantic label",
+        "code": "P0001",
+        "constraint": null
+      }
+    },
+    {
+      "id": "valid_recipe_absence_with_full_visible_review",
+      "expected": "accept",
+      "passed": true,
+      "setupComplete": true,
+      "error": null
+    },
+    {
+      "id": "valid_two_person_boundary_agreement",
+      "expected": "accept",
+      "passed": true,
+      "setupComplete": true,
+      "error": null
+    },
+    {
+      "id": "valid_adjudication_of_two_person_sources",
+      "expected": "accept",
+      "passed": true,
+      "setupComplete": true,
+      "error": null
+    },
+    {
+      "id": "exact_bigint_native_pts_as_decimal_text",
+      "expected": "accept",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Not a server PostgreSQL deployment, concurrency, privilege, backup or migration test"
+  ],
+  "table_count": 29,
+  "same_fact_occurrence_view": [
+    {
+      "occurrence_no": 1,
+      "distinct_facts": 1
+    }
+  ],
+  "rollback_check": {
+    "n": 0
+  },
+  "finished_at_utc": "2026-10-11T21:48:26.711Z"
+}

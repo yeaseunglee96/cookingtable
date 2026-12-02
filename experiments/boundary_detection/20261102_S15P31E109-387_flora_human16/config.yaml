@@ -1,0 +1,60 @@
+# FLORA 원래 설정 · 사람 검수 16편 경계 측정 — 사전 고정 설정 (2026-11-02, 실행·채점 전 작성)
+# 질문: Flora-TempSeg를 학습 설정 그대로(Human, 4Hz·16초 창) 돌리면, 우리 S1 방법과 같은 채점에서 경계를 얼마나 잘 나누는가.
+jira: S15P31E109-387
+status: prepared_not_run
+
+data:
+  benchmark: "A Dataset 16편 (Dataset/manifest.csv, -301·-302·-314와 같은 A 목록)"
+  videos: 16
+  duration_min: 73.5
+  reference: "개인 사람 검수 라벨(annotation_status human_reviewed_personal). 경계 = 첫 구간을 뺀 구간 시작 시각 (-301 common.benchmarks 그대로)"
+  input_manifest: runs/inputs.json        # prepare_input.py가 만든다. 영상 sha256 == OID 확인 결과
+  labels_read_before_scoring: false       # 실행(pod/)은 라벨을 읽지 않는다. score.py만 읽는다
+
+model:                                     # -182와 같은 고정값
+  code_repo: nvidia/Flora-TempSeg
+  code_revision: b3f079b160a23f78026b72b80fb7a0e05c57eba8
+  tempseg_revision: 114a1076f70eb53f4a58ac045505db3087e79347
+  tempseg_sha256: 1d80fe544e4cd1a7ff6b0ea4be71e988972408dab81d4c8af72e3a628739d6c3
+  base: Qwen/Qwen3.5-9B@c202236235762e1c871ad0ccb60c8ee5ba337b9a
+  profile: human
+  sampling: {fps: 4, view_s: 16, core_s: 12, left_context_s: 2, right_context_s: 2, native_training_profile: true}
+  captioner: false
+  quantization: null
+  training: false
+  license: "NVIDIA OneWay Noncommercial License (22 Mar 2022) 3.3 — 연구·평가 목적만. 이 실험은 평가로만 쓰고 결과물을 서비스에 넣지 않는다"
+
+wrapper_changes:                           # 원래 앱과 다른 점(-182와 같음)
+  max_duration_s: "120 → 14400 (16편 107~431초)"
+  max_frame_count: "7200 → 2000000"
+  decoder: "-182 PTS seek 디코더. 클립마다 원 디코더와 RGB 일치 확인"
+  note: "공개 앱은 120초 이하만 검증. 긴 영상 전체를 한 번에 넣는 것은 원래 앱과 다르다"
+
+runner:
+  base: "-182 pod/run.py (원격 브랜치 data/S15P31E109-189-workstation-20261023 커밋 1405abb610, sha256 5c92154e…)"
+  change: "facts의 task·source_data_revision을 입력 manifest에서 읽도록 한 줄만 수정"
+  flags: "--sampling-fps 4 (원래 설정). --optimize-cpu·--replay-windows는 -182 검증본과 같게 켠다"
+
+budget:
+  gpu_hours_max: 4                         # 사용자 승인 상한(2026-11-02). 넘으면 멈추고 끝난 영상만 채점
+  gpu: "32GB 이상 (-182 실측 최대 할당 19.7GB, RTX PRO 4500 32GB $0.72/시간)"
+  pod_owner: "장효준(협조 요청, 미확정)"
+  order: "짧은 영상부터 (run.py 기본 정렬)"
+
+scoring:                                   # -301 run.py 함수 재사용
+  matching: s1bench.evaluate.match (일대일)
+  tolerances_s: [1, 2, 3, 5]
+  flora_boundaries:
+    main: "구간 start_s·end_s 합집합에서 0 초과·길이 미만만, 1초 안 중복은 merge_gap(1.0)으로 하나로"
+    variant_starts: "start_s만 (같은 방식으로 중복 제거)"
+  baselines:
+    - "같은 개수 무작위 (영상마다 같은 개수, seed 20261102, 200회 평균)"
+    - "s1bench 저장 후보 ref_egemma_kts_1fps · uniform (분당 2·4·8개)"
+    - "-302 enc_v2 IVN · Gemma 후보 (분당 2·4·8개)"
+  primary: "FLORA main 의 pooled F1 ±3초"
+  comparison: "FLORA main vs (FLORA 밀도에 가장 가까운 예산의) Gemma · KTS. A source_group 묶음 부트스트랩 2000회, seed 20261102"
+  claim_rule: "하한 > 0 앞섬, 상한 < 0 뒤짐, 그 외 차이 확인 안 됨"
+  density: "영상별 분당 경계 수(FLORA·사람 정답), 과분할 비율 = FLORA 경계 수 / 정답 경계 수"
+  caveat: "FLORA는 점수가 없어 예산별 상위 k개를 고를 수 없다. 밀도가 다른 방법과의 F1 차이는 밀도 차이를 포함한다"
+
+next_if_good: "Qwen3.5-9B(Apache 2.0) 기반 자체 학습 검토. FLORA 출력은 학습 라벨로 쓰지 않는다(라이선스 3.3)"

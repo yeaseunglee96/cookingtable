@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "job_id": "ae125f5dd5b3_0000_b40d879b91",
+  "requested_model": "gpt-6-luna",
+  "actual_model": null,
+  "actual_model_source": "unknown",
+  "segments": [
+    {"start_s": 0, "end_s": 1, "description": "A pan with scattered droplets rests on the stovetop; no clear cooking action is visible.", "reviewed": false},
+    {"start_s": 1, "end_s": 4, "description": "A hand turns the stove control beside the pan; an orange flame is visible beneath it.", "reviewed": false},
+    {"start_s": 4, "end_s": 9, "description": "A hand grips the pan handle and shifts the pan over the lit burner; a bottle begins to enter at the top edge near the end.", "reviewed": false},
+    {"start_s": 9, "end_s": 15, "description": "A green bottle is tipped over the pan and clear-looking liquid pours in, spreading into a pool.", "reviewed": false},
+    {"start_s": 15, "end_s": 30, "description": "The liquid remains pooled in the center of the pan over the burner; no food or utensil action is visible.", "reviewed": false}
+  ],
+  "boundaries": [
+    {"time_s": 1, "kind": "cooking_event", "confidence": 0.9, "uncertain": false},
+    {"time_s": 4, "kind": "cooking_event", "confidence": 0.81, "uncertain": false},
+    {"time_s": 9, "kind": "cooking_event", "confidence": 0.86, "uncertain": false},
+    {"time_s": 15, "kind": "cooking_event", "confidence": 0.88, "uncertain": false}
+  ],
+  "quality_notes": [
+    "All 32 request frames were readable, SHA-256 verified, and 1280x720; the fixed overhead view has no visible scene cut.",
+    "The green bottle is cropped and its contents are not identifiable; the liquid is described by appearance only.",
+    "The burner flame is visibly orange beneath the pan; no food or utensil is present in the pan during this window.",
+    "The 1 fps sampling limits event timing to sampled seconds; no sub-second precision is claimed."
+  ],
+  "created_utc": "2026-10-20T08:08:00Z"
+}

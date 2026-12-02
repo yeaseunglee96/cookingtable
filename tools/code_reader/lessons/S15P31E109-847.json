@@ -1,0 +1,266 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-847",
+  "title": "서버 화면이 실제 서버·판독 Pod·판독 처리 값을 모아 보여 주는 경로",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-847",
+  "snapshot": {
+    "head": "d88c302ed13be2a7636844bd9de7793bfc2934cd",
+    "dirty": false,
+    "digest": "de062ed0911c92e5e1b2b837e95320f85460429ca39b706036f4d84f7c0523c6",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "host": {
+      "path": "tools/server_monitor/collect_server.py",
+      "sha256": "d6705e6a4e9215de98920a0654b865adf21e30ceec0284b03c81ae63f9c7bc3b",
+      "start_line": 66,
+      "end_line": 85
+    },
+    "history": {
+      "path": "tools/server_monitor/collect_server.py",
+      "sha256": "d6705e6a4e9215de98920a0654b865adf21e30ceec0284b03c81ae63f9c7bc3b",
+      "start_line": 105,
+      "end_line": 124
+    },
+    "probe": {
+      "path": "tools/server_monitor/collect_server.py",
+      "sha256": "d6705e6a4e9215de98920a0654b865adf21e30ceec0284b03c81ae63f9c7bc3b",
+      "start_line": 159,
+      "end_line": 178
+    },
+    "runpod": {
+      "path": "tools/server_monitor/collect_server.py",
+      "sha256": "d6705e6a4e9215de98920a0654b865adf21e30ceec0284b03c81ae63f9c7bc3b",
+      "start_line": 226,
+      "end_line": 245
+    },
+    "sql": {
+      "path": "tools/server_monitor/collect_server.py",
+      "sha256": "d6705e6a4e9215de98920a0654b865adf21e30ceec0284b03c81ae63f9c7bc3b",
+      "start_line": 253,
+      "end_line": 272
+    },
+    "combine": {
+      "path": "tools/server_monitor/collect_server.py",
+      "sha256": "d6705e6a4e9215de98920a0654b865adf21e30ceec0284b03c81ae63f9c7bc3b",
+      "start_line": 310,
+      "end_line": 329
+    },
+    "view": {
+      "path": "tools/admin_dashboard/server_view.js",
+      "sha256": "003da272ebbefcdbfc4209c394d9ffc6a07847aa6e0c15ecd27746007552aba0",
+      "start_line": 44,
+      "end_line": 63
+    },
+    "mount": {
+      "path": "tools/admin_dashboard/server_view.js",
+      "sha256": "003da272ebbefcdbfc4209c394d9ffc6a07847aa6e0c15ecd27746007552aba0",
+      "start_line": 250,
+      "end_line": 269
+    }
+  },
+  "steps": [
+    {
+      "id": "host",
+      "title": "1. 앱 서버 자원 재기",
+      "source_ids": [
+        "host"
+      ],
+      "explanation": "/proc/stat를 30초 간격으로 두 번 읽어 CPU 사용률과 빼앗긴 CPU(steal) 비율을 내고, 메모리·디스크는 /proc/meminfo와 statvfs로 잰다.",
+      "input": "/proc/stat, /proc/meminfo, statvfs('/')",
+      "output": "cpu_pct, steal_pct, mem_pct, disk_pct",
+      "reason": "새 포트나 외부 에이전트 없이 표준 라이브러리만으로 잰다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "cpu_pct, steal_pct, mem_pct, disk_pct",
+      "next": [
+        "history"
+      ]
+    },
+    {
+      "id": "history",
+      "title": "2. 24시간 기록",
+      "source_ids": [
+        "history"
+      ],
+      "explanation": "30초 측정을 5분 칸으로 평균 내 288칸까지 보관하고, 칸이 닫힐 때 파일에 써서 재시작해도 이어진다.",
+      "input": "30초마다 잰 값",
+      "output": "5분 평균 점 목록(history)",
+      "reason": "그래프와 점 격자가 같은 기록을 쓴다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "5분 평균 점 목록(history)",
+      "next": [
+        "probe"
+      ]
+    },
+    {
+      "id": "probe",
+      "title": "3. 판독 Pod 응답 확인",
+      "source_ids": [
+        "probe"
+      ],
+      "explanation": "판독 주소에 키 없이 GET을 보내 401·200이면 켜짐, 404·502·연결 실패면 응답 없음으로 본다. 본문은 읽지 않는다.",
+      "input": "READER_BASE_URL",
+      "output": "up, code, ms, reason",
+      "reason": "Runpod 키가 없어도 판독이 멈췄는지는 알 수 있다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "up, code, ms, reason",
+      "next": [
+        "runpod"
+      ]
+    },
+    {
+      "id": "runpod",
+      "title": "4. Runpod Pod와 사용액",
+      "source_ids": [
+        "runpod"
+      ],
+      "explanation": "시간 단위 청구 기록을 한국 시간 0시·월요일 0시 기준으로 더한다. Pod 목록은 collect_overview.py와 같은 기준으로 비용이 나가는 Pod만 고르고 판독 Pod를 표시한다.",
+      "input": "Runpod REST /v2/pods, /v2/billing",
+      "output": "usd_today, usd_week, pods[]",
+      "reason": "키 값은 이 프로세스 밖으로 나가지 않고 오류는 HTTP 코드 뜻만 남긴다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "usd_today, usd_week, pods[]",
+      "next": [
+        "sql"
+      ]
+    },
+    {
+      "id": "sql",
+      "title": "5. 판독 처리 집계",
+      "source_ids": [
+        "sql"
+      ],
+      "explanation": "새 분석 경로 요청(recipe-steps-v1)의 상태별 수와 실패 이유, 진행 중 목록, 최근 끝난 8건을 읽는다. 이전 경로는 analysis_result_binding에 없는 step_read만 센다.",
+      "input": "robotable_service.request, app_service.step_read",
+      "output": "by_state, failed_by_code, legacy, speed",
+      "reason": "새 경로 실패는 step_read가 생기지 않아 기존 통계가 세지 못했다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "by_state, failed_by_code, legacy, speed",
+      "next": [
+        "combine"
+      ]
+    },
+    {
+      "id": "combine",
+      "title": "6. 세 숫자로 합치기",
+      "source_ids": [
+        "combine"
+      ],
+      "explanation": "두 경로를 더해 진행 중·성공·실패를 만들고 원래 값도 함께 남긴다.",
+      "input": "새 경로·이전 경로 집계",
+      "output": "running, succeeded, failed",
+      "reason": "화면은 합계를 크게, 출처별 값은 작게 보인다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "running, succeeded, failed",
+      "next": [
+        "view"
+      ]
+    },
+    {
+      "id": "view",
+      "title": "7. 화면 정리와 수집 실패",
+      "source_ids": [
+        "view"
+      ],
+      "explanation": "server.json을 구역별 성공·실패로 나누고, 3분 넘게 새로 쓰이지 않았으면 모든 구역을 수집 실패로 바꾼다.",
+      "input": "live/server.json, 지금 시각",
+      "output": "구역별 {state, error, 값}",
+      "reason": "오래된 값이나 예시 값을 지금 값처럼 보이지 않게 한다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "구역별 {state, error, 값}",
+      "next": [
+        "mount"
+      ]
+    },
+    {
+      "id": "mount",
+      "title": "8. 15초마다 다시 그리기",
+      "source_ids": [
+        "mount"
+      ],
+      "explanation": "읽기·그리기·연결을 15초마다 반복하고 화면을 떠나면 타이머와 그래프 감시를 정리한다.",
+      "input": "app.js가 넘긴 칸과 보기 종류",
+      "output": "「한눈에」 위젯 또는 「자세히」 벤토",
+      "reason": "처음 한 번만 등장 움직임을 보인다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "「한눈에」 위젯 또는 「자세히」 벤토",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "host",
+      "to": "history",
+      "kind": "data_flow",
+      "source_ids": [
+        "host"
+      ],
+      "explanation": "앱 서버 자원 재기의 결과가 24시간 기록로 이어진다."
+    },
+    {
+      "from": "history",
+      "to": "probe",
+      "kind": "data_flow",
+      "source_ids": [
+        "history"
+      ],
+      "explanation": "24시간 기록의 결과가 판독 Pod 응답 확인로 이어진다."
+    },
+    {
+      "from": "probe",
+      "to": "runpod",
+      "kind": "data_flow",
+      "source_ids": [
+        "probe"
+      ],
+      "explanation": "판독 Pod 응답 확인의 결과가 Runpod Pod와 사용액로 이어진다."
+    },
+    {
+      "from": "runpod",
+      "to": "sql",
+      "kind": "data_flow",
+      "source_ids": [
+        "runpod"
+      ],
+      "explanation": "Runpod Pod와 사용액의 결과가 판독 처리 집계로 이어진다."
+    },
+    {
+      "from": "sql",
+      "to": "combine",
+      "kind": "data_flow",
+      "source_ids": [
+        "sql"
+      ],
+      "explanation": "판독 처리 집계의 결과가 세 숫자로 합치기로 이어진다."
+    },
+    {
+      "from": "combine",
+      "to": "view",
+      "kind": "data_flow",
+      "source_ids": [
+        "combine"
+      ],
+      "explanation": "세 숫자로 합치기의 결과가 화면 정리와 수집 실패로 이어진다."
+    },
+    {
+      "from": "view",
+      "to": "mount",
+      "kind": "data_flow",
+      "source_ids": [
+        "view"
+      ],
+      "explanation": "화면 정리와 수집 실패의 결과가 15초마다 다시 그리기로 이어진다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-847",
+    "walkthrough_id": "S15P31E109-847",
+    "snapshot_digest": "de062ed0911c92e5e1b2b837e95320f85460429ca39b706036f4d84f7c0523c6"
+  },
+  "limitations": [
+    "코드 경로, 단위 시험, 운영 서버 설치 뒤 실제 server.json으로 확인한 설명이다. 24시간 그래프는 설치 시점부터 채워진다.",
+    "소스 파일이 바뀌면 고정 커밋의 원본을 읽는다. 읽음 표시는 승인이나 완료를 뜻하지 않는다."
+  ]
+}

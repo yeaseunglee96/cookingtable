@@ -1,0 +1,21 @@
+{
+  "task": "S15P31E109-305",
+  "date": "2026-10-29T12:18+09:00",
+  "source_commit": "36d622db8",
+  "jar": {"name": "app-service-0.1.0-SNAPSHOT.jar", "bytes": 27106532, "sha256": "2aa9c951453eea45ea89421d66f6e87dd99b8b7981469670cb2c48ffaa300fcc", "built_with": "./mvnw -DskipTests package (Windows, Java 17)"},
+  "database": {"image": "postgres:16-alpine", "server_version": "16.15", "setup": "deploy/postgres-setup.sql as postgres superuser, then ALTER ROLE robotable_app PASSWORD (value not recorded)"},
+  "env": {"APP_SERVICE_PORT": "18010 (rehearsal only; server uses 8010)", "APP_DB_URL": "jdbc:postgresql://127.0.0.1:55432/robotable_app_prod", "APP_DB_USER": "robotable_app", "APP_AUTH_MODE": "prod-jwt", "APP_AUTH_JWKS_URI": "https://k15e109.p.ssafy.io/api/auth/.well-known/jwks.json (public address; on the server use http://127.0.0.1:8020/...)", "APP_AUTH_ISSUER": "https://k15e109.p.ssafy.io/api/auth", "APP_AUTH_ALLOW_LOCAL_TEST_KEYS": "false"},
+  "observed": {
+    "startup": "Started Application in 3.527 seconds",
+    "flyway": "Successfully applied 1 migration to schema app_service, now at version v1",
+    "schema_owner": "app_service owned by robotable_app",
+    "flyway_history_rows": 2,
+    "public_tables": 0,
+    "listen": "127.0.0.1:18010 only",
+    "GET /api/app/v1/me without token": 401,
+    "GET /api/app/v1/me with X-Owner-Id only": 401,
+    "GET /api/app/v1/me with malformed Bearer": 401
+  },
+  "not_checked": ["a real login token from auth-service (needs a browser login)", "systemd unit (Windows PC)", "nginx /api/app/ (진미리)"],
+  "cleanup": "jar process stopped, PostgreSQL container removed"
+}

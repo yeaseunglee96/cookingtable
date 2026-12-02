@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-338",
+  "title": "와이어프레임 v2 카드 사진·보기·요리 모드·설정 묶음",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-338",
+  "snapshot": {
+    "head": "32ddbfe6d593ddd17095d686d346bd21a74667ff",
+    "dirty": false,
+    "digest": "7165f9437a5cf8b584136aa31e49943811f596e34654149cc024c9ce3445d5e5",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "cover": {
+      "path": "apps/cooking_app/src/lib/domain.ts",
+      "sha256": "1693ba10150379c1415c836cf80655c6302b8792e1faae16be120a2239719f0e",
+      "start_line": 59,
+      "end_line": 59
+    }
+  },
+  "steps": [
+    {
+      "id": "cover",
+      "title": "대표 사진 고르기",
+      "source_ids": [
+        "cover"
+      ],
+      "explanation": "기록의 표지 사진: '사진 바꾸기'로 고른 단계 사진, 없으면 마지막 사진이 있는 단계.",
+      "input": "Rec.cover",
+      "output": "사진 주소",
+      "reason": "v2 11쪽 사진 바꾸기",
+      "question": "어디에 쓰이나요?",
+      "answer": "홈·기록장·설정·SNS 카드·둘러보기의 내 기록 표지."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open"
+  },
+  "limitations": []
+}

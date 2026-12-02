@@ -1,0 +1,82 @@
+{
+  "checked_at": "2026-10-26T14:43:24.505933+00:00",
+  "source_file": "tools/admin_dashboard/verification/actual-runtime-measurements-002.json",
+  "source_file_sha256": "5dd35d4a1375c043a830e9f7fab6eaf0baedb815de7531d63f9fa2fe66783cd1",
+  "checks": {
+    "actual_ops_profile": "local-media",
+    "model_connected": false,
+    "source_and_artifact_hashes_agree_with_producer": true,
+    "actual_frames_and_rgb_size": true,
+    "service_sql_origin_clock_arithmetic": true,
+    "server_window_rate_arithmetic": true,
+    "actual_decode_failure_no_publication": true,
+    "credentials_absent": true
+  },
+  "actual_success": {
+    "request_id": "25d0c9b4-19f1-453d-85eb-797753fbbb3d",
+    "revision": 8,
+    "sql_origin_elapsed_s": 1.644942,
+    "queue_wait_s": 0.185856,
+    "attempt_count": 1,
+    "measurements": {
+      "scope": "bounded-first5s-max120frames; worker process excludes queue/download/finalize; cache not flushed",
+      "unit": "seconds",
+      "process_wall_s": 0.3277331999997841,
+      "probe_wall_s": 0.04856629999994766,
+      "decode_wall_s": 0.08794339999985823,
+      "frames_decoded": 120,
+      "source": "validated-published-artifact",
+      "request_id": "25d0c9b4-19f1-453d-85eb-797753fbbb3d",
+      "media": {
+        "duration_s": 8.0,
+        "height_px": 360,
+        "video_codec": "h264",
+        "frame_rate": 30.0,
+        "width_px": 640
+      },
+      "decode": {
+        "frames_decoded": 120,
+        "output_bytes": 1474560,
+        "output_sha256": "f539c41f3867a1890eb9baebf329e4209d8795ba689e95b9f695f031eaf8213b",
+        "first_pts_s": 0.0,
+        "last_pts_s": 3.966667
+      },
+      "artifact": {
+        "artifact_id": "1c1fae07-6a57-44fc-b732-9af1bc4ebe12",
+        "sha256": "d900dcfaf4055cb8dedf2a8c51c4b18fad812045bc36fc1d910953dd00aeb5c5",
+        "media_type": "application/json",
+        "size_bytes": 905
+      },
+      "provenance": {
+        "validation": "strict-published-bytes-hash-and-recursive-schema",
+        "source": {
+          "input_ref": "media:76cfe3a3-521e-418c-9aee-43d994a9e8c6",
+          "size_bytes": 413336,
+          "sha256": "c633f19d673f232fdc29ed306e361e2467271bcac7aeb82af4b68f6db1de16e9"
+        },
+        "domain_schema": "robotable.media-analysis.v1"
+      }
+    }
+  },
+  "actual_failure": {
+    "request_id": "b32b2d39-e88b-4429-b80c-7333e05894ee",
+    "state": "failed",
+    "error_code": "media_decode_failed",
+    "measurements": null
+  },
+  "window_at_capture": {
+    "completed_request_count": 1,
+    "scope": "media-analysis-only",
+    "window_s": 300,
+    "window_end": "2026-10-26T14:40:47.082980Z",
+    "completed_requests_per_min": 0.2,
+    "window_start": "2026-10-26T14:35:47.082980Z",
+    "unit": "completed requests/min"
+  },
+  "limits": [
+    "Read-only source validation, not a worker rerun.",
+    "No universal commit-to-commit E2E or production SLA; SQL clocks visible after commit.",
+    "Actual bounded CPU media decode, no model/recipe result.",
+    "Producer request trace contains queued/running/publishing/succeeded; OPS browser independently saw running revision4 then succeeded revision8. Brief publishing phase supported by real receipt history, not claimed as separately captured browser frame."
+  ]
+}

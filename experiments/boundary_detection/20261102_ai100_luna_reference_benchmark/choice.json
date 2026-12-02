@@ -1,0 +1,53 @@
+{
+ "declared": "2026-11-02, 시험 채점 전",
+ "rule": "preregistration.md 6절 1번: 개발 101클립 6개 굵기 평균 F1(주 기준 대비) 최고, 기본값이 0.005 이내면 기본값",
+ "dev_results": "runs/dev/results.json (bench.py 커밋 bdb705e4)",
+ "note": "개발 위쪽 기준은 개발 다시 읽기 전이라 72장 판독. 설정 고르기는 위쪽 기준과 무관. Gemma · KTS(1c)는 임베딩이 생기면 같은 규칙으로 따로 추가한다.",
+ "choices": {
+  "1a_s1cos": {
+   "chosen": "s1cos_w3",
+   "default": "s1cos_w3",
+   "best": "s1cos_w3",
+   "dev_all": {
+    "s1cos_w1": 0.4866,
+    "s1cos_w2": 0.4925,
+    "s1cos_w3": 0.4938,
+    "s1cos_w4": 0.4785,
+    "s1cos_w6": 0.4474
+   }
+  },
+  "1b_clipkts": {
+   "chosen": "clipkts_m2",
+   "default": "clipkts_m3",
+   "best": "clipkts_m2",
+   "dev_all": {
+    "clipkts_m2": 0.5051,
+    "clipkts_m3": 0.4991,
+    "clipkts_m4": 0.4839
+   }
+  },
+  "2_luna3s": {
+   "chosen": "luna3s_s1_near",
+   "default": "luna3s_s1_near",
+   "best": "luna3s_s1_s1",
+   "dev_all": {
+    "luna3s_s0_near": 0.554,
+    "luna3s_s0_s1": 0.5649,
+    "luna3s_s0.5_near": 0.5732,
+    "luna3s_s0.5_s1": 0.5734,
+    "luna3s_s1_near": 0.571,
+    "luna3s_s1_s1": 0.5742,
+    "luna3s_s2_near": 0.5601,
+    "luna3s_s2_s1": 0.5683
+   }
+  },
+  "3_luna1s": {
+   "chosen": "luna1s_lfuse",
+   "default": "luna1s_lfuse",
+   "best": "luna1s_lfuse",
+   "dev_all": {
+    "luna1s_lfuse": 0.814
+   }
+  }
+ }
+}

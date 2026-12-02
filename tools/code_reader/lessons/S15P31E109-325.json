@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-325",
+  "title": "샘플 영상 체험",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-325",
+  "snapshot": {
+    "head": "467c7ddf961130293d0e7c8f85496922cdfe9154",
+    "dirty": true,
+    "digest": "6f947505571056282aab679fdae99bcf846f27dd881779f9ef3b60a6f46ae197",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "try": {
+      "path": "apps/cooking_app/src/lib/sample.ts",
+      "sha256": "bac11a2c89228fdcec64613cf2925808e144dadeb826b032770414dc9fbfc4df",
+      "start_line": 10,
+      "end_line": 10
+    },
+    "steps": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "1cd05ce992a16f6dcd27bc7d3474c95c3dfce7dca5448cd1b1bfc427a8ee7cc6",
+      "start_line": 22,
+      "end_line": 22
+    },
+    "end": {
+      "path": "apps/cooking_app/src/app/card.tsx",
+      "sha256": "e9a349e9acd30b5b47665482188e7462ca2bcba653ca1309aeef994a3b736cae",
+      "start_line": 127,
+      "end_line": 127
+    }
+  },
+  "steps": [
+    {
+      "id": "try",
+      "title": "체험 시작",
+      "source_ids": [
+        "try"
+      ],
+      "explanation": "앱에 들어 있는 팀 요리 영상(5분 이하 첫 영상)을 expo-asset으로 재생 가능한 주소로 바꿔 갤러리 영상처럼 분석 화면에 넘깁니다. sample 파라미터에 그 카드 키를 함께 보냅니다.",
+      "input": "없음",
+      "output": "분석 화면 이동",
+      "reason": "요리하기 전에 결과를 먼저 보여 줘 처음 3분 경험을 좋게",
+      "question": "어떤 영상인가요?",
+      "answer": "웹은 로보터블 제공 영상(feed.web.ts), 휴대폰은 팀 검수 영상(feed.ts) 중 첫 번째 짧은 영상입니다.",
+      "next": [
+        "steps"
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "검수된 단계로 분석",
+      "source_ids": [
+        "steps"
+      ],
+      "explanation": "체험이면 예시(같은 길이) 대신 그 영상의 사람이 검수한 단계를 그대로 쓰고, 초안에 sample=true를 붙입니다.",
+      "input": "sample 키",
+      "output": "단계·초안",
+      "reason": "체험에서 좋은 단계 나누기를 보여 주려고",
+      "question": "분석 서버가 붙으면요?",
+      "answer": "체험은 계속 검수된 단계를 써서 늘 같은 좋은 예를 보여 줍니다.",
+      "next": [
+        "end"
+      ]
+    },
+    {
+      "id": "end",
+      "title": "체험 카드",
+      "source_ids": [
+        "end"
+      ],
+      "explanation": "체험 카드는 저장 버튼과 공유 대신 기뻐하는 캐릭터와 '체험 끝!', '내 요리 찍기 · +100P', '홈으로'를 보여 줍니다. 그래서 체험이 기록장·포인트·서버에 남지 않습니다.",
+      "input": "rec.sample",
+      "output": "안내 카드",
+      "reason": "남의 영상이 내 기록이나 학습 데이터로 섞이지 않게",
+      "question": "정말 저장 안 되나요?",
+      "answer": "저장 버튼이 없고 공유도 저장을 거치므로 숨겼습니다. 웹 시험에서 체험 뒤 홈이 여전히 '기록 0개' 첫 홈임을 확인했습니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-325",
+    "walkthrough_id": "S15P31E109-325",
+    "snapshot_digest": "6f947505571056282aab679fdae99bcf846f27dd881779f9ef3b60a6f46ae197"
+  },
+  "limitations": [
+    "휴대폰(APK) 체험 확인은 다음 빌드 때",
+    "app.json에 expo-asset 플러그인은 넣지 않음(선택 사항)",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

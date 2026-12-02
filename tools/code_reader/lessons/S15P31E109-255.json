@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-255",
+  "title": "Android 실기기 시험에서 찾은 버그는 코드 어디를 고쳤는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-255",
+  "snapshot": {
+    "head": "4f0364e20ee120fc3f1a412069953b988685015a",
+    "dirty": true,
+    "digest": "07a353775c00669b7a9b28a7c63b4ee760bae37c5730f0b6b8e12bb2df1681dc",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "tabs": {
+      "path": "apps/cooking_app/src/app/(tabs)/_layout.tsx",
+      "sha256": "d13f1e7dfffce0b68a74ba95f88c9897754d84ef06b3ee2fd073e2a00a5e219e",
+      "start_line": 12,
+      "end_line": 14
+    },
+    "save": {
+      "path": "apps/cooking_app/src/components/SnsCards.tsx",
+      "sha256": "8b4b33185f19f97d1b0c79897c9b8d02995a84dd396320593d7c8237bd0ed0db",
+      "start_line": 45,
+      "end_line": 61
+    },
+    "redirect": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "sha256": "f7d24b0579e397c9048990f39b6572c701a87a2b07aae7a81e52e73a3fb1318f",
+      "start_line": 21,
+      "end_line": 21
+    }
+  },
+  "steps": [
+    {
+      "id": "tabs",
+      "title": "탭 바를 내비게이션 바 위로",
+      "source_ids": [
+        "tabs"
+      ],
+      "explanation": "탭 바 높이를 64로 고정해 Android 3버튼 내비게이션 바(|||, ○, <)에 아이콘이 가려졌습니다. useSafeAreaInsets의 bottom만큼 높이와 아래 여백을 더해 바 위에 놓습니다.",
+      "input": "기기의 안전 영역",
+      "output": "탭 바 높이·여백",
+      "reason": "Galaxy S22에서 홈 탭 아이콘이 시스템 버튼 뒤에 있던 문제입니다.",
+      "question": "제스처 내비게이션 기기에서는?",
+      "answer": "bottom 값이 작아져 여백도 그만큼만 생깁니다.",
+      "next": [
+        "save"
+      ]
+    },
+    {
+      "id": "save",
+      "title": "사진 보관함 저장: 레거시 API와 실패 처리",
+      "source_ids": [
+        "save"
+      ],
+      "explanation": "Expo SDK 58의 expo-media-library 기본 진입점은 saveToLibraryAsync를 호출하면 예외를 던집니다(새 클래스 API로 이전). 같은 함수를 expo-media-library/legacy에서 가져오도록 바꿨고, 저장 중 오류가 나도 try/finally로 '저장하는 중…' 상태를 풀고 몇 장까지 저장됐는지 알려 줍니다.",
+      "input": "카드 View 목록",
+      "output": "사진 보관함 JPEG",
+      "reason": "실기기에서 버튼이 '저장하는 중…'에 멈춘 채 아무것도 저장되지 않던 문제입니다. 수정 후 1080×1350 5장 저장을 확인했습니다.",
+      "question": "Expo Go 경고는?",
+      "answer": "Expo Go는 전체 미디어 접근을 못 준다는 경고가 나오지만 저장은 됩니다. 정식 빌드(개발 빌드)에서는 경고가 없습니다.",
+      "next": [
+        "redirect"
+      ]
+    },
+    {
+      "id": "redirect",
+      "title": "카드 저장 뒤 뒤로 가기",
+      "source_ids": [
+        "redirect"
+      ],
+      "explanation": "카드를 저장하면 임시 기록(draft)을 비우는데, 뒤로 가기로 결과 화면에 돌아오면 아무것도 그리지 않아 흰 화면이 남았습니다. draft가 없으면 홈으로 보냅니다. 카드 화면도 같은 처리를 넣었습니다.",
+      "input": "draft 유무",
+      "output": "화면 이동",
+      "reason": "실기기에서 공유 → 뒤로 → 뒤로 순서로 재현했습니다.",
+      "question": "저장한 기록은 사라지나요?",
+      "answer": "아니요. 기록장에 저장돼 있고 홈 '최근 기록'에서 다시 열 수 있습니다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-255",
+    "walkthrough_id": "S15P31E109-255",
+    "snapshot_digest": "07a353775c00669b7a9b28a7c63b4ee760bae37c5730f0b6b8e12bb2df1681dc"
+  },
+  "limitations": [
+    "검증: Galaxy S22(SM-S901N, Android 16)·Expo Go를 adb로 조작해 촬영(11초)→단계 나누기→카드 저장→SNS 카드 사진 보관함 저장(1080×1350 5장 확인)→둘러보기 영상·목차 이동→요리 모드(화면 켜짐 잠금 확인)→공유 창 열림까지 확인. tsc 오류 0, 단위 시험 8/8. iOS 실기기·갤러리 고르기는 미시험.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

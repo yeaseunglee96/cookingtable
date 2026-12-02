@@ -1,0 +1,64 @@
+{
+  "status": "failed_preserve_partial",
+  "execution_code_commit": "aac8c543beabcbda65bd428bd7c8394f4854ebc1",
+  "started_utc": "2026-10-20T13:25:26.665432+00:00",
+  "source_hashes": {
+    "segment_template_energy.py": "76c293aceb4bd08a177274087ca859093e25c128fed829de1f7d6c63874a5108",
+    "segment_path_decoder.py": "b7193314662bdda2d644e0d3a6494bdbe6d0973cfafd635f2acd9878122faa28",
+    "segment_template_inputs.py": "1da08e1b9cef14a2fd472026a7e0f6fe53522151be6bc8b00c144c7bf3a9f09c",
+    "probe_segment_templates.py": "d2c167d19f1bd2d646801e1ee1de5c3ee00a65ace93678fd18826484fa57f967",
+    "test_segment_templates.py": "786956401bcac224cb5b1c00145cf22b9758d54570e1c186617fd0f6cbf73816",
+    "config_segment_template_prep.json": "9b1bbc78138a931b0f8f5056db4581b52a9c95ebd24dd91e4b3522aecb5291e4",
+    "SEGMENT_TEMPLATE_PROTOCOL.md": "1f70c8aa64dbc94e4716d49b988c9ef5ea4365709ce6a013618da8316963351a",
+    "run_segment_template_prep.py": "1a55e64db1bd23e5bb82cc365872223c0cf8a9507c0d291e7956d1d6cb114764"
+  },
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "test_segment_templates",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.8347648999915691,
+      "stdout": "pipeline_receipts/20261020_segment_template2_tests_stdout.txt",
+      "stderr": "pipeline_receipts/20261020_segment_template2_tests_stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "d39ab05a0bc3c3bd63a3a1f65f33d9fa77c38e65211a1e42111d3e1e5e350c29"
+    },
+    {
+      "name": "probe",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "probe_segment_templates.py",
+        "--diagnostic-id",
+        "20261020_segment_templates_v2"
+      ],
+      "exit_code": 1,
+      "seconds": 6.728923100003158,
+      "stdout": "pipeline_receipts/20261020_segment_template2_probe_stdout.txt",
+      "stderr": "pipeline_receipts/20261020_segment_template2_probe_stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "2f4f8eeb6111062b54615390ccc61a8f646c7fea19d22931559a382809adc5a4"
+    }
+  ],
+  "paid_calls": 0,
+  "retry_of_receipt": "pipeline_receipts/20261020_segment_template_prep.json",
+  "retry_of_sha256": "a822714b3ced2705bd3687fe4b69305fef6d0f5e326a857c0696b7d95ff5cabd",
+  "current_step": "probe",
+  "pid": 27376,
+  "command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "probe_segment_templates.py",
+    "--diagnostic-id",
+    "20261020_segment_templates_v2"
+  ],
+  "exception_type": "AssertionError",
+  "message": "('probe', 1)",
+  "seconds": 7.609711700002663
+}

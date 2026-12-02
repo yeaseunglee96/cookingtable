@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-256",
+  "title": "실기기 뒤 작은 수정은 코드 어디를 바꿨는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-256",
+  "snapshot": {
+    "head": "1912f9833066ecb097a589c7e3341050f218ca1c",
+    "dirty": true,
+    "digest": "4b75e5a41787949d57f9b1a7869873a6ecd0d0bd9133e38bdb252591a3ccdf15",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "corners": {
+      "path": "apps/cooking_app/src/components/SnsCards.tsx",
+      "sha256": "0ab5ef0bef774fbf45ff27e7f1a343be8d3180d81fdf3cb27631a9cd2da699be",
+      "start_line": 123,
+      "end_line": 124
+    },
+    "progress": {
+      "path": "apps/cooking_app/src/lib/media.ts",
+      "sha256": "1ca4c8bb98e63b6f764f1f0a3ae8e448fb0afdba0a2ede4f3f46a1cb1cb664fa",
+      "start_line": 41,
+      "end_line": 48
+    },
+    "particle": {
+      "path": "apps/cooking_app/src/lib/domain.ts",
+      "sha256": "230470baf330626c421521eadf34eb16dbe1d0f021844d122a27e521ca15bfdf",
+      "start_line": 92,
+      "end_line": 92
+    }
+  },
+  "steps": [
+    {
+      "id": "corners",
+      "title": "저장 카드는 직각, 화면은 둥글게",
+      "source_ids": [
+        "corners"
+      ],
+      "explanation": "캡처 대상 View(카드)는 모서리를 둥글게 하지 않고, 화면에 보일 때만 바깥 View(round)가 둥글게 잘라 줍니다. 그래서 저장된 1080×1350 이미지에는 네 귀퉁이 바탕이 보이지 않습니다.",
+      "input": "카드 View",
+      "output": "직각 JPEG",
+      "reason": "실기기 저장 이미지 귀퉁이가 둥글게 비던 문제입니다.",
+      "question": "웹 카드도 바뀌나요?",
+      "answer": "웹은 canvas로 그려 원래 직각이고, 화면 표시만 둥근 모서리를 씁니다.",
+      "next": [
+        "progress"
+      ]
+    },
+    {
+      "id": "progress",
+      "title": "단계 사진 진행률",
+      "source_ids": [
+        "progress"
+      ],
+      "explanation": "thumbs에 onProgress를 더해 사진을 한 장 뽑을 때마다 (완료, 전체)를 알립니다. 분석 화면이 '단계마다 사진을 고르는 중… 2/5'처럼 보여 줍니다.",
+      "input": "영상 주소, 시각 목록",
+      "output": "사진 목록 + 진행 알림",
+      "reason": "긴 영상에서 멈춘 것처럼 보이지 않게 합니다.",
+      "question": "네이티브는 순서대로 끝나나요?",
+      "answer": "병렬로 뽑고 끝나는 대로 셉니다.",
+      "next": [
+        "particle"
+      ]
+    },
+    {
+      "id": "particle",
+      "title": "'그릇에 담기' 문장",
+      "source_ids": [
+        "particle"
+      ],
+      "explanation": "동사 앞 말이 조사(에·에서·로·도·과·와·을·를·고·서·며)로 끝나면 을/를을 붙이지 않습니다. '그릇에를 담아 줍니다'가 '그릇에 담아 줍니다'가 됩니다.",
+      "input": "단계 이름",
+      "output": "문장",
+      "reason": "실기기 블로그 글에서 발견했습니다(단위 시험 추가).",
+      "question": "명사가 '로'로 끝나면?",
+      "answer": "을/를을 생략합니다(예: '포도 넣어 줍니다'). 의미는 통합니다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-256",
+    "walkthrough_id": "S15P31E109-256",
+    "snapshot_digest": "4b75e5a41787949d57f9b1a7869873a6ecd0d0bd9133e38bdb252591a3ccdf15"
+  },
+  "limitations": [
+    "검증: Galaxy S22 실기기에서 SNS 카드 재저장 → 귀퉁이 없는 1080×1350 확인, tsc 0, 단위 시험 8/8. 긴 촬영 안내(10분 이후)는 실제 10분 촬영으로는 확인하지 않음.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

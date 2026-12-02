@@ -1,0 +1,63 @@
+{
+  "status": "passed_preparation_only",
+  "execution_code_commit": "c6c6f5b55c11e67451ef2da3343e6309de9ff1d8",
+  "started_utc": "2026-10-20T13:26:56.476297+00:00",
+  "source_hashes": {
+    "segment_template_energy.py": "76c293aceb4bd08a177274087ca859093e25c128fed829de1f7d6c63874a5108",
+    "segment_path_decoder.py": "b7193314662bdda2d644e0d3a6494bdbe6d0973cfafd635f2acd9878122faa28",
+    "segment_template_inputs.py": "a82c781e84e54ff6975c329678dbbf4cb0950bc1e44c6fa2fa62cad3ecb69010",
+    "probe_segment_templates.py": "4614663e45cf140cda2ea3c40345dfc2bd5505cf6ce589cd83542fede3eae807",
+    "test_segment_templates.py": "dc4f6752c1d6ba4d0ef6160fa0fb13eb5d8a60736b58e3b4782f6b16f76a8abc",
+    "config_segment_template_prep.json": "8b4f686fddecb5ef09a24fee2a3a355f74aa2ef007509e29e4c8d0d4cac28423",
+    "SEGMENT_TEMPLATE_PROTOCOL.md": "2e232d2b8b179cf73a749edcf43a6f506d442b015dcf11e620e209a46be19a16",
+    "run_segment_template_prep.py": "4ea7b57ec597603f603939ca343890ecaa693730574654d70b44efe7be00ce93"
+  },
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "test_segment_templates",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.7941197000036482,
+      "stdout": "pipeline_receipts/20261020_segment_template3_tests_stdout.txt",
+      "stderr": "pipeline_receipts/20261020_segment_template3_tests_stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "0294e957aeb4939a3ceee408409c2fa12e020b567e591d5f6bcc1bfb8f0cd4ed"
+    },
+    {
+      "name": "probe",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "probe_segment_templates.py",
+        "--diagnostic-id",
+        "20261020_segment_templates_v3"
+      ],
+      "exit_code": 0,
+      "seconds": 116.46046819999174,
+      "stdout": "pipeline_receipts/20261020_segment_template3_probe_stdout.txt",
+      "stderr": "pipeline_receipts/20261020_segment_template3_probe_stderr.txt",
+      "stdout_sha256": "3768f7d7c4113b35766168d07645be1fb5383968cf68dddea1b7c5b2ff00dcaa",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "paid_calls": 0,
+  "retry_of_receipt": "pipeline_receipts/20261020_segment_template2_prep.json",
+  "retry_of_sha256": "8c6ed2cf38f99ed33eef9373ddf59e9c5c607c34573b1f26fe55ae83fd72422d",
+  "current_step": null,
+  "pid": 33436,
+  "command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "probe_segment_templates.py",
+    "--diagnostic-id",
+    "20261020_segment_templates_v3"
+  ],
+  "seconds": 117.30461509998713,
+  "completed_utc": "2026-10-20T13:28:53.756653+00:00"
+}

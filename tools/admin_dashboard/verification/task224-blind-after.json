@@ -1,0 +1,96 @@
+﻿{
+  "review": "blind first-contact usability review",
+  "target": "http://127.0.0.1:8875/#research",
+  "method": "Visible page, accessibility text, read-only disclosures and navigation only; no code, other tabs, credentials, direct service APIs, job/model/upload actions, or viewport changes.",
+  "initial_page": {
+    "title": "Robotable · Operations",
+    "heading": "현재 연구 Research",
+    "purpose_as_presented": "지금 무엇을 개선하며, 어떤 근거로 다음 시도를 정하는지 확인하세요.",
+    "current_state": [
+      "현재 조회 미연결 · 마지막 기록 S15P31E109-193 · 고정 기록의 과제 상태: 연구 진행",
+      "현재 서버 조회 미연결",
+      "Displayed values are a 담당자 내보내기 (owner export) timestamped 2026-10-27 02:52:39 KST and explicitly are not the current execution state.",
+      "API observation connection is pending. Original change timestamp 02:50:22 KST; producer report timestamp 02:52:39 KST."
+    ],
+    "research_question": "짧은 재료 사건을 남기면서 불필요한 구간 나눔을 줄일 수 있을까?",
+    "reported_progress": [
+      "13 event-first draft groups and 7 candidate intervals from an observation-preserving grouping proposal are retained.",
+      "Both are unreviewed by a human; fewer intervals do not imply better quality.",
+      "Limited labeling complete; registration in the internal research repository reported confirmed.",
+      "38/38 frames had same-conversation evidence checks. Ingredient/material names are appearance-based. Schema rejection and correction history retained."
+    ],
+    "reported_next_steps": "Model owner updates frozen data, code reading and MR; operator checks source, usage and clock boundaries. Separate from customer publication and human quality approval.",
+    "navigation": ["Current research", "Local runtime OPS", "History", "Video catalog 43", "Past method comparison", "Data sources"],
+    "research_groups": [
+      {"name":"3 development videos · fixed HSV comparison", "quality":"0.4048 boundary F1", "latency":"57.3647 seconds, decode/resize only", "cost_usage":"unmeasured", "label_trust":"personally reviewed exposed development labels; not independent evaluation", "resource":"unmeasured", "automatic_delta":"not computed; owner has not confirmed comparability"},
+      {"name":"same TRAIN video · event-first AI drafts", "quality":"unmeasured", "latency":"unmeasured", "cost_usage":"unmeasured; billing unconfirmed", "label_trust":"unreviewed AI draft; material name appearance-based", "resource":"unmeasured", "automatic_delta":"not computed"},
+      {"name":"stage-consistency grouping proposal", "quality":"unmeasured", "latency":"0.002 seconds to derive JSON proposal; not model time", "cost_usage":"unmeasured; billing unconfirmed", "label_trust":"derived from AI observations; no human truth", "resource":"unmeasured", "automatic_delta":"not computed"}
+    ]
+  },
+  "expanded_disclosures": {
+    "hypothesis_and_scope": [
+      "Separating observations from interval-grouping proposals makes brief-event/continuity tradeoffs inspectable; quality still needs fixed independent review criteria.",
+      "Completed frame count is not label quality. AI drafts differ from human review and independent evaluation. Local CPU decode success is not model/recipe analysis success. Old records are not refreshed as currently running."
+    ],
+    "fixed_hsv_comparison": {
+      "methods": [
+        {"run":"hsv3-fixed-v1/baseline", "quality":"0.4182 boundary F1", "denominator":"3 exposed development videos / 32 personally human-reviewed boundaries", "latency":"unmeasured"},
+        {"run":"hsv3-fixed-v1/mobile", "quality":"0.4286 boundary F1", "denominator":"3 exposed development videos / 32 personally human-reviewed boundaries", "latency":"unmeasured"},
+        {"run":"hsv3-fixed-v1/hsv_topK", "quality":"0.4048 boundary F1", "denominator":"3 exposed development videos / 32 personally human-reviewed boundaries", "latency":"57.3647 sec software decode + RGB64 resize + raw capture only; excludes separate probe/model/queue/publication; denominator 432 input-seconds / 432 sampled frames"}
+      ],
+      "interpretation_limits": ["Previously exposed human development set; no fresh holdout/final use.", "One-to-one boundary location F1 within +/-3 seconds.", "Non-generative local boundary algorithm variants; no provider model inference.", "No comparable same-clock latency/cost delta; cost and resources unmeasured."]
+    },
+    "ai_drafts": {
+      "records": [
+        {"run":"ai100-train-ab09-context-v1", "result":"38 actual image receipts; 4 segments with short-event ambiguity; unreviewed AI draft"},
+        {"run":"ai100-train-ab09-event-first-v2", "result":"38 actual images/PTS; all 38 material identities appearance-only; one rejected schema response preserved; 13 exact-string groups; unreviewed"}
+      ],
+      "provenance": "Same already-seen TRAIN video and conversation; prior draft/audit exposure retained, so not blind or causal prompt ablation. 38 original-PTS-aligned 1fps frames; exact SHA frame reuse; no label cache. Actual provider/model is unknown; requested gemini-3.8-flash / medium. No human semantic accuracy metric or normalized provider/billing/model end-to-end clock."
+    },
+    "grouping_proposal": {
+      "rule": "Frozen <=2-frame stage gap between same-stage identical-material transfer endpoints; no recognized event changes.",
+      "measurement": "0.002 seconds to read validated JSON/hash and derive candidate intervals only; denominator 38 unreviewed AI frame observations; no decode/model/service clock.",
+      "trust": "Derived proposal from AI assertions, no human truth; raw frame observations retained.",
+      "limits": "No semantic accuracy metric; no provider inference."
+    },
+    "complete_owner_report": "How can consistent cooking-stage context retain short material events without pause-driven oversegmentation? Event-first 38 frames preserved 16s material change but 13 raw groups; conservative unchanged-event grouping produced 7 candidate intervals. Both remain unreviewed. Bounded labeling complete; actual owner-scoped research registry publication verified. Same-session 38/38 SHA+PTS+image receipts PASS; all 38 appearance-only identities; one schema rejection+correction preserved. Actual research drafts 107/38 registered; owner GET/replay/role checks PASS. Publish frozen research and source-pinned reader/MR update; inspect typed OPS projection and preserve model-call/clock boundaries; no HSV adoption or human-quality claim."
+  },
+  "data_sources_page": {
+    "history_snapshot": "2026-10-19 15:59:47 KST",
+    "disclosure_highlights": [
+      "Historical 43-video settings: GPT-6-Luna at 2fps for 25, Gemini at 1fps for 17, and 1 unrecorded; this is separate from current research.",
+      "41/43 historical videos had matching original AI/app segments; remaining originals unresolved. 16/32 current CSV contents match the historical snapshot; the rest were not assumed identical and historical scores were not recalculated.",
+      "37 normalized timing values were reproduced from source. They are not full service E2E or SLA; differing runs/caches prevent treating medians as improvement.",
+      "Local runtime reads approved service request states, stage receipts, verified publication results and server-side 300-second unique-completion aggregates; historical labels/timings remain separate. CPU/GPU utilization and common final E2E/SLA remain unresolved."
+    ]
+  },
+  "local_runtime_page": {
+    "state": "로컬 실행 관측 미연결",
+    "connection": "127.0.0.1:8000; approved local profile; GET-only; no worker command. OPS credentials are requested to connect; credentials were not entered or inspected.",
+    "status": "Storage uncollected; requests/worker metrics and throughput absent; source freshness/heartbeat unknown; CPU/GPU usage unmeasured; general E2E/SLA not agreed.",
+    "visible_instruction": "5-second read polling is not a worker heartbeat SLA; original freshness or heartbeat unknown is not replaced by current time or zero.",
+    "next_navigation": "The page offers Local runtime OPS / connection for a current read-only observation after credential entry, plus History, Catalog, Methods and Data Sources."
+  },
+  "interaction_log": [
+    "Created a new dedicated Chrome tab at the requested URL; did not touch existing tabs.",
+    "Expanded comparison evidence; read expanded per-run conditions, denominators and limitations.",
+    "Expanded AI draft records and stage-grouping proposal details.",
+    "Expanded hypothesis/source scope and complete owner report.",
+    "Navigated to Data Sources and read its visible provenance disclosures.",
+    "Navigated to Local runtime OPS; found it disconnected and read its visible status and credentials prompt without entering credentials.",
+    "Returned to Research. No refresh, job, model, upload or service connection was triggered."
+  ],
+  "usability_findings": {
+    "what_it_is_for": "A local operations workspace that separates ongoing research comparisons, local execution observations and historical video metrics; it stresses measurement provenance and distinguishes unmeasured fields.",
+    "what_appears_to_be_happening_now": "No live research or runtime connection is established. Research shows a dated owner-exported snapshot, not a current run. Runtime is also disconnected and reports no collected state.",
+    "what_results_mean": "The 0.4048 F1 and 57.3647 seconds describe only a fixed-HSV diagnostic on previously exposed development videos; the other groups are AI drafts/proposals without human semantic accuracy. They do not establish model quality improvement or end-to-end service speed.",
+    "what_user_can_do_next": "Open per-group evidence, inspect hypothesis/scope and source disclosures, move to Runtime for a read-only connection, or visit historical/catalog/method pages. The Research card itself says model owner should update frozen data/code-reading/MR and operator should verify source/usage/clock boundaries.",
+    "unclear": [
+      "What exact action or owner will establish the Research API connection and show the newest record; the page only links to OPS for latest runtime observation.",
+      "The claim says 13 groups and 7 candidate intervals, but this page does not expose a direct side-by-side human-reviewed quality judgment of the two outputs.",
+      "A live connection requires OPS username/password, but no credentials were supplied, and the visitor cannot assess freshness or operational activity while disconnected.",
+      "The page states registration confirmation and 107/38 drafts in the complete report, but a first-time reader may not know what 107/38 means or how it relates to 38/38 frames."
+    ]
+  },
+  "screenshot": {"saved":false,"limitation":"The supported browser tool can display/capture a screenshot in-session but exposes no file-save operation. Per instruction, no data-URL or navigation workaround was attempted."}
+}

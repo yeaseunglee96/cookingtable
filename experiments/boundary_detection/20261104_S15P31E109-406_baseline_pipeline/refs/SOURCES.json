@@ -1,0 +1,26 @@
+{
+ "f5_reference_boundaries.json": {
+  "source": "origin/exp/S15P31E109-376-luna-reference-benchmark 403127cca6 (같은 바이트: 399b2a01c8 f5 고정 커밋) experiments/boundary_detection/20261102_ai100_luna_reference_benchmark/runs/ref/reference_boundaries.json",
+  "sha256": "9b1162b318b8fbf653752f96de6bd5f96cff649d9ccece06ecb856278be11c8d"
+ },
+ "f5_split.json": {
+  "source": "같은 브랜치 403127cca6 (= 399b2a01c8) .../20261102_ai100_luna_reference_benchmark/split.json",
+  "sha256": "47db94051a77a3d6f886915f250feded58d1a26add8f55e72d60ff0d56d77939"
+ },
+ "f5_test_gemma_posthoc.json": {
+  "source": "같은 브랜치 403127cca6 .../runs/test_gemma_posthoc/results.json",
+  "sha256": "b73041d52d78747deb446f1b037b119bfda739341fdf6e455f45837852e101e9"
+ },
+ "f5_test_random_upper.json": {
+  "source": "f5_test_gemma_posthoc.json의 table._upper·_random .v 값만 옮김(고정 기준 경계, 위쪽 기준 rr)",
+  "sha256": "55656d7e7e8002225de6181088fdfbf5f2e005073f056c63ae07fb2708f46801"
+ },
+ "r402_dev10_v1_base_calls.json": {
+  "source": "origin/exp/S15P31E109-402-feedback-loop a229dbb606 runs/dev10_v1/<클립>/calls/*_label_base·*_context_r0/receipt.json과 result.json(base 경계 수)을 모은 것",
+  "sha256": "4d8c0f88e1054b8beaf704faf18b45208530aa714e827d1b9710067a97113a11"
+ },
+ "_embeddings": {
+  "source": "origin/data/S15P31E109-400-ai100-egemma b0ad176b96 experiments/boundary_detection/20261103_S15P31E109-400_ai100_egemma/emb/*.npy (Git LFS)",
+  "note": "파일별 sha256은 runs/<id>/kts/<클립>.json emb_sha256"
+ }
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8">
+<title>S1 앞뒤 구간 비교 요약</title>
+<style>
+:root{--ink:#16323a;--muted:#5d6f75;--teal:#1b7a8c;--blue:#2677ee;--coral:#c05255;--bg:#eef3f4;--card:#fff;--line:#d9e3e5;--head:#e3eef0;--hl:#e6f2f4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Malgun Gothic","Noto Sans KR",sans-serif;width:1500px}
+.wrap{padding:40px 56px 28px;display:flex;flex-direction:column;gap:26px}
+h1{margin:0;font-size:34px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:15px;margin-top:10px;line-height:1.7}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.kpi{background:var(--head);border-radius:10px;padding:18px 26px}
+.kpi small{color:var(--muted);font-size:14px}
+.kpi b{display:block;font-size:30px;color:var(--teal);margin:6px 0}
+.kpi span{font-size:13px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 40px 22px}
+h2{margin:0 0 6px;font-size:22px}
+.desc{color:var(--muted);font-size:14px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+th{background:var(--head);font-weight:700;font-size:13.5px;padding:10px;border-bottom:1px solid var(--line)}
+td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:center}
+td:first-child{text-align:left}
+tr.p td{background:var(--hl);font-weight:700;color:var(--teal)}
+tr.t td:first-child{color:var(--coral)}
+.note{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.7}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+ol{margin:6px 0 0;padding-left:22px;font-size:15px;line-height:2}
+.src{font-size:12.5px;color:var(--muted)}
+</style>
+<div class="wrap">
+<div>
+  <h1>S1 전이 후보 검출 — 인접 비교 vs 앞뒤 5초 구간 비교</h1>
+  <div class="sub">2026.10.13 | 팀 LFS 영상 10편(볶음밥 9 · 스테이크 1) · 12.2시간 · 2fps 88,003장 | 근거: GEBD(Shou et al., ICCV 2021) 비지도 PA 방식<br>
+  기준 경계는 팀 1fps Luna 보정 라벨의 투입·덜어내기·외관 변화 2,036개(사람 정답 아님). 모든 방식에 분당 후보 3개, ±2초 안 일치 비율.</div>
+</div>
+<div class="kpis">
+  <div class="kpi"><small>재현율 (방법론 1 → 제안)</small><b>0.22 → 0.30</b><span>CLIP 앞뒤 비교 기준, +40% · HSV 10/10편, CLIP 9/10편 우세</span></div>
+  <div class="kpi"><small>짧은 재료 투입 재현율</small><b>0.14 → 0.24</b><span>팀 기존 실패 사례(투입 누락) 유형</span></div>
+  <div class="kpi"><small>새 모델 호출</small><b>0회</b><span>저장 특징만 사용 · 신호 계산 1시간 영상당 약 10초(CPU)</span></div>
+</div>
+
+<div class="card">
+  <h2>A. 회의록 방법론 1~3과 같은 조건 비교</h2>
+  <div class="desc">같은 영상 · 같은 후보 수 · 같은 기준 경계 · 방법론 1~3은 회의록·발표 설명대로 재구현</div>
+  <table>
+    <tr><th>방식</th><th>재현율 ±2초</th><th>재현율 ±5초</th><th>정밀도 ±2초</th><th>투입</th><th>덜어내기·세척</th><th>외관 변화</th></tr>
+    <tr class="t"><td>방법론 1 · 흑백 프레임 차분 상위 K</td><td>0.217</td><td>0.362</td><td>0.401</td><td>0.141</td><td>0.342</td><td>0.121</td></tr>
+    <tr class="t"><td>방법론 2 · 임베딩 군집 경계</td><td>0.160</td><td>0.278</td><td>0.349</td><td>0.131</td><td>0.167</td><td>0.162</td></tr>
+    <tr class="t"><td>방법론 3 · 1·2 예산 반반 결합</td><td>0.132</td><td>0.227</td><td>0.347</td><td>0.131</td><td>0.105</td><td>0.131</td></tr>
+    <tr><td>균등 간격 (무작위 수준)</td><td>0.198</td><td>0.362</td><td>0.350</td><td>0.219</td><td>0.194</td><td>0.204</td></tr>
+    <tr><td>ABD · 평활 후 인접 비교 (CVPR 2022)</td><td>0.169</td><td>0.269</td><td>0.390</td><td>0.134</td><td>0.220</td><td>0.185</td></tr>
+    <tr><td>Foote 노벨티 (ICME 2000)</td><td>0.272</td><td>0.417</td><td>0.433</td><td>0.180</td><td>0.392</td><td>0.239</td></tr>
+    <tr class="p"><td>제안 A · HSV 히스토그램 앞뒤 5초</td><td>0.297</td><td>0.440</td><td>0.466</td><td>0.214</td><td>0.433</td><td>0.261</td></tr>
+    <tr class="p"><td>제안 B · CLIP 임베딩 앞뒤 5초</td><td>0.303</td><td>0.458</td><td>0.456</td><td>0.236</td><td>0.361</td><td>0.275</td></tr>
+  </table>
+  <div class="note">투입·덜어내기·외관 변화는 ±2초 영상별 평균. 방법론 1~3은 같은 예산에서 균등 간격과 비슷하거나 낮음 — 상위 K가 볶는 구간에 몰림.</div>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <h2>B. 왜 좋아졌나 — 기여 분리</h2>
+    <div class="desc">점수와 선택 규칙을 하나씩 바꿈 · 재현율 ±2초</div>
+    <table>
+      <tr><th>점수 / 선택 규칙</th><th>상위 K·6초 간격</th><th>국소 NMS</th></tr>
+      <tr class="t"><td>흑백 인접 차분</td><td>0.217</td><td>0.224</td></tr>
+      <tr class="t"><td>HS+V 인접 비교</td><td>0.215</td><td>0.200</td></tr>
+      <tr class="t"><td>CLIP 인접 비교</td><td>0.238</td><td>0.243</td></tr>
+      <tr class="p"><td>HSV 앞뒤 비교</td><td>0.295</td><td>0.297</td></tr>
+      <tr class="p"><td>CLIP 앞뒤 비교</td><td>0.305</td><td>0.303</td></tr>
+    </table>
+    <div class="note">선택 규칙 효과 ≈ 0 · 특징 교체 +0.02 · <b>앞뒤 비교 +0.08</b>.<br>
+    볶는 구간 신호 백분위: 인접 차분 67(경계 68과 구분 안 됨) → 앞뒤 비교 55. 손·국자 움직임이 앞뒤 평균에서 상쇄됨.</div>
+  </div>
+  <div class="card">
+    <h2>C. 놓친 경계 1,411개의 원인</h2>
+    <div class="desc">제안 B 기준 · 분당 후보 3개</div>
+    <table>
+      <tr><th>원인</th><th>비율</th><th>해석</th></tr>
+      <tr><td>연속 사건이 한 봉우리로 합쳐짐</td><td>51%</td><td>5초 창보다 촘촘한 투입 · 봉우리가 2초 넘게 벗어남</td></tr>
+      <tr><td>봉우리는 있으나 예산 밖</td><td>38%</td><td>후보 수를 늘리면 회수 가능</td></tr>
+      <tr><td>신호 무반응</td><td>11%</td><td>특징이 변화를 못 봄</td></tr>
+    </table>
+    <div class="note">대표 사례: v1YP 1229~1234초 달걀 연속 투입 — 신호는 상위 20%로 반응했지만 위치를 못 짚음.<br>
+    ±5초로 보면 재현율 0.30 → 0.46: 놓친 것의 상당수는 "못 본 것"이 아니라 "위치 오차".</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>현재까지의 판단</h2>
+  <ol>
+    <li>S1 점수를 인접 비교에서 앞뒤 5초 평균 비교로 바꾸면 같은 후보 수로 경계를 약 40% 더 찾음. 개선 원인은 점수 계산 하나로 분리됨.</li>
+    <li>방법론 3식 예산 반반 결합은 손해(0.13). 결합은 점수 순위 평균으로(0.31).</li>
+    <li>한계: 기준이 Luna 라벨(사람 정답 아님) · 10편 중 9편이 같은 채널 볶음밥 · 창보다 촘촘한 연속 사건 미분리. 회사 정답 라벨로 재평가가 다음 단계.</li>
+  </ol>
+</div>
+<div class="src">자료: experiments/s1_two_window_20261013/ results.json · ablation.json · auc.json | 코드: run.py · ablation.py | 논문: arxiv.org/abs/2101.10511</div>
+</div>
+</html>

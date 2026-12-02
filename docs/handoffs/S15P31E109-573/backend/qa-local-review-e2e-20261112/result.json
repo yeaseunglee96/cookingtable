@@ -1,0 +1,1079 @@
+{
+  "status": "PASS",
+  "requests": [
+    {
+      "url": "/me",
+      "status": 200,
+      "body": null,
+      "response": {
+        "nickname": "검수시험",
+        "user_id": "00000000-0000-4000-8000-000000000574",
+        "badges": [],
+        "records": 0,
+        "points": 0
+      }
+    },
+    {
+      "url": "/reads/00000000-0000-4000-8000-000000000580/draft",
+      "status": 200,
+      "body": {
+        "steps": [
+          {
+            "label": "재료 손질",
+            "start_s": 0,
+            "end_s": 5
+          },
+          {
+            "label": "볶기",
+            "start_s": 5,
+            "end_s": 10
+          }
+        ],
+        "postprocess_version": "fixture",
+        "record_id": "review-fixture-record"
+      },
+      "response": {
+        "read_id": "00000000-0000-4000-8000-000000000580",
+        "steps_sha256": "70d39ce79cf5c8f4657f8136b1fa0df9055457cc5e24035642c7cf79a8f0b4a0",
+        "registered_at": "2026-11-12T01:09:17.968Z",
+        "duplicate": true
+      }
+    },
+    {
+      "url": "/me",
+      "status": 200,
+      "body": null,
+      "response": {
+        "nickname": "검수시험",
+        "user_id": "00000000-0000-4000-8000-000000000574",
+        "badges": [],
+        "records": 0,
+        "points": 0
+      }
+    },
+    {
+      "url": "/reads/00000000-0000-4000-8000-000000000580/reviews",
+      "status": 201,
+      "body": {
+        "client_review_id": "review-d0db6b0b-8c34-42fe-822c-fd20b8431b1e",
+        "read_id": "00000000-0000-4000-8000-000000000580",
+        "video_duration_s": 10,
+        "client_observed_at": "2026-11-12T01:10:47.187Z"
+      },
+      "response": {
+        "duration_source": "client_reported",
+        "video_identity_source": "unknown",
+        "review_id": "2c8ae5d2-1333-48de-b6ce-e0df423139d5",
+        "duplicate": false
+      }
+    },
+    {
+      "url": "/reviews/2c8ae5d2-1333-48de-b6ce-e0df423139d5",
+      "status": 200,
+      "body": null,
+      "response": {
+        "review_id": "2c8ae5d2-1333-48de-b6ce-e0df423139d5",
+        "read_id": "00000000-0000-4000-8000-000000000580",
+        "video_sha256": null,
+        "video_size_bytes": null,
+        "video_identity_source": "unknown",
+        "video_duration_s": 10,
+        "client_observed_at": "2026-11-12T01:10:47.187Z",
+        "created_at": "2026-11-12T01:10:47.262Z",
+        "previous_review_id": null,
+        "events": [],
+        "revisions": [],
+        "revision_audit_version": 1
+      }
+    },
+    {
+      "url": "/reviews/2c8ae5d2-1333-48de-b6ce-e0df423139d5/revisions",
+      "status": 201,
+      "body": {
+        "client_revision_id": "review-dd58bdc6-e086-4e6f-b4b6-6333bb6497c2",
+        "steps": [
+          {
+            "label": "양파 손질",
+            "start_s": 0.5,
+            "end_s": 4.5
+          }
+        ],
+        "changes": [
+          {
+            "client_change_id": "review-f1b64d56-2198-447a-96d8-4130b13dfc43",
+            "kind": "label_change",
+            "before": [
+              {
+                "label": "재료 손질",
+                "start_s": 0,
+                "end_s": 5
+              },
+              {
+                "label": "볶기",
+                "start_s": 5,
+                "end_s": 10
+              }
+            ],
+            "after": [
+              {
+                "label": "양파 손질",
+                "start_s": 0,
+                "end_s": 5
+              },
+              {
+                "label": "볶기",
+                "start_s": 5,
+                "end_s": 10
+              }
+            ]
+          },
+          {
+            "client_change_id": "review-9abbdc31-ad5f-43fd-9329-4cd518045fe3",
+            "kind": "boundary_move",
+            "before": [
+              {
+                "label": "양파 손질",
+                "start_s": 0,
+                "end_s": 5
+              },
+              {
+                "label": "볶기",
+                "start_s": 5,
+                "end_s": 10
+              }
+            ],
+            "after": [
+              {
+                "label": "양파 손질",
+                "start_s": 0,
+                "end_s": 4
+              },
+              {
+                "label": "볶기",
+                "start_s": 4,
+                "end_s": 10
+              }
+            ]
+          },
+          {
+            "client_change_id": "review-fb9e38de-3917-4673-baf0-5432e73a6e29",
+            "kind": "segment_move",
+            "before": [
+              {
+                "label": "양파 손질",
+                "start_s": 0,
+                "end_s": 4
+              },
+              {
+                "label": "볶기",
+                "start_s": 4,
+                "end_s": 10
+              }
+            ],
+            "after": [
+              {
+                "label": "양파 손질",
+                "start_s": 0.5,
+                "end_s": 4.5
+              },
+              {
+                "label": "볶기",
+                "start_s": 4.5,
+                "end_s": 10
+              }
+            ]
+          },
+          {
+            "client_change_id": "review-c1829792-8712-4941-8eef-9e3d696591f5",
+            "kind": "delete",
+            "before": [
+              {
+                "label": "양파 손질",
+                "start_s": 0.5,
+                "end_s": 4.5
+              },
+              {
+                "label": "볶기",
+                "start_s": 4.5,
+                "end_s": 10
+              }
+            ],
+            "after": [
+              {
+                "label": "양파 손질",
+                "start_s": 0.5,
+                "end_s": 4.5
+              }
+            ]
+          }
+        ]
+      },
+      "response": {
+        "duplicate": false,
+        "review_revision_id": "99a7e06b-437a-4d30-9139-4c6e18ce608f"
+      }
+    },
+    {
+      "url": "/me",
+      "status": 200,
+      "body": null,
+      "response": {
+        "nickname": "검수시험",
+        "user_id": "00000000-0000-4000-8000-000000000574",
+        "badges": [],
+        "records": 0,
+        "points": 0
+      }
+    },
+    {
+      "url": "/reviews/2c8ae5d2-1333-48de-b6ce-e0df423139d5",
+      "status": 200,
+      "body": null,
+      "response": {
+        "review_id": "2c8ae5d2-1333-48de-b6ce-e0df423139d5",
+        "read_id": "00000000-0000-4000-8000-000000000580",
+        "video_sha256": null,
+        "video_size_bytes": null,
+        "video_identity_source": "unknown",
+        "video_duration_s": 10,
+        "client_observed_at": "2026-11-12T01:10:47.187Z",
+        "created_at": "2026-11-12T01:10:47.262Z",
+        "previous_review_id": null,
+        "events": [],
+        "revisions": [
+          {
+            "review_revision_id": "99a7e06b-437a-4d30-9139-4c6e18ce608f",
+            "client_revision_id": "review-dd58bdc6-e086-4e6f-b4b6-6333bb6497c2",
+            "parent_revision_id": null,
+            "steps": [
+              {
+                "end_s": 4.5,
+                "label": "양파 손질",
+                "start_s": 0.5
+              }
+            ],
+            "changes": [
+              {
+                "kind": "label_change",
+                "after": [
+                  {
+                    "end_s": 5,
+                    "label": "양파 손질",
+                    "start_s": 0
+                  },
+                  {
+                    "end_s": 10,
+                    "label": "볶기",
+                    "start_s": 5
+                  }
+                ],
+                "before": [
+                  {
+                    "end_s": 5,
+                    "label": "재료 손질",
+                    "start_s": 0
+                  },
+                  {
+                    "end_s": 10,
+                    "label": "볶기",
+                    "start_s": 5
+                  }
+                ],
+                "client_change_id": "review-f1b64d56-2198-447a-96d8-4130b13dfc43"
+              },
+              {
+                "kind": "boundary_move",
+                "after": [
+                  {
+                    "end_s": 4,
+                    "label": "양파 손질",
+                    "start_s": 0
+                  },
+                  {
+                    "end_s": 10,
+                    "label": "볶기",
+                    "start_s": 4
+                  }
+                ],
+                "before": [
+                  {
+                    "end_s": 5,
+                    "label": "양파 손질",
+                    "start_s": 0
+                  },
+                  {
+                    "end_s": 10,
+                    "label": "볶기",
+                    "start_s": 5
+                  }
+                ],
+                "client_change_id": "review-9abbdc31-ad5f-43fd-9329-4cd518045fe3"
+              },
+              {
+                "kind": "segment_move",
+                "after": [
+                  {
+                    "end_s": 4.5,
+                    "label": "양파 손질",
+                    "start_s": 0.5
+                  },
+                  {
+                    "end_s": 10,
+                    "label": "볶기",
+                    "start_s": 4.5
+                  }
+                ],
+                "before": [
+                  {
+                    "end_s": 4,
+                    "label": "양파 손질",
+                    "start_s": 0
+                  },
+                  {
+                    "end_s": 10,
+                    "label": "볶기",
+                    "start_s": 4
+                  }
+                ],
+                "client_change_id": "review-fb9e38de-3917-4673-baf0-5432e73a6e29"
+              },
+              {
+                "kind": "delete",
+                "after": [
+                  {
+                    "end_s": 4.5,
+                    "label": "양파 손질",
+                    "start_s": 0.5
+                  }
+                ],
+                "before": [
+                  {
+                    "end_s": 4.5,
+                    "label": "양파 손질",
+                    "start_s": 0.5
+                  },
+                  {
+                    "end_s": 10,
+                    "label": "볶기",
+                    "start_s": 4.5
+                  }
+                ],
+                "client_change_id": "review-c1829792-8712-4941-8eef-9e3d696591f5"
+              }
+            ],
+            "created_at": "2026-11-12T01:10:47.292Z"
+          }
+        ],
+        "revision_audit_version": 1
+      }
+    },
+    {
+      "url": "/reviews/2c8ae5d2-1333-48de-b6ce-e0df423139d5/revisions",
+      "status": 200,
+      "body": {
+        "client_revision_id": "review-dd58bdc6-e086-4e6f-b4b6-6333bb6497c2",
+        "steps": [
+          {
+            "label": "양파 손질",
+            "start_s": 0.5,
+            "end_s": 4.5
+          }
+        ],
+        "changes": [
+          {
+            "client_change_id": "review-f1b64d56-2198-447a-96d8-4130b13dfc43",
+            "kind": "label_change",
+            "before": [
+              {
+                "label": "재료 손질",
+                "start_s": 0,
+                "end_s": 5
+              },
+              {
+                "label": "볶기",
+                "start_s": 5,
+                "end_s": 10
+              }
+            ],
+            "after": [
+              {
+                "label": "양파 손질",
+                "start_s": 0,
+                "end_s": 5
+              },
+              {
+                "label": "볶기",
+                "start_s": 5,
+                "end_s": 10
+              }
+            ]
+          },
+          {
+            "client_change_id": "review-9abbdc31-ad5f-43fd-9329-4cd518045fe3",
+            "kind": "boundary_move",
+            "before": [
+              {
+                "label": "양파 손질",
+                "start_s": 0,
+                "end_s": 5
+              },
+              {
+                "label": "볶기",
+                "start_s": 5,
+                "end_s": 10
+              }
+            ],
+            "after": [
+              {
+                "label": "양파 손질",
+                "start_s": 0,
+                "end_s": 4
+              },
+              {
+                "label": "볶기",
+                "start_s": 4,
+                "end_s": 10
+              }
+            ]
+          },
+          {
+            "client_change_id": "review-fb9e38de-3917-4673-baf0-5432e73a6e29",
+            "kind": "segment_move",
+            "before": [
+              {
+                "label": "양파 손질",
+                "start_s": 0,
+                "end_s": 4
+              },
+              {
+                "label": "볶기",
+                "start_s": 4,
+                "end_s": 10
+              }
+            ],
+            "after": [
+              {
+                "label": "양파 손질",
+                "start_s": 0.5,
+                "end_s": 4.5
+              },
+              {
+                "label": "볶기",
+                "start_s": 4.5,
+                "end_s": 10
+              }
+            ]
+          },
+          {
+            "client_change_id": "review-c1829792-8712-4941-8eef-9e3d696591f5",
+            "kind": "delete",
+            "before": [
+              {
+                "label": "양파 손질",
+                "start_s": 0.5,
+                "end_s": 4.5
+              },
+              {
+                "label": "볶기",
+                "start_s": 4.5,
+                "end_s": 10
+              }
+            ],
+            "after": [
+              {
+                "label": "양파 손질",
+                "start_s": 0.5,
+                "end_s": 4.5
+              }
+            ]
+          }
+        ]
+      },
+      "response": {
+        "duplicate": true,
+        "review_revision_id": "99a7e06b-437a-4d30-9139-4c6e18ce608f"
+      }
+    },
+    {
+      "url": "/reviews/2c8ae5d2-1333-48de-b6ce-e0df423139d5/events",
+      "status": 201,
+      "body": {
+        "client_event_id": "review-1c031002-b703-4491-889c-72a08d264d3d",
+        "kind": "corrected",
+        "review_revision_id": "99a7e06b-437a-4d30-9139-4c6e18ce608f"
+      },
+      "response": {
+        "event_id": "887ce796-b4ae-41dd-9e97-7de83162cf8c",
+        "duplicate": false,
+        "problem_seconds_union": null,
+        "video_duration_s": 10,
+        "reported_problem_frames_union": null,
+        "reported_frame_count": null,
+        "frame_ratio": null
+      }
+    },
+    {
+      "url": "/reviews/2c8ae5d2-1333-48de-b6ce-e0df423139d5",
+      "status": 200,
+      "body": null,
+      "response": {
+        "review_id": "2c8ae5d2-1333-48de-b6ce-e0df423139d5",
+        "read_id": "00000000-0000-4000-8000-000000000580",
+        "video_sha256": null,
+        "video_size_bytes": null,
+        "video_identity_source": "unknown",
+        "video_duration_s": 10,
+        "client_observed_at": "2026-11-12T01:10:47.187Z",
+        "created_at": "2026-11-12T01:10:47.262Z",
+        "previous_review_id": null,
+        "events": [
+          {
+            "event_id": "887ce796-b4ae-41dd-9e97-7de83162cf8c",
+            "client_event_id": "review-1c031002-b703-4491-889c-72a08d264d3d",
+            "kind": "corrected",
+            "payload": {
+              "review_revision_id": "99a7e06b-437a-4d30-9139-4c6e18ce608f"
+            },
+            "received_at": "2026-11-12T01:10:47.355Z"
+          }
+        ],
+        "revisions": [
+          {
+            "review_revision_id": "99a7e06b-437a-4d30-9139-4c6e18ce608f",
+            "client_revision_id": "review-dd58bdc6-e086-4e6f-b4b6-6333bb6497c2",
+            "parent_revision_id": null,
+            "steps": [
+              {
+                "end_s": 4.5,
+                "label": "양파 손질",
+                "start_s": 0.5
+              }
+            ],
+            "changes": [
+              {
+                "kind": "label_change",
+                "after": [
+                  {
+                    "end_s": 5,
+                    "label": "양파 손질",
+                    "start_s": 0
+                  },
+                  {
+                    "end_s": 10,
+                    "label": "볶기",
+                    "start_s": 5
+                  }
+                ],
+                "before": [
+                  {
+                    "end_s": 5,
+                    "label": "재료 손질",
+                    "start_s": 0
+                  },
+                  {
+                    "end_s": 10,
+                    "label": "볶기",
+                    "start_s": 5
+                  }
+                ],
+                "client_change_id": "review-f1b64d56-2198-447a-96d8-4130b13dfc43"
+              },
+              {
+                "kind": "boundary_move",
+                "after": [
+                  {
+                    "end_s": 4,
+                    "label": "양파 손질",
+                    "start_s": 0
+                  },
+                  {
+                    "end_s": 10,
+                    "label": "볶기",
+                    "start_s": 4
+                  }
+                ],
+                "before": [
+                  {
+                    "end_s": 5,
+                    "label": "양파 손질",
+                    "start_s": 0
+                  },
+                  {
+                    "end_s": 10,
+                    "label": "볶기",
+                    "start_s": 5
+                  }
+                ],
+                "client_change_id": "review-9abbdc31-ad5f-43fd-9329-4cd518045fe3"
+              },
+              {
+                "kind": "segment_move",
+                "after": [
+                  {
+                    "end_s": 4.5,
+                    "label": "양파 손질",
+                    "start_s": 0.5
+                  },
+                  {
+                    "end_s": 10,
+                    "label": "볶기",
+                    "start_s": 4.5
+                  }
+                ],
+                "before": [
+                  {
+                    "end_s": 4,
+                    "label": "양파 손질",
+                    "start_s": 0
+                  },
+                  {
+                    "end_s": 10,
+                    "label": "볶기",
+                    "start_s": 4
+                  }
+                ],
+                "client_change_id": "review-fb9e38de-3917-4673-baf0-5432e73a6e29"
+              },
+              {
+                "kind": "delete",
+                "after": [
+                  {
+                    "end_s": 4.5,
+                    "label": "양파 손질",
+                    "start_s": 0.5
+                  }
+                ],
+                "before": [
+                  {
+                    "end_s": 4.5,
+                    "label": "양파 손질",
+                    "start_s": 0.5
+                  },
+                  {
+                    "end_s": 10,
+                    "label": "볶기",
+                    "start_s": 4.5
+                  }
+                ],
+                "client_change_id": "review-c1829792-8712-4941-8eef-9e3d696591f5"
+              }
+            ],
+            "created_at": "2026-11-12T01:10:47.292Z"
+          }
+        ],
+        "revision_audit_version": 1
+      }
+    },
+    {
+      "url": "/me",
+      "status": 200,
+      "body": null,
+      "response": {
+        "nickname": "검수시험",
+        "user_id": "00000000-0000-4000-8000-000000000574",
+        "badges": [],
+        "records": 0,
+        "points": 0
+      }
+    },
+    {
+      "url": "/reads/00000000-0000-4000-8000-000000000580/draft",
+      "status": 200,
+      "body": {
+        "steps": [
+          {
+            "label": "재료 손질",
+            "start_s": 0,
+            "end_s": 5
+          },
+          {
+            "label": "볶기",
+            "start_s": 5,
+            "end_s": 10
+          }
+        ],
+        "postprocess_version": "fixture",
+        "record_id": "review-fixture-record"
+      },
+      "response": {
+        "read_id": "00000000-0000-4000-8000-000000000580",
+        "steps_sha256": "70d39ce79cf5c8f4657f8136b1fa0df9055457cc5e24035642c7cf79a8f0b4a0",
+        "registered_at": "2026-11-12T01:09:17.968Z",
+        "duplicate": true
+      }
+    },
+    {
+      "url": "/me",
+      "status": 200,
+      "body": null,
+      "response": {
+        "nickname": "검수시험",
+        "user_id": "00000000-0000-4000-8000-000000000574",
+        "badges": [],
+        "records": 0,
+        "points": 0
+      }
+    },
+    {
+      "url": "/reads/00000000-0000-4000-8000-000000000580/reviews",
+      "status": 201,
+      "body": {
+        "client_review_id": "review-e82d6275-bab0-48fa-be04-47726cd937c5",
+        "read_id": "00000000-0000-4000-8000-000000000580",
+        "video_duration_s": 10,
+        "client_observed_at": "2026-11-12T01:10:47.368Z",
+        "previous_review_id": "2c8ae5d2-1333-48de-b6ce-e0df423139d5"
+      },
+      "response": {
+        "duration_source": "client_reported",
+        "video_identity_source": "unknown",
+        "review_id": "57e1291d-5112-44eb-b9db-d65070b003db",
+        "duplicate": false
+      }
+    },
+    {
+      "url": "/reviews/57e1291d-5112-44eb-b9db-d65070b003db",
+      "status": 200,
+      "body": null,
+      "response": {
+        "review_id": "57e1291d-5112-44eb-b9db-d65070b003db",
+        "read_id": "00000000-0000-4000-8000-000000000580",
+        "video_sha256": null,
+        "video_size_bytes": null,
+        "video_identity_source": "unknown",
+        "video_duration_s": 10,
+        "client_observed_at": "2026-11-12T01:10:47.368Z",
+        "created_at": "2026-11-12T01:10:47.416Z",
+        "previous_review_id": "2c8ae5d2-1333-48de-b6ce-e0df423139d5",
+        "events": [],
+        "revisions": [],
+        "revision_audit_version": 1
+      }
+    },
+    {
+      "url": "/reviews/57e1291d-5112-44eb-b9db-d65070b003db/revisions",
+      "status": 201,
+      "body": {
+        "client_revision_id": "review-21d0ac1b-6bc6-4eda-a568-45843ad19e0c",
+        "steps": [
+          {
+            "label": "양파 다지기",
+            "start_s": 0.5,
+            "end_s": 4.5
+          }
+        ],
+        "parent_revision_id": "99a7e06b-437a-4d30-9139-4c6e18ce608f",
+        "changes": [
+          {
+            "client_change_id": "review-514c31b9-9e75-464f-b965-e758da4f5b3e",
+            "kind": "label_change",
+            "before": [
+              {
+                "label": "양파 손질",
+                "start_s": 0.5,
+                "end_s": 4.5
+              }
+            ],
+            "after": [
+              {
+                "label": "양파 다지기",
+                "start_s": 0.5,
+                "end_s": 4.5
+              }
+            ]
+          }
+        ]
+      },
+      "response": {
+        "duplicate": false,
+        "review_revision_id": "1d2ef6ed-b2f7-43c9-ab1d-5054eafdad79"
+      }
+    },
+    {
+      "url": "/reviews/57e1291d-5112-44eb-b9db-d65070b003db/events",
+      "status": 201,
+      "body": {
+        "client_event_id": "review-99bbaed2-9545-4bf1-a1f8-e8bcc7c23a61",
+        "kind": "corrected",
+        "review_revision_id": "1d2ef6ed-b2f7-43c9-ab1d-5054eafdad79"
+      },
+      "response": {
+        "event_id": "11bbe2a8-2fa9-492b-b381-41e3caa2256b",
+        "duplicate": false,
+        "problem_seconds_union": null,
+        "video_duration_s": 10,
+        "reported_problem_frames_union": null,
+        "reported_frame_count": null,
+        "frame_ratio": null
+      }
+    },
+    {
+      "url": "/reviews/57e1291d-5112-44eb-b9db-d65070b003db",
+      "status": 200,
+      "body": null,
+      "response": {
+        "review_id": "57e1291d-5112-44eb-b9db-d65070b003db",
+        "read_id": "00000000-0000-4000-8000-000000000580",
+        "video_sha256": null,
+        "video_size_bytes": null,
+        "video_identity_source": "unknown",
+        "video_duration_s": 10,
+        "client_observed_at": "2026-11-12T01:10:47.368Z",
+        "created_at": "2026-11-12T01:10:47.416Z",
+        "previous_review_id": "2c8ae5d2-1333-48de-b6ce-e0df423139d5",
+        "events": [
+          {
+            "event_id": "11bbe2a8-2fa9-492b-b381-41e3caa2256b",
+            "client_event_id": "review-99bbaed2-9545-4bf1-a1f8-e8bcc7c23a61",
+            "kind": "corrected",
+            "payload": {
+              "review_revision_id": "1d2ef6ed-b2f7-43c9-ab1d-5054eafdad79"
+            },
+            "received_at": "2026-11-12T01:10:47.462Z"
+          }
+        ],
+        "revisions": [
+          {
+            "review_revision_id": "1d2ef6ed-b2f7-43c9-ab1d-5054eafdad79",
+            "client_revision_id": "review-21d0ac1b-6bc6-4eda-a568-45843ad19e0c",
+            "parent_revision_id": "99a7e06b-437a-4d30-9139-4c6e18ce608f",
+            "steps": [
+              {
+                "end_s": 4.5,
+                "label": "양파 다지기",
+                "start_s": 0.5
+              }
+            ],
+            "changes": [
+              {
+                "kind": "label_change",
+                "after": [
+                  {
+                    "end_s": 4.5,
+                    "label": "양파 다지기",
+                    "start_s": 0.5
+                  }
+                ],
+                "before": [
+                  {
+                    "end_s": 4.5,
+                    "label": "양파 손질",
+                    "start_s": 0.5
+                  }
+                ],
+                "client_change_id": "review-514c31b9-9e75-464f-b965-e758da4f5b3e"
+              }
+            ],
+            "created_at": "2026-11-12T01:10:47.438Z"
+          }
+        ],
+        "revision_audit_version": 1
+      }
+    }
+  ],
+  "read": {
+    "review_id": "2c8ae5d2-1333-48de-b6ce-e0df423139d5",
+    "read_id": "00000000-0000-4000-8000-000000000580",
+    "video_sha256": null,
+    "video_size_bytes": null,
+    "video_identity_source": "unknown",
+    "video_duration_s": 10,
+    "client_observed_at": "2026-11-12T01:10:47.187Z",
+    "created_at": "2026-11-12T01:10:47.262Z",
+    "previous_review_id": null,
+    "events": [
+      {
+        "event_id": "887ce796-b4ae-41dd-9e97-7de83162cf8c",
+        "client_event_id": "review-1c031002-b703-4491-889c-72a08d264d3d",
+        "kind": "corrected",
+        "payload": {
+          "review_revision_id": "99a7e06b-437a-4d30-9139-4c6e18ce608f"
+        },
+        "received_at": "2026-11-12T01:10:47.355Z"
+      }
+    ],
+    "revisions": [
+      {
+        "review_revision_id": "99a7e06b-437a-4d30-9139-4c6e18ce608f",
+        "client_revision_id": "review-dd58bdc6-e086-4e6f-b4b6-6333bb6497c2",
+        "parent_revision_id": null,
+        "steps": [
+          {
+            "end_s": 4.5,
+            "label": "양파 손질",
+            "start_s": 0.5
+          }
+        ],
+        "changes": [
+          {
+            "kind": "label_change",
+            "after": [
+              {
+                "end_s": 5,
+                "label": "양파 손질",
+                "start_s": 0
+              },
+              {
+                "end_s": 10,
+                "label": "볶기",
+                "start_s": 5
+              }
+            ],
+            "before": [
+              {
+                "end_s": 5,
+                "label": "재료 손질",
+                "start_s": 0
+              },
+              {
+                "end_s": 10,
+                "label": "볶기",
+                "start_s": 5
+              }
+            ],
+            "client_change_id": "review-f1b64d56-2198-447a-96d8-4130b13dfc43"
+          },
+          {
+            "kind": "boundary_move",
+            "after": [
+              {
+                "end_s": 4,
+                "label": "양파 손질",
+                "start_s": 0
+              },
+              {
+                "end_s": 10,
+                "label": "볶기",
+                "start_s": 4
+              }
+            ],
+            "before": [
+              {
+                "end_s": 5,
+                "label": "양파 손질",
+                "start_s": 0
+              },
+              {
+                "end_s": 10,
+                "label": "볶기",
+                "start_s": 5
+              }
+            ],
+            "client_change_id": "review-9abbdc31-ad5f-43fd-9329-4cd518045fe3"
+          },
+          {
+            "kind": "segment_move",
+            "after": [
+              {
+                "end_s": 4.5,
+                "label": "양파 손질",
+                "start_s": 0.5
+              },
+              {
+                "end_s": 10,
+                "label": "볶기",
+                "start_s": 4.5
+              }
+            ],
+            "before": [
+              {
+                "end_s": 4,
+                "label": "양파 손질",
+                "start_s": 0
+              },
+              {
+                "end_s": 10,
+                "label": "볶기",
+                "start_s": 4
+              }
+            ],
+            "client_change_id": "review-fb9e38de-3917-4673-baf0-5432e73a6e29"
+          },
+          {
+            "kind": "delete",
+            "after": [
+              {
+                "end_s": 4.5,
+                "label": "양파 손질",
+                "start_s": 0.5
+              }
+            ],
+            "before": [
+              {
+                "end_s": 4.5,
+                "label": "양파 손질",
+                "start_s": 0.5
+              },
+              {
+                "end_s": 10,
+                "label": "볶기",
+                "start_s": 4.5
+              }
+            ],
+            "client_change_id": "review-c1829792-8712-4941-8eef-9e3d696591f5"
+          }
+        ],
+        "created_at": "2026-11-12T01:10:47.292Z"
+      }
+    ],
+    "revision_audit_version": 1
+  },
+  "read2": {
+    "review_id": "57e1291d-5112-44eb-b9db-d65070b003db",
+    "read_id": "00000000-0000-4000-8000-000000000580",
+    "video_sha256": null,
+    "video_size_bytes": null,
+    "video_identity_source": "unknown",
+    "video_duration_s": 10,
+    "client_observed_at": "2026-11-12T01:10:47.368Z",
+    "created_at": "2026-11-12T01:10:47.416Z",
+    "previous_review_id": "2c8ae5d2-1333-48de-b6ce-e0df423139d5",
+    "events": [
+      {
+        "event_id": "11bbe2a8-2fa9-492b-b381-41e3caa2256b",
+        "client_event_id": "review-99bbaed2-9545-4bf1-a1f8-e8bcc7c23a61",
+        "kind": "corrected",
+        "payload": {
+          "review_revision_id": "1d2ef6ed-b2f7-43c9-ab1d-5054eafdad79"
+        },
+        "received_at": "2026-11-12T01:10:47.462Z"
+      }
+    ],
+    "revisions": [
+      {
+        "review_revision_id": "1d2ef6ed-b2f7-43c9-ab1d-5054eafdad79",
+        "client_revision_id": "review-21d0ac1b-6bc6-4eda-a568-45843ad19e0c",
+        "parent_revision_id": "99a7e06b-437a-4d30-9139-4c6e18ce608f",
+        "steps": [
+          {
+            "end_s": 4.5,
+            "label": "양파 다지기",
+            "start_s": 0.5
+          }
+        ],
+        "changes": [
+          {
+            "kind": "label_change",
+            "after": [
+              {
+                "end_s": 4.5,
+                "label": "양파 다지기",
+                "start_s": 0.5
+              }
+            ],
+            "before": [
+              {
+                "end_s": 4.5,
+                "label": "양파 손질",
+                "start_s": 0.5
+              }
+            ],
+            "client_change_id": "review-514c31b9-9e75-464f-b965-e758da4f5b3e"
+          }
+        ],
+        "created_at": "2026-11-12T01:10:47.438Z"
+      }
+    ],
+    "revision_audit_version": 1
+  }
+}

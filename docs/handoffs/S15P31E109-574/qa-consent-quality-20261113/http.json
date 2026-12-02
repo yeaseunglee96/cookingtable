@@ -1,0 +1,855 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/app/v1/participation/document",
+    "status": 200,
+    "body": null,
+    "response": {
+      "sha256": "0d5370e233f7a3577ba4b4a76b6a21941ef4b421005e8dedd9e9ccec7e5b2982",
+      "version": "fixture-v1",
+      "items": [
+        "합성 시험 항목 1 — 실제 모집 문서 아님",
+        "합성 시험 항목 2 — 실제 개인정보 동의 아님",
+        "합성 시험 항목 3 — 유료 호출 없음"
+      ],
+      "campaign_id": "fixture-campaign"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/app/v1/participation/me",
+    "status": 200,
+    "body": null,
+    "response": {
+      "submissions": [],
+      "current_version": "fixture-v1",
+      "pledges": [],
+      "account_id": "00000000-0000-4000-8000-000000000574"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/app/v1/participation/me",
+    "status": 201,
+    "body": {
+      "client_event_id": "cd4f57ff-0fc9-445a-a046-a4dcf14295d5",
+      "campaign_id": "fixture-campaign",
+      "document_version": "fixture-v1",
+      "document_sha256": "0d5370e233f7a3577ba4b4a76b6a21941ef4b421005e8dedd9e9ccec7e5b2982",
+      "checked": [
+        true,
+        true,
+        true
+      ]
+    },
+    "response": {
+      "duplicate": false,
+      "id": "3f5ecf30-b508-4832-aac7-2a3bfc686a35",
+      "received_at": "2026-11-13T00:03:57.941Z"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/app/v1/participation/me",
+    "status": 200,
+    "body": null,
+    "response": {
+      "submissions": [],
+      "current_version": "fixture-v1",
+      "pledges": [
+        {
+          "document_version": "fixture-v1",
+          "items": [
+            "합성 시험 항목 1 — 실제 모집 문서 아님",
+            "합성 시험 항목 2 — 실제 개인정보 동의 아님",
+            "합성 시험 항목 3 — 유료 호출 없음"
+          ],
+          "received_at": "2026-11-13T00:03:57.941Z",
+          "checked": [
+            true,
+            true,
+            true
+          ],
+          "id": "3f5ecf30-b508-4832-aac7-2a3bfc686a35",
+          "document_sha256": "0d5370e233f7a3577ba4b4a76b6a21941ef4b421005e8dedd9e9ccec7e5b2982"
+        }
+      ],
+      "account_id": "00000000-0000-4000-8000-000000000574"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/app/v1/me/usage-consents",
+    "status": 200,
+    "body": null,
+    "response": {
+      "policy_version": "usage-2026-11-11-v1",
+      "purposes": [
+        {
+          "purpose": "testimonial_use",
+          "policy_text": "제가 남긴 후기를 IR 자료와 발표에 인용하는 데 사용해도 좋아요. 자료와 발표는 온라인을 포함해 공개될 수 있습니다. 동의하지 않아도 이용할 수 있고 언제든 철회할 수 있습니다. 철회 후 새 활용을 중단하며 이미 공개된 자료의 회수는 별도 확인이 필요합니다. 모델 학습과 데이터 판매는 포함되지 않습니다.",
+          "state": "unanswered",
+          "last_event": null
+        },
+        {
+          "purpose": "video_use",
+          "policy_text": "제가 따로 선택해 보낸 영상과 음성을 IR 자료와 발표에 사용하는 데 동의합니다. 자료와 발표는 온라인을 포함해 공개될 수 있습니다. 영상 전송과 공개는 별도 행동이며 동의만으로 이루어지지 않습니다. 동의하지 않아도 이용할 수 있고 언제든 철회할 수 있습니다. 철회 후 새 활용을 중단하며 이미 공개된 자료의 회수는 별도 확인이 필요합니다. 모델 학습과 데이터 판매는 포함되지 않습니다.",
+          "state": "unanswered",
+          "last_event": null
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/app/v1/me/usage-consents/testimonial_use",
+    "status": 201,
+    "body": {
+      "client_event_id": "add0de07-9cc4-42bd-b436-ef8c2a4f7338",
+      "state": "granted",
+      "policy_version": "usage-2026-11-11-v1"
+    },
+    "response": {
+      "event_id": "38a55092-3198-49b0-a110-7132d366d437",
+      "purpose": "testimonial_use",
+      "state": "granted",
+      "seq": 1,
+      "received_at": "2026-11-13T00:03:59.158Z",
+      "duplicate": false
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/app/v1/me/usage-consents/video_use",
+    "status": 201,
+    "body": {
+      "client_event_id": "13041c39-3613-4321-8b1b-97d9312cc096",
+      "state": "withdrawn",
+      "policy_version": "usage-2026-11-11-v1"
+    },
+    "response": {
+      "event_id": "2b4c23d5-b8a9-4ab7-b7ae-a4f61a486b15",
+      "purpose": "video_use",
+      "state": "withdrawn",
+      "seq": 1,
+      "received_at": "2026-11-13T00:03:59.177Z",
+      "duplicate": false
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/app/v1/me/usage-consents",
+    "status": 200,
+    "body": null,
+    "response": {
+      "policy_version": "usage-2026-11-11-v1",
+      "purposes": [
+        {
+          "purpose": "testimonial_use",
+          "policy_text": "제가 남긴 후기를 IR 자료와 발표에 인용하는 데 사용해도 좋아요. 자료와 발표는 온라인을 포함해 공개될 수 있습니다. 동의하지 않아도 이용할 수 있고 언제든 철회할 수 있습니다. 철회 후 새 활용을 중단하며 이미 공개된 자료의 회수는 별도 확인이 필요합니다. 모델 학습과 데이터 판매는 포함되지 않습니다.",
+          "state": "granted",
+          "last_event": {
+            "decision": "granted",
+            "seq": 1,
+            "policy_version": "usage-2026-11-11-v1",
+            "received_at": "2026-11-13T00:03:59.158Z"
+          }
+        },
+        {
+          "purpose": "video_use",
+          "policy_text": "제가 따로 선택해 보낸 영상과 음성을 IR 자료와 발표에 사용하는 데 동의합니다. 자료와 발표는 온라인을 포함해 공개될 수 있습니다. 영상 전송과 공개는 별도 행동이며 동의만으로 이루어지지 않습니다. 동의하지 않아도 이용할 수 있고 언제든 철회할 수 있습니다. 철회 후 새 활용을 중단하며 이미 공개된 자료의 회수는 별도 확인이 필요합니다. 모델 학습과 데이터 판매는 포함되지 않습니다.",
+          "state": "withdrawn",
+          "last_event": {
+            "decision": "withdrawn",
+            "seq": 1,
+            "policy_version": "usage-2026-11-11-v1",
+            "received_at": "2026-11-13T00:03:59.177Z"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/app/v1/me/usage-consents",
+    "status": 200,
+    "body": null,
+    "response": {
+      "policy_version": "usage-2026-11-11-v1",
+      "purposes": [
+        {
+          "purpose": "testimonial_use",
+          "policy_text": "제가 남긴 후기를 IR 자료와 발표에 인용하는 데 사용해도 좋아요. 자료와 발표는 온라인을 포함해 공개될 수 있습니다. 동의하지 않아도 이용할 수 있고 언제든 철회할 수 있습니다. 철회 후 새 활용을 중단하며 이미 공개된 자료의 회수는 별도 확인이 필요합니다. 모델 학습과 데이터 판매는 포함되지 않습니다.",
+          "state": "granted",
+          "last_event": {
+            "decision": "granted",
+            "seq": 1,
+            "policy_version": "usage-2026-11-11-v1",
+            "received_at": "2026-11-13T00:03:59.158Z"
+          }
+        },
+        {
+          "purpose": "video_use",
+          "policy_text": "제가 따로 선택해 보낸 영상과 음성을 IR 자료와 발표에 사용하는 데 동의합니다. 자료와 발표는 온라인을 포함해 공개될 수 있습니다. 영상 전송과 공개는 별도 행동이며 동의만으로 이루어지지 않습니다. 동의하지 않아도 이용할 수 있고 언제든 철회할 수 있습니다. 철회 후 새 활용을 중단하며 이미 공개된 자료의 회수는 별도 확인이 필요합니다. 모델 학습과 데이터 판매는 포함되지 않습니다.",
+          "state": "withdrawn",
+          "last_event": {
+            "decision": "withdrawn",
+            "seq": 1,
+            "policy_version": "usage-2026-11-11-v1",
+            "received_at": "2026-11-13T00:03:59.177Z"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/app/v1/me/usage-consents/testimonial_use",
+    "status": 201,
+    "body": {
+      "client_event_id": "d1ecf57c-eeda-4238-a301-c2554f6f1179",
+      "state": "withdrawn",
+      "policy_version": "usage-2026-11-11-v1"
+    },
+    "response": {
+      "event_id": "7646e601-4d0b-48de-81bc-84a496d16566",
+      "purpose": "testimonial_use",
+      "state": "withdrawn",
+      "seq": 2,
+      "received_at": "2026-11-13T00:04:00.542Z",
+      "duplicate": false
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/app/v1/me/usage-consents/video_use",
+    "status": 201,
+    "body": {
+      "client_event_id": "4ba8ff79-4571-4e6d-bc53-22577b16b7f7",
+      "state": "withdrawn",
+      "policy_version": "usage-2026-11-11-v1"
+    },
+    "response": {
+      "event_id": "784d5b08-cdf8-443d-9b77-5c5109ae66d3",
+      "purpose": "video_use",
+      "state": "withdrawn",
+      "seq": 2,
+      "received_at": "2026-11-13T00:04:00.554Z",
+      "duplicate": false
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/app/v1/me/usage-consents",
+    "status": 200,
+    "body": null,
+    "response": {
+      "policy_version": "usage-2026-11-11-v1",
+      "purposes": [
+        {
+          "purpose": "testimonial_use",
+          "policy_text": "제가 남긴 후기를 IR 자료와 발표에 인용하는 데 사용해도 좋아요. 자료와 발표는 온라인을 포함해 공개될 수 있습니다. 동의하지 않아도 이용할 수 있고 언제든 철회할 수 있습니다. 철회 후 새 활용을 중단하며 이미 공개된 자료의 회수는 별도 확인이 필요합니다. 모델 학습과 데이터 판매는 포함되지 않습니다.",
+          "state": "withdrawn",
+          "last_event": {
+            "decision": "withdrawn",
+            "seq": 2,
+            "policy_version": "usage-2026-11-11-v1",
+            "received_at": "2026-11-13T00:04:00.542Z"
+          }
+        },
+        {
+          "purpose": "video_use",
+          "policy_text": "제가 따로 선택해 보낸 영상과 음성을 IR 자료와 발표에 사용하는 데 동의합니다. 자료와 발표는 온라인을 포함해 공개될 수 있습니다. 영상 전송과 공개는 별도 행동이며 동의만으로 이루어지지 않습니다. 동의하지 않아도 이용할 수 있고 언제든 철회할 수 있습니다. 철회 후 새 활용을 중단하며 이미 공개된 자료의 회수는 별도 확인이 필요합니다. 모델 학습과 데이터 판매는 포함되지 않습니다.",
+          "state": "withdrawn",
+          "last_event": {
+            "decision": "withdrawn",
+            "seq": 2,
+            "policy_version": "usage-2026-11-11-v1",
+            "received_at": "2026-11-13T00:04:00.554Z"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/app/v1/me",
+    "status": 200,
+    "body": null,
+    "response": {
+      "user_id": "00000000-0000-4000-8000-000000000574",
+      "badges": [],
+      "records": 1,
+      "points": 0,
+      "nickname": "검수시험"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/app/v1/client-errors",
+    "status": 202,
+    "body": {
+      "where": "draft.reopen",
+      "message": "scheme=http exists=true steps=2",
+      "app_version": "0.4.0",
+      "platform": "web"
+    },
+    "response": {
+      "logged": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/app/v1/reads/00000000-0000-4000-8000-000000000573/draft",
+    "status": 200,
+    "body": {
+      "steps": [
+        {
+          "label": "재료 손질",
+          "start_s": 0,
+          "end_s": 5
+        },
+        {
+          "label": "볶기",
+          "start_s": 5,
+          "end_s": 10
+        }
+      ],
+      "postprocess_version": "fixture",
+      "record_id": "review-fixture-record",
+      "shown_at": "2026-11-13T00:00:00Z"
+    },
+    "response": {
+      "read_id": "00000000-0000-4000-8000-000000000573",
+      "steps_sha256": "70d39ce79cf5c8f4657f8136b1fa0df9055457cc5e24035642c7cf79a8f0b4a0",
+      "registered_at": "2026-11-13T00:02:48.409Z",
+      "duplicate": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/app/v1/me",
+    "status": 200,
+    "body": null,
+    "response": {
+      "user_id": "00000000-0000-4000-8000-000000000574",
+      "badges": [],
+      "records": 1,
+      "points": 0,
+      "nickname": "검수시험"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/app/v1/reads/00000000-0000-4000-8000-000000000573/reviews",
+    "status": 201,
+    "body": {
+      "client_review_id": "review-e88736b5-691f-4dfc-928a-3f437d3ddb52",
+      "read_id": "00000000-0000-4000-8000-000000000573",
+      "video_duration_s": 10,
+      "client_observed_at": "2026-11-13T00:04:01.262Z"
+    },
+    "response": {
+      "duration_source": "client_reported",
+      "video_identity_source": "unknown",
+      "review_id": "f3c540ba-0f2f-48a3-9e6d-f2b27c079072",
+      "duplicate": false
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/app/v1/missions/current",
+    "status": 200,
+    "body": null,
+    "response": [
+      {
+        "hint": "라면·파스타·우동 등 면 요리 찍기",
+        "my_progress": 0,
+        "points": 200,
+        "participants": 0,
+        "goal": 1,
+        "title": "면 요리",
+        "id": "noodle"
+      },
+      {
+        "hint": "볶음밥·필라프·리조또를 두 번 기록하기",
+        "my_progress": 0,
+        "points": 250,
+        "participants": 0,
+        "goal": 2,
+        "title": "볶음밥 두 번",
+        "id": "rice"
+      },
+      {
+        "hint": "국·탕·수프를 찍기",
+        "my_progress": 0,
+        "points": 300,
+        "participants": 0,
+        "goal": 1,
+        "title": "국물 요리",
+        "id": "soup"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/app/v1/me",
+    "status": 200,
+    "body": null,
+    "response": {
+      "user_id": "00000000-0000-4000-8000-000000000574",
+      "badges": [],
+      "records": 1,
+      "points": 0,
+      "nickname": "검수시험"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/app/v1/reads/00000000-0000-4000-8000-000000000573/draft",
+    "status": 200,
+    "body": {
+      "steps": [
+        {
+          "label": "재료 손질",
+          "start_s": 0,
+          "end_s": 5
+        },
+        {
+          "label": "볶기",
+          "start_s": 5,
+          "end_s": 10
+        }
+      ],
+      "postprocess_version": "fixture",
+      "record_id": "review-fixture-record",
+      "shown_at": "2026-11-13T00:00:00Z"
+    },
+    "response": {
+      "read_id": "00000000-0000-4000-8000-000000000573",
+      "steps_sha256": "70d39ce79cf5c8f4657f8136b1fa0df9055457cc5e24035642c7cf79a8f0b4a0",
+      "registered_at": "2026-11-13T00:02:48.409Z",
+      "duplicate": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/app/v1/records/review-fixture-record/ratings",
+    "status": 201,
+    "body": {
+      "client_rating_id": "rate-review-fixture-record-mwe7s5mt-qc5n1b19",
+      "scale": 5,
+      "rating_schema": "segment_label_v1",
+      "segment_score": 2,
+      "label_score": 4,
+      "reasons": [],
+      "rated_at": "2026-11-13T00:04:02.309Z",
+      "rated_revision": 1,
+      "app_version": "0.4.0",
+      "read_id": "00000000-0000-4000-8000-000000000573"
+    },
+    "response": {
+      "rating_id": "001dd3d5-9d72-4061-9315-f42094485f13",
+      "received_at": "2026-11-13T00:04:02.391Z",
+      "train_consent_at_rating": false,
+      "score": null,
+      "scale": 5,
+      "segment_score": 2,
+      "label_score": 4,
+      "rating_schema": "segment_label_v1",
+      "read_id": "00000000-0000-4000-8000-000000000573",
+      "rated_revision": 1,
+      "duplicate": false
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/app/v1/me",
+    "status": 200,
+    "body": null,
+    "response": {
+      "user_id": "00000000-0000-4000-8000-000000000574",
+      "badges": [],
+      "records": 1,
+      "points": 0,
+      "nickname": "검수시험"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/app/v1/reviews/f3c540ba-0f2f-48a3-9e6d-f2b27c079072",
+    "status": 200,
+    "body": null,
+    "response": {
+      "review_id": "f3c540ba-0f2f-48a3-9e6d-f2b27c079072",
+      "read_id": "00000000-0000-4000-8000-000000000573",
+      "video_sha256": null,
+      "video_size_bytes": null,
+      "video_identity_source": "unknown",
+      "video_duration_s": 10.0,
+      "client_observed_at": "2026-11-13T00:04:01.262Z",
+      "created_at": "2026-11-13T00:04:01.542Z",
+      "previous_review_id": null,
+      "events": [],
+      "revisions": [],
+      "revision_audit_version": 1,
+      "timestamp_audit_version": 1
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/app/v1/reviews/f3c540ba-0f2f-48a3-9e6d-f2b27c079072/revisions",
+    "status": 201,
+    "body": {
+      "client_revision_id": "review-7c22b4b9-b05e-4d35-81d3-6bbad0762563",
+      "steps": [
+        {
+          "label": "양파 손질 QA",
+          "start_s": 0.5,
+          "end_s": 5.5
+        },
+        {
+          "label": "볶기",
+          "start_s": 5.5,
+          "end_s": 10
+        }
+      ],
+      "changes": [
+        {
+          "client_change_id": "review-a727eaf2-c3ab-4d11-9169-6d10b51cccc6",
+          "client_changed_at": "2026-11-13T00:04:03.653Z",
+          "kind": "label_change",
+          "before": [
+            {
+              "label": "재료 손질",
+              "start_s": 0,
+              "end_s": 5
+            },
+            {
+              "label": "볶기",
+              "start_s": 5,
+              "end_s": 10
+            }
+          ],
+          "after": [
+            {
+              "label": "양파 손질 QA",
+              "start_s": 0,
+              "end_s": 5
+            },
+            {
+              "label": "볶기",
+              "start_s": 5,
+              "end_s": 10
+            }
+          ]
+        },
+        {
+          "client_change_id": "review-1339b807-644e-4479-9dc0-2c5be67cbb7f",
+          "client_changed_at": "2026-11-13T00:04:03.705Z",
+          "kind": "segment_move",
+          "before": [
+            {
+              "label": "양파 손질 QA",
+              "start_s": 0,
+              "end_s": 5
+            },
+            {
+              "label": "볶기",
+              "start_s": 5,
+              "end_s": 10
+            }
+          ],
+          "after": [
+            {
+              "label": "양파 손질 QA",
+              "start_s": 0.5,
+              "end_s": 5.5
+            },
+            {
+              "label": "볶기",
+              "start_s": 5.5,
+              "end_s": 10
+            }
+          ]
+        }
+      ]
+    },
+    "response": {
+      "duplicate": false,
+      "review_revision_id": "726518f7-a9df-4b40-8900-eb685885dddc"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/app/v1/reviews/f3c540ba-0f2f-48a3-9e6d-f2b27c079072/events",
+    "status": 201,
+    "body": {
+      "client_event_id": "review-18d481f2-8ef3-4d60-96fc-f88e8c5a2893",
+      "kind": "corrected",
+      "review_revision_id": "726518f7-a9df-4b40-8900-eb685885dddc"
+    },
+    "response": {
+      "event_id": "e32ead76-c0b7-459e-b92e-efb8187c2563",
+      "duplicate": false,
+      "problem_seconds_union": null,
+      "video_duration_s": 10.0,
+      "reported_problem_frames_union": null,
+      "reported_frame_count": null,
+      "frame_ratio": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/app/v1/client-errors",
+    "status": 202,
+    "body": {
+      "where": "draft.reopen",
+      "message": "scheme=http exists=true steps=2",
+      "app_version": "0.4.0",
+      "platform": "web"
+    },
+    "response": {
+      "logged": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/app/v1/me",
+    "status": 200,
+    "body": null,
+    "response": {
+      "user_id": "00000000-0000-4000-8000-000000000574",
+      "badges": [],
+      "records": 1,
+      "points": 0,
+      "nickname": "검수시험"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/app/v1/missions/current",
+    "status": 200,
+    "body": null,
+    "response": [
+      {
+        "hint": "라면·파스타·우동 등 면 요리 찍기",
+        "my_progress": 0,
+        "points": 200,
+        "participants": 0,
+        "goal": 1,
+        "title": "면 요리",
+        "id": "noodle"
+      },
+      {
+        "hint": "볶음밥·필라프·리조또를 두 번 기록하기",
+        "my_progress": 0,
+        "points": 250,
+        "participants": 0,
+        "goal": 2,
+        "title": "볶음밥 두 번",
+        "id": "rice"
+      },
+      {
+        "hint": "국·탕·수프를 찍기",
+        "my_progress": 0,
+        "points": 300,
+        "participants": 0,
+        "goal": 1,
+        "title": "국물 요리",
+        "id": "soup"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/app/v1/me",
+    "status": 200,
+    "body": null,
+    "response": {
+      "user_id": "00000000-0000-4000-8000-000000000574",
+      "badges": [],
+      "records": 1,
+      "points": 0,
+      "nickname": "검수시험"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/app/v1/reads/00000000-0000-4000-8000-000000000573/draft",
+    "status": 200,
+    "body": {
+      "steps": [
+        {
+          "label": "재료 손질",
+          "start_s": 0,
+          "end_s": 5
+        },
+        {
+          "label": "볶기",
+          "start_s": 5,
+          "end_s": 10
+        }
+      ],
+      "postprocess_version": "fixture",
+      "record_id": "review-fixture-record",
+      "shown_at": "2026-11-13T00:00:00Z"
+    },
+    "response": {
+      "read_id": "00000000-0000-4000-8000-000000000573",
+      "steps_sha256": "70d39ce79cf5c8f4657f8136b1fa0df9055457cc5e24035642c7cf79a8f0b4a0",
+      "registered_at": "2026-11-13T00:02:48.409Z",
+      "duplicate": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/app/v1/client-errors",
+    "status": 202,
+    "body": {
+      "where": "draft.reopen",
+      "message": "scheme=http exists=true steps=2",
+      "app_version": "0.4.0",
+      "platform": "web"
+    },
+    "response": {
+      "logged": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/app/v1/me",
+    "status": 200,
+    "body": null,
+    "response": {
+      "user_id": "00000000-0000-4000-8000-000000000575",
+      "badges": [],
+      "records": 0,
+      "points": 0,
+      "nickname": "다른시험자"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/app/v1/missions/current",
+    "status": 200,
+    "body": null,
+    "response": [
+      {
+        "hint": "라면·파스타·우동 등 면 요리 찍기",
+        "my_progress": 0,
+        "points": 200,
+        "participants": 0,
+        "goal": 1,
+        "title": "면 요리",
+        "id": "noodle"
+      },
+      {
+        "hint": "볶음밥·필라프·리조또를 두 번 기록하기",
+        "my_progress": 0,
+        "points": 250,
+        "participants": 0,
+        "goal": 2,
+        "title": "볶음밥 두 번",
+        "id": "rice"
+      },
+      {
+        "hint": "국·탕·수프를 찍기",
+        "my_progress": 0,
+        "points": 300,
+        "participants": 0,
+        "goal": 1,
+        "title": "국물 요리",
+        "id": "soup"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/app/v1/me",
+    "status": 200,
+    "body": null,
+    "response": {
+      "user_id": "00000000-0000-4000-8000-000000000575",
+      "badges": [],
+      "records": 0,
+      "points": 0,
+      "nickname": "다른시험자"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/app/v1/client-errors",
+    "status": 202,
+    "body": {
+      "where": "draft.reopen",
+      "message": "scheme=http exists=true steps=2",
+      "app_version": "0.4.0",
+      "platform": "web"
+    },
+    "response": {
+      "logged": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/app/v1/me",
+    "status": 200,
+    "body": null,
+    "response": {
+      "user_id": "00000000-0000-4000-8000-000000000574",
+      "badges": [],
+      "records": 1,
+      "points": 0,
+      "nickname": "검수시험"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/app/v1/missions/current",
+    "status": 200,
+    "body": null,
+    "response": [
+      {
+        "hint": "라면·파스타·우동 등 면 요리 찍기",
+        "my_progress": 0,
+        "points": 200,
+        "participants": 0,
+        "goal": 1,
+        "title": "면 요리",
+        "id": "noodle"
+      },
+      {
+        "hint": "볶음밥·필라프·리조또를 두 번 기록하기",
+        "my_progress": 0,
+        "points": 250,
+        "participants": 0,
+        "goal": 2,
+        "title": "볶음밥 두 번",
+        "id": "rice"
+      },
+      {
+        "hint": "국·탕·수프를 찍기",
+        "my_progress": 0,
+        "points": 300,
+        "participants": 0,
+        "goal": 1,
+        "title": "국물 요리",
+        "id": "soup"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/app/v1/me",
+    "status": 200,
+    "body": null,
+    "response": {
+      "user_id": "00000000-0000-4000-8000-000000000574",
+      "badges": [],
+      "records": 1,
+      "points": 0,
+      "nickname": "검수시험"
+    }
+  }
+]

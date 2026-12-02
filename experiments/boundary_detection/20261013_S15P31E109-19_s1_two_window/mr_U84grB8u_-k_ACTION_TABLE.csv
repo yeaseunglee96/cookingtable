@@ -1,0 +1,25 @@
+﻿start_seconds,end_seconds,start,end,action_code,action,kind
+4.4,9.6,00:04.40,00:09.60,pan_reposition,Reposition the closed pan,action
+12.4,13.6,00:12.40,00:13.60,lid_open,Open the empty pan,action
+17.6,20.8,00:17.60,00:20.80,oil_addition,Add/spread oil with a spoon,action
+22.8,23.6,00:22.80,00:23.60,lid_close,Close the pan,action
+23.6,29.2,00:23.60,00:29.20,closed_pan_wait,Wait with the pan closed (preheating stage),state
+29.2,30.4,00:29.20,00:30.40,lid_open,Reopen the pan,action
+39.6,42.0,00:39.60,00:42.00,steak_addition,Place and position raw steak with tongs,action
+46.4,50.4,00:46.40,00:50.40,salt_seasoning,Prepare salt container and season steak,action
+52.0,55.2,00:52.00,00:55.20,pepper_seasoning,Prepare pepper container and season steak,action
+57.2,57.6,00:57.20,00:57.60,lid_close,Close the pan over the steak,action
+57.6,70.8,00:57.60,01:10.80,covered_cooking_wait,Covered cooking/waiting,state
+70.8,72.0,01:10.80,01:12.00,closed_pan_turn,Turn the closed double-sided pan over,action
+74.4,74.8,01:14.40,01:14.80,lid_open,Open the pan; browned steak is revealed,action
+78.4,81.6,01:18.40,01:21.60,salt_seasoning,Prepare salt container and season again,action
+83.6,86.8,01:23.60,01:26.80,pepper_seasoning,Prepare pepper container and season again,action
+88.8,90.4,01:28.80,01:30.40,steak_reposition,Adjust/reposition steak with tongs; no complete flip verified,action
+92.48,92.8,01:32.48,01:32.80,lid_close,Close the pan again,action
+92.8,104.0,01:32.80,01:44.00,covered_cooking_wait,Covered cooking/waiting,state
+104.0,104.8,01:44.00,01:44.80,lid_open,Open the pan again,action
+110.8,111.6,01:50.80,01:51.60,cutting_prepare,Position fork and knife on steak,action
+111.6,124.4,01:51.60,02:04.40,steak_cut,Cut steak using knife and fork,action
+124.4,126.8,02:04.40,02:06.80,interior_display,Lift/rotate a cut portion to show its interior,action
+126.8,128.4,02:06.80,02:08.40,cut_steak_reposition,Lower/reposition the cut portion,action
+128.4,134.8,02:08.40,02:14.80,finished_display,Finished cut steak displayed in pan,state

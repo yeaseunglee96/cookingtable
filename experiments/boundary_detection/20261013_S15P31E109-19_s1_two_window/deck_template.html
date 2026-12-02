@@ -1,0 +1,228 @@
+<title>S1 앞뒤 구간 비교 실험</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 팀 발표 장표(로보터블 기업연계)의 토큰을 이어받은 세로 스크롤형 16:9 슬라이드 묶음 */
+:root{
+  --ink:#191f28; --muted:#626d7b; --blue:#2677ee; --mint:#00836d; --coral:#c05255; --amber:#d9961a;
+  --soft:#f5f6f8; --line:#dfe3e8; --bg:#e9ecf0; --card:#ffffff;
+  --sans:Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ink:#e8ebf0; --muted:#9aa4b2; --blue:#6aa6ff; --mint:#3fc3a6; --coral:#ef8a8c; --amber:#f0b44a;
+  --soft:#1f242c; --line:#333a45; --bg:#12151a; --card:#181c22; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ink:#e8ebf0; --muted:#9aa4b2; --blue:#6aa6ff; --mint:#3fc3a6; --coral:#ef8a8c; --amber:#f0b44a;
+  --soft:#1f242c; --line:#333a45; --bg:#12151a; --card:#181c22; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;margin:0}
+main{display:flex;flex-direction:column;gap:28px;padding-block:28px;padding-inline:16px;max-width:1180px;margin:0 auto}
+.slide{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(22px,4vw,56px);min-width:0;display:flex;flex-direction:column;gap:22px}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+h1,h2{margin:0;text-wrap:balance;letter-spacing:-.02em;line-height:1.25}
+h1{font-size:clamp(30px,4.4vw,52px);font-weight:800}
+h2{font-size:clamp(23px,3vw,34px);font-weight:800}
+h3{margin:0;font-size:18px}
+p{margin:0;max-width:68ch}
+.lead{font-size:clamp(17px,1.8vw,21px);color:var(--muted)}
+.hl{color:var(--blue)} .bad{color:var(--coral)} .ok{color:var(--mint)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.kpi{border-top:2px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.kpi b{font-size:clamp(28px,3.6vw,42px);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi span{color:var(--muted);font-size:14px}
+.kpi.prop{border-top-color:var(--blue)} .kpi.prop b{color:var(--blue)}
+.kpi.team{border-top-color:var(--coral)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+.cols>*{min-width:0}
+.note{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;max-width:none}
+.chartbox{overflow-x:auto}
+svg.chart{width:100%;min-width:560px;height:auto;display:block;font-family:var(--sans)}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .tick{fill:var(--muted);font-size:12px}
+svg .axis{fill:var(--muted);font-size:13px}
+svg .lab{font-size:13px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px}
+.tablebox{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;min-width:820px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+thead th{color:var(--muted);font-weight:500;font-size:12.5px;vertical-align:bottom;white-space:normal}
+tbody th{text-align:left;font-weight:500}
+tr.prop th,tr.prop td{color:var(--blue);font-weight:700}
+tr.team th{color:var(--coral)}
+.paper{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 0;border-bottom:1px solid var(--line)}
+.paper:last-child{border-bottom:0}
+.paper a{color:var(--blue);font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.paper a:hover,.paper a:focus-visible{text-decoration:underline}
+.paper small{color:var(--muted);font-family:var(--mono);font-size:12px}
+.formula{font-family:var(--mono);background:var(--soft);padding:16px 18px;border-radius:4px;font-size:14px;overflow-x:auto;white-space:pre}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;counter-reset:s}
+.step{border-left:2px solid var(--blue);padding:4px 0 4px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.step h3::before{counter-increment:s;content:"S1-" counter(s) "  ";font-family:var(--mono);color:var(--blue);font-size:13px}
+.step p{font-size:15px;color:var(--muted)}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:72ch}
+figure{margin:0;display:flex;flex-direction:column;gap:8px}
+figure img{border-radius:4px;max-width:100%;height:auto}
+figcaption{font-size:13px;color:var(--muted)}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+</style>
+
+<main>
+
+<section class="slide" id="cover">
+  <div class="eyebrow">S1 전이 후보 검출 · 개인 실험 · 2026-10-13</div>
+  <h1>인접 프레임 대신 <span class="hl">앞뒤 5초 구간</span>을 비교하면<br>같은 예산에서 경계를 더 많이 찾습니다</h1>
+  <p class="lead">팀 LFS 영상 10편(12.2시간, 볶음밥 9편·스테이크 1편)에서 분당 후보 3개로 고정했을 때, ±2초 안에 잡힌 기준 경계 비율입니다.</p>
+  <div class="kpis">
+    <div class="kpi team"><b>{{R_M1}}</b><span>방법론 1 · 흑백 차분 상위 K</span></div>
+    <div class="kpi team"><b>{{R_M2}}</b><span>방법론 2 · 임베딩 군집 경계</span></div>
+    <div class="kpi team"><b>{{R_M3}}</b><span>방법론 3 · 1과 2를 반씩 결합</span></div>
+    <div class="kpi prop"><b>{{R_HSV}}</b><span>제안 A · HSV 히스토그램 앞뒤 비교 (+{{UP_HSV}}%)</span></div>
+    <div class="kpi prop"><b>{{R_CLIP}}</b><span>제안 B · CLIP 임베딩 앞뒤 비교 (+{{UP_CLIP}}%)</span></div>
+  </div>
+  <p class="note">기준 경계는 팀이 만든 1fps VLM(Luna) 보정 라벨에서 재료 투입·덜어내기·외관 변화 사건 {{NREF}}개를 뽑은 것입니다. 사람 정답이 아니며, VLM이 1초 단위로 판독한 구간 안에서만 평가했습니다. 같은 예산의 균등 간격 샘플링은 {{R_U}}입니다.</p>
+</section>
+
+<section class="slide" id="problem">
+  <div class="eyebrow">왜 기존 방식이 놓치나</div>
+  <h2>인접 프레임 비교는 <span class="bad">볶는 동작</span>에도 경계만큼 크게 반응합니다</h2>
+  <p>명세서의 지적 그대로입니다. 프레임 차분은 동작량을 잽니다. 각 신호의 영상 내 백분위를 볶기 구간(경계에서 5초 이상 떨어진 stir/toss 초)과 경계 ±1초에서 평균했습니다. 인접 비교 신호는 볶기 구간을 경계와 비슷한 높이로 올려 상위 K 예산을 소모합니다. 앞뒤 구간 비교는 볶기 구간을 무작위 수준(50)에 가깝게 낮춥니다.</p>
+  <div class="legend"><span><i style="background:var(--muted);opacity:.5"></i>연한 막대 = 볶기 구간 평균 백분위</span><span><i style="background:var(--muted)"></i>진한 막대 = 경계 ±1초 평균 백분위</span></div>
+  <div class="chartbox">{{CHART_STIR}}</div>
+  <p class="note">기여 분리: 선택 규칙을 기존 상위 K·6초 간격으로 고정하고 점수만 바꾸면 HS+V 인접 0.215 → HSV 앞뒤 비교 0.295입니다. 반대로 점수를 고정하고 선택 규칙만 바꾸면 0.217 → 0.224로 거의 그대로입니다. 개선은 점수 계산에서 나왔습니다. 팀 발표 자료의 FC06 진단(투입 신호 194위/431)과 같은 현상입니다. 손·국자의 일시적 움직임은 앞뒤 평균에서 상쇄되고, 재료가 들어와 남는 변화만 두 구간의 차이로 남습니다.</p>
+</section>
+
+<section class="slide" id="papers">
+  <div class="eyebrow">근거 논문</div>
+  <h2>학습 없이 쓰는 경계 검출 기법을 찾았습니다</h2>
+  <p>명세서 범위(모델 학습·파인튜닝 제외, 상용 VLM 호출)를 지키는 비지도·무학습 기법만 골랐습니다.</p>
+  <div>
+    <div class="paper"><a href="https://arxiv.org/abs/2101.10511" target="_blank" rel="noopener">Generic Event Boundary Detection: A Benchmark for Event Segmentation</a>
+      <small>Shou et al., ICCV 2021</small>
+      <p>비지도 기준선 PA는 시점 t 직전 프레임 평균 특징과 직후 평균 특징의 거리로 경계를 찾습니다. 사전학습 ResNet-50 특징만 쓰고 학습이 없습니다. TAPOS 평균 F1 0.543으로, 화소 기반 PySceneDetect 0.051보다 크게 높았습니다(논문 Table 4). 이번 제안의 직접 출처입니다.</p></div>
+    <div class="paper"><a href="https://doi.org/10.1109/ICME.2000.869637" target="_blank" rel="noopener">Automatic Audio Segmentation using a Measure of Audio Novelty</a>
+      <small>Foote, ICME 2000</small>
+      <p>자기유사도 행렬에 체커보드 커널을 대각선으로 적용해 앞뒤 구간의 차이(노벨티)를 계산합니다. 앞뒤 비교를 행렬 형태로 일반화한 고전 기법으로, 이번 실험의 Foote 변형에 사용했습니다.</p></div>
+    <div class="paper"><a href="https://openaccess.thecvf.com/content/CVPR2022/html/Du_Fast_and_Unsupervised_Action_Boundary_Detection_for_Action_Segmentation_CVPR_2022_paper.html" target="_blank" rel="noopener">Fast and Unsupervised Action Boundary Detection for Action Segmentation (ABD)</a>
+      <small>Du et al., CVPR 2022</small>
+      <p>시간축 평균 평활 후 인접 코사인 유사도의 국소 최소를 NMS로 고릅니다. 50Salads(고정 상단 카메라 요리)와 Breakfast에서 평가됐습니다. 전역 상위 K 대신 국소 NMS로 후보를 고르는 방식을 여기서 가져왔습니다.</p></div>
+    <div class="paper"><a href="https://arxiv.org/abs/2103.11264" target="_blank" rel="noopener">Temporally-Weighted Hierarchical Clustering for Unsupervised Action Segmentation (TW-FINCH)</a>
+      <small>Sarfraz et al., CVPR 2021</small>
+      <p>시간 가중 1-최근접 그래프로 프레임을 군집합니다. 방법론 2(임베딩 군집)의 상위 버전입니다. 군집은 구간 라벨링에는 쓸모가 있지만, 이번 실험에서는 군집 경계가 S1 후보로 약했습니다.</p></div>
+    <div class="paper"><a href="https://arxiv.org/abs/2309.11569" target="_blank" rel="noopener">Revisiting Kernel Temporal Segmentation as an Adaptive Tokenizer for Long-form Video Understanding</a>
+      <small>Afham et al., ICCVW 2023 · KTS 원전은 Potapov et al., ECCV 2014</small>
+      <p>커널 변화점 검출(KTS)로 긴 영상을 의미 구간으로 나눈 뒤 구간마다 모델에 넣으면 고정 길이 샘플링보다 낫다고 보고합니다. S1→S2 적응형 판독 구조와 같은 발상입니다.</p></div>
+    <div class="paper"><a href="https://arxiv.org/abs/2312.11782" target="_blank" rel="noopener">Learning Object State Changes in Videos: An Open-World Perspective (VidOSC)</a>
+      <small>Xue et al., CVPR 2024 · 관련: Souček et al., Look for the Change, CVPR 2022</small>
+      <p>시각·언어 모델로 물체 상태(전·중·후)를 가려냅니다. CLIP 같은 시각·언어 임베딩이 상태 변화에 민감하다는 근거로, 제안 B에서 CLIP 이미지 임베딩을 쓴 이유입니다.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="method">
+  <div class="eyebrow">제안 방법</div>
+  <h2>S1을 세 단계로 바꿉니다</h2>
+  <div class="steps">
+    <div class="step"><h3>특징</h3><p>2fps 프레임마다 HSV 히스토그램(HS 24×16 + V 16) 또는 CLIP ViT-B/16 이미지 임베딩을 만듭니다. 팀이 이미 계산하는 특징을 그대로 씁니다.</p></div>
+    <div class="step"><h3>앞뒤 비교 점수</h3><p>시점 t 직전 5초 평균과 직후 5초 평균의 거리(히스토그램은 Bhattacharyya, 임베딩은 코사인)를 점수로 씁니다.</p></div>
+    <div class="step"><h3>국소 NMS 선택</h3><p>±3초 안의 국소 최대만 남기고 점수순으로 고릅니다. 기여 분리 실험에서 이 선택 규칙의 효과는 거의 없었습니다. 기존 상위 K·6초 간격 규칙을 그대로 써도 0.295입니다.</p></div>
+  </div>
+  <div class="formula">score(t) = dist( mean(x[t-w : t]),  mean(x[t : t+w]) )      w = 5초 = 10샘플
+candidates = top_n( { t : score(t) = max(score[t-3s : t+3s]) } ),   n = 분당 예산 × 영상 길이(분)</div>
+  <p>제안 A는 OpenCV 히스토그램만 쓰므로 명세서의 저비용 연산 조건에 그대로 맞습니다. 누적합으로 계산하면 영상 길이에 선형이고, 1시간 영상의 모든 신호를 CPU에서 10초 안팎에 계산했습니다(특징 추출 제외). 제안 B는 사전학습 CLIP 추론만 쓰고 학습은 하지 않습니다.</p>
+</section>
+
+<section class="slide" id="setup">
+  <div class="eyebrow">실험 설정</div>
+  <h2>무엇으로, 어떻게 비교했나</h2>
+  <div class="cols">
+    <ul>
+      <li>영상: 저장소 <code>video/</code>의 팀 LFS 영상 10편 전체, 총 44,002초. 볶음밥 9편은 같은 채널·같은 주방이고, 1편은 수직 탑뷰 스테이크 시연(137초, 가로 영상을 세로 입력 크기로 맞춤)입니다.</li>
+      <li>특징: 2fps 88,003장. 흑백 차분, HS/V 히스토그램, DINOv2-B/14, CLIP ViT-B/16(LAION-2B). RTX 4070 Laptop.</li>
+      <li>기준 경계: <code>experiments/lfs_transition_windows_20261012/*/transition_events_corrected.json</code>에서 재료·액체·양념 투입, 덜어내기·세척, 외관 변화 사건. 3초 안의 연속 사건은 하나로 묶었습니다.</li>
+    </ul>
+    <ul>
+      <li>평가 범위: VLM이 1초 단위로 판독한 구간 안의 기준 경계와 후보만 셉니다.</li>
+      <li>지표: 재현율(±2초, ±5초 일대일 매칭), 정밀도, 평균 오차, S2 판독 프레임 수와 경계 포착률.</li>
+      <li>예산: 분당 1·2·3·4·6개 후보. 모든 방식이 같은 수의 후보를 냅니다.</li>
+      <li>방법론 1~3은 회의록과 발표 자료의 설명대로 재현했습니다(전역 상위 K + 6초 간격, k-means 군집 경계, 반반 결합). 팀 원 코드와 세부 설정이 다를 수 있습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" id="recall">
+  <div class="eyebrow">결과 1 · 예산별 재현율</div>
+  <h2>예산 전 구간에서 앞뒤 비교가 위에 있습니다</h2>
+  <div class="legend"><span><i style="background:var(--blue)"></i>제안</span><span><i style="background:var(--coral)"></i>팀 방법론 재현</span><span><i style="background:var(--muted)"></i>균등 간격(점선)</span></div>
+  <div class="chartbox">{{CHART_RECALL}}</div>
+  <p class="note">10편 합산(micro) 재현율, ±2초. 방법론 1~3은 분당 3개에서 균등 간격과 비슷하거나 낮습니다. 상위 K가 볶기 구간에 몰리기 때문입니다. 분당 8개 이상에서는 국소 최대 수가 바닥나 비교하지 않았습니다.</p>
+</section>
+
+<section class="slide" id="table">
+  <div class="eyebrow">결과 2 · 분당 후보 3개</div>
+  <h2>짧은 재료 투입은 CLIP 앞뒤 비교가 가장 잘 잡습니다</h2>
+  <p>팀이 겪은 핵심 실패(짧은 투입 누락)의 투입 재현율은 방법론 1 {{ADD_M1}} → 제안 B {{ADD_CLIP}}입니다. 영상별로는 제안 A가 10편 모두, 제안 B가 9편에서 방법론 1보다 높았고 나머지 1편(스테이크)은 같았습니다.</p>
+  <div class="tablebox"><table>
+    <thead><tr><th style="text-align:left">방식</th><th>재현율 ±2초</th><th>재현율 ±5초</th><th>정밀도 ±2초</th><th>투입</th><th>덜어내기·세척</th><th>외관 변화</th><th>신호 AUC</th><th>방법론1 대비 승(영상)</th></tr></thead>
+    <tbody>
+{{TABLE}}
+    </tbody>
+  </table></div>
+  <p class="note">투입·덜어내기·외관 변화 재현율은 ±2초, 영상별 평균입니다. 신호 AUC는 예산과 무관하게 경계 ±1초와 경계에서 5초 이상 떨어진 초를 신호 값으로 구분하는 정도입니다. 가장 좋은 값도 0.64 수준이라 S1 단독으로 경계를 확정할 수는 없습니다. S1은 S3 판독 위치를 고르는 용도입니다.</p>
+</section>
+
+<section class="slide" id="cost">
+  <div class="eyebrow">결과 3 · S2 판독 비용 대비 경계 포착</div>
+  <h2>같은 프레임 수로 경계를 더 촘촘히 감쌉니다</h2>
+  <p>S2를 "10초 균등 + 후보 ±2초는 0.5초 간격"으로 두고, 경계 직전·직후 판독 프레임 간격이 1초 이하인 비율을 셌습니다. 팀 발표의 "전후 관측 폭 ≤1초" 기준과 같습니다.</p>
+  <div class="chartbox">{{CHART_COST}}</div>
+  <div class="kpis">
+    <div class="kpi team"><b>{{CAP_M1}}</b><span>방법론 1 · 분당 3개</span></div>
+    <div class="kpi prop"><b>{{CAP_HSV}}</b><span>제안 A · 분당 3개</span></div>
+    <div class="kpi prop"><b>{{CAP_CLIP}}</b><span>제안 B · 분당 3개 · {{FR3}}장 (2fps 전수의 {{FR3PCT}}%)</span></div>
+  </div>
+</section>
+
+<section class="slide" id="example">
+  <div class="eyebrow">사례 · v1YPMTSLHr4 1222~1282초</div>
+  <h2>연속 투입 구간에서 방법론 1은 후보를 하나도 두지 않았습니다</h2>
+  <figure>
+    <img src="data:image/jpeg;base64,{{STRIP}}" alt="웍 안의 달걀, 주황색 재료 투입 후, 초록색 재료 투입 후 세 장면" width="720" height="426">
+    <figcaption>1248초 · 1252초 · 1256초. 달걀 → 주황 재료 → 초록 재료 순서로 투입됩니다.</figcaption>
+  </figure>
+  <div class="legend"><span><i style="background:var(--amber)"></i>기준 경계(VLM 라벨)</span><span><i style="background:var(--coral)"></i>흑백 인접 차분</span><span><i style="background:var(--blue)"></i>앞뒤 5초 비교</span><span>▼ 분당 3개 예산에서 실제 선택된 후보</span></div>
+  <div class="chartbox">{{CHART_EX}}</div>
+  <p class="note">1229~1234초 달걀 투입을 놓친 이유: 신호는 상위 20% 높이로 반응했지만, 4~5초 간격으로 연속된 투입이 5초 창 안에서 한 덩어리로 합쳐져 봉우리가 경계에서 2초 넘게 벗어났습니다. 전체 미검출 1,411개 중 51%가 이 유형이고, 38%는 봉우리가 있었지만 예산 밖, 11%는 신호가 반응하지 않았습니다. 곡선은 영상 전체에서의 백분위입니다. 이 60초의 흑백 차분 값도 높은 편이지만, 전역 순위 경쟁에서 볶기 구간에 밀렸습니다. 앞뒤 비교는 1253~1254초 초록 재료 투입 직후를 골랐습니다. 1229~1234초 달걀 투입은 세 방식 모두 놓쳤습니다.</p>
+</section>
+
+<section class="slide" id="negative">
+  <div class="eyebrow">효과가 없었던 것</div>
+  <h2>시도했지만 개선되지 않은 변형</h2>
+  <ul>
+    <li><b>후보 선택 규칙 변경</b>(국소 NMS vs 상위 K·6초 간격): 앞뒤 비교 점수에서 0.297 vs 0.295로 차이가 없었습니다.</li>
+    <li><b>ABD 평활 인접 비교</b>(±2초 0.169): 5초 평활이 2~3초짜리 투입을 지워 버립니다. ABD는 수십 초 단위 행동 구간용입니다.</li>
+    <li><b>분당 고정 할당</b>(HSV 0.297 → 0.263): 사건이 없는 1분에도 후보를 강제로 넣어 손해였습니다. 회의록의 "초당 상한"은 국소 NMS로 충분했습니다.</li>
+    <li><b>방법론 3식 반반 결합</b>(0.132): 각 방식의 예산이 절반이 되면서 둘 다 상위권을 놓쳤습니다. 결합하려면 후보를 나누지 말고 점수 순위를 평균해야 합니다(DINOv2+HSV 순위 결합 0.306).</li>
+    <li><b>웍 영역 한정, CLIP 텍스트 상태 프로브, 창 3초</b>: 각각 0.293, 0.258, 0.231로 기본 앞뒤 5초 비교보다 낫지 않았습니다. 창 10초는 ±5초 재현율이 가장 높았지만(0.475) 후보가 일찍 바닥납니다.</li>
+  </ul>
+</section>
+
+<section class="slide" id="limits">
+  <div class="eyebrow">한계와 다음 단계</div>
+  <h2>회사 정답 라벨로 다시 재야 하는 결과입니다</h2>
+  <div class="cols">
+    <ul>
+      <li>기준은 사람 정답이 아니라 VLM 1fps 라벨입니다. 그 판독 구간도 10초 스크리닝으로 골랐기 때문에, 스크리닝이 놓친 경계는 평가에 없습니다.</li>
+      <li>10편 중 9편이 같은 채널·주방의 볶음밥이고, 창 길이(3·5·10초)를 같은 10편에서 비교했습니다. 회사 3종 요리와 평가용 6편에서는 수치가 달라질 수 있습니다.</li>
+      <li>정밀도는 0.47 수준입니다. 후보 절반은 기준 사건과 2초 이상 떨어져 있습니다.</li>
+    </ul>
+    <ul>
+      <li>회사 정답이 오면 같은 스크립트로 재평가합니다. 사람 간 경계 편차(성능 상한)를 먼저 잽니다.</li>
+      <li>S1 검출 모듈에 <code>two_window(feature, w)</code>와 <code>select_peaks(score, n, nms)</code>를 교체 가능한 방식으로 추가합니다.</li>
+      <li>기존 LLM 재관측 루프와 10초 균등 표본은 그대로 둡니다. S1이 바뀌면 재관측이 필요한 공백이 줄어드는지 확인합니다.</li>
+    </ul>
+  </div>
+  <p class="note">재현 코드와 원 결과: <code>experiments/s1_two_window_20261013/</code> (extract.py, s1eval.py, run.py, analyze.py, results.json, auc.json). Git에는 올리지 않았습니다.</p>
+</section>
+
+</main>

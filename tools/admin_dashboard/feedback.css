@@ -1,0 +1,73 @@
+/* 유저 피드백 화면(S15P31E109-536). 카드로 감싸지 않고 여백과 글자 위계로 묶는다(rules/ui-design-textbook.md 1장 4번).
+   색은 뜻이 있는 곳에만 쓴다: 빨강 = 사용자가 틀렸다고 표시한 단계, 파랑 테두리 = 고친 단계. 막대와 줄은 선점 현황(cl-)의 것을 같이 쓴다. */
+.fb-caveat { margin-top: 12px; max-width: 720px; }
+.fb-target { grid-template-columns: minmax(0, 1fr) auto; }
+
+/* 문제 유형 막대: 누르면 목록을 거르는 단추라서 테두리 없는 단추로 두고 눌린 상태만 바탕을 준다 */
+.fb-bar { width: 100%; border: 0; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; padding: 4px 8px; border-radius: var(--r-m); grid-template-columns: minmax(0, 360px) minmax(0, 1fr) 72px; }
+.fb-bar:hover { background: var(--sc); }
+.fb-bar[aria-pressed="true"] { background: var(--secondary-container); color: var(--on-secondary-container); }
+.fb-bar:focus-visible, .fb-item summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.fb-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.fb-table th, .fb-table td { padding: 12px 16px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fb-table th:first-child, .fb-table td:first-child { text-align: left; white-space: normal; }
+.fb-table th { font-weight: 500; color: var(--on-surface-variant); font-size: 14px; }
+.fb-table tbody tr { border-top: 1px solid var(--outline-variant); }
+
+.fb-filter { margin-bottom: 8px; }
+.fb-list { border-top: 1px solid var(--outline-variant); }
+.fb-item { border-bottom: 1px solid var(--outline-variant); }
+.fb-item summary { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 16px 8px; cursor: pointer; list-style: none; }
+.fb-item summary::-webkit-details-marker { display: none; }
+.fb-item summary:hover { background: var(--sc); }
+.fb-item-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fb-item-main .t { font-size: 17px; line-height: 1.4; }
+.fb-item-main .s { font-size: 14px; color: var(--on-surface-variant); }
+.fb-item .meta { color: var(--on-surface-variant); font-size: 14px; white-space: nowrap; flex: none; }
+.fb-comment { font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+.fb-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.fb-chips .badge { white-space: normal; height: auto; min-height: 24px; padding: 3px 10px; }
+.fb-body { padding: 4px 8px 24px; }
+.fb-legend { margin: 0 0 12px; font-size: 14px; color: var(--on-surface-variant); }
+
+/* 영상 길이를 가로로 편 줄. 위는 AI 초안, 아래는 사용자가 확정한 결과 */
+.fb-track-row { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 12px; align-items: center; margin-top: 8px; }
+.fb-track-name { font-size: 14px; color: var(--on-surface-variant); }
+.fb-track-none { font-size: 14px; color: var(--on-surface-variant); }
+.fb-track { position: relative; height: 32px; background: var(--sc); border-radius: var(--r-xs); overflow: hidden; }
+.fb-seg { position: absolute; top: 0; bottom: 0; box-sizing: border-box; background: var(--sc-highest); border-left: 2px solid var(--surface); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.fb-seg i { font-style: normal; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--on-surface-variant); }
+.fb-seg.edited { box-shadow: inset 0 0 0 2px var(--primary); }
+.fb-seg.wrong { background: var(--error-container); }
+.fb-seg.wrong i { color: var(--on-error-container); font-weight: 700; }
+
+.fb-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 24px; }
+.fb-cols h4 { margin: 0 0 8px; font-size: 14px; font-weight: 500; color: var(--on-surface-variant); }
+.fb-steps { width: 100%; border-collapse: collapse; font-size: 15px; }
+.fb-steps td { padding: 6px 8px 6px 0; vertical-align: top; }
+.fb-num, .fb-time { color: var(--on-surface-variant); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fb-num { width: 24px; }
+.fb-meta { margin: 20px 0 0; font-size: 14px; color: var(--on-surface-variant); overflow-wrap: anywhere; line-height: 1.6; }
+
+/* 흐름 점검표: 번호, 단계 이름, 판정 배지를 한 줄에 두고 설명과 근거는 아래로 */
+.fb-flow { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--outline-variant); }
+.fb-flow li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; padding: 16px 8px; border-bottom: 1px solid var(--outline-variant); }
+.fb-flow .n { font-size: 14px; color: var(--on-surface-variant); font-variant-numeric: tabular-nums; }
+.fb-flow .t { font-size: 17px; font-weight: 500; }
+.fb-flow p { grid-column: 2 / 4; margin: 0; font-size: 15px; line-height: 1.6; max-width: 760px; }
+.fb-flow .fb-proof { font-size: 14px; color: var(--on-surface-variant); }
+.fb-live { color: var(--on-surface); }
+
+@media (max-width: 720px) {
+  .fb-bar { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+  .fb-bar .cl-bar-track { grid-column: 1 / 3; grid-row: 2; }
+  .fb-cols { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .fb-item summary { flex-direction: column; gap: 8px; }
+  .fb-target { grid-template-columns: minmax(0, 1fr); }
+  .fb-target .meta { flex-wrap: wrap; white-space: normal; }
+  .fb-flow li { grid-template-columns: 24px minmax(0, 1fr); }
+  .fb-flow .badge { grid-column: 2; justify-self: start; }
+  .fb-flow p { grid-column: 2; }
+  .fb-track-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}

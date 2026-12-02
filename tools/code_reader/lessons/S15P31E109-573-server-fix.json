@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-573-server-fix",
+  "title": "종이 모집 근거 표시와 리뷰 보관 권한 수정을 따라 읽는다",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-573",
+  "issues": [
+    {
+      "key": "S15P31E109-573",
+      "relation": "implements"
+    }
+  ],
+  "snapshot": {
+    "head": "cbd033efda698be7eefbc3bb10ad52ad665a9a29",
+    "dirty": true,
+    "mode": "worktree-file-hashes",
+    "digest": "d1bc19b39245c58f9db2d46cf50836b5c6c6a73cc9170df6d743295cbbf440af"
+  },
+  "sources": {
+    "consent-read": {
+      "path": "services/app-service/src/main/java/com/robotable/app/UsageConsentApi.java",
+      "sha256": "965ef29fabf333937cf981cc550e4075291191fe41914f5886cc6160e7e3af39",
+      "start_line": 25,
+      "end_line": 40
+    },
+    "consent-evidence": {
+      "path": "services/app-service/src/main/java/com/robotable/app/UsageConsentApi.java",
+      "sha256": "965ef29fabf333937cf981cc550e4075291191fe41914f5886cc6160e7e3af39",
+      "start_line": 41,
+      "end_line": 49
+    },
+    "research-rights": {
+      "path": "services/app-service/src/main/resources/db/migration/V47__participation_capture_review_runtime.sql",
+      "sha256": "690a3344b85ea137e109f1a29d66a83c4b64b7841a465c16ca1219e0b25371cd",
+      "start_line": 1,
+      "end_line": 6
+    }
+  },
+  "steps": [
+    {
+      "id": "consent-read",
+      "title": "개인 동의와 활성 종이 모집을 따로 읽는다",
+      "explanation": "GET /api/app/v1/me/usage-consents가 로그인 계정의 선택 이력을 읽는다. 종이 모집 ID가 유효하고 해당 모집이 열려 있으며 보상 예산이 남은 경우에만 종이 모집 근거 표시를 준비한다. 기존 개인 동의 상태는 usage_consent_event에서 따로 계산한다.",
+      "input": "로그인 계정과 선택한 campaign_id",
+      "output": "개인 동의 상태와 활성 종이 모집 여부",
+      "reason": "종이 접수 근거를 개인의 공개 활용 동의로 잘못 해석하지 않기 위해 두 판단을 분리한다.",
+      "question": "종이 모집이 활성화되면 개인의 공개 활용 동의 상태도 자동으로 granted가 되나요?",
+      "answer": "아닙니다. state는 usage_consent_event의 마지막 개인 결정에서 계산하며, 종이 모집 여부는 설명 필드에만 사용합니다.",
+      "source_ids": [
+        "consent-read"
+      ],
+      "next": [
+        "consent-evidence"
+      ]
+    },
+    {
+      "id": "consent-evidence",
+      "title": "종이 모집 근거를 응답의 설명 필드에 넣는다",
+      "explanation": "활성 종이 모집이면 각 목적 항목에 종이 모집 근거 문구와 개인 확인 여부 unknown을 넣는다. last_event와 state는 앞 단계에서 정해진 값을 유지한다. 응답은 저장하지 않고 캐시하지 않는다.",
+      "input": "개인 동의 상태와 활성 종이 모집 여부",
+      "output": "purposes 배열의 state, last_event, consent_evidence_text",
+      "reason": "사용자 화면과 시험에서 종이 모집의 근거를 설명하면서도 별도의 개인 클릭 동의를 꾸며내지 않기 위해서다.",
+      "question": "종이 모집이 끝나면 새 개인 동의가 만들어지나요?",
+      "answer": "아닙니다. 이 경로는 조회만 하며 종이 모집 근거 설명도 활성 기간 밖에는 추가하지 않습니다.",
+      "source_ids": [
+        "consent-evidence"
+      ],
+      "next": [
+        "research-rights"
+      ]
+    },
+    {
+      "id": "research-rights",
+      "title": "리뷰 보관 트리거의 필요한 권한만 보정한다",
+      "explanation": "V47은 participation_capture 트리거를 함수 소유자 권한으로 실행하게 해 제한된 리뷰 역할의 기록 조회 실패를 해결한다. 검색 경로는 명시적으로 고정하고 PUBLIC의 직접 실행 권한을 회수한다. 기존 테이블 트리거는 계속 작동하지만 제한 역할은 자신의 임시 테이블에 이 함수를 새 트리거로 붙일 수 없다.",
+      "input": "review_runtime이 기록 검토를 저장할 때 실행되는 기존 연구 보관 트리거",
+      "output": "연구 보관 동작 유지와 임의 트리거 부착 차단",
+      "reason": "review_runtime에 전체 기록 조회 권한을 주면 다른 계정의 기록 접근 범위가 넓어지므로 함수 하나의 실행 경계에서 해결한다.",
+      "question": "V47이 review_runtime에 app_service.record 조회 권한을 부여하나요?",
+      "answer": "아닙니다. 함수의 실행 주체만 바꾸며 PUBLIC 실행 권한을 철회한다. 최소 권한 통합 시험에서 정상 리뷰 저장과 임의 트리거 부착 거부를 함께 확인했다.",
+      "source_ids": [
+        "research-rights"
+      ],
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "consent-read",
+      "to": "consent-evidence",
+      "kind": "data_flow",
+      "source_ids": [
+        "consent-read",
+        "consent-evidence"
+      ],
+      "explanation": "조회에서 계산한 활성 모집 여부와 개인 동의 상태가 응답 항목 구성에 사용된다."
+    },
+    {
+      "from": "consent-evidence",
+      "to": "research-rights",
+      "kind": "reading_order",
+      "source_ids": [
+        "consent-evidence",
+        "research-rights"
+      ],
+      "explanation": "두 번째 독립 회귀인 리뷰 보관 권한 수정을 이어서 읽는다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-573-server-fix",
+    "walkthrough_id": "S15P31E109-573-server-fix",
+    "snapshot_digest": "d1bc19b39245c58f9db2d46cf50836b5c6c6a73cc9170df6d743295cbbf440af"
+  },
+  "limitations": [
+    "이 자료는 현재 미커밋 파일의 바이트에 고정되어 있다. 두 파일이 바뀌면 코드 읽기 API가 409를 반환하므로 설명과 해시를 다시 검토해야 한다.",
+    "격리 PostgreSQL에서 관련 통합 시험 2건이 통과했지만 운영 DB에는 V47을 적용하지 않았다. 원격 master에는 아직 V46이 없어 최종 배포 패키지는 만들지 않았다.",
+    "읽음 표시는 사용자의 이해 확인이나 MR 승인으로 해석하지 않는다."
+  ]
+}

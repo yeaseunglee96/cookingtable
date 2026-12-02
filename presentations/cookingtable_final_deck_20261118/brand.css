@@ -1,0 +1,77 @@
+/* 로고 스타일 비교판(index_brand.html 전용). deck.css 위에 덮어쓴다.
+   로고에서 가져온 것: 진한 밤색 테두리, 밝은 주황 글자, 노란 바탕, 스티커처럼 밀린 단색 그림자 */
+:root{
+  --paper:#FFF8EC; --ink:#431F06; --accent:#DD6002; --accent-ink:#C25100;
+  --yellow:#FFD45A; --cream:#FFFDF8;
+  --muted:rgba(67,31,6,.70); --line:rgba(67,31,6,.20);
+  --stk:4px solid var(--ink); --pop:7px 7px 0 var(--ink); --pop-s:5px 5px 0 var(--ink);
+}
+
+/* 1. 카드는 로고처럼 굵은 밤색 테두리 + 밀린 그림자 */
+.figure,.chips3 div,.ans3 .ab,.trio>div,.promise .pc,.fork .card,.arch-row .node,.card3,
+.anode,.cnode,.tcard,.wait-flow .wf,.road .rc,.lanes3 .jb,.effort>div,.task4>div,.two2>div,
+.cyc-n,.vflow>div{
+  border:var(--stk)!important; box-shadow:var(--pop)!important; background:var(--cream);
+}
+.road .rc,.lanes3 .jb,.wait-side div{background:var(--cream)}
+.lanes3 .jobs.one{border-color:var(--accent)!important;background:rgba(221,96,2,.08)}
+.lanes3 .jobs.one .jb{border-color:var(--ink)!important}
+
+/* 사진·앱 화면도 같은 테두리 */
+.shots3 img,.shots4 img,.two2 img,.fut figure div,.fork .src img,.zoom img,.rt-cards figure div{
+  border:var(--stk)!important; box-shadow:var(--pop)!important;
+}
+.zoom img{border-color:var(--accent)!important}
+.photo{border:var(--stk);box-shadow:var(--pop)}
+
+/* 위 가운데 칩: 노란 바탕 밤색 테두리 */
+.chrome .part{background:var(--yellow);border:3px solid var(--ink);color:var(--ink);padding:6px 22px}
+.chrome .part b{color:var(--ink)!important}
+.dark .chrome .part,.rt .chrome .part,.vbg .chrome .part{background:var(--yellow);color:var(--ink)}
+
+/* 2. 형광펜은 로고 노랑으로 */
+.mk{background-image:linear-gradient(var(--yellow),var(--yellow))}
+.dark .mk{background-image:linear-gradient(rgba(255,212,90,.55),rgba(255,212,90,.55))}
+
+/* 막대·눈금 같은 진한 면은 밤색 */
+.hrace .trk i,.costcmp .tr i{background:var(--ink)}
+.stair .st{border-top-color:var(--ink);background:rgba(67,31,6,.06)}
+.tcard .tag,.stair .out{background:var(--ink)}
+
+
+/* 숫자 카드 안쪽 여백 */
+.effort>div{padding:30px 32px!important}
+
+/* 쪽수가 카드 그림자에 가리지 않게 */
+.pageno{z-index:5}
+.vflow>div{border-width:3px!important;box-shadow:4px 4px 0 var(--ink)!important}
+.vflow{gap:12px!important}
+
+/* ── 2차: 손그림 강조와 캐릭터 ── */
+/* 형광펜 대신 붓으로 그은 노란 띠(살짝 물결, 끝이 둥근 획) */
+.mk{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M6 24 C 70 14, 140 30, 210 20 S 340 14, 394 22' fill='none' stroke='%23FFD45A' stroke-width='22' stroke-linecap='round'/%3E%3C/svg%3E");background-position:0 92%;background-size:0% 46%}
+.slide.on .mk{background-size:100% 46%}
+.dark .mk{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M6 24 C 70 14, 140 30, 210 20 S 340 14, 394 22' fill='none' stroke='%23FFD45A' stroke-opacity='.55' stroke-width='22' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+/* 제목 옆 짝꿍 캐릭터: 제목 줄에 붙어서 겹칠 일이 없다 */
+.buddy{display:inline-block;position:relative;height:1.5em;width:auto;vertical-align:-.32em;margin-left:.28em;
+  animation:buddyIn .7s cubic-bezier(.34,1.56,.64,1) .55s backwards}
+.buddy-wrap{display:inline-block;position:relative}
+/* 로고의 반짝이 선 세 개 */
+.buddy-wrap::before{content:"";position:absolute;right:-.42em;top:-.32em;width:.62em;height:.62em;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg stroke='%23DD6002' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M8 30 L14 24'/%3E%3Cpath d='M20 6 L20 15'/%3E%3Cpath d='M32 12 L26 18'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;
+  animation:buddyIn .5s ease-out .9s backwards}
+@keyframes buddyIn{from{opacity:0;transform:translateY(.3em) scale(.6) rotate(-8deg)}}
+@media (prefers-reduced-motion:reduce){.buddy,.buddy-wrap::before{animation:none}}
+
+/* 남은 카드도 같은 그림체로 */
+.stair .st{border:var(--stk)!important;box-shadow:7px 0 0 var(--ink);background:var(--cream)}
+.stair .st.hot{background:#FFE9D6;border-color:var(--ink)!important}
+.mvbox.ext{border:4px dashed var(--ink)!important;background:var(--cream)}
+.mvbox.own{border:var(--stk)!important;box-shadow:var(--pop);background:#FFE9D6}
+.calls4 .cl{border:3px solid var(--ink)!important;box-shadow:var(--pop-s);background:var(--cream)}
+.buddy{max-height:100px}
+.buddy{max-height:120px}
+.buddy-wrap::before{right:-30px;top:-22px;width:40px;height:40px}
+.buddy-wrap::before{right:-36px;top:4px}
+

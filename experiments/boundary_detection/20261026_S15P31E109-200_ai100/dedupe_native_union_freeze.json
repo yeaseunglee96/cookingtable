@@ -1,0 +1,89 @@
+{
+  "at": "2026-10-26T05:21:08.558870+00:00",
+  "jira": "S15P31E109-200",
+  "question": "Can near-duplicate native-extension candidates be suppressed without losing any parent validation recall or precision?",
+  "motivation": "Actual train-only case07/08 are exact AIreference times but unmatched because neighboring3s-away candidates occupied the reference; this motivates redundancy testing,not semanticGT or population inference.",
+  "rule": "Preserve all protected18Dcommonunion predictions. Start ONLY with1818previously selected native additions,keep score>=threshold then greedy NMS by descending frozenlambda.001 score,earlier-time tie,minimum separationradius; no newpeaks/locations/weights/fitting. Protectedcommon not suppressed.",
+  "configs": [
+    {
+      "radius": 3.0,
+      "score_threshold": 0.65
+    },
+    {
+      "radius": 3.0,
+      "score_threshold": 0.7
+    },
+    {
+      "radius": 3.0,
+      "score_threshold": 0.75
+    },
+    {
+      "radius": 3.0,
+      "score_threshold": 0.8
+    },
+    {
+      "radius": 3.0,
+      "score_threshold": 0.85
+    },
+    {
+      "radius": 4.0,
+      "score_threshold": 0.65
+    },
+    {
+      "radius": 4.0,
+      "score_threshold": 0.7
+    },
+    {
+      "radius": 4.0,
+      "score_threshold": 0.75
+    },
+    {
+      "radius": 4.0,
+      "score_threshold": 0.8
+    },
+    {
+      "radius": 4.0,
+      "score_threshold": 0.85
+    },
+    {
+      "radius": 5.0,
+      "score_threshold": 0.65
+    },
+    {
+      "radius": 5.0,
+      "score_threshold": 0.7
+    },
+    {
+      "radius": 5.0,
+      "score_threshold": 0.75
+    },
+    {
+      "radius": 5.0,
+      "score_threshold": 0.8
+    },
+    {
+      "radius": 5.0,
+      "score_threshold": 0.85
+    }
+  ],
+  "selection": "validation19 only, P>=previous native-extensionP,R>=itsR,F1>itsF1;highestF1,lowerFP,feweradditions,largerradius,higherthreshold. radius3/.65 identity control must equal parent. None feasible=>keep parentresearch policy,operatingMobile unchanged.",
+  "support": "same native mask i-4..i+3,common protected i-11..i+8,refs5008/val581 unchanged; no newsupport expansion; points remain outside common and>3s fromprotectedcommon;primary3s report1/3/5s maxone-to-one matching.",
+  "scope": "Initial125/96originals only;validation19 selection;train106 descriptive afterfreeze;historical4 feature/target/score/selection/evaluationexcluded;AIpseudo-label source and explicituserauthorization preserved,never humanGT.",
+  "budget": "15fixed subsetpolicies,zerooptimizer/encoder/decode/download/API/paid/environment/serverchange;STOPbetweenconfig;no widening after outcomes.",
+  "exposure": "sixthfamily15plusfive75=90plannedconfig evaluations,not deduplicatedunique policies orwholeprojectcount;repeateddevelopmentvalidation19,notindependent evaluation.",
+  "source_sha256": {
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/dedupe_native_union.py": "31fa54f823404254b02ea8f357344361eadf2f0ad1c89156b9db83b82858c9f8",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/native_extension_union.py": "ef6d92453121b0ea4d0aee010428b3a2b306e597ba9a82af34d48236e326c32f",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/short_linear.py": "fae5f822d84cc44fea3fc38be14aa8114070eb859112c50370cb13099685c6c3",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/linear_union.py": "86ff87a71c699d5eee547e60b579ba360333ecf85409fc92d5b336fa30c6decb",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/compare.py": "c62be325ecb7acc255695406586dfaea6745578317ef05dab22d41a7d79a4b5c",
+    "experiments/boundary_detection/20261022_S15P31E109-134_ai50_best_embedding_signals/ai50_model.py": "082c296ba3559b5da329ed3f5a136b7728376ab4b2fa31b7be81fe949159e9bf",
+    "experiments/boundary_detection/20261022_S15P31E109-134_ai50_best_embedding_signals/ai50_evaluate.py": "e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b"
+  },
+  "parent_predictions_sha256": "d36517be44f281cc090f0b80c8b52205de9af258aae2b42554000ec07a1d8fb9",
+  "parent_results_sha256": "3f4a32828b149163d1c203430131c3d1ce991e21f9e1f1d76c07d21feea6d46a",
+  "parent_verification_sha256": "f139c55ca8624f4524451ab01ea1ec43f177277b9400eed799e7f5683bada089",
+  "score_file_sha256": "57fb29db26c4c64bed6fbf0ff5f121f4e93e2ef66116080ec30a464c8cc7254f",
+  "paid_calls": 0,
+  "promotion_allowed": false
+}

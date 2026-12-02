@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-470",
+  "title": "앱 판독 지시문 v4f_e3 vs v6 비교",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-470",
+  "snapshot": {
+    "head": "adb90c2a71125346a216b7db3c36f6638fb0da53",
+    "dirty": false,
+    "digest": "ae788687becc8fd55654d1c2d746e35f39e1a429454bbcd240b54f7c08c9e6ae",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "arm": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-470_v6_app_read/run.py",
+      "sha256": "2cc55171c85879ddba0c933cd5c3a7b8b06b649fc0baf0b28a4ca5d0d651a219",
+      "start_line": 33,
+      "end_line": 38,
+      "commit": "adb90c2a71125346a216b7db3c36f6638fb0da53"
+    },
+    "action": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-470_v6_app_read/run.py",
+      "sha256": "2cc55171c85879ddba0c933cd5c3a7b8b06b649fc0baf0b28a4ca5d0d651a219",
+      "start_line": 151,
+      "end_line": 152,
+      "commit": "adb90c2a71125346a216b7db3c36f6638fb0da53"
+    },
+    "apply": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-470_v6_app_read/apply.ts",
+      "sha256": "46fe7a5406d46a529a44d92bc13d9dc18555225a953d3a3a7c4afad722ebfba2",
+      "start_line": 31,
+      "end_line": 33,
+      "commit": "adb90c2a71125346a216b7db3c36f6638fb0da53"
+    },
+    "share": {
+      "path": "apps/cooking_app/src/lib/readsteps.ts",
+      "sha256": "346a3bbf407b27c4a52ed2d244afad78b9ae39260d690f75f71aff015943bdbd",
+      "start_line": 32,
+      "end_line": 41,
+      "commit": "adb90c2a71125346a216b7db3c36f6638fb0da53"
+    },
+    "score": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-470_v6_app_read/score.py",
+      "sha256": "565c2f84bedcc6c639bbe60c4b8a2d34f4238abf45ce9b33e4047bbce988b992",
+      "start_line": 43,
+      "end_line": 45,
+      "commit": "adb90c2a71125346a216b7db3c36f6638fb0da53"
+    }
+  },
+  "steps": [
+    {
+      "id": "arm",
+      "title": "팔마다 판독 지시문만 바꾸기",
+      "source_ids": [
+        "arm"
+      ],
+      "explanation": "-432 run.py를 복사하고 ARM 환경 변수로 판독 지시문 파일만 고르게 했습니다(a_v4f_e3: 사전 38동사, b_v6: 자기 말). 프레임·묶음·묶기·한국어 지시문·모델은 두 팔이 같습니다. 결과는 runs/<팔>/에 따로 쌓입니다.",
+      "input": "ARM",
+      "output": "runs/<팔>/<영상>/recipe.json",
+      "reason": "지시문 하나만 바꿔야 차이를 그 탓으로 볼 수 있습니다.",
+      "question": "모델은 왜 Gemini인가요?",
+      "answer": "이 PC 계정의 agy에는 Sonnet 5.5가 없고 Claude Code 헤드리스는 로그인이 만료돼, 실행 전에 프로젝트 규칙 모델로 바꾸고 사전 등록에 적었습니다."
+    },
+    {
+      "id": "action",
+      "title": "v6의 action 칸도 같은 기록 줄로",
+      "source_ids": [
+        "action"
+      ],
+      "explanation": "v4f_e3는 verb, v6은 action으로 답합니다. 묶기 모델에 넘기는 기록 줄은 \"시작-끝 | 동작 대상 | 설명\" 모양이 같도록 verb가 없으면 action을 씁니다.",
+      "input": "판독 행",
+      "output": "묶기 입력 기록",
+      "reason": "묶기 지시문을 바꾸지 않기 위해서입니다.",
+      "question": "동작 이름이 자유로우면 묶기가 헷갈리지 않나요?",
+      "answer": "그것이 이번에 재려던 것입니다. 짝지은 3편에서는 단계 위치가 같았고, 단계 수가 조금 늘었습니다."
+    },
+    {
+      "id": "apply",
+      "title": "앱 로직에 그대로 넣기",
+      "source_ids": [
+        "apply",
+        "share"
+      ],
+      "explanation": "앱의 readsteps.ts는 r.verb를 읽어 대표 시각과 요리 판정(cookingShare: 주방 동사 비율, 0.1 미만이면 요리 아님)을 냅니다. v6 행의 action을 verb 자리로 그대로 넘겼더니, 계란채소치즈볶음과 불고기 42eb의 cookingShare가 0이 됐습니다. v6을 쓰면 진짜 요리 영상이 \"요리 영상이 아닌 것 같아요\"로 걸러진다는 뜻입니다.",
+      "input": "판독 행",
+      "output": "app_steps.json(cooking_share 포함)",
+      "reason": "앱이 실제로 받을 결과를 보기 위해서입니다.",
+      "question": "고치려면요?",
+      "answer": "판독 지시문에 프레임마다 주방 작업 여부를 따로 묻거나, 묶기 단계에서 요리 여부를 묻는 식으로 사전 없이 판정해야 합니다."
+    },
+    {
+      "id": "score",
+      "title": "사전 등록 판정",
+      "source_ids": [
+        "score"
+      ],
+      "explanation": "두 팔 모두 믿은 영상만 짝지어 B−A 차이를 부트스트랩으로 냅니다. 짝이 5편 미만이면 \"판단 불가\"입니다. 이번에는 B가 agy 한도(429)로 6편이 실행되지 않아 3편뿐이었습니다.",
+      "input": "app_steps.json 두 벌",
+      "output": "runs/compare.json",
+      "reason": "결과를 보고 기준을 바꾸지 않으려고 실행 전에 고정했습니다.",
+      "question": "한도 오류도 unread로 세나요?",
+      "answer": "score.py는 그렇게 셉니다. README 표에서 호출 기록(exit 3, 토큰 0)으로 한도 오류를 따로 표시했고 원본 파일은 고치지 않았습니다."
+    }
+  ],
+  "edges": [
+    {
+      "from": "arm",
+      "to": "action",
+      "kind": "reading_order",
+      "source_ids": [
+        "arm",
+        "action"
+      ]
+    },
+    {
+      "from": "action",
+      "to": "apply",
+      "kind": "reading_order",
+      "source_ids": [
+        "action",
+        "apply"
+      ]
+    },
+    {
+      "from": "apply",
+      "to": "score",
+      "kind": "reading_order",
+      "source_ids": [
+        "apply",
+        "score"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-470",
+    "walkthrough_id": "S15P31E109-470",
+    "snapshot_digest": "ae788687becc8fd55654d1c2d746e35f39e1a429454bbcd240b54f7c08c9e6ae"
+  },
+  "limitations": [
+    "B 6편이 agy 한도로 실행되지 않아 판정은 판단 불가입니다.",
+    "모델이 앱 서버(Sonnet 5.5)와 다른 Gemini 3.8 Flash입니다."
+  ]
+}

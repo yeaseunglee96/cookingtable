@@ -1,0 +1,265 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-185",
+  "title": "S2·S3 판독기 read.py는 한 번의 명령을 어떻게 판독 기록으로 바꾸는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-185",
+  "snapshot": {
+    "head": "2f2d72074ec574425bf41ead44e1ad0259709fdc",
+    "dirty": false,
+    "digest": "b668fdb65763b671f120e17489ad19173a30e4351857ee4d2a5387b627615c20",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "entry": {
+      "path": "experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net/read.py",
+      "sha256": "a30df8d5d00ab74b8f5dd993f87054ccb5b26870a33df96660e41d296528dfa0",
+      "start_line": 442,
+      "end_line": 486
+    },
+    "guard": {
+      "path": "experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net/read.py",
+      "sha256": "a30df8d5d00ab74b8f5dd993f87054ccb5b26870a33df96660e41d296528dfa0",
+      "start_line": 488,
+      "end_line": 528
+    },
+    "batch": {
+      "path": "experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net/read.py",
+      "sha256": "a30df8d5d00ab74b8f5dd993f87054ccb5b26870a33df96660e41d296528dfa0",
+      "start_line": 353,
+      "end_line": 439
+    },
+    "frames": {
+      "path": "experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net/read.py",
+      "sha256": "a30df8d5d00ab74b8f5dd993f87054ccb5b26870a33df96660e41d296528dfa0",
+      "start_line": 88,
+      "end_line": 150
+    },
+    "call": {
+      "path": "experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net/read.py",
+      "sha256": "a30df8d5d00ab74b8f5dd993f87054ccb5b26870a33df96660e41d296528dfa0",
+      "start_line": 166,
+      "end_line": 204
+    },
+    "control": {
+      "path": "experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net/read.py",
+      "sha256": "a30df8d5d00ab74b8f5dd993f87054ccb5b26870a33df96660e41d296528dfa0",
+      "start_line": 272,
+      "end_line": 329
+    },
+    "validate": {
+      "path": "experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net/read.py",
+      "sha256": "a30df8d5d00ab74b8f5dd993f87054ccb5b26870a33df96660e41d296528dfa0",
+      "start_line": 247,
+      "end_line": 268
+    }
+  },
+  "steps": [
+    {
+      "id": "entry",
+      "title": "1. 명령 해석과 안전장치",
+      "source_ids": [
+        "entry"
+      ],
+      "explanation": "판독은 python read.py --run 20261027_v1 --runner 진미리 --mode batch --cond m2_n8_b0 처럼 시작합니다. main은 먼저 실수를 막는 검사를 합니다. 실제 호출인데 --max-tokens가 없으면 멈추고, 남의 영상이면 --not-mine-ok 없이 멈춥니다. 그다음 이 실행 폴더에서 같은 runner가 이미 쓴 토큰을 영수증에서 다시 셉니다.",
+      "input": "명령줄 인자, inputs/videos.csv, reads/<run>/**/*.receipts.jsonl",
+      "output": "읽을 영상 목록, 프롬프트 파일, 이미 쓴 토큰(used)",
+      "reason": "파일럿 때 --dry를 빼먹어 실제 호출이 나간 일이 있어서, 상한을 명령마다 반드시 적게 했습니다. 병합 뒤 팀원 영수증이 같은 폴더에 섞여도 자기 것만 셉니다.",
+      "question": "재현님 판독 기록이 같은 reads/20261027_v1에 병합되면 제 토큰 상한 계산이 달라지나요?",
+      "answer": "아니요. runner가 같은 영수증만 더하므로 재현님 기록은 used에 들어가지 않습니다.",
+      "next": [
+        "guard"
+      ]
+    },
+    {
+      "id": "guard",
+      "title": "2. 실행 기록과 토큰 상한",
+      "source_ids": [
+        "guard"
+      ],
+      "explanation": "실행할 때마다 protocol_<runner>.json에 커밋 SHA, 코드가 커밋된 상태인지(code_dirty), 설정·폰트·프롬프트 해시를 한 줄 추가합니다. stop()은 묶음을 보내기 전에 지금까지 토큰 + 큰 묶음 하나(60,000)가 상한을 넘는지 봅니다. 마지막 줄에서 모드에 따라 run_control 또는 run_batch를 부릅니다.",
+      "input": "인자와 used",
+      "output": "protocol_<runner>.json의 reads 항목, ctx(공용 실행 정보)",
+      "reason": "보고 메모의 실행 조건(2절)을 이 기록에서 그대로 옮길 수 있게 합니다.",
+      "question": "상한이 900만이면 정확히 900만에서 멈추나요?",
+      "answer": "아니요. 다음 호출을 보내기 전에 검사하므로, 이미 보낸 호출이 끝나면 조금 넘을 수 있습니다. 그래서 예약분 60,000을 미리 뺍니다.",
+      "next": [
+        "batch"
+      ]
+    },
+    {
+      "id": "batch",
+      "title": "3. 묶음 모드: 선별 파일 → 프롬프트 → 결과 행",
+      "source_ids": [
+        "batch"
+      ],
+      "explanation": "select_frames.py가 만든 selections/<조건>/<영상>.csv를 batch_id별로 묶습니다. 이미 성공한 묶음은 건너뛰되 그 라벨로 이어주기 목록을 다시 만듭니다(재개). 보낼 묶음은 프레임을 두 장 시트로 붙이고, 프롬프트의 {{TIMES}}·{{LABELS}}·{{PREVIOUS}}를 채워 call()로 보냅니다. 결과는 프레임마다 한 행으로 CSV에 쓰고 영수증 한 줄을 추가합니다.",
+      "input": "선별 CSV, 프롬프트 템플릿(prompts/s3_batch_v2.txt)",
+      "output": "reads/<run>/<조건>/<영상>.csv(프레임당 한 행), .receipts.jsonl(호출당 한 줄)",
+      "reason": "앞 묶음에서 쓴 라벨을 알려 줘야 같은 단계를 같은 말로 부르고, 그래야 라벨이 바뀌는 곳을 경계로 셀 수 있습니다.",
+      "question": "실패한 묶음만 다시 돌리면 이어주기 목록은 원래와 똑같나요?",
+      "answer": "아니요. 저장된 결과 전체로 목록을 만들기 때문에 실패 묶음 뒤에 있던 라벨까지 들어갑니다. 보고 메모 6절에 이 차이를 적었습니다.",
+      "next": [
+        "frames"
+      ]
+    },
+    {
+      "id": "frames",
+      "title": "4. 팀 파이프라인과 같은 이미지 만들기",
+      "source_ids": [
+        "frames"
+      ],
+      "explanation": "team_frame은 영상을 sec초 위치로 이동해 한 프레임을 꺼내 1280×720 안으로 줄이고, 위쪽 검은 띠에 실제 시각을 적어 JPEG 80으로 저장합니다(캐시). contact_sheets는 두 프레임씩 2560×760 시트에 붙이고 \"Media timestamp\"를 적어 JPEG 90으로 만듭니다.",
+      "input": "영상 파일, 요청 초(sec)",
+      "output": "프레임 JPEG와 실제 디코딩 시각, 시트 JPEG 목록",
+      "reason": "대조군(팀 AI 라벨링 파이프라인)과 실험군이 같은 이미지 비용·모양으로 비교되도록 팀 코드의 규격을 그대로 옮겼습니다.",
+      "question": "시트에 적힌 시각은 요청한 초인가요, 실제 디코딩된 시각인가요?",
+      "answer": "실제 디코딩된 시각(actual_s)입니다. 영상 끝에서는 마지막 프레임으로 대체하고 eof_fallback으로 기록합니다.",
+      "next": [
+        "call"
+      ]
+    },
+    {
+      "id": "call",
+      "title": "5. Gemini 호출과 재전송",
+      "source_ids": [
+        "call"
+      ],
+      "explanation": "요청 본문에 응답 JSON 스키마, temperature, thinking 수준을 넣어 POST합니다. 5xx·429·네트워크 오류·시간 초과·형식 오류면 최대 RETRIES번 다시 보내고, 시도마다 영수증 attempts에 남깁니다. 응답이 오면 끝난 이유가 STOP인지, 보고된 모델이 요청한 모델인지 확인한 뒤 validate로 내용을 검사합니다. 오류 문구에서는 키를 [redacted]로 지웁니다.",
+      "input": "API 키, 이미지·프롬프트 parts, 스키마, validate 함수",
+      "output": "(응답, 검사를 통과한 결과, 오류) 세 값",
+      "reason": "실패해도 쓴 토큰은 청구되므로, 모든 시도를 남겨야 사용량을 정직하게 보고할 수 있습니다.",
+      "question": "aa528944a4a3의 34장 묶음이 120초를 넘겼을 때는 어떻게 됐나요?",
+      "answer": "TimeoutError로 세 번 실패해 그 묶음이 failed로 남았습니다. master에서 timeout_s가 300으로 바뀐 뒤 그 묶음만 다시 보내 받았습니다.",
+      "next": [
+        "control"
+      ]
+    },
+    {
+      "id": "control",
+      "title": "6. 대조군 모드: 30초 창",
+      "source_ids": [
+        "control"
+      ],
+      "explanation": "영상을 30초 창으로 나누고 앞뒤 2초를 더한 1fps 프레임을 시트로 붙여 팀 파이프라인의 구간 프롬프트로 보냅니다. 결과는 구간(segment)마다 한 행입니다. 성공하면 첫 구간 시작과 마지막 구간 끝을 정확한 창 경계로 맞춰 저장하고, 영수증에는 모델 원래 값을 남깁니다.",
+      "input": "영상 길이, 창 번호",
+      "output": "reads/<run>/control/<영상>.csv(구간당 한 행)",
+      "reason": "실험군(묶음 모드)과 비교할 기준선입니다. 팀이 실제로 쓰는 방식이라 실험군이 이보다 싸고 비슷하면 바꿀 이유가 생깁니다.",
+      "question": "영상 길이가 231.197633초면 마지막 창은 어떻게 되나요?",
+      "answer": "창 7은 [210, 231.197633)입니다. 모델은 끝을 231.198로 반올림해 돌려주기 때문에 7단계의 허용 오차가 필요했습니다.",
+      "next": [
+        "validate"
+      ]
+    },
+    {
+      "id": "validate",
+      "title": "7. 대조군 응답 형식 검사",
+      "source_ids": [
+        "validate"
+      ],
+      "explanation": "응답 구간이 창 전체를 빈틈·겹침 없이 덮는지 봅니다. 시작·끝 비교에는 0.01초 허용 오차를 둡니다. 처음에는 1e-6초여서 정수가 아닌 길이의 영상 마지막 창이 반올림 때문에 계속 실패했고, 팀 check_api_core(0.001초)와 박재현님 제안(0.01초)에 맞춰 고쳤습니다.",
+      "input": "모델 응답 JSON, 창 시작·끝",
+      "output": "그대로 통과한 응답 또는 ValueError(형식 오류 → 재전송)",
+      "reason": "형식 오류는 call()이 다시 보내는 사유라, 검사가 너무 엄격하면 같은 답에 토큰만 계속 씁니다.",
+      "question": "허용 오차를 0.01초로 넓히면 경계 채점이 달라지나요?",
+      "answer": "아니요. 넓힌 것은 창의 바깥 끝 비교뿐이고 저장할 때 정확한 창 경계로 맞춥니다. 경계 채점은 창 안쪽 라벨 변화로 합니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "entry",
+      "to": "guard",
+      "kind": "reading_order",
+      "source_ids": [
+        "entry",
+        "guard"
+      ],
+      "explanation": "main의 앞부분(인자·검사)과 뒷부분(기록·상한·분기)을 이어 읽습니다."
+    },
+    {
+      "from": "guard",
+      "to": "batch",
+      "kind": "calls",
+      "source_ids": [
+        "guard"
+      ],
+      "explanation": "--mode batch이면 영상마다 run_batch(v, a.cond, ctx)를 호출합니다."
+    },
+    {
+      "from": "guard",
+      "to": "control",
+      "kind": "calls",
+      "source_ids": [
+        "guard"
+      ],
+      "explanation": "--mode control이면 영상마다 run_control(v, ctx)를 호출합니다."
+    },
+    {
+      "from": "batch",
+      "to": "frames",
+      "kind": "calls",
+      "source_ids": [
+        "batch"
+      ],
+      "explanation": "run_batch가 team_frame과 contact_sheets를 호출합니다."
+    },
+    {
+      "from": "batch",
+      "to": "call",
+      "kind": "calls",
+      "source_ids": [
+        "batch"
+      ],
+      "explanation": "run_batch가 call(..., batch_validate(times), receipt)를 호출합니다."
+    },
+    {
+      "from": "control",
+      "to": "frames",
+      "kind": "calls",
+      "source_ids": [
+        "control"
+      ],
+      "explanation": "run_control도 같은 team_frame·contact_sheets를 호출합니다."
+    },
+    {
+      "from": "control",
+      "to": "call",
+      "kind": "calls",
+      "source_ids": [
+        "control"
+      ],
+      "explanation": "run_control이 call(..., control_validate(start, end), receipt)를 호출합니다."
+    },
+    {
+      "from": "call",
+      "to": "validate",
+      "kind": "calls",
+      "source_ids": [
+        "call",
+        "control"
+      ],
+      "explanation": "call은 인자로 받은 validate 함수를 부릅니다. 대조군이면 control_validate가 만든 check입니다(인자로 전달되는 동적 호출)."
+    },
+    {
+      "from": "batch",
+      "to": "guard",
+      "kind": "data_flow",
+      "source_ids": [
+        "batch",
+        "guard"
+      ],
+      "explanation": "호출마다 ctx[\"add_tokens\"]로 토큰을 더해 stop()의 상한 검사에 반영합니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-185",
+    "walkthrough_id": "S15P31E109-185",
+    "snapshot_digest": "b668fdb65763b671f120e17489ad19173a30e4351857ee4d2a5387b627615c20"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

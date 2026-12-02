@@ -1,0 +1,57 @@
+{
+  "calculated_at_kst": "2026-11-11T20:23:21+09:00",
+  "kind": "conditional_public_list_price_conversion_of_observed_token_components",
+  "usage_source": "../backend/production-usage-20261111.json",
+  "usage_source_sha256": "cbd74686e7c8281cc961ffc0b8fc112667598703ace84edc8c42ee94f3c1090b",
+  "period_from_kst": "2026-11-11T00:00:00+09:00",
+  "period_until_kst": "2026-11-11T20:20:58+09:00",
+  "linked_reading_sample_n": 1,
+  "video_duration_s": 248,
+  "billing_receipt_matched": false,
+  "price_source": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+  "price_crosscheck": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "price_observed_date": "2026-11-11",
+  "rates": {
+    "input_usd_per_million": 2,
+    "output_usd_per_million": 10,
+    "cache_read_usd_per_million": 0.1,
+    "cache_write_5m_usd_per_million": 2.5,
+    "cache_write_1h_usd_per_million": 4
+  },
+  "rows": [
+    {
+      "stage": "read",
+      "input_tokens_recorded": 13367,
+      "output_tokens_recorded": 2954,
+      "base_token_list_price_component_usd": "0.056274",
+      "elapsed_ms_recorded": 17464
+    },
+    {
+      "stage": "recipe",
+      "input_tokens_recorded": 1157,
+      "output_tokens_recorded": 172,
+      "base_token_list_price_component_usd": "0.004034",
+      "elapsed_ms_recorded": 2145
+    },
+    {
+      "stage": "ko",
+      "input_tokens_recorded": 313,
+      "output_tokens_recorded": 82,
+      "base_token_list_price_component_usd": "0.001446",
+      "elapsed_ms_recorded": 1317
+    }
+  ],
+  "base_token_list_price_component_usd": "0.061754",
+  "base_token_list_price_component_usd_per_video_minute": "0.01494048387096774193548387097",
+  "actual_charged_model_cost_usd": null,
+  "actual_all_in_video_cost_usd": null,
+  "conditions": [
+    "실제 운영 DB에 기록된 토큰 수에 공개 기본 API 단가를 곱한 구성요소 추정이다. 청구액 또는 완전원가가 아니다.",
+    "표본은 248초 판독 1건이다. read·recipe·ko 3단계 합계를 영상 3개로 세지 않는다.",
+    "캐시 쓰기 사용량은 수집되지 않았으며 요금계약·할인·추론지역·세금·실패 재시도와 누락 사용량을 청구서로 대조하지 않았다.",
+    "기본 토큰 비용에 GPU·서버·저장·전송·사람 검수·참여 리워드 비용이 포함되지 않는다.",
+    "이 시점에는 100명 평균 원가나 외주 대비 절감률, 검증된 판매가로 일반화하지 않는다."
+  ],
+  "new_model_calls_by_this_calculation": 0,
+  "formula": "sum(recorded_input_tokens * 2 + recorded_output_tokens * 10) / 1000000 USD; excludes unrecorded cache writes and all other costs"
+}

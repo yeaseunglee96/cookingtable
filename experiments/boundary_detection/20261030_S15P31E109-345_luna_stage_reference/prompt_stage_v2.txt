@@ -1,0 +1,35 @@
+You are segmenting one cooking video into RECIPE STEPS. The camera is fixed and the video has no cuts.
+You see the video one frame per second, 9 frames at a time, in time order. A short written summary of what came before
+is given above when this is not the start of the video.
+
+What a recipe step is:
+- One step = one main cooking action on one main ingredient or dish, named like "Adding garlic", "Stir-frying garlic",
+  "Heating the wok", "Slicing beef", "Transferring bok choy to a serving plate".
+- A NEW step starts only when the main cooking action changes (e.g. adding -> stirring, slicing -> transferring)
+  or when a different ingredient becomes the subject of the work.
+- A step usually lasts 5 seconds or more. A recipe video usually has about 2 to 6 steps per minute.
+- Minimum length: a step must last at least 3 seconds. Anything shorter belongs to the step before it.
+
+These are NEVER steps on their own. They belong to the step they are part of:
+- reaching for, picking up, holding, putting down or moving a tool, bowl, plate, bottle or cloth
+- positioning or adjusting a dish, a board or ingredients before or after an action
+- wiping hands, brief pauses, looking at the food, hands leaving the frame for a moment
+- the next cycle of the same repeated action (chopping, stirring, scooping, wrapping)
+Example: "Picking up ladle" + "Stirring pot" + "Setting down ladle" is ONE step: "Stirring pot contents".
+
+Continuing a step: keep the previous step's exact name only while the same main cooking action on the same ingredient
+clearly continues in the new frames. When the new frames show a different main cooking action or ingredient for 3 seconds
+or more, start a new step even if the summary says a step was going on.
+
+For EVERY timestamp in this batch return:
+- "t": the timestamp,
+- "observe": what the hands and food visibly do in this frame, plain English, at most 12 words,
+- "new_step": true only if a new step starts at exactly this second (the very first second of the video is always true),
+- "step": the name of the step this second belongs to, "<verb>-ing <ingredient/object>" style.
+
+Timestamps for this batch (seconds): {TIMESTAMPS}
+
+Return ONLY this JSON, one row per timestamp, in order:
+{"seconds": [{"t": number, "observe": string, "new_step": boolean, "step": string}]}
+
+Do not use tools, do not open other files, do not guess from filenames. Label only what the frames show.

@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-468",
+  "title": "8분 넘는 요리 영상 판독",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-468",
+  "snapshot": {
+    "head": "2a12815f3cfb21fbbcb7adb131a91acc364f687b",
+    "dirty": false,
+    "digest": "9c5a7d493a23c01f766d7a9871a9c83d9f754edf57c71ece78a92b32574de4cc",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "every": {
+      "path": "apps/cooking_app/src/lib/readsteps.ts",
+      "sha256": "346a3bbf407b27c4a52ed2d244afad78b9ae39260d690f75f71aff015943bdbd",
+      "start_line": 19,
+      "end_line": 26,
+      "commit": "2a12815f3cfb21fbbcb7adb131a91acc364f687b"
+    },
+    "send": {
+      "path": "apps/cooking_app/src/lib/readserve.ts",
+      "sha256": "fac9d6645919ec45798c6d3f0c5e63066f86779733946c9be3871703701fae44",
+      "start_line": 31,
+      "end_line": 46,
+      "commit": "2a12815f3cfb21fbbcb7adb131a91acc364f687b"
+    },
+    "check": {
+      "path": "services/app-service/src/main/java/com/robotable/app/StepReader.java",
+      "sha256": "c230f248737ad2cd050d0802c36818389fdbc2db836ef6aa729dfa259b7c1d8e",
+      "start_line": 120,
+      "end_line": 132,
+      "commit": "2a12815f3cfb21fbbcb7adb131a91acc364f687b"
+    },
+    "log": {
+      "path": "services/app-service/src/main/java/com/robotable/app/StepReader.java",
+      "sha256": "c230f248737ad2cd050d0802c36818389fdbc2db836ef6aa729dfa259b7c1d8e",
+      "start_line": 195,
+      "end_line": 208,
+      "commit": "2a12815f3cfb21fbbcb7adb131a91acc364f687b"
+    },
+    "test": {
+      "path": "apps/cooking_app/tests/readsteps.test.ts",
+      "sha256": "70a9ce157ca51aa667fbe2d3bdb19b5b0e189972635d02c1de7915f47933b272",
+      "start_line": 77,
+      "end_line": 92,
+      "commit": "2a12815f3cfb21fbbcb7adb131a91acc364f687b"
+    },
+    "parts": {
+      "path": "services/app-service/src/main/resources/application.properties",
+      "sha256": "84703ca67ac14c896293e9a1a2a7a877969c7ceec97988976f81bdb6ec478c4e",
+      "start_line": 27,
+      "end_line": 29,
+      "commit": "2a12815f3cfb21fbbcb7adb131a91acc364f687b"
+    },
+    "reproduce": {
+      "path": "services/app-service/src/test/java/com/robotable/app/AppApiIntegrationTest.java",
+      "sha256": "039572f220b9c4a98d66d971d4fedc4d5f542a1945386be226f5074e610a0a1c",
+      "start_line": 484,
+      "end_line": 494,
+      "commit": "2a12815f3cfb21fbbcb7adb131a91acc364f687b"
+    }
+  },
+  "steps": [
+    {
+      "id": "every",
+      "title": "영상 길이로 장면 간격 정하기",
+      "source_ids": [
+        "every"
+      ],
+      "explanation": "서버는 영상 하나에 최대 160장을 받습니다(READ_MAX_FRAMES, 비용 상한). readEvery는 160장 안에 들어가도록 간격을 3의 배수로 올립니다. 8분까지 3초, 16분까지 6초, 24분까지 9초, 32분까지 12초이고, 더 길면 0(직접 나누기)입니다.",
+      "input": "영상 길이(초)",
+      "output": "3·6·9·12 또는 0",
+      "reason": "요리 영상은 8분을 넘기 쉽습니다. 장수를 늘리면 비용이 늘어서 간격을 넓혔습니다.",
+      "question": "간격이 넓어지면 단계 경계가 덜 정확하지 않나요?",
+      "answer": "6초 간격이면 경계도 그만큼 거칠어집니다. 결과 화면에서 사람이 경계를 옮길 수 있고, 32분 넘는 영상만 판독을 포기합니다.",
+      "next": [
+        "send"
+      ]
+    },
+    {
+      "id": "send",
+      "title": "앱: 간격대로 장면을 뽑아 보내기",
+      "source_ids": [
+        "send"
+      ],
+      "explanation": "readSteps는 readEvery가 0이면 long으로 직접 나누기에 보내고, 아니면 그 간격으로 장면 시각을 만들고 every 값을 폼에 같이 보냅니다. 판단(judgeReading)과 대표 장면 고르기(keyOf)도 같은 간격을 씁니다.",
+      "input": "영상, 길이",
+      "output": "POST /read/steps (every 포함)",
+      "reason": "서버와 앱이 같은 간격을 써야 판독 행의 연속 구간을 맞게 묶습니다.",
+      "question": "예전 서버에 새 앱이 보내면요?",
+      "answer": "예전 서버는 8분 넘는 길이를 422로 거절하고, 앱은 직접 나누기로 갑니다. 3초 간격 영상은 예전과 똑같습니다.",
+      "next": [
+        "check"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "서버: every 검사와 길이 한도",
+      "source_ids": [
+        "check"
+      ],
+      "explanation": "every는 3·6·9·12만 받고(기본 3), 길이 한도를 maxFrames × every로 계산합니다. 프롬프트의 '{EVERY}초마다 한 장'에도 같은 값을 넣습니다. 3이면 프롬프트 글자가 예전과 똑같습니다.",
+      "input": "seconds, t[], image[], every",
+      "output": "422 또는 판독",
+      "reason": "아무 간격이나 받으면 장면 수 한도의 의미가 흐려집니다.",
+      "question": "하루 3번 한도는 그대로인가요?",
+      "answer": "네. 간격만 바뀌고 호출 수와 장수 상한은 같습니다.",
+      "next": [
+        "log"
+      ]
+    },
+    {
+      "id": "log",
+      "title": "서버: 같은 동작 묶기",
+      "source_ids": [
+        "log"
+      ],
+      "explanation": "logText는 같은 동작·대상이 이어지면 한 줄로 묶습니다. 이어짐 판단(t == 이전 끝)과 끝 시각(t + every)을 실제 간격으로 계산합니다. 3초로 고정하면 6초 간격 판독이 전부 끊어진 줄이 됩니다.",
+      "input": "판독 행",
+      "output": "'s-e | verb object | desc' 줄",
+      "reason": "묶는 단위가 간격과 같아야 단계 묶기 모델이 긴 구간을 봅니다.",
+      "question": "기존 호출은요?",
+      "answer": "logText(rows, n)는 every=3으로 그대로 동작하고 기존 시험도 통과합니다.",
+      "next": [
+        "test"
+      ]
+    },
+    {
+      "id": "test",
+      "title": "시험",
+      "source_ids": [
+        "test"
+      ],
+      "explanation": "길이별 간격(107초→3, 515초→6, 1440초→9, 1920초→12, 1921초→0)과 160장 이하, 6초 간격 판독이 'unread'로 버려지지 않는지 봅니다. 서버는 6초 간격 로그 묶기와 프롬프트의 {EVERY} 자리를 시험합니다.",
+      "input": "길이·판독",
+      "output": "간격·결과",
+      "reason": "8분 35초 시험 영상이 실제 경로를 탑니다.",
+      "question": "실서버로 확인했나요?",
+      "answer": "아직입니다. 앱·서버 배포 뒤 로그인해 판독 1번으로 확인합니다.",
+      "next": []
+    },
+    {
+      "id": "parts",
+      "title": "요청 하나의 조각 개수 한도",
+      "source_ids": [
+        "parts"
+      ],
+      "explanation": "판독 요청은 장면마다 시각 t와 사진 image, 두 조각을 multipart로 보냅니다. app-service의 Tomcat(Spring Boot 4.1.2, tomcat-embed 11.0.27)은 요청 하나에 조각 50개까지만 받고 그 위는 413으로 막습니다. 그래서 장면 25장, 약 75초가 넘는 영상은 판독 서비스에 닿기도 전에 거절됐고 서버 read_usage 표는 0행이었습니다. server.tomcat.max-part-count=400(최대 160장 × 2 + 다른 칸 여유)으로 올렸습니다. 크기 한도(max-request-size 100MB, Nginx 45MB)는 그대로라 큰 요청을 막는 장치는 남아 있습니다.",
+      "input": "장면 160장 요청",
+      "output": "판독 서비스까지 전달",
+      "reason": "실서버에서 8분 48초 영상 판독이 413으로 실패했습니다(11-06).",
+      "question": "조각 수를 늘리면 공격에 약해지나요?",
+      "answer": "조각 수가 많아도 요청 전체 크기는 100MB(Nginx는 /api/app/v1/ 경로별 한도)와 로그인으로 묶여 있고, 판독은 팀 하루 사용 한도가 따로 있습니다."
+    },
+    {
+      "id": "reproduce",
+      "title": "재현 시험",
+      "source_ids": [
+        "reproduce"
+      ],
+      "explanation": "장면 160장(t 160개 + image 160개 + seconds)을 실제 multipart로 보내 503(시험에서는 판독 키가 없어 꺼짐)이 오는지 봅니다. 고치기 전에는 413으로 실패했고, 고친 뒤 app-service 시험 45개가 모두 통과했습니다.",
+      "input": "시험용 multipart",
+      "output": "503 (판독 꺼짐) = 조각 한도 통과",
+      "reason": "같은 실수가 다시 들어오면 시험이 잡게 합니다.",
+      "question": "왜 200이 아니라 503인가요?",
+      "answer": "시험 환경에는 판독 키가 없어서 판독이 꺼져 있습니다. 503은 요청이 조각 한도를 넘어 판독 단계까지 왔다는 뜻입니다."
+    }
+  ],
+  "edges": [
+    {
+      "from": "send",
+      "to": "every",
+      "kind": "calls",
+      "source_ids": [
+        "send"
+      ],
+      "explanation": "readSteps가 readEvery를 부릅니다."
+    },
+    {
+      "from": "send",
+      "to": "check",
+      "kind": "http",
+      "source_ids": [
+        "send",
+        "check"
+      ],
+      "explanation": "POST /api/app/v1/read/steps 에 every를 보냅니다."
+    },
+    {
+      "from": "check",
+      "to": "log",
+      "kind": "calls",
+      "source_ids": [
+        "check",
+        "log"
+      ],
+      "explanation": "steps가 logText(rows, seconds, every)를 부릅니다."
+    },
+    {
+      "from": "log",
+      "to": "parts",
+      "kind": "reading_order",
+      "source_ids": [
+        "log",
+        "parts"
+      ]
+    },
+    {
+      "from": "parts",
+      "to": "reproduce",
+      "kind": "reading_order",
+      "source_ids": [
+        "parts",
+        "reproduce"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-468",
+    "walkthrough_id": "S15P31E109-468",
+    "snapshot_digest": "9c5a7d493a23c01f766d7a9871a9c83d9f754edf57c71ece78a92b32574de4cc"
+  },
+  "limitations": [
+    "실서버 판독으로 아직 확인하지 않았습니다(조각 한도 수정 배포 뒤 로그인해 시험 필요).",
+    "32분 넘는 영상은 직접 나누기로 갑니다.",
+    "간격이 넓을수록 경계가 거칠어지는 정도는 측정하지 않았습니다."
+  ]
+}

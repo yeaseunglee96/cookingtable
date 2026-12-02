@@ -1,0 +1,21 @@
+{
+  "base_commit": "b8c850e79d3e3b038fbebabbb76d87bee51d773c",
+  "state": "사용자 HITL 제외 방향 변경으로 중단, 완료 아님",
+  "files": {
+    "apps/cooking_app/src/app/result.tsx": "cc8fe8c3704d94d9b65a9bc2f5511c625388af80783344e7d86f89d25857a9ed",
+    "apps/cooking_app/src/lib/reviewqueue.ts": "42f6772c44d10f9b99793549b5974e260948010a609aa661514f847136f3c537",
+    "apps/cooking_app/tests/repeatrequest.integration.test.cjs": "1bb891927f2b78fdc7fbeca11fb94a15481c21d05e1635bf333da4561aa1bfc1"
+  },
+  "verified": "담당 보고: 모의 큐2개 및 tsc 통과",
+  "unverified": [
+    "실제 HTTP",
+    "실제 화면",
+    "최종 코드 검토",
+    "운영",
+    "실기기"
+  ],
+  "resume": "해당 기준 커밋의 별도 작업 트리에서 git apply --check 후 patch 적용; npm 의존성 준비 후 node --test apps/cooking_app/tests/repeatrequest.integration.test.cjs 및 앱 typecheck. 재개 범위는 새 사용자 결정 우선.",
+  "patch_container": "중단된구현.patch.json의 patch 문자열을 UTF-8로 복원",
+  "historical_snapshot": true,
+  "superseded_by": "README.md: 사용자 범위 확정 뒤 재개한 최종 구현과 검증"
+}

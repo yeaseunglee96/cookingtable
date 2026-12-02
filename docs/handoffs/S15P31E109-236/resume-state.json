@@ -1,0 +1,166 @@
+{
+  "schema_version": "robotable.pc-handoff.v1",
+  "task": "S15P31E109-236",
+  "date": "2026-10-27",
+  "mode": "USER_WRAP_UP_NO_AUTOMATIC_RESUME",
+  "repo": "https://lab.ssafy.com/s15-final/S15P31E109.git",
+  "entry_branch": "docs/S15P31E109-236-pc-handoff",
+  "authority": "Push and handoff only; no merge, deployment, CI/network change, automatic model/API execution or grant/job replay.",
+  "lanes": {
+    "model": {
+      "branch": "work/S15P31E109-193-resume-decode-20261026",
+      "commit": "13d4ed68d4321b8971260adea856722f7f53c75f",
+      "MR": 109,
+      "root": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance",
+      "handoff": "PORTABLE_HANDOFF.json",
+      "verify": "verify_portable_handoff.py",
+      "status": "Stopped partial, no in-flight request/controller/finalizer. Research Task193 remains incomplete.",
+      "partial": {
+        "checkpoint": "runs/broader-context1/portable-checkpoint.json",
+        "validated": 96,
+        "total": 205,
+        "last_sample_index": 95,
+        "next_unvalidated_sample_index": 96,
+        "invalid_completed_request": "0f3fe912-3343-4183-a18e-64051c6fd24b",
+        "invalid_range": [
+          96,
+          107
+        ],
+        "reason": "Strict output schema drift; rejected response preserved, not silently converted/repaired or scored as complete.",
+        "source_sha256": "cb17d57078199556b42d54997651baf5c552dbcb3128ee2725cc48ec12653cf3",
+        "automatic_resume": false,
+        "AGY_process_memory_portable": false,
+        "context_summary_location": "portable-checkpoint.json last_validated_context_summary; source/PTS/context hashes are authoritative"
+      },
+      "preserved_results": [
+        "broader14 controls,263 references",
+        "ALL14 cosine rejected",
+        "fixed source/protocol and per-video/short-event evidence",
+        "205 image/prompt identities and96validated PTS/context chain",
+        "prior107/38/35/120 AI draft histories"
+      ],
+      "lfs_owner_verification": "205 new JPEGs ~14MB and14 original+14 cache objects uploaded; exact HEAD source/annotation/cache hashes checked.",
+      "budget": "Existing numeric paid API remainder unverified; never assume reset or infer usage0. Existing agy requested gemini-3.8-flash/medium, actual provider identity may be null."
+    },
+    "b2c": {
+      "branch": "feat/S15P31E109-225-b2c-permission-revoke",
+      "commit": "f1206450af441059e5491285ce27f5337325dbaf",
+      "MR": 125,
+      "handoff": "apps/b2c-mobile/PORTABLE_HANDOFF.md",
+      "related_branches": [
+        "feat/S15P31E109-208-b2c-expo",
+        "fix/S15P31E109-216-b2c-recovery",
+        "feat/S15P31E109-217-customer-draft"
+      ],
+      "portable_native35": "apps/b2c-mobile/tests/contracts/portable-media/native35.mp4",
+      "portable_native35_sha256": "cc0b550e9a9dac56038754110a063da2a3d4fa1a4b18e28389ed979f4e4feb8d",
+      "native35_bytes": 12156716,
+      "owner_remote_verification": "4 branch/MR heads exact, portable native35 and screenshot fetched via fresh LFS cache and hash verified;4 worktrees clean.",
+      "preview": "Own19008 stopped after command/PID validation. npm dependencies/dist/cache not committed; install/build normally on next PC.",
+      "service_origin": "http://127.0.0.1:8000",
+      "web_origin": "http://127.0.0.1:19008"
+    },
+    "operations": {
+      "branch": "feat/S15P31E109-235-research-reading-clarity",
+      "commit": "f80216eef79c88579a405d1d798ee8e9a4f05c7c",
+      "MR": 132,
+      "handoff": "tools/admin_dashboard/handoff/20261027/README.md",
+      "owner_remote_verification": "10 task branch heads verified;62 raw frozen reader files and selected screenshots/reviews preserved in SHA-pinned ZIP/LFS.",
+      "dependency_order": [
+        211,
+        213,
+        220,
+        222,
+        224,
+        227,
+        230,
+        231,
+        232,
+        235
+      ],
+      "preview_origin": "http://127.0.0.1:8875",
+      "access": "GET-only existing loopback proxy; runtime OPS login required, no bundled credentials.",
+      "preview_status": "Own8875 PID/command verified and stopped; other processes untouched"
+    },
+    "service": {
+      "branch": "checkpoint/S15P31E109-209-local-service-portable-20261027",
+      "runnable_composite_source": "7a7bc71bec43fa878410007411d852414da25734",
+      "handoff": "services/request-service/recovery/README.md",
+      "bundle": "services/request-service/recovery/local-service-20261027.tar.gz",
+      "bundle_sha256": "d56db9c4e807f7a46d65cc962ccf5ba0d42e42b5998a6bd605cf03ce9e28bf8d",
+      "bundle_bytes": 24894392,
+      "restore_validation": "Actual NEW isolated DB:26 tables and47 essential files hashes match, native35 and6comparison rows preserved. Remote archive downloaded through fresh independent LFS cache and SHA verified.",
+      "migration_range": "V1..V6, dedicated LOCAL service only; never overwrite labeling/research DB",
+      "source_dependencies": [
+        209,
+        210,
+        214,
+        218,
+        221,
+        223,
+        226,
+        228,
+        229,
+        233
+      ],
+      "worker_sha256": "fcdae8e146156c3ce2577718245881cca91bb35055fe5e5f583018bc94be439a",
+      "worker_dependency_sha256": "abd9f19bfa6ed531209ac298f989c0a982957309dff02866ee5d952804fe44a8",
+      "restore_worker_enabled": false,
+      "unapplied_wip": {
+        "branch": "feat/S15P31E109-234-reader-workbench",
+        "commit": "30c736205c7eed84e4f7123e394a9bad4091ac2a",
+        "status": "UNAPPLIED preserved WIP; not final reader UI and not authorized to adopt automatically"
+      },
+      "legacy_source_checkpoint": {
+        "branch": "checkpoint/S15P31E109-209-legacy-local-source-20261027",
+        "commit": "dccb6c6a3cbe86900fc2e24f7c0f8f4d9a16a2b9",
+        "status": "Historical old209 dirty source preserved; NOT the runnable final service"
+      },
+      "reader": "Task215/MR107 source plus recovery reader-roots.relative.json and owner-frozen snapshot; see final service recovery files.",
+      "commit": "755ded4f908271babe2b3ae0edff9b623bc812a6",
+      "runtime_status": "Owned service and dedicated PG safely stopped after durable remote export; central reader retained temporarily for final handoff",
+      "reader_bundle": "services/request-service/recovery/reader-snapshots-all-20261027.tar.gz",
+      "reader_bundle_bytes": 695371,
+      "reader_bundle_sha256": "bac2ecde6c102f531cf8f8a3fedae63ec1aa7a0c60d20125da8ffd4b8a29e953",
+      "relative_registry": "services/request-service/recovery/reader-roots.relative.json"
+    }
+  },
+  "preservation": {
+    "native35_request": "85732eb3-5149-47e8-853e-7fd177e05e52",
+    "native35_publication": "3112e1fe-0f76-406a-bb0b-1609ffe3f8d4",
+    "public_sha256": "3ce1cc6969d4b35a2705094b8312668dee7fcadb3a444aff89f714c29d76524f",
+    "public_bytes": 11585,
+    "media_sha256": "96e703f0e54a8c6d7b421d79834ee8e7ecf943bd43b70b1fcf22e28c4efb1fa0",
+    "media_bytes": 914,
+    "quality_observation": "ddc84531-5271-40ae-9dae-b2471269a4c5",
+    "quality_pairs": 6,
+    "quality_scope": "Frozen exposed GT19/tolerance3 saved-output boundary F1; no semantic/independent final/generalization/inference reproduction claim. Legacy flags and raw usage preserved."
+  },
+  "not_git_portable": [
+    "Credentials/private .env/SSH key/auth stores",
+    "Live process/PID/port ownership/managed provider session memory",
+    "node_modules, Python environments, generated dist/JAR and browser caches",
+    "Old local private worker receipts and duplicate historical intermediate snapshots not needed for restart; owner dispositions retained in archived handoff replies"
+  ],
+  "rules": [
+    "Do not replay archived messages or actual-write browser harnesses.",
+    "Do not auto-start model/API/worker, re-create requests, renew/revoke grants or publish again.",
+    "Use current remote heads recorded in final inventory; verify selected pinned source before editing.",
+    "New PC actual restore/start has not been executed; original PC isolated restore and remote object checks are the evidence."
+  ],
+  "coordinator_model_checkpoint_verification": {
+    "status": "PASS_PARTIAL_NOT_COMPLETE",
+    "validated": 96,
+    "total": 205,
+    "all205frame_and_prompt_hashes": true,
+    "context_chain": true,
+    "new_calls": 0
+  },
+  "local_only_dispositions": [
+    "Historical original107 intermediate drafts are not needed to restart205; final verified histories and public exchange archive are preserved.",
+    "Detached reader snapshots are preserved by service/OPS frozen-reader archives, not independent implementation branches.",
+    "Original dirty209 source is preserved in explicit legacy checkpoint, never adopted as final composite.",
+    "Local worker218 handoff branch prefix is byte-identical to pushed Task218 artifact-recovery tools/media_worker prefix; no duplicate branch needed.",
+    "Old operations-dashboard-redesign branch has only original base commit; final implementation is on235branch."
+  ]
+}

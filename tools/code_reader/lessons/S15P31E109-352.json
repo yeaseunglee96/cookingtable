@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-352",
+  "title": "랭킹 0점 사용자 처리·친구 코드 시도 제한",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-352",
+  "snapshot": {
+    "head": "32ddbfe6d593ddd17095d686d346bd21a74667ff",
+    "dirty": false,
+    "digest": "ac8ceee5108bafb5c185372e3db6d423b53b871acf6798b81a98de9acabda0b6",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "limit": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "ae54f9005efa53846acca3b0958cbf3fbc2b4e8540d8dc59526215e3a34d526c",
+      "start_line": 364,
+      "end_line": 368
+    }
+  },
+  "steps": [
+    {
+      "id": "limit",
+      "title": "친구 코드 시도 제한",
+      "source_ids": [
+        "limit"
+      ],
+      "explanation": "한 계정이 1분에 10번 넘게 친구 코드를 넣으면 429로 막습니다.",
+      "input": "사용자",
+      "output": "429 또는 통과",
+      "reason": "32글자 6자리 코드 무작위 대입 방지",
+      "question": "맞힌 시도도 세나요?",
+      "answer": "네, 맞든 틀리든 셉니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open"
+  },
+  "limitations": []
+}

@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-466",
+  "title": "앱 화면 점검: 문구 중복·화면 읽기 이름·샘플 카드",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-466",
+  "snapshot": {
+    "head": "782bccb19e5c9f0c61a96c6ce9945a8daa724220",
+    "dirty": false,
+    "digest": "505dca6ecf20dc5c8d222c142e06f2e94dc2e1f4aae9b55bbd1feb25a97cec53",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "wait": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "4f9803328984072ec4208e71248f0cc9a9038eefd2cc041a22a9508ff0c168cd",
+      "start_line": 25,
+      "end_line": 25,
+      "commit": "782bccb19e5c9f0c61a96c6ce9945a8daa724220"
+    },
+    "analyze": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "4f9803328984072ec4208e71248f0cc9a9038eefd2cc041a22a9508ff0c168cd",
+      "start_line": 181,
+      "end_line": 181,
+      "commit": "782bccb19e5c9f0c61a96c6ce9945a8daa724220"
+    },
+    "button": {
+      "path": "apps/cooking_app/src/components/ui.tsx",
+      "sha256": "2c545f6a5fc993ef14911a5d87e1d518bcc3ef1b67dad95f8bd62c8f93f0460a",
+      "start_line": 182,
+      "end_line": 199,
+      "commit": "782bccb19e5c9f0c61a96c6ce9945a8daa724220"
+    },
+    "tabs": {
+      "path": "apps/cooking_app/src/app/(tabs)/_layout.tsx",
+      "sha256": "1ae6c995ca7c48183d84b582c1487ded084440ae5474af63ff90d01378972be8",
+      "start_line": 15,
+      "end_line": 23,
+      "commit": "782bccb19e5c9f0c61a96c6ce9945a8daa724220"
+    },
+    "result": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "sha256": "2bd59853590d7571c74ed27aa07adb3215b0d9d1d0056af5230164c704af72ef",
+      "start_line": 64,
+      "end_line": 64,
+      "commit": "782bccb19e5c9f0c61a96c6ce9945a8daa724220"
+    },
+    "card": {
+      "path": "apps/cooking_app/src/app/card.tsx",
+      "sha256": "a076f2c2abf974506f8afd9cf83ec08aea59add282f484888b6568a54eb7aa16",
+      "start_line": 233,
+      "end_line": 258,
+      "commit": "782bccb19e5c9f0c61a96c6ce9945a8daa724220"
+    }
+  },
+  "steps": [
+    {
+      "id": "wait",
+      "title": "요리 이름 화면: '약'이 두 번",
+      "source_ids": [
+        "wait",
+        "analyze"
+      ],
+      "explanation": "wait()는 이미 '약 13초', '약 2분'처럼 앞에 '약'을 붙여 돌려줍니다. 화면 문구가 거기에 '약 '을 한 번 더 붙여 '약 약 13초'가 됐습니다. 문구 쪽의 '약 '만 지웠습니다.",
+      "input": "영상 길이(len)",
+      "output": "'… · 약 13초'",
+      "reason": "서버 앱 점검(390×844)에서 샘플을 열자마자 보였습니다.",
+      "question": "wait()를 쓰는 다른 곳은 영향이 있나요?",
+      "answer": "이 파일 안에서만 쓰고, 문구 한 곳만 바꿨습니다.",
+      "next": [
+        "a11y"
+      ]
+    },
+    {
+      "id": "a11y",
+      "title": "화면 읽기 이름: Button과 하단 탭",
+      "source_ids": [
+        "button",
+        "tabs"
+      ],
+      "explanation": "Button은 아이콘만 있을 때만 accessibilityLabel을 넣고 글자가 있으면 비워 뒀습니다. 웹에서는 글자를 줄여 맞추는 Text 때문에 이름이 비어 '버튼'으로만 읽혔습니다. 이제 글자 버튼은 title을 이름으로 씁니다. 하단 탭도 tabBarAccessibilityLabel로 '홈·둘러보기·기록장·설정'을 붙였습니다.",
+      "input": "title·icon",
+      "output": "스크린리더가 읽는 이름",
+      "reason": "접근성 트리에서 '첫 요리 찍기' 버튼과 탭 4개가 이름 없이 나왔습니다.",
+      "question": "화면 모양이 바뀌나요?",
+      "answer": "아니요. 보이지 않는 속성만 바뀝니다.",
+      "next": [
+        "result"
+      ]
+    },
+    {
+      "id": "result",
+      "title": "단계 확인: '재생 중' → '지금'",
+      "source_ids": [
+        "result"
+      ],
+      "explanation": "playing은 영상의 현재 위치(now)가 들어 있는 단계입니다. 재생 여부와 무관해서, 0:00에 멈춰 있어도 1단계에 '재생 중'이 붙었습니다. 위치만 뜻하도록 '지금'으로 바꿨습니다(타임라인 머리의 '지금 1단계 · 0:00'과 같은 말).",
+      "input": "영상 현재 위치",
+      "output": "'지금 · 1단계 · 0:00–0:35'",
+      "reason": "멈춘 영상에 '재생 중'은 사실과 다릅니다.",
+      "question": "재생 상태를 따로 받아 쓰면 안 되나요?",
+      "answer": "가능하지만 플레이어 이벤트를 더 받아야 해서, 같은 뜻을 정확히 말하는 문구로 끝냈습니다.",
+      "next": [
+        "card"
+      ]
+    },
+    {
+      "id": "card",
+      "title": "샘플 레시피 카드: 쓸 수 없는 입력 숨기기",
+      "source_ids": [
+        "card"
+      ],
+      "explanation": "샘플은 저장되지 않습니다(rec.sample). 그런데도 재료·인분 입력과 '단계 나누기 개선에 이 영상 쓰기'·'쿠킹테이블 표시' 스위치가 보여서, 적어도 사라지고 학습 동의처럼 보이는 스위치가 샘플 영상에 걸려 있었습니다. 샘플일 때 두 카드를 렌더링하지 않아, 레시피 바로 아래에 '내 요리 찍기'가 옵니다.",
+      "input": "rec.sample",
+      "output": "샘플: 레시피 → 내 요리 찍기 / 내 기록: 기존과 같음",
+      "reason": "샘플 체험의 끝을 짧게 하고 오해할 스위치를 없앱니다.",
+      "question": "내 기록 카드도 바뀌나요?",
+      "answer": "아니요. 조건이 rec.sample일 때만 숨깁니다. 내 기록 화면은 웹에서 열어 보지 못했고 코드로만 확인했습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "wait",
+      "to": "a11y",
+      "kind": "reading_order",
+      "source_ids": [
+        "analyze"
+      ],
+      "explanation": "화면 순서대로 읽습니다."
+    },
+    {
+      "from": "a11y",
+      "to": "result",
+      "kind": "reading_order",
+      "source_ids": [
+        "result"
+      ],
+      "explanation": "샘플 흐름의 다음 화면입니다."
+    },
+    {
+      "from": "result",
+      "to": "card",
+      "kind": "reading_order",
+      "source_ids": [
+        "card"
+      ],
+      "explanation": "'모두 맞아요' 다음 화면입니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-466",
+    "walkthrough_id": "S15P31E109-466",
+    "snapshot_digest": "505dca6ecf20dc5c8d222c142e06f2e94dc2e1f4aae9b55bbd1feb25a97cec53"
+  },
+  "limitations": [
+    "웹(390×844)에서만 확인했고 휴대폰 앱(Android·iOS)은 열어 보지 않았습니다.",
+    "샘플이 아닌 내 기록 카드는 코드로만 확인했습니다."
+  ]
+}

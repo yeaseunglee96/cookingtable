@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-555",
+  "title": "숏폼 서버 합치기 x264 veryfast",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-555",
+  "snapshot": {
+    "head": "8ce0478d32729f0cdbf94e983c62239a4e2c025b",
+    "dirty": false,
+    "digest": "dcca332c8a46c78029dc237de0f5ff2dd4bb432395697ca61737c7f5521a5126",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "encoder": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ShortRender.java",
+      "sha256": "5acafcdae6629c245e75f2b96f1f217e52cc46269e46bf04ba3155b44b86c81d",
+      "start_line": 74,
+      "end_line": 85,
+      "commit": "8ce0478d32729f0cdbf94e983c62239a4e2c025b"
+    },
+    "ffmpeg": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ShortRender.java",
+      "sha256": "5acafcdae6629c245e75f2b96f1f217e52cc46269e46bf04ba3155b44b86c81d",
+      "start_line": 443,
+      "end_line": 446,
+      "commit": "8ce0478d32729f0cdbf94e983c62239a4e2c025b"
+    },
+    "bench": {
+      "path": "services/app-service/src/test/java/com/robotable/app/ShortSpeedBenchTest.java",
+      "sha256": "e90f82fa1bd04ae626dd51f17305c0393433a6053afb21f5d25d2db07e11ce09",
+      "start_line": 27,
+      "end_line": 60,
+      "commit": "8ce0478d32729f0cdbf94e983c62239a4e2c025b"
+    },
+    "compare": {
+      "path": "services/app-service/src/test/java/com/robotable/app/ShortSpeedBenchTest.java",
+      "sha256": "e90f82fa1bd04ae626dd51f17305c0393433a6053afb21f5d25d2db07e11ce09",
+      "start_line": 62,
+      "end_line": 70,
+      "commit": "8ce0478d32729f0cdbf94e983c62239a4e2c025b"
+    }
+  },
+  "steps": [
+    {
+      "id": "encoder",
+      "title": "1. 인코딩 설정을 값으로 빼기",
+      "source_ids": [
+        "encoder"
+      ],
+      "explanation": "preset과 crf를 필드로 두고 기본값을 veryfast, 18로 했습니다. 서버 환경 변수 SHORT_X264_PRESET·SHORT_X264_CRF로 바꿀 수 있고, 허용 목록에 없는 값은 무시합니다. 해상도·확대 방식·선명화는 건드리지 않아 화면 구성은 그대로입니다.",
+      "question": "문제가 생기면 예전으로 어떻게 돌리나요?",
+      "answer": "서버 env에 SHORT_X264_PRESET=medium을 넣고 재시작하면 예전 설정입니다.",
+      "next": [
+        "ffmpeg"
+      ]
+    },
+    {
+      "id": "ffmpeg",
+      "title": "2. ffmpeg 명령에 그 값 쓰기",
+      "source_ids": [
+        "ffmpeg"
+      ],
+      "explanation": "고정 문자열 \"medium\", \"18\" 자리를 preset, crf 필드로 바꿨습니다. 나머지 인수(-profile high, maxrate 12M, faststart)는 같습니다.",
+      "question": "veryfast는 화질이 떨어지지 않나요?",
+      "answer": "같은 crf에서 압축 탐색을 덜 할 뿐이라 파일 크기·화질 차이가 작습니다. 측정에서 SSIM 0.994, PSNR 49dB였습니다.",
+      "next": [
+        "bench"
+      ]
+    },
+    {
+      "id": "bench",
+      "title": "3. 같은 입력으로 설정별 비교",
+      "source_ids": [
+        "bench"
+      ],
+      "explanation": "-DshortBench=<폴더>를 줄 때만 도는 시험입니다. s{단계}_{번호}.jpg 장면을 단계별로 묶어 실제 make()로 preset마다 숏폼을 만들고 걸린 시간과 크기를 bench555.csv에 남깁니다.",
+      "question": "평소 시험에서 느려지나요?",
+      "answer": "아니요. 속성이 없으면 건너뜁니다(skip).",
+      "next": [
+        "compare"
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "4. 화질 비교는 ffmpeg 필터로",
+      "source_ids": [
+        "compare"
+      ],
+      "explanation": "medium 결과를 기준으로 각 결과의 SSIM(구조 유사도, 1이 같음)과 PSNR(dB, 40 이상이면 눈으로 구분 어려움)을 ffmpeg ssim·psnr 필터로 모든 프레임에 대해 잽니다.",
+      "question": "측정 조건은?",
+      "answer": "EK100 P24_09_s495에서 7단계×24장 720x1280 JPEG, CPU 4개 제한, ffmpeg 9.0.2. 운영 서버(4 vCPU, 버스트형)는 절대 시간이 다를 수 있습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "encoder",
+      "to": "ffmpeg",
+      "kind": "data_flow",
+      "source_ids": [
+        "encoder",
+        "ffmpeg"
+      ]
+    },
+    {
+      "from": "bench",
+      "to": "compare",
+      "kind": "calls",
+      "source_ids": [
+        "bench"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-555",
+    "walkthrough_id": "S15P31E109-555",
+    "snapshot_digest": "dcca332c8a46c78029dc237de0f5ff2dd4bb432395697ca61737c7f5521a5126"
+  },
+  "issues": [
+    {
+      "key": "S15P31E109-555",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-555",
+      "relation": "이 작업"
+    }
+  ],
+  "limitations": [
+    "운영 서버에서의 실제 시간은 배포 뒤 로그(short ... ms)로 확인해야 합니다.",
+    "휴대폰 쪽 장면 추출·업로드 시간은 이번에 바꾸지 않았습니다."
+  ]
+}

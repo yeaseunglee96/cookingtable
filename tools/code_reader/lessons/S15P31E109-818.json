@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-818",
+  "title": "평가 모달을 유지하면서 우회를 막고 설정의 행동을 분명하게 만든다",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-818",
+  "snapshot": {
+    "head": "0d411c234e18ba7df4d90f466aff12d72eaa2889",
+    "dirty": false,
+    "digest": "51d481f5130faa2e330bfd72cfa633a03e6e534f26652df5f76e0ebc4dc56d0c",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "gate": {
+      "path": "apps/cooking_app/src/lib/qualityRequired.ts",
+      "sha256": "84c6f8475fb9e13bfaa2f122dc13874beb1916c9e9d3d7320391ac06d653eeca",
+      "start_line": 5,
+      "end_line": 7
+    },
+    "sheet": {
+      "path": "apps/cooking_app/src/components/RateSheet.tsx",
+      "sha256": "fc3a2a0060f111ae13f8318f88da9134e3c52a6fa0883a5b51fe2671ad4f4bad",
+      "start_line": 10,
+      "end_line": 37
+    },
+    "flow": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "sha256": "a0d1373f03e9765834ec103a062655b3e050b171da47ed1c883f47be152f3091",
+      "start_line": 502,
+      "end_line": 523
+    },
+    "reward": {
+      "path": "apps/cooking_app/src/components/RewardApply.tsx",
+      "sha256": "5e701863dbb1e29a0908d60d87cda5cd49f07aac716e0ba1c5ec1342b27c78e4",
+      "start_line": 189,
+      "end_line": 196
+    },
+    "server": {
+      "path": "services/app-service/src/main/java/com/robotable/app/RewardApi.java",
+      "sha256": "e54521285a2b204b19cd97f041f4c1f6a9f22e00a45b79dd1d3907b266bb2a99",
+      "start_line": 189,
+      "end_line": 201
+    },
+    "settings": {
+      "path": "apps/cooking_app/src/app/(tabs)/settings.tsx",
+      "sha256": "39a2b8547d525975cbae4cc8512a8f74aa68c564ffe4106ae835f30a6aea4fe6",
+      "start_line": 42,
+      "end_line": 72
+    }
+  },
+  "steps": [
+    {
+      "id": "gate",
+      "title": "두 항목 응답이 완료인지 판정한다",
+      "explanation": "척도 5와 두 개의 정수 점수를 검증한다. 낮은 점수도 인정하며 예전 미응답 플래그는 사용하지 않는다.",
+      "source_ids": [
+        "gate"
+      ],
+      "question": "이 단계가 평가 없는 완료나 잘못된 삭제를 어떻게 막는가?",
+      "answer": "코드의 조건과 취소 경로를 확인한다. 평가는 실제 응답으로, 삭제는 대상이 명시된 별도 확인으로 진행한다.",
+      "next": [
+        "sheet"
+      ]
+    },
+    {
+      "id": "sheet",
+      "title": "기존 모달에서 저장하거나 취소한다",
+      "explanation": "저장은 두 항목이 모두 선택돼야 활성화된다. 닫기는 진행 예약을 취소하고 평가 완료를 기록하지 않는다.",
+      "source_ids": [
+        "sheet"
+      ],
+      "question": "이 단계가 평가 없는 완료나 잘못된 삭제를 어떻게 막는가?",
+      "answer": "코드의 조건과 취소 경로를 확인한다. 평가는 실제 응답으로, 삭제는 대상이 명시된 별도 확인으로 진행한다.",
+      "next": [
+        "flow"
+      ]
+    },
+    {
+      "id": "flow",
+      "title": "카드 이동 전에 평가를 확인한다",
+      "explanation": "모든 새 AI 기록 이동은 저장된 실제 응답을 확인한다. 응답이 없으면 기존 모달을 열고 이동을 보류한다.",
+      "source_ids": [
+        "flow"
+      ],
+      "question": "이 단계가 평가 없는 완료나 잘못된 삭제를 어떻게 막는가?",
+      "answer": "코드의 조건과 취소 경로를 확인한다. 평가는 실제 응답으로, 삭제는 대상이 명시된 별도 확인으로 진행한다.",
+      "next": [
+        "reward"
+      ]
+    },
+    {
+      "id": "reward",
+      "title": "동기화한 평가로 리워드를 신청한다",
+      "explanation": "단계 동기화와 기기 저장을 확인한 뒤 평가 원본을 전송한다. 서버에 도착하지 못하면 신규 접수가 거절된다.",
+      "source_ids": [
+        "reward"
+      ],
+      "question": "이 단계가 평가 없는 완료나 잘못된 삭제를 어떻게 막는가?",
+      "answer": "코드의 조건과 취소 경로를 확인한다. 평가는 실제 응답으로, 삭제는 대상이 명시된 별도 확인으로 진행한다.",
+      "next": [
+        "server"
+      ]
+    },
+    {
+      "id": "server",
+      "title": "서버가 현재 판독의 평가를 확인한다",
+      "explanation": "현재 단계 버전의 read_id와 동일한 판독의 평가만 인정한다. 새 모집 접수에만 적용하여 기존 접수 조회는 보존한다.",
+      "source_ids": [
+        "server"
+      ],
+      "question": "이 단계가 평가 없는 완료나 잘못된 삭제를 어떻게 막는가?",
+      "answer": "코드의 조건과 취소 경로를 확인한다. 평가는 실제 응답으로, 삭제는 대상이 명시된 별도 확인으로 진행한다.",
+      "next": [
+        "settings"
+      ]
+    },
+    {
+      "id": "settings",
+      "title": "설정의 행과 삭제 범위를 구분한다",
+      "explanation": "데이터·닉네임·삭제 행을 같은 시각 규칙에 맞춘다. 기기 기록과 계정 삭제를 별도 버튼과 설명으로 구분한다.",
+      "source_ids": [
+        "settings"
+      ],
+      "question": "이 단계가 평가 없는 완료나 잘못된 삭제를 어떻게 막는가?",
+      "answer": "코드의 조건과 취소 경로를 확인한다. 평가는 실제 응답으로, 삭제는 대상이 명시된 별도 확인으로 진행한다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "gate",
+      "to": "sheet",
+      "kind": "reading_order",
+      "source_ids": [
+        "gate",
+        "sheet"
+      ],
+      "explanation": "평가 조건에서 사용자 행동, 서버 접수와 설정으로 읽는다."
+    },
+    {
+      "from": "sheet",
+      "to": "flow",
+      "kind": "reading_order",
+      "source_ids": [
+        "sheet",
+        "flow"
+      ],
+      "explanation": "평가 조건에서 사용자 행동, 서버 접수와 설정으로 읽는다."
+    },
+    {
+      "from": "flow",
+      "to": "reward",
+      "kind": "reading_order",
+      "source_ids": [
+        "flow",
+        "reward"
+      ],
+      "explanation": "평가 조건에서 사용자 행동, 서버 접수와 설정으로 읽는다."
+    },
+    {
+      "from": "reward",
+      "to": "server",
+      "kind": "reading_order",
+      "source_ids": [
+        "reward",
+        "server"
+      ],
+      "explanation": "평가 조건에서 사용자 행동, 서버 접수와 설정으로 읽는다."
+    },
+    {
+      "from": "server",
+      "to": "settings",
+      "kind": "reading_order",
+      "source_ids": [
+        "server",
+        "settings"
+      ],
+      "explanation": "평가 조건에서 사용자 행동, 서버 접수와 설정으로 읽는다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-818",
+    "walkthrough_id": "S15P31E109-818",
+    "snapshot_digest": "51d481f5130faa2e330bfd72cfa633a03e6e534f26652df5f76e0ebc4dc56d0c"
+  },
+  "limitations": [
+    "합성 기록으로 동작 확인. 실제 개인정보 삭제·지급·모델 호출은 하지 않았다. APK 설치와 배포 확인은 완료 후 Jira에 남긴다."
+  ]
+}

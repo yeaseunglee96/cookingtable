@@ -1,0 +1,233 @@
+{
+  "_note": "JSON 문법의 YAML 1.2. 영상·정답·채점은 S15P31E109-180 폴더(inputs/, evaluate.py)를 그대로 쓴다.",
+  "runner": "ahwlstjd57",
+  "baseline_run": "20261027_v1",
+  "baseline_conds": [
+    "control",
+    "full_s1batch",
+    "m2_n8_b0"
+  ],
+  "reader": {
+    "model": "gemini-3.8-flash",
+    "thinking": "medium",
+    "temperature": 0,
+    "media_resolution": "MEDIA_RESOLUTION_LOW",
+    "retries": 2,
+    "timeout_s": 300,
+    "workers": 4
+  },
+  "video": {
+    "crf": 28
+  },
+  "conditions": {
+    "vc_f2_c60": {
+      "fps": 2,
+      "long_side": 480,
+      "core_s": 60,
+      "context_s": 3,
+      "carry": true
+    },
+    "vc_f1_c60": {
+      "fps": 1,
+      "long_side": 480,
+      "core_s": 60,
+      "context_s": 3,
+      "carry": true
+    },
+    "vc_f2_c30": {
+      "fps": 2,
+      "long_side": 480,
+      "core_s": 30,
+      "context_s": 3,
+      "carry": true
+    },
+    "vc_f2_c120": {
+      "fps": 2,
+      "long_side": 480,
+      "core_s": 120,
+      "context_s": 3,
+      "carry": true
+    },
+    "vc_f1_c120": {
+      "fps": 1,
+      "long_side": 480,
+      "core_s": 120,
+      "context_s": 3,
+      "carry": true
+    },
+    "ad_q50_s3_c60": {
+      "fps": 1,
+      "long_side": 480,
+      "core_s": 60,
+      "context_s": 3,
+      "carry": true,
+      "adaptive": {
+        "q": 0.5,
+        "halo_s": 2,
+        "sparse_s": 3
+      }
+    },
+    "ad_q70_s4_c60": {
+      "fps": 1,
+      "long_side": 480,
+      "core_s": 60,
+      "context_s": 3,
+      "carry": true,
+      "adaptive": {
+        "q": 0.7,
+        "halo_s": 2,
+        "sparse_s": 4
+      }
+    },
+    "vc_f05_c60": {
+      "fps": 0.5,
+      "long_side": 480,
+      "core_s": 60,
+      "context_s": 3,
+      "carry": true
+    },
+    "hy_b2_m2_c60": {
+      "fps": 1,
+      "long_side": 480,
+      "core_s": 60,
+      "context_s": 3,
+      "carry": true,
+      "hybrid": {
+        "base_s": 2,
+        "margin_s": 2
+      }
+    },
+    "hy_b3_m2_c60": {
+      "fps": 1,
+      "long_side": 480,
+      "core_s": 60,
+      "context_s": 3,
+      "carry": true,
+      "hybrid": {
+        "base_s": 3,
+        "margin_s": 2
+      }
+    },
+    "vc_f05_c120": {
+      "fps": 0.5,
+      "long_side": 480,
+      "core_s": 120,
+      "context_s": 3,
+      "carry": true
+    },
+    "p2_f1_c60": {
+      "fps": 1,
+      "long_side": 480,
+      "core_s": 60,
+      "context_s": 3,
+      "carry": true,
+      "prompt": "v2"
+    },
+    "p2_f1_c120": {
+      "fps": 1,
+      "long_side": 480,
+      "core_s": 120,
+      "context_s": 3,
+      "carry": true,
+      "prompt": "v2"
+    },
+    "p2_f05_c120": {
+      "fps": 0.5,
+      "long_side": 480,
+      "core_s": 120,
+      "context_s": 3,
+      "carry": true,
+      "prompt": "v2"
+    },
+    "eg_f05_c120": {
+      "fps": 0.5,
+      "long_side": 480,
+      "core_s": 120,
+      "context_s": 3,
+      "carry": true,
+      "edge": {
+        "edge_s": 8,
+        "step_s": 0.5
+      }
+    },
+    "eg_f1_c120": {
+      "fps": 1,
+      "long_side": 480,
+      "core_s": 120,
+      "context_s": 3,
+      "carry": true,
+      "edge": {
+        "edge_s": 8,
+        "step_s": 0.5
+      }
+    },
+    "eg_f05_c240": {
+      "fps": 0.5,
+      "long_side": 480,
+      "core_s": 240,
+      "context_s": 3,
+      "carry": true,
+      "edge": {
+        "edge_s": 8,
+        "step_s": 0.5
+      }
+    },
+    "eg_f05_c120_hr": {
+      "fps": 0.5,
+      "long_side": 720,
+      "core_s": 120,
+      "context_s": 3,
+      "carry": true,
+      "edge": {
+        "edge_s": 8,
+        "step_s": 0.5
+      }
+    },
+    "gr3_f05_c120": {
+      "fps": 0.5,
+      "long_side": 480,
+      "core_s": 120,
+      "context_s": 3,
+      "carry": true,
+      "edge": {
+        "edge_s": 8,
+        "step_s": 0.5
+      },
+      "grid": {
+        "cols": 3,
+        "rows": 3,
+        "cell": 320
+      }
+    },
+    "gr4_f05_c120": {
+      "fps": 0.5,
+      "long_side": 480,
+      "core_s": 120,
+      "context_s": 3,
+      "carry": true,
+      "edge": {
+        "edge_s": 8,
+        "step_s": 0.5
+      },
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cell": 240
+      }
+    },
+    "st_f05_c120": {
+      "fps": 0.5,
+      "long_side": 480,
+      "core_s": 120,
+      "context_s": 3,
+      "carry": true,
+      "edge": {
+        "edge_s": 8,
+        "step_s": 0.5
+      },
+      "states": {
+        "min_stage_s": 4
+      }
+    }
+  }
+}

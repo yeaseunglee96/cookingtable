@@ -1,0 +1,31 @@
+{
+  "jira": "S15P31E109-193",
+  "deadline": "2026-10-26T07:00:00+09:00",
+  "max_trials": 24,
+  "max_agy_calls": 12,
+  "max_agy_reported_tokens": 240000,
+  "agy_timeout_seconds": 240,
+  "requested_model": "gemini-3.8-flash",
+  "thinking": "medium",
+  "agy_model": "gemini-3.8-flash-medium",
+  "precision_floor": 0.60,
+  "recall_floor": 0.40,
+  "head_rtf_ceiling": 0.10,
+  "gate_status": "agent_proposed_exploration_only_not_user_acceptance",
+  "tolerances_s": [1, 3, 5],
+  "seeds": [104, 205, 306],
+  "initial_steps": 300,
+  "max_steps": 1200,
+  "batch": 8,
+  "crop_samples": 128,
+  "patience_rounds": 3,
+  "max_vram_fraction": 0.70,
+  "direct_api_calls": 0,
+  "runpod": false,
+  "reference_status": "unreviewed_ai_only",
+  "final_test_policy": "exclude_original_test4_and_official_final_set; freeze_before_validation16_audit",
+  "method_sources": [
+    {"id":"tcn", "url":"https://arxiv.org/abs/1803.01271", "scope":"abstract read; temporal convolution idea, not exact reproduction"},
+    {"id":"focal", "url":"https://arxiv.org/abs/1708.02002", "scope":"abstract read; hard-example reweighting adapted to temporal boundary classification, not RetinaNet reproduction"}
+  ]
+}

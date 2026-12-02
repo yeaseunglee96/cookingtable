@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "C:\Users\rlead\Desktop\git\robotable_hj_workspace\S15P31E109\experiments\boundary_detection\20261020_S15P31E109-90_segmentation_search\report_reciprocal_transfer.py", line 76, in <module>
+    parser=argparse.ArgumentParser();parser.add_argument('run');main(parser.parse_args().run)
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rlead\Desktop\git\robotable_hj_workspace\S15P31E109\experiments\boundary_detection\20261020_S15P31E109-90_segmentation_search\report_reciprocal_transfer.py", line 57, in main
+    verify_intervals(out)
+  File "C:\Users\rlead\Desktop\git\robotable_hj_workspace\S15P31E109\experiments\boundary_detection\20261020_S15P31E109-90_segmentation_search\verify_interval_matching.py", line 24, in verify
+    if key(r) in wanted:pred[key(r)]=r['times_s']
+       ^^^^^^
+  File "C:\Users\rlead\Desktop\git\robotable_hj_workspace\S15P31E109\experiments\boundary_detection\20261020_S15P31E109-90_segmentation_search\verify_interval_matching.py", line 19, in <lambda>
+    policy_mode='policy' in rows[0];key=lambda r:(r['policy'] if policy_mode else r['config_id'],r['video_id'])
+                                                  ~^^^^^^^^^^
+KeyError: 'policy'

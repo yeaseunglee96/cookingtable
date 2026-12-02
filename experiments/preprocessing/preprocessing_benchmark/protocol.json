@@ -1,0 +1,45 @@
+{
+  "date": "2026-10-11",
+  "repeats": 3,
+  "scan_fps": 2,
+  "signal_size": [
+    320,
+    180
+  ],
+  "gray_blur": [
+    5,
+    5
+  ],
+  "hsv_bins": [
+    24,
+    16
+  ],
+  "roi_normalized": [
+    0.15,
+    0.2,
+    0.85,
+    0.9
+  ],
+  "cpu_decoder_threads": 16,
+  "opencv_image_processing_threads": 2,
+  "variants": [
+    "opencv_cpu_original",
+    "opencv_cpu_shared_hsv",
+    "opencv_opencl",
+    "ffmpeg_cpu",
+    "nvdec_cpu_resize",
+    "nvdec_gpu_resize"
+  ],
+  "run_order": "Rotate backend order per repeat; process clips serially",
+  "timing": "Wall clock; includes open/decoder startup, transfers and synchronization; excludes JSON output and report rendering",
+  "warmup": "One unscored whole-clip run per variant, plus OpenCL initialization; repeated OS file-cache runs, not cold disk measurements",
+  "gpu_path": "OpenCL UMat transforms + CPU 2D HS histograms; NVDEC and CUDA scaling via FFmpeg, no OpenCV CUDA build",
+  "correctness": "Same sample indices and signal dimensions; report numerical delta and top-K candidate overlap",
+  "caveats": [
+    "FFmpeg pipe wait includes decoder startup and CPU/GPU transfer; it is not isolated GPU kernel time",
+    "GPU NV12 scaling differs from CPU BGR scaling; fastest path is not assumed equivalent",
+    "Kernel-level OpenCL traces were not captured; path is mixed GPU/CPU, not all-GPU",
+    "Laptop power, thermals, other applications and OS caching can affect timing",
+    "No VLM calls or semantic labeling accuracy measured"
+  ]
+}

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-labelledby="yte2e-flow-title yte2e-flow-desc">
+<title id="yte2e-flow-title">무작위 YouTube 영상이 앱 판독 경로를 지나는 순서</title>
+<desc id="yte2e-flow-desc">무작위로 뽑은 YouTube 영상에서 앱 제약에 맞는 연속 구간을 잘라, 현재 앱 경로(Sonnet 판독)와 478 계획 경로(Runpod 2B 판독)에 같은 방식으로 넣고, 앱 자신의 판정 코드와 다른 계열 모델(Luna)의 내용 확인으로 결과를 본다. 아래 줄은 결과에서 나온 실패와 개선 후보다.</desc>
+<defs><marker id="yte2e-flow-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6" fill="none" stroke="#8050b9"/></marker></defs>
+<g font-family="Pretendard,sans-serif" text-anchor="middle" fill="#17121b">
+<g data-step="1" data-label="무작위 영상 고르기">
+<rect x="15" y="30" width="215" height="150" fill="white" stroke="#302638"/>
+<text x="122" y="70" font-size="21" font-weight="700">무작위 영상</text>
+<text x="122" y="102" font-size="15">검색 5묶음 · seed 고정</text>
+<text x="122" y="126" font-size="15">AI100·AI200 원본·채널 제외</text>
+<text x="122" y="150" font-size="15">검사 약 100편</text>
+<path class="flow-line" d="M230 105H262" fill="none" stroke="#8050b9" stroke-width="2" marker-end="url(#yte2e-flow-arrow)"/>
+</g>
+<g data-step="2" data-label="앱 제약에 맞는 구간 자르기">
+<rect x="270" y="30" width="215" height="150" fill="white" stroke="#302638"/>
+<text x="377" y="70" font-size="21" font-weight="700">제약 맞추기</text>
+<text x="377" y="102" font-size="15">컷·팬·줌·점프컷 검출</text>
+<text x="377" y="126" font-size="15">자막·로고 crop · 60초↑</text>
+<text x="377" y="150" font-size="15">조리 8 · 먹방 대조 8</text>
+<path class="flow-line" d="M485 70H517" fill="none" stroke="#8050b9" stroke-width="2" marker-end="url(#yte2e-flow-arrow)"/>
+<path class="flow-line" d="M485 140H517" fill="none" stroke="#8050b9" stroke-width="2" marker-end="url(#yte2e-flow-arrow)"/>
+</g>
+<g data-step="3" data-label="두 판독 경로">
+<rect x="525" y="30" width="250" height="68" fill="white" stroke="#302638"/>
+<text x="650" y="58" font-size="17" font-weight="700">A 현재 앱: Sonnet 판독</text>
+<text x="650" y="84" font-size="14">3초 장면 → 12장 판 → 판독·묶기·한국어</text>
+<rect x="525" y="112" width="250" height="68" fill="white" stroke="#302638"/>
+<text x="650" y="140" font-size="17" font-weight="700">B 478 계획: Runpod 2B</text>
+<text x="650" y="166" font-size="14">4090에서 8장 창 판독 → 같은 묶기</text>
+<path class="flow-line" d="M775 105H807" fill="none" stroke="#8050b9" stroke-width="2" marker-end="url(#yte2e-flow-arrow)"/>
+</g>
+<g data-step="4" data-label="앱 판정과 내용 확인">
+<rect x="815" y="30" width="170" height="150" fill="white" stroke="#302638"/>
+<text x="900" y="70" font-size="20" font-weight="700">앱 판정</text>
+<text x="900" y="102" font-size="15">readsteps.ts 그대로</text>
+<text x="900" y="126" font-size="15">steps / 요리 아님</text>
+<text x="900" y="150" font-size="15">/ 읽지 못함</text>
+<path class="flow-line" d="M985 105H1017" fill="none" stroke="#8050b9" stroke-width="2" marker-end="url(#yte2e-flow-arrow)"/>
+</g>
+<g data-step="5" data-label="Luna 확인과 시간·비용">
+<rect x="1025" y="30" width="160" height="150" fill="white" stroke="#302638"/>
+<text x="1105" y="70" font-size="20" font-weight="700">확인</text>
+<text x="1105" y="102" font-size="15">Luna 단계별</text>
+<text x="1105" y="126" font-size="15">맞음·일부·틀림</text>
+<text x="1105" y="150" font-size="15">시간·호출·비용</text>
+</g>
+<g data-step="6" data-label="실패에서 나온 개선 후보">
+<rect x="15" y="230" width="1170" height="180" fill="white" stroke="#302638"/>
+<text x="600" y="265" font-size="20" font-weight="700">결과에서 나온 실패 → 개선 후보 (제안, 앱 코드는 고치지 않음)</text>
+<text x="210" y="305" font-size="16" font-weight="700">R1 익는 장면도 요리로</text>
+<text x="210" y="333" font-size="14">팬케이크·오믈렛이 "요리 아님"</text>
+<text x="210" y="357" font-size="14">손 안 대는 장면 idle/none을 세지 않음</text>
+<text x="600" y="305" font-size="16" font-weight="700">R2 한 단계도 보여 주기</text>
+<text x="600" y="333" font-size="14">까르보나라 73초가 "읽지 못했어요"</text>
+<text x="600" y="357" font-size="14">판독은 정상, 단계 1개라 거부됨</text>
+<text x="990" y="305" font-size="16" font-weight="700">R3 먹는 장면은 요리 아님</text>
+<text x="990" y="333" font-size="14">스테이크 먹방이 레시피 7단계</text>
+<text x="990" y="357" font-size="14">칼질·따르기가 부엌 동사로 세짐</text>
+<text x="600" y="395" font-size="14">R3은 새 먹방 4편·새 조리 2편으로 사전 등록 확인 통과. R1·R2는 사후 확인만 있다.</text>
+</g>
+</g></svg>

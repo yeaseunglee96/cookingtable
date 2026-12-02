@@ -1,0 +1,863 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-591",
+  "title": "모집 평가 영상과 단계 이력을 학습 경로에서 분리한다",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-591",
+  "issues": [
+    {
+      "key": "S15P31E109-591",
+      "relation": "implements"
+    }
+  ],
+  "snapshot": {
+    "head": "d34e464cba74f4bb64281a2f7079afbdd91bc5c8",
+    "dirty": false,
+    "mode": "commit-file-hashes",
+    "digest": "61adb41b718b3b296d5be85845c4f14d74257d49530e8a0e69c92c6ac068bd95"
+  },
+  "sources": {
+    "policy": {
+      "path": "services/app-service/src/main/resources/db/migration/V37__evaluation_media_policy.sql",
+      "commit": "13732b46ea3c03174713be7a53de2270551552bb",
+      "sha256": "b62a88358ebeda1ae587244b78264e293a94aa63dc622b565b5232ea3355d9a2",
+      "start_line": 1,
+      "end_line": 139
+    },
+    "register": {
+      "path": "services/app-service/src/main/java/com/robotable/app/VideoApi.java",
+      "commit": "13732b46ea3c03174713be7a53de2270551552bb",
+      "sha256": "46db2bffb3c71d369903c09cfca4975b995f0e612e91a45ae4c3105186aafc2a",
+      "start_line": 35,
+      "end_line": 132
+    },
+    "steps": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "commit": "13732b46ea3c03174713be7a53de2270551552bb",
+      "sha256": "94f36b98d3a826407f8de7c74448401fcb9167ed3f14dc5b4af6c6ae83fc22a0",
+      "start_line": 133,
+      "end_line": 184
+    },
+    "submit": {
+      "path": "services/app-service/src/main/java/com/robotable/app/RewardApi.java",
+      "commit": "13732b46ea3c03174713be7a53de2270551552bb",
+      "sha256": "e262cbb139025b2ceed4f2890f06389ffc89ecc72864efe4f7ce2813b1540e3e",
+      "start_line": 77,
+      "end_line": 130
+    },
+    "retention": {
+      "path": "services/app-service/src/main/java/com/robotable/app/VideoRetention.java",
+      "commit": "13732b46ea3c03174713be7a53de2270551552bb",
+      "sha256": "2181ddfae95dc910796301fd6277f8916489d8f613fddc62d52081b2517fc609",
+      "start_line": 85,
+      "end_line": 233
+    },
+    "tests": {
+      "path": "services/app-service/src/test/java/com/robotable/app/EvaluationMediaIntegrationTest.java",
+      "commit": "13732b46ea3c03174713be7a53de2270551552bb",
+      "sha256": "22ed22b3c3594b84b6c147ada7dcb03d1742616cf8fd53edd8e7114526cc1280",
+      "start_line": 1,
+      "end_line": 141
+    },
+    "readback": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "commit": "13732b46ea3c03174713be7a53de2270551552bb",
+      "sha256": "94f36b98d3a826407f8de7c74448401fcb9167ed3f14dc5b4af6c6ae83fc22a0",
+      "start_line": 225,
+      "end_line": 252
+    },
+    "app-entry": {
+      "path": "apps/cooking_app/src/components/RewardApply.tsx",
+      "commit": "b50945a24dfbc6f59525cd169d60396807bf8c7b",
+      "sha256": "52a8a9c6025eb2a29acac13ebd6aca4039fe55bd514a65e67b6e676025772adf",
+      "start_line": 1,
+      "end_line": 133
+    },
+    "app-upload": {
+      "path": "apps/cooking_app/src/lib/upload.ts",
+      "commit": "b50945a24dfbc6f59525cd169d60396807bf8c7b",
+      "sha256": "ebd3daae2a3e928a737dd73eef67d85d30db927dd69991fc2b2ab5eed8dd30a1",
+      "start_line": 170,
+      "end_line": 400
+    },
+    "app-tests": {
+      "path": "apps/cooking_app/tests/evaluationUpload.test.ts",
+      "commit": "b50945a24dfbc6f59525cd169d60396807bf8c7b",
+      "sha256": "7dcda6cb4ee90b26add211a486d63dc87c00ec6642c9593abb5990b6a785fd1a",
+      "start_line": 1,
+      "end_line": 96
+    },
+    "app-settings": {
+      "path": "apps/cooking_app/src/app/(tabs)/settings.tsx",
+      "commit": "b50945a24dfbc6f59525cd169d60396807bf8c7b",
+      "sha256": "10cb421330b6032c8942718de09fd5feb985f727fe2c281030a56394b2894b51",
+      "start_line": 1,
+      "end_line": 536
+    },
+    "recruitment-mode": {
+      "path": "apps/cooking_app/src/lib/recruitmentMode.ts",
+      "commit": "ebd1f6ce03b94c42ca148fd8cf8f8216591fc2ba",
+      "sha256": "204432929bbddbc488028f881723ff28cc46aa8d6b955bde89e8aeb174a2de3b",
+      "start_line": 1,
+      "end_line": 4
+    },
+    "consent-ack": {
+      "path": "apps/cooking_app/src/lib/appsvc.ts",
+      "commit": "ebd1f6ce03b94c42ca148fd8cf8f8216591fc2ba",
+      "sha256": "ea25c7c2ae73dfbc951d25aa60b4fa31346d5aca876de31b6a436694234ef358",
+      "start_line": 1,
+      "end_line": 326
+    },
+    "withdraw": {
+      "path": "apps/cooking_app/src/lib/delivery.ts",
+      "commit": "ebd1f6ce03b94c42ca148fd8cf8f8216591fc2ba",
+      "sha256": "e8b98490bc9a9a6ecf9eeb7544b235831a8a4da59ece19889fc47cef569e1498",
+      "start_line": 1,
+      "end_line": 176
+    },
+    "mode-tests": {
+      "path": "apps/cooking_app/tests/recruitmentMode.test.ts",
+      "commit": "ebd1f6ce03b94c42ca148fd8cf8f8216591fc2ba",
+      "sha256": "4539c322e5db4e740a5e8b22105491a37737c6c02dd43fba84cab676a1076806",
+      "start_line": 1,
+      "end_line": 14
+    },
+    "storage-order": {
+      "path": "apps/cooking_app/src/lib/storageBarrier.ts",
+      "commit": "82efe3e23c6f4a9effc66f5049b6b382f82e995f",
+      "sha256": "7c5164857b601b3abf8f62d62eabb33a21db7a9b9d1766ab58c16228abbeff20",
+      "start_line": 1,
+      "end_line": 14
+    },
+    "strict-store": {
+      "path": "apps/cooking_app/src/lib/store.ts",
+      "commit": "82efe3e23c6f4a9effc66f5049b6b382f82e995f",
+      "sha256": "65fb90745cae46c9b6b891411747d502f694f4bb9a2e65534b42a6e548a06a15",
+      "start_line": 25,
+      "end_line": 39
+    },
+    "storage-state": {
+      "path": "apps/cooking_app/src/lib/state.tsx",
+      "commit": "82efe3e23c6f4a9effc66f5049b6b382f82e995f",
+      "sha256": "1d902c887f31aa3479c0d36bd65df01b8a2b16a65a1a639df3a795401e901b41",
+      "start_line": 240,
+      "end_line": 250
+    },
+    "storage-tests": {
+      "path": "apps/cooking_app/tests/storageBarrier.test.ts",
+      "commit": "82efe3e23c6f4a9effc66f5049b6b382f82e995f",
+      "sha256": "bc7dc29370a009a7c8e0196a1062f1aedfd6cf4bd04ab3e63bae7969c58e07d6",
+      "start_line": 1,
+      "end_line": 34
+    },
+    "idempotency-api": {
+      "path": "services/app-service/src/main/java/com/robotable/app/RewardApi.java",
+      "commit": "fb72ca45abfd51097dc6466b363160bb2b24b678",
+      "sha256": "5a32a7429431d3b5492274b84df598e9553f8ccafd60f9fe1d69e86817cab6d9",
+      "start_line": 41,
+      "end_line": 169
+    },
+    "idempotency-tests": {
+      "path": "services/app-service/src/test/java/com/robotable/app/RewardIdempotencyIntegrationTest.java",
+      "commit": "fb72ca45abfd51097dc6466b363160bb2b24b678",
+      "sha256": "a70e3b5eded68869778238050769e83fcdd226b0d979c43700823e933be44ffc",
+      "start_line": 16,
+      "end_line": 80
+    },
+    "submission-guard-ui": {
+      "path": "apps/cooking_app/src/components/RewardApply.tsx",
+      "commit": "f86a2eb54f56e46abbd92a5336b3c31a4bf602d1",
+      "sha256": "1db62e73d8023de177f55ee9091933c07eabce55247800917a08442b0b93346a",
+      "start_line": 125,
+      "end_line": 162
+    },
+    "submission-guard-store": {
+      "path": "apps/cooking_app/src/lib/upload.ts",
+      "commit": "f86a2eb54f56e46abbd92a5336b3c31a4bf602d1",
+      "sha256": "be219dc50141c4494d893fe5f50d23ba9e35f2845d6cac62880baa9601f0f35d",
+      "start_line": 202,
+      "end_line": 250
+    },
+    "submission-guard-post": {
+      "path": "apps/cooking_app/src/lib/rewardParticipation.ts",
+      "commit": "f86a2eb54f56e46abbd92a5336b3c31a4bf602d1",
+      "sha256": "30bc58c83a9a4e7c80014f0fb86437ee45de85edef994289ebf1202d484443ec",
+      "start_line": 22,
+      "end_line": 65
+    },
+    "submission-guard-test": {
+      "path": "apps/cooking_app/tests/evaluationUpload.test.ts",
+      "commit": "f86a2eb54f56e46abbd92a5336b3c31a4bf602d1",
+      "sha256": "2bb9992b3b80a0c84daabfd296400407465f80550bb49cacce6ceaad813d7bfe",
+      "start_line": 99,
+      "end_line": 104
+    },
+    "binding-v2-server": {
+      "path": "services/app-service/src/main/java/com/robotable/app/RewardApi.java",
+      "commit": "99f0d1463582a9a45a7cc135b2b8d3a48e97e196",
+      "sha256": "06bb1ecb65ecad9908bc8c6015915502b37450e9aa77d305fe835c21054a6959",
+      "start_line": 79,
+      "end_line": 233
+    },
+    "binding-v2-client": {
+      "path": "apps/cooking_app/src/lib/rewardParticipation.ts",
+      "commit": "d3b199ba1d7317f1edfde1d6ce1ad9a937896d3d",
+      "sha256": "9c37a9830c043265d1306c762f6a3cd6e01b7078fb3e2c82501f90d7087b2007",
+      "start_line": 72,
+      "end_line": 104
+    },
+    "binding-v2-http": {
+      "path": "apps/cooking_app/tests/rewardBindingHttp.test.ts",
+      "commit": "38222426e5d594a5b1d3b4432fba049aed9d7490",
+      "sha256": "ed3915bdd6d0ec5a7f5babd979c0c5f79832184364f70e05c9f2053bb910da38",
+      "start_line": 1,
+      "end_line": 26
+    },
+    "master-cover": {
+      "path": "services/app-service/src/main/resources/db/migration/V34__record_cover.sql",
+      "commit": "fa594931b5eca1448c8b76d9e971150b90d72bea",
+      "sha256": "6ba221f323b24ce687372fe5b0e4c928f59f1961c3540055ed03aeda507f42ea",
+      "start_line": 1,
+      "end_line": 14
+    },
+    "migration-upgrade": {
+      "path": "services/app-service/src/test/java/com/robotable/app/RecruitmentRewardUpgradeTest.java",
+      "commit": "fa594931b5eca1448c8b76d9e971150b90d72bea",
+      "sha256": "946d15ab8b262338066d16e84f3afcba492d77e339c828b1c715fe23173b05f3",
+      "start_line": 1,
+      "end_line": 54
+    },
+    "paper-policy": {
+      "path": "services/app-service/src/main/java/com/robotable/app/RewardApi.java",
+      "commit": "d34e464cba74f4bb64281a2f7079afbdd91bc5c8",
+      "sha256": "5415aeb5bf09405106c982cc9605c960c200b05eda143721076ebb227bce07df",
+      "start_line": 1,
+      "end_line": 251
+    },
+    "paper-retention": {
+      "path": "services/app-service/src/main/java/com/robotable/app/VideoRetention.java",
+      "commit": "d34e464cba74f4bb64281a2f7079afbdd91bc5c8",
+      "sha256": "62e6227c9adbf451a17c4cb1428838d4bf99265fe5e88722b768f9611ed5382a",
+      "start_line": 1,
+      "end_line": 246
+    },
+    "paper-voice": {
+      "path": "services/app-service/src/main/java/com/robotable/app/MyVoice.java",
+      "commit": "d34e464cba74f4bb64281a2f7079afbdd91bc5c8",
+      "sha256": "392f83bafe1595dd1ba21a8c78a44f8fde43923fe70f78f07ba0a24f70caa23b",
+      "start_line": 1,
+      "end_line": 250
+    },
+    "paper-schema": {
+      "path": "services/app-service/src/main/resources/db/migration/V39__paper_test_recruitment.sql",
+      "commit": "d34e464cba74f4bb64281a2f7079afbdd91bc5c8",
+      "sha256": "93a50554796adc48fd6a04aa79df182b0f0c402c219b6b399fbcdcf4fc7cfe7e",
+      "start_line": 1,
+      "end_line": 14
+    },
+    "paper-voice-schema": {
+      "path": "services/app-service/src/main/resources/db/migration/V40__paper_test_voice.sql",
+      "commit": "d34e464cba74f4bb64281a2f7079afbdd91bc5c8",
+      "sha256": "2d68969d37aff6dce0b522e03cbd9d1f41a7e126b4eebf7cee00552088c49a2e",
+      "start_line": 1,
+      "end_line": 10
+    },
+    "paper-gate": {
+      "path": "apps/cooking_app/src/components/PaperTestGate.tsx",
+      "commit": "d34e464cba74f4bb64281a2f7079afbdd91bc5c8",
+      "sha256": "c1a74b956aa5d4580fcd46036216039f1cc3a4a9612f13174f4111215d3c99e3",
+      "start_line": 1,
+      "end_line": 40
+    },
+    "paper-client": {
+      "path": "apps/cooking_app/src/lib/paperTestPolicy.ts",
+      "commit": "d34e464cba74f4bb64281a2f7079afbdd91bc5c8",
+      "sha256": "62a03148426671198faa6c3e01c9fedaf36861e59e04bf3010179b1447cfc5a8",
+      "start_line": 1,
+      "end_line": 32
+    },
+    "paper-test": {
+      "path": "services/app-service/src/test/java/com/robotable/app/PaperTestRecruitmentIntegrationTest.java",
+      "commit": "d34e464cba74f4bb64281a2f7079afbdd91bc5c8",
+      "sha256": "6ee53e90fba97630d44cc3fe7185af658e7fb7906744dfd39e8b5e2c81b5919a",
+      "start_line": 1,
+      "end_line": 66
+    },
+    "paper-voice-test": {
+      "path": "services/app-service/src/test/java/com/robotable/app/PaperTestVoiceIntegrationTest.java",
+      "commit": "d34e464cba74f4bb64281a2f7079afbdd91bc5c8",
+      "sha256": "0b2da1d37d46042f8e96ee1b77a8047b34f4c4588313d29309b2cd4a0304458f",
+      "start_line": 1,
+      "end_line": 54
+    }
+  },
+  "steps": [
+    {
+      "id": "app-entry",
+      "title": "평가 영상 전송과 신청 화면에서 시작한다",
+      "explanation": "RewardApply는 모집 정책·만료 설정·현재 계정을 확인하고 영상 전송, 처리 상태 확인, 단계 저장과 신청을 연결한다. 실패한 영상은 사용자가 다시 전송하며 저장 실패는 같은 요청을 재확인한다.",
+      "input": "기기 요리 기록과 모집 캠페인",
+      "output": "평가 업로드 또는 신청의 상태 안내",
+      "reason": "서버에 보내기 전 사용자에게 현재 가능한 행동을 구분한다.",
+      "source_ids": [
+        "app-entry"
+      ],
+      "question": "처리 중인 영상도 바로 신청하나요?",
+      "answer": "아니다. 일치하는 평가 영상의 처리가 성공하고 단계 조건이 맞아야 신청한다.",
+      "next": [
+        "app-upload"
+      ]
+    },
+    {
+      "id": "app-upload",
+      "title": "기록과 계정을 고정하고 중단된 전송을 복구한다",
+      "explanation": "sendEvaluation은 기록 연결 후 평가 영상을 등록하고 바이트를 전송한다. 같은 업로드 ID의 요청 키를 재사용하고 기기 pending 저장을 직렬화한다. evaluationFetch는 인증 대기를 포함한 절대 마감 이후 새 요청을 시작하지 않는다. syncEvaluationSteps는 응답 유실 때 revision·단계·판독 출처를 재조회한다.",
+      "input": "기록·영상·캠페인과 현재 계정 토큰",
+      "output": "요청 연결과 평가 단계 revision",
+      "reason": "지연 저장이나 응답 유실을 새 요청 성공으로 추정하지 않고 같은 작업을 확인한다.",
+      "source_ids": [
+        "app-upload"
+      ],
+      "question": "시간이 지나면 서버 작업도 취소되나요?",
+      "answer": "아니다. 이미 서버가 받은 요청의 취소를 보장하지 않는다. 기기 저장소 영구 정지 시 화면 전체 대기 해제도 미완료다.",
+      "next": [
+        "policy"
+      ]
+    },
+    {
+      "id": "policy",
+      "title": "모집 평가와 학습 내보내기의 경계를 나눈다",
+      "explanation": "V37은 평가 기록과 영상 목적·캠페인, 보관 만료와 정리 큐를 추가한다. 평가 등록된 기록을 새 학습 대상·평가·결과물 내보내기에서 제외하지만 과거 배치와 사본을 삭제하지 않는다.",
+      "input": "기존 V36 데이터베이스",
+      "output": "평가 등록 표와 학습 제외 조건",
+      "reason": "개인의 동의를 새로 만들지 않고 평가 자료의 사용 목적을 분리한다.",
+      "source_ids": [
+        "policy"
+      ],
+      "question": "기존에 나간 학습 사본도 없어진 것인가요?",
+      "answer": "아니다. 과거 사본은 보존되고 진행 중 복사와 등록의 경쟁도 남는다.",
+      "next": [
+        "register"
+      ]
+    },
+    {
+      "id": "register",
+      "title": "영상 바이트 전 등록과 소유권을 확인한다",
+      "explanation": "등록은 기록 잠금과 업로드 잠금, 현재 소유자·해시·크기를 확인한다. 모집 기준과 명시 만료가 있는 캠페인만 평가 영상을 받으며 다른 목적의 업로드 ID를 재사용하지 않는다. 실패 세션은 소유권 확인 후 정리 큐에 남긴다.",
+      "input": "업로드 ID·평가 목적·캠페인 ID",
+      "output": "목적별 영상 연결 또는 거절",
+      "reason": "다른 사람의 영상이나 학습 영상이 평가 자료로 섞이는 것을 막는다.",
+      "source_ids": [
+        "register"
+      ],
+      "question": "등록 성공이 실제 사람의 사전 동의 증거인가요?",
+      "answer": "아니다. personal_confirmation은 unknown이며 모집 설정과 개인 확인은 구분한다.",
+      "next": [
+        "steps"
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "사람이 수정한 단계의 출처와 버전을 보존한다",
+      "explanation": "평가 단계 POST는 소유 기록의 모집 매핑을 확인한 뒤 기존 postSteps 검증을 사용한다. base_revision이 다르면 409이며 다른 사람의 read_id는 거절한다. 같은 요청에 서버가 자동 멱등 응답을 주는 API는 아니다. GET 응답에는 비교용 confirm_mode와 read_id를 추가했다.",
+      "input": "사용자 단계·기준 revision·선택적 read_id",
+      "output": "새 수정본 또는 충돌·소유권 거절",
+      "reason": "평가 등록 뒤 단계 이력을 저장하며 학습 동의를 별도로 쓰지 않는다.",
+      "source_ids": [
+        "steps",
+        "readback"
+      ],
+      "question": "응답 유실 시 그대로 다시 쓰면 되나요?",
+      "answer": "GET으로 revision·단계·confirm_mode·read_id를 대조해야 한다. 앱 복구 경로는 별도 검증 중이다.",
+      "next": [
+        "submit"
+      ]
+    },
+    {
+      "id": "submit",
+      "title": "신청 영상과 평가 등록의 해시를 대조한다",
+      "explanation": "삭제 기록을 먼저 거절하고 기존 신청은 기존 계약대로 조회한다. 새 모집 신청은 record의 request_id와 평가 영상·캠페인·SHA가 연결돼야 한다. 최종 금액과 원장 처리는 기존 reward.submit에 맡긴다.",
+      "input": "로그인 계정·기록 ID·현재 캠페인",
+      "output": "심사 중 신청 또는 연결 오류",
+      "reason": "다른 판독 요청을 신청 근거로 바꿔 넣지 않도록 한다.",
+      "source_ids": [
+        "submit"
+      ],
+      "question": "HTTP 성공은 실제 지급 완료인가요?",
+      "answer": "아니다. 시험에서는 in_review와 원장0을 확인했고 실제 지급은 하지 않았다.",
+      "next": [
+        "retention"
+      ]
+    },
+    {
+      "id": "retention",
+      "title": "삭제와 정리 실패를 반복 처리한다",
+      "explanation": "등록된 평가는 기록·계정 삭제, 교체, 만료 조건에 따라 정리한다. 실패한 미등록 세션도 영속 큐에서 재시도한다. 이미 나간 사본은 평가 등록만으로 삭제하지 않는다.",
+      "input": "등록 영상·삭제 상태·보관 만료·정리 큐",
+      "output": "확인된 삭제만 상태에 반영",
+      "reason": "외부 서비스 장애가 정리 성공으로 기록되지 않도록 한다.",
+      "source_ids": [
+        "retention"
+      ],
+      "question": "앱 데이터가 삭제된 모든 미등록 세션까지 정리되나요?",
+      "answer": "아니다. 서버 세션 생성 직후 기기 상태 저장 전 종료 등 식별자를 잃는 경우는 보장하지 못한다.",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "합성 HTTP와 데이터베이스의 증거 범위를 읽는다",
+      "explanation": "임시 PostgreSQL과 가짜 request-service로 소유권·해시·캠페인·삭제·단계 출처·학습 제외·기존 사본 및 원장을 확인했다. 실패 fixture 수정과 삭제 오류 순서 결함을 기록했다. 상세 회차는 server-qa.md와 시스템 정보를 제외한 server-results.xml이다.",
+      "input": "합성 계정·영상 메타데이터·기존 원장",
+      "output": "최신 평가 통합1개 통과 및 회차별 기존 회귀",
+      "reason": "단위시험 수와 실제 운영 검증을 구분한다.",
+      "source_ids": [
+        "tests"
+      ],
+      "question": "운영 로그인·영상·100명 수용도 확인했나요?",
+      "answer": "아니다. 실제 OAuth·운영 제출·물리 기기·100명 수용은 미검증이다.",
+      "next": [
+        "app-tests"
+      ]
+    },
+    {
+      "id": "app-tests",
+      "title": "앱 회귀와 실제 화면의 검증 범위를 나눈다",
+      "explanation": "합성 시험은 계정 불일치, 단계 응답 유실, 늦은 인증, 세 단계의 지연 저장과 요청 재사용을 확인한다. 설정은 평가 업로드의 학습용 상태 조회를 제외한다. 전체 앱 231건·타입 검사는 통과했지만 최신 소스 전체의 실제 화면과 실기기는 후속 검증이다.",
+      "input": "합성 인증·네트워크·기기 저장소",
+      "output": "경계별 회귀 결과와 미검증 범위",
+      "reason": "합성 시험 통과를 운영·실기기 검증으로 바꾸지 않는다.",
+      "source_ids": [
+        "app-tests",
+        "app-settings"
+      ],
+      "question": "기존 학습 자료가 모두 삭제되나요?",
+      "answer": "아니다. 과거 이력과 사본은 보존한다. 이 변경은 모집 평가 경로의 새 처리와 표시를 분리한다.",
+      "next": [
+        "recruitment-mode"
+      ]
+    },
+    {
+      "id": "recruitment-mode",
+      "title": "신규 학습 경로를 끄고 기존 철회 응답을 확인한다",
+      "explanation": "모집 앱은 새 학습 동의와 일반 학습 전송을 막고 이전 true 기본값을 새 초안에 상속하지 않는다. syncRecord는 동의를 자동 덮어쓰지 않는다. 평가 기록의 withdraw는 delivery가 없어도 syncConsent의 서버 수락을 기다린 뒤 로컬 false를 반환한다. 원래 계정·토큰을 확인하고 지연 인증이나 다른 계정에서는 요청과 반영을 거절한다.",
+      "input": "모집 모드, 기존 기록의 평가 목적·소유자·동의, 현재 인증",
+      "output": "신규 학습 차단 또는 서버 확인된 철회; 실패 시 이전 true 유지",
+      "reason": "모델 개선용 HITL은 제외하면서 사람 평가와 기존 동의 이력을 보존한다.",
+      "source_ids": [
+        "recruitment-mode",
+        "consent-ack",
+        "withdraw",
+        "mode-tests"
+      ],
+      "question": "이 시험으로 실기기와 운영 서버 연동까지 완료됐나요?",
+      "answer": "아니요. 앱240개와 격리 웹9시나리오 근거이며 물리기기·운영 전체 조합은 미검증이다.",
+      "next": [
+        "storage-order"
+      ]
+    },
+    {
+      "id": "storage-order",
+      "title": "늦은 저장이 최신 기록을 덮지 않도록 순서를 지킨다",
+      "explanation": "Store.save는 같은 키의 전체 스냅샷을 장벽에 등록해 순서대로 쓴다. 화면의 대기가 끝나도 실제 쓰기 순서는 유지한다. loadStrict도 앞선 쓰기 뒤에 읽고 오류를 빈 기록으로 바꾸지 않는다. updateRecord는 저장 성공 여부를 호출자에게 전달한다.",
+      "input": "현재 메모리에서 만든 기록 스냅샷과 확인 읽기",
+      "output": "실제 저장 성공/실패 또는 진행 중 대기",
+      "reason": "늦게 완료된 이전 쓰기의 역전과 확인되지 않은 성공 표시를 막는다.",
+      "source_ids": [
+        "storage-order",
+        "strict-store",
+        "storage-state",
+        "storage-tests"
+      ],
+      "question": "영구 대기하는 저장에서 화면 복구까지 해결됐나요?",
+      "answer": "아니요. 82efe는 저장 순서의 첫 마디다. 화면 기한·늦은 서버 실행 차단·미확정 신청 복구는 후속 구현 중이며 고정 ebd1 APK에도 포함되지 않는다.",
+      "next": [
+        "submission-guard"
+      ]
+    },
+    {
+      "id": "submission-guard",
+      "title": "앱에서 신청 결과가 불명확하면 재전송을 막는다",
+      "explanation": "고정 앱은 소유자·기록·캠페인과 actionId를 prepared로 저장한 뒤 전송 시작을 기록한다. 시작된 결과가 불명확하면 내역 확인을 안내하고 자동 재전송하지 않는다. 확인된 응답만 confirmed로 저장하며 다른 요청의 표식을 지우지 못하도록 비교한다.",
+      "input": "평가 기록과 캠페인, 현재 계정",
+      "output": "준비·시작·확인 표식과 사용자 안내",
+      "reason": "응답 유실 뒤 기존 서버에서 중복 신청하지 않도록 보호한다.",
+      "source_ids": [
+        "submission-guard-ui",
+        "submission-guard-store",
+        "submission-guard-post",
+        "submission-guard-test"
+      ],
+      "question": "이 앱이 서버의 v1 고정 제출 키를 전송하나요?",
+      "answer": "아니요. f86a2eb54의 actionId는 로컬 표식이며 서버 UUID 재시도 연동은 후속 작업입니다.",
+      "next": [
+        "idempotency"
+      ]
+    },
+    {
+      "id": "idempotency",
+      "title": "서버는 명시 지원과 동일 제출 키를 확인한다",
+      "explanation": "GET /rewards/me는 submission_idempotency v1을 제공한다. 키가 있는 POST는 캠페인을 요구하며 소유자·기록·캠페인이 모두 일치한 이전 제출을 탈락 상태까지 다시 반환한다. UUID별 잠금과 기록 잠금 뒤 삭제 및 충돌을 재확인하고, 23505는 실패한 트랜잭션에서 재조회하지 않고 충돌로 처리한다.",
+      "input": "선택 submission_id, campaign_id와 인증 소유자",
+      "output": "기존 제출의 현재 상태 또는 새 제출·충돌",
+      "reason": "응답 유실 시 중복 기록을 막고 다른 사람의 제출을 노출하지 않는다.",
+      "source_ids": [
+        "idempotency-api",
+        "idempotency-tests"
+      ],
+      "question": "캠페인이 종료되거나 새 판독이 생긴 뒤 같은 키를 보내면 어떻게 되나요?",
+      "answer": "기존 제출의 현재 상태를 반환하며 최초 request_id와 step_revision을 다시 계산하지 않습니다. 삭제 기록은 410입니다.",
+      "next": [
+        "idempotency-evidence"
+      ]
+    },
+    {
+      "id": "idempotency-evidence",
+      "title": "합성 HTTP와 격리 DB에서 경계를 확인한다",
+      "explanation": "전용 시험은 기능 표시, 탈락 재조회, 키 충돌 및 동시 요청, 직접 SQL 선점, 롤백, 모집 영상 SHA와 최초 판독·단계 보존을 확인한다. 기존 리워드와 평가 영상 회귀도 별도 회차에 기록했다.",
+      "input": "로컬 가짜 영상 서비스와 임시 PostgreSQL",
+      "output": "19개 기존 회차와 별도 15개 회귀 결과",
+      "reason": "실제 서비스 검증과 합성 시험을 구분한다.",
+      "source_ids": [
+        "idempotency-tests"
+      ],
+      "question": "실제 앱과 운영 서버의 키 재전송까지 검증했나요?",
+      "answer": "아니요. 실제 기기·운영 연동과 후속 앱 v1 구현은 이 자료의 범위가 아닙니다.",
+      "next": [
+        "binding-v2"
+      ]
+    },
+    {
+      "id": "binding-v2",
+      "title": "현재 제출은 최초 요청과 수정 버전을 고정한다",
+      "explanation": "v2 클라이언트는 기능 표시와 계정을 확인하고 신청 UUID·최초 request_id·step_revision을 보낸다. 서버는 UUID와 기록 잠금 아래 새 신청의 현재 입력 또는 기존 신청의 저장 입력을 대조한다. 기존 키는 종료된 모집에서도 원래 결과를 확인하며 입력이 다르면 409로 거절한다. 지급 계산은 바꾸지 않는다.",
+      "input": "신청 UUID·캠페인·최초 요청·양의 정수 수정 버전",
+      "output": "원래 신청 결과 또는 input_changed 충돌",
+      "reason": "지연 요청이 다른 판독이나 수정본을 신청하지 않게 한다.",
+      "source_ids": [
+        "binding-v2-server",
+        "binding-v2-client"
+      ],
+      "question": "로컬 기록이 바뀌면 같은 키로 새 입력을 보내나요?",
+      "answer": "아니요. 원래 입력으로 기존 신청을 재확인한다. 확정 탈락 후 변경된 입력으로 새 신청을 명시 선택할 때만 새 UUID를 사용한다.",
+      "next": [
+        "binding-v2-evidence"
+      ]
+    },
+    {
+      "id": "binding-v2-evidence",
+      "title": "실제 앱 전송 함수와 격리 서버의 연결을 확인한다",
+      "explanation": "실제 submitRewardV2를 로컬 Spring과 연결해 최초 탈락·동일 키 재조회·요청 및 수정 버전 불일치 409를 확인했다. 토큰과 설정은 시험용이며 서버 인증은 dev-header, 영상 사실은 합성이다. 서버 전용 20개와 앱 전체 280개는 별도 회차다.",
+      "input": "합성 계정·격리 PostgreSQL·loopback HTTP",
+      "output": "신청 하나 보존과 입력 불일치 거절",
+      "reason": "함수 모사와 실제 HTTP 경계를 구분한다.",
+      "source_ids": [
+        "binding-v2-http"
+      ],
+      "question": "실제 OAuth와 운영 신청도 증명하나요?",
+      "answer": "아니요. 실제 로그인·운영 제출·물리 기기·100명 수용은 미검증이다.",
+      "next": [
+        "migration-order"
+      ]
+    },
+    {
+      "id": "migration-order",
+      "title": "마스터 사진 저장을 보존하며 새 번호로 올린다",
+      "explanation": "master V34 record_cover를 그대로 포함하고 네 SQL은 내용 변경 없이 V35~V38로 옮겼다. 시험은 master V34에서 합성 사진을 저장하고 V38 이후 같은 바이트를 확인한다. 앞선 V37 설명은 고정된 과거 소스이며 현재 평가 정책은 V38이다.",
+      "input": "새 격리 DB 또는 master V34 격리 DB",
+      "output": "사진 보존과 중복 없는 V38 완료",
+      "reason": "팀 사진 저장과 평가 스키마의 버전 충돌을 없앤다.",
+      "source_ids": [
+        "master-cover",
+        "migration-upgrade"
+      ],
+      "question": "옛 브랜치 V34~V37 적용 DB도 바로 올려도 되나요?",
+      "answer": "호환을 검증하지 않았다. Flyway repair·이력 수정·삭제나 운영 배포를 하지 않았다.",
+      "next": [
+        "paper-scope"
+      ]
+    },
+    {
+      "id": "paper-scope",
+      "title": "테스트 모집의 정책과 개인 응답을 분리한다",
+      "explanation": "V39 paper_test와 서버 flag는 기본 false다. 명시한 활성 recruitment_only 모집의 공개 정책만 effective 동의와 모집 때 종이로 받음이라는 근거를 반환한다. 개인 응답·서명은 확인하지 않고 기존 이력을 보존한다.",
+      "input": "명시 모집 ID와 테스트 서버 설정",
+      "output": "정책 활성 여부와 개인 확인 unknown",
+      "reason": "일반 배포와 개인 클릭 동의를 임의로 바꾸지 않는다.",
+      "source_ids": [
+        "paper-policy",
+        "paper-schema"
+      ],
+      "question": "개인이 서명했다는 증거도 생성하나요?",
+      "answer": "아니요. 운영 정책 근거만 표시하고 개인 이벤트는 만들지 않는다.",
+      "next": [
+        "paper-retain"
+      ]
+    },
+    {
+      "id": "paper-retain",
+      "title": "무기한 보관과 명시 삭제를 구분한다",
+      "explanation": "종이 모집의 등록 영상·교체본·기존 정리 큐와 연결된 과거 서버 사본을 만료·30일·철회 자동 삭제에서 보호한다. 기록·계정의 명시 삭제와 미등록 실패 정리는 유지한다. flag를 꺼도 과거 보관 자료를 일괄 삭제하지 않는다.",
+      "input": "보관 대상과 삭제 원인",
+      "output": "정책에 따른 보존 또는 명시 삭제",
+      "reason": "공개 복원과 과거 자료 파기를 같은 동작으로 만들지 않는다.",
+      "source_ids": [
+        "paper-retention",
+        "paper-test"
+      ],
+      "question": "보관 flag를 끄면 과거 영상도 지워지나요?",
+      "answer": "아니요. 공개 복원은 별도 검증하며 기존 무기한 보관 약속과 DB 이력을 유지한다.",
+      "next": [
+        "paper-screen"
+      ]
+    },
+    {
+      "id": "paper-screen",
+      "title": "동의 폼 대신 검증된 테스트 정책 안내를 보여준다",
+      "explanation": "별도 테스트 빌드만 가입 전 정책을 조회한다. ID·기한·보관·학습 제외·개인 확인 unknown을 대조하며 실패하면 안내와 재시도만 보여준다. 재검증 중 자식 상태는 마운트한 채 display:none으로 숨겨 키보드 접근을 막는다.",
+      "input": "테스트 빌드 설정과 공개 정책 응답",
+      "output": "동의 UI 없는 시험 화면 또는 차단 안내",
+      "reason": "개인 동의 POST 없이 기존 입력을 보존한다.",
+      "source_ids": [
+        "paper-gate",
+        "paper-client"
+      ],
+      "question": "브라우저와 실제 운영을 모두 확인했나요?",
+      "answer": "아니요. 360×780 합성 브라우저·289개 앱 시험을 확인했고 실제 로그인·기기·운영·130% 확대는 미완료다.",
+      "next": [
+        "paper-voice"
+      ]
+    },
+    {
+      "id": "paper-voice",
+      "title": "목소리의 종이 근거를 클릭 동의로 저장하지 않는다",
+      "explanation": "V40은 기존 클릭 동의 문구·시각·바이트를 보존한다. 사용자가 명시 등록한 테스트 녹음은 개인 consent_text/consent_at을 null로 두고 별도 source·모집·정책 적용시각을 기록한다. 다른 근거의 녹음은 자동 덮어쓰지 않는다.",
+      "input": "명시 multipart 등록과 활성 종이 모집",
+      "output": "구분된 근거의 녹음 또는 충돌",
+      "reason": "정책 적용을 개인 클릭 시각으로 꾸미지 않는다.",
+      "source_ids": [
+        "paper-voice",
+        "paper-voice-schema",
+        "paper-voice-test"
+      ],
+      "question": "실제 음성 생성까지 시험했나요?",
+      "answer": "아니요. 단일 임시 DB와 MockMvc multipart 및 합성 변환 대역만 검증했다. 실제 네트워크·ffmpeg·음성·모델 호출은 미검증이다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "policy",
+      "to": "register",
+      "kind": "reading_order",
+      "source_ids": [
+        "policy",
+        "register"
+      ],
+      "explanation": "등록 정책부터 사용자 요청과 보관·검증 순서로 확인한다."
+    },
+    {
+      "from": "register",
+      "to": "steps",
+      "kind": "reading_order",
+      "source_ids": [
+        "register",
+        "steps"
+      ],
+      "explanation": "등록 정책부터 사용자 요청과 보관·검증 순서로 확인한다."
+    },
+    {
+      "from": "steps",
+      "to": "submit",
+      "kind": "reading_order",
+      "source_ids": [
+        "steps",
+        "submit"
+      ],
+      "explanation": "등록 정책부터 사용자 요청과 보관·검증 순서로 확인한다."
+    },
+    {
+      "from": "submit",
+      "to": "retention",
+      "kind": "reading_order",
+      "source_ids": [
+        "submit",
+        "retention"
+      ],
+      "explanation": "등록 정책부터 사용자 요청과 보관·검증 순서로 확인한다."
+    },
+    {
+      "from": "retention",
+      "to": "tests",
+      "kind": "reading_order",
+      "source_ids": [
+        "retention",
+        "tests"
+      ],
+      "explanation": "등록 정책부터 사용자 요청과 보관·검증 순서로 확인한다."
+    },
+    {
+      "from": "app-entry",
+      "to": "app-upload",
+      "kind": "reading_order",
+      "source_ids": [
+        "app-entry",
+        "app-upload"
+      ],
+      "explanation": "사용자 행동과 서버 계약을 확인한 뒤 회귀 범위를 비교한다."
+    },
+    {
+      "from": "app-upload",
+      "to": "policy",
+      "kind": "reading_order",
+      "source_ids": [
+        "app-upload",
+        "policy"
+      ],
+      "explanation": "사용자 행동과 서버 계약을 확인한 뒤 회귀 범위를 비교한다."
+    },
+    {
+      "from": "tests",
+      "to": "app-tests",
+      "kind": "reading_order",
+      "source_ids": [
+        "tests",
+        "app-tests"
+      ],
+      "explanation": "사용자 행동과 서버 계약을 확인한 뒤 회귀 범위를 비교한다."
+    },
+    {
+      "from": "app-tests",
+      "to": "recruitment-mode",
+      "kind": "reading_order",
+      "source_ids": [
+        "recruitment-mode",
+        "consent-ack",
+        "withdraw",
+        "mode-tests"
+      ],
+      "explanation": "기존 업로드 시험을 읽은 뒤 후속 모집 모드와 철회 경계의 확정 소스를 확인한다."
+    },
+    {
+      "from": "recruitment-mode",
+      "to": "storage-order",
+      "kind": "reading_order",
+      "source_ids": [
+        "storage-order",
+        "strict-store"
+      ],
+      "explanation": "동의 철회 경계에 이어 기기 저장 완료 여부와 순서 보존을 확인한다."
+    },
+    {
+      "from": "storage-order",
+      "to": "submission-guard",
+      "kind": "reading_order",
+      "source_ids": [
+        "submission-guard-ui",
+        "submission-guard-store"
+      ],
+      "explanation": "저장 순서를 확인한 뒤 신청 결과 보호를 읽는다."
+    },
+    {
+      "from": "submission-guard",
+      "to": "idempotency",
+      "kind": "reading_order",
+      "source_ids": [
+        "submission-guard-post",
+        "idempotency-api"
+      ],
+      "explanation": "앱의 로컬 표식과 서버의 별도 지원 계약을 구분한다."
+    },
+    {
+      "from": "idempotency",
+      "to": "idempotency-evidence",
+      "kind": "reading_order",
+      "source_ids": [
+        "idempotency-api",
+        "idempotency-tests"
+      ],
+      "explanation": "서버 계약을 합성 시험의 관측과 대조한다."
+    },
+    {
+      "from": "idempotency-evidence",
+      "to": "binding-v2",
+      "kind": "reading_order",
+      "source_ids": [
+        "binding-v2-server",
+        "binding-v2-client"
+      ]
+    },
+    {
+      "from": "binding-v2",
+      "to": "binding-v2-evidence",
+      "kind": "reading_order",
+      "source_ids": [
+        "binding-v2-http"
+      ]
+    },
+    {
+      "from": "binding-v2-evidence",
+      "to": "migration-order",
+      "kind": "reading_order",
+      "source_ids": [
+        "master-cover",
+        "migration-upgrade"
+      ]
+    },
+    {
+      "from": "migration-order",
+      "to": "paper-scope",
+      "kind": "reading_order",
+      "source_ids": [
+        "paper-policy",
+        "paper-schema"
+      ]
+    },
+    {
+      "from": "paper-scope",
+      "to": "paper-retain",
+      "kind": "reading_order",
+      "source_ids": [
+        "paper-retention",
+        "paper-test"
+      ]
+    },
+    {
+      "from": "paper-retain",
+      "to": "paper-screen",
+      "kind": "reading_order",
+      "source_ids": [
+        "paper-gate",
+        "paper-client"
+      ]
+    },
+    {
+      "from": "paper-screen",
+      "to": "paper-voice",
+      "kind": "reading_order",
+      "source_ids": [
+        "paper-voice",
+        "paper-voice-schema",
+        "paper-voice-test"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-591",
+    "walkthrough_id": "S15P31E109-591",
+    "snapshot_digest": "61adb41b718b3b296d5be85845c4f14d74257d49530e8a0e69c92c6ac068bd95"
+  },
+  "limitations": [
+    "앞선 단계는 서버13732b46·앱b50945a2 당시 구현을 고정 보존한다. 마지막 모집 모드 단계는 ebd1f6ce03의 후속 변경이며 과거 소스를 최신으로 오인하지 않는다.",
+    "서버의 평가 기록 신규 training 등록·true 동의 차단은 db271d47e9 후속 검증 문서에 있다.",
+    "물리기기·실제 OAuth·운영 전체 조합·100명 수용은 미검증이다. legacy 철회와 저장소 영구 정지 한계는 남는다.",
+    "코드 읽기는 사람 승인·Jira 완료·운영 적용을 뜻하지 않는다.",
+    "저장 장벽82efe의 앱244/typecheck는 합성 검증이다. 실제 저장소·재시작·RewardApply 후속 흐름의 완료 근거가 아니다.",
+    "추가 고정 서버는 fb72ca45ab, 앱은 f86a2eb54다. 앱의 로컬 actionId는 서버 submission_id가 아니며 미게시 앱 v1 작업은 포함하지 않는다.",
+    "서버 합성 19개 및 추가 회귀 15개는 로컬 격리 환경 결과이며 실제 운영·기기·앱과 서버의 v1 재전송 연동 증거가 아니다.",
+    "2026-11-12 후속 v2와 재번호는 마지막 세 단계에 고정했다. 앞선 v1·V37과 회차는 역사적 증거이며 현재 운영 적용을 뜻하지 않는다.",
+    "종이 정책은 2026-11-18까지의 명시 테스트 모집용이다. 일반 공개 전 flag·빌드 설정을 복원하고 재검증해야 한다. 실제 운영 활성과 개인 종이 제출 확인은 하지 않았다."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "task": "S15P31E109-90",
+  "seed": "S15P31E109-90-v1",
+  "group_folds": 4,
+  "target_boundary_f1": 0.85,
+  "boundary_primary_tolerance_s": 1,
+  "target_gt_matched_interval_iou": 0.85,
+  "paid_calls_allowed": false,
+  "model_inference_allowed": false,
+  "fps": 2,
+  "windows_s": [0.5, 1, 2, 3, 5, 8],
+  "peak_min_distances_s": [1, 2, 4],
+  "peak_threshold_modes": ["budget_2", "budget_3", "budget_6", "height_q70", "height_q85", "height_q95", "prom_q50", "prom_q75", "prom_q90", "robust_z1", "robust_z2"],
+  "cpd_penalties": [0.5, 1, 2, 4, 8, 16, 32],
+  "cpd_kernels": ["rbf", "linear"],
+  "cpd_feature_groups": ["full_color", "full_all", "center_color", "center_all"],
+  "cpd_min_segment_s": [1, 2, 4],
+  "cpd_refinement_radii_s": [0, 1, 2],
+  "notes": ["all human intervals retained", "no use of reference count to set prediction count", "4-fold source-group selection", "existing cohort is development-exposed, not final test"]
+}

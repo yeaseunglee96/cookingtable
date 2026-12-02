@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-763",
+  "title": "없는 기록의 카드 주소",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-763",
+  "issues": [
+    {
+      "key": "S15P31E109-763",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-763",
+      "relation": "implements"
+    }
+  ],
+  "snapshot": {
+    "head": "dd9eae323fc64c77868c20f617fabd038c6a79e4",
+    "dirty": false,
+    "digest": "2e77cbedb3b0323c149a67f80ad26dd17a8b5c036313d359ced7c73c0af338eb",
+    "mode": "commit-blob-hashes"
+  },
+  "sources": {
+    "pick": {
+      "path": "apps/cooking_app/src/lib/cardpick.ts",
+      "sha256": "4858ae7d4cbdef24c5972d1f07e5f22ae2376d7be7e02e55278f99ca34164820",
+      "start_line": 10,
+      "end_line": 13,
+      "commit": "dd9eae323fc64c77868c20f617fabd038c6a79e4"
+    },
+    "card": {
+      "path": "apps/cooking_app/src/app/card.tsx",
+      "sha256": "5f35e1b536778809c8bf2ec51339082b5e06cc8354e258caba64f93c2f7005ee",
+      "start_line": 48,
+      "end_line": 63,
+      "commit": "dd9eae323fc64c77868c20f617fabd038c6a79e4"
+    },
+    "save": {
+      "path": "apps/cooking_app/src/app/card.tsx",
+      "sha256": "5f35e1b536778809c8bf2ec51339082b5e06cc8354e258caba64f93c2f7005ee",
+      "start_line": 202,
+      "end_line": 211,
+      "commit": "dd9eae323fc64c77868c20f617fabd038c6a79e4"
+    },
+    "tests": {
+      "path": "apps/cooking_app/tests/cardpick.test.ts",
+      "sha256": "4d43b181961b4cf8613a8ad7a8d1fe424cfc3946faff89c54a47dd3a3bc4e7a6",
+      "start_line": 10,
+      "end_line": 11,
+      "commit": "dd9eae323fc64c77868c20f617fabd038c6a79e4"
+    }
+  },
+  "steps": [
+    {
+      "id": "pick",
+      "title": "카드가 보여 줄 기록 고르기",
+      "source_ids": [
+        "pick"
+      ],
+      "explanation": "cardBase는 주소의 id로 기록을 먼저 찾습니다. 초안은 주소에 id가 없거나 id가 초안 자신의 것일 때만 씁니다. 주소에 id가 없으면 이번 방문에 저장한 기록(lastSaved)을 다시 엽니다.",
+      "input": "주소 id, 휴대폰 기록, 초안, lastSaved",
+      "output": "보여 줄 기록 또는 없음",
+      "reason": "예전에는 byId(id) || draft라 없는 id에서도 만들던 초안이 나왔습니다.",
+      "question": "다른 사람의 초안이 보일 수 있었나요?",
+      "answer": "네. 휴대폰을 같이 쓰면 저장 전 초안이 보였습니다.",
+      "next": [
+        "card"
+      ]
+    },
+    {
+      "id": "card",
+      "title": "카드 화면 입구",
+      "source_ids": [
+        "card"
+      ],
+      "explanation": "Card()가 cardBase로 고른 기록이 없고 주소에 id가 있으면 기존 화면 \"기록을 찾을 수 없어요\"를 보여 줍니다. 이 화면에서 지운 기록(was)은 예전처럼 기록장으로 갑니다.",
+      "input": "주소",
+      "output": "카드 또는 없음 안내",
+      "reason": "없는 기록 공유 주소와 같은 안내가 됩니다.",
+      "question": "id 없이 들어오면요?",
+      "answer": "초안이 있으면 초안, 없으면 홈입니다(예전과 같음).",
+      "next": [
+        "save"
+      ]
+    },
+    {
+      "id": "save",
+      "title": "저장 흐름은 그대로",
+      "source_ids": [
+        "save"
+      ],
+      "explanation": "저장은 saveRecord가 끝나 기록이 휴대폰에 생긴 뒤 초안을 비우고 마지막에 주소에 id를 붙입니다. 그래서 id가 붙은 순간 그 기록은 이미 찾을 수 있고, 초안으로 넘어갈 일이 없습니다.",
+      "input": "저장 버튼",
+      "output": "기록과 주소 id",
+      "reason": "바꾼 규칙이 저장 직후를 깨지 않는 이유입니다.",
+      "question": "저장 직후 id 없이 돌아오면요?",
+      "answer": "lastSaved로 그 기록을 다시 엽니다(-390).",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "시험",
+      "source_ids": [
+        "tests"
+      ],
+      "explanation": "없는 id에 초안이 있어도 없음, 저장된 기록, id 없을 때 초안, 초안 자신의 id, 저장 직후 lastSaved, 아무것도 없을 때를 봅니다.",
+      "input": "tsx --test tests/cardpick.test.ts",
+      "output": "6개 통과",
+      "reason": "React Native 없이 돕니다.",
+      "question": "실제 화면은요?",
+      "answer": "에뮬레이터에서 샘플 초안을 만든 뒤 cooking-record://card?id=nope123으로 확인합니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "pick",
+      "to": "card",
+      "kind": "calls",
+      "source_ids": [
+        "pick",
+        "card"
+      ],
+      "explanation": "Card가 cardBase를 부름"
+    },
+    {
+      "from": "card",
+      "to": "save",
+      "kind": "reading_order",
+      "source_ids": [
+        "card",
+        "save"
+      ],
+      "explanation": "저장 흐름과의 관계"
+    },
+    {
+      "from": "save",
+      "to": "tests",
+      "kind": "reading_order",
+      "source_ids": [
+        "save",
+        "tests"
+      ],
+      "explanation": "시험"
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-763",
+    "walkthrough_id": "S15P31E109-763",
+    "snapshot_digest": "2e77cbedb3b0323c149a67f80ad26dd17a8b5c036313d359ced7c73c0af338eb"
+  },
+  "limitations": [
+    "tests/cardpick.test.ts는 package.json의 npm test 목록에 아직 없습니다(이예승 747이 package.json 선점 중). 따로 실행했습니다."
+  ]
+}

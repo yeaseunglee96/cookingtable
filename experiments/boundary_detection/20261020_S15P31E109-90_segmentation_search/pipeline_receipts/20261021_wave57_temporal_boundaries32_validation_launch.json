@@ -1,0 +1,65 @@
+{
+  "status": "producer_terminal_independent_checks_verified_live_review_pending",
+  "observed_utc": "2026-10-20T17:53:12.820305+00:00",
+  "producer_receipt_sha256": "00aee81ec076f1896f93ebb433345b32d14fd774b0b16b944cd9b254bc5273d8",
+  "producer_artifact_hashes": {
+    "all_cohort_development_scores.csv": "fd582c124b96a9abbda22304ed11ea2dfe9480d97f27ae13f9a7623a0b5f4ca5",
+    "configurations.json": "c41fc2d2b7e4b28eac74e98e390e75d6e7dedb52a068eef3e456ed33c38adb4e",
+    "crossfit_per_video_scores.csv": "1ccc504c205afa2d2df075aad0f7201f19c0499811a8402700dfe9c5dfd00619",
+    "crossfit_summary.json": "a0fc185e488ddc03f45ef9c6e6a1f2520ec8712f609c2374c23685319ad2b666",
+    "failures.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "frozen_controls_per_video.csv": "27b7134c94f0041702982e569ea9125c507faa6207e8740cd9958262a301b220",
+    "frozen_controls_summary.json": "51cadaccfbc237ba2ee770108ec700d26081acc1ce8d8858c1fa6856a94979ac",
+    "per_video_scores.csv": "d2993b55fd95a8d7d7266721d7c9d86daab47c1e8b35f97a44e786369ead6501",
+    "predictions.jsonl.gz": "1f51c0c7c05aa50f0053df3aae002b8376dc51574807bb75b7fe2c485b1785da",
+    "producer_control_checks.json": "f2e1fa29271ce7661086bb8dd6f4e3f5dbf068eec1def46a7e041606a370fcf0",
+    "protocol.json": "9f09f229a2ce4af0690ad767c4baaec4a4ce7024b20f7959ea3a31d4844546ab",
+    "selected_by_fold.json": "53ff54af17ed2d1d3415b6eaf2929cf61d776fb3f851fcd04f27503374188668",
+    "temporal_boundary_curves.jsonl.gz": "5d69e660b3df4d723ee851abdd6adfe6a585874cb8d9889c3a38466f27bdae0a",
+    "validation.json": "ca0da2a302ed56444f448bea2505ff0cb2b990bb82a138ed950162a0ef6043b1",
+    "outer_fold_0_selection_scores.csv": "1394523ae572e2fbc2786ddf456227b58c9c135bff31752a9165567ad968f066",
+    "outer_fold_1_selection_scores.csv": "a9f8f363cfd8b5f0f9d744c402d80c15b9f5ce7d2f900d8c8c1a4aa7f9f92b16",
+    "outer_fold_2_selection_scores.csv": "18cfba0fc44f02920f39530f3372d2813b2d5ef413ffb77a1b6f47e6e4bec362",
+    "outer_fold_3_selection_scores.csv": "e4b73345482b3760513a234fb6855d6192e9bf320469b91d9576b969432a6107",
+    "family_conditions/protocol.json": "9f09f229a2ce4af0690ad767c4baaec4a4ce7024b20f7959ea3a31d4844546ab",
+    "family_conditions/crossfit_per_video_scores.csv": "6e5889fb5c2a4dde8dedece7bdd4ac4fb081a1116291654dc8e95c8b80f57b8a",
+    "family_conditions/selected_by_fold.json": "517fef4eca0b43523d29069d16e20f23c8f70526d9edd59a877b580513ec56cf",
+    "family_conditions/summary.json": "95236b1686cc4224ed8b39cf9df73ffbb4d548b6385835e127c24ec1521b8fe3",
+    "family_conditions/predictions.jsonl.gz": "059de1ff77cee1833eebe0cf7431ca54ae7a7c65fa13018608eaf5073ddec7d0",
+    "family_conditions/receipt.json": "79992678c217c2e0f335caf849b6d22362aabe0d062f4cf48731557a889cbae3"
+  },
+  "original_check_step": {
+    "number": 1,
+    "name": "curves",
+    "args": [
+      "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-u",
+      "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_temporal_boundary_curves.py",
+      "20261021_wave57_temporal_boundaries32"
+    ],
+    "pid": 31160,
+    "create_time": 1792518720.7737772,
+    "command": [
+      "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-u",
+      "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_temporal_boundary_curves.py",
+      "20261021_wave57_temporal_boundaries32"
+    ],
+    "stdout": "pipeline_receipts/w57_verify/1.out.txt",
+    "stderr": "pipeline_receipts/w57_verify/1.err.txt"
+  },
+  "extra_review_supervisor": {
+    "pid": 28420,
+    "create_time": 1792518749.414822,
+    "command": [
+      "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-u",
+      "watch_temporal_extra_f1.py",
+      "--family",
+      "regrid_joint75"
+    ],
+    "condition": "regrid_joint75"
+  },
+  "primary_85pct_reached": false,
+  "paid_calls": 0
+}

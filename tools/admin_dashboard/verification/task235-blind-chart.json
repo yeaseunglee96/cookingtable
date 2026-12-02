@@ -1,0 +1,50 @@
+{
+  "original_path": "coordination\\usability\\blind-chart-235\\observations.json",
+  "original_sha256": "2e4d1b54a8eaf18187a1ec4c3effc4b7e278ab856eab929affe2a2752f438ce3",
+  "classification": "Normalized parsed copy; original remains unchanged. Image-only independent Luna observation, not DOM/navigation/mobile review.",
+  "requested_model": "gpt-6-luna",
+  "report": {
+    "task": "blind chart observation 235",
+    "observation_mode": "image-only review using the supplied screenshot; no DOM inspection or direct browser navigation was performed",
+    "evidence_image": "C:/Users/rlead/Desktop/git/robotable_hj_workspace/output/operations-dashboard/chart-235/desktop-chart-1440.png",
+    "copied_evidence_image": "C:/Users/rlead/Desktop/git/robotable_hj_workspace/coordination/usability/blind-chart-235/desktop-chart-1440.png",
+    "observations": {
+      "visible_section_heading": "연구 비교 워크시트",
+      "visible_condition_count_text": "11 조건군 · 서로 합산하지 않음",
+      "selected_condition": "개발 영상 3개 · 고정 HSV 비교 · 품질",
+      "metric_and_unit": "boundary-location F1, one-to-one +/-3seconds · 단위 fraction",
+      "chart_labels_and_values": [
+        {
+          "label": "기준",
+          "displayed_value": "0.4182"
+        },
+        {
+          "label": "모바일",
+          "displayed_value": "0.4286"
+        },
+        {
+          "label": "HSV",
+          "displayed_value": "0.4048"
+        }
+      ],
+      "other_chart_text": [
+        "척도 0–1 · 경계 F1 (fraction) · 방법명과 값을 함께 읽으세요",
+        "각 막대는 반환된 개별 기록입니다. 시간 간격이나 개선 추세를 뜻하지 않습니다."
+      ],
+      "comparison_context_visible_inside_chart_card": {
+        "baseline_record_selector": "hsv3-fixed-v1/baseline",
+        "change_summary": "기준 대비 증감 미산출",
+        "explanation": "조건 확정·성공 기록·시작·단위·분모·출처가 모두 맞아야 산출합니다."
+      },
+      "plain_language_reading": "이 화면에서는 같은 선택 조건 아래 세 개 기록의 boundary-location F1 점수를 비교하는 막대 차트로 읽힙니다. 모바일은 0.4286으로 세 값 중 가장 크고, HSV는 0.4048로 가장 작으며, 기준은 0.4182입니다. 화면은 이 막대들이 시간순 추세가 아니라고 명시합니다."
+    },
+    "ambiguities_and_limits": [
+      "가로축 눈금이나 격자선은 보이지 않아 막대 길이의 정확한 축 배율을 눈금으로 확인할 수 없습니다. 다만 주변 문구에 척도 0–1이라고 적혀 있습니다.",
+      "각 값이 어떤 개별 실행 기록과 대응하는지 추가로 구분하는 표시는 이 차트 영역에서 명확히 읽히지 않습니다.",
+      "기준 대비 증감은 산출되지 않았다고 표시됩니다. 이 이미지에서 이유를 넘어선 계산이나 해석은 하지 않았습니다.",
+      "스크린샷에는 차트 카드 아래의 일부 표와 위쪽의 다른 화면 내용도 함께 보이지만, 이 관찰에서는 차트 영역 밖의 표를 근거로 사용하지 않았습니다.",
+      "화면은 차트의 한 시점만 담고 있으므로 다른 조건군이나 아래쪽으로 이어지는 콘텐츠, 상호작용 상태, 반응형 동작, 실제 DOM 구조는 확인하지 못했습니다.",
+      "기술적 제약 때문에 지정된 Chrome 탭에 대한 CUA DOM/직접 화면 관찰은 실패했습니다. 이 대체 평가는 제공된 이미지에 한정됩니다."
+    ]
+  }
+}

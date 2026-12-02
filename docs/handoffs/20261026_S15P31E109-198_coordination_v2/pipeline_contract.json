@@ -1,0 +1,51 @@
+{
+  "schema_version": "proposal.1",
+  "task": "S15P31E109-198",
+  "status": "design_only_no_runtime_adapter",
+  "purpose": "팀원 S2를 포함한 단계별 구현 교체와 과거 실행 재현",
+  "observed_s2": {
+    "root": "experiments/frame_sampling/20261023_S15P31E109-180_s2_margin_safety_net",
+    "coordination": "S15P31E109-202 경로 소유 존중; 팀원 코드/설정 변경 없음",
+    "current_s1": {"task": "S15P31E109-109", "method": "gemma", "rate": 4},
+    "video_columns": ["video_id", "oid", "path", "duration_s", "source_group", "annotator", "label_sha256", "owner"],
+    "candidate_columns": ["video_id", "t_s"],
+    "selection_columns": ["t_s", "source", "step", "status"],
+    "selection_sources": ["safety", "margin", "bisect"],
+    "selection_status": ["ok", "failed"],
+    "selection_path": "runs/<run_id>/selections/<reader>/<combo_id>/<video_id>.csv",
+    "adaptive": "selector accepts a reader callback; b1 queries later integer-second frames after earlier labels, until a 1-second gap; failed midpoint stops that pair",
+    "reference_combo": "m2_n8_b1",
+    "baseline_combo": "full_1fps",
+    "ai100_interoperability": "not_verified; original OID/clip scope/time coordinates and supported input schema must match first",
+    "runtime_entrypoint": null,
+    "entrypoint_reason": "select.py→select_frames.py 변경 Task202 진행 중; 실행 진입점은 팀원 인계 후 확인"
+  },
+  "pipeline_spec": {
+    "pipeline_id": null,
+    "activation": "미채택; 새 job 생성 시 명시적으로 선택하고 resolved_spec을 불변 보관",
+    "input": ["original_oid", "clip_hash", "clip_start_s", "clip_end_s", "time_origin", "pts_mapping_hash", "scope_manifest_hash"],
+    "stages": ["S1 boundary candidates", "S2 frame selection", "S3 frame reading", "S4 boundary reconstruction", "result publication"],
+    "per_stage_identity": ["stage_id", "implementation_id", "implementation_version", "code_sha256", "input_schema", "output_schema", "config_sha256", "upstream_artifact_sha256", "execution_mode"],
+    "reader_identity": ["model_requested", "model_reported_or_unknown", "weights_hash_if_local", "prompt_hash", "preprocess_hash", "runtime_settings"],
+    "per_stage_receipt": ["run_id", "attempt_id", "input_artifacts", "output_artifact_sha256", "started_at", "ended_at", "status", "failure_stage", "failure_reason"],
+    "adaptive_trace": ["query_id", "parent_query_ids", "step", "requested_t_s", "actual_pts_s", "source", "reader_receipt_hash", "status", "budget_used"],
+    "feedback_dependency": "S2 b1 output depends on S3 responses; freeze reader identity and replay trace in both S2 and S3 identities",
+    "truth_separation": "gt_boundaries.csv and human review files are evaluation-only; oracle/replay/live results use separate namespaces and may not silently substitute one another",
+    "failure_semantics": "empty valid selection, unsupported schema, missing input, decode failure, reader failure and exhausted budget remain distinct"
+  },
+  "replacement_rules": [
+    {"change": "S1 artifact/input/time mapping changes", "recompute": ["S2", "S3", "S4", "result"], "reuse": "unchanged content-addressed frame reads only after full identity match"},
+    {"change": "S2 implementation/config changes", "recompute": ["S2", "S3 selection-dependent aggregation", "S4", "result"], "reuse": "identical per-frame read cache may be reused; selection trace must be new"},
+    {"change": "S3 model/prompt/preprocessing changes", "recompute": ["S3", "adaptive S2 b1", "S4", "result"], "reuse": "static S2 plan may be reused if it has no reader dependency"},
+    {"change": "S4 rules change", "recompute": ["S4", "result"], "reuse": "validated prior selection and reading artifacts"}
+  ],
+  "switch_and_rollback": "Never replace a running attempt's components or overwrite old artifacts. New jobs pin an explicit pipeline manifest. Rollback selects a prior compatible manifest for new jobs and preserves prior run history. Unsupported components fail before execution; no silent fallback.",
+  "acceptance": [
+    {"id": "P01", "scenario": "same frozen inputs with old/new S2", "expected": "S1 remains unchanged; distinct S2 lineage and downstream artifacts; compare cost/quality separately", "status": "not_executed"},
+    {"id": "P02", "scenario": "S1 artifact or clip time origin changes", "expected": "stale S2 cache rejected; original-to-clip mapping checked", "status": "not_executed"},
+    {"id": "P03", "scenario": "b1 reader/prompt changes", "expected": "adaptive S2 trace invalidated and sequential callback replay validated", "status": "not_executed"},
+    {"id": "P04", "scenario": "switch during an active attempt then roll back", "expected": "active resolved_spec unchanged; new jobs use selected compatible version; old results retained", "status": "not_executed"},
+    {"id": "P05", "scenario": "unknown schema, failed midpoint, valid empty selection or budget exhaustion", "expected": "explicit distinct outcomes; no fabricated success or oracle fallback", "status": "not_executed"}
+  ],
+  "implemented": {"runtime_adapter": false, "spring_api": false, "db_migration": false, "production_switch": false}
+}

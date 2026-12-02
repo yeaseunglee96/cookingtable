@@ -1,0 +1,47 @@
+{
+  "status": "launched_verified_alive_not_completed",
+  "run": "20261020_wave42_joint_profiles32",
+  "processes": {
+    "producer": {
+      "pid": 11532,
+      "create_time": 1792458759.3441095,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "joint_profile_search.py",
+        "--run-id",
+        "20261020_wave42_joint_profiles32"
+      ]
+    },
+    "postprocess": {
+      "pid": 32160,
+      "create_time": 1792458763.565599,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "postprocess_proposal_job.py",
+        "20261020_wave42_joint_profiles32",
+        "--producer-pid",
+        "11532"
+      ]
+    }
+  },
+  "immutable_initial_inputs": {
+    "protocol.json": "2474817be3cdc982750290d852711a3fcd76b152d8952244ea2e8d7028470a04",
+    "configurations.json": "6de02dd71e6956c8221e14ada9843d13166c477ad8f8bd4b1b37448a2e79bc12",
+    "resolved_controls.json": "795fa867b315e10543c77308e6e76f307cda0784251360156ea3d6c17b7279fa",
+    "reference_pools.json": "a399242e64f50164f8156d6f89b0fd8bec27a10ee29d79ff40f4368d29ab7ab0",
+    "proposal_pools.json": "216636b8af9b7e3a5287af2a68be4d84dc6dda9493c14c5a0dbf98b4241a257d",
+    "activity_exemplar_banks.json": "3bf299b8ddeb84efcea698f36f6d20b38e1bc338117cc6886b03fa7ac9add0af",
+    "initial_joint_input_validation.json": "ae90cba8e4a00a0ce1914303c3e06727dd8e4163374e937e7a03d85e560b88b2"
+  },
+  "unit_tests_passed": 128,
+  "joint_arrays_reconstructed": 192,
+  "maximum_joint_transform_error": 0.0,
+  "activity_banks_reconstructed": 512,
+  "reference_pools_checked": 128,
+  "expected_configurations": 3364,
+  "expected_saved_conditions": 107648,
+  "expected_curves": 2560,
+  "new_model_forwards": 0,
+  "paid_calls": 0,
+  "scope": "Startup only,no completed W42 score. Frozen endpoint curves1024 reused;three joint metrics choose neighbors after weighting component distances."
+}

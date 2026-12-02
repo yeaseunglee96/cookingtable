@@ -1,0 +1,53 @@
+{
+  "task": "S15P31E109-90",
+  "score_archive_run": "20261020_wave36_query_calibration32",
+  "source_comparison_run": "20261020_wave35_activity_fusion32/h",
+  "activity_feature_set": "20261020_activity_profiles_4fps_v1",
+  "control_runs": [
+    "20261020_wave35_activity_fusion32/h",
+    "20261020_wave36_query_calibration32/h"
+  ],
+  "families": [
+    "profile_only",
+    "hybrid_boundary_f1",
+    "hybrid_interval_iou"
+  ],
+  "profile_windows_s": [
+    2,
+    4
+  ],
+  "negative_modes": [
+    "uniform",
+    "proposals"
+  ],
+  "rank_methods": [
+    "global",
+    "local10",
+    "local30"
+  ],
+  "rank_blend_weights": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "floors": [
+    0.45,
+    0.55,
+    0.65,
+    0.75
+  ],
+  "spacing_s": [
+    0.5,
+    1,
+    2
+  ],
+  "cap_per_min": [
+    null,
+    6
+  ],
+  "expected_configurations": 2596,
+  "paid_api_calls_allowed": false,
+  "new_encoder_training": false,
+  "new_trainable_head": false,
+  "status": "implementation_ready_not_executed"
+}

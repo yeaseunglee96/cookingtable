@@ -1,0 +1,248 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-399",
+  "title": "S2 사진 선택 실험은 어떤 코드로 고르고, 읽히고, 채점했나?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-399",
+  "snapshot": {
+    "head": "4cc232ff017466de97d5856c9af8d50a32e9095c",
+    "dirty": false,
+    "digest": "8ce2d1a1a432cb127d40b1d8df815dd8bf6a21c26cc30a1a9f7ba944efea36c0",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "load": {
+      "path": "experiments/frame_sampling/20261103_S15P31E109-399_s2_ai100_s1margin/coverage.py",
+      "sha256": "f318bb3c55d241ac612a095ddf3f8acb1f2d34492afcdf6e49a20828932f8646",
+      "start_line": 36,
+      "end_line": 61
+    },
+    "select": {
+      "path": "experiments/frame_sampling/20261103_S15P31E109-399_s2_ai100_s1margin/coverage.py",
+      "sha256": "f318bb3c55d241ac612a095ddf3f8acb1f2d34492afcdf6e49a20828932f8646",
+      "start_line": 63,
+      "end_line": 86
+    },
+    "prep": {
+      "path": "experiments/frame_sampling/20261103_S15P31E109-399_s2_ai100_s1margin/test_final.py",
+      "sha256": "a2c3c678508a3a1bcf16bcb6fe9fb09367ff3fcbff08146589c37d357df9b31d",
+      "start_line": 29,
+      "end_line": 45
+    },
+    "call": {
+      "path": "experiments/frame_sampling/20261103_S15P31E109-399_s2_ai100_s1margin/read_luna.py",
+      "sha256": "08b1b79d8d0d18fbeaf4520b60e13b093f9a7e0062ccf8c00033a203cc6e9dcc",
+      "start_line": 61,
+      "end_line": 102
+    },
+    "batch": {
+      "path": "experiments/frame_sampling/20261103_S15P31E109-399_s2_ai100_s1margin/read_luna.py",
+      "sha256": "08b1b79d8d0d18fbeaf4520b60e13b093f9a7e0062ccf8c00033a203cc6e9dcc",
+      "start_line": 104,
+      "end_line": 128
+    },
+    "score": {
+      "path": "experiments/frame_sampling/20261103_S15P31E109-399_s2_ai100_s1margin/analysis_d.py",
+      "sha256": "c6315c7b81c80a5faed19bf4cbf5d49eda14a6daf13811b980b0bcc99448a846",
+      "start_line": 42,
+      "end_line": 62
+    },
+    "verdict": {
+      "path": "experiments/frame_sampling/20261103_S15P31E109-399_s2_ai100_s1margin/test_final.py",
+      "sha256": "a2c3c678508a3a1bcf16bcb6fe9fb09367ff3fcbff08146589c37d357df9b31d",
+      "start_line": 91,
+      "end_line": 116
+    },
+    "posthoc": {
+      "path": "experiments/frame_sampling/20261103_S15P31E109-399_s2_ai100_s1margin/report/posthoc_miss.py",
+      "sha256": "fe3ef11145d61056afa481963c3e2cd8619073c89b043c5caa86a4bf88ceaf8b",
+      "start_line": 45,
+      "end_line": 61
+    }
+  },
+  "steps": [
+    {
+      "id": "load",
+      "title": "1. 클립·정답·S1 지점 불러오기",
+      "source_ids": [
+        "load"
+      ],
+      "explanation": "manifest의 source_key 묶음을 SPLIT_SEED로 섞어 반은 dev, 반은 test로 나눕니다. 클립마다 앞 120초(CAP_S)만 남기고, boundary-supervision의 계산 경계와 잘린 끝을 마스크(unk)로 둡니다. 정답 경계는 labels.ai.csv 구간 시작 중 마스크 밖인 것이고, S1 지점은 -314 후보 파일의 gemma__kts입니다.",
+      "input": "manifest.json, boundary-supervision.json, 클립별 labels.ai.csv, -314 candidates/<clip12>.json",
+      "output": "클립 사전 목록(key, n, split, unk, segs, gt, s1)",
+      "reason": "같은 출처 영상이 dev와 test에 섞이지 않게 하고, 모든 조건이 같은 정답·마스크를 씁니다.",
+      "question": "같은 요리 채널의 다른 클립이 dev와 test에 나뉠 수 있나요?",
+      "answer": "아니요. 분할 단위가 클립이 아니라 source_key 묶음이라 같은 출처는 한쪽에만 들어갑니다.",
+      "next": [
+        "select"
+      ]
+    },
+    {
+      "id": "select",
+      "title": "2. 보낼 초를 고르는 세 규칙",
+      "source_ids": [
+        "select"
+      ],
+      "explanation": "around는 S1 지점마다 ±m초를 읽을 초로 넣고, safety는 고정 간격(예: 10초)이나 지점 사이 중간점 안전 사진을 더합니다. uniform은 같은 장수 k를 0초부터 n−1초까지 고르게 펼칩니다. 대조군은 S1 규칙이 만든 장수를 그대로 uniform에 넘겨 만듭니다.",
+      "input": "S1 지점 목록, 마진 m, 클립 길이 n, 장수 k",
+      "output": "읽을 초의 집합",
+      "reason": "비교할 두 조건의 사진 수를 클립마다 똑같이 맞추는 핵심 장치입니다.",
+      "question": "uniform(n, k)는 정확히 k장을 돌려주나요?",
+      "answer": "반올림으로 같은 초가 겹치면 k보다 조금 적을 수 있습니다. 같은 조건의 실제 장수는 receipt의 frames로 확인합니다.",
+      "next": [
+        "prep"
+      ]
+    },
+    {
+      "id": "prep",
+      "title": "3. test 다섯 조건의 선택 파일 만들기",
+      "source_ids": [
+        "prep"
+      ],
+      "explanation": "test 클립에 대해 1fps 전체, S1 ±3초 + 10초 안전(S1m3_10), 그 장수의 균등 간격(U_S1m3_10), 4초 간격 + S1 ±1초(HY4), 그 장수의 균등 간격(U_HY4)을 만들어 selections/test/*.json에 씁니다. 480p 프레임 추출은 prepare.main이 맡습니다.",
+      "input": "test 클립 목록, coverage의 규칙 함수",
+      "output": "selections/test/{full,S1m3_10,U_S1m3_10,HY4,U_HY4}.json",
+      "reason": "사전 등록 I에서 정한 조건을 판독 전에 파일로 고정합니다.",
+      "question": "균등 간격 대조군의 장수는 어디서 정해지나요?",
+      "answer": "len(s1), len(hy)로 같은 클립의 S1 규칙 결과 장수를 그대로 씁니다.",
+      "next": [
+        "call"
+      ]
+    },
+    {
+      "id": "call",
+      "title": "4. Luna를 한 번 부르기",
+      "source_ids": [
+        "call"
+      ],
+      "explanation": "Codex CLI를 헤드리스로 실행해 지시문과 이미지 경로를 넘기고, 이벤트 JSON에서 마지막 agent_message를 구간 JSON으로 파싱합니다. 요청 모델·추론 설정과 함께, 실제 모델은 이벤트에 없어서 null과 그 이유를 receipt에 남깁니다.",
+      "input": "지시문 문자열, 이미지 절대 경로 목록",
+      "output": "prompt.txt·events.jsonl·parsed.json과 usage·elapsed_s가 든 receipt 사전",
+      "reason": "호출마다 토큰·시간·실패를 파일로 남겨 비용과 재현을 확인할 수 있게 합니다.",
+      "question": "receipt의 requested_model이 실제로 쓰인 모델인가요?",
+      "answer": "아니요. 요청한 선호일 뿐입니다. 실제 모델은 Codex 이벤트에 기록되지 않아 actual_runtime_model이 null입니다.",
+      "next": [
+        "batch"
+      ]
+    },
+    {
+      "id": "batch",
+      "title": "5. 64장씩 나눠 읽고 구간 합치기",
+      "source_ids": [
+        "batch"
+      ],
+      "explanation": "고른 초를 batch(64)장씩 잘라 ask를 순서대로 부르고, 호출별 parsed.json의 segments를 이어 붙여 segments.json으로 씁니다. 토큰과 시간은 호출 receipt를 더해 조건 receipt.json에 남깁니다. 쿼터·인증 오류가 나면 그 조건을 멈춥니다.",
+      "input": "run 이름, 클립, 해상도, 묶음 크기, 조건 이름, 읽을 초 목록",
+      "output": "runs/<run>/<clip>/<res>p_b<batch>_<조건>/segments.json, receipt.json",
+      "reason": "사진 수가 64장 이하인 조건은 호출 1회로 끝나 호출 수 차이(113 대 70)가 생깁니다.",
+      "question": "1fps 전체 판독의 호출이 클립당 2회인 이유는?",
+      "answer": "앞 120초 = 120장이라 64장 묶음 두 개로 나뉘기 때문입니다. 그래서 64초 ±1초를 채점에서 뺍니다(COMMON).",
+      "next": [
+        "score"
+      ]
+    },
+    {
+      "id": "score",
+      "title": "6. 판독 구간을 경계로 바꾸고 맞추기",
+      "source_ids": [
+        "score"
+      ],
+      "explanation": "keep은 120초 밖, 마스크 안, 호출 경계(64초) ±1초를 정답과 판독 양쪽에서 뺍니다. bounds_from_segs는 판독 구간의 시작 시각을 경계로 씁니다. tally는 팀 match_boundaries로 ±3초 일대일 매칭해 F1과, 판독 경계를 정답 수로 줄인 count_match 뒤의 F1(경계 수 보정)을 함께 냅니다.",
+      "input": "segments.json, 클립 정답 경계",
+      "output": "F1, F1_cm, 판독·정답 경계 수",
+      "reason": "경계를 많이 찍는 조건이 F1에서 유리·불리해지는 것을 보정합니다.",
+      "question": "마스크를 정답에만 적용하면 무엇이 문제인가요?",
+      "answer": "마스크 안의 판독 경계가 오탐으로 깎입니다. 그래서 keep을 양쪽에 똑같이 씁니다.",
+      "next": [
+        "verdict"
+      ]
+    },
+    {
+      "id": "verdict",
+      "title": "7. 짝지은 부트스트랩과 사전 등록 판정",
+      "source_ids": [
+        "verdict"
+      ],
+      "explanation": "클립을 복원 추출한 2000개 표본(seed 20261103)마다 두 조건의 지표 차이를 계산해 95% 구간을 냅니다. 세 지표(F1 보정, 재현율, 짧은 구간)가 모두 +0.03을 넘으면 이득, 모두 −0.03 밑이면 손해, 그 밖은 구별 안 됨입니다. 비열등성은 두 F1 차이의 상한이 +0.03 미만인지 봅니다.",
+      "input": "조건별 판독 경계, 클립 목록",
+      "output": "runs/test/verdict.json의 diff, ci95, verdict",
+      "reason": "판정 규칙을 코드에 고정해 결과를 본 뒤 기준을 바꾸지 않게 합니다.",
+      "question": "S1 − 균등 간격의 비열등성이 실패한 이유는?",
+      "answer": "F1(경계 수 보정) 차이 상한이 +0.031로 기준 +0.03을 0.001 넘었기 때문입니다. 그래서 S1 이득을 완전히 배제하지는 못했다고 적었습니다.",
+      "next": [
+        "posthoc"
+      ]
+    },
+    {
+      "id": "posthoc",
+      "title": "8. 사후 분석: 놓친 경계의 성격",
+      "source_ids": [
+        "posthoc"
+      ],
+      "explanation": "사전 등록 밖의 재집계입니다. 허용 오차 ±1~10초별 재현율과, ±3초에서 놓친 정답 경계마다 가장 가까운 판독 경계 거리와 그 자리 ±1초에 보낸 사진이 있었는지를 셉니다. 모델 호출은 없고 구간도 내지 않습니다.",
+      "input": "test 판독 결과와 선택 파일",
+      "output": "report/posthoc_miss.txt",
+      "reason": "S1 주변 판독의 손해가 위치 어긋남인지, 사진을 안 보내서 생긴 진짜 놓침인지 구분합니다.",
+      "question": "\"가장 가까운 판독 경계가 5초 안\"이면 위치만 어긋난 것인가요?",
+      "answer": "꼭 그렇지 않습니다. 그 판독 경계가 이미 다른 정답 경계와 짝지어졌을 수 있어 상한으로만 읽습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "prep",
+      "to": "select",
+      "kind": "calls",
+      "source_ids": [
+        "prep"
+      ],
+      "explanation": "prep이 around·safety·uniform을 호출해 다섯 조건의 초를 만듭니다."
+    },
+    {
+      "from": "prep",
+      "to": "load",
+      "kind": "calls",
+      "source_ids": [
+        "prep"
+      ],
+      "explanation": "prep이 test_clips()를 거쳐 load_clips()를 부릅니다."
+    },
+    {
+      "from": "batch",
+      "to": "call",
+      "kind": "data_flow",
+      "source_ids": [
+        "batch"
+      ],
+      "explanation": "run_condition이 ask를 부르고, ask가 codex_call로 실제 호출을 합니다(ask는 이 지도에서 생략)."
+    },
+    {
+      "from": "verdict",
+      "to": "score",
+      "kind": "data_flow",
+      "source_ids": [
+        "verdict"
+      ],
+      "explanation": "compare가 stats를 통해 tally·match_boundaries로 계산한 지표를 비교합니다."
+    },
+    {
+      "from": "posthoc",
+      "to": "score",
+      "kind": "imports",
+      "source_ids": [
+        "posthoc"
+      ],
+      "explanation": "posthoc_miss.py가 analysis_d의 keep·bounds_from_segs·match_boundaries를 가져다 씁니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-399",
+    "walkthrough_id": "S15P31E109-399",
+    "snapshot_digest": "8ce2d1a1a432cb127d40b1d8df815dd8bf6a21c26cc30a1a9f7ba944efea36c0"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

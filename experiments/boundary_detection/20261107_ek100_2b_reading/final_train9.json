@@ -1,0 +1,49 @@
+{
+ "declared_at": "2026-11-08 07:00 KST, 27B 학생 잠금 계산 전",
+ "rule": "추가 등록 14",
+ "methods": {
+  "base": {
+   "role": "출발점 S1",
+   "dev_main": 0.5331,
+   "d_action": 15,
+   "d_object": 10
+  },
+  "lfuse:luna_r3": {
+   "role": "Luna 3초 장면을 보고 읽음(호출당 40장=2분)",
+   "dev_main": 0.5749,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:b120f": {
+   "role": "Luna 1초 결합(375 잠금 0.623의 같은 식)",
+   "dev_main": 0.5769,
+   "d_action": 12,
+   "d_object": 8
+  },
+  "lfuse:t6ep1_e1": {
+   "role": "주 후보(개발 최고): 1초 학생, 1초 판독",
+   "dev_main": 0.568,
+   "d_action": 12,
+   "d_object": 8
+  },
+  "lfuse:q27_e3": {
+   "role": "27B 3초 결합(사전 등록 주 결과, 실패 창은 가까운 라벨로 채움)",
+   "dev_main": 0.5569,
+   "d_action": 12,
+   "d_object": 12
+  },
+  "lfuse:t7ep1_e3": {
+   "role": "주 후보: 27B 학생(EK Luna 3초 창 1바퀴)",
+   "dev_main": 0.5677,
+   "d_action": 12,
+   "d_object": 10
+  }
+ },
+ "compare_to": [
+  "base",
+  "lfuse:q27_e3",
+  "lfuse:t6ep1_e1",
+  "lfuse:luna_r3",
+  "lfuse:b120f"
+ ]
+}

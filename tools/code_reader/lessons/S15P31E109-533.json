@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-533",
+  "title": "블로그·카페 글을 스타일별로 꾸미기",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-533",
+  "snapshot": {
+    "head": "0085790955026f2fe68c007bddc85571e022a681",
+    "dirty": false,
+    "digest": "28064f8aa3c9bb6158502dd918d4605cb49e471757c3e5a46358c61d774a6351",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "deco": {
+      "path": "apps/cooking_app/src/lib/postdeco.ts",
+      "sha256": "94a280c7fea3b2baf9e615c06ff017318576dce0acad3cace8f5d69dbb97b3f0",
+      "start_line": 1,
+      "end_line": 40,
+      "commit": "0085790955026f2fe68c007bddc85571e022a681"
+    },
+    "blog": {
+      "path": "apps/cooking_app/src/lib/postdeco.ts",
+      "sha256": "94a280c7fea3b2baf9e615c06ff017318576dce0acad3cace8f5d69dbb97b3f0",
+      "start_line": 40,
+      "end_line": 73,
+      "commit": "0085790955026f2fe68c007bddc85571e022a681"
+    },
+    "cafe": {
+      "path": "apps/cooking_app/src/lib/postdeco.ts",
+      "sha256": "94a280c7fea3b2baf9e615c06ff017318576dce0acad3cace8f5d69dbb97b3f0",
+      "start_line": 75,
+      "end_line": 99,
+      "commit": "0085790955026f2fe68c007bddc85571e022a681"
+    },
+    "wire": {
+      "path": "apps/cooking_app/src/lib/publish.ts",
+      "sha256": "9ab7c711019aeb75f9c230989d5a44bd47827dd8022cf0d56a59699b4b350635",
+      "start_line": 64,
+      "end_line": 129,
+      "commit": "0085790955026f2fe68c007bddc85571e022a681"
+    }
+  },
+  "steps": [
+    {
+      "id": "deco",
+      "title": "1. 스타일별 꾸밈 값(DECO)",
+      "source_ids": [
+        "deco"
+      ],
+      "explanation": "스타일(tone)마다 강조색·바탕색·이모지·단계 번호 모양을 정합니다. 숏폼 시안 A~E와 같은 짝입니다.",
+      "question": "스타일을 안 고르면?",
+      "answer": "decoOf(undefined)가 speed를 씁니다.",
+      "next": [
+        "blog"
+      ]
+    },
+    {
+      "id": "blog",
+      "title": "2. 블로거 HTML",
+      "source_ids": [
+        "blog"
+      ],
+      "explanation": "Blogger는 inline style을 받으므로 소개 상자, 둥근 배지, 큰 색 소제목, 재료 표, 단계별 사진, 팁 상자, 큰 마무리 줄, 색 태그를 만듭니다.",
+      "question": "사진 순서는?",
+      "answer": "photo(i)가 true인 단계만 #0부터 차례로 붙습니다.",
+      "next": [
+        "cafe"
+      ]
+    },
+    {
+      "id": "cafe",
+      "title": "3. 카페 HTML",
+      "source_ids": [
+        "cafe"
+      ],
+      "explanation": "네이버 카페 API는 style 속성과 곧은 큰따옴표를 거절하므로 이모지·<b>·【】·구분선만 씁니다.",
+      "question": "굵게가 거절되면?",
+      "answer": "실제 게시로 확인합니다(MR 검증 절).",
+      "next": [
+        "wire"
+      ]
+    },
+    {
+      "id": "wire",
+      "title": "4. 게시에 연결",
+      "source_ids": [
+        "wire"
+      ],
+      "explanation": "postToCafe·postToBlogger가 tone을 받으면 꾸민 HTML을, 없으면 예전 HTML을 보냅니다. 공유 화면이 고른 스타일을 넘깁니다.",
+      "question": "옛 호출은?",
+      "answer": "tone이 없으면 그대로입니다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-533",
+    "walkthrough_id": "S15P31E109-533",
+    "snapshot_digest": "28064f8aa3c9bb6158502dd918d4605cb49e471757c3e5a46358c61d774a6351"
+  },
+  "issues": [
+    {
+      "key": "S15P31E109-533",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-533",
+      "relation": "이 작업"
+    }
+  ],
+  "limitations": [
+    "실제 카페·블로거 게시는 배포 뒤 확인합니다."
+  ]
+}

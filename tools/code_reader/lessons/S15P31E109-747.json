@@ -1,0 +1,346 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-747",
+  "title": "숏폼 스타일 8가지는 어떻게 고르고 저장되고 서버에서 그려지는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-747",
+  "issues": [
+    {
+      "key": "S15P31E109-747",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-747",
+      "relation": "implements"
+    }
+  ],
+  "snapshot": {
+    "head": "ee0bb9eb43ee6bfc37bf8bed953402305bed0c9a",
+    "dirty": false,
+    "digest": "722f37cf428798ed5338cbfd351891afa5180a33fe0f94d44ed04ddf81b5883b",
+    "mode": "commit-blob-hashes"
+  },
+  "sources": {
+    "picker": {
+      "path": "apps/cooking_app/src/components/StylePicker.tsx",
+      "sha256": "e2788941738125e1bd665d5a4178040a7ca4c9e1dfe1f4ce7d43117d0860d6d2",
+      "start_line": 21,
+      "end_line": 37,
+      "commit": "ee0bb9eb43ee6bfc37bf8bed953402305bed0c9a"
+    },
+    "tones": {
+      "path": "apps/cooking_app/src/lib/stylecore.ts",
+      "sha256": "ab9402e5b7e92eee6e0672374e3a922b68b48377056a06f6837e249e01026fe3",
+      "start_line": 8,
+      "end_line": 32,
+      "commit": "ee0bb9eb43ee6bfc37bf8bed953402305bed0c9a"
+    },
+    "legacy": {
+      "path": "apps/cooking_app/src/lib/stylecore.ts",
+      "sha256": "ab9402e5b7e92eee6e0672374e3a922b68b48377056a06f6837e249e01026fe3",
+      "start_line": 37,
+      "end_line": 87,
+      "commit": "ee0bb9eb43ee6bfc37bf8bed953402305bed0c9a"
+    },
+    "load": {
+      "path": "apps/cooking_app/src/lib/style.ts",
+      "sha256": "d7b749922bc2c97cc77257d3db0d76700d4a4e686fb2bf2f60a32f64805bf572",
+      "start_line": 13,
+      "end_line": 21,
+      "commit": "ee0bb9eb43ee6bfc37bf8bed953402305bed0c9a"
+    },
+    "request": {
+      "path": "apps/cooking_app/src/lib/publish.ts",
+      "sha256": "01c737fd74ae917bd5a2e7f2ca34376e176e757e514c2ea5f1edbe2cb5910859",
+      "start_line": 214,
+      "end_line": 219,
+      "commit": "ee0bb9eb43ee6bfc37bf8bed953402305bed0c9a"
+    },
+    "web-cards": {
+      "path": "apps/cooking_app/src/lib/short.web.ts",
+      "sha256": "c6cd66512d34d688e2ed0f62562c95e6dcdbcd038595cc311d3b993e044d7f03",
+      "start_line": 36,
+      "end_line": 55,
+      "commit": "ee0bb9eb43ee6bfc37bf8bed953402305bed0c9a"
+    },
+    "look": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ShortRender.java",
+      "sha256": "45a6bda060f403396c2cfc011f1112371cb0024c9e8d941abbb75ca19f267805",
+      "start_line": 232,
+      "end_line": 255,
+      "commit": "ee0bb9eb43ee6bfc37bf8bed953402305bed0c9a"
+    },
+    "voice": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ShortRender.java",
+      "sha256": "45a6bda060f403396c2cfc011f1112371cb0024c9e8d941abbb75ca19f267805",
+      "start_line": 154,
+      "end_line": 154,
+      "commit": "ee0bb9eb43ee6bfc37bf8bed953402305bed0c9a"
+    },
+    "cards": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ShortRender.java",
+      "sha256": "45a6bda060f403396c2cfc011f1112371cb0024c9e8d941abbb75ca19f267805",
+      "start_line": 378,
+      "end_line": 381,
+      "commit": "ee0bb9eb43ee6bfc37bf8bed953402305bed0c9a"
+    },
+    "make": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ShortLooks.java",
+      "sha256": "063d2ccefcb595e04b636c48fd6995ee945f548e8473145b37d0e4f7e988b46c",
+      "start_line": 115,
+      "end_line": 128,
+      "commit": "ee0bb9eb43ee6bfc37bf8bed953402305bed0c9a"
+    },
+    "timeline": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ShortLooks.java",
+      "sha256": "063d2ccefcb595e04b636c48fd6995ee945f548e8473145b37d0e4f7e988b46c",
+      "start_line": 379,
+      "end_line": 405,
+      "commit": "ee0bb9eb43ee6bfc37bf8bed953402305bed0c9a"
+    },
+    "fit": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ShortCanvas.java",
+      "sha256": "4ad157cdaa685777ddc488d3805f83d93a1bb4b4127dfb79cf041f5f621fd333",
+      "start_line": 125,
+      "end_line": 151,
+      "commit": "ee0bb9eb43ee6bfc37bf8bed953402305bed0c9a"
+    },
+    "dots": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ShortCanvas.java",
+      "sha256": "4ad157cdaa685777ddc488d3805f83d93a1bb4b4127dfb79cf041f5f621fd333",
+      "start_line": 271,
+      "end_line": 288,
+      "commit": "ee0bb9eb43ee6bfc37bf8bed953402305bed0c9a"
+    },
+    "fonts": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ShortFonts.java",
+      "sha256": "2e8f6933e12a8bf822c2888e83d890edd1c71b127ca200665f4eec61b5ea3acd",
+      "start_line": 86,
+      "end_line": 121,
+      "commit": "ee0bb9eb43ee6bfc37bf8bed953402305bed0c9a"
+    },
+    "overlay": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ShortRender.java",
+      "sha256": "45a6bda060f403396c2cfc011f1112371cb0024c9e8d941abbb75ca19f267805",
+      "start_line": 420,
+      "end_line": 435,
+      "commit": "ee0bb9eb43ee6bfc37bf8bed953402305bed0c9a"
+    }
+  },
+  "steps": [
+    {
+      "id": "picker",
+      "title": "1. 스타일 고르기",
+      "source_ids": [
+        "picker"
+      ],
+      "explanation": "공유 화면의 '내 스타일'은 8가지 디자인을 작은 그림(서버가 그린 단계 카드)과 이름으로 보여 줍니다. 하나를 누르면 `onPick(k)`가 불리고 화면이 고른 스타일을 저장합니다. 고른 스타일의 설명은 `TONE_INFO`에서 가져옵니다.",
+      "input": "`tone`(지금 고른 스타일), 누른 칸의 키",
+      "output": "`onPick`으로 올라가는 새 스타일 키",
+      "reason": "글자 칩만으로는 '네온 야식'이 어떤 모양인지 알 수 없어서 모양을 보고 고르게 했습니다. 그림은 앱에 들어 있는 평범한 이미지이고 리틱체 글꼴 파일은 앱에 없습니다.",
+      "question": "그림 파일이 없는 스타일 키가 생기면 어디서 오류가 나나요?",
+      "answer": "`THUMB`이 `Record<Tone, number>`라서 컴파일(tsc)에서 먼저 막힙니다.",
+      "next": [
+        "tones"
+      ]
+    },
+    {
+      "id": "tones",
+      "title": "2. 스타일 8가지와 말투 표",
+      "source_ids": [
+        "tones"
+      ],
+      "explanation": "`TONES`가 보이는 순서와 한국어 이름, `TONE_INFO`가 설명, `PERSONA`가 '글 문장·목소리·글 꾸밈은 옛 여섯 말투 중 무엇을 따르는가'입니다. 모양(디자인)과 말투는 따로 움직입니다.",
+      "input": "스타일 키(retro·magazine·neon·counter·sticker·polaroid·timeline·wide)",
+      "output": "이름·설명·이어받는 말투",
+      "reason": "목소리 목록·글 문장·글 꾸밈 표는 이미 옛 말투(speed 등) 기준으로 시험을 통과한 것이라 그대로 두고, 새 스타일이 어느 말투를 쓰는지만 표로 정했습니다. 그래서 목소리와 말투 동작은 바뀌지 않습니다.",
+      "question": "`PERSONA`를 서버와 다르게 고치면 무슨 일이 생기나요?",
+      "answer": "앱이 고른 목소리 목록과 서버가 실제로 읽는 말투가 어긋납니다. 그래서 서버 시험이 이 파일의 표를 읽어 같은지 확인합니다.",
+      "next": [
+        "legacy"
+      ]
+    },
+    {
+      "id": "legacy",
+      "title": "3. 저장된 옛 스타일을 새 스타일로 옮기기",
+      "source_ids": [
+        "legacy",
+        "load"
+      ],
+      "explanation": "`LEGACY_TONE`은 옛 값(speed→retro, vlog→polaroid …)을 같은 느낌의 새 스타일로 잇습니다. `migrateStyle`은 저장된 글을 읽어 새 스타일과 '다시 써야 하는가'를 돌려주고, `loadStyle`이 다시 써야 하면 저장합니다.",
+      "input": "`AsyncStorage`에 저장돼 있던 글(옛 이름, 새 이름, 깨진 글, 아무것도 없음)",
+      "output": "유효한 스타일과 changed 표시",
+      "reason": "재시작 뒤에 기억된 스타일이 깨지면 안 된다는 요구입니다. 한 번 옮겨 쓰면 다음 실행에서는 바뀔 것이 없습니다(changed=false).",
+      "question": "저장된 값이 JSON이 아니면 어떻게 되나요?",
+      "answer": "기본 스타일(retro)로 돌아가고 changed=true라서 깨진 값 대신 기본값이 다시 저장됩니다.",
+      "next": [
+        "request"
+      ]
+    },
+    {
+      "id": "request",
+      "title": "4. 앱이 서버에 보내는 것",
+      "source_ids": [
+        "request",
+        "web-cards"
+      ],
+      "explanation": "휴대폰은 단계마다 장면 묶음과 `style`(새 키), 사람이 쓴 한 줄 소개 `hook`(없으면 빈 값), `cta`를 보냅니다. 웹은 영상 위에 얹을 카드 그림을 서버의 `/publish/short/cards`에서 받아 오고, 받지 못할 때만 브라우저가 Pretendard로 간단한 자막을 그립니다.",
+      "input": "기록(요리 이름, 단계, 정보 메모), 고른 스타일",
+      "output": "서버의 숏폼 요청 / 카드 PNG와 footage 자리(box)",
+      "reason": "리틱체는 서버에서만 쓰고 파일을 내보낼 수 없으므로, 디자인이 들어간 카드는 항상 서버가 그린 그림으로 받습니다. 지어낸 '단계별 요리 기록' 같은 hook은 더 이상 보내지 않습니다.",
+      "question": "웹에서 서버가 꺼져 있으면 리틱체 글자가 나오나요?",
+      "answer": "아니요. 브라우저가 Pretendard로 그리는 간단한 자막(폴백)이 나오고 리틱체는 나오지 않습니다.",
+      "next": [
+        "look"
+      ]
+    },
+    {
+      "id": "look",
+      "title": "5. 서버가 이름을 모양으로 바꾸기",
+      "source_ids": [
+        "look",
+        "voice"
+      ],
+      "explanation": "`Look.of(key)`는 새 키는 그대로, 옛 키(speed…)는 새 모양으로 바꾸고, 모르는 값은 retro로 돌립니다. 목소리·자막 말은 `look.persona()`(옛 키가 오면 그 옛 키 그대로)로 정해서 옛 앱의 말과 목소리가 달라지지 않습니다.",
+      "input": "요청의 `style` 문자열",
+      "output": "Look(디자인 키, 말투, 한 단계 길이, 영상 자리 box)",
+      "reason": "옛 앱 빌드가 옛 이름을 보내도 숏폼이 나와야 하고, 말과 목소리는 그대로여야 합니다.",
+      "question": "옛 앱이 style=diet를 보내면 어떤 디자인과 어떤 말투가 쓰이나요?",
+      "answer": "디자인은 counter(큰 숫자 카운터), 말투는 diet 그대로입니다.",
+      "next": [
+        "cards"
+      ]
+    },
+    {
+      "id": "cards",
+      "title": "6. 카드 그림 만들기",
+      "source_ids": [
+        "cards",
+        "make",
+        "timeline"
+      ],
+      "explanation": "`prepare`가 첫 장면·단계마다·마무리 카드를 PNG로 씁니다. 모두 `ShortLooks.make`가 디자인 키로 갈라 그립니다. 예: 진행 타임라인은 아래 선 위에 점을 단계 수만큼 그리고, 지금까지 닿은 단계 수만큼 채웁니다.",
+      "input": "요리 이름, 단계 이름들, 몇 번째 단계인지",
+      "output": "720x1280 투명 PNG",
+      "reason": "진행 표시를 영상 위에 따로 덧그리지 않고 카드 안에 그려서 웹과 휴대폰이 같은 그림을 씁니다.",
+      "question": "단계가 1개이면 점은 몇 개이고 어디에 놓이나요?",
+      "answer": "한 개이고 선의 한가운데에 놓입니다. 단계가 20개여도 점 사이 간격과 크기를 줄여 가장자리 여백 안에 모두 들어옵니다.",
+      "next": [
+        "canvas"
+      ]
+    },
+    {
+      "id": "canvas",
+      "title": "7. 글자를 폭에 맞추고 점을 놓기",
+      "source_ids": [
+        "fit",
+        "dots"
+      ],
+      "explanation": "`fit`은 글자를 한 줄로 조금 줄여 보고, 안 되면 줄을 바꾸고, 그래도 안 되면 마지막 줄을 '…'으로 줄입니다. `dots`는 점 n개를 안쪽 여백 안에 고르게 놓고, 많아지면 크기를 줄입니다.",
+      "input": "글자, 최대·최소 크기, 허용 폭, 최대 줄 수 / 점 개수와 좌우 끝",
+      "output": "줄들과 고른 크기 / 점의 자리와 반지름",
+      "reason": "긴 요리 이름이나 단계 이름이 화면 밖으로 나가던 문제를 막습니다. 시험은 그림이 아니라 글자 자리(ink)를 확인합니다.",
+      "question": "띄어쓰기 없는 아주 긴 이름은요?",
+      "answer": "글자 사이에서 끊고 최소 크기에서도 안 들어가면 마지막 줄을 '…'으로 줄입니다.",
+      "next": [
+        "fonts"
+      ]
+    },
+    {
+      "id": "fonts",
+      "title": "8. 글꼴 고르기와 리틱체 라이선스",
+      "source_ids": [
+        "fonts",
+        "overlay"
+      ],
+      "explanation": "글자마다 리틱체가 그릴 수 있는지 보고, 없으면 그 글자만 프리텐다드로, 거기도 없으면 자바 기본 글꼴로 그리거나 건너뜁니다(네모 표시 없음). 완성된 카드는 ffmpeg가 영상 장면 위에 얹고, 폴라로이드는 영상을 정사각형 칸(box)에만 놓습니다.",
+      "input": "글꼴 종류, 크기, 글자",
+      "output": "글꼴 토막들(Run)과 폭 / ffmpeg 필터",
+      "reason": "리틱체 라이선스는 영상·이미지 사용은 허용하지만 글꼴 파일의 재배포·수정·판매는 금지합니다. 그래서 원본 TTF를 고치지 않은 채 서버 리소스에만 두고 PNG·영상으로만 내보냅니다.",
+      "question": "리틱체에 없는 '─'은요?",
+      "answer": "프리텐다드에도 없으면 자바 기본 글꼴, 거기도 없으면 그리지 않습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "picker",
+      "to": "tones",
+      "kind": "reading_order",
+      "source_ids": [
+        "picker",
+        "tones"
+      ],
+      "explanation": "고른 키가 이 표로 이름·설명·말투를 찾습니다"
+    },
+    {
+      "from": "tones",
+      "to": "legacy",
+      "kind": "data_flow",
+      "source_ids": [
+        "tones",
+        "legacy"
+      ],
+      "explanation": "저장 값은 이 표의 키로 맞춰집니다"
+    },
+    {
+      "from": "legacy",
+      "to": "request",
+      "kind": "data_flow",
+      "source_ids": [
+        "legacy",
+        "request"
+      ],
+      "explanation": "옮겨진 키가 서버 요청의 style이 됩니다"
+    },
+    {
+      "from": "request",
+      "to": "look",
+      "kind": "http",
+      "source_ids": [
+        "request",
+        "look"
+      ],
+      "explanation": "POST /publish/short(/cards)"
+    },
+    {
+      "from": "look",
+      "to": "cards",
+      "kind": "calls",
+      "source_ids": [
+        "look",
+        "cards"
+      ],
+      "explanation": "Look을 들고 카드 그리기를 부릅니다"
+    },
+    {
+      "from": "cards",
+      "to": "canvas",
+      "kind": "calls",
+      "source_ids": [
+        "timeline",
+        "fit",
+        "dots"
+      ],
+      "explanation": "디자인 코드가 fit·dots를 부릅니다"
+    },
+    {
+      "from": "canvas",
+      "to": "fonts",
+      "kind": "calls",
+      "source_ids": [
+        "fit",
+        "fonts"
+      ],
+      "explanation": "글자 만들기는 ShortFonts가 합니다"
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-747",
+    "walkthrough_id": "S15P31E109-747",
+    "snapshot_digest": "722f37cf428798ed5338cbfd351891afa5180a33fe0f94d44ed04ddf81b5883b"
+  },
+  "limitations": [
+    "검증: 서버 카드 그림은 Java 시험으로 8가지 디자인의 첫 장면·단계·마무리를 그려 글자 자리·점 개수·채움을 확인하고 시안과 눈으로 비교했습니다. 앱은 tsc와 단위 시험(옮기기·말투·글꼴 규칙)을 확인했습니다.",
+    "휴대폰·웹에서 새 스타일로 숏폼을 만들어 보는 확인과 ffmpeg 합성 영상의 눈 확인은 이 자료에 포함하지 않았습니다(새 APK·웹 배포 뒤 사용자가 확인).",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

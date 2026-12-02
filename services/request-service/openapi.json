@@ -1,0 +1,5694 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Robotable local request/media service",
+    "version": "1.7.0",
+    "description": "Tasks209/210. Real bounded CPU media processing; synthetic identity. No recipe/model/GPU/production deploy. MEDIA_API.md defines expiry/retention, DB-clock metrics, strict artifact schema and supervisor circuit. Task214 additive owner research registry: RESEARCH_API.md and closed ResearchDto records define validation, quotas, separate draft domain and clocks. Task218 STORAGE_RECOVERY.md defines metadata-only storage health and fenced service-operation errors. Task221 CUSTOMER_DRAFT_API.md: explicit owner consent grant and separate complete-only native-v1 draft publication; no new model/worker invocation. Task223 GRANT_REVOCATION_API.md: explicit future-only CUSTOMER revoke-all, durable audit/idempotency; no worker/model or content withdrawal. Task228 extends existing OPS GET runtime with validated contextual publication metadata only; no labels, grants, credentials or media metric changes. Task233 optional metric_comparisons: existing stable STRING source keys, eight known/equal quality invariants; treatments/provider reproduction separate. Closed GET16 vs INPUT15 fields, reject inconsistent eligibility422; additive V6, no new experiment or legacy flag change. S15P31E109-280 adds numbered-part resumable uploads (/api/v1/uploads): 16MiB parts, 400MiB per video, parts are read in manifest order without a merged copy."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000"
+    }
+  ],
+  "paths": {
+    "/api/healthz": {
+      "get": {
+        "summary": "Public local health; separate supervisor configured/active and nextpoll15s-only liveness; artifact_storage read-only metadata with ready/degraded status",
+        "tags": [
+          "public"
+        ],
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Top-level ok or degraded, not evidence of write allocation/artifact consistency. Existing supervisor/nextpoll signals stay separate.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "ok",
+                        "degraded"
+                      ]
+                    },
+                    "artifact_storage": {
+                      "$ref": "#/components/schemas/ArtifactStorageMetadata"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown or not owned"
+          },
+          "409": {
+            "description": "State/lease/idempotency/integrity conflict"
+          }
+        }
+      }
+    },
+    "/api/v1/capabilities": {
+      "get": {
+        "summary": "CUSTOMER actual local media limits, fixture refs and separate supervisor readiness",
+        "tags": [
+          "customer"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success; see README for phase-specific safe projection"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown or not owned"
+          },
+          "409": {
+            "description": "State/lease/idempotency/integrity conflict"
+          }
+        },
+        "description": "Includes contextual_draft_publication_enabled:true in Task221 application only; does not imply a grant, published labels or model connection. Task223 adds contextual_draft_authorization_revocation_enabled:true only after implementation."
+      }
+    },
+    "/api/v1/requests": {
+      "post": {
+        "summary": "Idempotent owner-scoped request registration",
+        "tags": [
+          "customer"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown or not owned"
+          },
+          "409": {
+            "description": "State/lease/idempotency/integrity conflict"
+          },
+          "201": {
+            "description": "Success; see README for phase-specific safe projection"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "input_ref": {
+                    "type": "string",
+                    "enum": [
+                      "fixture:sample-v1",
+                      "fixture:sample-v2"
+                    ]
+                  }
+                },
+                "required": [
+                  "input_ref"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "description": "Owned finalized media:<uuid> or explicit fixture refs. Existing idempotency replay survives source expiry. See MEDIA_API.md."
+      }
+    },
+    "/api/v1/requests/{request_id}": {
+      "get": {
+        "summary": "Owner-only status/revision",
+        "tags": [
+          "customer"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; see README for phase-specific safe projection"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown or not owned"
+          },
+          "409": {
+            "description": "State/lease/idempotency/integrity conflict"
+          }
+        }
+      }
+    },
+    "/api/v1/requests/{request_id}/result": {
+      "get": {
+        "summary": "Published result metadata only",
+        "tags": [
+          "customer"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; see README for phase-specific safe projection",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/MediaResult"
+                    },
+                    {
+                      "type": "object",
+                      "description": "Historical Task209 fixture result without analysis",
+                      "not": {
+                        "required": [
+                          "analysis"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "example": {
+                  "result_id": "f91e0464-113d-469e-9ccd-9dbda8b841b0",
+                  "version": 1,
+                  "published_at": "2026-10-26T14:52:25.757802Z",
+                  "availability": "available",
+                  "items": [
+                    {
+                      "size_bytes": 905,
+                      "artifact_id": "ad5053a7-faf2-401d-9026-cf8990005755",
+                      "kind": "media-analysis-only",
+                      "access_url": "/api/v1/requests/f91e0464-113d-469e-9ccd-9dbda8b841b0/artifacts/ad5053a7-faf2-401d-9026-cf8990005755",
+                      "display_name": "Bounded media analysis",
+                      "media_type": "application/json"
+                    }
+                  ],
+                  "analysis": {
+                    "schema_version": "robotable.media-analysis.v1",
+                    "kind": "media-analysis-only",
+                    "source": {
+                      "size_bytes": 413336,
+                      "input_ref": "media:e482b449-2bd7-4dd6-ab44-2abdad22f0af",
+                      "sha256": "c633f19d673f232fdc29ed306e361e2467271bcac7aeb82af4b68f6db1de16e9"
+                    },
+                    "media": {
+                      "frame_rate": 30.0,
+                      "video_codec": "h264",
+                      "height_px": 360,
+                      "duration_s": 8.0,
+                      "width_px": 640
+                    },
+                    "decode": {
+                      "frames_decoded": 120,
+                      "output_bytes": 1474560,
+                      "output_sha256": "f539c41f3867a1890eb9baebf329e4209d8795ba689e95b9f695f031eaf8213b",
+                      "first_pts_s": 0.0,
+                      "last_pts_s": 3.966667
+                    },
+                    "metrics": {
+                      "probe_wall_s": 0.06073370000012801,
+                      "process_wall_s": 0.3566749000001437,
+                      "decode_wall_s": 0.08938860000125715
+                    },
+                    "limits": {
+                      "max_decode_frames": 120,
+                      "max_decode_span_s": 5,
+                      "max_wall_s": 30,
+                      "threads": 1
+                    },
+                    "model_calls": 0
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown or not owned"
+          },
+          "409": {
+            "description": "State/lease/idempotency/integrity conflict"
+          }
+        }
+      }
+    },
+    "/api/v1/requests/{request_id}/cancel": {
+      "post": {
+        "summary": "cancel; same key replay is read-only",
+        "tags": [
+          "customer"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; see README for phase-specific safe projection"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown or not owned"
+          },
+          "409": {
+            "description": "State/lease/idempotency/integrity conflict"
+          }
+        }
+      }
+    },
+    "/api/v1/requests/{request_id}/retry": {
+      "post": {
+        "summary": "retry; same key replay is read-only",
+        "tags": [
+          "customer"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; see README for phase-specific safe projection"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown or not owned"
+          },
+          "409": {
+            "description": "State/lease/idempotency/integrity conflict"
+          }
+        }
+      }
+    },
+    "/api/v1/requests/{request_id}/artifacts/{artifact_id}": {
+      "get": {
+        "summary": "Owner-authorized download; hash verified",
+        "tags": [
+          "customer"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "artifact_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; see README for phase-specific safe projection"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown or not owned"
+          },
+          "409": {
+            "description": "State/lease/idempotency/integrity conflict"
+          }
+        }
+      }
+    },
+    "/internal/v1/requests/{request_id}/claim": {
+      "post": {
+        "summary": "Explicit fixture worker claim or expired attempt reclaim",
+        "tags": [
+          "worker"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; see README for phase-specific safe projection"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown or not owned"
+          },
+          "409": {
+            "description": "State/lease/idempotency/integrity conflict"
+          }
+        }
+      }
+    },
+    "/internal/v1/attempts/{attempt_id}/heartbeat": {
+      "post": {
+        "summary": "heartbeat with current unexpired fence",
+        "tags": [
+          "worker"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "attempt_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "lease_epoch",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; see README for phase-specific safe projection"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown or not owned"
+          },
+          "409": {
+            "description": "State/lease/idempotency/integrity conflict"
+          }
+        }
+      }
+    },
+    "/internal/v1/attempts/{attempt_id}/fail": {
+      "post": {
+        "summary": "fail with current unexpired fence",
+        "tags": [
+          "worker"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "attempt_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "lease_epoch",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; see README for phase-specific safe projection"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown or not owned"
+          },
+          "409": {
+            "description": "State/lease/idempotency/integrity conflict"
+          }
+        },
+        "description": "Same active worker/attempt/epoch/lease fencing. service_operation_failed is retryable; worker_service_rejected is nonretryable. Genuine media probe/decode failures retain their own codes."
+      }
+    },
+    "/internal/v1/attempts/{attempt_id}/complete": {
+      "post": {
+        "summary": "Verify file then commit fenced success",
+        "tags": [
+          "worker"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "attempt_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "lease_epoch",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; see README for phase-specific safe projection"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown or not owned"
+          },
+          "409": {
+            "description": "State/lease/idempotency/integrity conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "artifact_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "required": [
+                  "artifact_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v1/attempts/{attempt_id}/artifacts": {
+      "post": {
+        "summary": "Stage at most 1MiB hash-verified bytes",
+        "tags": [
+          "worker"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "attempt_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "lease_epoch",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "X-Content-SHA256",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; see README for phase-specific safe projection"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown or not owned"
+          },
+          "409": {
+            "description": "State/lease/idempotency/integrity conflict"
+          },
+          "413": {
+            "description": "Artifact exceeds 1MiB"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ops/v1/reconciliation": {
+      "get": {
+        "summary": "Read-only artifact consistency classification",
+        "tags": [
+          "ops"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success; see README for phase-specific safe projection"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown or not owned"
+          },
+          "409": {
+            "description": "State/lease/idempotency/integrity conflict"
+          }
+        }
+      }
+    },
+    "/api/v1/inputs": {
+      "post": {
+        "summary": "CUSTOMER MP4 multipart upload;32MiB input distinct from1MiB artifact",
+        "tags": [
+          "customer"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Local success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InputDescriptor"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown/foreign owner"
+          },
+          "409": {
+            "description": "State/lease/integrity/idempotency conflict"
+          },
+          "410": {
+            "description": "Expired input"
+          },
+          "413": {
+            "description": "Size/retention limit"
+          },
+          "415": {
+            "description": "Wrong MIME"
+          },
+          "422": {
+            "description": "Invalid media/domain"
+          },
+          "429": {
+            "description": "Capacity busy"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/v1/inputs/{id}": {
+      "get": {
+        "summary": "CUSTOMER own descriptor; foreign owner404",
+        "tags": [
+          "customer"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Local success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InputDescriptor"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown/foreign owner"
+          },
+          "409": {
+            "description": "State/lease/integrity/idempotency conflict"
+          },
+          "410": {
+            "description": "Expired input"
+          },
+          "413": {
+            "description": "Size/retention limit"
+          },
+          "415": {
+            "description": "Wrong MIME"
+          },
+          "422": {
+            "description": "Invalid media/domain"
+          },
+          "429": {
+            "description": "Capacity busy"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/inputs/{id}/finalize": {
+      "post": {
+        "summary": "CUSTOMER verify exact source hash/size, bounded ffprobe; stable reference",
+        "tags": [
+          "customer"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Local success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InputDescriptor"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown/foreign owner"
+          },
+          "409": {
+            "description": "State/lease/integrity/idempotency conflict"
+          },
+          "410": {
+            "description": "Expired input"
+          },
+          "413": {
+            "description": "Size/retention limit"
+          },
+          "415": {
+            "description": "Wrong MIME"
+          },
+          "422": {
+            "description": "Invalid media/domain"
+          },
+          "429": {
+            "description": "Capacity busy"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FinalizeInput"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/internal/v1/requests/next": {
+      "post": {
+        "summary": "WORKER opt-in media queue poll and actual instance presence",
+        "tags": [
+          "worker"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Local success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown/foreign owner"
+          },
+          "409": {
+            "description": "State/lease/integrity/idempotency conflict"
+          },
+          "410": {
+            "description": "Expired input"
+          },
+          "413": {
+            "description": "Size/retention limit"
+          },
+          "415": {
+            "description": "Wrong MIME"
+          },
+          "422": {
+            "description": "Invalid media/domain"
+          },
+          "429": {
+            "description": "Capacity busy"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "worker_instance_id"
+                ],
+                "properties": {
+                  "worker_instance_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/internal/v1/attempts/{attempt_id}/input": {
+      "get": {
+        "summary": "WORKER fenced verified MP4 bytes; no customer source path",
+        "tags": [
+          "worker"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Local success",
+            "content": {
+              "video/mp4": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown/foreign owner"
+          },
+          "409": {
+            "description": "State/lease/integrity/idempotency conflict"
+          },
+          "410": {
+            "description": "Expired input"
+          },
+          "413": {
+            "description": "Size/retention limit"
+          },
+          "415": {
+            "description": "Wrong MIME"
+          },
+          "422": {
+            "description": "Invalid media/domain"
+          },
+          "429": {
+            "description": "Capacity busy"
+          }
+        },
+        "parameters": [
+          {
+            "name": "attempt_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "lease_epoch",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    },
+    "/internal/v1/attempts/{attempt_id}/progress": {
+      "post": {
+        "summary": "WORKER fenced stage receipt and lease renewal; unknown null",
+        "tags": [
+          "worker"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Local success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown/foreign owner"
+          },
+          "409": {
+            "description": "State/lease/integrity/idempotency conflict"
+          },
+          "410": {
+            "description": "Expired input"
+          },
+          "413": {
+            "description": "Size/retention limit"
+          },
+          "415": {
+            "description": "Wrong MIME"
+          },
+          "422": {
+            "description": "Invalid media/domain"
+          },
+          "429": {
+            "description": "Capacity busy"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "stage"
+                ],
+                "properties": {
+                  "stage": {
+                    "enum": [
+                      "probe",
+                      "decode",
+                      "publish"
+                    ]
+                  },
+                  "completed_units": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "total_units": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "unit": {
+                    "enum": [
+                      "frames",
+                      null
+                    ]
+                  },
+                  "process_wall_s": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "attempt_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "lease_epoch",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    },
+    "/ops/v1/runtime": {
+      "get": {
+        "summary": "OPS safe validated artifact measurements/provenance; no customer auth/private worker JSON",
+        "tags": [
+          "ops"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Local success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "instance_id": {
+                      "type": "string",
+                      "description": "True per-JVM UUID"
+                    },
+                    "requests": {
+                      "type": "array",
+                      "maxItems": 50,
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "request_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "source_updated_at": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "measurements": {
+                            "oneOf": [
+                              {
+                                "$ref": "#/components/schemas/OpsMeasurements"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "contextual_publication": {
+                            "oneOf": [
+                              {
+                                "$ref": "#/components/schemas/OpsContextualPublication"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "worker_orchestration": {
+                      "$ref": "#/components/schemas/WorkerOrchestration"
+                    },
+                    "state_counts": {
+                      "type": "object",
+                      "description": "All media rows independent of last50"
+                    },
+                    "throughput": {
+                      "type": "object",
+                      "description": "All distinct media publications, DB-clock300s half-open window"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown/foreign owner"
+          },
+          "409": {
+            "description": "State/lease/integrity/idempotency conflict"
+          },
+          "410": {
+            "description": "Expired input"
+          },
+          "413": {
+            "description": "Size/retention limit"
+          },
+          "415": {
+            "description": "Wrong MIME"
+          },
+          "422": {
+            "description": "Invalid media/domain"
+          },
+          "429": {
+            "description": "Capacity busy"
+          }
+        },
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 50
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/research/observations": {
+      "post": {
+        "summary": "RESEARCH only: POST /api/v1/research/observations",
+        "tags": [
+          "research"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "x-required-role": "RESEARCH",
+        "responses": {
+          "200": {
+            "description": "Accepted/replayed or safe metadata read. See RESEARCH_API.md and pinned actual-ops-response.json."
+          },
+          "400": {
+            "description": "Closed schema/duplicate/trailing/identity failure"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown/cross-owner resource"
+          },
+          "409": {
+            "description": "Idempotency, stale-source or immutable provenance conflict"
+          },
+          "413": {
+            "description": "Bounded payload or registry capacity exceeded"
+          },
+          "422": {
+            "description": "Invalid/private/unverified domain field"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResearchIngest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/research/campaigns": {
+      "get": {
+        "summary": "RESEARCH only: GET /api/v1/research/campaigns",
+        "tags": [
+          "research"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "x-required-role": "RESEARCH",
+        "responses": {
+          "200": {
+            "description": "Accepted/replayed or safe metadata read. See RESEARCH_API.md and pinned actual-ops-response.json."
+          },
+          "400": {
+            "description": "Closed schema/duplicate/trailing/identity failure"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown/cross-owner resource"
+          },
+          "409": {
+            "description": "Idempotency, stale-source or immutable provenance conflict"
+          },
+          "413": {
+            "description": "Bounded payload or registry capacity exceeded"
+          },
+          "422": {
+            "description": "Invalid/private/unverified domain field"
+          }
+        }
+      }
+    },
+    "/api/v1/research/campaigns/{id}": {
+      "get": {
+        "summary": "RESEARCH only: GET /api/v1/research/campaigns/{id}",
+        "tags": [
+          "research"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "x-required-role": "RESEARCH",
+        "responses": {
+          "200": {
+            "description": "Accepted/replayed or safe metadata read. See RESEARCH_API.md and pinned actual-ops-response.json."
+          },
+          "400": {
+            "description": "Closed schema/duplicate/trailing/identity failure"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown/cross-owner resource"
+          },
+          "409": {
+            "description": "Idempotency, stale-source or immutable provenance conflict"
+          },
+          "413": {
+            "description": "Bounded payload or registry capacity exceeded"
+          },
+          "422": {
+            "description": "Invalid/private/unverified domain field"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/research/campaigns/{id}/runs": {
+      "get": {
+        "summary": "RESEARCH only: GET /api/v1/research/campaigns/{id}/runs",
+        "tags": [
+          "research"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "x-required-role": "RESEARCH",
+        "responses": {
+          "200": {
+            "description": "Accepted/replayed or safe metadata read. See RESEARCH_API.md and pinned actual-ops-response.json."
+          },
+          "400": {
+            "description": "Closed schema/duplicate/trailing/identity failure"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown/cross-owner resource"
+          },
+          "409": {
+            "description": "Idempotency, stale-source or immutable provenance conflict"
+          },
+          "413": {
+            "description": "Bounded payload or registry capacity exceeded"
+          },
+          "422": {
+            "description": "Invalid/private/unverified domain field"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/research/runs/{id}/events": {
+      "get": {
+        "summary": "RESEARCH only: GET /api/v1/research/runs/{id}/events",
+        "tags": [
+          "research"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "x-required-role": "RESEARCH",
+        "responses": {
+          "200": {
+            "description": "Accepted/replayed or safe metadata read. See RESEARCH_API.md and pinned actual-ops-response.json."
+          },
+          "400": {
+            "description": "Closed schema/duplicate/trailing/identity failure"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown/cross-owner resource"
+          },
+          "409": {
+            "description": "Idempotency, stale-source or immutable provenance conflict"
+          },
+          "413": {
+            "description": "Bounded payload or registry capacity exceeded"
+          },
+          "422": {
+            "description": "Invalid/private/unverified domain field"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/research/campaigns/{id}/feedback": {
+      "post": {
+        "summary": "RESEARCH only: POST /api/v1/research/campaigns/{id}/feedback",
+        "tags": [
+          "research"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "x-required-role": "RESEARCH",
+        "responses": {
+          "200": {
+            "description": "Accepted/replayed or safe metadata read. See RESEARCH_API.md and pinned actual-ops-response.json."
+          },
+          "400": {
+            "description": "Closed schema/duplicate/trailing/identity failure"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown/cross-owner resource"
+          },
+          "409": {
+            "description": "Idempotency, stale-source or immutable provenance conflict"
+          },
+          "413": {
+            "description": "Bounded payload or registry capacity exceeded"
+          },
+          "422": {
+            "description": "Invalid/private/unverified domain field"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResearchFeedback"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/research/drafts": {
+      "post": {
+        "summary": "RESEARCH only: POST /api/v1/research/drafts",
+        "tags": [
+          "research"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "x-required-role": "RESEARCH",
+        "responses": {
+          "200": {
+            "description": "Accepted/replayed or safe metadata read. See RESEARCH_API.md and pinned actual-ops-response.json."
+          },
+          "400": {
+            "description": "Closed schema/duplicate/trailing/identity failure"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown/cross-owner resource"
+          },
+          "409": {
+            "description": "Idempotency, stale-source or immutable provenance conflict"
+          },
+          "413": {
+            "description": "Bounded payload or registry capacity exceeded"
+          },
+          "422": {
+            "description": "Invalid/private/unverified domain field"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResearchDraft"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/research/drafts/{id}": {
+      "get": {
+        "summary": "RESEARCH only: GET /api/v1/research/drafts/{id}",
+        "tags": [
+          "research"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "x-required-role": "RESEARCH",
+        "responses": {
+          "200": {
+            "description": "Accepted/replayed or safe metadata read. See RESEARCH_API.md and pinned actual-ops-response.json."
+          },
+          "400": {
+            "description": "Closed schema/duplicate/trailing/identity failure"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown/cross-owner resource"
+          },
+          "409": {
+            "description": "Idempotency, stale-source or immutable provenance conflict"
+          },
+          "413": {
+            "description": "Bounded payload or registry capacity exceeded"
+          },
+          "422": {
+            "description": "Invalid/private/unverified domain field"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/ops/v1/research": {
+      "get": {
+        "summary": "OPS only: GET /ops/v1/research",
+        "tags": [
+          "research"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "x-required-role": "OPS",
+        "responses": {
+          "200": {
+            "description": "Accepted/replayed or safe metadata read. See RESEARCH_API.md and pinned actual-ops-response.json."
+          },
+          "400": {
+            "description": "Closed schema/duplicate/trailing/identity failure"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown/cross-owner resource"
+          },
+          "409": {
+            "description": "Idempotency, stale-source or immutable provenance conflict"
+          },
+          "413": {
+            "description": "Bounded payload or registry capacity exceeded"
+          },
+          "422": {
+            "description": "Invalid/private/unverified domain field"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "campaign_id",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/requests/{id}/contextual-draft": {
+      "get": {
+        "summary": "CUSTOMER only: GET /api/v1/requests/{id}/contextual-draft",
+        "tags": [
+          "contextual-draft"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "x-required-role": "CUSTOMER",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Exact safe view or operation receipt; same-key replay preserves identity and never extends permission expiry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerDraftView"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "description": "SHA256 of exact canonical validated response bytes",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unknown/duplicate/trailing JSON or invalid idempotency key"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown/cross-owner resource"
+          },
+          "409": {
+            "description": "Owner source/native schema/revision/CAS/idempotency mismatch"
+          },
+          "410": {
+            "description": "Publication authorization expired or revoked"
+          },
+          "413": {
+            "description": "Bounded16KiB input/256KiB projection or local capacity"
+          },
+          "422": {
+            "description": "Invalid/private domain field"
+          }
+        }
+      }
+    },
+    "/api/v1/requests/{id}/contextual-draft-authorizations": {
+      "post": {
+        "summary": "CUSTOMER only: POST /api/v1/requests/{id}/contextual-draft-authorizations",
+        "tags": [
+          "contextual-draft"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "x-required-role": "CUSTOMER",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Exact safe view or operation receipt; same-key replay preserves identity and never extends permission expiry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerDraftGrantReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unknown/duplicate/trailing JSON or invalid idempotency key"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown/cross-owner resource"
+          },
+          "409": {
+            "description": "Owner source/native schema/revision/CAS/idempotency mismatch"
+          },
+          "410": {
+            "description": "Publication authorization expired or revoked"
+          },
+          "413": {
+            "description": "Bounded16KiB input/256KiB projection or local capacity"
+          },
+          "422": {
+            "description": "Invalid/private domain field"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CustomerDraftGrant"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/research/drafts/{id}/publications": {
+      "post": {
+        "summary": "RESEARCH only: POST /api/v1/research/drafts/{id}/publications",
+        "tags": [
+          "contextual-draft"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "x-required-role": "RESEARCH",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Exact safe view or operation receipt; same-key replay preserves identity and never extends permission expiry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerDraftPublicationReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unknown/duplicate/trailing JSON or invalid idempotency key"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown/cross-owner resource"
+          },
+          "409": {
+            "description": "Owner source/native schema/revision/CAS/idempotency mismatch"
+          },
+          "410": {
+            "description": "Publication authorization expired or revoked"
+          },
+          "413": {
+            "description": "Bounded16KiB input/256KiB projection or local capacity"
+          },
+          "422": {
+            "description": "Invalid/private domain field"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CustomerDraftPublish"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/requests/{id}/contextual-draft-authorizations/revoke": {
+      "post": {
+        "summary": "CUSTOMER owner explicitly revokes current future-publication authorizations",
+        "description": "Same-key receipt replay never revokes later newly issued consent. Existing published content/media is preserved. Capacity failure occurs before mutation.",
+        "tags": [
+          "contextual-draft"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "x-required-role": "CUSTOMER",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CustomerDraftRevoke"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Stable audit receipt; does not withdraw existing publication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerDraftRevocationReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unknown/duplicate/trailing JSON or invalid idempotency key"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown/other-owner request"
+          },
+          "413": {
+            "description": "16KiB body or4096 audit capacity; no mutation"
+          },
+          "422": {
+            "description": "Null revoke payload"
+          }
+        }
+      }
+    },
+    "/api/v1/uploads": {
+      "post": {
+        "summary": "CUSTOMER declare a numbered-part upload (S15P31E109-280)",
+        "tags": [
+          "customer"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUpload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Session created; parts empty",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadSession"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input / part index / part sha256"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown/foreign owner"
+          },
+          "409": {
+            "description": "Part conflict / already finalized / incomplete / integrity"
+          },
+          "410": {
+            "description": "Upload session expired"
+          },
+          "413": {
+            "description": "Size or retained quota"
+          },
+          "415": {
+            "description": "Part is not application/octet-stream"
+          },
+          "422": {
+            "description": "Part size/hash mismatch or invalid media"
+          },
+          "429": {
+            "description": "Capacity busy"
+          },
+          "503": {
+            "description": "Storage unavailable"
+          },
+          "507": {
+            "description": "Disk reserve reached"
+          }
+        }
+      }
+    },
+    "/api/v1/uploads/{id}": {
+      "get": {
+        "summary": "CUSTOMER received part manifest (index/offset/size/sha256) for resuming",
+        "tags": [
+          "customer"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current session and received parts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadSession"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input / part index / part sha256"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown/foreign owner"
+          },
+          "409": {
+            "description": "Part conflict / already finalized / incomplete / integrity"
+          },
+          "410": {
+            "description": "Upload session expired"
+          },
+          "413": {
+            "description": "Size or retained quota"
+          },
+          "415": {
+            "description": "Part is not application/octet-stream"
+          },
+          "422": {
+            "description": "Part size/hash mismatch or invalid media"
+          },
+          "429": {
+            "description": "Capacity busy"
+          },
+          "503": {
+            "description": "Storage unavailable"
+          },
+          "507": {
+            "description": "Disk reserve reached"
+          }
+        }
+      }
+    },
+    "/api/v1/uploads/{id}/parts/{index}": {
+      "put": {
+        "summary": "CUSTOMER store one part; same index+bytes replays 200, different bytes 409",
+        "tags": [
+          "customer"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "index",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "X-Part-Sha256",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary",
+                "maxLength": 16777216
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Part stored",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadPart"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Identical part already stored",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadPart"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input / part index / part sha256"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown/foreign owner"
+          },
+          "409": {
+            "description": "Part conflict / already finalized / incomplete / integrity"
+          },
+          "410": {
+            "description": "Upload session expired"
+          },
+          "413": {
+            "description": "Size or retained quota"
+          },
+          "415": {
+            "description": "Part is not application/octet-stream"
+          },
+          "422": {
+            "description": "Part size/hash mismatch or invalid media"
+          },
+          "429": {
+            "description": "Capacity busy"
+          },
+          "503": {
+            "description": "Storage unavailable"
+          },
+          "507": {
+            "description": "Disk reserve reached"
+          }
+        }
+      }
+    },
+    "/api/v1/uploads/{id}/finalize": {
+      "post": {
+        "summary": "CUSTOMER verify all parts and whole sha256, probe parts in manifest order, return input_ref media:<upload_id>",
+        "tags": [
+          "customer"
+        ],
+        "security": [
+          {
+            "localFixtureBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Finalized; input_ref is accepted by POST /api/v1/requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadSession"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input / part index / part sha256"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Wrong role"
+          },
+          "404": {
+            "description": "Unknown/foreign owner"
+          },
+          "409": {
+            "description": "Part conflict / already finalized / incomplete / integrity"
+          },
+          "410": {
+            "description": "Upload session expired"
+          },
+          "413": {
+            "description": "Size or retained quota"
+          },
+          "415": {
+            "description": "Part is not application/octet-stream"
+          },
+          "422": {
+            "description": "Part size/hash mismatch or invalid media"
+          },
+          "429": {
+            "description": "Capacity busy"
+          },
+          "503": {
+            "description": "Storage unavailable"
+          },
+          "507": {
+            "description": "Disk reserve reached"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "localFixtureBasic": {
+        "type": "http",
+        "scheme": "basic",
+        "description": "Only explicit local-fixture profile; fixture-alice/bob/worker/ops, never production credentials."
+      }
+    },
+    "schemas": {
+      "MediaAnalysis": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema_version",
+          "kind",
+          "source",
+          "media",
+          "decode",
+          "metrics",
+          "limits",
+          "model_calls"
+        ],
+        "properties": {
+          "schema_version": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "size_bytes",
+              "input_ref",
+              "sha256"
+            ],
+            "properties": {
+              "size_bytes": {
+                "type": "integer"
+              },
+              "input_ref": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string"
+              }
+            }
+          },
+          "media": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "frame_rate",
+              "video_codec",
+              "height_px",
+              "duration_s",
+              "width_px"
+            ],
+            "properties": {
+              "frame_rate": {
+                "type": "number"
+              },
+              "video_codec": {
+                "type": "string"
+              },
+              "height_px": {
+                "type": "integer"
+              },
+              "duration_s": {
+                "type": "number"
+              },
+              "width_px": {
+                "type": "integer"
+              }
+            }
+          },
+          "decode": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "frames_decoded",
+              "output_bytes",
+              "output_sha256",
+              "first_pts_s",
+              "last_pts_s"
+            ],
+            "properties": {
+              "frames_decoded": {
+                "type": "integer"
+              },
+              "output_bytes": {
+                "type": "integer"
+              },
+              "output_sha256": {
+                "type": "string"
+              },
+              "first_pts_s": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "last_pts_s": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            }
+          },
+          "metrics": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "probe_wall_s",
+              "process_wall_s",
+              "decode_wall_s"
+            ],
+            "properties": {
+              "probe_wall_s": {
+                "type": "number"
+              },
+              "process_wall_s": {
+                "type": "number"
+              },
+              "decode_wall_s": {
+                "type": "number"
+              }
+            }
+          },
+          "limits": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "max_decode_frames",
+              "max_decode_span_s",
+              "max_wall_s",
+              "threads"
+            ],
+            "properties": {
+              "max_decode_frames": {
+                "type": "integer"
+              },
+              "max_decode_span_s": {
+                "type": "integer"
+              },
+              "max_wall_s": {
+                "type": "integer"
+              },
+              "threads": {
+                "type": "integer"
+              }
+            }
+          },
+          "model_calls": {
+            "type": "integer"
+          }
+        }
+      },
+      "MediaResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "result_id",
+          "version",
+          "published_at",
+          "availability",
+          "items",
+          "analysis"
+        ],
+        "properties": {
+          "result_id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "published_at": {
+            "type": "string"
+          },
+          "availability": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "size_bytes",
+                "artifact_id",
+                "kind",
+                "access_url",
+                "display_name",
+                "media_type"
+              ],
+              "properties": {
+                "size_bytes": {
+                  "type": "integer"
+                },
+                "artifact_id": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "access_url": {
+                  "type": "string"
+                },
+                "display_name": {
+                  "type": "string"
+                },
+                "media_type": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "analysis": {
+            "$ref": "#/components/schemas/MediaAnalysis"
+          }
+        }
+      },
+      "InputDescriptor": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "upload_id",
+          "state",
+          "sha256",
+          "size_bytes",
+          "expires_at",
+          "input_ref",
+          "media",
+          "probe_wall_s",
+          "finalize_wall_s"
+        ],
+        "properties": {
+          "upload_id": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "uploaded",
+              "finalized",
+              "expired"
+            ]
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "size_bytes": {
+            "type": "integer"
+          },
+          "expires_at": {
+            "type": "string"
+          },
+          "input_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "media": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "required": [
+              "height_px",
+              "container",
+              "duration_s",
+              "frame_rate",
+              "video_codec",
+              "width_px"
+            ],
+            "properties": {
+              "height_px": {
+                "type": "integer"
+              },
+              "container": {
+                "type": "string"
+              },
+              "duration_s": {
+                "type": "number"
+              },
+              "frame_rate": {
+                "type": "number"
+              },
+              "video_codec": {
+                "type": "string"
+              },
+              "width_px": {
+                "type": "integer"
+              }
+            }
+          },
+          "probe_wall_s": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "finalize_wall_s": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      },
+      "OpsMeasurements": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scope",
+          "unit",
+          "probe_wall_s",
+          "process_wall_s",
+          "decode_wall_s",
+          "frames_decoded",
+          "source",
+          "request_id",
+          "media",
+          "decode",
+          "artifact",
+          "provenance"
+        ],
+        "properties": {
+          "scope": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "probe_wall_s": {
+            "type": "number"
+          },
+          "process_wall_s": {
+            "type": "number"
+          },
+          "decode_wall_s": {
+            "type": "number"
+          },
+          "frames_decoded": {
+            "type": "integer"
+          },
+          "source": {
+            "type": "string"
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "media": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "frame_rate",
+              "video_codec",
+              "height_px",
+              "duration_s",
+              "width_px"
+            ],
+            "properties": {
+              "frame_rate": {
+                "type": "number"
+              },
+              "video_codec": {
+                "type": "string"
+              },
+              "height_px": {
+                "type": "integer"
+              },
+              "duration_s": {
+                "type": "number"
+              },
+              "width_px": {
+                "type": "integer"
+              }
+            }
+          },
+          "decode": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "frames_decoded",
+              "output_bytes",
+              "output_sha256",
+              "first_pts_s",
+              "last_pts_s"
+            ],
+            "properties": {
+              "frames_decoded": {
+                "type": "integer"
+              },
+              "output_bytes": {
+                "type": "integer"
+              },
+              "output_sha256": {
+                "type": "string"
+              },
+              "first_pts_s": {
+                "type": "number"
+              },
+              "last_pts_s": {
+                "type": "number"
+              }
+            }
+          },
+          "artifact": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "size_bytes",
+              "media_type",
+              "sha256",
+              "artifact_id"
+            ],
+            "properties": {
+              "size_bytes": {
+                "type": "integer"
+              },
+              "media_type": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string"
+              },
+              "artifact_id": {
+                "type": "string"
+              }
+            }
+          },
+          "provenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "domain_schema",
+              "source",
+              "validation"
+            ],
+            "properties": {
+              "domain_schema": {
+                "type": "string"
+              },
+              "source": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "size_bytes",
+                  "input_ref",
+                  "sha256"
+                ],
+                "properties": {
+                  "size_bytes": {
+                    "type": "integer"
+                  },
+                  "input_ref": {
+                    "type": "string"
+                  },
+                  "sha256": {
+                    "type": "string"
+                  }
+                }
+              },
+              "validation": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "WorkerOrchestration": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "mode",
+          "configured",
+          "active",
+          "last_started_at",
+          "last_exit_code",
+          "last_error",
+          "launch_count",
+          "circuit_open",
+          "startup_failure_count",
+          "max_consecutive_unfinished_starts",
+          "next_start_at",
+          "last_request_id",
+          "health",
+          "worker_code_sha256",
+          "worker_dependency_sha256",
+          "max_process_wall_s",
+          "max_jobs_per_process",
+          "max_concurrent_processes",
+          "private_retained_start_threshold_bytes"
+        ],
+        "properties": {
+          "mode": {
+            "type": "string"
+          },
+          "configured": {
+            "type": "boolean"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "last_started_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_exit_code": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "last_error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "launch_count": {
+            "type": "integer"
+          },
+          "circuit_open": {
+            "type": "boolean"
+          },
+          "startup_failure_count": {
+            "type": "integer"
+          },
+          "max_consecutive_unfinished_starts": {
+            "type": "integer"
+          },
+          "next_start_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_request_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "health": {
+            "type": "string"
+          },
+          "worker_code_sha256": {
+            "type": "string"
+          },
+          "worker_dependency_sha256": {
+            "type": "string"
+          },
+          "max_process_wall_s": {
+            "type": "integer"
+          },
+          "max_jobs_per_process": {
+            "type": "integer"
+          },
+          "max_concurrent_processes": {
+            "type": "integer"
+          },
+          "private_retained_start_threshold_bytes": {
+            "type": "integer"
+          }
+        }
+      },
+      "FinalizeInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "expected_sha256",
+          "expected_size_bytes"
+        ],
+        "properties": {
+          "expected_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "expected_size_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 33554432
+          }
+        }
+      },
+      "ResearchIngest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "campaign_key": {
+            "type": "string"
+          },
+          "observation": {
+            "$ref": "#/components/schemas/ResearchObservation"
+          }
+        },
+        "required": [
+          "campaign_key",
+          "observation"
+        ]
+      },
+      "ResearchObservation": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "observed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_updated_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "current": {
+            "$ref": "#/components/schemas/ResearchCurrent"
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResearchGroup"
+            }
+          },
+          "metric_comparisons": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "maxItems": 64,
+            "items": {
+              "$ref": "#/components/schemas/MetricQualityComparison"
+            },
+            "description": "Optional saved-quality metadata for existing campaign source keys. Null/absent omitted from canonical identity hash; GET adds output-only right_minus_left. No global eligibility change."
+          }
+        },
+        "required": [
+          "schema_version",
+          "scope",
+          "current",
+          "groups"
+        ]
+      },
+      "ResearchCurrent": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "task_key": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "stage": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "hypothesis": {
+            "type": "string"
+          },
+          "latest_result": {
+            "type": "string"
+          },
+          "next_attempt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_key",
+          "question",
+          "why",
+          "stage",
+          "status",
+          "hypothesis",
+          "latest_result",
+          "next_attempt"
+        ]
+      },
+      "ResearchGroup": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "comparison_group_id": {
+            "type": "string"
+          },
+          "conditions": {
+            "$ref": "#/components/schemas/ResearchConditions"
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResearchRun"
+            }
+          },
+          "comparison_eligible": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "comparison_group_id",
+          "conditions",
+          "runs"
+        ]
+      },
+      "ResearchConditions": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sources": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "clips": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "label_trust": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "split": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sampling_fps": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "core_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "context_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quality_comparable_to_contextual107": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "labels": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provider_actual_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "requested_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "requested_thinking": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_sha256s": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "versions": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResearchVersions"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "metric_scope": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "population_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dataset_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "label_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "exposure": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sampling": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "thinking_level": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "metric_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "code_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timing_scope": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": []
+      },
+      "ResearchVersions": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "dataset_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "label_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "code_sha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "evaluation_code_sha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "config_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "prompt_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "requested_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "requested_thinking": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "actual_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "identity_source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "identity_evidence_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model_kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": []
+      },
+      "ResearchConfig": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sampling_fps": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "max_frames": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "max_wall_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "threads": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "frame_width_px": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "frame_height_px": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "core_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "context_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "threshold": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "top_k": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": []
+      },
+      "ResearchRun": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "method": {
+            "type": "string"
+          },
+          "quality": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResearchMetric"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "latency": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResearchMetric"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cost": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResearchCost"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "label_trust": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "resources": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResearchResources"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_refs": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResearchRef"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "versions": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResearchVersions"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "config": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResearchConfig"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "metrics": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResearchMetric"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "run_id",
+          "state",
+          "method"
+        ]
+      },
+      "ResearchMetric": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "population_size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "denominator": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "unit",
+          "scope"
+        ]
+      },
+      "ResearchResources": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cpu_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "gpu_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "memory_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": []
+      },
+      "ResearchCost": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "new_model_calls": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "new_direct_api_calls": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "billing": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "raw_historical_usage_available": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "raw_usage_normalized": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cli_raw_counters_preserved": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "semantics": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "raw_counters": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResearchCounter"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": []
+      },
+      "ResearchCounter": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "evidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResearchRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "unit",
+          "scope"
+        ]
+      },
+      "ResearchRef": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "sha256"
+        ]
+      },
+      "ResearchFeedback": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "area": {
+            "type": "string"
+          },
+          "observation": {
+            "type": "string"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "context_blind": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reviewer_type": {
+            "type": "string"
+          },
+          "evidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResearchRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "area",
+          "observation",
+          "reviewer_type"
+        ]
+      },
+      "ResearchDraft": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "campaign_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "schema_version": {
+            "type": "string"
+          },
+          "draft_key": {
+            "type": "string"
+          },
+          "source_sha256": {
+            "type": "string"
+          },
+          "duration_s": {
+            "type": "number"
+          },
+          "sampling_fps": {
+            "type": "number"
+          },
+          "draft_state": {
+            "type": "string"
+          },
+          "human_reviewed": {
+            "type": "boolean"
+          },
+          "independent_quality_evaluation": {
+            "type": "boolean"
+          },
+          "requested_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "requested_thinking": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provider_actual_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provenance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResearchRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "frames": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResearchFrame"
+            }
+          }
+        },
+        "required": [
+          "campaign_id",
+          "schema_version",
+          "draft_key",
+          "source_sha256",
+          "duration_s",
+          "sampling_fps",
+          "draft_state",
+          "human_reviewed",
+          "independent_quality_evaluation",
+          "frames"
+        ]
+      },
+      "ResearchFrame": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sample_index": {
+            "type": "integer"
+          },
+          "frame_sha256": {
+            "type": "string"
+          },
+          "target_time_s": {
+            "type": "number"
+          },
+          "original_pts": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "original_pts_time_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "image_read_receipt_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "sample_index",
+          "frame_sha256",
+          "target_time_s",
+          "label",
+          "description"
+        ]
+      },
+      "ArtifactStorageMetadata": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "probe_scope",
+          "directories",
+          "checked_at",
+          "last_failure"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "ready",
+              "degraded"
+            ]
+          },
+          "probe_scope": {
+            "type": "string"
+          },
+          "checked_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "directories": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "staged",
+              "published"
+            ],
+            "properties": {
+              "staged": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "directory_present",
+                  "os_reports_writable"
+                ],
+                "properties": {
+                  "directory_present": {
+                    "type": "boolean"
+                  },
+                  "os_reports_writable": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "published": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "directory_present",
+                  "os_reports_writable"
+                ],
+                "properties": {
+                  "directory_present": {
+                    "type": "boolean"
+                  },
+                  "os_reports_writable": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          },
+          "last_failure": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "operation",
+                  "code",
+                  "at"
+                ],
+                "properties": {
+                  "operation": {
+                    "enum": [
+                      "stage",
+                      "publish",
+                      "read",
+                      "list"
+                    ]
+                  },
+                  "code": {
+                    "enum": [
+                      "conflict",
+                      "access_denied",
+                      "missing_path",
+                      "filesystem_io"
+                    ]
+                  },
+                  "at": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "CustomerDraftGrant": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "expected_input_ref",
+          "expected_source_sha256"
+        ],
+        "properties": {
+          "expected_input_ref": {
+            "type": "string",
+            "pattern": "^media:[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+          },
+          "expected_source_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      },
+      "CustomerDraftPublish": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "authorization_id",
+          "request_id",
+          "expected_source_input_ref",
+          "expected_source_sha256",
+          "expected_source_artifact_sha256",
+          "expected_source_revision",
+          "expected_publication_revision"
+        ],
+        "properties": {
+          "authorization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expected_source_input_ref": {
+            "type": "string",
+            "pattern": "^media:[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+          },
+          "expected_source_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "expected_source_artifact_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "expected_source_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "expected_publication_revision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "CustomerDraftSource": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "input_ref",
+          "sha256",
+          "size_bytes",
+          "duration_s",
+          "sampling_fps"
+        ],
+        "properties": {
+          "input_ref": {
+            "type": "string",
+            "pattern": "^media:[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 33554432
+          },
+          "duration_s": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 60
+          },
+          "sampling_fps": {
+            "const": 1
+          }
+        }
+      },
+      "CustomerDraftProvenance": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_schema",
+          "source_artifact_sha256",
+          "source_revision"
+        ],
+        "properties": {
+          "source_schema": {
+            "const": "robotable.contextual-label-draft.v1"
+          },
+          "source_artifact_sha256": {
+            "type": "string"
+          },
+          "source_revision": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Immutable RESEARCH import revision of the native artifact pointer; not an inferred native-file counter."
+          }
+        }
+      },
+      "CustomerDraftTrust": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "human_reviewed",
+          "independent_quality_evaluated",
+          "provider_actual_identity",
+          "provider_usage"
+        ],
+        "properties": {
+          "human_reviewed": {
+            "const": false
+          },
+          "independent_quality_evaluated": {
+            "const": false
+          },
+          "provider_actual_identity": {
+            "const": null
+          },
+          "provider_usage": {
+            "const": null
+          }
+        }
+      },
+      "CustomerDraftCoverage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sampling_complete",
+          "expected_samples",
+          "published_samples"
+        ],
+        "properties": {
+          "sampling_complete": {
+            "const": true
+          },
+          "expected_samples": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          },
+          "published_samples": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          }
+        }
+      },
+      "CustomerDraftSample": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sample_index",
+          "frame_sha256",
+          "target_time_s",
+          "original_pts_time_s",
+          "label",
+          "description"
+        ],
+        "properties": {
+          "sample_index": {
+            "type": "integer"
+          },
+          "frame_sha256": {
+            "type": "string"
+          },
+          "target_time_s": {
+            "type": "number"
+          },
+          "original_pts_time_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        }
+      },
+      "CustomerDraftPublicDraft": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "provenance",
+          "trust",
+          "coverage",
+          "samples"
+        ],
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/CustomerDraftSource"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/CustomerDraftProvenance"
+          },
+          "trust": {
+            "$ref": "#/components/schemas/CustomerDraftTrust"
+          },
+          "coverage": {
+            "$ref": "#/components/schemas/CustomerDraftCoverage"
+          },
+          "samples": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomerDraftSample"
+            }
+          }
+        }
+      },
+      "CustomerDraftView": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema_version",
+          "kind",
+          "request_id",
+          "availability",
+          "reason",
+          "publication_id",
+          "revision",
+          "published_at",
+          "draft"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": "robotable.customer-contextual-draft.v1"
+          },
+          "kind": {
+            "const": "contextual-ai-draft"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "availability": {
+            "enum": [
+              "not_published",
+              "published",
+              "unavailable",
+              "failed"
+            ],
+            "description": "Initial service emits not_published/published/unavailable only; failed reserved defensive consumer state."
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "publication_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "draft": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CustomerDraftPublicDraft"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "CustomerDraftGrantReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "authorization_id",
+          "expires_at",
+          "scope",
+          "replayed"
+        ],
+        "properties": {
+          "authorization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "scope": {
+            "const": "contextual-draft-publication-only"
+          },
+          "replayed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CustomerDraftPublicationReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "publication_id",
+          "request_id",
+          "revision",
+          "published_at",
+          "projection_sha256",
+          "projection_bytes",
+          "replayed"
+        ],
+        "properties": {
+          "publication_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "projection_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "projection_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 262144
+          },
+          "replayed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CustomerDraftRevoke": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "CustomerDraftRevocationReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "request_id",
+          "scope",
+          "revoked_at",
+          "revoked_authorization_count",
+          "existing_publication_affected",
+          "replayed"
+        ],
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "scope": {
+            "const": "future-publications-only"
+          },
+          "revoked_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "revoked_authorization_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "existing_publication_affected": {
+            "const": false
+          },
+          "replayed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "OpsContextualPublication": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema_version",
+          "availability",
+          "publication_id",
+          "published_at",
+          "source_artifact_sha256",
+          "source_input_sha256",
+          "projection_sha256",
+          "source_kind",
+          "publication_revision",
+          "source_draft_revision",
+          "sample_count",
+          "projection_size_bytes",
+          "human_reviewed"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": "robotable.ops-contextual-publication.v1"
+          },
+          "availability": {
+            "enum": [
+              "not_published",
+              "published",
+              "unavailable"
+            ]
+          },
+          "publication_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "source_artifact_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "source_input_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "projection_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "source_kind": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "publication_revision": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "source_draft_revision": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "sample_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "projection_size_bytes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "human_reviewed": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "availability": {
+                  "const": "published"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "publication_id": {
+                  "not": {
+                    "type": "null"
+                  }
+                },
+                "published_at": {
+                  "not": {
+                    "type": "null"
+                  }
+                },
+                "source_artifact_sha256": {
+                  "not": {
+                    "type": "null"
+                  }
+                },
+                "source_input_sha256": {
+                  "not": {
+                    "type": "null"
+                  }
+                },
+                "projection_sha256": {
+                  "not": {
+                    "type": "null"
+                  }
+                },
+                "source_kind": {
+                  "const": "existing_research_draft"
+                },
+                "publication_revision": {
+                  "not": {
+                    "type": "null"
+                  }
+                },
+                "source_draft_revision": {
+                  "not": {
+                    "type": "null"
+                  }
+                },
+                "sample_count": {
+                  "not": {
+                    "type": "null"
+                  }
+                },
+                "projection_size_bytes": {
+                  "not": {
+                    "type": "null"
+                  }
+                },
+                "human_reviewed": {
+                  "const": false
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "publication_id": {
+                  "type": "null"
+                },
+                "published_at": {
+                  "type": "null"
+                },
+                "source_artifact_sha256": {
+                  "type": "null"
+                },
+                "source_input_sha256": {
+                  "type": "null"
+                },
+                "projection_sha256": {
+                  "type": "null"
+                },
+                "source_kind": {
+                  "type": "null"
+                },
+                "publication_revision": {
+                  "type": "null"
+                },
+                "source_draft_revision": {
+                  "type": "null"
+                },
+                "sample_count": {
+                  "type": "null"
+                },
+                "projection_size_bytes": {
+                  "type": "null"
+                },
+                "human_reviewed": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ],
+        "description": "OPS-only canonical-public-document-validated metadata. Missing/null whole field is client unsupported/unknown. No consent status, labels or private source content. Own publication revision and DB published_at are separate from media state/revision and300s throughput."
+      },
+      "MetricComparisonKey": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "group_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+          },
+          "run_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._:/-]{1,128}$"
+          }
+        },
+        "required": [
+          "group_id",
+          "run_id"
+        ]
+      },
+      "MetricQualityTruth": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "frozen_result_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "exact_reference_subset_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": []
+      },
+      "MetricQualityTolerance": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "required": []
+      },
+      "MetricQualityDenominator": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "truth_boundary_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "aggregation": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "rule": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "required": []
+      },
+      "MetricQualityInvariants": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "inputsethash": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "truthversion": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MetricQualityTruth"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "split": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "evaluatorversion": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "tolerance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MetricQualityTolerance"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "denominator": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MetricQualityDenominator"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scope": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "required": []
+      },
+      "MetricQualityTreatment": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "method": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "config": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "implementationcode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "candidate_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "prediction_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": []
+      },
+      "MetricQualityReproduction": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "metric_score_reproducible_from_pinned_outputs": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "provider_actual_identity": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "inference_rerun_reproducibility": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "independent_generalization": {
+            "const": false
+          },
+          "causal_treatment_isolation": {
+            "const": false
+          }
+        },
+        "required": []
+      },
+      "MetricQualityComparison": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "robotable.metric-comparison.v1"
+          },
+          "metric": {
+            "const": "boundary_f1_3s"
+          },
+          "left": {
+            "$ref": "#/components/schemas/MetricComparisonKey"
+          },
+          "right": {
+            "$ref": "#/components/schemas/MetricComparisonKey"
+          },
+          "invariant_axes": {
+            "const": [
+              "inputsethash",
+              "truthversion",
+              "split",
+              "evaluatorversion",
+              "tolerance",
+              "unit",
+              "denominator",
+              "scope"
+            ]
+          },
+          "left_invariants": {
+            "$ref": "#/components/schemas/MetricQualityInvariants"
+          },
+          "right_invariants": {
+            "$ref": "#/components/schemas/MetricQualityInvariants"
+          },
+          "left_treatment": {
+            "$ref": "#/components/schemas/MetricQualityTreatment"
+          },
+          "right_treatment": {
+            "$ref": "#/components/schemas/MetricQualityTreatment"
+          },
+          "left_value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "right_value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "eligible": {
+            "type": "boolean"
+          },
+          "blocked_reasons": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "source_refs": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "$ref": "#/components/schemas/ResearchRef"
+            }
+          },
+          "reproduction": {
+            "$ref": "#/components/schemas/MetricQualityReproduction"
+          }
+        },
+        "required": [
+          "schema_version",
+          "metric",
+          "left",
+          "right",
+          "invariant_axes",
+          "eligible",
+          "blocked_reasons"
+        ]
+      },
+      "MetricQualityComparisonView": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "robotable.metric-comparison.v1"
+          },
+          "metric": {
+            "const": "boundary_f1_3s"
+          },
+          "left": {
+            "$ref": "#/components/schemas/MetricComparisonKey"
+          },
+          "right": {
+            "$ref": "#/components/schemas/MetricComparisonKey"
+          },
+          "invariant_axes": {
+            "const": [
+              "inputsethash",
+              "truthversion",
+              "split",
+              "evaluatorversion",
+              "tolerance",
+              "unit",
+              "denominator",
+              "scope"
+            ]
+          },
+          "left_invariants": {
+            "$ref": "#/components/schemas/MetricQualityInvariants"
+          },
+          "right_invariants": {
+            "$ref": "#/components/schemas/MetricQualityInvariants"
+          },
+          "left_treatment": {
+            "$ref": "#/components/schemas/MetricQualityTreatment"
+          },
+          "right_treatment": {
+            "$ref": "#/components/schemas/MetricQualityTreatment"
+          },
+          "left_value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "right_value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "eligible": {
+            "type": "boolean"
+          },
+          "blocked_reasons": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "source_refs": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "$ref": "#/components/schemas/ResearchRef"
+            }
+          },
+          "reproduction": {
+            "$ref": "#/components/schemas/MetricQualityReproduction"
+          },
+          "right_minus_left": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "schema_version",
+          "metric",
+          "left",
+          "right",
+          "invariant_axes",
+          "left_invariants",
+          "right_invariants",
+          "left_treatment",
+          "right_treatment",
+          "left_value",
+          "right_value",
+          "eligible",
+          "blocked_reasons",
+          "source_refs",
+          "reproduction",
+          "right_minus_left"
+        ]
+      },
+      "CreateUpload": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "size_bytes",
+          "sha256"
+        ],
+        "properties": {
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 419430400
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      },
+      "UploadPart": {
+        "type": "object",
+        "required": [
+          "index",
+          "offset",
+          "size_bytes",
+          "sha256"
+        ],
+        "properties": {
+          "upload_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "index": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "maximum": 16777216
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "received_parts": {
+            "type": "integer"
+          },
+          "part_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "UploadSession": {
+        "type": "object",
+        "required": [
+          "upload_id",
+          "state",
+          "size_bytes",
+          "sha256",
+          "chunk_bytes",
+          "part_count",
+          "parts",
+          "input_ref"
+        ],
+        "properties": {
+          "upload_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "enum": [
+              "receiving",
+              "expired",
+              "finalized"
+            ]
+          },
+          "size_bytes": {
+            "type": "integer"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "chunk_bytes": {
+            "type": "integer"
+          },
+          "part_count": {
+            "type": "integer"
+          },
+          "received_parts": {
+            "type": "integer"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UploadPart"
+            }
+          },
+          "input_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "media:<upload_id> after finalize"
+          },
+          "input": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InputDescriptor"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

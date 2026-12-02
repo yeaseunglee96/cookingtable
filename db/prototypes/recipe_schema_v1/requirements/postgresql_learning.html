@@ -1,0 +1,227 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MySQL 경험으로 이번 PostgreSQL 스키마 읽기</title><link rel="stylesheet" href="report.css"></head>
+<body><main><p class="meta">2026-10-11 · 실제 recipe_schema_v1 SQL 초안 기준 · PostgreSQL 18 공식 문서 확인</p>
+<h1>MySQL 경험으로 이번 PostgreSQL 스키마 읽기</h1>
+<p><strong>이번에는 MySQL에서 익힌 PK·FK·트랜잭션을 바탕으로 “같은 영상과 사전 버전의 라벨·근거를 연결하고, 관측과 기대 레시피를 분리하는 방법”을 이해하면 된다.</strong> 테이블 29개는 사전, 영상, 실행, 관측, 라벨, 레시피 대응, 평가를 각각 맡는다. 실제 <a href="../schema.sql">schema.sql</a>의 구성과 연결해서 설명한다.</p>
+<div class="callout"><p><strong>현재 검증은 격리된 메모리 PGlite 0.5.8에서 했다.</strong> PGlite는 Node.js 프로세스 안에서 PostgreSQL 엔진을 실행할 수 있는 도구이며, 포함 엔진은 PostgreSQL 18.3 / wasm32다. 이 노트북에 PostgreSQL·psql을 설치하거나 서비스·기존 DB를 변경하지 않았다. 아래 psql·역할·DB 생성 명령은 <strong>나중에 로컬 학습 서버가 준비된 뒤 실행할 예시</strong>이며 현재 실행 완료한 작업이 아니다.</p></div>
+<nav aria-label="목차"><a href="#order">학습 순서</a><a href="#namespace">DB와 schema</a><a href="#types">타입·키·시간</a><a href="#constraints">제약조건</a><a href="#dependencies">생성 순서</a><a href="#apply">적용·롤백</a><a href="#roles">역할·권한</a><a href="#inspect">조회·백업·EXPLAIN</a><a href="#exercises">연습</a></nav>
+<section id="order"><h2>먼저 공부할 7가지</h2>
+<ol><li><strong>DB와 schema 구분:</strong> 같은 DB 안에서 <code>recipe_pilot.annotation</code>처럼 객체의 주소를 정한다.</li><li><strong>FK를 관계의 계약으로 읽기:</strong> 부모가 존재한다는 것뿐 아니라 같은 영상·같은 버전임을 보장한다.</li><li><strong>NULL과 CHECK:</strong> 모르는 값은 0이 아니다. 필수성은 NOT NULL로 따로 명시한다.</li><li><strong>트랜잭션과 실패 처리:</strong> 전체 DDL을 한 번에 적용하고 실패하면 롤백한다.</li><li><strong>버전과 봉인:</strong> 라벨·근거를 덮어쓰지 않고 새 결과를 만든다.</li><li><strong>인덱스와 조회 경로:</strong> 영상 시점·라벨 집합·증거 역조회처럼 실제 화면이 쓰는 경로를 빠르게 찾는다.</li><li><strong>DB 검사와 의미 검토의 경계:</strong> 구조가 맞다는 것이 관찰이 참이라는 뜻은 아니다.</li></ol>
+<p>한 번에 외우기보다 아래 조회 → 제약 하나 → 실패·롤백 → 실제 연결의 순서로 연습하면 된다. 역할·서버 운영은 실제 로컬 PostgreSQL 환경에서 따로 검증해야 한다.</p>
+</section>
+<section id="namespace"><h2>Database와 schema는 다른 층</h2>
+<div class="flow"><div><strong>PostgreSQL 서버</strong><span>접속 지점 localhost:5432</span></div><div><strong>Database</strong><span>향후 학습용 recipe_lab</span></div><div><strong>Schema</strong><span>SQL이 생성하는 recipe_pilot</span></div><div><strong>Table</strong><span>annotation·observation 등</span></div></div>
+<p>MySQL에서는 CREATE SCHEMA가 CREATE DATABASE의 동의어다. PostgreSQL에서는 하나의 database에 여러 schema namespace가 있고, 연결은 하나의 database를 선택한다. <code>recipe_pilot.annotation</code>은 <code>schema.table</code>이다. <a href="https://www.postgresql.org/docs/18/ddl-schemas.html">PostgreSQL schema 공식 설명</a>, <a href="https://dev.mysql.com/doc/refman/8.4/en/create-database.html">MySQL CREATE DATABASE·SCHEMA</a></p>
+<p class="code-label">SQL · 현재 schema.sql 첫 부분</p>
+<pre>BEGIN;
+CREATE SCHEMA recipe_pilot;
+SET LOCAL search_path = recipe_pilot, public;
+-- 테이블·제약·함수·인덱스·뷰 생성
+COMMIT;</pre>
+<p class="cmdmeta">무엇이 생기나: 현재 연결한 DB 안에 새 namespace와 객체들. <code>CREATE DATABASE</code>를 실행하는 파일이 아니다. 확인: <code>SELECT current_database();</code>, <code>\dn</code>, <code>\dt recipe_pilot.*</code>.</p>
+<p><code>search_path</code>는 schema를 생략했을 때 이름을 찾는 순서다. 여기의 <code>SET LOCAL</code>은 해당 트랜잭션이 끝나면 원래 값으로 돌아간다. 따라서 파일 밖의 조회는 <code>recipe_pilot.</code>를 붙이는 것이 명확하다. 현재 함수들은 내부 <code>search_path=recipe_pilot,pg_catalog</code>를 지정해 호출자의 설정에 의존하지 않도록 했다.</p>
+<p class="code-label">SQL · 현재 설정 조회만 수행</p>
+<pre>SELECT current_database(), current_user;
+SHOW search_path;
+SELECT id, kind FROM recipe_pilot.annotation_set;</pre>
+<p class="cmdmeta">출력: 연결한 DB·역할·검색 경로·라벨 집합. 새 객체나 행을 만들지 않는다.</p>
+<p>이번 SQL은 이미 <code>recipe_pilot</code>이 있으면 실패한다. 기존 테이블을 무조건 덮어쓰는 동작은 없다. <code>IF NOT EXISTS</code>를 붙여도 기존 객체의 모양이 새 파일과 같아지는 것은 아니므로 버전 변경 migration을 대신하지 못한다. <a href="https://www.postgresql.org/docs/18/sql-createtable.html">CREATE TABLE</a>, <a href="https://www.postgresql.org/docs/18/sql-createindex.html">CREATE INDEX의 IF NOT EXISTS 한계</a></p>
+</section>
+<section id="types"><h2>이번 타입과 ID는 이렇게 선택했다</h2>
+<div class="scroll"><table><thead><tr><th>항목</th><th>이번 SQL</th><th>MySQL 경험과 연결</th><th>왜 필요한가</th></tr></thead><tbody>
+<tr><td>ID</td><td><code>text PRIMARY KEY</code>, 예: <code>fixture-video</code></td><td>AUTO_INCREMENT 숫자 PK와 같은 자동 발급은 없음.</td><td>영상·실행·파일에서 온 고정 ID를 쉽게 교환. INSERT 전에 앱이 고유 ID를 정한다.</td></tr>
+<tr><td>참·거짓</td><td><code>boolean</code>과 <code>true/false</code></td><td>MySQL의 BOOL/TINYINT 방식처럼 0/1 문자열을 습관적으로 사용하지 않음.</td><td>sealed, reviewed_full_video 등 명확한 상태. 필수이면 NOT NULL.</td></tr>
+<tr><td>분류 값</td><td><code>text + CHECK (... IN (...))</code></td><td>MySQL ENUM을 바로 이식하지 않았다.</td><td>현재 허용값을 코드에서 읽기 쉽고 새 허용값은 검토한 migration으로 변경.</td></tr>
+<tr><td>영상 시간</td><td><code>numeric(12,6)</code>의 초, <code>pts_s</code></td><td>DATETIME처럼 달력 시간으로 저장하지 않음.</td><td>클립 기준 시점, 원본 offset, 경계 불확실성 계산.</td></tr>
+<tr><td>실행·검토 시각</td><td><code>timestamptz</code></td><td>시간대 의미가 없는 timestamp와 구분.</td><td>언제 실행·검토했는지의 실제 시각. UTC로 입력·표준화.</td></tr>
+<tr><td>비용·경계 값</td><td><code>numeric</code>의 정해진 소수 자릿수</td><td>DECIMAL과 같은 정확한 십진수 용도.</td><td>가격·초 범위의 기록. 불명 비용은 NULL, 실제 0비용과 구분.</td></tr>
+<tr><td>외부 응답·설정</td><td>두 snapshot 컬럼의 <code>jsonb</code></td><td>JSON 한 덩어리를 모든 사실의 본체로 쓰지 않음.</td><td>외부 응답·설정 원형 보존. 핵심 관계는 정규화 테이블.</td></tr>
+</tbody></table></div>
+<p>나중에 숫자 자동 ID가 필요하다면 <code>bigint GENERATED ALWAYS AS IDENTITY</code>를 사용할 수 있다. IDENTITY만으로 유일성이 보장되는 것은 아니므로 PK/UNIQUE는 별도다. UUID도 선택할 수 있지만 <strong>현재 실제 SQL은 text ID</strong>이며 이 학습 예시를 변경 지시로 보면 안 된다. <a href="https://www.postgresql.org/docs/18/ddl-identity-columns.html">IDENTITY 공식 설명</a>, <a href="https://www.postgresql.org/docs/18/datatype-boolean.html">PostgreSQL boolean</a>, <a href="https://dev.mysql.com/doc/refman/8.4/en/numeric-type-syntax.html">MySQL BOOL·TINYINT 정의</a></p>
+<p>PostgreSQL ENUM은 schema 안의 별도 타입이고, DOMAIN은 기본 타입에 재사용 제약을 붙이는 방법이다. 이번 초안은 둘을 생성하지 않고 각 컬럼의 CHECK를 사용한다. 사전의 행동 ID는 CHECK enum이 아니라 <code>vocabulary_term</code>의 행이므로 사전 버전별 정의와 FK를 갖는다. <a href="https://www.postgresql.org/docs/18/datatype-enum.html">ENUM</a>, <a href="https://www.postgresql.org/docs/18/sql-createdomain.html">DOMAIN</a></p>
+<h3>UTC 실제 시각과 영상 PTS를 섞지 않기</h3>
+<p class="code-label">SQL · 세션 설정·확인 예시, 서버 전역 설정 변경 아님</p>
+<pre>SET TIME ZONE 'UTC';
+SHOW server_encoding;
+SHOW client_encoding;
+SHOW TimeZone;
+SELECT '2026-10-11T12:00:00+09:00'::timestamptz AS execution_time;
+SELECT pts_s, native_pts, time_base_num, time_base_den
+FROM recipe_pilot.frame_sample ORDER BY pts_s;</pre>
+<p class="cmdmeta">UTF8 확인과 세션 출력 시간대 지정. 첫 시각 예시는 UTC 03:00:00으로 표시된다. 영상의 23초는 달력의 00:00:23이 아니라 클립 안의 presentation 시점이다. 원본 PTS/time_base가 있으면 그 값과 클립 기준 초를 함께 보존하며, decode_index/fps는 가변 프레임 영상에서 같은 뜻이 아니다.</p>
+<p><code>timestamptz</code>는 실제 시각을 내부 UTC로 저장하고 세션 시간대로 표시한다. 처음 입력한 시간대 이름 자체는 보존하지 않으므로 필요하면 별도 필드가 있어야 한다. <a href="https://www.postgresql.org/docs/18/datatype-datetime.html">공식 날짜·시간 설명</a></p>
+<p>테이블·컬럼은 작은 <code>snake_case</code>를 사용한다. 인용하지 않은 이름은 소문자로 접히며, <code>"Annotation"</code>처럼 큰따옴표로 만든 이름은 매번 같은 대소문자로 인용해야 한다. 문자열은 작은따옴표, 식별자는 필요한 경우 큰따옴표다. MySQL의 backtick을 그대로 쓰지 않는다. <a href="https://www.postgresql.org/docs/18/sql-syntax-lexical.html">이름·인용 공식 설명</a></p>
+</section>
+<section id="constraints"><h2>제약조건은 라벨 데이터의 계약</h2>
+<div class="scroll"><table><thead><tr><th>제약</th><th>이번 예</th><th>막는 오류</th></tr></thead><tbody>
+<tr><td>PRIMARY KEY</td><td><code>annotation.id</code></td><td>동일 ID 중복·NULL. 기본 식별자와 유일 인덱스 생성.</td></tr>
+<tr><td>UNIQUE</td><td><code>(vocabulary_id, language_code, alias)</code></td><td>같은 사전 버전·언어에서 별칭이 서로 다른 의미에 충돌.</td></tr>
+<tr><td>FOREIGN KEY</td><td><code>annotation → annotation_set</code></td><td>없는 집합·다른 영상·다른 사전의 라벨 연결.</td></tr>
+<tr><td>CHECK</td><td><code>start_lo_s &lt;= start_estimate_s &lt;= start_hi_s</code></td><td>경계 추정값이 불확실 범위 밖에 위치.</td></tr>
+<tr><td>NOT NULL</td><td><code>video.duration_s</code>, <code>annotation.subject_id</code></td><td>필수 메타데이터가 빠진 행.</td></tr>
+<tr><td>트리거</td><td>seal·evidence·coverage·training cutoff 검사</td><td>다른 행을 봐야 하는 관계 규칙, 봉인 후 변경·미래 프레임 사용.</td></tr>
+</tbody></table></div>
+<h3>복합 FK는 같은 영상·같은 버전까지 묶는다</h3>
+<p class="code-label">SQL · 실제 정의의 핵심 발췌, 별도 적용 명령 아님</p>
+<pre>-- 부모 annotation_set
+UNIQUE(id, video_id, vocabulary_id)
+
+-- 자식 annotation
+FOREIGN KEY(set_id, video_id, vocabulary_id)
+  REFERENCES annotation_set(id, video_id, vocabulary_id)
+
+-- 라벨 근거 연결 annotation_evidence
+FOREIGN KEY(annotation_id, video_id, vocabulary_id)
+  REFERENCES annotation(id, video_id, vocabulary_id)
+FOREIGN KEY(observation_id, video_id, vocabulary_id)
+  REFERENCES observation(id, video_id, vocabulary_id)</pre>
+<p>라벨 ID와 관찰 ID가 각각 존재하는 것만 검사하면 영상 A의 라벨에 영상 B의 관찰을 붙일 수 있다. 두 FK가 동일 <code>video_id</code>와 <code>vocabulary_id</code>를 함께 비교하므로 그런 혼입을 막는다. 부모의 복합 UNIQUE는 이 주소 조합을 참조 가능하게 만드는 계약이다. <a href="https://www.postgresql.org/docs/18/ddl-constraints.html">공식 FK·UNIQUE 설명</a></p>
+<h3>NULL은 모름이며 CHECK를 통과할 수 있다</h3>
+<p class="code-label">SQL · 읽기만 하는 NULL 연습</p>
+<pre>SELECT NULL &gt; 0 AS unknown_comparison,
+       (NULL IS NULL) AS explicitly_unknown,
+       (false OR NULL) AS three_valued_or;</pre>
+<p class="cmdmeta">결과는 NULL, true, NULL. SQL에는 true/false/unknown 세 상태가 있다. CHECK는 false일 때 거부하며 NULL이면 통과할 수 있다. 따라서 <code>CHECK(value &gt; 0)</code>만으로 필수 입력을 보장하지 않고 <code>NOT NULL</code>을 함께 쓴다. <a href="https://www.postgresql.org/docs/18/functions-comparison.html">NULL 비교 공식 설명</a></p>
+<p>선택적 참조의 복합 FK는 기본 MATCH SIMPLE에서 일부 값이 NULL이면 참조 검사가 생략될 수 있다. 현재 unknown 라벨은 <code>term_code=NULL</code>로 표현하고, 별도 CHECK가 observation_status·unknown_reason 조합을 제한한다. 반대로 <code>video_id</code>·사전 ID처럼 항상 연결해야 하는 값은 NOT NULL이다.</p>
+<p>예를 들어 min_duration_s가 NULL일 때 <code>max_duration_s &gt;= min_duration_s</code>는 NULL이다. 그래서 이번 정의는 max의 비음수 검사와 min이 존재할 때의 순서 검사를 분리한다. 불명 최솟값 때문에 음수 최댓값이 통과하는 틈을 막는다. 기본 UNIQUE에서는 NULL 값끼리 동일한 값으로 보지 않는 점도 알아두면 좋다. <a href="https://www.postgresql.org/docs/18/sql-createtable.html">CHECK·UNIQUE·FK 문법</a></p>
+<p>수치·시각에는 <code>finite_*</code> CHECK도 생성한다. <code>NaN</code>이나 무한대를 경계 시간·영상 길이·가격·실행 시각으로 받아들이지 않기 위한 검사다. NULL은 불명값으로 허용할 수 있지만 NaN을 불명의 대용으로 쓰지 않는다.</p>
+<h3>FK 자식 컬럼의 인덱스는 PostgreSQL이 자동 생성하지 않는다</h3>
+<p>PK·UNIQUE는 유일 인덱스를 만들지만, <strong>참조하는 자식 쪽 FK 컬럼 인덱스는 PostgreSQL이 자동으로 만들지 않는다.</strong> MySQL InnoDB는 필요한 FK 인덱스가 없으면 자동 생성한다. 이번 SQL의 <code>evidence_observation</code>처럼 필요한 역조회 경로를 명시적으로 생성하는 이유다. 모든 FK마다 무조건 새 인덱스를 만드는 것이 아니라 기존 복합 인덱스의 앞부분으로 이미 처리되는지와 실제 조회를 확인한다. <a href="https://www.postgresql.org/docs/18/ddl-constraints.html">PostgreSQL FK 색인 설명</a>, <a href="https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html">MySQL InnoDB FK 색인 설명</a></p>
+<p>이번 FK에는 CASCADE DELETE를 사용하지 않는다. 참조가 있으면 기본 NO ACTION이 연결 삭제를 막고, 핵심 행은 별도 변경 금지 트리거도 있다. 기존 근거를 지워 이력을 함께 소실시키지 않으려는 선택이다.</p>
+</section>
+<section id="dependencies"><h2>생성 순서는 참조 방향을 따른다</h2>
+<h3>29개 테이블은 8가지 역할로 읽기</h3>
+<div class="scroll"><table><thead><tr><th>역할</th><th>테이블</th><th>분리한 이유</th></tr></thead><tbody>
+<tr><td>사전 4개</td><td>vocabulary_version · vocabulary_term · vocabulary_alias · vocabulary_track</td><td>버전·정의·별칭·허용 표현을 관리하고 같은 사전을 고정.</td></tr>
+<tr><td>기대 레시피 3개</td><td>recipe_version · recipe_step · recipe_step_relation</td><td>기대 절차·조건·반복·순서와 실제 관측을 분리.</td></tr>
+<tr><td>입력·실행 8개</td><td>video · pipeline_run · frame_sample · sample_roi · scan_signal · transition_candidate · selected_sample · model_response</td><td>원본·처리 설정·후보 점수·선별 프레임·외부 응답을 추적.</td></tr>
+<tr><td>실제 관찰 2개</td><td>observation · observation_sample</td><td>보인 사실과 그 사실의 원본 프레임·ROI 근거를 연결.</td></tr>
+<tr><td>라벨·검토 7개</td><td>annotation_set · annotation_fact · annotation · annotation_evidence · coverage_interval · review_decision · adjudication_source</td><td>초안·독립 정답·수정·동일 사실·커버리지·조정 출처를 구분.</td></tr>
+<tr><td>레시피 대응 2개</td><td>recipe_step_alignment · recipe_step_assessment</td><td>어떤 사건과 대응되는지, 수행·준수 판단은 무엇인지 별도 기록.</td></tr>
+<tr><td>측정 1개</td><td>evaluation_result</td><td>고정 프로토콜로 예측·정답의 비교 수치 기록.</td></tr>
+<tr><td>학습 교환 2개</td><td>training_export · training_input_sample</td><td>어떤 라벨·시점·입력으로 내보냈는지와 미래 정보 차단.</td></tr>
+</tbody></table></div>
+<p>먼저 <code>annotation → annotation_evidence → observation → observation_sample → frame_sample → video</code>의 경로를 읽으면 한 라벨에서 원본 근거까지 따라갈 수 있다. 그 다음 사전 버전과 라벨 집합 FK, 레시피 연결, 측정·export로 넓혀 읽으면 된다.</p>
+<div class="dependency"><span>1. schema·사전 버전</span><span>2. 사전 항목·레시피</span><span>3. 영상·실행·프레임</span><span>4. 관찰·라벨 집합</span><span>5. 연결·대응·평가</span><span>6. 함수·트리거·인덱스·뷰</span></div>
+<p>FK가 참조하는 부모 테이블을 먼저 만들고 자식·연결 테이블을 뒤에 만든다. 그 뒤 트리거를 설치하고 인덱스와 집계 뷰를 만든다. <code>schema.sql</code>은 이 순서로 DDL을 적용한다. <code>seed_example.sql</code>은 <strong>DDL 성공 후 별도 트랜잭션</strong>으로 입력한다.</p>
+<p>seed는 사전 → 사전 봉인 → 레시피 → 레시피 봉인 → 영상·프레임 → 실행·관측·라벨 → 근거 → 실행 봉인 → 라벨 집합 봉인 → 단계 대응·평가·export 순으로 진행한다. 봉인은 회사 승인을 뜻하지 않는다. <code>approval_state='draft'</code>여도 해당 실행에서 고정된 정의로 쓰기 위해 <code>sealed=true</code>가 될 수 있다.</p>
+<h3>덮어쓰기 대신 새 버전·새 결과</h3>
+<p>현재 행들은 대부분 추가만 가능하다. <code>UPDATE</code>나 <code>DELETE</code>를 막는 트리거가 있고, 사전·레시피·실행·라벨 집합의 부모는 <code>sealed=false → true</code>만 허용한다. 봉인된 실행에는 관찰·선택 표본·모델 응답·출력 라벨을 더 붙일 수 없다. 잘못된 라벨을 수정할 때 기존 행을 고치는 대신 새 correction set과 새 annotation을 만들고 <code>supersedes_annotation_id</code>로 이전 결과를 참조한다.</p>
+<p>사람 A/B의 독립 결과를 조정해 정답 집합을 만들면 <code>adjudication_source</code>로 원래 집합들을 연결한다. 서로 다른 사람의 원본을 연결하고, 사람 정답 근거의 observer와 집합 creator를 일치시키는 검사도 있다. 사람이 AI 초안을 수정한 집합과 독립적으로 처음부터 만든 정답을 같은 유형으로 저장하지 않는 이유다. 다만 ID가 다르다는 사실이 실제 사람의 독립성을 증명하는 것은 아니다.</p>
+<p>이 트리거는 다른 테이블을 조회해 같은 원본·봉인 상태·근거 존재 등을 검사한다. 일반 CHECK 안에서 다른 테이블을 조회하는 함수를 넣는 방식은 지속적 무결성을 보장하지 못하므로 사용하지 않았다. <a href="https://www.postgresql.org/docs/18/ddl-constraints.html">CHECK와 교차 행 검사 한계</a></p>
+<p>현재 함수가 <code>SET search_path=recipe_pilot,pg_catalog</code>를 갖는 것은 객체 찾기의 안정성을 위한 설정이다. 슈퍼유저 권한을 빌려 실행하는 <code>SECURITY DEFINER</code> 방식은 사용하지 않는다. <a href="https://www.postgresql.org/docs/18/sql-createfunction.html">CREATE FUNCTION의 설정·권한</a></p>
+<div class="callout"><p><strong>seed의 180초 기대/약 60초 관측, 완벽한 경계 수치, 사람 검토 표시는 모두 합성 검증 데이터다.</strong> DB 관계와 계산을 확인하기 위한 fixture이며 회사 레시피·실제 모델 결과·실제 사람 GT가 아니다. <a href="../seed_example.sql">seed 예시 원문</a></p></div>
+</section>
+<section id="apply"><h2>적용 명령과 실패 후 처리</h2>
+<h3>현재 검증을 다시 보는 방법</h3>
+<p class="code-label">PowerShell · 현재 프로젝트의 격리 엔진 검증</p>
+<pre>Set-Location -LiteralPath 'C:/Users/rlead/Desktop/git/robotable_hj_workspace/db/prototypes/recipe_schema_v1'
+npm.cmd run check</pre>
+<p class="cmdmeta">실행 위치: PowerShell. 새 메모리 PGlite를 만들고 실제 schema·seed와 조회를 검사한다. 확인: 프로세스 종료 코드와 <code>validation_result.json</code>. 보고서 파일은 갱신되지만 기존 PostgreSQL 서버 DB에 접속하지 않는다. 필요한 패키지는 이번 폴더에 준비되어 있다.</p>
+<h3>향후 PostgreSQL 학습 DB에서 SQL 적용</h3>
+<p class="code-label">PowerShell · 아래는 서버·psql 준비 후 실행할 예시</p>
+<pre>Set-Location -LiteralPath 'C:/Users/rlead/Desktop/git/robotable_hj_workspace/db/prototypes/recipe_schema_v1'
+psql -h localhost -p 5432 -U recipe_dev -d recipe_lab -W -X -v ON_ERROR_STOP=1 -f ./schema.sql
+if ($LASTEXITCODE -ne 0) { throw '스키마 적용 실패. 출력 오류와 롤백 상태를 확인하세요.' }
+psql -h localhost -p 5432 -U recipe_dev -d recipe_lab -W -X -v ON_ERROR_STOP=1 -f ./seed_example.sql
+if ($LASTEXITCODE -ne 0) { throw '합성 seed 적용 실패. 원인을 확인하세요.' }
+psql -h localhost -p 5432 -U recipe_dev -d recipe_lab -W -X -v ON_ERROR_STOP=1 -f ./queries.sql</pre>
+<p class="cmdmeta">생성: schema는 29개 기본 테이블과 관련 객체, seed는 합성 행, queries는 조회만. <code>-W</code>는 비밀번호 프롬프트, <code>-X</code>는 개인 psql 시작 설정을 읽지 않음, <code>ON_ERROR_STOP=1</code>은 오류 시 파일 처리를 멈춤이다. 실제 서버·역할·DB를 미리 준비해야 하며 현재 실행한 명령이 아니다.</p>
+<p><strong>schema.sql과 seed_example.sql은 BEGIN/COMMIT을 내장하므로 이 명령에 <code>--single-transaction</code>을 더하지 않는다.</strong> 파일이 트랜잭션을 갖지 않을 때 psql의 <code>--single-transaction</code>으로 묶는 별도 패턴이 있지만 이번에는 파일의 트랜잭션을 사용한다. 두 파일은 각각 적용되므로 seed 실패가 이미 성공한 DDL까지 지우지는 않는다. <a href="https://www.postgresql.org/docs/18/app-psql.html">psql 옵션과 오류 처리</a></p>
+<h3>인터랙티브 psql에서 오류가 났을 때</h3>
+<p class="code-label">psql/SQL · 실패 상태를 이해하는 연습, 데이터 변경 없음</p>
+<pre>BEGIN;
+SELECT 1 / 0;
+-- ERROR: division by zero
+SELECT 1;
+-- ERROR: current transaction is aborted
+ROLLBACK;
+SELECT 1;
+-- 정상 결과 1</pre>
+<p class="cmdmeta">실행 위치: 열린 psql 안. 실패한 트랜잭션은 후속 SQL도 거부한다. 같은 세션에서 <code>ROLLBACK;</code>으로 끝낸 뒤 다시 시도한다. 파일 실행 중 오류로 psql 프로세스가 끝나면 미완료 트랜잭션은 커밋되지 않는다. <a href="https://www.postgresql.org/docs/18/tutorial-transactions.html">트랜잭션 공식 설명</a></p>
+<p class="warning">DROP SCHEMA ... CASCADE, DROP DATABASE, TRUNCATE는 데이터를 없애는 명령이다. 이 문서는 재실행 편의를 위해 기존 DB에서 그 명령을 실행하지 않았다. 새 테스트 엔진 또는 따로 준비한 학습 DB를 사용한다.</p>
+</section>
+<section id="roles"><h2>개발 역할과 읽기 역할을 나누기</h2>
+<p>이번 schema 파일은 역할·권한을 생성하지 않는다. 실제 서버에서 DDL을 적용할 개발 역할은 DB 안에 새 schema를 만들 권한이 필요하다. 객체 소유자는 변경·삭제 권한을 가진다. 조회 담당자는 DB CONNECT, schema USAGE, 테이블 SELECT만 필요하다. <a href="https://www.postgresql.org/docs/18/ddl-priv.html">권한 공식 설명</a></p>
+<p class="code-label">SQL · 향후 로컬 관리자 세션에서 한 번만 수행할 준비 예시</p>
+<pre>-- 새 학습용 이름을 사용한다. 실제 기존 DB에 적용한 명령이 아니다.
+CREATE ROLE recipe_dev LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE;
+CREATE ROLE recipe_readonly LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE;
+CREATE DATABASE recipe_lab OWNER recipe_dev ENCODING 'UTF8' TEMPLATE template0;
+ALTER DATABASE recipe_lab SET TimeZone TO 'UTC';</pre>
+<p class="cmdmeta">실행 위치: <code>postgres</code> DB에 접속한 로컬 관리자 psql/SQL. 역할 생성과 CREATE DATABASE 권한이 있는 관리자만 실행 가능하다. CREATE DATABASE는 트랜잭션 블록 밖에서 실행한다. 결과: 새 두 역할과 새 학습 DB. 확인: <code>\du</code>, <code>\l recipe_lab</code>. 비밀번호 값은 SQL 파일에 넣지 않는다. <a href="https://www.postgresql.org/docs/18/sql-createdatabase.html">CREATE DATABASE</a>, <a href="https://www.postgresql.org/docs/18/sql-createrole.html">CREATE ROLE</a></p>
+<p class="code-label">psql · 비밀번호를 화면에 노출하지 않고 설정하는 향후 예시</p>
+<pre>\password recipe_dev
+\password recipe_readonly</pre>
+<p class="cmdmeta">실행 위치: 관리자 psql 안. 비밀번호는 대화형 입력으로 지정하며 본문·DSN·명령 기록에 실제 값을 적지 않는다. 기본 접속 규칙과 인증 방식은 서버에서 별도 확인해야 한다. <a href="https://www.postgresql.org/docs/18/app-psql.html">psql password 명령</a></p>
+<p class="code-label">SQL · schema 적용 후 소유자 recipe_dev로 recipe_lab에 접속</p>
+<pre>GRANT CONNECT ON DATABASE recipe_lab TO recipe_readonly;
+GRANT USAGE ON SCHEMA recipe_pilot TO recipe_readonly;
+GRANT SELECT ON ALL TABLES IN SCHEMA recipe_pilot TO recipe_readonly;
+ALTER DEFAULT PRIVILEGES FOR ROLE recipe_dev IN SCHEMA recipe_pilot
+  GRANT SELECT ON TABLES TO recipe_readonly;</pre>
+<p class="cmdmeta">결과: 읽기 역할이 현재 객체와 recipe_dev가 앞으로 만드는 해당 schema의 테이블을 조회. <code>ALTER DEFAULT PRIVILEGES</code>는 기존 객체에 소급하지 않으므로 현재 GRANT와 함께 쓴다. 다른 소유자가 만든 미래 객체에는 별도 설정이 필요하다. 확인: <code>\dp recipe_pilot.*</code>와 읽기 역할로 SELECT. <a href="https://www.postgresql.org/docs/18/sql-grant.html">GRANT</a>, <a href="https://www.postgresql.org/docs/18/sql-alterdefaultprivileges.html">기본 권한</a></p>
+<p>실제 앱 작성 역할은 개발 소유자와 분리하고, 필요한 테이블의 SELECT·INSERT와 봉인에 필요한 제한적 UPDATE를 설계하는 것이 좋다. 현재 SQL에는 앱 역할 GRANT가 포함되어 있지 않고, PGlite에서 서버 인증·권한·동시 접속을 검증한 것은 아니다. 이 단계가 실제 서버 준비 후 남은 작업이다.</p>
+<p>schema USAGE는 내부 테이블 SELECT와 다르다. CREATE 권한이 있는 schema를 search_path에 넣으면 그 schema의 객체 생성자를 신뢰하는 것이므로, 읽기 역할에 CREATE나 superuser를 주는 방법으로 조회 문제를 해결하지 않는다. <a href="https://www.postgresql.org/docs/18/ddl-schemas.html">schema 접근·검색 경로</a></p>
+</section>
+<section id="inspect"><h2>생성 확인과 조회·백업·실행 계획</h2>
+<p class="code-label">psql · 실제 서버에서 구조 확인하는 향후 명령</p>
+<pre>\conninfo
+\dn
+\dt recipe_pilot.*
+\d recipe_pilot.annotation
+\d recipe_pilot.annotation_evidence
+\di recipe_pilot.*
+\dv recipe_pilot.*
+\dp recipe_pilot.*</pre>
+<p class="cmdmeta">확인: 연결한 서버/DB, schema, 테이블, 컬럼·키·FK·CHECK·인덱스·트리거, 뷰, 권한. <code>\</code> 명령은 psql 기능이며 일반 SQL API로 보내는 명령이 아니다. PGlite에서는 SQL catalog 조회를 사용한다.</p>
+<p class="code-label">SQL · psql과 SQL API 모두에서 읽을 수 있는 목록</p>
+<pre>SELECT table_name, table_type
+FROM information_schema.tables
+WHERE table_schema = 'recipe_pilot' ORDER BY table_name;
+
+SELECT id, term_code, observation_status, unknown_reason,
+       start_lo_s, start_hi_s, end_lo_s, end_hi_s
+FROM recipe_pilot.annotation ORDER BY set_id, start_estimate_s;
+
+SELECT * FROM recipe_pilot.final_boundary_metrics;</pre>
+<p class="cmdmeta">모든 명령은 읽기. information_schema.tables에는 뷰도 포함되므로 현재 목록은 기본 테이블 29개와 뷰 2개를 합친 31행이다. 기본 테이블만 세려면 <code>table_type='BASE TABLE'</code> 조건을 추가한다. fixture에서 보이는 높은 precision/recall은 합성 값을 읽은 결과이지 실제 조리 영상 성능이 아니다. <code>queries.sql</code>에는 원본 프레임·ROI·관찰로 라벨 근거를 따라가는 조회와 레시피 대응 조회도 있다.</p>
+<h3>schema-only 백업은 구조만 저장</h3>
+<p class="code-label">PowerShell · 실제 서버 준비 후 구조 백업 예시</p>
+<pre>pg_dump -h localhost -p 5432 -U recipe_dev -d recipe_lab -W --schema-only --schema=recipe_pilot --file=./recipe_pilot_structure.sql</pre>
+<p class="cmdmeta">생성: 로컬 SQL 파일. 테이블·함수·제약 등 구조를 저장하지만 영상 파일·라벨 행은 포함하지 않으므로 전체 데이터 백업이 아니다. 확인: 종료 코드와 파일 존재·내용. 지금 서버 없이 실행한 것으로 보고하지 않는다. <a href="https://www.postgresql.org/docs/18/app-pgdump.html">pg_dump 공식 옵션</a></p>
+<h3>실제 조회에서 인덱스가 필요한지 보기</h3>
+<p class="code-label">SQL · 영상의 시점 구간을 읽는 실행 계획</p>
+<pre>EXPLAIN
+SELECT id, pts_s FROM recipe_pilot.frame_sample
+WHERE video_id = 'fixture-video' AND pts_s &gt;= 20 AND pts_s &lt; 30
+ORDER BY pts_s;
+
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT id, term_code FROM recipe_pilot.annotation
+WHERE set_id = 'proposal-fixture' ORDER BY start_estimate_s;</pre>
+<p class="cmdmeta">첫 명령은 추정 계획, 두 번째는 SELECT를 실제 실행해 측정. 현재 인덱스 <code>(video_id,pts_s)</code>와 <code>(set_id,start_estimate_s,end_estimate_s)</code>가 어떤 경로에 맞는지 읽는다. 작은 fixture에서는 Seq Scan이 더 싸서 선택될 수 있다. cost는 밀리초가 아니며 실제 규모의 데이터로 판단해야 한다. <a href="https://www.postgresql.org/docs/18/using-explain.html">EXPLAIN 공식 설명</a></p>
+<p><code>EXPLAIN ANALYZE</code>는 쿼리를 실행하므로 UPDATE·DELETE에 붙이면 실제 변경한다. 이 문서는 읽기 SELECT 예만 사용한다.</p>
+</section>
+<section id="exercises"><h2>작은 연습으로 관계를 이해하기</h2>
+<ol><li><strong>조회 연습:</strong> <code>\d recipe_pilot.annotation</code>에서 PK와 FK를 찾아 부모를 적고, annotation_evidence를 통해 관찰·프레임까지 따라가 본다.</li><li><strong>NULL 연습:</strong> 위 NULL SELECT를 실행해 결과를 설명하고, <code>api_cost IS NULL</code>과 <code>api_cost=0</code>의 업무 의미 차이를 적는다.</li><li><strong>동일 사실 연습:</strong> fixture의 p-add와 p-add-segment가 왜 두 라벨이지만 한 fact인지, recipe_observed_occurrences의 distinct_facts가 왜 1인지 조회한다.</li><li><strong>실패·롤백 연습:</strong> 아래 범위 밖 프레임을 별도 학습 DB에서 입력해 거부되는지 보고 같은 세션에서 롤백한다.</li><li><strong>의미 검토 연습:</strong> SQL이 통과하는 “기포가 보였으니 온도 100도” 문장을 왜 시각 증거만으로 채택할 수 없는지 설명한다.</li><li><strong>수정 이력 연습:</strong> 기존 라벨 UPDATE 대신 새 correction set과 supersedes_annotation_id를 쓰는 구조를 조회한다.</li></ol>
+<p class="code-label">psql/SQL · seed가 있는 전용 학습 DB에서만 수행하는 잘못된 입력 예</p>
+<pre>BEGIN;
+INSERT INTO recipe_pilot.frame_sample
+  (id, video_id, pts_s, uri, output_width_px, output_height_px,
+   resize_method, color_space)
+VALUES
+  ('exercise-out-of-bounds', 'fixture-video', 241,
+   'fixture://invalid', 1280, 720, 'none', 'BGR');
+-- fixture 영상은 240초다. 범위 검사 트리거가 거부해야 한다.
+ROLLBACK;
+SELECT count(*) FROM recipe_pilot.frame_sample
+WHERE id = 'exercise-out-of-bounds';
+-- 0</pre>
+<p class="cmdmeta">실행 위치: 열린 psql. 기대 결과: 오류 후 롤백, 생성 행 0개. 실제 고객 데이터나 기존 운영 DB에서 연습하지 않는다. 같은 영상·버전 오염 등 더 많은 거부 사례는 <a href="../tests/test_plan.json">무결성 테스트 계획</a>에 있다. 계획과 실제 통과한 테스트 목록은 별도 구분해야 한다.</p>
+<h3>DB가 못 판정하는 것</h3>
+<p>FK·CHECK는 참조와 형식을 검사한다. “밝은 조각이 정말 양파였는가”, “가림 없이 전체 기회를 봤는가”, “레시피 조건이 참인가”, “사람이 독립적으로 라벨링했는가”까지 증명하지 않는다. 코드의 상태 플래그만으로 회사 승인이나 관찰의 진실성을 만들 수 없다.</p>
+<p>다음 동작 학습 export에는 <code>input_cutoff_s &lt; target.start_lo_s</code>, 입력 표본에는 <code>sample.pts_s &lt;= input_cutoff_s</code>를 적용한다. 아직 시작하지 않았음을 보장하기 위해 시작 경계의 가장 이른 값보다 cutoff를 엄격히 앞에 둔다. unknown·state·시작이 잘린 라벨은 현재 next_action target으로 사용하지 않는다.</p>
+<p>현재 메모리 엔진 검증은 SQL·seed·조회·제약의 작은 사례를 확인한 것이다. 실제 PostgreSQL 다중 세션, 역할·권한, 서비스 인증, 동시 입력의 잠금·격리, 운영 migration과 전체 백업·복구는 실서버에서 검증해야 한다. <a href="https://pglite.dev/docs/">PGlite 공식 문서</a></p>
+</section>
+<footer><p><a href="company_recipe_requirements.html">회사 목적·레시피 요구 분석</a> · <a href="../schema.sql">현재 schema.sql</a> · <a href="../seed_example.sql">합성 seed</a> · <a href="../queries.sql">읽기 쿼리</a> · <a href="../validation_result.json">현재 격리 엔진 검증 기록</a></p><small>설명은 현재 초안의 실제 선택에 맞췄다. PostgreSQL 운영 설정 예시는 별도 학습·준비용이며, 설치·기존 DB 변경·유료 API 호출은 수행하지 않았다.</small></footer>
+</main></body></html>

@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>쿠킹테이블 최종 발표</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div id="deck">
+
+<!-- 01 인사 -->
+<section class="slide yellow" data-sec="7" data-name="인사" data-fx="opening">
+  <aside class="script">안녕하세요, 부울경 E109 쿠킹테이블입니다. 먼저 저희가 만든 것을 영상으로 보여 드리겠습니다.</aside>
+  <div class="logo-anim" style="left:570px;top:226px;width:780px;height:587px">
+    <img class="tbl2" src="assets/logo/layers/logo_bottom.png" alt="쿠킹테이블 로고">
+    <div class="up-clip"><img class="upimg one" src="assets/logo/layers/logo_top.png" alt=""></div>
+    <img class="hands" src="assets/logo/layers/logo_hands.png" alt="">
+  </div>
+  <div class="byline"><b>부울경 E109</b>장효준 · 고지혁 · 모진성 · 박재현 · 이예승 · 진미리</div>
+  <aside class="notes">처음엔 '쿠킹테이블' 탁자만 보입니다. 인사하고 한 번 누르면 미미, 무, 토마토 카메라가 탁자 뒤에서 차례로 튀어나옵니다.
+발표자 인사: "지금부터 발표를 도와줄 미미를 소개합니다." 오늘 메뉴(미리 삶아 둔 면에 양파와 고기를 넣은 간단한 토마토 파스타)는 말로 공개.</aside>
+</section>
+
+<!-- 02 AI 영상 -->
+<section class="slide dark nochrome" data-sec="120" data-name="프로젝트 영상" data-fx="video">
+  <aside class="script">(영상 재생. 끝나면 바로 다음 장)</aside>
+  <video class="abs" src="assets/project.mp4" style="inset:0;width:100%;height:100%;object-fit:cover" muted playsinline loop></video>
+  <div class="placeholder" style="inset:120px;border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.6)">AI 프로젝트 영상 자리<br><span class="t4">assets/project.mp4 를 넣으면 들어올 때 자동 재생</span></div>
+  <aside class="notes">AI 영상을 틀어 두고 그 위에서 발표를 시작합니다. 지혁님 계획 01 프로젝트 영상. 약 2분으로 잡음(제작 중, 비워 둠). 소리 여부와 실제 길이가 정해지면 이 장 시간을 고친다.</aside>
+</section>
+
+<!-- R1 로보터블 -->
+<section class="slide dark nochrome rt" data-sec="18" data-name="로보터블">
+  <aside class="script">저희 과제는 조리 로봇 기업 로보터블에서 받았습니다. 이미 로봇을 30건 넘게 공급한 회사입니다. → 그런데 이 회사의 로봇 ZEST는 양파 볶기 하나를 익히는 데 200번 넘게 반복했습니다. 조리는 시뮬레이터로 배우기 어려워서, 진짜 요리 장면이 필요합니다.</aside>
+  <video class="bgv" src="assets/robotable/hero_a.mp4" poster="assets/robotable/hero_a.jpg" muted playsinline loop preload="auto"></video>
+  <div class="rt-shade"></div>
+  <img class="abs" src="assets/robotable/logo_white.png" alt="ROBOTABLE 로고" style="left:160px;top:150px;width:360px;height:auto">
+  <p class="abs rt-k m" style="left:160px;top:230px">기업 연계 파트너</p>
+  <h2 class="abs rt-h m" style="left:160px;top:300px;font-size:112px;line-height:1.08">CHANGE<br>THE KITCHEN<br><span class="hl">ROLES</span></h2>
+  <p class="abs t3" style="left:160px;top:780px;color:#FBF6EC">조리 로봇 기업 <b>로보터블</b> · 2020년 창원 설립, 누적 공급 30건 이상</p>
+  <div class="abs rt-zest2" style="right:120px;top:280px;width:560px" data-b="1">
+    <img src="assets/robotable/yt_bQM5sXECdZs.jpg" alt="양팔 조리 로봇 ZEST가 양파를 볶는 장면">
+    <p><b class="m">200</b>번</p>
+    <span>ZEST가 양파 볶기 동작 하나를 익히기 위해 반복한 횟수</span>
+  </div>
+  <aside class="notes">우리 기업 연계 파트너 소개(예전 R1·R3를 한 장으로). 'CHANGE THE KITCHEN ROLES'는 로보터블 홈페이지 문구. 시뮬레이션으로 조리를 배우기 어렵다 → 진짜 요리 장면과 단계가 필요하다 → 다음 장.</aside>
+</section>
+
+<!-- 03 로봇에게는 단계가 필요 -->
+<section class="slide" data-sec="13" data-name="프로젝트 배경">
+  <aside class="script">그래서 로봇이 요리를 배우려면 영상만으로는 부족합니다. → 기름을 데우고, 양파를 볶고, 소스를 끓이고, 면과 섞는 것처럼 어떤 손동작을 어떤 순서로 하는지, 단계가 붙어 있어야 합니다.</aside>
+  <h2 class="t1 kt" style="margin-top:60px">로봇이 요리를 배우려면<br><span class="mk">단계</span>가 필요합니다</h2>
+  <div class="abs steps4" style="left:120px;right:120px;top:450px"><div class="st4" data-b="0"><div class="ph"><video class="clip" src="assets/video/clips/pasta_0.mp4" muted playsinline loop preload="auto"></video></div><p class="nm"><b class="m">1</b>기름 데우기</p><p class="tm m">0:00</p></div><i class="ar" data-b="0"></i><div class="st4" data-b="0"><div class="ph"><video class="clip" src="assets/video/clips/pasta_42.mp4" muted playsinline loop preload="auto"></video></div><p class="nm"><b class="m">2</b>양파 볶기</p><p class="tm m">0:42</p></div><i class="ar" data-b="0"></i><div class="st4" data-b="0"><div class="ph"><video class="clip" src="assets/video/clips/pasta_136.mp4" muted playsinline loop preload="auto"></video></div><p class="nm"><b class="m">3</b>소스 끓이기</p><p class="tm m">2:16</p></div><i class="ar" data-b="0"></i><div class="st4" data-b="0"><div class="ph"><video class="clip" src="assets/video/clips/pasta_154.mp4" muted playsinline loop preload="auto"></video></div><p class="nm"><b class="m">4</b>소스와 면 섞기</p><p class="tm m">2:34</p></div></div>
+  <aside class="notes">어떤 손동작을 어떤 순서로 하는지 알아야 로봇이 따라 할 수 있습니다.
+사진과 단계 이름은 로보터블이 제공한 토마토 파스타 영상(270초)과 그 영상의 사람 검수 라벨 7개 그대로입니다(apps/cooking_app/src/lib/feed.web.ts). 사진은 각 단계 안의 한 장면.</aside>
+</section>
+
+<!-- 04b 로보터블 과제 -->
+<section class="slide" data-sec="12" data-name="로보터블의 과제" data-part="01 배경">
+  <aside class="script">로보터블이 낸 과제는 영상 한 편을 네 단계로 좁혀 가는 것이었습니다. → 먼저 가벼운 계산으로 장면이 바뀔 만한 후보를 찾고, → 그 후보 주변 장면만 골라, → 고른 장면만 AI가 무슨 동작인지, 무슨 재료인지 읽고, → 단계와 경계를 확정해 이름까지 붙입니다. → 평가는 사람이 나눈 경계와 비교해, 얼마나 찾았는지, 얼마나 정확한지, 몇 장을 읽었는지로 합니다.</aside>
+  <h2 class="t2 kt">로보터블이 낸 과제, <span class="mk">영상 한 편을 네 단계로</span></h2>
+  <div class="abs funnel" style="left:120px;right:120px;top:260px">
+    <div class="fk-g"><i style="left:15.56%"></i><i style="left:44.44%"></i><i style="left:74.07%"></i></div>
+    <div class="fk-r" data-b="1"><div class="fk-l"><b class="m">S1</b><p>후보 찾기</p><span>가벼운 계산으로 바뀔 만한 곳</span></div><div class="fk-v"><div class="fk-tl"><i class="" style="left:3.33%"></i><i class="" style="left:11.11%"></i><i class="pk" style="left:15.56%"></i><i class="" style="left:21.48%"></i><i class="" style="left:28.52%"></i><i class="" style="left:35.56%"></i><i class="pk" style="left:44.44%"></i><i class="" style="left:48.52%"></i><i class="" style="left:55.56%"></i><i class="" style="left:64.07%"></i><i class="pk" style="left:74.07%"></i><i class="" style="left:84.44%"></i><i class="" style="left:92.96%"></i></div><p class="fk-cap m">0:00</p><p class="fk-cap m r">4:30</p></div></div>
+    <div class="fk-r" data-b="2"><div class="fk-l"><b class="m">S2</b><p>장면 고르기</p><span>후보 주변만 촘촘하게</span></div><div class="fk-v"><div class="fk-th"><figure style="left:15.56%"><video class="clip" src="assets/video/clips/pasta_42.mp4" muted playsinline loop preload="auto"></video><figcaption class="m">0:42</figcaption></figure><figure style="left:44.44%"><video class="clip" src="assets/video/clips/pasta_120.mp4" muted playsinline loop preload="auto"></video><figcaption class="m">2:00</figcaption></figure><figure style="left:74.07%"><video class="clip" src="assets/video/clips/pasta_200.mp4" muted playsinline loop preload="auto"></video><figcaption class="m">3:20</figcaption></figure></div></div></div>
+    <div class="fk-r" data-b="3"><div class="fk-l"><b class="m">S3</b><p>AI 판독</p><span>고른 장면만 읽기</span></div><div class="fk-v"><div class="fk-rd"><span style="left:15.56%">무슨 동작? 무슨 재료?</span><span style="left:44.44%">무슨 동작? 무슨 재료?</span><span style="left:74.07%">무슨 동작? 무슨 재료?</span></div></div></div>
+    <div class="fk-r hot" data-b="4"><div class="fk-l"><b class="m">S4</b><p>구간 확정</p><span>단계와 경계, 이름까지</span></div><div class="fk-v"><div class="fk-sg"><i style="left:0.00%;width:15.56%"><b class="m">1</b></i><i style="left:15.56%;width:10.74%"><b class="m">2</b></i><i style="left:26.30%;width:18.15%"><b class="m">3</b></i><i style="left:44.44%;width:5.93%"><b class="m">4</b></i><i style="left:50.37%;width:6.67%"><b class="m">5</b></i><i style="left:57.04%;width:17.04%"><b class="m">6</b></i><i style="left:74.07%;width:25.93%"><b class="m">7</b></i></div></div></div>
+    <div class="evalrow" data-b="5"><p>평가</p><span>얼마나 찾았나 <small>재현율</small></span><span>얼마나 정확한가 <small>경계 오차</small></span><span>몇 장을 읽었나 <small>판독 프레임 수</small></span></div>
+  </div>
+  <aside class="notes">기업 과제를 한 장으로. 같은 파스타 영상이 S1(후보 표시) → S2(후보 주변 장면만) → S3(AI가 읽기) → S4(이름 붙은 7단계)로 좁혀지는 모습. 세로 점선이 같은 시점(0:42, 2:00, 3:20 = 사람이 나눈 경계)을 잇는다.
+뒤의 기술 부분이 각 단계에 해당: 색·임베딩 = S1, 묶음 사진 = S2, 27B = S3·S4. 평가 = 재현율, 경계 오차, 판독 프레임 수.</aside>
+</section>
+
+<!-- 08 영상은 귀하다 -->
+<section class="slide" data-sec="15" data-name="데이터" data-part="01 배경">
+  <aside class="script">로봇이 배울 요리 영상은 구하기 어렵고, 라벨에 사람 손이 많이 듭니다. 공개 데이터셋 Ego4D는 영상 1시간에 라벨 작업이 약 68시간 들었습니다. → 영상 1시간을 데이터로 만드는 데, 사람 시간이 68배 드는 셈입니다.</aside>
+  <h2 class="t2 kt">요리 영상 <b>1시간</b>에 드는 라벨 작업</h2>
+  <div class="abs hrace" style="left:160px;right:160px;top:340px">
+    <div class="hr"><p class="t3">영상</p><div class="trk"><i style="--w:1.47%"></i></div><p class="m t2">1<span class="t3">시간</span></p></div>
+    <div class="hr big" data-b="0"><p class="t3">라벨 작업</p><div class="trk"><i style="--w:100%"></i></div><p class="m t2 hl"><span class="count" data-to="68">0</span><span class="t3">시간</span></p></div>
+  </div>
+  <p class="abs t2 ctr" style="left:0;right:0;top:720px" data-b="0">영상 1시간을 데이터로 만드는 데, 사람이 <span class="hl">68배</span>의 시간을 씁니다</p>
+  <aside class="notes">로봇이 배울 만한 고정 시점·실제 조리 영상은 드물고, 라벨링에 사람 시간이 많이 든다.
+"좋은 로봇용 요리 영상이 부족하다"고 직접 말한 출처는 찾지 못함. 단정하지 말 것. 출처: Ego4D 논문, EPIC-KITCHENS.</aside>
+</section>
+
+<!-- 09 비용 -->
+<section class="slide" data-sec="26" data-name="데이터" data-part="01 배경" data-fx="bars">
+  <aside class="script">10분짜리 요리 영상 한 편을 로봇 데이터로 만든다고 해 볼게요. → 가장 싼 해외 외주로 찍고 라벨을 달아도 5천 원에서 2만 3천 원이 듭니다. 저희 서비스로 모으면 리워드 천 원에 AI가 단계를 나누는 비용 160원 정도, 합쳐 1,150원입니다. → 5배에서 20배 차이이고, 차이는 대부분 라벨링에서 납니다. 추정치이고, 리워드 지급은 아직 연결 전입니다.</aside>
+  <h2 class="t2 kt">10분 요리 영상 한 편을 <span class="hl">데이터</span>로 만드는 비용</h2>
+  <!-- 왼쪽: 쌓은 막대 (1px = 50원, 460px = 2.3만 원) -->
+  <div class="abs" style="left:120px;top:330px;width:1000px;height:560px;border-bottom:3px solid var(--ink)">
+    <div class="bar" style="left:80px;width:300px;height:14px"></div>
+    <div class="bar" style="left:80px;width:300px;height:94px;bottom:14px;background:#6b5443"></div>
+    <div class="bar" style="left:80px;width:300px;height:352px;bottom:108px;background:repeating-linear-gradient(135deg,rgba(107,84,67,.35) 0 10px,rgba(107,84,67,.12) 10px 20px)"></div>
+    <div class="bar accent" style="left:760px;width:220px;height:24px"></div>
+    <p class="abs t3" style="left:400px;bottom:0;color:var(--ink)" data-b="1"><b>수집</b> 700~2,100원</p>
+    <p class="abs t3" style="left:400px;bottom:60px;color:var(--ink)" data-b="1"><b>라벨링</b> 4,700원~2.1만 원</p>
+    <p class="abs t4" style="left:400px;bottom:300px" data-b="1">작업 시간과 단가에 따라</p>
+    <p class="abs t2 m" style="left:80px;top:30px" data-b="1">0.5~2.3<small class="u">만 원</small></p>
+    <p class="abs m hl" style="left:760px;bottom:120px;white-space:nowrap;font-size:48px;line-height:1.1" data-b="1">1,130~1,160<small class="u">원</small></p>
+    <p class="abs t3" style="left:80px;bottom:-60px;color:var(--ink)">가장 싼 해외 외주</p>
+    <p class="abs t3" style="left:760px;bottom:-60px;color:var(--ink);white-space:nowrap">쿠킹테이블 (리워드 + AI 판독)</p>
+  </div>
+  <!-- 오른쪽: 배수 요약 (차트 높이에 세로 가운데) -->
+  <div class="abs" style="left:1300px;top:330px;width:500px;height:560px;border-left:3px solid var(--line);padding-left:56px;display:flex;flex-direction:column;justify-content:center" data-b="2">
+    <p class="t3" style="color:var(--muted);margin-bottom:12px">외주와 비교하면</p>
+    <p class="m hl" style="font-size:160px;line-height:1;white-space:nowrap">5~20<small class="u" style="font-size:.4em">배</small></p>
+    <p class="t3" style="color:var(--ink);margin-top:20px">차이는 대부분 <b>라벨링</b>에서</p>
+  </div>
+  <aside class="notes">내역(지혁님 쪽지 2026-11-13 14:56, 계획 문서의 "1,200원, 4~19배"는 반올림 값이라 쪽지의 범위를 씀): 수집 약 700~2,100원(1인칭 촬영 플랫폼 시간당 $3~9) vs 1,000원(승인 영상 리워드, 설계값) / 라벨링 약 4,700원~2.1만 원(영상 1분당 8~15분 작업 × 시간당 $2.5~6) vs 약 130~160원(학습한 27B가 판독·묶기·이름, 10분 영상 약 188초 × A100 PCIe $1.79~SXM $2.19/시간, 한 편씩). 라벨링만 보면 약 30~130배 차이.
+참고: Claude 3호출 방식이면 판독 약 250~390원. 가정: 1달러 1,400원, 관리·검수 비용 제외(검수 단계마다 20~40% 추가된다는 업체 자료). 이전 기준(미국 마켓 수집 + 한국 최저시급 라벨링)은 3.5~4.7만 원이었음.
+"한 편씩 처리 기준 160원"으로 말하기. 여러 편 동시 처리는 더 쌀 수 있지만 최종 27B로는 재지 않음. 4비트 판(편당 약 20원)은 재료 0.77→0.61로 떨어져 채택 안 함(-725). 3초 간격 기준이라 1초 간격(4-24)으로 확정되면 다시 계산.
+수집만 보면 인도 촬영이 우리 리워드와 비슷하거나 더 쌈. 차이는 라벨링에서 난다고 말하기.</aside>
+</section>
+
+<!-- 06 빈 팬 -->
+<section class="slide nochrome" data-sec="10" data-name="프로젝트 배경" data-part="01 배경">
+  <aside class="script">그런데 요리하는 사람에게도 비슷한 고민이 있습니다. 맛있게 만들어도, 끝나고 나면 남는 건 빈 팬뿐이죠. 어떻게 만들었는지는 기록으로 남지 않습니다.</aside>
+  <div class="bleed kb"><img src="assets/hero-pan.jpg" alt="요리를 마친 뒤 비어 있는 프라이팬"></div>
+  <div class="shade"></div>
+  <h2 class="abs t1 kt ctr" style="left:0;right:0;bottom:120px;color:#FBF6EC">맛있게 만들었는데,<br>남은 건 <span class="hl">빈 팬뿐</span></h2>
+  <aside class="notes">공감 포인트. 요리를 열심히 해도 기록이 남지 않는다.</aside>
+</section>
+
+<!-- 31b 수미상관 -->
+<section class="slide nochrome" data-sec="11" data-name="마무리">
+  <aside class="script">그래서 생각했습니다. 영상을 단계로 나누는 이 기술, 로봇만 쓰기엔 아깝지 않을까? 지금은 요리가 끝나면 빈 팬만 남지만, → 쿠킹테이블에서는 레시피가 남습니다.</aside>
+  <div class="abs" style="left:0;top:0;width:960px;height:1080px;overflow:hidden"><img src="assets/hero-pan.jpg" alt="빈 프라이팬" style="width:100%;height:100%;object-fit:cover;filter:grayscale(.6) brightness(.75)"></div>
+  <p class="abs t2 ctr" style="left:0;width:960px;top:880px;color:#FBF6EC">전에는, 빈 팬만</p>
+  <div class="phone fold" style="left:1180px;top:70px;width:520px;height:814px" data-b="1"><div class="scr"><img class="show" src="assets/app/v2/card.jpg" alt="불고기 레시피 카드"></div></div>
+  <p class="abs t2 ctr hl" style="left:960px;width:960px;top:960px" data-b="1">이제는, 레시피가 남습니다</p>
+  <aside class="notes">처음 '맛있게 만들었는데, 남은 건 빈 팬뿐' 장면으로 돌아와 짝을 맞춥니다. 클릭하면 오른쪽에 레시피 카드.</aside>
+</section>
+
+<!-- 12 쿠킹 / 테이블 -->
+<section class="slide" data-sec="13" data-name="미션" data-part="01 배경">
+  <aside class="script">저희 이름에 답이 있습니다. → 쿠킹, 주방에서는 영상을 단계로 나누는 파이프라인이 일하고, → 테이블, 식탁에서는 사람들이 모여 앱을 씁니다. 그럼 먼저 테이블부터 차려 볼까요?</aside>
+  <div class="abs ctr" style="left:180px;width:720px;top:250px" data-b="1">
+    <img src="assets/logo/wm_cooking.png" alt="쿠킹" style="height:280px;width:auto">
+    <div class="rule" style="margin:44px 60px 32px"></div>
+    <p class="t3" style="color:var(--muted)">주방에서 하는 일</p>
+    <p class="t2" style="margin-top:8px">영상을 단계로 나누는<br>파이프라인</p>
+  </div>
+  <div class="abs ctr" style="left:1020px;width:720px;top:250px" data-b="2">
+    <img src="assets/logo/wm_table.png" alt="테이블" style="height:280px;width:auto">
+    <div class="rule" style="margin:44px 60px 32px;background:var(--accent)"></div>
+    <p class="t3" style="color:var(--muted)">식탁에 모이는 일</p>
+    <p class="t2 hl" style="margin-top:8px">사람이 모여 쓰는<br>서비스</p>
+  </div>
+  <aside class="notes">서비스 이름으로 미션 설명: 쿠킹(주방) = 나누기, 테이블(식탁) = 모으기. 끝맺음: "그럼 먼저, 테이블부터 차려 볼까요?"</aside>
+</section>
+
+<!-- 10 순환 → 흐름 -->
+<section class="slide" data-sec="10" data-name="데이터" data-auto="1000" data-part="01 배경">
+  <aside class="script">사용자가 요리 영상을 올리면 → 레시피를 받습니다. → 틀린 단계를 고치면, → 그게 그대로 로봇의 학습 데이터가 됩니다. 물론 학습에 동의한 영상만 씁니다.</aside>
+  <h2 class="t2 kt">서비스가 곧 <span class="mk">데이터 수집 창구</span></h2>
+  <div class="abs dflow" style="left:120px;right:120px;top:320px">
+    <div class="cnode" data-b="0"><img src="assets/frames/step3.jpg" alt=""><p><b class="m">01</b>사용자가 요리 영상을 올리고</p></div>
+    <i class="da" data-b="1"></i>
+    <div class="cnode" data-b="1"><img src="assets/app/live_card.jpg" alt="" style="object-position:top"><p><b class="m">02</b>레시피를 받고</p></div>
+    <i class="da" data-b="2"></i>
+    <div class="cnode" data-b="2"><img src="assets/app/zoom_result.jpg" alt="" style="object-fit:contain;background:#fff;padding:12px 8px"><p><b class="m">03</b>틀린 단계를 고치면</p></div>
+    <i class="da" data-b="3"></i>
+    <div class="cnode hot" data-b="3"><img src="assets/robotable/yt_bQM5sXECdZs.jpg" alt=""><p><b class="m">04</b>로봇 학습 데이터로</p></div>
+  </div>
+  <p class="abs t2 ctr" style="left:0;right:0;top:760px" data-b="4">단, 학습에 <span class="hl">동의한 영상만</span> 씁니다</p>
+  <aside class="notes">사용자가 단계를 고치는 일은 본인 레시피 다듬기이자 로봇 데이터의 사람 검수. 학습에 동의한 영상만 데이터로.</aside>
+</section>
+
+<!-- 구간 표지: 서비스 -->
+<section class="slide nochrome sect vbg" data-sec="3" data-name="서비스">
+  <aside class="script">(미미와 &quot;서비스&quot; 한 마디. 클릭하고 바로 다음 장으로)</aside>
+  <video class="bgv" src="assets/video/bg_a.mp4" muted playsinline loop preload="auto"></video><div class="vshade"></div>
+  <p class="sect-k m">SECTION 02</p>
+  <h2 class="abs t1 ctr sect-w kc" style="left:0;right:0;top:450px">서비스</h2>
+</section>
+
+<!-- 14 기록하기 -->
+<section class="slide" data-sec="11" data-name="서비스" data-part="02 서비스" data-auto="1000">
+  <aside class="script">앱을 열면 → 오늘 무엇을 만드는지 묻습니다. → 요리하면서 찍거나 찍어 둔 영상을 고르면, → AI가 영상을 단계로 나눕니다. → 단계마다 이름과 시간이 붙습니다.</aside>
+  <h2 class="t2 kt">찍은 영상을 <span class="mk">단계별로</span> 나눕니다</h2>
+  <div class="abs row" style="left:200px;right:200px;top:285px;justify-content:space-between">
+    <div data-b="1" style="width:400px"><div class="phone fold" style="position:relative;width:380px;height:592px;margin:0 auto">
+<div class="scr"><img class="show" src="assets/app/v2/home.jpg" alt="홈 화면"></div></div><p class="t3 ctr" style="margin-top:20px;font-weight:800">오늘은 무엇을 만드세요?</p><p class="ctr" style="font-size:30px;color:var(--muted);margin-top:4px">앱을 여는 순간</p></div>
+    <div data-b="2" style="width:400px"><div class="phone fold" style="position:relative;width:380px;height:592px;margin:0 auto">
+<div class="scr"><img class="show" src="assets/app/v2/analyze.jpg" alt="요리 이름 확인 화면"></div></div><p class="t3 ctr" style="margin-top:20px;font-weight:800">찍거나 고른 영상</p><p class="ctr" style="font-size:30px;color:var(--muted);margin-top:4px">요리 이름 확인</p></div>
+    <div data-b="3" style="width:400px"><div class="phone fold" style="position:relative;width:380px;height:592px;margin:0 auto">
+<div class="scr"><img class="show" src="assets/app/v2/result.jpg" alt="단계 확인 화면"></div></div><p class="t3 ctr hl" style="margin-top:20px;font-weight:800">AI가 나눈 단계</p><p class="ctr" style="font-size:30px;color:var(--muted);margin-top:4px">단계마다 이름과 시간</p></div>
+  </div>
+  <div class="abs zoomcall" data-b="4" style="left:1260px;top:470px;width:520px"><img src="assets/app/v2/zoom_result.jpg" alt="AI가 나눈 단계 타임라인 확대"></div>
+  <aside class="notes">지혁님 계획 14쪽 '기록하기'. 화면마다 '사용자가 하는 일' 한 마디만. 시연과 겹치지 않게 여기서는 흐름만.
+화면: 운영 웹(k15e109.p.ssafy.io/app) 2026-11-13 캡처, 로보터블 제공 파스타 영상.</aside>
+</section>
+
+<!-- 15 결과 고치기 -->
+<section class="slide" data-sec="16" data-name="결과 고치기" data-part="02 서비스" data-auto="1000">
+  <aside class="script">여기가 가장 중요합니다. AI가 나눈 단계가 틀리면 사용자가 고칩니다. → 경계가 애매하면 앱이 후보 장면을 보여 주고, 사용자가 고릅니다. → 사용자에게는 레시피 다듬기지만, 이 한 장이 그대로 로봇 데이터의 검수가 됩니다.</aside>
+  <div class="phone" style="left:260px;top:90px"><div class="scr"><img class="show" src="assets/app/live_edit.jpg" alt="단계 고치기 화면"></div><div class="cam"></div><div class="btn"></div></div>
+  <div class="callbox" style="left:310px;top:525px;width:338px;height:91px" data-b="1"></div>
+  <svg aria-hidden="true" class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none"><path class="draw" style="--len:260" data-b="1" d="M648 570 L820 470" stroke="#c9440d" stroke-width="3"/></svg>
+  <div class="abs zoom" style="left:820px;top:360px;width:980px" data-b="1">
+    <img src="assets/app/live_edit_zoom.jpg" alt="이 단계가 시작되는 장면을 골라 주세요, 0:31 0:33 0:35 0:37 후보 장면">
+    <p class="t4 hl" style="margin-top:36px;font-weight:800">01 시작 장면 고르기</p>
+    <p class="t2" style="margin-top:8px">틀린 경계는 장면을 골라 고칩니다</p>
+    <p class="t3" style="margin-top:16px;color:var(--muted)" data-b="2">사람이 고른 이 한 장이, 로봇 데이터의 <span class="hl">검수</span>가 됩니다</p>
+  </div>
+  <aside class="notes">기업 명세서의 추가 기능 '사용자 확인 인터페이스'(불확실한 경계에 후보 프레임을 보여 주고 사용자가 고르게 함)를 앱에 넣은 것. 사용자에게는 내 레시피 다듬기, 우리에게는 사람 검수 후보(사람 검수 라벨로 자동 승격하지 않음).
+화면: 운영 웹 샘플 체험(미리 나눈 예시 단계) 2026-11-13 캡처.</aside>
+</section>
+
+<!-- 16 레시피가 남고, 나눈다 -->
+<section class="slide" data-sec="15" data-name="서비스" data-part="02 서비스" data-auto="1000">
+  <aside class="script">고치면 바로 레시피 카드 한 장이 남습니다. → 아까 본 빈 팬과 달리, 이번에는 요리가 끝나도 레시피가 남습니다. → 블로그 글, SNS 카드, 카페 후기 중에 골라 글을 만들고, → 9:16 숏폼으로 바로 올릴 수 있습니다.</aside>
+  <h2 class="t2 kt"><span class="hl">레시피</span>를 만들고 공유합니다</h2>
+  <div class="abs row" style="left:200px;right:200px;top:285px;justify-content:space-between">
+    <div data-b="0" style="width:400px"><div class="phone fold" style="position:relative;width:380px;height:592px;margin:0 auto">
+<div class="scr"><img class="show" src="assets/app/v2/card.jpg" alt="레시피 카드 화면"></div></div><p class="t3 ctr hl" style="margin-top:20px;font-weight:800">레시피 카드</p><p class="ctr" style="font-size:30px;color:var(--muted);margin-top:4px">고치면 바로 저장</p></div>
+    <div data-b="2" style="width:400px"><div class="phone fold" style="position:relative;width:380px;height:592px;margin:0 auto">
+<div class="scr"><img class="show" src="assets/app/v2/sns.jpg" alt="블로그 글 만들기 화면"></div></div><p class="t3 ctr" style="margin-top:20px;font-weight:800">공유 글 만들기</p><p class="ctr" style="font-size:30px;color:var(--muted);margin-top:4px">블로그 글 · 숏폼</p></div>
+    <div data-b="3" style="width:400px"><div class="phone fold" style="position:relative;width:380px;height:592px;margin:0 auto">
+<div class="scr"><img class="show" src="assets/app/v2/short.jpg" alt="숏폼 영상 화면"></div></div><p class="t3 ctr" style="margin-top:20px;font-weight:800">9:16 숏폼</p><p class="ctr" style="font-size:30px;color:var(--muted);margin-top:4px">YouTube Shorts · Instagram</p></div>
+  </div>
+  <div class="abs zoomcall" data-b="1" style="left:150px;top:400px;width:500px"><img src="assets/app/v2/zoom_card.jpg" alt="레시피 카드 단계 목록 확대"></div>
+  <aside class="notes">지혁님 계획 16쪽. 06의 빈 팬과 대비. 공유 글은 말투(초간단 자취, 감성 브이로그 등)도 고른다. 숏폼은 단계마다 움직임이 가장 큰 순간을 골라 잇는다.
+화면: 운영 웹 2026-11-13 캡처, 토마토 파스타 기록(로보터블 제공 영상).</aside>
+</section>
+
+<!-- 28 시연: 서비스 구간 끝에서 영상 올리기 (11/17 서비스 구간 끝, 기록장 장 뒤로 옮김) -->
+<section class="slide" data-sec="15" data-name="시연 · 올리기" data-part="02 서비스">
+  <aside class="script">요리가 끝났습니다. 방금 만든 파스타를 직접 올려 보겠습니다. (시연자에게) 부탁드릴게요. 영상을 올리면 분석에 5분쯤 걸립니다. → 그동안 이 영상 뒤에서 무슨 일이 일어나는지, 저희 기술을 먼저 보여 드리고, 시연 순서에서 결과를 함께 보겠습니다.
+- 시연 순서에서 분석이 아직이면: 33장 흐름을 먼저 설명하며 휴대폰 진행 알림을 보여 줌
+- 실패하면: 미리 녹화한 시연 영상과 미리 올려 둔 게시물로 전환</aside>
+  <img class="abs" src="assets/logo/logo_deck.png" alt="쿠킹테이블 로고" style="left:80px;top:359px;width:480px;height:auto">
+  <h2 class="abs t1" style="left:640px;right:120px;top:300px;line-height:1.2">방금 만든 요리,<br><span class="hl">지금</span> 올려 볼게요</h2>
+  <p class="abs t3" style="left:640px;right:120px;top:620px;color:var(--muted)" data-b="1">분석하는 5분 동안 기술을 먼저 보여 드리고, 결과는 시연 순서에서 함께 볼게요</p>
+  <aside class="notes">11/17 지혁님 결정: 이 장을 시연 구간에서 서비스 구간 끝(기록장 장 뒤)으로 옮김. 이때 요리가 끝나 있고, 분석에 약 5분이 걸려서 기술·결과 구간 동안 돌린다. 이 장 다음부터 시연 구간 결과 장(33장)까지 계획 시간은 약 3분 36초(이 장 15초 포함 약 3분 51초)라 5분보다 짧다.
+순서: 영상 올리기(이 장) → 기술·결과 구간 → 33장에서 휴대폰에 돌아온 결과를 띄우고 흐름 설명 → AI 결과 하나 직접 고치기 → YouTube·Instagram 게시 확인.
+[평가표] 발표자-시연자 전환: 시연자에게 넘기는 한 마디를 미리 정하기. 돌발 대비: 미리 녹화한 시연 영상과 미리 올려 둔 게시물 준비, 33장에서 분석이 아직이면 그 장의 흐름 그림으로 '지금 여기' 설명.</aside>
+</section>
+
+<!-- 구간 표지: 기술 -->
+<section class="slide nochrome sect vbg" data-sec="3" data-name="기술">
+  <aside class="script">(미미와 &quot;기술&quot; 한 마디)</aside>
+  <video class="bgv" src="assets/video/bg_robot_e.mp4" muted playsinline loop preload="auto"></video><div class="vshade"></div>
+  <p class="sect-k m">SECTION 03</p>
+  <h2 class="abs t1 ctr sect-w kc" style="left:0;right:0;top:450px">기술</h2>
+</section>
+
+<!-- 14 세 가지 방법 -->
+<section class="slide" data-sec="12" data-name="방법">
+  <aside class="script">영상을 단계로 나누는 방법을 조사해서 세 가지로 좁혔고, 셋 다 해 봤습니다. → 색을 보는 방법, → 장면의 의미를 보는 방법, → 그리고 장면을 보고 말로 설명하는 방법입니다.</aside>
+  <h2 class="t2 kt">영상을 단계로 나누는 방법, <span class="mk">세 가지</span>를 시도했습니다</h2>
+  <div class="abs stair" style="left:120px;right:120px;top:270px;height:680px">
+    <div class="st" data-b="1" style="--h:78%"><p class="m n">01</p><p class="nm">색 히스토그램</p><p class="sees">색이 바뀌는 순간</p><p class="out">경계 후보</p><div class="viz"><svg viewBox="0 0 440 172" width="100%" height="120" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0,114.3 L2.2,91.9 L4.4,65.0 L6.6,43.5 L8.8,56.1 L11.1,53.5 L13.3,57.4 L15.5,69.7 L17.7,69.3 L19.9,60.6 L22.1,65.9 L24.3,72.8 L26.5,79.4 L28.7,91.1 L31.0,96.1 L33.2,93.5 L35.4,95.3 L37.6,92.8 L39.8,88.2 L42.0,94.6 L44.2,96.6 L46.4,95.1 L48.6,93.5 L50.9,97.1 L53.1,98.0 L55.3,94.7 L57.5,96.0 L59.7,99.9 L61.9,102.0 L64.1,90.0 L66.3,90.6 L68.5,86.3 L70.8,76.7 L73.0,64.3 L75.2,64.8 L77.4,67.7 L79.6,68.7 L81.8,53.8 L84.0,53.1 L86.2,53.4 L88.4,52.7 L90.7,52.5 L92.9,75.6 L95.1,81.5 L97.3,86.9 L99.5,74.4 L101.7,68.9 L103.9,71.1 L106.1,62.2 L108.3,56.6 L110.6,68.4 L112.8,60.9 L115.0,58.3 L117.2,63.9 L119.4,71.1 L121.6,68.9 L123.8,83.7 L126.0,84.9 L128.2,92.4 L130.5,93.8 L132.7,90.6 L134.9,77.4 L137.1,67.0 L139.3,69.8 L141.5,72.2 L143.7,80.7 L145.9,97.6 L148.1,108.5 L150.4,106.0 L152.6,106.7 L154.8,106.3 L157.0,106.8 L159.2,109.5 L161.4,111.1 L163.6,109.6 L165.8,104.7 L168.0,98.9 L170.3,88.1 L172.5,85.1 L174.7,81.8 L176.9,82.3 L179.1,69.1 L181.3,69.6 L183.5,75.0 L185.7,75.5 L187.9,74.9 L190.2,87.6 L192.4,92.0 L194.6,81.6 L196.8,82.7 L199.0,60.8 L201.2,60.7 L203.4,39.7 L205.6,41.7 L207.8,39.8 L210.1,63.1 L212.3,63.5 L214.5,76.6 L216.7,79.6 L218.9,63.4 L221.1,52.5 L223.3,39.7 L225.5,39.0 L227.7,33.0 L229.9,44.8 L232.2,50.6 L234.4,55.7 L236.6,45.6 L238.8,31.3 L241.0,21.1 L243.2,23.7 L245.4,18.0 L247.6,30.6 L249.8,52.2 L252.1,69.6 L254.3,72.3 L256.5,85.5 L258.7,89.1 L260.9,83.5 L263.1,82.7 L265.3,72.8 L267.5,62.6 L269.7,61.0 L272.0,57.1 L274.2,50.3 L276.4,49.4 L278.6,55.9 L280.8,56.4 L283.0,60.3 L285.2,64.9 L287.4,63.8 L289.6,65.0 L291.9,56.8 L294.1,48.5 L296.3,23.8 L298.5,22.6 L300.7,14.8 L302.9,29.0 L305.1,40.6 L307.3,70.1 L309.5,87.0 L311.8,101.5 L314.0,102.3 L316.2,95.9 L318.4,82.8 L320.6,74.6 L322.8,60.3 L325.0,36.9 L327.2,37.3 L329.4,40.4 L331.7,12.0 L333.9,14.3 L336.1,34.8 L338.3,40.9 L340.5,50.7 L342.7,78.3 L344.9,84.7 L347.1,86.0 L349.3,94.2 L351.6,93.0 L353.8,93.3 L356.0,95.1 L358.2,87.1 L360.4,75.8 L362.6,62.9 L364.8,50.2 L367.0,52.2 L369.2,59.0 L371.5,66.2 L373.7,75.0 L375.9,94.5 L378.1,98.4 L380.3,101.0 L382.5,101.7 L384.7,107.9 L386.9,108.0 L389.1,88.9 L391.4,82.2 L393.6,72.3 L395.8,59.1 L398.0,41.5 L400.2,33.9 L402.4,21.4 L404.6,29.4 L406.8,39.7 L409.0,45.4 L411.3,63.3 L413.5,70.6 L415.7,71.0 L417.9,56.7 L420.1,62.2 L422.3,61.5 L424.5,73.6 L426.7,65.7 L428.9,72.7 L431.2,78.2 L433.4,78.1 L435.6,75.2 L437.8,94.0 L440.0,111.3" fill="none" stroke="#2E1F14" stroke-width="3" stroke-linejoin="round"/><line x1="68.4" y1="150" x2="68.4" y2="168" stroke="#c9440d" stroke-width="5"/><line x1="115.7" y1="150" x2="115.7" y2="168" stroke="#c9440d" stroke-width="5"/><line x1="195.6" y1="150" x2="195.6" y2="168" stroke="#c9440d" stroke-width="5"/><line x1="221.6" y1="150" x2="221.6" y2="168" stroke="#c9440d" stroke-width="5"/><line x1="251.0" y1="150" x2="251.0" y2="168" stroke="#c9440d" stroke-width="5"/><line x1="325.9" y1="150" x2="325.9" y2="168" stroke="#c9440d" stroke-width="5"/></svg><p class="cap">실제 색 변화 · <b>주황</b> = 사람 경계</p></div></div>
+    <div class="st" data-b="2" style="--h:90%"><p class="m n">02</p><p class="nm">임베딩</p><p class="sees">하는 일이 바뀌는 순간</p><p class="out">경계 후보</p><div class="viz"><div class="sim"><img src="assets/frames/step2.jpg" alt=""><span class="eq">≈</span><img src="assets/frames/step3.jpg" alt=""><span class="ne">≠</span><img src="assets/frames/step5.jpg" alt=""></div><p class="cap">볶기 ≈ 볶기, 볶기 ≠ 끓이기 (개념도)</p></div></div>
+    <div class="st hot" data-b="3" style="--h:100%"><p class="m n">03</p><p class="nm">VLM 파인튜닝</p><p class="sees">장면을 보고 말로</p><p class="out">단계 이름과 시간</p><div class="viz"><div class="minisheet"><img src="assets/sheet/f108.jpg" alt=""><img src="assets/sheet/f111.jpg" alt=""><img src="assets/sheet/f114.jpg" alt=""><img src="assets/sheet/f117.jpg" alt="" class="hit"><img src="assets/sheet/f120.jpg" alt=""><img src="assets/sheet/f123.jpg" alt=""><img src="assets/sheet/f126.jpg" alt=""><img src="assets/sheet/f129.jpg" alt=""><img src="assets/sheet/f132.jpg" alt=""><img src="assets/sheet/f135.jpg" alt=""><img src="assets/sheet/f138.jpg" alt=""><img src="assets/sheet/f141.jpg" alt=""></div><p class="cap"><b>1:57</b> add · beef → 소고기 넣고 볶기</p></div></div>
+  </div>
+  <aside class="notes">카드 아래 그림: 01은 파스타 영상(로보터블 제공, 4:30)을 1.35초 간격으로 뽑아 HSV 색 분포 차이를 잰 실제 곡선(5칸 평균). 봉우리 125·138·151·185·204·247초가 사람 경계 120·136·154·200초와 가깝고, 색이 비슷한 42·71초는 놓친다 → 다음 장으로. 02는 개념도(실제 임베딩 값 아님). 03은 28장과 같은 27B 실제 출력.
+클릭마다 카드가 돌아 하나씩 앞으로 옵니다. 점점 더 잘 보게 되는 순서: 색 → 장면의 의미 → 장면과 언어.
+03 = Qwen3.5-27B에 어댑터 하나를 학습(11/13 팀 결정). 운영 앱은 11/14부터 우리 GPU의 27B로 판독하지만 기본 모델(FP8)이고, 학습한 어댑터는 아직 운영 전(마디 4-23·4-30). '학습한 모델이 앱에 들어갔다'고 말하지 않기.</aside>
+</section>
+
+<!-- 15 색 히스토그램 원리 -->
+<section class="slide" data-sec="11" data-part="시도① 색 히스토그램" data-name="방법 1 · 색 히스토그램" data-auto="1000">
+  <aside class="script">처음엔 색을 봤습니다. 기름만 있던 팬에 → 양파와 베이컨이 들어가면 색이 확 바뀌죠. 이 순간을 단계가 바뀐 곳으로 봅니다. 재료 넣는 순간은 잘 잡았습니다.</aside>
+  <h2 class="t2 kt">재료가 들어가 색이 확 바뀌면, <span class="mk">단계가 바뀐 것</span></h2>
+  <div class="abs row" style="left:120px;right:120px;top:270px;gap:60px;align-items:center">
+    <div style="flex:1" data-b="0"><div class="photo" style="position:relative;height:540px"><video class="clip" src="assets/video/clips/pasta_20_hd.mp4" muted playsinline loop preload="auto"></video></div><p class="t2" style="margin-top:20px"><span class="m hl">0:20</span> 기름 데우기</p></div>
+    <p class="m t1 hl" data-b="1">→</p>
+    <div style="flex:1" data-b="1"><div class="photo" style="position:relative;height:540px"><video class="clip" src="assets/video/clips/pasta_100_hd.mp4" muted playsinline loop preload="auto"></video></div><p class="t2" style="margin-top:20px"><span class="m hl">1:40</span> 양파·버섯·베이컨 볶기</p></div>
+  </div>
+  <aside class="notes">장면마다 어떤 색이 얼마나 있는지 세서 색 구성이 확 바뀌는 순간을 단계가 바뀐 곳으로 봅니다. 재료 넣는 순간을 잘 잡습니다.
+비유: 옷 색깔로 사람 구분하기. 사진은 실제 파스타 영상 장면.</aside>
+</section>
+
+<!-- 16 히스토그램 한계 -->
+<section class="slide" data-sec="8" data-part="시도① 색 히스토그램" data-name="방법 1 · 한계">
+  <aside class="script">그런데 젓기나 뒤집기는 색이 그대로입니다. → 필라프 영상에서 이런 경계가 23개 있었는데 하나도 못 잡았습니다.</aside>
+  <h2 class="t2 kt">젓기·뒤집기는 색이 그대로라 <span class="mk">못 잡습니다</span></h2>
+  <div class="abs row" style="left:120px;top:300px;gap:24px" data-b="0">
+    <div class="photo" style="position:relative;width:580px;height:470px"><video class="clip" src="assets/video/clips/pasta_165_hd.mp4" muted playsinline loop preload="auto"></video></div>
+    <div class="photo" style="position:relative;width:580px;height:470px"><video class="clip" src="assets/video/clips/pasta_190_hd.mp4" muted playsinline loop preload="auto"></video></div>
+  </div>
+  <p class="abs t2" style="left:120px;top:800px;width:1184px" data-b="0">2:45와 3:10, 하는 일은 바뀌어도 색은 거의 같음</p>
+  <p class="abs m giant" style="left:1360px;top:300px" data-b="1"><span class="hl">0</span><span class="t1" style="color:var(--muted)"> / 23</span></p>
+  <p class="abs t3" style="left:1370px;top:580px;width:440px;font-weight:700" data-b="1">뒤집기·젓기 경계 23개 중<br>색으로 찾은 수</p>
+  
+  <aside class="notes">근거 그림: fig5_timeline_2.png (experiments/boundary_detection/20261020_s1bench_unified/report/figures/). 주황 X가 놓친 정답 경계.</aside>
+</section>
+
+<!-- 17 임베딩 -->
+<section class="slide" data-sec="17" data-name="방법 2 · 임베딩" data-part="시도② 임베딩" data-fx="dumbbell" data-auto="1000">
+  <aside class="script">무엇을 하는 장면인지로 보면 경계를 더 잘 찾습니다. 색과 움직임 특징 0.517에서 임베딩과 구간 나누기 0.586으로, → 같은 조건에서 13% 더 맞혔습니다. 다만 어디서 바뀌는지는 알려 줘도, 그 단계가 무엇인지 이름은 붙여 주지 못합니다.</aside>
+  <h2 class="t2 kt">'무엇을 하는 장면인지'로 보면<br>경계를 <span class="hl">더 잘</span> 찾습니다</h2>
+  <div class="abs dumb" data-a="33.50" data-b2="68.00" style="left:160px;right:160px;top:520px;height:220px">
+    <div class="axis"></div><span class="tk" style="left:0.00%">0.45</span><span class="tk" style="left:25.00%">0.50</span><span class="tk" style="left:50.00%">0.55</span><span class="tk" style="left:75.00%">0.60</span><span class="tk" style="left:100.00%">0.65</span>
+    <div class="dline"></div>
+    <div class="dot da" style="left:33.50%"><p class="t4">색·움직임 특징</p><p class="t2 m">0.517</p></div>
+    <div class="dot db" style="left:68.00%"><p class="t4 hl">임베딩 + 구간 나누기</p><p class="t2 m hl"><span class="dcount" data-to="0.586" data-dec="3">0.517</span></p></div>
+  </div>
+  <p class="abs t2 ctr" style="left:0;right:0;top:800px" data-b="1">같은 조건에서 경계를 <span class="hl">13% 더</span> 맞혔습니다</p>
+  <aside class="notes">수치: 지혁님 발표 계획 rev35(22쪽) — 임베딩(Gemma·KTS) 0.586, 색·움직임 특징(PMSC) 0.517, CLIP·KTS 0.507, 일정 간격 0.279. PMSC는 색과 움직임을 함께 보는 방법이라 순수 색 히스토그램과 같지 않음. AI가 장면을 '하는 일'의 숫자 묶음으로 요약 → 옆 장면과 갑자기 달라지는 곳이 경계. 비유: '하는 행동으로 사람 구분하기'.
+출처: experiments/boundary_detection/20261020_s1bench_unified/report/body.md</aside>
+</section>
+
+<!-- 17b 59가지 방법 -->
+<section class="slide" data-sec="21" data-name="방법 1·2 · 비교" data-part="시도①② 59가지 비교" data-auto="1000">
+  <aside class="script">색과 임베딩만 해 본 게 아닙니다. 59가지 방법을 사람이 검수한 영상 32편, 경계 419개로 비교했습니다. → 임베딩은 재료 넣기와 소스 붓기를, → 뒤집기는 둘 다 잘 못 잡았습니다. → 소금, 후추처럼 조금 넣는 순간은 어떤 방법도 우연 수준이었습니다. 그래서 장면을 직접 읽는 단계가 필요했습니다.</aside>
+  <h2 class="t2 kt">59가지 방법을 사람 라벨로 비교하니, <span class="mk">잡는 장면이 달랐습니다</span></h2>
+  <div class="abs famgrid" style="left:120px;right:120px;top:290px">
+    <div class="fh"><span></span><p class="t3"><b>임베딩</b> 무엇을 하는 장면인지</p><p class="t3"><b>색 히스토그램</b> 색·질감 변화</p></div>
+    <div class="fr" data-b="1"><p class="t2">재료 넣기</p><div class="fb win"><i style="width:79%"></i><b>0.79</b></div><div class="fb"><i style="width:51%"></i><b>0.51</b></div></div>
+    <div class="fr" data-b="2"><p class="t2">소스·기름 붓기</p><div class="fb win"><i style="width:83%"></i><b>0.83</b></div><div class="fb"><i style="width:60%"></i><b>0.60</b></div></div>
+    <div class="fr" data-b="3"><p class="t2">뒤집기</p><div class="fb"><i style="width:40%"></i><i class="rg" style="left:40%;width:5%"></i><b>0.40~0.45</b></div><div class="fb"><i style="width:43%"></i><b>0.43</b></div></div>
+    <div class="fr" data-b="4"><p class="t2">불 켜기·예열</p><div class="fb win"><i style="width:49%"></i><i class="rg" style="left:49%;width:6%"></i><b>0.49~0.55</b></div><div class="fb"><i style="width:40%"></i><i class="rg" style="left:40%;width:1%"></i><b>0.40~0.41</b></div></div>
+    <div class="fr miss" data-b="5"><p class="t2">소금·후추 조금</p><p class="t3 span2">어떤 방법도 0.25~0.41, 우연 수준</p></div>
+  </div>
+  <aside class="notes">화면 출처 줄 원문: 값 = 사람이 표시한 경계 ±3초 안에 후보가 있던 비율(계열 평균, 분당 후보 4개). 사람 검수 영상 32편, 경계 419개. 같은 수를 고르게 뿌린 우연 수준은 사건마다 0.17~0.48
+기본 계열: 기준선 2, Gemma 임베딩 22, CLIP 4, 색·질감 17, 픽셀 움직임 14 = 59개.
+임베딩은 팬 안 내용물이 바뀌는 순간, 움직임은 손동작을 잡는다. 양념 투입은 S1으로 기대할 수 없다 → 그래서 S3에서 직접 읽어야 한다.
+같은 예산에서 섞으면 손해: Gemma·KTS 4개 0.730 vs Gemma 2 + 차분 2 0.635.
+뒤집기 18개 중 17개가 필라프3 한 편(스프레드시트). 출처: experiments/boundary_detection/20261020_s1bench_unified/report/body.md 5절.</aside>
+</section>
+
+<!-- P23-2 호출이 늘었다 -->
+<section class="slide" data-sec="22" data-name="시간·비용" data-part="시도①② 시간·비용" data-auto="1000">
+  <aside class="script">방법 1·2를 조합할수록, 라벨 품질을 지키려면 큰 AI에게 결과를 다시 확인받아야 했습니다. → 판독에 한 번, → 재확인에 또 한 번, → 틀리면 다시 읽기까지. 확인 비용은 판독의 7배가 됐습니다. 그래서 유료 모델을 계속 부르는 대신, 우리가 직접 돌리는 공개 모델을 가르치기로 했습니다.</aside>
+  <h2 class="t2 kt">품질을 지킬수록, <span class="mk">호출이 늘었습니다</span></h2>
+  <div class="abs calls4" style="left:120px;top:300px;width:900px">
+    <div class="cl" data-b="0"><b>후보 찾기</b><span>색·임베딩</span></div>
+    <div class="cl" data-b="1"><b>큰 AI 판독</b><i>호출 +1</i></div>
+    <div class="cl" data-b="2"><b>큰 AI 재확인</b><i>호출 +1</i></div>
+    <div class="cl hot" data-b="3"><b>틀리면 다시 읽기</b><i>호출 +1</i></div>
+  </div>
+  <div class="abs nums3" style="left:1100px;right:120px;top:300px;height:512px;justify-content:space-between" data-b="4">
+    <div><p class="m hl">약 7<small>배</small></p><span>품질 확인 비용 (판독 대비)</span></div>
+    <div><p class="m">약 12,700<small>회</small></p><span>사흘 실험 동안 큰 AI 호출</span></div>
+  </div>
+  <aside class="notes">지혁님 계획 23-2. 근거: 708 보고서(편당 Sonnet 호출 3번, 편당 약 $0.11, 비용의 83%가 판독, 300달러로 약 2,650편), 교차 확인 실험 하나에 Opus 2,577회(24클립 449구간, 정가 환산 $53). 11/17 화면에서 뺀 121초(10분 영상)는 임베딩 35.5초 + Luna 판독·묶기 85.6초로 재확인·다시 읽기가 빠진 값(S15P31E109-483, 435 폴더 day4_e2e). 지금 앱(27B, 1초 간격)은 영상 1분당 약 40~90초라 시간 비교는 하지 않는다.
+7배 계산(11/17 수정, 이전 14배는 길이가 다른 값을 나눈 것): 품질 확인 = 10분 영상 약 80구간 × Opus 구간당 $0.0196 ≈ $1.57(S15P31E109-697). Sonnet 판독 = 23편 편당 $0.1134 × 23 ÷ 94.5분 = 분당 $0.0276, 그중 판독 83% → 10분 약 $0.23(708). $1.57 ÷ $0.23 ≈ 7배. 이전 14배는 10분 기준 $1.6을 23편 평균(약 4분) 편당 $0.113으로 나눈 값. 앱 세 번 호출 전체($0.28) 대비로는 약 6배.
+전환 대사로 다음 장(공개 모델)으로 넘어간다.</aside>
+</section>
+
+<!-- 19 공개 모델 -->
+<section class="slide" data-sec="22" data-name="방법 3 · VLM 파인튜닝" data-part="시도③ VLM 학습" data-auto="1000">
+  <aside class="script">장면을 보고 말로 설명하는 AI를 VLM이라고 합니다. → 처음 앱은 유료 Claude를 영상마다 세 번 불러서, 테스터 100명이면 API 한도에 금방 막힙니다. → 그래서 그 일을 우리 GPU의 공개 모델 Qwen3.5-27B에게 가르쳤습니다. → 운영 앱도 11월 14일부터 27B로 돌아갑니다.</aside>
+  <h2 class="t2 kt">유료 AI가 하던 일을, <span class="hl">우리가 돌리는 공개 AI</span>에게</h2>
+  <div class="abs mv" style="left:120px;right:120px;top:270px">
+    <div class="mvbox ext" data-b="1"><p class="k">처음 앱</p><p class="nm">Claude</p><p class="ds">외부 API, 부를 때마다 비용</p><p class="calls"><i></i><i></i><i></i><span>영상당 3번 호출</span></p></div>
+    <div class="mvarr" data-b="2"><span>답을 보고 배워서</span><i></i></div>
+    <div class="mvbox own" data-b="2"><p class="k">우리 GPU 한 장</p><p class="nm">Qwen3.5-27B</p><p class="ds">공개 모델, 파라미터 270억 개</p><span class="adp">+ 어댑터</span></div>
+  </div>
+  <div class="abs chips3" style="left:0;right:0;top:760px" data-b="3"><div><b class="m">27B</b><span>공개 VLM</span></div><div><b class="m">1<small class="u">개</small></b><span>어댑터 하나로 세 가지 일</span></div><div><b class="m hl">0<small class="u">회</small></b><span>외부 API 호출</span></div></div>
+  <aside class="notes">300달러는 팀 유료 API 한도. 하루 300편이면 약 9일, 100편이면 약 26일에 소진(편당 정가 환산 0.113달러, 마디 4-7 S15P31E109-701 results.md).
+질문 대비: 포드를 하루 종일 켜 두는 비용(하루 약 21~43달러)이 API 비용보다 작다고는 말하지 않기. 핵심은 '호출 수 한도에 묶이지 않는다'.
+출처: docs/experiment-tree/20261111/TREE.md(11/12 22:40 2B 접음, 11/13 10:20 어댑터 하나 결정), 지혁님 발표 계획 24쪽.</aside>
+</section>
+
+<!-- 22 선생과 학생 -->
+<section class="slide" data-sec="17" data-name="학습 방법" data-part="시도③ VLM 학습" data-auto="1000">
+  <aside class="script">가르친 방법은 선생과 학생입니다. → 선생은 처음 앱이 쓰던 Claude입니다. → 학생 27B에게 앱과 똑같은 묶음 사진을 주고, → 같은 형식으로 답하게 한 뒤, → 선생 답과 비교해 고치며 배우게 했습니다. 선생 답은 사람이 검수한 정답은 아닙니다.</aside>
+  <h2 class="t2 kt">선생의 답안으로 <span class="hl">학생</span>을 가르쳤습니다</h2>
+  <div class="abs ts" style="left:120px;right:120px;top:250px">
+    <div class="tcard" data-b="1"><img class="who" src="assets/mimi/07_teacher.png" alt=""><span class="tag">선생</span><p class="nm" style="font-size:60px;white-space:nowrap">Claude Sonnet</p><p class="ds">판독, 단계 묶기,<br>한국어 이름까지 답합니다</p></div>
+    <i class="arr" data-b="2"></i>
+    <div class="tcard" data-b="2"><div class="who stack3"><img src="assets/sheet/f108.jpg" alt=""><img src="assets/sheet/f117.jpg" alt=""><img src="assets/sheet/f126.jpg" alt=""></div><span class="tag">문제</span><p class="nm">묶음 사진</p><p class="ds">3초마다 1장,<br>12장씩 한 장에</p></div>
+    <i class="arr" data-b="3"></i>
+    <div class="tcard hot" data-b="3"><img class="who" src="assets/mimi/08_student.png" alt=""><span class="tag">학생</span><p class="nm">27B</p><p class="ds">앱이 받는 형식 그대로<br>세 가지 답을 씁니다</p></div>
+  </div>
+  <div class="abs ctr grade" style="left:0;right:0;top:880px" data-b="4"><span class="m">채점</span>선생의 답과 비교해 어댑터를 고칩니다 <small>(선생의 답은 사람이 검수한 정답이 아님)</small></div>
+  <aside class="notes">다음 장에서 학습 비용을 숫자 하나로 보여 줍니다.
+선생 호출: Sonnet 5.5 판독 195회(4-15) + 묶기·이름 130회(4-22), 구독 사용이라 실제 청구 없음.
+출처: experiments/boundary_detection/20261112_S15P31E109-716_27b_sonnet_distill/, 20261113_S15P31E109-731_27b_grouping/</aside>
+</section>
+
+<!-- 22c 학생의 실제 답 -->
+<section class="slide" data-sec="17" data-part="시도③ VLM 학습" data-name="학습 방법" data-auto="1000">
+  <aside class="script">이게 학생이 실제로 쓴 답입니다. 팀이 찍은 불고기 영상의 묶음 사진 한 장입니다. → 사진마다 동작과 재료를 읽다가, 1분 57초에 소고기를 붓는 장면을 잡습니다. → 그 자리가 단계 경계가 되고, → 한국어로 '소고기 넣고 볶기'라는 이름이 붙습니다.</aside>
+  <h2 class="t2 kt">학생이 쓴 실제 답, <span class="mk">소고기가 들어간 순간</span>이 경계</h2>
+  <div class="abs sheet" style="left:120px;top:360px" data-b="0"><div class="sc"><video class="clip" src="assets/video/clips/bulgogi_108.mp4" muted playsinline loop preload="auto"></video><span class="m">1:48</span></div><div class="sc"><video class="clip" src="assets/video/clips/bulgogi_111.mp4" muted playsinline loop preload="auto"></video><span class="m">1:51</span></div><div class="sc"><video class="clip" src="assets/video/clips/bulgogi_114.mp4" muted playsinline loop preload="auto"></video><span class="m">1:54</span></div><div class="sc hot" data-b="1"><video class="clip" src="assets/video/clips/bulgogi_117.mp4" muted playsinline loop preload="auto"></video><span class="m">1:57</span></div><div class="sc"><video class="clip" src="assets/video/clips/bulgogi_120.mp4" muted playsinline loop preload="auto"></video><span class="m">2:00</span></div><div class="sc"><video class="clip" src="assets/video/clips/bulgogi_123.mp4" muted playsinline loop preload="auto"></video><span class="m">2:03</span></div><div class="sc"><video class="clip" src="assets/video/clips/bulgogi_126.mp4" muted playsinline loop preload="auto"></video><span class="m">2:06</span></div><div class="sc"><video class="clip" src="assets/video/clips/bulgogi_129.mp4" muted playsinline loop preload="auto"></video><span class="m">2:09</span></div><div class="sc"><video class="clip" src="assets/video/clips/bulgogi_132.mp4" muted playsinline loop preload="auto"></video><span class="m">2:12</span></div><div class="sc"><video class="clip" src="assets/video/clips/bulgogi_135.mp4" muted playsinline loop preload="auto"></video><span class="m">2:15</span></div><div class="sc"><video class="clip" src="assets/video/clips/bulgogi_138.mp4" muted playsinline loop preload="auto"></video><span class="m">2:18</span></div><div class="sc"><video class="clip" src="assets/video/clips/bulgogi_141.mp4" muted playsinline loop preload="auto"></video><span class="m">2:21</span></div></div>
+  <div class="abs ans3" style="left:1040px;right:120px;top:270px">
+    <div class="ab" data-b="1"><p class="k"><b>①</b> 판독 줄</p><p class="code m">1:54 &nbsp;stir · onion</p><p class="code m hl">1:57 &nbsp;add · beef</p><p class="code m">2:00 &nbsp;stir · beef</p></div>
+    <div class="ab" data-b="2"><p class="k"><b>②</b> 단계 묶기</p><p class="code m">0:42–1:57 &nbsp;Add onion and garlic…</p><p class="code m hl">1:57–2:54 &nbsp;Add beef and stir-fry…</p></div>
+    <div class="ab hot" data-b="3"><p class="k"><b>③</b> 한국어 이름</p><p class="ko">양파 마늘 볶기 <i>→</i> <span class="hl">소고기 넣고 볶기</span></p></div>
+  </div>
+  <aside class="notes">출처: experiments/boundary_detection/20261113_S15P31E109-731_27b_grouping/runs/20261113_run1/out/out_b/seq/sha256-e278c5b57242.json(readings t=114·117·120, recipe, ko). 사진은 같은 영상에서 같은 시각을 448px로 뽑아 다시 배열한 것.
+같은 영상의 27B 이름 다섯: 기름 달구기 / 양파 마늘 볶기 / 소고기 넣고 볶기 / 팽이버섯 넣고 볶기 / 불 높여 익히기(Sonnet은 6단계).</aside>
+</section>
+
+<!-- 구간 표지: 결과 -->
+<section class="slide nochrome sect vbg" data-sec="3" data-name="결과">
+  <aside class="script">(미미와 &quot;결과&quot; 한 마디)</aside>
+  <video class="bgv" src="assets/video/bg_b.mp4" muted playsinline loop preload="auto"></video><div class="vshade"></div>
+  <p class="sect-k m">SECTION 04</p>
+  <h2 class="abs t1 ctr sect-w kc" style="left:0;right:0;top:450px">결과</h2>
+</section>
+
+<!-- 24 학습 효과 -->
+<section class="slide" data-sec="14" data-name="결과" data-part="04 결과" data-auto="1000">
+  <aside class="script">학습 효과입니다. 학습에 쓰지 않은 영상을, 사람이 나눈 단계와 비교했습니다. → 재료 적중률, 사람이 재료를 표시한 시간 중 맞힌 비율은 55%에서 78%로, → 동작 분할 적중률, 모델이 나눈 단계에 한 가지 일만 담긴 비율은 39%에서 54%로 올랐습니다.</aside>
+  <h2 class="t2 kt">학습 후, 사람이 나눈 단계에 <span class="hl">더 가까워졌습니다</span></h2>
+  <div class="abs vpair" style="left:200px;right:200px;top:330px">
+    <div data-b="1"><div class="vg"><div class="vbars"><div class="vb"><p class="m v">0.550</p><i style="height:206px"></i><p class="lb">학습 전</p></div><div class="vb me"><span class="dl m">+0.225</span><p class="m v hl">0.775</p><i style="height:290px"></i><p class="lb hl">학습 후</p></div></div><p class="gl">재료 적중률</p><p class="gs">팀 영상 16편</p></div></div>
+    <div data-b="1"><div class="vg"><div class="vbars"><div class="vb"><p class="m v">0.393</p><i style="height:147px"></i><p class="lb">학습 전</p></div><div class="vb me"><span class="dl m">+0.147</span><p class="m v hl">0.540</p><i style="height:202px"></i><p class="lb hl">학습 후</p></div></div><p class="gl">동작 분할 적중률</p><p class="gs">23편</p></div></div>
+  </div>
+  <aside class="notes">재료 적중률 = 사람 라벨이 붙은 초 가운데 그 초의 판독 줄 재료가 맞은 비율(16편 합). 동작 분할 적중률 = 모델의 20초 이상 단계마다 25%·75% 지점이 같은 사람 단계에 드는 비율(23편 평균).
+학습 전 = 학습하지 않은 27B. 동작 분할 적중률 0.393 → 0.540 가운데 판독 학습과 묶기 학습의 몫은 나눌 수 없음(731 결론).</aside>
+</section>
+
+<!-- 25 지금 앱 방식과 나란히 -->
+<section class="slide" data-sec="16" data-name="결과" data-part="04 결과" data-auto="1000">
+  <aside class="script">선생이던 Claude 방식과 같은 영상으로 나란히 재 봤습니다. → 네 가지 모두 비슷하거나 조금 높습니다. 외부 API 없이 Claude 수준에 닿았습니다. 다만 한 번 실행한 결과라, 더 낫다고까지는 말하지 않겠습니다.</aside>
+  <h2 class="t2 kt">외부 API 없이, <span class="mk">Claude 수준</span>에</h2>
+  <div class="abs pairs" style="left:120px;right:120px;top:250px" data-b="1">
+    <div class="lg"><span><i></i>Claude Sonnet (처음 앱 방식)</span><span class="me"><i></i>학습한 27B</span></div>
+    <div class="pr"><p class="lb">경계 적중률<small>±5초, 23편</small></p><div class="bb"><div class="b1"><i style="--w:81.4%"></i><span class="m">0.814</span></div><div class="b2"><i style="--w:85.6%"></i><span class="m hl">0.856</span></div></div></div><div class="pr"><p class="lb">동작 분할 적중률<small>23편</small></p><div class="bb"><div class="b1"><i style="--w:51.6%"></i><span class="m">0.516</span></div><div class="b2"><i style="--w:54.0%"></i><span class="m hl">0.540</span></div></div></div><div class="pr"><p class="lb">재료 적중률<small>팀 영상 16편</small></p><div class="bb"><div class="b1"><i style="--w:71.2%"></i><span class="m">0.712</span></div><div class="b2"><i style="--w:77.5%"></i><span class="m hl">0.775</span></div></div></div><div class="pr"><p class="lb">동작 적중률<small>팀 영상 16편</small></p><div class="bb"><div class="b1"><i style="--w:82.2%"></i><span class="m">0.822</span></div><div class="b2"><i style="--w:83.0%"></i><span class="m hl">0.830</span></div></div></div>
+  </div>
+  <aside class="notes">세 가지 학습 27B − Sonnet: 경계 적중률 +0.042 [+0.001, +0.090], 동작 분할 적중률 +0.024 [−0.040, +0.101], 16편 재료 +0.064 [−0.042, +0.203], 동사 +0.008 [−0.011, +0.025]. 영상 단위 붓스트랩 2,000회.
+사람끼리(7편)도 경계 적중률 0.456, 동작 분할 적중률 0.655로 묶는 굵기가 다름. 경계 적중률은 10초마다 잘라도 0.376이 나올 만큼 느슨한 값이라 단계 수 배수(27B 0.36, Sonnet 0.35)를 함께 봄.</aside>
+</section>
+
+<!-- 26 외부 API 없이 -->
+<section class="slide" data-sec="13" data-name="결과" data-part="04 결과" data-auto="1000">
+  <aside class="script">비용과 속도입니다. → 10분 영상 한 편에 약 160원, Claude 방식의 절반이 안 됩니다. → 속도는 Claude보다 느리지만, 긴 영상은 조각을 동시에 보내 약 3배 빨라졌습니다.</aside>
+  <h2 class="t2 kt">외부 API <span class="mk">0회</span>로 돌아갑니다</h2>
+  <div class="abs trio" style="left:120px;right:120px;top:340px">
+    <div data-b="0"><p class="m n hl">0<small>회</small></p><p class="l">외부 API 호출</p><p class="c">Claude 방식은 영상당 3회</p></div>
+    <div data-b="1"><p class="m n hl">약 160<small>원</small></p><p class="l">10분 영상 처리 비용</p><p class="c">Claude 방식은 약 390원</p></div>
+    <div data-b="2" class="slow"><p class="m n">18.8<small>초</small></p><p class="l">영상 1분 처리 시간</p><p class="c">Claude 8.4초 · 동시 처리로 약 3배 단축</p></div>
+  </div>
+  <aside class="notes">시간은 영상 1분당 처리 초의 가운데 값(27B 18.8초, Sonnet 8.4초). 영상당 처리 시간 가운데 값 75.8초 대 30.1초.
+다음 단계: 로봇 라벨에 필요한 촘촘함을 위해 1초에 1장 간격 시험 중(마디 4-24, S15P31E109-759). 파이프라인은 11/14 확정.
+질문 대비: 테스터 규모에서 포드를 하루 종일 켜면 하루 약 21~43달러로 API 비용보다 작지 않을 수 있음(4-7 계산). '비용 절감'보다 '한도에 묶이지 않음'을 강조.</aside>
+</section>
+
+<!-- R9 쓸수록 좋아지게 -->
+<section class="slide" data-sec="17" data-name="결과" data-part="04 결과" data-fx="ringrun" data-auto="1000">
+  <aside class="script">그리고 앱을 쓸수록 모델이 더 정확해지도록 설계했습니다. → 사용자가 단계를 고치면, → 그 기록이 버전과 함께 사람 검수 후보로 쌓이고, → 다음 학습 데이터가 됩니다. → 외부 API가 아니라 우리 모델이라, 쌓인 데이터로 언제든 다시 가르칠 수 있습니다.</aside>
+  <h2 class="t2 kt">쓰면 쓸수록, <span class="mk">더 정확해지게</span> 만들었습니다</h2>
+  <div class="abs cyc" style="left:0;right:0;top:250px;height:640px">
+    <svg class="cyc-ring" viewBox="0 0 640 640" aria-hidden="true"><defs><marker id="cyah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9440d"/></marker></defs>
+      <path d="M320 40 A280 280 0 0 1 600 320" fill="none" stroke="#c9440d" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round" marker-end="url(#cyah)" data-b="2"/>
+      <path d="M600 320 A280 280 0 0 1 320 600" fill="none" stroke="#c9440d" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round" marker-end="url(#cyah)" data-b="3"/>
+      <path d="M320 600 A280 280 0 0 1 40 320" fill="none" stroke="#c9440d" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round" marker-end="url(#cyah)" data-b="4"/>
+      <path d="M40 320 A280 280 0 0 1 320 40" fill="none" stroke="#c9440d" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round" marker-end="url(#cyah)" data-b="4"/>
+      <g class="runner">
+        <path class="trail" d="M320 40 A280 280 0 1 1 320 600 A280 280 0 1 1 320 40" pathLength="360" fill="none" stroke="#c9440d" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 360" opacity=".45"/>
+        <circle class="head" r="11" fill="#c9440d" cx="320" cy="40"/>
+        <circle class="headIn" r="4" fill="#FFFDF8" cx="320" cy="40"/>
+      </g>
+    </svg>
+    <div class="ping"></div>
+    <div class="cyc-core"><img src="assets/mimi/11_cooking.png" alt=""><p>우리 모델</p><span>Qwen3.5-27B</span></div>
+    <div class="cyc-n n1" data-b="1"><b class="m">01</b><p>사용자가 단계를 고치면</p><span>내 레시피를 다듬는 일</span></div>
+    <div class="cyc-n n2" data-b="2"><b class="m">02</b><p>검수 후보로 저장</p><span>고칠 때마다 버전 기록</span></div>
+    <div class="cyc-n n3" data-b="3"><b class="m">03</b><p>다음 학습 데이터</p><span>동의한 영상만</span></div>
+    <div class="cyc-n n4 hot" data-b="4"><b class="m">04</b><p>더 정확한 판독</p><span>우리 모델을 다시 학습</span></div>
+  </div>
+  <aside class="notes">설계와 현재 상태를 구분: 고친 단계는 버전 기록과 함께 사람 검수 후보로 저장되고(자동으로 사람 검수 라벨로 올리지 않음), 학습에 동의한 영상만 로봇 데이터로 보냄. 사용자 수정 데이터로 실제 재학습은 아직 하지 않음 — 물으면 "구조는 갖췄고, 데이터가 쌓이면 다시 학습한다"고 답한다.</aside>
+</section>
+
+<!-- 구간 표지: 시연 -->
+<section class="slide nochrome sect vbg" data-sec="3" data-name="시연">
+  <aside class="script">(미미와 &quot;시연&quot; 한 마디)</aside>
+  <video class="bgv" src="assets/video/bg_c.mp4" muted playsinline loop preload="auto"></video><div class="vshade"></div>
+  <p class="sect-k m">SECTION 05</p>
+  <h2 class="abs t1 ctr sect-w kc" style="left:0;right:0;top:450px">시연</h2>
+</section>
+
+<!-- 시연: 휴대폰 실시간 화면 한 장 (옛 33~36장을 합침) -->
+<section class="slide" data-sec="105" data-name="시연" data-part="05 시연">
+  <aside class="script">아까 올린 파스타의 결과가 돌아왔습니다. (휴대폰 화면으로) 이 결과가 어떤 길을 지나 왔는지 같이 보겠습니다. 휴대폰이 원본 영상을 조각으로 나눠 올렸고, 끊겨도 이어서 올립니다. → 앱 서버가 1초에 한 장씩 장면을 뽑아 12장씩 한 판으로 묶었습니다. → 그리고 저희 GPU의 27B가 장면마다 무슨 동작을 하는지, 무슨 재료인지 읽었습니다. 유료 AI는 부르지 않았습니다. → 읽은 기록을 단계로 묶고 한국어 이름까지 붙여서, → 지금 보시는 레시피 카드가 됐습니다. → 방금 올린 영상은 두 갈래로 갑니다. → 저에게는 레시피 카드로 돌아오고, 고칠 때마다 버전으로 쌓여서 다른 휴대폰에서도 그대로 되살아납니다. → 그리고 로봇 학습에 쓰는 데 동의한 영상만, 로보터블의 로봇 데이터로 남습니다. → 분석은 뒤에서 계속되니 앱의 다른 화면으로 가도 됩니다. 알림창에 네 칸 막대로 진행이 보입니다. 조금만 더 기다리는 동안, 다른 사람의 요리를 따라 해 보겠습니다. → 둘러보기에서 다른 사람이 올린 요리 영상을 고르고, → 단계 목차를 눌러 원하는 단계로 바로 건너뜁니다. → 요리 모드에서는 한 단계씩 반복해 보고, 타이머도 켜고, 손에 기름이 묻어도 화면이 꺼지지 않습니다. (분석이 끝나면 바로 휴대폰 화면으로 돌아가 결과를 확인하고 한 단계를 고칩니다.) → 결과가 나왔습니다. (휴대폰 화면으로) 단계가 이렇게 나뉘었고, 이 단계 하나를 직접 고쳐 보겠습니다. 이 한 줄이 사람이 검수한 라벨이 됩니다. 그리고 스타일을 골라 버튼 한 번이면, → 숏폼, SNS 카드, 블로그 글, 카페 후기가 만들어져 → 유튜브 쇼츠, 인스타그램 게시물·릴스·스토리, 블로그, 네이버 카페 여섯 곳에 바로 올라갑니다.</aside>
+  <div class="phone demo-phone fold" style="left:601px;top:112px;width:717px;height:940px"><div class="scr"><video class="mirror" autoplay muted playsinline></video><div class="placeholder" style="inset:0;border:0;background:#f3eee6;font-size:var(--t4)"><span>휴대폰 화면 연결 대기 중<br>(start_presentation.bat으로 열기)</span></div></div><div class="cam"></div></div>
+  <video class="abs backupv" src="assets/demo_backup.mp4" muted playsinline style="display:none"></video>
+  <aside class="notes">옛 33~36장(결과 확인 → 두 갈래 → 기다리는 동안 → 고치고 게시)을 한 장으로 합쳤다. 발표 중에는 휴대폰을 직접 조작하므로 장을 넘기지 않는다.
+각 칸 위 그림은 실제 결과물: 01·02 팀 불고기 영상의 3초 간격 장면과 넷째 묶음 사진(25장과 같은 것), 03 학습한 27B 판독 줄 원문, 04 같은 영상의 단계 길이(42·75·57·72·6초)와 셋째 단계 이름, 05 운영 웹 레시피 카드 캡처. 시연 중인 파스타 영상의 실제 결과가 아님을 말로 구분하지 않아도 되지만, 물으면 "같은 흐름의 예시"라고 답한다.
+11/17부터: 영상은 16장(서비스 끝)에서 올리고, 이 장에서 휴대폰에 돌아온 결과를 띄운 채 흐름을 설명한다(분석 약 5분). 분석이 아직이면 휴대폰 진행 알림을 보여 주며 같은 흐름을 "지나는 중"으로 말한다. 출처: apps/cooking_app/src/lib/readserve.ts(3초 간격 장면), services/app-service StepReader(12장 한 판, 판독 → 단계 묶기), lib/chunkhttp.ts(조각 업로드), app-service README(단계 이력, 되살리기).
+11/14부터 운영 판독은 L40 한 장의 Qwen3.5-27B-FP8(기본 모델, 어댑터 없음), 1초 간격, 12장 한 판, 긴 영상은 조각 동시 처리(동시 4, 마디 4-32). 출처 infra/runpod/27b-serving/qa-20261114.md, StepReader.java.
+시연 대기 2/3. 11장 '서비스가 곧 데이터 수집 창구'를 방금 올린 실제 영상으로 다시 확인하는 장. 다음 장 시연에서 실제로 한 단계를 고쳐 이 말을 회수한다.
+출처: lib/chunkhttp.ts(조각 업로드, 이어 올리기), app-service README(단계 이력·되살리기), 로보터블 전송 동의 화면.
+시연 대기 3/3. 분석이 끝나면 이 장 중간이라도 휴대폰 화면으로 돌아간다. 아직이면 이 장 흐름 그림을 말로 한 번 더.
+업로드 대기 시간에 보여 줄 기능. 남이 올린 레시피 영상을 보고, 단계 목차로 건너뛰고, 요리 모드에서 한 단계씩 반복해 보며 따라 한다. 화면: 운영 웹 2026-11-13 캡처(로보터블 제공 파스타 영상).
+지혁님 계획 36 '게시 결과/백업'. 휴대폰 화면 공유가 안 되거나 분석이 실패하면 미리 녹화한 시연 영상(assets/demo_backup.mp4, 아직 없음)과 미리 올려 둔 게시물 캡처로 바꾼다. 이 장에서 실제로 한 단계를 고쳐 36장 '곧 제가 고칠 한 단계' 말을 회수한다.</aside>
+</section>
+
+<!-- 30 미래 -->
+<section class="slide" data-sec="17" data-name="활용과 미래" data-part="06 미래">
+  <aside class="script">아직 구상 단계지만, 이 로봇이 향할 곳을 그려 봤습니다. → 병원에서는 환자 맞춤형 개별 식단을 정확하게, → 단체급식에서는 수백 인분을 언제나 같은 맛으로, → 그리고 가족과 어르신에게는 엄마의 손맛을 그대로 남겨 드립니다.</aside>
+  <h2 class="t2 kt">이 로봇이 <span class="mk">향할 곳</span></h2>
+  <div class="abs fut" style="left:120px;right:120px;top:250px">
+    <figure data-b="1"><div><img src="assets/robotable/yt_H4OO9rF21is.jpg" alt="세브란스병원에 설치된 라면 조리 로봇"></div><figcaption><b>병원</b><span>환자 맞춤형 개별 식단</span></figcaption></figure>
+    <figure data-b="2"><div><img src="assets/future/cafeteria.jpg" alt="로봇 팔이 조리하는 단체급식 주방"></div><figcaption><b>단체급식</b><span>수백 인분, 언제나 같은 맛</span></figcaption></figure>
+    <figure data-b="3" class="hot"><div><img src="assets/future/home.jpg" alt="집에서 로봇이 찌개를 끓이고 할머니와 딸이 웃는 장면"></div><figcaption><b>가족과 어르신</b><span>엄마의 손맛 그대로</span></figcaption></figure>
+  </div>
+  <aside class="notes">구상 단계임을 분명히. 병원은 로보터블이 실제로 설치한 사례(세브란스병원 직원식당 라면 로봇). 단체급식과 가정은 구상 이미지(힉스필드 생성). 03은 '엄마의 레시피를 그대로 남기기', 가족·어르신 이야기로 감성 마무리.</aside>
+</section>
+
+<!-- 32 팀 -->
+<section class="slide nochrome" data-sec="10" data-name="팀 소개">
+  <aside class="script">요리를 기록하면, 로봇이 배웁니다. 저희는 쿠킹테이블, 장효준, 고지혁, 모진성, 박재현, 이예승, 진미리, 부울경 E109였습니다. (요리하는 분과 완성된 파스타를 가리키며) 발표하는 동안 파스타도 완성됐네요. 들어 주셔서 감사합니다.</aside>
+  <div class="bleed"><img src="assets/team.jpg" alt="쿠킹테이블 팀원 여섯 명이 주방에서 셰프복을 입고 각자 요리를 들고 선 그림, 머리 위에 이름표: 장효준(팀장), 고지혁, 모진성, 박재현, 이예승, 진미리. 가운데 쿠킹테이블 로고" style="object-position:50% 50%"></div>
+  <aside class="notes">팀원: 장효준(팀장), 고지혁, 모진성, 박재현, 이예승, 진미리. SSAFY 15기 자율 프로젝트, 부울경, 기업 연계 로보터블. 화면에는 글자 없이 사진만. 발표 마지막 장(따로 마무리 장·Q&A 없음).</aside>
+</section>
+
+</div>
+<div id="notes"></div>
+<div id="clock"></div>
+<div id="timer"></div>
+<div id="black"></div>
+<script src="deck.js"></script>
+</body>
+</html>

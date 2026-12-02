@@ -1,0 +1,40 @@
+"""Immutable actual W58 tests,adapter and producer execution logs."""
+import os
+import psutil
+import subprocess
+import sys
+import time
+from datetime import datetime,timezone
+from search import HERE,ROOT,dump,sha
+
+
+def main():
+    run='20261021_wave58_motion_boundaries32';target=HERE/'pipeline_receipts'/(run+'_search.json');assert not target.exists()
+    names=['search.py','run_motion_boundary_search.py','motion_boundary_model.py','motion_boundary_grid.py','motion_boundary_inputs.py',
+        'motion_temporal_features.py','motion_boundary_features.py','temporal_boundary_model.py','temporal_boundary_banks.py',
+        'temporal_boundary_inputs.py','temporal_bin_features.py','segment_template_energy.py','border_change_model.py',
+        'event_profile_model.py','query_score_archive.py','relative_context.py','proposal_context.py','motion_boundary_search.py',
+        'config_motion_boundary_search.json','MOTION_BOUNDARY_SEARCH_PROTOCOL.md','test_motion_boundary_grid.py',
+        'test_temporal_boundary_model.py','probe_motion_boundary_adapter.py','verify_calibrated_selection.py']
+    for n in names:
+        relative=(HERE/n).relative_to(ROOT).as_posix()
+        assert subprocess.check_output(['git','rev-parse','HEAD:'+relative],cwd=ROOT).strip()==subprocess.check_output(['git','hash-object',relative],cwd=ROOT).strip(),'Commit source before execution'
+    start=time.perf_counter();state=dict(status='starting',execution_code_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),source_hashes={n:sha(HERE/n) for n in names},started_utc=datetime.now(timezone.utc).isoformat(),steps=[],paid_calls=0)
+    dump(target,state);env=dict(os.environ,PYTHONUTF8='1',OMP_NUM_THREADS='2',MKL_NUM_THREADS='2',OPENBLAS_NUM_THREADS='2')
+    try:
+        jobs=[('tests',['-m','unittest','test_motion_boundary_grid','test_temporal_boundary_model','-v']),('adapter',['-u','probe_motion_boundary_adapter.py']),('producer',['-u','motion_boundary_search.py','--run-id',run])]
+        for name,args in jobs:
+            assert all(sha(HERE/n)==h for n,h in state['source_hashes'].items())
+            stdout=target.with_name('w58_'+name+'_stdout.txt');stderr=target.with_name('w58_'+name+'_stderr.txt');then=time.perf_counter();command=[sys.executable]+args
+            with stdout.open('xb') as so,stderr.open('xb') as se:
+                child=subprocess.Popen(command,cwd=HERE,env=env,stdin=subprocess.DEVNULL,stdout=so,stderr=se,creationflags=subprocess.CREATE_NO_WINDOW)
+                state.update(status='running',current_step=name,pid=child.pid,process_create_time=psutil.Process(child.pid).create_time(),command=command);dump(target,state);code=child.wait()
+            step=dict(name=name,command=command,exit_code=code,seconds=time.perf_counter()-then,stdout=stdout.relative_to(HERE).as_posix(),stderr=stderr.relative_to(HERE).as_posix(),stdout_sha256=sha(stdout),stderr_sha256=sha(stderr))
+            state['steps'].append(step);dump(target,state);assert code==0,(name,code)
+            print(name,'complete',flush=True)
+        state.update(status='producer_complete_independent_checks_and_original_review_pending',current_step=None,seconds=time.perf_counter()-start,completed_utc=datetime.now(timezone.utc).isoformat());dump(target,state)
+    except Exception as error:
+        state.update(status='failed_preserve_partial',exception_type=type(error).__name__,message=str(error),seconds=time.perf_counter()-start);dump(target,state);raise
+
+
+if __name__=='__main__':main()

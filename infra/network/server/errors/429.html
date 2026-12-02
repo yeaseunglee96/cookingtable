@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="20">
+<meta name="robots" content="noindex">
+<title>잠시 기다려 주세요</title>
+<style>
+/* S15P31E109-859: /admin/·/design/ 요청 한도(1분 240건, burst 120, IP별) 초과(429) 때 Nginx가 보여 주는 안내. 장효준이 고른 시안 4.
+   진행·단계 키트(S15P31E109-832, tools/admin_dashboard/progress_kit.css)의 링 + 대시보드 토큰(app.css). 스크립트 없음(CSP script-src 'self').
+   막힌 동안 요청을 더 만들지 않으려고 글꼴 파일은 따로 받지 않는다(설치된 Pretendard가 있으면 쓰고, 없으면 시스템 글꼴). */
+:root{color-scheme:light;
+  --font:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --primary:#0b57d0;--surface:#fff;--sc-low:#f8fafd;--sc:#f0f4f9;--sc-high:#e9eef6;--on-surface:#1f1f1f;--on-surface-variant:#444746;--outline-variant:#c4c7c5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --primary:#a8c7fa;--surface:#131314;--sc-low:#1b1b1c;--sc:#1e1f20;--sc-high:#282a2c;--on-surface:#e3e3e3;--on-surface-variant:#c4c7c5;--outline-variant:#444746}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --primary:#a8c7fa;--surface:#131314;--sc-low:#1b1b1c;--sc:#1e1f20;--sc-high:#282a2c;--on-surface:#e3e3e3;--on-surface-variant:#c4c7c5;--outline-variant:#444746}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--sc-low);color:var(--on-surface);font-family:var(--font);word-break:keep-all;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.panel{width:100%;max-width:880px;padding:40px 24px 28px;border-radius:28px;background:var(--surface);display:grid;gap:28px;justify-items:center}
+/* 링: 키트 5번(.pk-ring)과 같은 그림. 남은 시간만큼 줄어든다 */
+.ringbox{position:relative;display:grid;place-items:center;width:184px;aspect-ratio:1}
+.ring{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:4}
+.ring .track{stroke:var(--sc-high)}
+.ring .fill{stroke:var(--primary);stroke-linecap:round;stroke-dasharray:100 100;animation:ring 20s linear forwards}
+@keyframes ring{to{stroke-dashoffset:100}}
+.center{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.15;font-variant-numeric:tabular-nums}
+.center b{font-size:56px;font-weight:700;letter-spacing:-.02em}
+.center span{font-size:15px;color:var(--on-surface-variant)}
+.tick{display:inline-block;height:1.2em;overflow:hidden;vertical-align:bottom;line-height:1.2}
+.tick i{display:block;font-style:normal;animation:up 20s steps(20,end) forwards}
+.tick i::before{content:"20\A 19\A 18\A 17\A 16\A 15\A 14\A 13\A 12\A 11\A 10\A 9\A 8\A 7\A 6\A 5\A 4\A 3\A 2\A 1\A 0";white-space:pre;display:block;line-height:1.2em}
+@keyframes up{to{transform:translateY(-24em)}}
+.text{width:100%;max-width:440px}
+.kicker{margin:0 0 10px;font-size:15px;font-weight:700;color:var(--primary)}
+h1{margin:0;font-size:clamp(26px,3.4vw,32px);line-height:1.4;font-weight:700;letter-spacing:-.01em}
+.lede{margin:12px 0 0;font-size:17px;line-height:1.75;color:var(--on-surface-variant)}
+.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:0;counter-reset:s}
+.steps li+li{border-top:1px solid var(--sc-high)}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;font-size:16px;line-height:1.6;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sc);font-size:14px;font-weight:700;color:var(--on-surface-variant)}
+.steps b{display:block}
+.steps span{color:var(--on-surface-variant)}
+.again{display:inline-flex;align-items:center;height:48px;margin-top:20px;padding:0 24px;border-radius:999px;background:var(--primary);color:var(--surface);font-size:16px;font-weight:700;text-decoration:none;visibility:hidden;animation:show 0s linear 20s forwards}
+@keyframes show{to{visibility:visible}}
+.foot{grid-column:1/-1;width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding-top:16px;border-top:1px solid var(--outline-variant);font-size:13px;color:var(--on-surface-variant)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:759px){body{background:var(--surface);padding:0}.panel{border-radius:0;padding:40px 20px 28px}}
+@media (min-width:760px){
+  .panel{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:32px 56px;padding:56px 56px 28px}
+  .ringbox{width:240px}
+  .center b{font-size:72px}
+  .text{max-width:none}
+}
+</style>
+</head>
+<body>
+<main class="panel">
+  <div class="ringbox" aria-hidden="true">
+    <svg class="ring" viewBox="0 0 44 44"><circle class="track" cx="22" cy="22" r="18" pathLength="100"/><circle class="fill" cx="22" cy="22" r="18" pathLength="100"/></svg>
+    <div class="center"><b class="tick"><i></i></b><span>초 뒤 열려요</span></div>
+  </div>
+  <p class="sr">약 20초 뒤에 이 화면이 저절로 다시 열립니다.</p>
+
+  <div class="text">
+    <p class="kicker">잠시 기다려 주세요</p>
+    <h1>요청이 한꺼번에 몰려서 잠깐 쉬어 가요</h1>
+    <p class="lede">짧은 시간에 요청이 너무 많이 들어와 서버가 잠깐 받기를 멈췄어요. 고장이 아니고, 잘못 누르신 것도 아니에요.</p>
+    <ol class="steps">
+      <li><div><b>이 창을 그대로 두세요</b><span>시간이 다 되면 저절로 다시 열려요.</span></div></li>
+      <li><div><b>새로고침은 누르지 마세요</b><span>여러 번 누르면 열리자마자 다시 막히고, 같은 와이파이를 쓰는 분들도 함께 막혀요.</span></div></li>
+      <li><div><b>1분이 지나도 이 화면이면</b><span>진행 담당자(로보터블 팀)에게 이 화면을 보여 주세요.</span></div></li>
+    </ol>
+    <a class="again" href="">지금 다시 열기</a>
+  </div>
+
+  <p class="foot"><span>로보터블 · k15e109.p.ssafy.io</span><span>HTTP 429 · 요청 횟수 제한</span></p>
+</main>
+</body>
+</html>

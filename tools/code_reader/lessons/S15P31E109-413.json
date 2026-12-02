@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-413",
+  "title": "홈 미션 한 줄 정리와 첫 방문 말풍선 제거",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-413",
+  "snapshot": {
+    "head": "45c8d0071a94b8181f43e5f051d34df8045505da",
+    "dirty": false,
+    "digest": "af2e033606d03cbcb96f1cae1a70d161b0a63aad34d58ecdc45215568a72deea",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "head": {
+      "path": "apps/cooking_app/src/app/(tabs)/index.tsx",
+      "sha256": "2a5a1c4999f7da10209e02741808c8fc3778e038dcbb1861b6edf67ee1809f96",
+      "start_line": 49,
+      "end_line": 62,
+      "commit": "45c8d0071a94b8181f43e5f051d34df8045505da"
+    },
+    "mission": {
+      "path": "apps/cooking_app/src/app/(tabs)/index.tsx",
+      "sha256": "2a5a1c4999f7da10209e02741808c8fc3778e038dcbb1861b6edf67ee1809f96",
+      "start_line": 108,
+      "end_line": 145,
+      "commit": "45c8d0071a94b8181f43e5f051d34df8045505da"
+    },
+    "tabs": {
+      "path": "apps/cooking_app/src/app/(tabs)/_layout.tsx",
+      "sha256": "dcd5dbdaa904d791d13d8c54651e310f0382b6b9386595317f7082ae4b296485",
+      "start_line": 76,
+      "end_line": 85,
+      "commit": "45c8d0071a94b8181f43e5f051d34df8045505da"
+    }
+  },
+  "steps": [
+    {
+      "id": "head",
+      "title": "머리글: 로고 대신 오늘의 요리 기록",
+      "source_ids": [
+        "head"
+      ],
+      "explanation": "홈 첫 줄에 있던 Wordmark(글자 로고)를 빼고, 아래 제목 묶음에 있던 \"오늘의 요리 기록\"을 그 자리로 올렸어요. 오른쪽의 연속 기록 칩과 알림 종은 그대로예요. 브랜드는 시작 화면(로고 애니메이션)에서 보여 줘요.",
+      "input": "홈 진입",
+      "output": "머리글 한 줄",
+      "reason": "와이어프레임 v5 04: 탭 화면은 자기 제목으로 시작",
+      "question": "Wordmark import는요?",
+      "answer": "더 쓰지 않아서 import에서 뺐어요. Wordmark 컴포넌트는 로그인 화면 등에서 계속 써요.",
+      "next": [
+        "mission"
+      ]
+    },
+    {
+      "id": "mission",
+      "title": "이번 주 미션: 한 줄, 누르면 펼침",
+      "source_ids": [
+        "mission"
+      ],
+      "explanation": "missions(이번 주 3개)에서 완료 수(doneCount)와 아직 안 끝난 첫 미션(next)을 구해 한 줄로 보여 줘요. 첫 방문(기록 0개)이면 \"첫 요리를 찍으면 랭킹에 올라가요\"만 쓰고 점수는 붙이지 않아요. 줄을 누르면 showAll이 바뀌어 예전처럼 미션마다 제목·힌트·진행 막대가 펼쳐져요. 주간 랭킹 링크는 카드 아래 오른쪽에 남겼어요.",
+      "input": "data.records, missions, weekly",
+      "output": "한 줄 요약 / 펼친 목록",
+      "reason": "촬영 카드만 크게 두고, 미션 정보는 잃지 않게",
+      "question": "펼침 상태는 접근성 도구에 알려지나요?",
+      "answer": "Pressable에 accessibilityState.expanded와 요약 문장을 담은 accessibilityLabel을 줬어요.",
+      "next": [
+        "tabs"
+      ]
+    },
+    {
+      "id": "tabs",
+      "title": "하단 탭: 첫 방문 말풍선 없앰",
+      "source_ids": [
+        "tabs"
+      ],
+      "explanation": "(tabs)/_layout.tsx에서 기록 0개인 홈에만 찍기 버튼 위에 뜨던 \"여기서 요리를 찍어요\" 말풍선과 그 닫힘 기록(recipick-shoot-tip-off), 관련 상태·스타일을 지웠어요. 홈 카드의 '첫 요리 찍기' 버튼이 같은 말을 해요.",
+      "input": "첫 방문 홈",
+      "output": "말풍선 없음",
+      "reason": "화면을 가리는 안내를 줄임(와이어프레임 v5 20)",
+      "question": "예전에 말풍선을 닫았던 기기의 기록은요?",
+      "answer": "recipick-shoot-tip-off 값은 그대로 남지만 더 읽지 않아요. 지워도 영향이 없어요.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "head",
+      "to": "mission",
+      "kind": "reading_order",
+      "source_ids": [
+        "head",
+        "mission"
+      ]
+    },
+    {
+      "from": "mission",
+      "to": "tabs",
+      "kind": "reading_order",
+      "source_ids": [
+        "mission",
+        "tabs"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-413",
+    "walkthrough_id": "S15P31E109-413",
+    "snapshot_digest": "af2e033606d03cbcb96f1cae1a70d161b0a63aad34d58ecdc45215568a72deea"
+  },
+  "limitations": [
+    "웹(390×844)에서 첫 방문 홈과 기록 3개 홈, 미션 펼침·접힘을 직접 확인했어요. 휴대폰 앱(APK)은 확인하지 않았어요.",
+    "dead-taps 흐름 7개 통과. 남은 1개(공유 화면 스토리 버튼 가림)는 master와 같은 기존 문제예요."
+  ]
+}

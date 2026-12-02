@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-382",
+  "title": "앱 정적 파일 gzip",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-382",
+  "snapshot": {
+    "head": "17d84a683d8af2f376579ca4e497e68b5d0e62a3",
+    "dirty": false,
+    "digest": "219cf3c88f7a80497fdedd7692d73aee1d2242a2684482bffee519fd91fef3ed",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "gzip": {
+      "path": "infra/network/server/nginx/snippets/k15e109-cooking-app.conf",
+      "sha256": "98799e12cd1e49a8ed11da98dfcd4c81acaf5117de1d7f67a6ded15efab0dd66",
+      "start_line": 6,
+      "end_line": 15,
+      "commit": "17d84a683d8af2f376579ca4e497e68b5d0e62a3"
+    }
+  },
+  "steps": [
+    {
+      "id": "gzip",
+      "title": "/app/ 안에서만 압축",
+      "source_ids": [
+        "gzip"
+      ],
+      "explanation": "nginx.conf의 gzip on은 gzip_types가 비어 있어 text/html만 압축했습니다. /app/ location에 gzip_types(JS·CSS·JSON·SVG), gzip_vary, gzip_min_length 1024를 넣었습니다. 안쪽 location(_expo, assets, index.html)은 바깥 설정을 물려받습니다.",
+      "input": "브라우저 Accept-Encoding: gzip",
+      "output": "Content-Encoding: gzip, 번들 1,116,598→354,195바이트",
+      "reason": "휴대폰 첫 화면에서 1.1MB를 압축 없이 받음",
+      "question": "왜 서버 전체(http)에 켜지 않았나요?",
+      "answer": "/api/ 응답에는 로그인 토큰이 담깁니다. HTTPS에서 비밀값과 요청 값이 같이 압축되면 BREACH로 길이를 재 추측할 여지가 있어 정적 앱 파일에만 켰습니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-382",
+    "walkthrough_id": "S15P31E109-382",
+    "snapshot_digest": "219cf3c88f7a80497fdedd7692d73aee1d2242a2684482bffee519fd91fef3ed"
+  },
+  "limitations": [
+    "영상(mp4)은 이미 압축된 형식이라 대상에서 뺐습니다."
+  ]
+}

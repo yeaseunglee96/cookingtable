@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "jira": "S15P31E109-108",
+  "created_utc": "2026-10-20T07:49:42.942794+00:00",
+  "cohort_sha256": "1e961b2a09d77b12f9e7f2f9ae66164cffc57301398884450a8ae4d31649ef4c",
+  "requested_teacher_model": "gpt-6-luna",
+  "actual_teacher_model_policy": "Record reported actual model, else unknown. Preference is not actual identity.",
+  "teacher": {
+    "sample_fps": 1,
+    "frame_height": 720,
+    "preserve_aspect": true,
+    "no_upscale": true,
+    "window_seconds": 30,
+    "context_seconds": 2,
+    "prompt_version": "tempura-events-720p-v1"
+  },
+  "student": {
+    "feature_source": "Existing MobileNet vector cache; original encoder preprocess224x224; NOT new720p encoder inference.",
+    "sample_fps": 1,
+    "causal": true,
+    "seed": 20261020,
+    "steps_per_cycle": 160,
+    "learning_rate": 0.001,
+    "teacher_aux_weight": 0.25,
+    "target": "Reviewed human internal starts in (t-1,t]; unlabeled time ignored.",
+    "s1_threshold": 0.5,
+    "refractory_seconds": 2,
+    "s2_base_seconds": 10,
+    "s2_burst_seconds": 2
+  },
+  "review_policy": "Only existing individual reviewed:true spans are training inputs; Teacher targets remain AI auxiliary signals, not human-reviewed truth.",
+  "deadline_local": "2026-10-20T17:40:00+09:00",
+  "no_model_downloads": true,
+  "no_paid_api": true
+}

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20장 다섯 안 (AI 판독)</title>
+<link rel="stylesheet" href="kit/sian.css">
+<style>
+/* ── 지금 20장 그대로 ── */
+.o18no{font-size:88px;color:var(--accent)}
+.o18nm{font-size:120px;font-weight:900;letter-spacing:-.04em;line-height:1.05;color:var(--accent)}
+.o18say{font-size:62px;font-weight:800;color:var(--muted)}
+.o18sheet{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.o18sheet img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;opacity:.75}
+.o18sheet img.hit{opacity:1;outline:6px solid var(--accent);outline-offset:-3px}
+.o18out{font-size:72px;font-weight:900;color:var(--accent);line-height:1.2}
+
+/* 공통 조각 */
+.vbox{position:absolute;overflow:hidden;border-radius:18px;background:#1a1410}
+.vbox video{width:100%;height:100%;object-fit:cover}
+.tbadge{position:absolute;left:12px;bottom:10px;font-family:M,P,sans-serif;font-size:32px;color:#FBF6EC;background:rgba(22,17,13,.72);padding:2px 12px;border-radius:8px;transition:background .25s}
+.tbadge.read{background:var(--accent)}
+.hright{position:absolute;right:120px;top:124px;text-align:right;font-size:56px;font-weight:800;line-height:1}
+.steplist{list-style:none}
+.steplist li{display:flex;align-items:baseline;gap:24px;height:78px;font-size:44px;font-weight:800;border-top:2px solid var(--line);padding-top:14px;transition:opacity .3s,color .3s,transform .4s cubic-bezier(.3,1.3,.5,1)}
+.steplist li .m{font-size:36px;color:var(--accent);min-width:100px}
+.steplist li:not(.in){opacity:0;transform:translateX(30px)}
+.steplist li.dim{opacity:.35}
+.steplist li.key{color:var(--accent)}
+
+/* 안1 */
+.a1 .tile{position:absolute;width:408px;height:230px;border-radius:14px;overflow:hidden;background:#1a1410;transition:opacity .4s,box-shadow .3s}
+.a1 .tile video{width:100%;height:100%;object-fit:cover}
+.a1 .scan{position:absolute;width:408px;height:230px;border:8px solid var(--accent);border-radius:16px;box-shadow:0 0 0 10px rgba(201,68,13,.22);transition:left .25s ease,top .25s ease,opacity .2s;pointer-events:none}
+.a1 .strip{position:absolute;left:0;right:0;bottom:0;height:54px;font-size:32px;font-weight:800;color:#FBF6EC;padding:8px 14px;opacity:0;transition:opacity .4s}
+.a1 .strip.g1{background:rgba(46,31,20,.88)}.a1 .strip.g2{background:rgba(201,68,13,.92)}
+.a1.grouped .strip{opacity:1}
+.a1.grouped .tile .tbadge{bottom:64px}
+.a1 .tile.cut{box-shadow:0 0 0 8px var(--accent)}
+
+/* 안2 */
+.a2 .sheet{position:absolute;left:980px;top:330px;width:820px;height:349px;border-radius:14px;overflow:hidden;opacity:0;transition:opacity .25s}
+.a2 .sheet.cur{opacity:1}
+.a2 .sheet video{width:100%;height:100%}
+.a2 .prow{position:absolute;left:120px;top:838px;display:flex;align-items:center;gap:16px}
+.a2 .prow p{font-size:44px;font-weight:800;margin-right:24px}
+.a2 .prow i{display:grid;place-items:center;width:84px;height:84px;border-radius:14px;border:4px solid var(--line);font-style:normal;font-family:M,P,sans-serif;font-size:36px;color:var(--muted);transition:background .25s,border-color .25s,color .25s}
+.a2 .prow i.read{background:var(--ink);border-color:var(--ink);color:#FBF6EC}
+.a2 .prow i.cur{border-color:var(--accent);color:var(--accent)}
+.a2 .arrow{position:absolute;left:916px;top:470px;width:44px;height:6px;background:var(--ink)}
+.a2 .arrow::after{content:"";position:absolute;right:-8px;top:-13px;border:16px solid transparent;border-left:20px solid var(--ink);border-right:0}
+.a2 .phase1{transition:opacity .4s}.a2 .phase1.out{opacity:0}
+
+/* 안3 */
+.a3 .track{position:absolute;left:120px;top:880px;width:1680px;height:80px;background:rgba(46,31,20,.07);border-radius:10px;overflow:hidden}
+.a3 .track i{position:absolute;top:0;bottom:0;border-right:1px solid rgba(251,246,236,.35);transition:background .3s}
+.a3 .track i.read{background:rgba(46,31,20,.78)}
+.a3 .seg{position:absolute;top:880px;height:80px;display:grid;place-items:center;font-family:M,P,sans-serif;font-size:34px;color:#FBF6EC;opacity:0;transition:opacity .4s,transform .3s;border-radius:6px}
+.a3 .seg.in{opacity:1}
+.a3 .seg.c0{background:var(--accent)}.a3 .seg.c1{background:#8a3a14}
+.a3 .seg.act{transform:scaleY(1.22)}
+.a3 .head{position:absolute;top:862px;width:6px;height:116px;margin-left:-3px;background:var(--accent);border-radius:3px}
+.a3 .ends{position:absolute;top:972px;font-family:M,P,sans-serif;font-size:32px;color:var(--muted)}
+.a3 .cnt{position:absolute;left:1240px;top:300px;transition:opacity .4s}
+.a3 .cnt.out{opacity:0}
+
+/* 안4 */
+.a4 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.a4 .vt{position:absolute;left:24px;top:20px;font-family:M,P,sans-serif;font-size:56px;color:#FBF6EC;background:rgba(22,17,13,.6);padding:4px 18px;border-radius:12px}
+.a4 .th{position:absolute;top:812px;width:132px;height:74px;border-radius:8px;overflow:hidden;background:#1a1410}
+.a4 .th video{width:100%;height:100%;object-fit:cover}
+.a4 .tl{position:absolute;top:894px;width:132px;text-align:center;font-family:M,P,sans-serif;font-size:32px;color:var(--muted)}
+.a4 .gbar{position:absolute;top:950px;height:56px;border-radius:10px;font-size:34px;font-weight:800;color:#FBF6EC;display:flex;align-items:center;padding-left:18px}
+.a4 .cutl{position:absolute;top:800px;width:8px;height:212px;margin-left:-4px;background:var(--accent);border-radius:4px}
+.a4 .cnt{position:absolute;left:1160px;top:300px;transition:opacity .4s}
+.a4 .cnt.out{opacity:0}
+
+/* 안5 */
+.a5 .sh{position:absolute;width:408px;height:173px;border-radius:10px;overflow:hidden;transition:opacity .35s,box-shadow .25s;opacity:.28}
+.a5 .sh.read{opacity:1}
+.a5 .sh.cur{opacity:1;box-shadow:0 0 0 8px var(--accent)}
+.a5 .sh video{width:100%;height:100%}
+.a5 .tint{position:absolute;width:102px;height:58px;opacity:0;transition:opacity .5s;border-bottom:12px solid}
+.a5 .tint.c0{border-color:var(--accent);background:rgba(201,68,13,.18)}.a5 .tint.c1{border-color:#FBF6EC;background:rgba(251,246,236,.1)}
+.a5 .tint b{position:absolute;left:4px;top:4px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-family:M,P,sans-serif;font-size:32px;color:#FBF6EC;background:var(--accent);box-shadow:0 0 0 3px #FBF6EC}
+.a5 .tint.c1 b{background:var(--ink)}
+.a5.tinted .tint{opacity:1}
+.a5 .steplist2{position:absolute;left:120px;top:676px;width:1680px;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,72px);column-gap:60px;list-style:none}
+.a5 .steplist2 li{display:flex;align-items:baseline;gap:20px;font-size:44px;font-weight:800;border-top:2px solid var(--line);padding-top:10px}
+.a5 .steplist2 li b{font-family:M,P,sans-serif;font-size:34px;color:#FBF6EC;background:var(--accent);border-radius:8px;padding:0 12px}
+.a5 .steplist2 li:nth-child(even) b{background:var(--ink)}
+.a5 .steplist2 li .m{font-size:36px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="deck">
+
+<!-- 지금 20장 (index_merged_v2.html 20장을 그대로 옮김) -->
+<section class="slide" data-keys="0">
+  <div class="chip"><span><b>03</b>기술</span></div>
+  <p class="abs m o18no" style="left:120px;top:120px">03</p>
+  <h2 class="abs o18nm" style="left:120px;top:250px">VLM 파인튜닝</h2>
+  <p class="abs o18say" style="left:120px;top:400px">장면을 보고 말로</p>
+  <div class="abs" style="left:120px;top:540px;width:900px"><div class="o18sheet"><img src="../assets/sheet/f108.jpg" alt=""><img src="../assets/sheet/f111.jpg" alt=""><img src="../assets/sheet/f114.jpg" alt=""><img src="../assets/sheet/f117.jpg" alt="" class="hit"><img src="../assets/sheet/f120.jpg" alt=""><img src="../assets/sheet/f123.jpg" alt=""><img src="../assets/sheet/f126.jpg" alt=""><img src="../assets/sheet/f129.jpg" alt=""><img src="../assets/sheet/f132.jpg" alt=""><img src="../assets/sheet/f135.jpg" alt=""><img src="../assets/sheet/f138.jpg" alt=""><img src="../assets/sheet/f141.jpg" alt=""></div></div>
+  <p class="abs o18out" style="left:1080px;right:120px;top:600px"><span class="m">1:57</span><br>소고기 넣고 볶기</p>
+  <p class="pageno">20 / 37</p>
+  <div class="anchip"><b>지금</b>v2 20장: 사진 12장 멈춤, 결과가 처음부터 떠 있음</div>
+</section>
+
+<!-- 안1: 12장을 차례로 훑은 뒤 경계와 이름 -->
+<section class="slide a1" data-scene="a1" data-keys="0,600,6000,6600,7400">
+  <div class="chip"><span><b>03</b>기술</span></div>
+  <div class="mhead hot"><span class="no">03</span><span class="nm">VLM 파인튜닝</span></div>
+  <p class="hright mut cnt"></p>
+  <p class="hright hl res" data-at="7400"><span class="m">1:57</span> 소고기 넣고 볶기</p>
+  <div class="tiles"></div>
+  <div class="scan"></div>
+  <p class="pageno">20 / 37</p>
+  <div class="anchip"><b>①</b>사진 12장(3초 간격)을 한 장씩 다 읽은 뒤에야 경계와 이름이 나옴</div>
+  <aside class="notes">불고기 영상(4:12, sha256-e278c5b57242)의 1:48~2:21, 3초 간격 12장 = 앱이 한 번에 읽는 묶음 사진 한 장(실제 실행은 84장을 7묶음으로 읽음). 각 칸은 그 시각부터 3초 영상(assets/video/clips/bulgogi_*.mp4). 묶음: 1:48~1:54 '양파 마늘 볶기', 1:57부터 '소고기 넣고 볶기' = 학습한 27B 실제 출력(S15P31E109-731 run1 out_b seq, recipe 42~117초 / 117~174초).</aside>
+</section>
+
+<!-- 안2: 영상 한 편 → 묶음 사진 8장 → 27B → 단계 목록 -->
+<section class="slide a2" data-scene="a2" data-keys="0,800,10800,11000,14400">
+  <div class="chip"><span><b>03</b>기술</span></div>
+  <div class="mhead hot"><span class="no">03</span><span class="nm">VLM 파인튜닝</span></div>
+  <div class="vbox" style="left:120px;top:260px;width:780px;height:439px"><video src="../assets/video/pasta_fast.mp4" muted playsinline loop preload="auto" data-sync="2" data-from="800" data-until="10800"></video></div>
+  <p class="abs mut" style="left:120px;top:718px;font-size:32px;font-weight:700">파스타 영상 4:30 한 편 · 빠르게 감음</p>
+  <div class="phase1">
+    <div class="arrow"></div>
+    <p class="abs sl" style="left:980px;top:256px;font-size:44px;font-weight:800"></p>
+    <div class="sheets"></div>
+  </div>
+  <ol class="steplist abs" style="left:980px;top:250px;width:820px"></ol>
+  <div class="prow"><p>27B가 읽은 묶음</p></div>
+  <p class="pageno">20 / 37</p>
+  <div class="anchip"><b>②</b>영상 전체를 묶음 사진 8장으로 다 읽힌 뒤, 단계 목록이 한 줄씩</div>
+  <aside class="notes">파스타 영상(로보터블 제공, 4:30, sha256-4dfe8fdaf17a)을 3초 간격 90장으로 뽑아 12장씩 묶은 8묶음(마지막 6장). 묶음 화면은 assets/video/pasta_fast.mp4(13.5배 빠른 영상)에서 각 시각부터 1초씩 잘라 4×3으로 붙인 것(media/s20_pasta_sheet*.mp4). 단계 7개와 시작 시각은 학습한 27B 실제 출력(S15P31E109-731 run1 out_b seq/sha256-4dfe8fdaf17a.json의 recipe·ko). 실제 걸린 시간 84초(화면은 10초로 줄임).</aside>
+</section>
+
+<!-- 안3: 시간 막대 위를 읽기 막대가 지나간 뒤 구간이 나뉨 -->
+<section class="slide a3" data-scene="a3" data-keys="0,600,10600,11200,13200">
+  <div class="chip"><span><b>03</b>기술</span></div>
+  <div class="mhead hot"><span class="no">03</span><span class="nm">VLM 파인튜닝</span></div>
+  <div class="vbox" style="left:120px;top:240px;width:1040px;height:585px"><video src="../assets/video/pasta_fast.mp4" muted playsinline loop preload="auto" data-sync="2" data-from="600"></video></div>
+  <div class="cnt"><p style="font-size:44px;font-weight:800" class="mut">읽은 장면</p><p><span class="m n" style="font-size:180px;line-height:1.1">0</span><span class="m mut" style="font-size:60px"> / 90</span></p><p style="font-size:44px;font-weight:700;margin-top:16px">3초마다 한 장</p></div>
+  <ol class="steplist abs" style="left:1240px;top:240px;width:560px"></ol>
+  <div class="track"></div>
+  <div class="segs"></div>
+  <div class="head"></div>
+  <p class="ends" style="left:120px">0:00</p><p class="ends" style="right:120px">4:30</p>
+  <p class="pageno" style="display:none">20 / 37</p>
+  <div class="anchip"><b>③</b>읽기 막대가 영상 끝까지 지나간 뒤, 시간 막대가 7구간으로 나뉨</div>
+  <aside class="notes">시간 막대 90칸 = 파스타 영상 3초 간격 90장(실제 앱의 판독 간격). 구간 7개·시작 시각·이름 = 학습한 27B 실제 출력(731 run1, sha256-4dfe8fdaf17a). 나뉜 뒤에는 영상이 계속 돌고, 지금 장면이 속한 단계가 목록에서 진해짐.</aside>
+</section>
+
+<!-- 안4: 큰 영상에서 3초마다 찰칵, 아래에 쌓인 12장이 다 모이면 경계 -->
+<section class="slide a4" data-scene="a4" data-keys="0,600,12600,13200,13800">
+  <div class="chip"><span><b>03</b>기술</span></div>
+  <div class="mhead hot"><span class="no">03</span><span class="nm">VLM 파인튜닝</span></div>
+  <div class="vbox" style="left:120px;top:240px;width:960px;height:540px"><video src="media/s20_bul_108_144.mp4" muted playsinline preload="auto" data-sync="3" data-from="600" data-until="12500"></video><div class="flash"></div><p class="vt">1:48</p></div>
+  <div class="cnt"><p style="font-size:44px;font-weight:800" class="mut">3초마다 한 장씩</p><p><span class="m n" style="font-size:180px;line-height:1.1">0</span><span class="m mut" style="font-size:60px"> / 12</span></p><p style="font-size:44px;font-weight:700;margin-top:16px">아직 이름 없음</p></div>
+  <div class="abs res" data-at="13800" style="left:1160px;top:300px"><p class="m hl" style="font-size:150px;line-height:1">1:57</p><p style="font-size:64px;font-weight:900;margin-top:20px" class="hl">소고기 넣고 볶기</p><p class="mut" style="font-size:40px;font-weight:700;margin-top:28px;line-height:1.4">바로 앞 1:48~1:54는<br>양파 마늘 볶기</p></div>
+  <div class="thumbs"></div>
+  <div class="gbar" data-at="13200" style="left:120px;width:410px;background:var(--ink)">양파 마늘 볶기</div>
+  <div class="gbar" data-at="13200" style="left:546px;width:1254px;background:var(--accent)">소고기 넣고 볶기</div>
+  <div class="cutl" data-at="13200" style="left:538px"></div>
+  <div class="anchip"><b>④</b>영상이 흐르며 3초마다 한 장씩 찍혀 쌓이고, 12장이 다 모인 뒤 경계가 그어짐</div>
+  <aside class="notes">큰 영상 = 불고기 영상 1:48~2:24(클립 12개를 이어 붙임, 3배속). 아래 12칸 = 앱이 실제로 읽는 3초 간격 장면. 묶음 이름과 1:57 경계 = 학습한 27B 실제 출력(731 run1, sha256-e278c5b57242: 42~117초 '양파 마늘 볶기', 117~174초 '소고기 넣고 볶기'). 실제 앱은 영상 전체 84장을 다 읽은 뒤 묶는다(이 장은 그중 경계가 있는 한 묶음).</aside>
+</section>
+
+<!-- 안5: 영상 전체 90장이 한 벽에, 다 읽힌 뒤 단계별로 물듦 -->
+<section class="slide a5" data-scene="a5" data-keys="0,500,6100,6800,7600">
+  <div class="chip"><span><b>03</b>기술</span></div>
+  <div class="mhead hot"><span class="no">03</span><span class="nm">VLM 파인튜닝</span></div>
+  <p class="hright mut cnt" style="font-size:48px"></p>
+  <div class="wall"></div>
+  <ol class="steplist2" data-at="7600"></ol>
+  <p class="pageno">20 / 37</p>
+  <div class="anchip"><b>⑤</b>영상 한 편의 90장을 한 벽에 깔고, 다 읽힌 뒤 단계별로 색이 갈림</div>
+  <aside class="notes">벽 = 파스타 영상(4:30) 3초 간격 90장, 12장씩 8묶음(앱이 실제로 읽는 묶음 사진 단위). 각 칸은 그 시각부터 짧게 움직임(13.5배 빠른 영상에서 1초씩). 색 = 학습한 27B가 낸 7단계(731 run1, sha256-4dfe8fdaf17a), 번호는 각 단계 첫 장.</aside>
+</section>
+
+</div>
+<script>
+const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+// 학습한 27B 실제 출력 (S15P31E109-731 run1 out_b seq)
+const PASTA = { starts: [0, 9, 42, 69, 135, 153, 264], ko: ['팬 달구기', '기름 붓기', '양파 볶기', '버섯 햄 넣고 볶기', '소스 붓고 섞기', '파스타 넣고 소스 섞기', '치즈로 간하기'], len: 270 };
+const BUL = { starts: [0, 42, 117, 174, 246], ko: ['기름 달구기', '양파 마늘 볶기', '소고기 넣고 볶기', '팽이버섯 넣고 볶기', '불 높여 익히기'] };
+const BT = [108, 111, 114, 117, 120, 123, 126, 129, 132, 135, 138, 141];
+const stepOf = (starts, t) => { let k = 0; starts.forEach((s, i) => { if (t >= s) k = i; }); return k; };
+const $ = (s, q) => s.querySelector(q);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
+const vid = src => `<video src="${src}" muted playsinline loop preload="auto"></video>`;
+
+// 안1 칸 만들기
+(() => {
+  const s = document.querySelector('.a1'), box = $(s, '.tiles');
+  BT.forEach((t, k) => {
+    const x = 120 + (k % 4) * 424, y = 250 + Math.floor(k / 4) * 246;
+    const d = el('div', 'tile' + (t === 117 ? ' k117' : ''), vid(`../assets/video/clips/bulgogi_${t}.mp4`) + `<p class="tbadge">${fmt(t)}</p>` + `<p class="strip ${t < 117 ? 'g1' : 'g2'}">${t === 108 ? '양파 마늘 볶기' : t === 117 ? '소고기 넣고 볶기' : ''}</p>`);
+    d.style.left = x + 'px'; d.style.top = y + 'px'; box.append(d);
+  });
+})();
+// 안2 묶음·목록·진행 칸
+(() => {
+  const s = document.querySelector('.a2');
+  for (let k = 0; k < 8; k++) { const d = el('div', 'sheet', vid(`media/s20_pasta_sheet${k + 1}.mp4`)); $(s, '.sheets').append(d); $(s, '.prow').append(el('i', '', k + 1)); }
+  PASTA.ko.forEach((n, i) => { const li = el('li', '', `<span class="m">${fmt(PASTA.starts[i])}</span>${n}`); li.dataset.at = 11000 + i * 480; $(s, '.steplist').append(li); });
+})();
+// 안3 시간 막대·구간·목록
+(() => {
+  const s = document.querySelector('.a3'), W = 1680;
+  for (let k = 0; k < 90; k++) { const i = el('i'); i.style.left = (k * W / 90) + 'px'; i.style.width = (W / 90) + 'px'; $(s, '.track').append(i); }
+  PASTA.starts.forEach((st, i) => {
+    const en = PASTA.starts[i + 1] ?? PASTA.len, g = el('div', 'seg c' + (i % 2), i + 1);
+    g.style.left = (120 + st / PASTA.len * W) + 'px'; g.style.width = ((en - st) / PASTA.len * W - 2) + 'px'; g.dataset.at = 10800; $(s, '.segs').append(g);
+    const li = el('li', '', `<span class="m">${i + 1}</span>${PASTA.ko[i]}`); li.dataset.at = 11200 + i * 280; $(s, '.steplist').append(li);
+  });
+})();
+// 안4 아래 12칸
+(() => {
+  const s = document.querySelector('.a4');
+  BT.forEach((t, k) => {
+    const x = 120 + k * 140.7;
+    const d = el('div', 'th', vid(`../assets/video/clips/bulgogi_${t}.mp4`)); d.style.left = x + 'px'; d.dataset.at = 600 + k * 1000; $(s, '.thumbs').append(d);
+    const l = el('p', 'tl', fmt(t)); l.style.left = x + 'px'; l.dataset.at = 600 + k * 1000; $(s, '.thumbs').append(l);
+  });
+})();
+// 안5 벽
+(() => {
+  const s = document.querySelector('.a5'), wall = $(s, '.wall');
+  for (let k = 0; k < 8; k++) {
+    const x = 120 + (k % 4) * 424, y = 250 + Math.floor(k / 4) * 189;
+    const d = el('div', 'sh', vid(`media/s20_pasta_sheet${k + 1}.mp4`)); d.style.left = x + 'px'; d.style.top = y + 'px'; wall.append(d);
+    for (let i = 0; i < 12; i++) {
+      const f = k * 12 + i; if (f >= 90) break;
+      const st = stepOf(PASTA.starts, f * 3), first = PASTA.starts[st] <= f * 3 && f * 3 < PASTA.starts[st] + 3;
+      const tn = el('div', 'tint c' + (st % 2), first ? `<b>${st + 1}</b>` : '');
+      tn.style.left = (x + (i % 4) * 102) + 'px'; tn.style.top = (y + Math.floor(i / 4) * 57.7) + 'px'; wall.append(tn);
+    }
+  }
+  PASTA.ko.forEach((n, i) => $(s, '.steplist2').append(el('li', '', `<b>${i + 1}</b><span class="m">${fmt(PASTA.starts[i])}</span>${n}`)));
+})();
+
+window.SCENES = {
+  a1(s, t) {
+    const scan = $(s, '.scan'), tiles = s.querySelectorAll('.tile');
+    const k = Math.floor((t - 600) / 450);
+    const scanning = t >= 600 && t < 6000;
+    scan.style.opacity = scanning ? 1 : 0;
+    if (scanning) { const kk = Math.min(11, k); scan.style.left = (120 + (kk % 4) * 424) + 'px'; scan.style.top = (250 + Math.floor(kk / 4) * 246) + 'px'; }
+    tiles.forEach((d, i) => $(d, '.tbadge').classList.toggle('read', t >= 6000 || (t >= 600 && i < k)));
+    const grouped = t >= 6600; s.classList.toggle('grouped', grouped);
+    $(s, '.k117').classList.toggle('cut', grouped);
+    const c = $(s, '.cnt');
+    c.textContent = t < 600 ? '' : t < 6000 ? `읽는 중 ${Math.min(12, k + 1)} / 12장` : t < 7400 ? '12장 다 읽음' : '';
+  },
+  a2(s, t) {
+    const real = Math.max(0, Math.min(270, (Math.min(t, 10800) - 800) / 1000 * 2 * 13.5));
+    const k = t < 800 ? -1 : Math.min(7, Math.floor(real / 36));
+    s.querySelectorAll('.sheet').forEach((d, i) => d.classList.toggle('cur', i === k));
+    s.querySelectorAll('.prow i').forEach((d, i) => { d.classList.toggle('read', t >= 10800 || i < k); d.classList.toggle('cur', t < 10800 && i === k); });
+    $(s, '.sl').innerHTML = k < 0 ? '' : `묶음 사진 <span class="m hl">${k + 1}</span> / 8 · 사진 ${k === 7 ? 6 : 12}장`;
+    $(s, '.phase1').classList.toggle('out', t >= 10800);
+  },
+  a3(s, t) {
+    const real = t < 600 ? 0 : ((t - 600) / 1000 * 27) % 270;
+    const done = t >= 10600;
+    const n = done ? 90 : Math.min(90, Math.floor(real / 3) + (t >= 600 ? 1 : 0));
+    $(s, '.n').textContent = n;
+    s.querySelectorAll('.track i').forEach((d, i) => d.classList.toggle('read', i < n));
+    $(s, '.head').style.left = (120 + real / 270 * 1680) + 'px';
+    $(s, '.cnt').classList.toggle('out', t >= 11200);
+    const cur = stepOf(PASTA.starts, real), after = t >= 11200 + 7 * 280;
+    s.querySelectorAll('.seg').forEach((g, i) => g.classList.toggle('act', after && i === cur));
+    s.querySelectorAll('.steplist li').forEach((li, i) => { li.classList.toggle('dim', after && i !== cur); li.classList.toggle('key', after && i === cur); });
+  },
+  a4(s, t) {
+    const vt = Math.max(0, Math.min(35.8, (t - 600) / 1000 * 3));
+    $(s, '.vt').textContent = fmt(108 + vt);
+    const ph = (t - 600) % 1000, k = Math.floor((t - 600) / 1000);
+    $(s, '.flash').style.opacity = (t >= 600 && k < 12 && ph < 160) ? (1 - ph / 160) * .85 : 0;
+    $(s, '.n').textContent = t < 600 ? 0 : Math.min(12, k + 1);
+    $(s, '.cnt').classList.toggle('out', t >= 13200);
+  },
+  a5(s, t) {
+    const k = Math.floor((t - 500) / 700);
+    s.querySelectorAll('.sh').forEach((d, i) => { d.classList.toggle('read', t >= 6100 || (t >= 500 && i < k)); d.classList.toggle('cur', t >= 500 && t < 6100 && i === k); });
+    s.classList.toggle('tinted', t >= 6800);
+    $(s, '.cnt').textContent = t < 500 ? '' : t < 6100 ? `읽은 묶음 ${Math.min(8, k + 1)} / 8` : '90장 다 읽음';
+  }
+};
+</script>
+<script src="kit/sian.js"></script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+{
+ "schema_version": "1.0",
+ "id": "S15P31E109-345",
+ "title": "S1 행위 정답과 판독 효율 실험 따라 읽기",
+ "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-345",
+ "snapshot": {
+  "head": "98aee7fa5df62a64008b4105f49101d2c619dad0",
+  "dirty": true,
+  "digest": "921466d1b1b1f237ca910605e03c858aead3d6633c0cb9e1cce33e6b1689690d",
+  "mode": "worktree-file-hashes"
+ },
+ "sources": {
+  "select": {
+   "path": "experiments/boundary_detection/20261030_S15P31E109-345_luna_stage_reference/select_clips.py",
+   "sha256": "dcf634fb7e05347fd7347bf935715d8bddfae0eef29038dda56bd582b2fa8d35",
+   "start_line": 20,
+   "end_line": 33
+  },
+  "chat": {
+   "path": "experiments/boundary_detection/20261030_S15P31E109-345_luna_stage_reference/run.py",
+   "sha256": "47d5d2c236406e4a9b3e0c3d65d5e5bfaf4964e506d41f18f2c8f0ec77e9a467",
+   "start_line": 72,
+   "end_line": 127
+  },
+  "v4label": {
+   "path": "experiments/boundary_detection/20261030_S15P31E109-345_luna_stage_reference/run_v4.py",
+   "sha256": "30cea75ce03c19329b533750bccc1d3f837c34040a63463587b6ecb7ac611dc1",
+   "start_line": 63,
+   "end_line": 88
+  },
+  "handoff": {
+   "path": "experiments/boundary_detection/20261030_S15P31E109-345_luna_stage_reference/run_v4.py",
+   "sha256": "30cea75ce03c19329b533750bccc1d3f837c34040a63463587b6ecb7ac611dc1",
+   "start_line": 28,
+   "end_line": 33
+  },
+  "kinds": {
+   "path": "experiments/boundary_detection/20261030_S15P31E109-345_luna_stage_reference/evaluate_v4.py",
+   "sha256": "3f4a3520696604774b0307734d619b96ae4548f5b091f99fe584c26992aa3f2e",
+   "start_line": 56,
+   "end_line": 69
+  },
+  "summary": {
+   "path": "experiments/boundary_detection/20261030_S15P31E109-345_luna_stage_reference/evaluate.py",
+   "sha256": "aac4b7dbbdc1fc58f002b62d94b3bebaa9c2b2f99164afac82dc89b88eb12105",
+   "start_line": 62,
+   "end_line": 72
+  },
+  "kts": {
+   "path": "experiments/boundary_detection/20261030_S15P31E109-345_luna_stage_reference/s1_eval.py",
+   "sha256": "ce8b26356728c07833cad4d143f1cbccbac472e337420e1f7315f50b0d900c59",
+   "start_line": 60,
+   "end_line": 90
+  },
+  "segfill": {
+   "path": "experiments/boundary_detection/20261030_S15P31E109-345_luna_stage_reference/s3_sim.py",
+   "sha256": "34aee8cf9680949c9957f79702fccc75ba2e5cb9e7a6429fdfdb6e48c6d324a9",
+   "start_line": 49,
+   "end_line": 57
+  },
+  "plan": {
+   "path": "experiments/boundary_detection/20261030_S15P31E109-345_luna_stage_reference/s3_real.py",
+   "sha256": "76966b0257ffe980761caeebed86b3ceea90c278d41683674b9087b9b800cd74",
+   "start_line": 57,
+   "end_line": 78
+  }
+ },
+ "steps": [
+  {
+   "id": "select",
+   "title": "시험 영상 10편 고르기",
+   "source_ids": [
+    "select"
+   ],
+   "explanation": "AI100에서 이미 판독·규칙 조정·평가에 쓴 클립과 같은 원본(source_key)을 모두 빼고, 120~600초·원본당 1편으로 후보를 만든 뒤 seed 20261030으로 10편을 뽑습니다. 결과 selection.json이 이후 모든 실행의 입력입니다.",
+   "input": "manifest.json, exclusions.json",
+   "output": "selection.json(10편, 58.0분)",
+   "reason": "규칙을 고르는 데 쓴 영상으로 점수를 내지 않으려고(사전 등록)",
+   "question": "같은 원본의 다른 클립은 왜 빼나요?",
+   "answer": "같은 영상의 다른 구간은 장면·사람·도구가 같아 사실상 본 자료라서입니다.",
+   "next": [
+    "chat"
+   ]
+  },
+  {
+   "id": "chat",
+   "title": "Codex 헤드리스 호출 하나",
+   "source_ids": [
+    "chat"
+   ],
+   "explanation": "codex exec(첫 호출) 또는 exec resume(이어 가기)을 부르고, 프롬프트·이벤트·영수증(토큰, 경과 시간, 요청 모델, 실제 모델 미확인)을 호출마다 파일로 남깁니다. 응답의 첫 JSON만 꺼냅니다. LEAN이면 같은 사진·프롬프트로 짧은 판독 지시문을 쓰고, 도구 기능 20개를 끄고, 저장소 밖 폴더에서 실행해 호출당 고정 입력을 줄입니다(21,790 → 13,694 토큰).",
+   "input": "프롬프트 글, 이미지 경로",
+   "output": "(JSON 값, 영수증)",
+   "reason": "호출 입력의 약 85%가 이미지와 상관없는 고정 입력이라, 비용을 줄이는 지렛대가 여기 있습니다(정답 방식 lean + 18장, 2026-10-30 사용자 결정)",
+   "question": "429가 stderr에 찍히면 멈추나요?",
+   "answer": "아니요. 동시 30호출에서 429·403이 찍혀도 HTTP로 다시 붙어 정상 응답했습니다(v4-b 오탐 정지). 지금은 종료 코드가 0이 아니거나 응답이 없을 때만 멈춥니다.",
+   "next": [
+    "v4label"
+   ]
+  },
+  {
+   "id": "v4label",
+   "title": "정답 v4: 초마다 행위 라벨",
+   "source_ids": [
+    "v4label",
+    "handoff"
+   ],
+   "explanation": "1fps 프레임을 9장씩 순서대로 보내고, 매 호출을 새 대화로 엽니다. 앞 내용은 '지금까지 나온 대상 이름 + 직전 6초 라벨' 글로만 넘깁니다. 동사 목록 밖이거나 초가 안 맞으면 1회 다시 묻고, 그래도 안 되면 그 9초를 failed로 남깁니다. --roi면 작업 영역으로 자른 프레임을 씁니다.",
+   "input": "selection.json의 영상",
+   "output": "runs/<run>/<clip>/labels.json (t, verb, object, desc)",
+   "reason": "사람식 '단계' 해석을 빼고 보이는 행위를 그대로 적어야 S1 신호와 같은 기준이 됩니다(2026-10-30 사용자 결정)",
+   "question": "왜 같은 대화를 이어 가지 않나요?",
+   "answer": "이어 가면 앞 사진을 매번 다시 읽어 호출 평균 입력이 8.9만, 새 대화는 2.3만이었습니다.",
+   "next": [
+    "kinds"
+   ]
+  },
+  {
+   "id": "kinds",
+   "title": "경계를 수준·종류로 나누기",
+   "source_ids": [
+    "kinds"
+   ],
+   "explanation": "라벨이 바뀌는 곳을 경계로 보고, 2초 미만 구간을 사이에 둔 A-B-A는 깜빡임, 옆 구간 하나가 2초 미만이면 짧은 전환, 양옆 2초 이상이면 지속 전환으로 나눕니다. 수준(행위·동사·동사 묶음·대상)은 keys()가 정합니다.",
+   "input": "labels.json",
+   "output": "{flicker, short, sustained: [초]}",
+   "reason": "요리에서는 과분할이 구조적으로 생기므로 없애지 않고 종류별로 따로 잽니다",
+   "question": "종류끼리만 비교한 F1은 왜 안 쓰나요?",
+   "answer": "옆 구간 길이가 실행마다 조금씩 달라 같은 경계가 서로 다른 종류로 분류됩니다. 대신 한쪽 종류를 상대의 모든 경계가 잡는 재현율을 씁니다.",
+   "next": [
+    "summary"
+   ]
+  },
+  {
+   "id": "summary",
+   "title": "F1 옆에 무작위 기준선",
+   "source_ids": [
+    "summary"
+   ],
+   "explanation": "±1·2·3초 일대일 매칭 micro F1을 내고, 같은 영상·같은 개수의 무작위 경계 200회 F1 평균·상위 5%를 함께 냅니다. ±2초는 영상 단위 부트스트랩 95% 구간도 냅니다.",
+   "input": "(예측 경계, 정답 경계) 영상별",
+   "output": "F1·정밀도·재현율·무작위 대비 향상·구간",
+   "reason": "v4 행위 경계는 분당 약 24개라 무작위로도 F1 0.67이 나옵니다",
+   "question": "F1 0.90이면 충분한가요?",
+   "answer": "무작위 0.67 대비 +0.22로 읽어야 합니다. 그래서 초 단위 일치율도 같이 봅니다.",
+   "next": [
+    "kts"
+   ]
+  },
+  {
+   "id": "kts",
+   "title": "S1: CLIP 임베딩 KTS",
+   "source_ids": [
+    "kts"
+   ],
+   "explanation": "1fps CLIP ViT-B/32 임베딩의 코사인 커널로, 구간 안 산포 합이 최소가 되는 변화점 k개를 동적 계획법으로 찾습니다. 큰 전환(동사 묶음·대상 지속 전환)을 무작위보다 잘 잡은 S1은 이것뿐이었습니다.",
+   "input": "cache_signals/<clip>.npz",
+   "output": "변화점 초 목록",
+   "reason": "임베딩·픽셀 차분 봉우리는 손동작 잔변화에 반응해 큰 전환 기준으로 무작위 수준이었습니다",
+   "question": "구간 수를 영상마다 자동으로 정하면 낫나요?",
+   "answer": "벌점으로 고르는 적응 방식을 시험했지만 고정 밀도와 차이가 ±0.01이라 기각했습니다.",
+   "next": [
+    "segfill"
+   ]
+  },
+  {
+   "id": "segfill",
+   "title": "오라클: KTS 구간 가운데만 읽기",
+   "source_ids": [
+    "segfill"
+   ],
+   "explanation": "KTS로 나눈 구간마다 가운데 초 하나의 정답 라벨을 읽었다고 가정하고 구간 전체를 채웁니다. 분당 18장(30%)에서 동사 묶음 0.834로 Luna끼리(0.804) 이상이었습니다.",
+   "input": "정답 라벨, KTS 변화점",
+   "output": "복원 타임라인",
+   "reason": "S1 후보 주변 3장 읽기는 균등보다 나빠서 방향을 바꿨습니다",
+   "question": "실제 판독에서도 그런가요?",
+   "answer": "아니요(다음 단계). 오라클은 낱장 판독 오류를 가정에서 빼 버렸습니다.",
+   "next": [
+    "plan"
+   ]
+  },
+  {
+   "id": "plan",
+   "title": "실제 판독: 고른 초만 Luna로",
+   "source_ids": [
+    "plan"
+   ],
+   "explanation": "균등 또는 KTS 계획으로 읽을 초와 채울 구간을 정하고, 고른 초만 Luna로 읽습니다. 실제로는 낱장 판독의 동사 일치율이 0.48~0.55로 같은 초 전체 판독(0.65~0.67)보다 낮아 불채택했고, 앞뒤 띠·2x2 격자도 세부를 잃어 더 나빴습니다.",
+   "input": "KTS 변화점 또는 균등 간격",
+   "output": "runs/s3-<plan>-<id>/",
+   "reason": "효율(토큰)과 품질을 같은 정답으로 비교",
+   "question": "그럼 다음은?",
+   "answer": "사진을 줄이는 대신 호출 수와 호출당 고정 입력을 줄였습니다(lean). adapt 계획은 KTS 안정 구간 안쪽만 3초 간격으로 읽습니다.",
+   "next": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "select",
+   "to": "v4label",
+   "kind": "data_flow",
+   "source_ids": [
+    "select",
+    "v4label"
+   ],
+   "explanation": "select_clips.py가 만든 selection.json을 run_v4.py가 읽어 영상 목록으로 씁니다."
+  },
+  {
+   "from": "v4label",
+   "to": "chat",
+   "kind": "calls",
+   "source_ids": [
+    "v4label",
+    "chat"
+   ],
+   "explanation": "label()이 9장 묶음마다 Chat(...).ask()를 부릅니다."
+  },
+  {
+   "from": "kinds",
+   "to": "summary",
+   "kind": "reading_order",
+   "source_ids": [
+    "kinds",
+    "summary"
+   ],
+   "explanation": "evaluate_v4가 종류별 경계를 만든 뒤 evaluate.summary로 F1과 무작위 기준선을 냅니다."
+  },
+  {
+   "from": "kts",
+   "to": "segfill",
+   "kind": "data_flow",
+   "source_ids": [
+    "kts",
+    "segfill"
+   ],
+   "explanation": "KTS 변화점이 reconstruct_segments의 cuts로 들어가 구간 가운데 초를 정합니다."
+  },
+  {
+   "from": "plan",
+   "to": "kts",
+   "kind": "calls",
+   "source_ids": [
+    "plan",
+    "kts"
+   ],
+   "explanation": "plan_reads()가 seg 계획에서 kts()를 불러 변화점을 얻습니다."
+  }
+ ],
+ "action": {
+  "type": "code_reading.open",
+  "method": "GET",
+  "href": "/read/S15P31E109-345",
+  "walkthrough_id": "S15P31E109-345",
+  "snapshot_digest": "921466d1b1b1f237ca910605e03c858aead3d6633c0cb9e1cce33e6b1689690d"
+ },
+ "limitations": [
+  "실험 코드 전체가 아니라 판독·평가·S1·효율 흐름의 핵심 함수만 다룹니다(run_v3·run_v4_pack·compare_runs·roi_boxes 등은 README 참조)",
+  "호출 관계는 정적으로 읽은 것이고 실행 관찰이 아닙니다. 수치는 README와 runs/의 실제 결과 파일에서 가져왔습니다",
+  "코드 파일이 바뀌면 409로 멈춥니다. 읽음 표시는 승인·MR 허가가 아닙니다"
+ ]
+}

@@ -1,0 +1,53 @@
+{
+  "status": "twenty_eight_video_partial_audit_passed_full_extraction_still_running",
+  "created_utc": "2026-10-20T03:22:36.135382+00:00",
+  "audit_sha256": "786502c015a17053a2b88a86a03fe41e1b774c3e46518b4d6fbc5f93562aacb3",
+  "immutable_protocol_sha256": "908c3e923304014b8a21cfc78cc5ef09bebfe375af332ae1a53230ea4da25f45",
+  "verified_live_processes": {
+    "producer": {
+      "pid": 33272,
+      "create_time": 1792462494.140669,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "dino_letterbox_features.py",
+        "--cache-id",
+        "20261020_dino_letterbox_2fps_attempt2",
+        "--retry-of",
+        "20261020_dino_letterbox_2fps_v1"
+      ]
+    },
+    "postprocess": {
+      "pid": 17644,
+      "create_time": 1792462506.9928434,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "postprocess_letterbox_job.py",
+        "20261020_dino_letterbox_2fps_attempt2",
+        "--producer-pid",
+        "33272"
+      ]
+    }
+  },
+  "usage_at_audit": {
+    "status": "running_letterbox_inference",
+    "completed_videos": 28,
+    "total_videos": 32,
+    "in_progress_video": "e65db103d9c6",
+    "completed_cached_frames": 15696,
+    "new_letterbox_image_frames": 15776,
+    "original_crop_control_image_frames": 16,
+    "total_successful_image_frames": 15792,
+    "batch_forward_calls": 1000,
+    "attempted_image_frames": 15808,
+    "decoded_frames": 15792,
+    "elapsed_seconds": 4035.6601024000047,
+    "paid_api_calls": 0
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 13.319643399998313,
+  "stdout_sha256": "7a589e42eb7fa07dfa8d225cccea2dc5a4e4334ae285a5e8c9e08e03b48158cf",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "completed_detector_benchmark": false,
+  "new_model_forwards_in_verifier": 0,
+  "paid_calls": 0
+}

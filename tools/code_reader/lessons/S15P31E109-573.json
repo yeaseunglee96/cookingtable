@@ -1,0 +1,405 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-573",
+  "title": "카드 없이 남기는 검수와 원본 구간·복구 검증",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-573",
+  "issues": [
+    {
+      "key": "S15P31E109-573",
+      "relation": "implements"
+    }
+  ],
+  "snapshot": {
+    "head": "3c17c7c2524d9977e225b8e77d31b33246ca4298",
+    "dirty": false,
+    "mode": "commit-blob-hashes",
+    "digest": "275b741b5826e626f559e6d89e3bc86c0629083ef4cb4fe5c36a6b0c0711bcff"
+  },
+  "sources": {
+    "consent": {
+      "path": "services/app-service/src/main/java/com/robotable/app/UsageConsentApi.java",
+      "commit": "92ca64635feae0a070ce321d56df3bf5d16d307e",
+      "sha256": "0fec58e0d8f108ea9eb992033aa330733e2cfd64c100e5614b33f7e3b340a7fe",
+      "start_line": 15,
+      "end_line": 60
+    },
+    "cohort": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ReviewCohortApi.java",
+      "commit": "92ca64635feae0a070ce321d56df3bf5d16d307e",
+      "sha256": "ef5c3340667f16882b28929068b182385a82e5683e54ccc02f5e7677608024f7",
+      "start_line": 20,
+      "end_line": 85
+    },
+    "email": {
+      "path": "services/auth-service/src/main/java/com/robotable/auth/EmailAccounts.java",
+      "commit": "92ca64635feae0a070ce321d56df3bf5d16d307e",
+      "sha256": "c5372a307e92649d3b7d5100504da14153700ddaee293d76d509b4a4e6fe5c3d",
+      "start_line": 155,
+      "end_line": 196
+    },
+    "start": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ReviewApi.java",
+      "commit": "92ca64635feae0a070ce321d56df3bf5d16d307e",
+      "sha256": "32f7ab1bb153de3dc6534d89ce64236f753c6765abb230874b5d463dcfa3b0bc",
+      "start_line": 68,
+      "end_line": 133
+    },
+    "events": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ReviewApi.java",
+      "commit": "92ca64635feae0a070ce321d56df3bf5d16d307e",
+      "sha256": "32f7ab1bb153de3dc6534d89ce64236f753c6765abb230874b5d463dcfa3b0bc",
+      "start_line": 120,
+      "end_line": 185
+    },
+    "metrics": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ReviewMetricsApi.java",
+      "commit": "92ca64635feae0a070ce321d56df3bf5d16d307e",
+      "sha256": "e69df9e6e5d1a5521a3a3a1222f0a0847dff35bedd22eb75c154fef62f340b10",
+      "start_line": 17,
+      "end_line": 78
+    },
+    "frames": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ReviewFrameEvidenceApi.java",
+      "commit": "92ca64635feae0a070ce321d56df3bf5d16d307e",
+      "sha256": "04b29ead1f83450c16156d0fce90a7da3355b10f2788e0a3dc4d81afe557584e",
+      "start_line": 30,
+      "end_line": 88
+    },
+    "integrity": {
+      "path": "services/app-service/src/main/resources/db/migration/V32__review_event_integrity.sql",
+      "commit": "92ca64635feae0a070ce321d56df3bf5d16d307e",
+      "sha256": "f8b6b63f463349bacc85d28be110596a68f2f18a16322ca36a4769b806322582",
+      "start_line": 1,
+      "end_line": 66
+    },
+    "recovery": {
+      "path": "services/app-service/src/test/java/com/robotable/app/ReviewRecoveryIntegrationTest.java",
+      "commit": "92ca64635feae0a070ce321d56df3bf5d16d307e",
+      "sha256": "f6a989beaedf494c9d4838631e676a4b562a6214a9d5e37cb4a80576fa740e58",
+      "start_line": 14,
+      "end_line": 47
+    },
+    "evidence": {
+      "path": "docs/handoffs/S15P31E109-573/backend/recovery.md",
+      "commit": "92ca64635feae0a070ce321d56df3bf5d16d307e",
+      "sha256": "2671f88d220c45d5acf488f99436da3cde6e7b3aeea176f1e9c39b659028ff30",
+      "start_line": 1,
+      "end_line": 13
+    },
+    "revision-audit": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ReviewApi.java",
+      "commit": "3c17c7c2524d9977e225b8e77d31b33246ca4298",
+      "sha256": "f56c84bcb6d92b9d0fa55e066d9ff0504ae823c2ca385c23cdcce5adcf18f15e",
+      "start_line": 92,
+      "end_line": 140
+    },
+    "revision-operations": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ReviewApi.java",
+      "commit": "3c17c7c2524d9977e225b8e77d31b33246ca4298",
+      "sha256": "f56c84bcb6d92b9d0fa55e066d9ff0504ae823c2ca385c23cdcce5adcf18f15e",
+      "start_line": 316,
+      "end_line": 352
+    },
+    "revision-audit-proof": {
+      "path": "docs/handoffs/S15P31E109-573/backend/qa-revision-20261112-daytime/results.json",
+      "commit": "3c17c7c2524d9977e225b8e77d31b33246ca4298",
+      "sha256": "59e44e8af5ae7a98799f90616b486d7ea460145ec3510130c24042bba47af43c",
+      "start_line": 1,
+      "end_line": 52
+    }
+  },
+  "steps": [
+    {
+      "id": "consent",
+      "title": "후기와 영상·음성의 활용 동의를 따로 받습니다",
+      "source_ids": [
+        "consent"
+      ],
+      "explanation": "후기와 영상·음성의 활용 동의를 따로 받습니다. 기본 미응답과 명시 동의·철회를 구분하며 문안 버전과 요청 이력을 보존합니다.",
+      "input": "사용자가 선택한 영상·판독·검수 상태",
+      "output": "목적별 현재 상태와 불변 동의 이력",
+      "reason": "명시적 응답과 아직 확인하지 않은 상태를 구분하고 변경 근거를 남깁니다.",
+      "question": "이 자료가 운영 배포와 전체 QA 완료를 뜻하나요?",
+      "answer": "아니요. 고정된 구현 체크포인트이며 아래 미검증 항목을 확인해야 합니다.",
+      "next": [
+        "cohort"
+      ]
+    },
+    {
+      "id": "cohort",
+      "title": "판독 모델과 설정이 같은 집단을 나눠 최초 검수 응답을 집계합니다",
+      "source_ids": [
+        "cohort"
+      ],
+      "explanation": "판독 모델과 설정이 같은 집단을 나눠 최초 검수 응답을 집계합니다. 문제 프레임 비율은 실제 구간과 프레임 근거가 있는 부분 표본에 한정합니다.",
+      "input": "사용자가 선택한 영상·판독·검수 상태",
+      "output": "기간·분모·미응답·설정 미상과 부분 표본의 구분",
+      "reason": "명시적 응답과 아직 확인하지 않은 상태를 구분하고 변경 근거를 남깁니다.",
+      "question": "이 자료가 운영 배포와 전체 QA 완료를 뜻하나요?",
+      "answer": "아니요. 고정된 구현 체크포인트이며 아래 미검증 항목을 확인해야 합니다.",
+      "next": [
+        "email"
+      ]
+    },
+    {
+      "id": "email",
+      "title": "이메일 가입·확인·로그인·비밀번호 복구를 처리합니다",
+      "source_ids": [
+        "email"
+      ],
+      "explanation": "이메일 가입·확인·로그인·비밀번호 복구를 처리합니다. 실제 발송 설정이 없으면 기능을 사용 가능하다고 표시하지 않습니다.",
+      "input": "사용자가 선택한 영상·판독·검수 상태",
+      "output": "일회용 확인 토큰·공유 IP 제한·발송함 복구",
+      "reason": "명시적 응답과 아직 확인하지 않은 상태를 구분하고 변경 근거를 남깁니다.",
+      "question": "이 자료가 운영 배포와 전체 QA 완료를 뜻하나요?",
+      "answer": "아니요. 고정된 구현 체크포인트이며 아래 미검증 항목을 확인해야 합니다.",
+      "next": [
+        "start"
+      ]
+    },
+    {
+      "id": "start",
+      "title": "소유자가 판독별 최초 검수를 시작합니다",
+      "source_ids": [
+        "start"
+      ],
+      "explanation": "소유자가 판독별 최초 검수를 시작합니다. 카드·리워드는 필요하지 않고 후속 검수는 이전 완료와 연결합니다.",
+      "input": "사용자가 선택한 영상·판독·검수 상태",
+      "output": "최초 생성 201·동일 재시도 200·다른 최초 중복 409",
+      "reason": "명시적 응답과 아직 확인하지 않은 상태를 구분하고 변경 근거를 남깁니다.",
+      "question": "이 자료가 운영 배포와 전체 QA 완료를 뜻하나요?",
+      "answer": "아니요. 고정된 구현 체크포인트이며 아래 미검증 항목을 확인해야 합니다.",
+      "next": [
+        "events"
+      ]
+    },
+    {
+      "id": "events",
+      "title": "명시 수락·수정·불만족·재라벨 이력을 분리합니다",
+      "source_ids": [
+        "events"
+      ],
+      "explanation": "명시 수락·수정·불만족·재라벨 이력을 분리합니다. 원본 단계와 직접 비교하고 요청 식별자로 응답 유실 뒤 재시도를 처리합니다.",
+      "input": "사용자가 선택한 영상·판독·검수 상태",
+      "output": "불변 이벤트와 revision·판독 버전 관계",
+      "reason": "명시적 응답과 아직 확인하지 않은 상태를 구분하고 변경 근거를 남깁니다.",
+      "question": "이 자료가 운영 배포와 전체 QA 완료를 뜻하나요?",
+      "answer": "아니요. 고정된 구현 체크포인트이며 아래 미검증 항목을 확인해야 합니다.",
+      "next": [
+        "metrics"
+      ]
+    },
+    {
+      "id": "metrics",
+      "title": "응답 집계의 기간과 최초 세션 분모를 고정합니다",
+      "source_ids": [
+        "metrics"
+      ],
+      "explanation": "응답 집계의 기간과 최초 세션 분모를 고정합니다. 특정 판독을 지정하지 않은 혼합 집계에서는 만족 품질 수치를 null로 둡니다.",
+      "input": "사용자가 선택한 영상·판독·검수 상태",
+      "output": "고유 사용자·미응답·후속 세션과 버전 메타데이터",
+      "reason": "명시적 응답과 아직 확인하지 않은 상태를 구분하고 변경 근거를 남깁니다.",
+      "question": "이 자료가 운영 배포와 전체 QA 완료를 뜻하나요?",
+      "answer": "아니요. 고정된 구현 체크포인트이며 아래 미검증 항목을 확인해야 합니다.",
+      "next": [
+        "frames"
+      ]
+    },
+    {
+      "id": "frames",
+      "title": "동의된 export의 바이트와 PTS를 검증합니다",
+      "source_ids": [
+        "frames"
+      ],
+      "explanation": "동의된 export의 바이트와 PTS를 검증합니다. 원본 파일과 실제 모델 입력의 동일성은 별도이며 문제 구간은 세션 전체의 프레임 합집합으로 계산합니다.",
+      "input": "사용자가 선택한 영상·판독·검수 상태",
+      "output": "검증된 파일 프레임 수·범위와 unverified 모델 연결",
+      "reason": "명시적 응답과 아직 확인하지 않은 상태를 구분하고 변경 근거를 남깁니다.",
+      "question": "이 자료가 운영 배포와 전체 QA 완료를 뜻하나요?",
+      "answer": "아니요. 고정된 구현 체크포인트이며 아래 미검증 항목을 확인해야 합니다.",
+      "next": [
+        "integrity"
+      ]
+    },
+    {
+      "id": "integrity",
+      "title": "이벤트 선행 종류·소유자·완료와 revision 연결을 DB에서도 보호합니다",
+      "source_ids": [
+        "integrity"
+      ],
+      "explanation": "이벤트 선행 종류·소유자·완료와 revision 연결을 DB에서도 보호합니다. 기존 행과 충돌하면 마이그레이션을 중단하고 원문을 보존합니다.",
+      "input": "사용자가 선택한 영상·판독·검수 상태",
+      "output": "V31 개별 시험 통과·최종 전체 회귀 미완료",
+      "reason": "명시적 응답과 아직 확인하지 않은 상태를 구분하고 변경 근거를 남깁니다.",
+      "question": "이 자료가 운영 배포와 전체 QA 완료를 뜻하나요?",
+      "answer": "아니요. 고정된 구현 체크포인트이며 아래 미검증 항목을 확인해야 합니다.",
+      "next": [
+        "recovery"
+      ]
+    },
+    {
+      "id": "recovery",
+      "title": "격리 PostgreSQL과 실제 HTTP로 동시 요청·응답 유실·서비스 재시작을 시험합니다",
+      "source_ids": [
+        "recovery"
+      ],
+      "explanation": "격리 PostgreSQL과 실제 HTTP로 동시 요청·응답 유실·서비스 재시작을 시험합니다. 합성 데이터이며 운영 장애 시험은 아닙니다.",
+      "input": "사용자가 선택한 영상·판독·검수 상태",
+      "output": "단일 세션·단일 수락 이벤트의 복구",
+      "reason": "명시적 응답과 아직 확인하지 않은 상태를 구분하고 변경 근거를 남깁니다.",
+      "question": "이 자료가 운영 배포와 전체 QA 완료를 뜻하나요?",
+      "answer": "아니요. 고정된 구현 체크포인트이며 아래 미검증 항목을 확인해야 합니다.",
+      "next": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "evidence",
+      "title": "실행한 복구 시험과 미검증 경계를 기록합니다",
+      "source_ids": [
+        "evidence"
+      ],
+      "explanation": "실행한 복구 시험과 미검증 경계를 기록합니다. 새 DB 테스트와 운영 배포를 구분합니다.",
+      "input": "사용자가 선택한 영상·판독·검수 상태",
+      "output": "시험 조건·관측 결과·남은 작업",
+      "reason": "명시적 응답과 아직 확인하지 않은 상태를 구분하고 변경 근거를 남깁니다.",
+      "question": "이 자료가 운영 배포와 전체 QA 완료를 뜻하나요?",
+      "answer": "아니요. 고정된 구현 체크포인트이며 아래 미검증 항목을 확인해야 합니다.",
+      "next": [
+        "revision-audit"
+      ]
+    },
+    {
+      "id": "revision-audit",
+      "title": "직전 수정본과 편집 전후를 연결합니다",
+      "source_ids": [
+        "revision-audit",
+        "revision-operations",
+        "revision-audit-proof"
+      ],
+      "explanation": "사용자가 라벨이나 구간을 고치면 전체 단계의 이전·이후를 서버로 보냅니다. 서버는 첫 이전 상태가 원본 또는 같은 사용자의 부모 수정본과 같은지, 각 편집이 끊기지 않는지, 마지막 상태가 최종 단계와 같은지 검사합니다. 동작 종류도 실제 전후 변화와 대조합니다.",
+      "input": "검수 식별자, 부모 수정본, 순서가 있는 편집 전후 단계와 최종 단계",
+      "output": "불변 수정본 식별자와 조회 가능한 편집 사슬, 잘못된 연결은 거부",
+      "reason": "수정한 결과만 저장하면 어느 구간을 어떻게 고쳤는지 알 수 없어 원본부터 각 수정본까지 연결합니다.",
+      "question": "상세 편집 이력을 지원하지 않는 운영 서버에 앱이 보냈다는 사실만으로 수집 완료인가요?",
+      "answer": "아닙니다. 앱은 revision_audit_version을 확인하고 지원하지 않으면 기기에 이력을 보존해야 합니다. V34는 이 고정 소스의 로컬 격리 시험이며 운영에는 미적용입니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "to": "cohort",
+      "kind": "reading_order",
+      "source_ids": [
+        "consent",
+        "cohort"
+      ],
+      "explanation": "동작의 저장 구조와 검증을 이어 읽습니다.",
+      "from": "consent"
+    },
+    {
+      "to": "email",
+      "kind": "reading_order",
+      "source_ids": [
+        "cohort",
+        "email"
+      ],
+      "explanation": "동작의 저장 구조와 검증을 이어 읽습니다.",
+      "from": "cohort"
+    },
+    {
+      "to": "start",
+      "kind": "reading_order",
+      "source_ids": [
+        "email",
+        "start"
+      ],
+      "explanation": "동작의 저장 구조와 검증을 이어 읽습니다.",
+      "from": "email"
+    },
+    {
+      "to": "events",
+      "kind": "reading_order",
+      "source_ids": [
+        "start",
+        "events"
+      ],
+      "explanation": "동작의 저장 구조와 검증을 이어 읽습니다.",
+      "from": "start"
+    },
+    {
+      "to": "metrics",
+      "kind": "reading_order",
+      "source_ids": [
+        "events",
+        "metrics"
+      ],
+      "explanation": "동작의 저장 구조와 검증을 이어 읽습니다.",
+      "from": "events"
+    },
+    {
+      "to": "frames",
+      "kind": "reading_order",
+      "source_ids": [
+        "metrics",
+        "frames"
+      ],
+      "explanation": "동작의 저장 구조와 검증을 이어 읽습니다.",
+      "from": "metrics"
+    },
+    {
+      "to": "integrity",
+      "kind": "reading_order",
+      "source_ids": [
+        "frames",
+        "integrity"
+      ],
+      "explanation": "동작의 저장 구조와 검증을 이어 읽습니다.",
+      "from": "frames"
+    },
+    {
+      "to": "recovery",
+      "kind": "reading_order",
+      "source_ids": [
+        "integrity",
+        "recovery"
+      ],
+      "explanation": "동작의 저장 구조와 검증을 이어 읽습니다.",
+      "from": "integrity"
+    },
+    {
+      "to": "evidence",
+      "kind": "reading_order",
+      "source_ids": [
+        "recovery",
+        "evidence"
+      ],
+      "explanation": "동작의 저장 구조와 검증을 이어 읽습니다.",
+      "from": "recovery"
+    },
+    {
+      "from": "evidence",
+      "to": "revision-audit",
+      "kind": "reading_order",
+      "source_ids": [
+        "revision-audit",
+        "revision-audit-proof"
+      ],
+      "explanation": "기존 근거 뒤에 11월 12일 추가한 수정 이력과 표적 시험을 읽습니다."
+    }
+  ],
+  "limitations": [
+    "운영 V33/auth V5는 2026-11-12 08:03 배포 기록을 따른다. 이 자료에 추가한 V34 수정 이력은 로컬 표적 시험만 마쳤으며 운영 미적용이다.",
+    "원본 파일 디코딩은 모델 입력 바이트 동일성을 증명하지 않습니다.",
+    "단가 환산은 청구서 대조한 실제 완전원가가 아닙니다.",
+    "전체 앱·실기기·개인 영상 운영 E2E의 최종 상태는 최신 QA 기록을 확인해야 합니다.",
+    "반복 재요청·맞닿은 구간의 전체 이동 보강과 회원가입 동의 연결은 후속 작업이다. 이 자료는 고정 커밋3c17c7c252 기준이다."
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-573",
+    "walkthrough_id": "S15P31E109-573",
+    "snapshot_digest": "275b741b5826e626f559e6d89e3bc86c0629083ef4cb4fe5c36a6b0c0711bcff"
+  }
+}

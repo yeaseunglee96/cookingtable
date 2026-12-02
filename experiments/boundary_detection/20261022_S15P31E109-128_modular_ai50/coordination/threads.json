@@ -1,0 +1,80 @@
+{
+  "schema": "modular-ai50-existing-threads-v1",
+  "jira": "S15P31E109-128",
+  "transport": "codex_tui existing-thread tools; no new threads or subagents",
+  "checked_at": "2026-10-22T02:56:23.149698+00:00",
+  "coordinator": {
+    "thread_id": "01a160ea-bbaa-7bb3-bcf6-6cc4b21e5412",
+    "title": "조율 · AI50 모듈형 모델",
+    "role": "protocol, dependencies, verification, Jira and integration"
+  },
+  "workers": [
+    {
+      "worker": 1,
+      "thread_id": "01a160ea-c27c-7b22-8b02-2c5bb813447d",
+      "title": "작업 1 · AI50 데이터·특징",
+      "axmap_session": "worker1-ai50-20261022",
+      "report": "reports/worker1.md",
+      "verified": [
+        "startup user prompt",
+        "active thread with inProgress turn",
+        "nonoverlapping axMap claim",
+        "STARTED report"
+      ],
+      "last_observed_stage": "COMPLETE:65clips21268observations,7 full data tests PASS0skips, GPU released",
+      "coordinator_message_sent": true,
+      "ack_received": true,
+      "ack_summary": "Independent 50/65 selection equal; targeted missing LFS fetch running; extractor implementation underway",
+      "last_checkpoint": {
+        "data_tests_passed": 7,
+        "full_set_test_pending": false,
+        "fractional_pts_test": [
+          0,
+          1.2,
+          2.4
+        ],
+        "embedding_cpu_gpu_max_abs_error_first4": 7.63e-06,
+        "extractor_replay_tolerance": 0.0001,
+        "model_performance_claimed": false,
+        "lfs_available": 65,
+        "feature_clips_completed": 65,
+        "media_complete": true,
+        "ready": true
+      }
+    },
+    {
+      "worker": 2,
+      "thread_id": "01a160eb-df32-7193-87bc-0278e6a33c1a",
+      "title": "작업 2 · AI50 학습·평가",
+      "axmap_session": "worker2-ai50-20261022",
+      "report": "reports/worker2.md",
+      "verified": [
+        "startup user prompt",
+        "active thread with inProgress turn",
+        "nonoverlapping axMap claim",
+        "STARTED report"
+      ],
+      "last_observed_stage": "COMPLETE_INITIAL_COMPARISON:6models2400updates, frozen selection and final test",
+      "coordinator_message_sent": true,
+      "ack_received": true,
+      "ack_summary": "model/evaluate implemented; train and synthetic tests underway; complete feature READY required before training",
+      "last_checkpoint": {
+        "synthetic_results": "runs/synthetic_validation/results.json",
+        "synthetic_tests_passed": 15,
+        "max_cuda_cpu_score_error": 5.96e-08,
+        "synthetic_peak_cuda_mb": 67.3,
+        "actual_training_started": true,
+        "actual_training_complete": true,
+        "actual_training_s": 40.84,
+        "selection_sha256": "d445e3a532b4f1381c99c3b1433a0e41401b3a166ff23958bb35aaa020f4242b"
+      },
+      "watcher_status_path": "runs/readiness_watch/status.json",
+      "planned_run": "runs/ai50_fixed400_v1",
+      "stop_boundary": "SELECTION_FROZEN before separate final-test command"
+    }
+  ],
+  "dependency": "worker1 full feature READY -> worker2 real training; synthetic checks independent",
+  "tracking": "read_thread for task state/messages, reports for evidence, axMap for path claims; send_message_to_thread for instructions and wake-up; wait_threads for terminal events. active alone is not proof of progress.",
+  "pending": [],
+  "result_limitation": "Initial experiment complete; no validated fusion gain or human-reference accuracy claim. KTS/stacking/ROI/action-state/serving not executed."
+}

@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-502",
+  "title": "독자 중심 글쓰기 규칙의 적용 범위와 정보 보존 기준",
+  "snapshot": {
+    "head": "5839f9e44366b0ac2119af78c9529e54070065b4",
+    "dirty": false,
+    "digest": "917efaf56b6ba9aa9c51dccc3ed4ef7a4dc9f32064f55fc2bceec034e9ffb6af",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "policy": {
+      "path": "docs/reader-first-content-standard.md",
+      "sha256": "3f0a29879e209a1639855ebe9ad948a1f70f23e65efb61e7f0b4539020900e52",
+      "start_line": 1,
+      "end_line": 150,
+      "commit": "5839f9e44366b0ac2119af78c9529e54070065b4"
+    },
+    "writing": {
+      "path": "docs/readable-writing-standard.md",
+      "sha256": "c355b954423a8e5829ba78f3991b265d9777c9e535c2c72623d6a4c426a8e888",
+      "start_line": 1,
+      "end_line": 95,
+      "commit": "5839f9e44366b0ac2119af78c9529e54070065b4"
+    },
+    "design": {
+      "path": "tools/design_system/README.md",
+      "sha256": "8c92fa8c9bdead3c77d9aaf06dfba487788f54226e8b35f5e1ba76a819b25aea",
+      "start_line": 1,
+      "end_line": 32,
+      "commit": "5839f9e44366b0ac2119af78c9529e54070065b4"
+    }
+  },
+  "steps": [
+    {
+      "id": "scope",
+      "title": "먼저 문서의 목적과 독자를 확인하기",
+      "explanation": "적용 전에 목적·독자·용도를 확인한다 절과 여섯 기준을 읽습니다. 연구·운영·외부 설명·발표 자료의 정보 요구를 구분하고 특정 발표의 연출을 다른 자료에 강제하지 않습니다.",
+      "input": "수정할 문서의 목적·독자·사용 환경",
+      "output": "해당 문서에 적용할 표현 기준",
+      "source_ids": [
+        "policy"
+      ],
+      "question": "처음 보는 연구 보고서에도 사진과 큰 숫자 중심 구성을 강제하나요?",
+      "answer": "아닙니다. 결론을 평가할 논리·정의·조건을 충분히 보존하고 구성은 목적에 맞춰 정합니다.",
+      "next": [
+        "preserve"
+      ]
+    },
+    {
+      "id": "preserve",
+      "title": "주장 가까이에 남겨야 할 정보 판단하기",
+      "explanation": "정보가 빠질 때 결론·비교·다음 행동이 달라지는지 확인합니다. 필요한 출처·정답 성격·지표 정의·버전·한계는 본문 가까이에 남기고 긴 재현 기록은 접근 가능한 근거로 연결합니다. 근거가 부족하면 삭제·이동을 보류합니다.",
+      "input": "본문에서 줄이거나 옮기려는 정보",
+      "output": "본문에 남길 요점과 별도 근거로 연결할 상세",
+      "source_ids": [
+        "policy"
+      ],
+      "question": "평가 정의와 버전은 항상 별도 문서로 옮기나요?",
+      "answer": "아닙니다. 결과 해석이나 실행에 영향을 주는 정보는 주장 가까이에 남깁니다.",
+      "next": [
+        "review"
+      ]
+    },
+    {
+      "id": "review",
+      "title": "연결 안내와 전체 감수 범위 확인하기",
+      "explanation": "글쓰기 안내와 디자인 교과서 README도 범위·보존 기준을 먼저 보도록 연결합니다. 전체 감수는 같은 문제를 찾는 과정이며 모든 페이지나 공통 자산을 일괄 수정하는 지시가 아닙니다.",
+      "input": "전체 자료와 공통 문구의 사용처",
+      "output": "목적과 영향 범위를 확인한 수정 대상",
+      "source_ids": [
+        "policy",
+        "writing",
+        "design"
+      ],
+      "question": "모든 페이지에 목적과 정의를 반복해야 하나요?",
+      "answer": "아닙니다. 실제 읽기 순서와 따로 공유될 가능성에 맞춰 설명과 근거 연결을 둡니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "scope",
+      "to": "preserve",
+      "kind": "reading_order",
+      "source_ids": [
+        "policy"
+      ],
+      "explanation": "문서의 요구를 확인한 뒤 생략·이동 여부를 판단합니다."
+    },
+    {
+      "from": "preserve",
+      "to": "review",
+      "kind": "reading_order",
+      "source_ids": [
+        "policy",
+        "writing",
+        "design"
+      ],
+      "explanation": "필수 정보 보존 기준으로 연결 안내와 관련 부분을 감수합니다."
+    }
+  ],
+  "issues": [
+    {
+      "key": "S15P31E109-502",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-502"
+    }
+  ],
+  "limitations": [
+    "문서 표현 규칙의 정정이며 앱·실험·배포 변경은 없습니다."
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-502",
+    "walkthrough_id": "S15P31E109-502",
+    "snapshot_digest": "917efaf56b6ba9aa9c51dccc3ed4ef7a4dc9f32064f55fc2bceec034e9ffb6af"
+  }
+}

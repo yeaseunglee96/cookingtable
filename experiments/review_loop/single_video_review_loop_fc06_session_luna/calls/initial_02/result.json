@@ -1,0 +1,71 @@
+{
+  "states": [
+    {
+      "frame_id": "initial-F0108",
+      "pan_state": "팬 안에 연한 색의 굵은 조각들과 초록색 잎·줄기 모양 조각들이 섞여 있다.",
+      "visible_action": "팬 손잡이를 잡고 있고, 금속 조리 도구가 팬 안쪽을 향해 있다.",
+      "visibility": "clear",
+      "uncertainty": "재료의 정확한 종류와 조리 정도는 화면만으로 확정할 수 없다."
+    },
+    {
+      "frame_id": "initial-F0109",
+      "pan_state": "팬이 위로 기울어져 있고, 연한 색과 초록색 조각들이 팬 안에서 들려 움직이는 모습이다.",
+      "visible_action": "팬을 들어 올려 내용물을 뒤집듯 움직이는 동작이 보인다.",
+      "visibility": "clear",
+      "uncertainty": "조각들이 팬 밖으로 옮겨졌는지는 이 프레임만으로 확인되지 않는다."
+    },
+    {
+      "frame_id": "initial-F0110",
+      "pan_state": "팬은 화면 오른쪽 위에 일부만 보이며, 그 안에 초록색과 연한 색의 조각들이 남아 있다. 아래쪽에는 붉은 무늬의 그릇이 있다.",
+      "visible_action": "팬을 그릇 쪽으로 들어 옮기는 듯한 위치 관계가 보이나, 팬 속 내용물이 그릇으로 나가는 모습은 뚜렷하지 않다.",
+      "visibility": "clear",
+      "uncertainty": "내용물의 이동 여부와 양은 이 프레임에서 확인하기 어렵다."
+    },
+    {
+      "frame_id": "initial-F0111",
+      "pan_state": "팬 일부가 화면 위쪽에 있고, 아래 붉은 무늬 그릇 안에 연한 색과 초록색 조각들이 보인다.",
+      "visible_action": "팬이 그릇 위에 기울어진 위치로 놓여 있다.",
+      "visibility": "clear",
+      "uncertainty": "팬에서 그릇으로 옮겨지는 순간 자체는 정지 프레임에서 명확히 보이지 않는다."
+    },
+    {
+      "frame_id": "initial-F0112",
+      "pan_state": "그릇 안에 여러 연한 색과 초록색 조각들이 담겨 있고, 팬 일부가 그 위쪽에 보인다.",
+      "visible_action": "팬이 그릇 위쪽에 기울어진 채 유지되어 있다.",
+      "visibility": "clear",
+      "uncertainty": "그릇 속 조각들의 출처와 옮겨진 양은 화면만으로 확정할 수 없다."
+    },
+    {
+      "frame_id": "initial-F0113",
+      "pan_state": "붉은 무늬 그릇 안에 연한 색과 초록색 조각들이 보이고 팬 일부가 위에 걸쳐 있다.",
+      "visible_action": "팬을 그릇 위에 기울인 자세가 이어진다.",
+      "visibility": "clear",
+      "uncertainty": "내용물이 팬에서 더 이동했는지는 이 한 프레임만으로 판단하기 어렵다."
+    }
+  ],
+  "events": [
+    {
+      "id": "initial-B02-E01",
+      "label_phrase": "팬을 들어 내용물을 움직임",
+      "track": "event",
+      "start_interval_s": [211.5, 212.0],
+      "end_interval_s": [212.0, 212.5],
+      "subject": "팬과 그 안의 조각들",
+      "reason": "팬 안에 있던 조각들이 다음 샘플에서 들려 움직이는 모습과 팬의 들어 올린 자세가 보인다.",
+      "evidence_frame_ids": ["initial-F0108", "initial-F0109", "initial-F0110"],
+      "observation_basis": "direct_visible"
+    },
+    {
+      "id": "initial-B02-E02",
+      "label_phrase": "팬의 내용물이 그릇으로 옮겨졌을 가능성",
+      "track": "event",
+      "start_interval_s": [212.5, 213.0],
+      "end_interval_s": [213.0, 213.5],
+      "subject": "팬 안의 조각들과 붉은 무늬 그릇",
+      "reason": "이전 샘플에서는 팬에 조각들이 보이고 이후 샘플들에서는 팬 아래 그릇에 조각들이 보이지만, 옮겨지는 순간은 샘플 사이에 있어 이동은 추론이다.",
+      "evidence_frame_ids": ["initial-F0110", "initial-F0111", "initial-F0112", "initial-F0113"],
+      "observation_basis": "before_after"
+    }
+  ],
+  "note": "각 상태는 표시된 프레임의 픽셀에서 확인되는 내용만 기술했다. 재료의 정체, 양, 온도, 익은 정도는 판단하지 않았다."
+}

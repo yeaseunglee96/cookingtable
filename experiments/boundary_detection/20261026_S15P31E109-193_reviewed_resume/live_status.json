@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-10-26T02:07:26.549489+00:00",
+  "role": "model_research",
+  "phase": "ai100_scope_transition",
+  "state": "HANDED_OFF_TO_AI100",
+  "current_action": "사람 검수16편·영상8편 실험을 보존하고 사용자 지시에 따라 AI100 개발 비교로 전환했습니다.",
+  "run_id": "video_compare_v2",
+  "progress": {
+    "completed": 8,
+    "total": 8,
+    "unit": "원본 영상"
+  },
+  "latest_result": {
+    "matched112_mobile": {
+      "tp": 98,
+      "fp": 113,
+      "fn": 65,
+      "precision": 0.46445497630331756,
+      "recall": 0.6012269938650306,
+      "f1": 0.5240641711229946
+    },
+    "r3d": {
+      "tp": 111,
+      "fp": 147,
+      "fn": 52,
+      "precision": 0.43023255813953487,
+      "recall": 0.6809815950920245,
+      "f1": 0.5273159144893111
+    }
+  },
+  "evidence_paths": [
+    "runs/video_compare_v2/completion.json",
+    "runs/video_compare_v2/results.json",
+    "runs/video_compare_v2/extraction_receipts.json",
+    "verification_video_sampling.json"
+  ],
+  "next_action": "S15P31E109-200 입력·노출 감사와 신규 특성 추출",
+  "limitations": [
+    "R3D18 전fold 부모fallback, 영상 표현 개선 미확인",
+    "2D대조 precision 증가·recall/F1감소로 tradeoff",
+    "가용8편/3그룹 내부 결과이며16편 전체·최종평가 아님",
+    "더 높은 프레임예산·미래3.5초·다른capacity/pretraining/normalization"
+  ],
+  "scope_transition_evidence": "exposure_and_scope_transition_addendum.json"
+}

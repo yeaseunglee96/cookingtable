@@ -1,0 +1,69 @@
+{
+  "status": "passed_preparation_only",
+  "execution_code_commit": "655cb2f398ff66890d498ef6e9e0dcfb3de6f8d8",
+  "started_utc": "2026-10-20T17:23:18.110182+00:00",
+  "pid": 25780,
+  "create_time": 1792516996.687442,
+  "command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "run_temporal_boundary_prep.py"
+  ],
+  "source_hashes": {
+    "run_temporal_boundary_prep.py": "93ebb34951f20dfd9b51c3d5f8f4434251da2e32467c7d3c9a876e0c54c9d0cc",
+    "probe_temporal_boundary_inputs.py": "4be9bb703fc90a6621cdfaa10268b85b4a343fd8ee9a8bd3f02c6b46335ae4f1",
+    "temporal_boundary_inputs.py": "636f311fb95ebd5b3b38c9fa69553fdd66c9864e5b750f97c96fb3d7192a8a44",
+    "temporal_boundary_banks.py": "6d80ff9f4fe7ec35112995cb468dc1760700b59747bc6c962c7e732580800907",
+    "test_temporal_boundary_banks.py": "0541269e55e34b497a410d17229f64ea72881280026ed366b4e4ef76685e3c63",
+    "TEMPORAL_BOUNDARY_PROTOCOL.md": "955d608175e507e17b66dd2cb2fdf292f52f24a06d1b9991e1eea1f2f284254f",
+    "temporal_bin_features.py": "1e448263ba0fc5172e4fc74c78183616abf47abf3b1450891985d9b7e3ebc0af",
+    "test_temporal_bins.py": "ca11206091d88a27d56bb28848d6da60550ac12de3cc9ded503862b9cbd26fd9",
+    "segment_template_energy.py": "76c293aceb4bd08a177274087ca859093e25c128fed829de1f7d6c63874a5108",
+    "verify_temporal_bin_cache.py": "216ac246ccaaa0a627ba345ec9735e66cb2d838412ecb189d84f0cb6a4ab3ebf",
+    "publish_temporal_boundary_preparation.py": "803f809d5852c6c52760ddb5aa5b3699ad60f9637d51e1bdb9e0977f4be8a918"
+  },
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "test_temporal_bins",
+        "test_temporal_boundary_banks",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.2666224999993574,
+      "stdout": "pipeline_receipts/temporal_boundary_tests.out.txt",
+      "stderr": "pipeline_receipts/temporal_boundary_tests.err.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "229346c466a7fd09ceefa6e904cc3e82e0e9bcb69fd47d00fe39d1f6cf6ac510"
+    },
+    {
+      "name": "probe",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "probe_temporal_boundary_inputs.py"
+      ],
+      "exit_code": 0,
+      "seconds": 132.29104839998763,
+      "stdout": "pipeline_receipts/temporal_boundary_probe.out.txt",
+      "stderr": "pipeline_receipts/temporal_boundary_probe.err.txt",
+      "stdout_sha256": "bf217aa810ea498d899d40137878b3a98932bfca14a8b92a62422f25c1da1306",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "current_step": null,
+  "paid_calls": 0,
+  "child_pid": 23748,
+  "child_create_time": 1792516998.4009888,
+  "child_command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "probe_temporal_boundary_inputs.py"
+  ],
+  "seconds": 132.60555519998888,
+  "completed_utc": "2026-10-20T17:25:30.695222+00:00"
+}

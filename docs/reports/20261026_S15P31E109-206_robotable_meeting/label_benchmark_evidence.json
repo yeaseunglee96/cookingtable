@@ -1,0 +1,1873 @@
+{
+  "task": "S15P31E109-206",
+  "scope": "Existing benchmark display snapshot, no model calls, no label changes. Frame extraction only.",
+  "sources": {
+    "experiments/boundary_detection/20261020_s1bench_unified/references/spreadsheet/labels/토마토_파스타2__237df28acd31.csv": {
+      "sha256": "2a39ef01b59d59d9f49aefb8c8c9a32804b45530a1a2eef772c51e2a7dc179f2",
+      "bytes": 1283
+    },
+    "Dataset/annotations/sha256-237df28acd31/labels_진미리.csv": {
+      "sha256": "5b54a59c0696b84b3cc11bbb18a25329fbd1d1d10e42a572a5a51e77afc18e6d",
+      "bytes": 1005
+    },
+    "Dataset/annotations/sha256-237df28acd31/labels_진미리.json": {
+      "sha256": "2e9907e4bfab18f8fb232f69573ea5f0f3910f83908ba44eb7c9f7e1500a89c9",
+      "bytes": 482234
+    },
+    "experiments/boundary_detection/20261021_nokey_internvideo_next_features/runs/20261022_learned_fusion_v1/candidates/sha256-237df28acd31.json": {
+      "sha256": "1088f87c6b48285ce6a0dde00a7c7bf92a4cac3c22508a572073faaea6dedbb7",
+      "bytes": 9924
+    },
+    "experiments/boundary_detection/20261021_nokey_internvideo_next_features/runs/20261022_fusion_v1/curves_sha256-237df28acd31.npz": {
+      "sha256": "c23fa504c110478f6a4c762a470beaaa0580f9bedf254ca533149fe9b9451dce",
+      "bytes": 130,
+      "lfs_oid": "9da3eb992f68a90b3e6a1f6918ab8c12967f054604c7c63299fd3e5c5e0f4141",
+      "resolved_bytes": 15021
+    },
+    "experiments/boundary_detection/20261021_nokey_internvideo_next_features/report/make_figures.py": {
+      "sha256": "a24002989d4cc17a0ba950fb9a0d939cfcd2a88c5ebfd85f3cb7d4c6e8a9bcca",
+      "bytes": 23601
+    },
+    "experiments/boundary_detection/20261021_nokey_internvideo_next_features/report/figures/fig13_timeline_pasta2.svg": {
+      "sha256": "4c0e645dd40ac790e257791c7a348c46842c572feae74650cfdd4d7e280a5311",
+      "bytes": 94727
+    },
+    "experiments/boundary_detection/20261021_nokey_internvideo_next_features/fusion.py": {
+      "sha256": "5316c825a8c2f1ded5b20b005d2be528c2334d96fb45ce0530977fb19a736669",
+      "bytes": 6904
+    },
+    "experiments/frame_sampling/20261022_S15P31E109-135_real_confirm_end/runs/20261022_bulgogi3/result.json": {
+      "sha256": "90eb33e445ce98956e9cb6c39d629ab0b8d04a328605f67bf27da98fe096b18f",
+      "bytes": 29402
+    },
+    "experiments/frame_sampling/20261020_S15P31E109-100_real_gemini_pilot/runs/20261020_v1/reads.json": {
+      "sha256": "e19e8bed9ee8b0408962d7cdf15775f1bd5d3d8cb93f28649a3a4a79d53a254f",
+      "bytes": 1987
+    },
+    "experiments/frame_sampling/20261022_S15P31E109-135_real_confirm_end/procedure.mjs": {
+      "sha256": "c5433119109135d12a194a7c4819f9e8be8bc333a1fee09edd06bc1fac3c0e30",
+      "bytes": 5357
+    },
+    "experiments/frame_sampling/20261022_S15P31E109-135_real_confirm_end/README.md": {
+      "sha256": "6b32ca3e3e552456c0e506d56a15bb9eec46e2ef01f87cf6de0cb6f66bdd5f93",
+      "bytes": 13091
+    },
+    "experiments/boundary_detection/20261020_s1bench_unified/references/spreadsheet/labels/불고기3__42eb79bb7b8d.csv": {
+      "sha256": "6cdb4ab144eb97b9c0084f12865cec786f1e9fb1f70726530743b08027f8e6b1",
+      "bytes": 862
+    }
+  },
+  "pasta": {
+    "video_oid": "sha256:237df28acd313e676c74de0d16fd33226ba29ac8ab1727f1118c146d19151152",
+    "duration_s": 361.0,
+    "company": [
+      {
+        "start_s": 0.0,
+        "end_s": 3.0,
+        "label": "불 켜기"
+      },
+      {
+        "start_s": 3.0,
+        "end_s": 6.0,
+        "label": "냄비 가열"
+      },
+      {
+        "start_s": 6.0,
+        "end_s": 11.0,
+        "label": "식용유 투입"
+      },
+      {
+        "start_s": 12.0,
+        "end_s": 33.0,
+        "label": "예열"
+      },
+      {
+        "start_s": 34.0,
+        "end_s": 42.0,
+        "label": "양파 투입"
+      },
+      {
+        "start_s": 43.0,
+        "end_s": 48.0,
+        "label": "끓이기"
+      },
+      {
+        "start_s": 49.0,
+        "end_s": 70.0,
+        "label": "볶기(양파)"
+      },
+      {
+        "start_s": 71.0,
+        "end_s": 75.0,
+        "label": "끓이기"
+      },
+      {
+        "start_s": 76.0,
+        "end_s": 79.0,
+        "label": "베이컨, 버섯, 마늘 투입"
+      },
+      {
+        "start_s": 80.0,
+        "end_s": 98.0,
+        "label": "볶기(양파+베이컨+버섯+마늘)"
+      },
+      {
+        "start_s": 99.0,
+        "end_s": 113.0,
+        "label": "끓이기"
+      },
+      {
+        "start_s": 114.0,
+        "end_s": 120.0,
+        "label": "저어서 볶기 (양파+버섯+마늘)"
+      },
+      {
+        "start_s": 121.0,
+        "end_s": 129.0,
+        "label": "양파+버섯+마늘 끓이기"
+      },
+      {
+        "start_s": 130.0,
+        "end_s": 138.0,
+        "label": "소스+물 투입"
+      },
+      {
+        "start_s": 139.0,
+        "end_s": 142.0,
+        "label": "끓이기"
+      },
+      {
+        "start_s": 143.0,
+        "end_s": 146.0,
+        "label": "면 투입(삶은 면)"
+      },
+      {
+        "start_s": 147.0,
+        "end_s": 153.0,
+        "label": "끓이기"
+      },
+      {
+        "start_s": 154.0,
+        "end_s": 155.0,
+        "label": "분말(미상)투입"
+      },
+      {
+        "start_s": 155.0,
+        "end_s": 158.0,
+        "label": "끓이기"
+      },
+      {
+        "start_s": 159.0,
+        "end_s": 161.0,
+        "label": "후추 투입"
+      },
+      {
+        "start_s": 162.0,
+        "end_s": 168.0,
+        "label": "끓이기"
+      },
+      {
+        "start_s": 169.0,
+        "end_s": 172.0,
+        "label": "고추 찢어서 투입"
+      },
+      {
+        "start_s": 173.0,
+        "end_s": 182.0,
+        "label": "저어서 볶기"
+      },
+      {
+        "start_s": 183.0,
+        "end_s": 218.0,
+        "label": "끓이기"
+      },
+      {
+        "start_s": 219.0,
+        "end_s": 222.0,
+        "label": "저어서 볶기"
+      },
+      {
+        "start_s": 223.0,
+        "end_s": 262.0,
+        "label": "끓이기"
+      },
+      {
+        "start_s": 263.0,
+        "end_s": 268.0,
+        "label": "저으면서 끓이기"
+      },
+      {
+        "start_s": 269.0,
+        "end_s": 280.0,
+        "label": "끓이기"
+      },
+      {
+        "start_s": 281.0,
+        "end_s": 286.0,
+        "label": "저으면서 끓이기"
+      },
+      {
+        "start_s": 287.0,
+        "end_s": 303.0,
+        "label": "끓이기"
+      },
+      {
+        "start_s": 304.0,
+        "end_s": 307.0,
+        "label": "저으면서 끓이기"
+      },
+      {
+        "start_s": 308.0,
+        "end_s": 323.0,
+        "label": "끓이기"
+      },
+      {
+        "start_s": 324.0,
+        "end_s": 332.0,
+        "label": "저으면서 끓이기"
+      },
+      {
+        "start_s": 333.0,
+        "end_s": 340.0,
+        "label": "끓이기"
+      },
+      {
+        "start_s": 341.0,
+        "end_s": 347.0,
+        "label": "저으면서 끓이기"
+      },
+      {
+        "start_s": 347.0,
+        "end_s": 356.0,
+        "label": "끓이기"
+      },
+      {
+        "start_s": 357.0,
+        "end_s": 358.0,
+        "label": "파마산 치즈"
+      },
+      {
+        "start_s": 358.0,
+        "end_s": 361.0,
+        "label": "끓이기"
+      }
+    ],
+    "personal": [
+      {
+        "start_s": 0.0,
+        "end_s": 1.0,
+        "label": "Preheating pan"
+      },
+      {
+        "start_s": 1.0,
+        "end_s": 3.0,
+        "label": "Turning on stove"
+      },
+      {
+        "start_s": 3.0,
+        "end_s": 8.0,
+        "label": "Heating pan"
+      },
+      {
+        "start_s": 8.0,
+        "end_s": 12.0,
+        "label": "Adding oil"
+      },
+      {
+        "start_s": 12.0,
+        "end_s": 35.0,
+        "label": "Heating oil"
+      },
+      {
+        "start_s": 35.0,
+        "end_s": 36.0,
+        "label": "Adding onions"
+      },
+      {
+        "start_s": 36.0,
+        "end_s": 76.0,
+        "label": "Cooking onions"
+      },
+      {
+        "start_s": 76.0,
+        "end_s": 78.0,
+        "label": "Adding ham and mushrooms"
+      },
+      {
+        "start_s": 78.0,
+        "end_s": 131.0,
+        "label": "Cooking bacon and vegetables"
+      },
+      {
+        "start_s": 131.0,
+        "end_s": 139.0,
+        "label": "Adding sauce"
+      },
+      {
+        "start_s": 139.0,
+        "end_s": 144.0,
+        "label": "Cooking sauce"
+      },
+      {
+        "start_s": 144.0,
+        "end_s": 146.0,
+        "label": "Adding pasta"
+      },
+      {
+        "start_s": 146.0,
+        "end_s": 155.0,
+        "label": "Cooking pasta with sauce"
+      },
+      {
+        "start_s": 155.0,
+        "end_s": 156.0,
+        "label": "Adding seasoning"
+      },
+      {
+        "start_s": 156.0,
+        "end_s": 160.0,
+        "label": "Cooking pasta with sauce"
+      },
+      {
+        "start_s": 160.0,
+        "end_s": 161.0,
+        "label": "Adding seasoning"
+      },
+      {
+        "start_s": 161.0,
+        "end_s": 169.0,
+        "label": "Cooking pasta in sauce"
+      },
+      {
+        "start_s": 169.0,
+        "end_s": 172.0,
+        "label": "Adding seasoning"
+      },
+      {
+        "start_s": 172.0,
+        "end_s": 183.249,
+        "label": "Mixing ingredients"
+      },
+      {
+        "start_s": 183.249,
+        "end_s": 219.264,
+        "label": "Cooking pasta in sauce"
+      },
+      {
+        "start_s": 219.264,
+        "end_s": 225.216,
+        "label": "Mixing ingredients"
+      },
+      {
+        "start_s": 225.216,
+        "end_s": 257.49,
+        "label": "Cooking pasta in sauce"
+      },
+      {
+        "start_s": 257.49,
+        "end_s": 287.637,
+        "label": "Mixing ingredients"
+      },
+      {
+        "start_s": 287.637,
+        "end_s": 324.501,
+        "label": "Cooking pasta in sauce"
+      },
+      {
+        "start_s": 324.501,
+        "end_s": 333.9,
+        "label": "Mixing ingredients"
+      },
+      {
+        "start_s": 333.9,
+        "end_s": 341.407,
+        "label": "Cooking pasta in sauce"
+      },
+      {
+        "start_s": 341.407,
+        "end_s": 356.0,
+        "label": "Cooking pasta in sauce"
+      },
+      {
+        "start_s": 356.0,
+        "end_s": 359.0,
+        "label": "Adding parmesan cheese"
+      },
+      {
+        "start_s": 359.0,
+        "end_s": 361.061,
+        "label": "Cooking pasta"
+      }
+    ],
+    "personal_review": {
+      "path": "Dataset/annotations/sha256-237df28acd31/labels_진미리.json",
+      "segment_flags": [
+        {
+          "start_s": 0.0,
+          "end_s": 1.0,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 1.0,
+          "end_s": 3.0,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 3.0,
+          "end_s": 8.0,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 8.0,
+          "end_s": 12.0,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 12.0,
+          "end_s": 35.0,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 35.0,
+          "end_s": 36.0,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 36.0,
+          "end_s": 76.0,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 76.0,
+          "end_s": 78.0,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 78.0,
+          "end_s": 131.0,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 131.0,
+          "end_s": 139.0,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 139.0,
+          "end_s": 144.0,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 144.0,
+          "end_s": 146.0,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 146.0,
+          "end_s": 155.0,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 155.0,
+          "end_s": 156.0,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 156.0,
+          "end_s": 160.0,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 160.0,
+          "end_s": 161.0,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 161.0,
+          "end_s": 169.0,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 169.0,
+          "end_s": 172.0,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 172.0,
+          "end_s": 183.249,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 183.249,
+          "end_s": 219.264,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 219.264,
+          "end_s": 225.216,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 225.216,
+          "end_s": 257.49,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 257.49,
+          "end_s": 287.637,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 287.637,
+          "end_s": 324.501,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 324.501,
+          "end_s": 333.9,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 333.9,
+          "end_s": 341.407,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 341.407,
+          "end_s": 356.0,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 356.0,
+          "end_s": 359.0,
+          "reviewed": true,
+          "ai_origin": true
+        },
+        {
+          "start_s": 359.0,
+          "end_s": 361.0607,
+          "reviewed": true,
+          "ai_origin": true
+        }
+      ]
+    },
+    "company_review": "Company spreadsheet; author/review procedure not recorded; not a quality ranking.",
+    "predictions": {
+      "fuse_ivn": [
+        7.0,
+        33.0,
+        71.0,
+        75.0,
+        82.0,
+        99.0,
+        114.0,
+        131.0,
+        143.0,
+        173.0,
+        183.0,
+        219.0,
+        223.0,
+        264.0,
+        269.0,
+        282.0,
+        288.0,
+        304.0,
+        308.0,
+        324.0,
+        333.0,
+        342.0,
+        348.0,
+        355.0
+      ],
+      "ptt_rbf_pelt_budget": [
+        8.0,
+        11.0,
+        35.0,
+        49.0,
+        71.0,
+        76.0,
+        83.0,
+        96.0,
+        125.0,
+        131.0,
+        145.0,
+        173.0,
+        183.0,
+        219.0,
+        244.0,
+        265.0,
+        283.0,
+        288.0,
+        305.0,
+        308.0,
+        325.0,
+        334.0,
+        341.0,
+        348.0
+      ],
+      "learn_gbm": [
+        7.0,
+        34.0,
+        48.0,
+        75.0,
+        97.0,
+        113.0,
+        130.0,
+        143.0,
+        168.0,
+        183.0,
+        219.0,
+        223.0,
+        235.0,
+        263.0,
+        268.0,
+        282.0,
+        287.0,
+        303.0,
+        308.0,
+        324.0,
+        332.0,
+        341.0,
+        348.0,
+        355.0
+      ]
+    },
+    "budget_per_min": 4,
+    "curve": {
+      "name": "IVN window change, w=2s",
+      "times_s": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180
+      ],
+      "values": [
+        2.3991604836777563,
+        0.7312714852986445,
+        1.0121502192941123,
+        6.5214233200495135,
+        5.2193315150822635,
+        2.282689122216527,
+        1.4604887928551953,
+        1.6931098147015713,
+        1.2781147365176415,
+        1.1977373425363878,
+        1.0758139238790816,
+        -0.03300460470841996,
+        -0.6003134992379178,
+        -0.4856911472985515,
+        -0.4494344752226167,
+        -0.624215360003509,
+        -0.4258546364314491,
+        -0.4384939011724702,
+        -0.41997037503038753,
+        -0.6252933872470439,
+        -0.7035208725232126,
+        -0.4801763458262258,
+        -0.1845690622675516,
+        -0.5322044467135463,
+        -0.755519823206995,
+        -0.7078956681297385,
+        -0.2871788985748457,
+        0.32725509446574746,
+        0.8039604956520612,
+        0.5801238048053575,
+        -0.3569943369947324,
+        -0.015440013636533986,
+        2.1571918352440522,
+        2.620236081111327,
+        1.741660354651613,
+        1.0972551267634758,
+        0.7401247498838358,
+        0.6966665016099716,
+        0.38930723168322817,
+        -0.03335384597166037,
+        -0.1070478220062099
+      ],
+      "units": "Per-video median/MAD standardized and clipped [-3,10]; not probability."
+    },
+    "frames_repeat": [
+      {
+        "requested_s": 82,
+        "actual_s": 82.015267,
+        "asset": "assets/237df28acd31_082.jpg",
+        "sha256": "5f313eab85391a2e7cea281b92c66f8d4388dcc3ad898119e2e55757a1f2c219",
+        "media_path": "video/0. 진미리/파스타_1080p_06m01s_237df28acd31/파스타_1080p_06m01s_237df28acd31.mp4",
+        "media_sha256": "237df28acd313e676c74de0d16fd33226ba29ac8ab1727f1118c146d19151152",
+        "command": [
+          "C:\\Users\\SSAFY\\Desktop\\video-tools\\python-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe",
+          "-hide_banner",
+          "-nostdin",
+          "-y",
+          "-ss",
+          "82",
+          "-copyts",
+          "-i",
+          "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\video\\0. 진미리\\파스타_1080p_06m01s_237df28acd31\\파스타_1080p_06m01s_237df28acd31.mp4",
+          "-an",
+          "-vf",
+          "scale=640:-2,showinfo",
+          "-frames:v",
+          "1",
+          "-fps_mode",
+          "passthrough",
+          "-q:v",
+          "3",
+          "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\docs\\reports\\20261026_S15P31E109-206_robotable_meeting\\presentation\\assets\\237df28acd31_082.jpg"
+        ]
+      },
+      {
+        "requested_s": 104,
+        "actual_s": 104.0039,
+        "asset": "assets/237df28acd31_104.jpg",
+        "sha256": "4f5f6bce9cf7aa43ad9d9cd6a40e47c2bef6b3795eac176e78bc31846332a6a2",
+        "media_path": "video/0. 진미리/파스타_1080p_06m01s_237df28acd31/파스타_1080p_06m01s_237df28acd31.mp4",
+        "media_sha256": "237df28acd313e676c74de0d16fd33226ba29ac8ab1727f1118c146d19151152",
+        "command": [
+          "C:\\Users\\SSAFY\\Desktop\\video-tools\\python-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe",
+          "-hide_banner",
+          "-nostdin",
+          "-y",
+          "-ss",
+          "104",
+          "-copyts",
+          "-i",
+          "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\video\\0. 진미리\\파스타_1080p_06m01s_237df28acd31\\파스타_1080p_06m01s_237df28acd31.mp4",
+          "-an",
+          "-vf",
+          "scale=640:-2,showinfo",
+          "-frames:v",
+          "1",
+          "-fps_mode",
+          "passthrough",
+          "-q:v",
+          "3",
+          "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\docs\\reports\\20261026_S15P31E109-206_robotable_meeting\\presentation\\assets\\237df28acd31_104.jpg"
+        ]
+      },
+      {
+        "requested_s": 116,
+        "actual_s": 116.0159,
+        "asset": "assets/237df28acd31_116.jpg",
+        "sha256": "0e0443439b602c38b859a986b1d722fecc9baaebe565386633db12453424b713",
+        "media_path": "video/0. 진미리/파스타_1080p_06m01s_237df28acd31/파스타_1080p_06m01s_237df28acd31.mp4",
+        "media_sha256": "237df28acd313e676c74de0d16fd33226ba29ac8ab1727f1118c146d19151152",
+        "command": [
+          "C:\\Users\\SSAFY\\Desktop\\video-tools\\python-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe",
+          "-hide_banner",
+          "-nostdin",
+          "-y",
+          "-ss",
+          "116",
+          "-copyts",
+          "-i",
+          "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\video\\0. 진미리\\파스타_1080p_06m01s_237df28acd31\\파스타_1080p_06m01s_237df28acd31.mp4",
+          "-an",
+          "-vf",
+          "scale=640:-2,showinfo",
+          "-frames:v",
+          "1",
+          "-fps_mode",
+          "passthrough",
+          "-q:v",
+          "3",
+          "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\docs\\reports\\20261026_S15P31E109-206_robotable_meeting\\presentation\\assets\\237df28acd31_116.jpg"
+        ]
+      }
+    ],
+    "frames_short": [
+      {
+        "requested_s": 154,
+        "actual_s": 154.020533,
+        "asset": "assets/237df28acd31_154.jpg",
+        "sha256": "26e1ce7b499cafbd026131fedfde228bce4fd35e641eeadd63f8e5a0c5f45954",
+        "media_path": "video/0. 진미리/파스타_1080p_06m01s_237df28acd31/파스타_1080p_06m01s_237df28acd31.mp4",
+        "media_sha256": "237df28acd313e676c74de0d16fd33226ba29ac8ab1727f1118c146d19151152",
+        "command": [
+          "C:\\Users\\SSAFY\\Desktop\\video-tools\\python-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe",
+          "-hide_banner",
+          "-nostdin",
+          "-y",
+          "-ss",
+          "154",
+          "-copyts",
+          "-i",
+          "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\video\\0. 진미리\\파스타_1080p_06m01s_237df28acd31\\파스타_1080p_06m01s_237df28acd31.mp4",
+          "-an",
+          "-vf",
+          "scale=640:-2,showinfo",
+          "-frames:v",
+          "1",
+          "-fps_mode",
+          "passthrough",
+          "-q:v",
+          "3",
+          "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\docs\\reports\\20261026_S15P31E109-206_robotable_meeting\\presentation\\assets\\237df28acd31_154.jpg"
+        ]
+      },
+      {
+        "requested_s": 160,
+        "actual_s": 160.026533,
+        "asset": "assets/237df28acd31_160.jpg",
+        "sha256": "4196f15c21b54537b9d51c4696f775944be7cb1c2ae0e9b6750d08f7fb585551",
+        "media_path": "video/0. 진미리/파스타_1080p_06m01s_237df28acd31/파스타_1080p_06m01s_237df28acd31.mp4",
+        "media_sha256": "237df28acd313e676c74de0d16fd33226ba29ac8ab1727f1118c146d19151152",
+        "command": [
+          "C:\\Users\\SSAFY\\Desktop\\video-tools\\python-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe",
+          "-hide_banner",
+          "-nostdin",
+          "-y",
+          "-ss",
+          "160",
+          "-copyts",
+          "-i",
+          "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\video\\0. 진미리\\파스타_1080p_06m01s_237df28acd31\\파스타_1080p_06m01s_237df28acd31.mp4",
+          "-an",
+          "-vf",
+          "scale=640:-2,showinfo",
+          "-frames:v",
+          "1",
+          "-fps_mode",
+          "passthrough",
+          "-q:v",
+          "3",
+          "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\docs\\reports\\20261026_S15P31E109-206_robotable_meeting\\presentation\\assets\\237df28acd31_160.jpg"
+        ]
+      },
+      {
+        "requested_s": 170,
+        "actual_s": 170.003167,
+        "asset": "assets/237df28acd31_170.jpg",
+        "sha256": "54ffd1fb75db9d042abe159094c0db5d5a561301a23c0367610e94cbdb9852c9",
+        "media_path": "video/0. 진미리/파스타_1080p_06m01s_237df28acd31/파스타_1080p_06m01s_237df28acd31.mp4",
+        "media_sha256": "237df28acd313e676c74de0d16fd33226ba29ac8ab1727f1118c146d19151152",
+        "command": [
+          "C:\\Users\\SSAFY\\Desktop\\video-tools\\python-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe",
+          "-hide_banner",
+          "-nostdin",
+          "-y",
+          "-ss",
+          "170",
+          "-copyts",
+          "-i",
+          "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\video\\0. 진미리\\파스타_1080p_06m01s_237df28acd31\\파스타_1080p_06m01s_237df28acd31.mp4",
+          "-an",
+          "-vf",
+          "scale=640:-2,showinfo",
+          "-frames:v",
+          "1",
+          "-fps_mode",
+          "passthrough",
+          "-q:v",
+          "3",
+          "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\docs\\reports\\20261026_S15P31E109-206_robotable_meeting\\presentation\\assets\\237df28acd31_170.jpg"
+        ]
+      }
+    ]
+  },
+  "bulgogi": {
+    "video_id": "sha256-42eb79bb7b8d",
+    "labels": [
+      {
+        "start_s": 0.0,
+        "end_s": 2.0,
+        "label": "불 켜기"
+      },
+      {
+        "start_s": 2.0,
+        "end_s": 6.0,
+        "label": "예열 (팬)"
+      },
+      {
+        "start_s": 6.0,
+        "end_s": 8.0,
+        "label": "투입 (식용유)"
+      },
+      {
+        "start_s": 8.0,
+        "end_s": 40.0,
+        "label": "예열 (팬)"
+      },
+      {
+        "start_s": 40.0,
+        "end_s": 50.0,
+        "label": "투입 (양파+마늘+파)"
+      },
+      {
+        "start_s": 50.0,
+        "end_s": 68.0,
+        "label": "저어서 볶기(재료들)"
+      },
+      {
+        "start_s": 68.0,
+        "end_s": 84.0,
+        "label": "볶기 (재료들)"
+      },
+      {
+        "start_s": 84.0,
+        "end_s": 95.0,
+        "label": "저어서 볶기(재료들)"
+      },
+      {
+        "start_s": 95.0,
+        "end_s": 102.0,
+        "label": "볶기 (재료들)"
+      },
+      {
+        "start_s": 102.0,
+        "end_s": 110.0,
+        "label": "저어서 볶기(재료들)"
+      },
+      {
+        "start_s": 110.0,
+        "end_s": 113.0,
+        "label": "투입 (고기)"
+      },
+      {
+        "start_s": 113.0,
+        "end_s": 145.0,
+        "label": "저어서 볶기(재료들)"
+      },
+      {
+        "start_s": 145.0,
+        "end_s": 152.0,
+        "label": "볶기 (재료들)"
+      },
+      {
+        "start_s": 152.0,
+        "end_s": 171.0,
+        "label": "저어서 볶기(재료들)"
+      },
+      {
+        "start_s": 171.0,
+        "end_s": 181.0,
+        "label": "볶기 (재료들)"
+      },
+      {
+        "start_s": 181.0,
+        "end_s": 185.0,
+        "label": "투입 (팽이버섯)"
+      },
+      {
+        "start_s": 185.0,
+        "end_s": 210.0,
+        "label": "저어서 볶기(재료들)"
+      },
+      {
+        "start_s": 210.0,
+        "end_s": 217.0,
+        "label": "볶기 (재료들)"
+      },
+      {
+        "start_s": 217.0,
+        "end_s": 234.0,
+        "label": "저어서 볶기(재료들)"
+      },
+      {
+        "start_s": 234.0,
+        "end_s": 244.0,
+        "label": "볶기 (재료들)"
+      },
+      {
+        "start_s": 244.0,
+        "end_s": 245.0,
+        "label": "투입 (깨소금)"
+      },
+      {
+        "start_s": 245.0,
+        "end_s": 246.0,
+        "label": "불 끄기"
+      },
+      {
+        "start_s": 246.0,
+        "end_s": 248.0,
+        "label": "식히기"
+      }
+    ],
+    "result": {
+      "A": {
+        "name": "A",
+        "frames": 88,
+        "frames_per_min": 21.2,
+        "n_boundaries": 21,
+        "scores": [
+          {
+            "tol": 1,
+            "tp": 11,
+            "n_truth": 22,
+            "n_pred": 21,
+            "recall": 0.5,
+            "precision": 0.5238095238095238,
+            "mean_error_s": 0.5
+          },
+          {
+            "tol": 2,
+            "tp": 16,
+            "n_truth": 22,
+            "n_pred": 21,
+            "recall": 0.7272727272727273,
+            "precision": 0.7619047619047619,
+            "mean_error_s": 0.875
+          },
+          {
+            "tol": 5,
+            "tp": 17,
+            "n_truth": 22,
+            "n_pred": 21,
+            "recall": 0.7727272727272727,
+            "precision": 0.8095238095238095,
+            "mean_error_s": 1.4411764705882353
+          }
+        ],
+        "boundaries": [
+          {
+            "t": 6.5,
+            "from": "예열",
+            "to": "투입"
+          },
+          {
+            "t": 8.5,
+            "from": "투입",
+            "to": "예열"
+          },
+          {
+            "t": 40.5,
+            "from": "예열",
+            "to": "투입"
+          },
+          {
+            "t": 41.5,
+            "from": "투입",
+            "to": "볶기"
+          },
+          {
+            "t": 53.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 68.5,
+            "from": "저어서 볶기",
+            "to": "볶기"
+          },
+          {
+            "t": 85.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 94.5,
+            "from": "저어서 볶기",
+            "to": "볶기"
+          },
+          {
+            "t": 102.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 110.5,
+            "from": "저어서 볶기",
+            "to": "투입"
+          },
+          {
+            "t": 113.5,
+            "from": "투입",
+            "to": "볶기"
+          },
+          {
+            "t": 114.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 142.5,
+            "from": "저어서 볶기",
+            "to": "흔들기"
+          },
+          {
+            "t": 143.5,
+            "from": "흔들기",
+            "to": "볶기"
+          },
+          {
+            "t": 152.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 172.5,
+            "from": "저어서 볶기",
+            "to": "볶기"
+          },
+          {
+            "t": 186.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 208.5,
+            "from": "저어서 볶기",
+            "to": "흔들기"
+          },
+          {
+            "t": 209.5,
+            "from": "흔들기",
+            "to": "볶기"
+          },
+          {
+            "t": 218.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 234.5,
+            "from": "저어서 볶기",
+            "to": "볶기"
+          }
+        ],
+        "overrides": {},
+        "reused_frames": 88,
+        "new_frames": 0
+      },
+      "B": {
+        "name": "B",
+        "frames": 83,
+        "frames_per_min": 20,
+        "n_boundaries": 19,
+        "scores": [
+          {
+            "tol": 1,
+            "tp": 9,
+            "n_truth": 22,
+            "n_pred": 19,
+            "recall": 0.4090909090909091,
+            "precision": 0.47368421052631576,
+            "mean_error_s": 0.5
+          },
+          {
+            "tol": 2,
+            "tp": 14,
+            "n_truth": 22,
+            "n_pred": 19,
+            "recall": 0.6363636363636364,
+            "precision": 0.7368421052631579,
+            "mean_error_s": 0.9285714285714286
+          },
+          {
+            "tol": 5,
+            "tp": 15,
+            "n_truth": 22,
+            "n_pred": 19,
+            "recall": 0.6818181818181818,
+            "precision": 0.7894736842105263,
+            "mean_error_s": 1.1666666666666667
+          }
+        ],
+        "boundaries": [
+          {
+            "t": 40.5,
+            "from": "예열",
+            "to": "투입"
+          },
+          {
+            "t": 41.5,
+            "from": "투입",
+            "to": "볶기"
+          },
+          {
+            "t": 53.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 68.5,
+            "from": "저어서 볶기",
+            "to": "볶기"
+          },
+          {
+            "t": 85.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 94.5,
+            "from": "저어서 볶기",
+            "to": "볶기"
+          },
+          {
+            "t": 102.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 110.5,
+            "from": "저어서 볶기",
+            "to": "투입"
+          },
+          {
+            "t": 113.5,
+            "from": "투입",
+            "to": "볶기"
+          },
+          {
+            "t": 114.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 142.5,
+            "from": "저어서 볶기",
+            "to": "흔들기"
+          },
+          {
+            "t": 143.5,
+            "from": "흔들기",
+            "to": "볶기"
+          },
+          {
+            "t": 152.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 172.5,
+            "from": "저어서 볶기",
+            "to": "볶기"
+          },
+          {
+            "t": 186.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 208.5,
+            "from": "저어서 볶기",
+            "to": "흔들기"
+          },
+          {
+            "t": 209.5,
+            "from": "흔들기",
+            "to": "볶기"
+          },
+          {
+            "t": 218.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 234.5,
+            "from": "저어서 볶기",
+            "to": "볶기"
+          }
+        ],
+        "overrides": {
+          "8": "예열",
+          "48": "볶기"
+        },
+        "reused_frames": 80,
+        "new_frames": 3
+      },
+      "B_end": {
+        "name": "B_end",
+        "frames": 88,
+        "frames_per_min": 21.2,
+        "n_boundaries": 21,
+        "scores": [
+          {
+            "tol": 1,
+            "tp": 11,
+            "n_truth": 22,
+            "n_pred": 21,
+            "recall": 0.5,
+            "precision": 0.5238095238095238,
+            "mean_error_s": 0.5
+          },
+          {
+            "tol": 2,
+            "tp": 16,
+            "n_truth": 22,
+            "n_pred": 21,
+            "recall": 0.7272727272727273,
+            "precision": 0.7619047619047619,
+            "mean_error_s": 0.875
+          },
+          {
+            "tol": 5,
+            "tp": 17,
+            "n_truth": 22,
+            "n_pred": 21,
+            "recall": 0.7727272727272727,
+            "precision": 0.8095238095238095,
+            "mean_error_s": 1.4411764705882353
+          }
+        ],
+        "boundaries": [
+          {
+            "t": 6.5,
+            "from": "예열",
+            "to": "투입"
+          },
+          {
+            "t": 8.5,
+            "from": "투입",
+            "to": "예열"
+          },
+          {
+            "t": 40.5,
+            "from": "예열",
+            "to": "투입"
+          },
+          {
+            "t": 41.5,
+            "from": "투입",
+            "to": "볶기"
+          },
+          {
+            "t": 53.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 68.5,
+            "from": "저어서 볶기",
+            "to": "볶기"
+          },
+          {
+            "t": 85.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 94.5,
+            "from": "저어서 볶기",
+            "to": "볶기"
+          },
+          {
+            "t": 102.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 110.5,
+            "from": "저어서 볶기",
+            "to": "투입"
+          },
+          {
+            "t": 113.5,
+            "from": "투입",
+            "to": "볶기"
+          },
+          {
+            "t": 114.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 142.5,
+            "from": "저어서 볶기",
+            "to": "흔들기"
+          },
+          {
+            "t": 143.5,
+            "from": "흔들기",
+            "to": "볶기"
+          },
+          {
+            "t": 152.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 172.5,
+            "from": "저어서 볶기",
+            "to": "볶기"
+          },
+          {
+            "t": 186.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 208.5,
+            "from": "저어서 볶기",
+            "to": "흔들기"
+          },
+          {
+            "t": 209.5,
+            "from": "흔들기",
+            "to": "볶기"
+          },
+          {
+            "t": 218.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 234.5,
+            "from": "저어서 볶기",
+            "to": "볶기"
+          }
+        ],
+        "overrides": {},
+        "reused_frames": 88,
+        "new_frames": 0
+      },
+      "B_confirm": {
+        "name": "B_confirm",
+        "frames": 83,
+        "frames_per_min": 20,
+        "n_boundaries": 19,
+        "scores": [
+          {
+            "tol": 1,
+            "tp": 9,
+            "n_truth": 22,
+            "n_pred": 19,
+            "recall": 0.4090909090909091,
+            "precision": 0.47368421052631576,
+            "mean_error_s": 0.5
+          },
+          {
+            "tol": 2,
+            "tp": 14,
+            "n_truth": 22,
+            "n_pred": 19,
+            "recall": 0.6363636363636364,
+            "precision": 0.7368421052631579,
+            "mean_error_s": 0.9285714285714286
+          },
+          {
+            "tol": 5,
+            "tp": 15,
+            "n_truth": 22,
+            "n_pred": 19,
+            "recall": 0.6818181818181818,
+            "precision": 0.7894736842105263,
+            "mean_error_s": 1.1666666666666667
+          }
+        ],
+        "boundaries": [
+          {
+            "t": 40.5,
+            "from": "예열",
+            "to": "투입"
+          },
+          {
+            "t": 41.5,
+            "from": "투입",
+            "to": "볶기"
+          },
+          {
+            "t": 53.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 68.5,
+            "from": "저어서 볶기",
+            "to": "볶기"
+          },
+          {
+            "t": 85.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 94.5,
+            "from": "저어서 볶기",
+            "to": "볶기"
+          },
+          {
+            "t": 102.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 110.5,
+            "from": "저어서 볶기",
+            "to": "투입"
+          },
+          {
+            "t": 113.5,
+            "from": "투입",
+            "to": "볶기"
+          },
+          {
+            "t": 114.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 142.5,
+            "from": "저어서 볶기",
+            "to": "흔들기"
+          },
+          {
+            "t": 143.5,
+            "from": "흔들기",
+            "to": "볶기"
+          },
+          {
+            "t": 152.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 172.5,
+            "from": "저어서 볶기",
+            "to": "볶기"
+          },
+          {
+            "t": 186.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 208.5,
+            "from": "저어서 볶기",
+            "to": "흔들기"
+          },
+          {
+            "t": 209.5,
+            "from": "흔들기",
+            "to": "볶기"
+          },
+          {
+            "t": 218.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 234.5,
+            "from": "저어서 볶기",
+            "to": "볶기"
+          }
+        ],
+        "overrides": {
+          "8": "예열",
+          "48": "볶기"
+        },
+        "reused_frames": 80,
+        "new_frames": 3
+      },
+      "B2_both_sides": {
+        "name": "B2_both_sides",
+        "frames": 92,
+        "frames_per_min": 22.2,
+        "n_boundaries": 21,
+        "scores": [
+          {
+            "tol": 1,
+            "tp": 11,
+            "n_truth": 22,
+            "n_pred": 21,
+            "recall": 0.5,
+            "precision": 0.5238095238095238,
+            "mean_error_s": 0.5
+          },
+          {
+            "tol": 2,
+            "tp": 16,
+            "n_truth": 22,
+            "n_pred": 21,
+            "recall": 0.7272727272727273,
+            "precision": 0.7619047619047619,
+            "mean_error_s": 0.875
+          },
+          {
+            "tol": 5,
+            "tp": 17,
+            "n_truth": 22,
+            "n_pred": 21,
+            "recall": 0.7727272727272727,
+            "precision": 0.8095238095238095,
+            "mean_error_s": 1.4411764705882353
+          }
+        ],
+        "boundaries": [
+          {
+            "t": 6.5,
+            "from": "예열",
+            "to": "투입"
+          },
+          {
+            "t": 8.5,
+            "from": "투입",
+            "to": "예열"
+          },
+          {
+            "t": 40.5,
+            "from": "예열",
+            "to": "투입"
+          },
+          {
+            "t": 41.5,
+            "from": "투입",
+            "to": "볶기"
+          },
+          {
+            "t": 53.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 68.5,
+            "from": "저어서 볶기",
+            "to": "볶기"
+          },
+          {
+            "t": 85.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 94.5,
+            "from": "저어서 볶기",
+            "to": "볶기"
+          },
+          {
+            "t": 102.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 110.5,
+            "from": "저어서 볶기",
+            "to": "투입"
+          },
+          {
+            "t": 113.5,
+            "from": "투입",
+            "to": "볶기"
+          },
+          {
+            "t": 114.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 142.5,
+            "from": "저어서 볶기",
+            "to": "흔들기"
+          },
+          {
+            "t": 143.5,
+            "from": "흔들기",
+            "to": "볶기"
+          },
+          {
+            "t": 152.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 172.5,
+            "from": "저어서 볶기",
+            "to": "볶기"
+          },
+          {
+            "t": 186.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 208.5,
+            "from": "저어서 볶기",
+            "to": "흔들기"
+          },
+          {
+            "t": 209.5,
+            "from": "흔들기",
+            "to": "볶기"
+          },
+          {
+            "t": 218.5,
+            "from": "볶기",
+            "to": "저어서 볶기"
+          },
+          {
+            "t": 234.5,
+            "from": "저어서 볶기",
+            "to": "볶기"
+          }
+        ],
+        "overrides": {},
+        "reused_frames": 80,
+        "new_frames": 12
+      }
+    },
+    "readings": {
+      "0": "예열",
+      "4": "예열",
+      "6": "예열",
+      "7": "투입",
+      "8": "투입",
+      "9": "예열",
+      "10": "예열",
+      "12": "예열"
+    },
+    "frames": [
+      {
+        "requested_s": 6,
+        "actual_s": 6.006,
+        "asset": "assets/42eb79bb7b8d_006.jpg",
+        "sha256": "e649f72ac1315368607a21272262d56242a9087641fbaac97b2a82012359e846",
+        "media_path": "video/0. 진미리/불고기_1080p_04m08s_42eb79bb7b8d/불고기_1080p_04m08s_42eb79bb7b8d.mp4",
+        "media_sha256": "42eb79bb7b8dfce838c662cf5adc4da21905272e0bd9e94b31c6c7f0e5d1d503",
+        "command": [
+          "C:\\Users\\SSAFY\\Desktop\\video-tools\\python-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe",
+          "-hide_banner",
+          "-nostdin",
+          "-y",
+          "-ss",
+          "6",
+          "-copyts",
+          "-i",
+          "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\video\\0. 진미리\\불고기_1080p_04m08s_42eb79bb7b8d\\불고기_1080p_04m08s_42eb79bb7b8d.mp4",
+          "-an",
+          "-vf",
+          "scale=640:-2,showinfo",
+          "-frames:v",
+          "1",
+          "-fps_mode",
+          "passthrough",
+          "-q:v",
+          "3",
+          "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\docs\\reports\\20261026_S15P31E109-206_robotable_meeting\\presentation\\assets\\42eb79bb7b8d_006.jpg"
+        ]
+      },
+      {
+        "requested_s": 8,
+        "actual_s": 8.008,
+        "asset": "assets/42eb79bb7b8d_008.jpg",
+        "sha256": "7896e0610ccd7ba6d96e46cf66e988034e047ad166d806dc08aeb47f50eb0374",
+        "media_path": "video/0. 진미리/불고기_1080p_04m08s_42eb79bb7b8d/불고기_1080p_04m08s_42eb79bb7b8d.mp4",
+        "media_sha256": "42eb79bb7b8dfce838c662cf5adc4da21905272e0bd9e94b31c6c7f0e5d1d503",
+        "command": [
+          "C:\\Users\\SSAFY\\Desktop\\video-tools\\python-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe",
+          "-hide_banner",
+          "-nostdin",
+          "-y",
+          "-ss",
+          "8",
+          "-copyts",
+          "-i",
+          "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\video\\0. 진미리\\불고기_1080p_04m08s_42eb79bb7b8d\\불고기_1080p_04m08s_42eb79bb7b8d.mp4",
+          "-an",
+          "-vf",
+          "scale=640:-2,showinfo",
+          "-frames:v",
+          "1",
+          "-fps_mode",
+          "passthrough",
+          "-q:v",
+          "3",
+          "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\docs\\reports\\20261026_S15P31E109-206_robotable_meeting\\presentation\\assets\\42eb79bb7b8d_008.jpg"
+        ]
+      },
+      {
+        "requested_s": 9,
+        "actual_s": 9.009,
+        "asset": "assets/42eb79bb7b8d_009.jpg",
+        "sha256": "74d2a8c86cfb0e60bfd9d935f4ebf13b4697ad4c5ba1b0ac1c3109b476c445ac",
+        "media_path": "video/0. 진미리/불고기_1080p_04m08s_42eb79bb7b8d/불고기_1080p_04m08s_42eb79bb7b8d.mp4",
+        "media_sha256": "42eb79bb7b8dfce838c662cf5adc4da21905272e0bd9e94b31c6c7f0e5d1d503",
+        "command": [
+          "C:\\Users\\SSAFY\\Desktop\\video-tools\\python-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe",
+          "-hide_banner",
+          "-nostdin",
+          "-y",
+          "-ss",
+          "9",
+          "-copyts",
+          "-i",
+          "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\video\\0. 진미리\\불고기_1080p_04m08s_42eb79bb7b8d\\불고기_1080p_04m08s_42eb79bb7b8d.mp4",
+          "-an",
+          "-vf",
+          "scale=640:-2,showinfo",
+          "-frames:v",
+          "1",
+          "-fps_mode",
+          "passthrough",
+          "-q:v",
+          "3",
+          "C:\\Users\\SSAFY\\Desktop\\robotable_hj_workspace\\S15P31E109\\docs\\reports\\20261026_S15P31E109-206_robotable_meeting\\presentation\\assets\\42eb79bb7b8d_009.jpg"
+        ]
+      }
+    ],
+    "source_review": "Company spreadsheet; review process not recorded. Historical model reads, not new annotations.",
+    "interpretation": "B overrides read at 8s to preheating before subdivision; A boundaries 6.5/8.5s disappear in B. Company starts 2/6/8s; one-to-one tolerance can move matched pairs, so no invented semantic matching pair."
+  },
+  "limitations": [
+    "Company and personal labels are separate references, not consensus or quality ranks.",
+    "A label difference alone does not prove which label is correct. No new annotation or human review.",
+    "IVN historic development benchmark is separate from latest AI100; no combined performance claim.",
+    "Short-case selection budget and gaps are historical conditions; no causal ablation of their individual effects.",
+    "Frames are fresh extracts with actual PTS; historical graph/label coordinates remain unchanged."
+  ]
+}

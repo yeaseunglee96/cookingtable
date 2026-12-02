@@ -1,0 +1,35 @@
+{
+ "declared_at": "2026-11-07 22:48 KST, luna_r6 잠금 계산 전",
+ "rule": "추가 등록 7: 개발 d 그대로 잠금 1회",
+ "methods": {
+  "base": {
+   "role": "출발점 S1",
+   "dev_main": 0.5331,
+   "d_action": 15,
+   "d_object": 10
+  },
+  "lfuse:b120f": {
+   "role": "Luna 1초 결합(375 잠금 0.623의 같은 식)",
+   "dev_main": 0.5769,
+   "d_action": 12,
+   "d_object": 8
+  },
+  "lfuse:luna_r3": {
+   "role": "Luna 3초 장면을 보고 읽음(호출당 40장=2분)",
+   "dev_main": 0.5749,
+   "d_action": 12,
+   "d_object": 10
+  },
+  "lfuse:luna_r6": {
+   "role": "Luna 6초 장면 판독(호출당 20장=2분)",
+   "dev_main": 0.5326,
+   "d_action": 12,
+   "d_object": 12
+  }
+ },
+ "compare_to": [
+  "base",
+  "lfuse:luna_r3",
+  "lfuse:b120f"
+ ]
+}

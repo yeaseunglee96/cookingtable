@@ -1,0 +1,14 @@
+{
+  "task": "S15P31E109-115",
+  "base_run": "experiments/boundary_detection/20261021_S15P31E109-109_gemma_mobile_tcn/runs/matched_v2",
+  "reused_seeds": [104, 205],
+  "added_seeds": [306, 407, 508],
+  "all_seeds": [104, 205, 306, 407, 508],
+  "arm": "gemma",
+  "combination": "equal arithmetic mean of float32 per-time sigmoid scores; no selection, reweighting or excluded seed",
+  "primary": {"rate": 4, "tolerance": 1},
+  "training_change": "Only three additional seeds. Reuse exact 109 source, training config, inputs, group folds, target, checkpoint criterion and candidate selection.",
+  "status": "frozen_before_added_seed_training",
+  "paid_calls": 0,
+  "new_encoder_forwards": 0
+}

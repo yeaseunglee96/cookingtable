@@ -1,0 +1,84 @@
+{
+  "jira": "S15P31E109-280",
+  "checked_at": "2026-10-28 KST",
+  "test": "RealVideoResumableUploadTest (opt-in -Dresumable.video)",
+  "source_video": {
+    "dataset_video_id": "sha256-a4662d08597e",
+    "oid_prefix": "sha256:a4662d08597e5",
+    "nature": "human-reviewed original (Dataset/manifest.csv human_reviewed_personal; 25/25 segments reviewed:true in its review JSON)",
+    "original": "1080p, 419.95s, 897,898,883 bytes"
+  },
+  "transcode": {
+    "tool": "ffmpeg 7.1.1 (conda env computer_vision)",
+    "args": "-vf scale=-2:720,fps=30 -c:v libx264 -b:v 2500k -maxrate 2500k -bufsize 5000k -preset medium -pix_fmt yuv420p -c:a aac -b:a 128k (no +faststart: moov at end)",
+    "wall_s": 92.4,
+    "note": "transcoded copy kept outside the repository"
+  },
+  "video": {
+    "path_name": "a4662d08597e_720p30_2500k.mp4",
+    "chunk_bytes": 16777216,
+    "parts": 8,
+    "size_bytes": 128759434,
+    "sha256": "607f496d74a36ff03e2c9023a2ec035090ae221f7ff9e666d7543a9bb660e305"
+  },
+  "clock": "test JVM System.nanoTime (monotonic), loopback 127.0.0.1, same PC as server; seconds",
+  "stages_s": {
+    "create": 0.664,
+    "connection_a_parts_0_to_3": 0.948,
+    "dropped_part_4_after_5MiB": 0.142,
+    "status_after_drop": 0.074,
+    "connection_b_missing_parts": 0.759,
+    "finalize_http": 0.578,
+    "create_request": 0.146,
+    "worker_stream_download": 1.208
+  },
+  "connection_a_mib_per_s": 67.5,
+  "parts_on_server_after_drop": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "files_after_drop": [
+    "0.part",
+    "1.part",
+    "2.part",
+    "3.part"
+  ],
+  "connection_b_mib_per_s": 77.5,
+  "finalized_media": {
+    "duration_s": 419.968,
+    "frame_rate": 30.0,
+    "video_codec": "h264",
+    "width_px": 1280,
+    "height_px": 720,
+    "container": "mp4"
+  },
+  "server_probe_wall_s": 0.1877229,
+  "server_finalize_wall_s": 0.4919324,
+  "files_after_finalize": [
+    "0.part",
+    "1.part",
+    "2.part",
+    "3.part",
+    "4.part",
+    "5.part",
+    "6.part",
+    "7.part"
+  ],
+  "request": {
+    "state": "queued",
+    "request_id": "2a349f2e-0871-4003-85a7-b7ec61077f84"
+  },
+  "worker_download": {
+    "bytes": 128759434,
+    "content_length_header": 128759434,
+    "sha256_matches": true
+  },
+  "result": "passed",
+  "limits_of_this_check": [
+    "single PC loopback; no network latency, no Nginx/EC2",
+    "one run; wall times are not a latency SLA",
+    "worker processing after claim was not run (claim then explicit fail to release)"
+  ]
+}

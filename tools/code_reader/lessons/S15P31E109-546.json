@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-546",
+  "title": "블로거·카페 글에 숏폼 영상 넣기",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-546",
+  "snapshot": {
+    "head": "ab7cae8bbe2cc04290dc016594d1a2f0a611c391",
+    "dirty": false,
+    "digest": "b3fa4bd7ee35421ab64e4c8a2953c38715e8d5b7e57281e4f7650c3914bde29c",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "embed": {
+      "path": "apps/cooking_app/src/lib/postdeco.ts",
+      "sha256": "7fc250947b7a08c1b9305a7532006b761c6ec3904c742d43484688b171831145",
+      "start_line": 45,
+      "end_line": 58,
+      "commit": "ab7cae8bbe2cc04290dc016594d1a2f0a611c391"
+    },
+    "cafe": {
+      "path": "apps/cooking_app/src/lib/postdeco.ts",
+      "sha256": "7fc250947b7a08c1b9305a7532006b761c6ec3904c742d43484688b171831145",
+      "start_line": 103,
+      "end_line": 104,
+      "commit": "ab7cae8bbe2cc04290dc016594d1a2f0a611c391"
+    },
+    "upload": {
+      "path": "apps/cooking_app/src/components/GooglePublish.tsx",
+      "sha256": "36944b95e13826c34d07cafd6a3ffdb801f749b8adf5cb2af3808a655a67cd98",
+      "start_line": 73,
+      "end_line": 97,
+      "commit": "ab7cae8bbe2cc04290dc016594d1a2f0a611c391"
+    },
+    "screen": {
+      "path": "apps/cooking_app/src/app/share/[kind].tsx",
+      "sha256": "df67e96bc0deec8fea25b5dfdb1aad0511dd885e6581b62d3db5facb7f7956d3",
+      "start_line": 157,
+      "end_line": 159,
+      "commit": "ab7cae8bbe2cc04290dc016594d1a2f0a611c391"
+    }
+  },
+  "steps": [
+    {
+      "id": "screen",
+      "title": "1. 공유 화면: 숏폼 스위치와 올린 주소 기억",
+      "source_ids": [
+        "screen"
+      ],
+      "explanation": "블로그·카페 공유 화면에서 '숏폼 영상'을 켜면 숏폼을 만들고 YouTube에 올릴 수 있습니다. 나만 보기가 아니면 그 주소(shortUrl)를 기억해 글 올리기에 넘깁니다.",
+      "question": "나만 보기로 올리면?",
+      "answer": "남이 볼 수 없어 글에 넣지 않고 안내합니다.",
+      "next": [
+        "upload"
+      ]
+    },
+    {
+      "id": "upload",
+      "title": "2. 글용 숏폼은 '링크가 있는 사람'이 기본",
+      "source_ids": [
+        "upload"
+      ],
+      "explanation": "ShortPublish에 forPost가 오면 공개 범위 기본값이 unlisted입니다. 올린 뒤 onDone으로 주소와 공개 범위를 알립니다.",
+      "question": "다른 화면의 숏폼은?",
+      "answer": "forPost가 없으면 예전처럼 나만 보기가 기본입니다.",
+      "next": [
+        "embed"
+      ]
+    },
+    {
+      "id": "embed",
+      "title": "3. 블로거: 글 위쪽 9:16 플레이어",
+      "source_ids": [
+        "embed"
+      ],
+      "explanation": "youtubeId가 YouTube 주소에서 ID만 꺼내고, shortEmbed가 embed iframe을 만듭니다. YouTube 주소가 아니면 아무것도 넣지 않습니다.",
+      "question": "Blogger가 iframe을 받나요?",
+      "answer": "YouTube embed는 Blogger가 그대로 보여 줍니다(배포 뒤 실제 글로 확인).",
+      "next": [
+        "cafe"
+      ]
+    },
+    {
+      "id": "cafe",
+      "title": "4. 카페: 질문 위에 링크 한 줄",
+      "source_ids": [
+        "cafe"
+      ],
+      "explanation": "카페 API는 style과 iframe을 받지 않으므로 '🎬 숏폼으로 보기'와 주소만 넣습니다.",
+      "question": "카페에서 재생되나요?",
+      "answer": "링크만 들어갑니다. 카페가 미리보기 카드를 붙이는지는 실제 글로 확인합니다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-546",
+    "walkthrough_id": "S15P31E109-546",
+    "snapshot_digest": "b3fa4bd7ee35421ab64e4c8a2953c38715e8d5b7e57281e4f7650c3914bde29c"
+  },
+  "issues": [
+    {
+      "key": "S15P31E109-546",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-546",
+      "relation": "이 작업"
+    },
+    {
+      "key": "S15P31E109-533",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-533",
+      "relation": "글 꾸미기"
+    }
+  ],
+  "limitations": [
+    "실제 블로거·카페 게시는 배포 뒤 확인합니다.",
+    "YouTube 채널 하루 업로드 한도에 걸리면 숏폼 없이 글만 올라갑니다."
+  ]
+}

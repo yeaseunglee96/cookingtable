@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1.0-draft",
+  "document_kind": "proposal",
+  "annotation_complete": false,
+  "example_status": "existing_codex_visual_draft_mapped_to_proposed_schema_not_new_measurement",
+  "video": {
+    "id": "FC06",
+    "duration_s": 216,
+    "source_offset_s": 49,
+    "time_origin": "clip_seconds",
+    "sha256": "03c4a9ca683fe81a4134a6f30a52eacab1e8b9c3b0543f8ee93acfcf7b6db86a",
+    "original_uri": "../../data/fixed_camera_cooking/clips/FC06_zsDQ1FKTFqk.mp4",
+    "original_uri_status": "verified_against_manifest",
+    "fps": 30,
+    "frame_index_policy": "unverified; presentation timestamp is primary, decode index is optional"
+  },
+  "vocabulary": {"id": "cooking_visible_mvp", "version": "0.1.0-draft", "uri": "vocab_proposal.json"},
+  "samples": [
+    {"id": "sample_sheet_1", "kind": "contact_sheet", "uri": "../fixed_camera_pilot/FC06/inspect_20_30_0.5.jpg", "time_range_s": [20, 30], "frame_index": null, "roi": null, "preprocessing": {"profile_id": "existing_inspection_sheet", "input_size_px": null, "output_size_px": null, "resize_method": null, "color_space": null, "timestamp_policy": "clip_seconds", "note": "Existing sheet metadata is not reconstructed or invented."}}
+  ],
+  "observations": [
+    {"id": "obs_1", "source_kind": "visual_draft", "time_range_s": [22, 23], "sample_ids": ["sample_sheet_1"], "roi": null, "description_ko": "22초에는 팬 안에 조각이 없고 23초에는 밝은 조각이 모여 있다.", "measurement": null},
+    {"id": "obs_2", "source_kind": "visual_draft", "time_range_s": [23, 24], "sample_ids": ["sample_sheet_1"], "roi": null, "description_ko": "24초에는 도마가 물러나고 조각이 팬 안에 남아 있다.", "measurement": null}
+  ],
+  "annotations": [
+    {
+      "id": "ann_add_1",
+      "fact_id": "fact_add_1",
+      "track": "event",
+      "subject_id": "pan_1",
+      "term_id": "ingredient_addition",
+      "start": {"estimate_s": 22.5, "interval_s": [22, 23], "precision": "interval_only", "truncated": false},
+      "end": {"estimate_s": 23.5, "interval_s": [23, 24], "precision": "interval_only", "truncated": false},
+      "confidence": "unassessed",
+      "status": "needs_review",
+      "unknown_reason": "sparse_sampling",
+      "evidence_observation_ids": ["obs_1", "obs_2"],
+      "reason_summary_ko": "팬에 없던 밝은 조각이 나타나고 도마가 물러난 뒤에도 남아 있어 재료 투입 후보로 분류했다.",
+      "attributes": {"ingredient_identity": {"status": "unknown", "value": null, "evidence_observation_ids": []}, "quantity": {"status": "unknown", "value": null, "evidence_observation_ids": []}, "temperature_c": {"status": "unknown", "value": null, "evidence_observation_ids": []}, "doneness": {"status": "unknown", "value": null, "evidence_observation_ids": []}},
+      "run_id": "run_draft_import_1"
+    }
+  ],
+  "runs": [
+    {"id": "run_draft_import_1", "producer": "codex_visual_draft", "model_id": null, "model_version": null, "prompt_sha256": null, "code_revision": null, "config": {"import_source": "../fixed_camera_pilot/visual_drafts.json", "estimate_policy": "interval midpoint for sorting only; not a measured boundary"}, "input_sample_ids": ["sample_sheet_1"], "preprocessing_profile_ids": ["existing_inspection_sheet"], "external_vlm_calls": 0}
+  ],
+  "review": {"status": "not_reviewed", "reviewer_id": null, "review_mode": "draft_correction", "active_seconds": null, "elapsed_seconds": null, "edits": []},
+  "evaluation": {"split": "development", "reference_kind": "none", "reference_artifact_id": null, "reference_sha256": null, "independent_of_proposals": false, "full_video_reviewed": false, "frozen_reference": false, "scope": "short_example_only", "blind_test_eligible": false}
+}

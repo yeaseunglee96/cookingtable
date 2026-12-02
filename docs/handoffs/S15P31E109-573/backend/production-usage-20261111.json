@@ -1,0 +1,19 @@
+{
+  "observed_at_kst": "2026-11-11T20:20:58+09:00",
+  "period_from_kst": "2026-11-11T00:00:00+09:00",
+  "period_until_kst": "2026-11-11T20:20:58+09:00",
+  "source": "robotable_app_prod app_service.read_usage joined to step_read; aggregate-only read-only transaction",
+  "groups": [
+    {"model":"claude-sonnet-5-5","stage":"read","calls":1,"ok":1,"failed":0,"input_tokens":13367,"output_tokens":2954,"cache_read_tokens":0,"elapsed_ms":17464,"both_token_fields_zero_rows":0,"distinct_read_ids":1},
+    {"model":"claude-sonnet-5-5","stage":"recipe","calls":1,"ok":1,"failed":0,"input_tokens":1157,"output_tokens":172,"cache_read_tokens":0,"elapsed_ms":2145,"both_token_fields_zero_rows":0,"distinct_read_ids":1},
+    {"model":"claude-sonnet-5-5","stage":"ko","calls":1,"ok":1,"failed":0,"input_tokens":313,"output_tokens":82,"cache_read_tokens":0,"elapsed_ms":1317,"both_token_fields_zero_rows":0,"distinct_read_ids":1}
+  ],
+  "distinct_linked_readings":1,
+  "reading_seconds_min":248,
+  "reading_seconds_max":248,
+  "reading_count_le_60_seconds":0,
+  "reading_count_gt_60_le_300_seconds":1,
+  "reading_count_gt_300_seconds":0,
+  "cost_amount":null,
+  "limits":"The three stage counts belong to one linked reading, not three independent videos. Token fields are raw recorded values; schema defaults are zero on missing or failed usage and must not be interpreted as confirmed zero usage. Elapsed ms is stage-level recorded time, not whole-system latency. This is production database usage observed for the stated window, not a new model call or an experiment CLI receipt. No price or complete cost is available."
+}

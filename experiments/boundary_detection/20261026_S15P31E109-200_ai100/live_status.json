@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-10-26T07:25:16.569540+00:00",
+  "role": "model_research",
+  "phase": "raw_context_diagnostic_verified",
+  "state": "VERIFIED",
+  "run_id": "raw_context_diagnostic_v1",
+  "current_action": "같은 모델의 긴 라벨 문맥/실제 입력 유효성 분리 진단·독립 검산 완료",
+  "progress": {
+    "completed": 125,
+    "total": 125,
+    "unit": "개발 클립"
+  },
+  "latest_result": {
+    "raw_context_all_micro3": {
+      "tp": 3509,
+      "fp": 2431,
+      "fn": 1499,
+      "precision": 0.5907407407407408,
+      "recall": 0.7006789137380192,
+      "f1": 0.6410303251735476
+    },
+    "raw_context_validation_micro3": {
+      "tp": 379,
+      "fp": 351,
+      "fn": 202,
+      "precision": 0.5191780821917809,
+      "recall": 0.6523235800344234,
+      "f1": 0.5781845919145691
+    },
+    "primary_unchanged": true,
+    "tracked_outer": 122,
+    "tracked_inner": 30,
+    "paid_calls": 0
+  },
+  "evidence_paths": [
+    "raw_context_diagnostic_report.html",
+    "raw_context_diagnostic_handoff.json",
+    "runs/raw_context_diagnostic_verification_v1/verification.json"
+  ],
+  "next_action": "Coordination review of the separate evaluation contract; primary/model unchanged.",
+  "limitations": [
+    "모델 개선 성과 아님",
+    "노출된 개발 검증자료",
+    "운영 교체0"
+  ],
+  "publication": {
+    "MR": "https://lab.ssafy.com/s15-final/S15P31E109/-/merge_requests/96",
+    "result_commit": "eb72a45977fc3ac2ff9ad8410722073552f85478",
+    "exact_remote_body_verified": true,
+    "merge": false
+  }
+}

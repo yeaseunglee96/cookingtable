@@ -1,0 +1,52 @@
+{
+  "observed_at": "2026-11-12T09:30:14.371937+09:00",
+  "executor": "Codex 조율 세션",
+  "base_commit": "f780518374c15950448934c604b2df8f466db4dc",
+  "source_state": "미커밋 변경 포함; 아래 파일 SHA-256 기준. 커밋된 소스 실행이라고 주장하지 않음",
+  "source_sha256": {
+    "services/app-service/src/main/java/com/robotable/app/ReviewApi.java": "34d648c73b230f7f89f868eced6f1574c33429bcc377aeea09a57d7f815c6d10",
+    "services/app-service/src/main/java/com/robotable/app/ReviewExportApi.java": "2ab28e42135b3b560ebd3561d94aa2b145a782045a725712a095a9c926fbb036",
+    "services/app-service/src/main/resources/db/migration/V34__review_revision_audit.sql": "72194d9c47deb21fc4305ee1ec16c70b3cfddf79a636465de7362a837b1898b8",
+    "services/app-service/src/test/java/com/robotable/app/ReviewIntegrationTest.java": "24843e01bb97848d2d53ab89172c570ca2eb92e5359678c908d5ab901be0caab",
+    "services/app-service/src/test/java/com/robotable/app/ReviewChangeTest.java": "6e7110cda487fed6828036ccc231046be7f6ba0e1d5fd993b1d3d57760221c7b",
+    "services/app-service/REVIEW_REVISION_API.md": "27ad00b8f7908fd7880d3ff6035a0df36e507ac604870f061b9b51c6b6a5cff0"
+  },
+  "command": "services/app-service 에서 .\\mvnw.cmd -q -Dtest=ReviewIntegrationTest,ReviewExportIntegrationTest,ReviewChangeTest test",
+  "environment": "Windows x86_64, Java17, 임시 embedded PostgreSQL 및 실제 로컬 HTTP/합성 자료",
+  "cases": [
+    {
+      "name": "com.robotable.app.ReviewIntegrationTest",
+      "tests": "1",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "15.196",
+      "timestamp": null
+    },
+    {
+      "name": "com.robotable.app.ReviewExportIntegrationTest",
+      "tests": "1",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "22.818",
+      "timestamp": null
+    },
+    {
+      "name": "com.robotable.app.ReviewChangeTest",
+      "tests": "1",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "0.091",
+      "timestamp": null
+    }
+  ],
+  "production_deployed": false,
+  "limits": [
+    "운영 V33과 별개인 신규 V34 격리 시험",
+    "실제 OAuth·운영검수·물리기기·100명수용 아님",
+    "재라벨 결과 원본 일치와 반복 재요청은 다음 마디",
+    "앱 전체 연결 검증 전"
+  ]
+}

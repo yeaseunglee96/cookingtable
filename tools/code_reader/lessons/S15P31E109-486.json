@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-486",
+  "title": "삼성폰에서 찾은 앱 화면 버그는 어디서 생겼고 어떻게 고쳤나?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-486",
+  "snapshot": {
+    "head": "9d12e44bcae744f4aaf4631fbae00377519fde64",
+    "dirty": false,
+    "digest": "9fa2f0329e01faf40d81b7b77780334f1a2784d42018a2f8c11b5f84e52a7630",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "tabbar": {
+      "path": "apps/cooking_app/src/app/(tabs)/_layout.tsx",
+      "sha256": "03e6606afe4ad26c6acfdff3389e682f8c552a37b1684ab7ceacbd86c4e1256d",
+      "start_line": 68,
+      "end_line": 71
+    },
+    "hscroll": {
+      "path": "apps/cooking_app/src/components/HScroll.tsx",
+      "sha256": "0decb446ec79907ebce1060c61be3f5cc72f517a6613da2206e13ad506261d49",
+      "start_line": 89,
+      "end_line": 92
+    },
+    "minlen": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "96e5f9e938e61146ff0ab37508d61b12b90a2f3106ced24eee926adf53e770e3",
+      "start_line": 28,
+      "end_line": 30
+    },
+    "unread": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "96e5f9e938e61146ff0ab37508d61b12b90a2f3106ced24eee926adf53e770e3",
+      "start_line": 107,
+      "end_line": 113
+    },
+    "domain": {
+      "path": "apps/cooking_app/src/lib/domain.ts",
+      "sha256": "9b0e494009b4ec3dc7dbe78d8b811d34a26aa5ad0d1a66cc77bb36d71393891c",
+      "start_line": 66,
+      "end_line": 79
+    },
+    "result": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "sha256": "2498809a4ed35ea2aaa48ac5b40dfb500fdb024792cb48a4ff472f968c2f1181",
+      "start_line": 30,
+      "end_line": 50
+    }
+  },
+  "steps": [
+    {
+      "id": "tabbar",
+      "title": "1. 하단 탭이 왼쪽 끝에 붙던 이유",
+      "source_ids": [
+        "tabbar"
+      ],
+      "explanation": "탭 막대는 expo-router가 그리는 BottomTabBar입니다. 그 기본 스타일이 start: 0, end: 0을 넣는데, 휴대폰(React Native)에서는 start가 left보다 우선해서 우리가 준 left: side가 무시됐습니다. 웹은 둘을 같은 것으로 다뤄서 웹 화면에서는 멀쩡했습니다. 그래서 위치를 start: side로 주고 left·end는 비웁니다.",
+      "input": "창 너비 win, 안전 영역 insets",
+      "output": "tabBarStyle(start·width·bottom)",
+      "reason": "삼성폰에서 탭 막대가 화면 왼쪽 끝에 붙었습니다.",
+      "question": "왜 웹으로 확인할 때는 몰랐나요?",
+      "answer": "react-native-web은 start를 left와 같은 칸으로 바꿔 나중에 온 left가 이깁니다. 휴대폰에서는 start가 이겨서 차이가 났습니다.",
+      "next": [
+        "hscroll"
+      ]
+    },
+    {
+      "id": "hscroll",
+      "title": "2. 가로 목록 화살표를 휴대폰에서 빼기",
+      "source_ids": [
+        "hscroll"
+      ],
+      "explanation": "배지·둘러보기 줄은 HScroll로 그립니다. 화살표와 흐림은 목록 위에 떠 있어서 휴대폰에서 배지를 반쯤 가렸습니다. arrows가 웹일 때만 참이고, edge(화살표 자리)가 휴대폰에서는 0이라 밀어서 멈출 때도 항목이 왼쪽 끝에 딱 맞습니다.",
+      "input": "Platform.OS",
+      "output": "arrows, edge",
+      "reason": "사용자가 \"애매하게 가려지는 게 별로\"라고 했습니다.",
+      "question": "휴대폰에서 더 있다는 걸 어떻게 알 수 있나요?",
+      "answer": "오른쪽 끝에 다음 항목이 조금 보입니다. 휴대폰 사용자는 밀어서 넘기는 데 익숙합니다.",
+      "next": [
+        "minlen"
+      ]
+    },
+    {
+      "id": "minlen",
+      "title": "3. 짧은 영상과 판독 못 한 영상 막기",
+      "source_ids": [
+        "minlen"
+      ],
+      "explanation": "30초보다 짧은 영상은 단계를 나눌 수 없어서 요리 기록으로 받지 않습니다. run()에서 길이를 잰 직후 검사하므로 자동 판독과 직접 나누기 모두에 걸립니다.",
+      "input": "영상 길이(초)",
+      "output": "TOO_SHORT 화면",
+      "reason": "6초짜리 사무실 영상이 1단계 레시피로 올라갔습니다.",
+      "question": "샘플 영상도 막히나요?",
+      "answer": "아니요. sampleCard가 있으면 검사하지 않습니다. 팀이 검수한 샘플이기 때문입니다.",
+      "next": [
+        "unread"
+      ]
+    },
+    {
+      "id": "unread",
+      "title": "4. 판독을 못 하면 조용히 넘기지 않기",
+      "source_ids": [
+        "unread"
+      ],
+      "explanation": "예전에는 판독을 못 하면(로그인 안 함·꺼짐·한도·실패) 영상 전체를 1단계로 만들고 결과 화면으로 넘어간 뒤 토스트만 띄웠습니다. 이제 여기서 멈추고 unread 상태를 세워 \"요리 영상인지 확인하지 못했어요\" 화면을 보여 줍니다. 로그인하고 자동으로 나누기, 요리 영상이 맞다고 하고 직접 나누기, 다른 영상 고르기 중에서 고릅니다.",
+      "input": "readSteps 결과",
+      "output": "unread 화면 또는 결과 화면",
+      "reason": "요리 영상인지 아무도 확인하지 않은 채 기록이 만들어졌습니다.",
+      "question": "로그인 없이도 올릴 수 있나요?",
+      "answer": "\"요리 영상이 맞아요, 직접 나눌게요\"를 직접 눌러야 합니다. 요리 영상인지 확인은 사용자에게 맡깁니다. 로그인을 필수로 할지는 팀 결정입니다.",
+      "next": [
+        "domain"
+      ]
+    },
+    {
+      "id": "domain",
+      "title": "5. 단계 구간이 바뀌면 사진을 지우고, 같은 구간에만 다시 붙이기",
+      "source_ids": [
+        "domain"
+      ],
+      "explanation": "editStep의 나누기·앞당기기·미루기와 moveBoundary는 구간이 바뀐 단계의 thumb을 지웁니다. needsThumb는 사진이 없고 아직 시도하지 않은 단계를 고르고, fillThumbs는 찍은 사진을 \"시작-끝\" 키가 같은 단계에만 붙입니다. 사진을 찍는 사이 사용자가 또 경계를 옮기면 옛 사진은 버려집니다.",
+      "input": "단계 목록, 시도한 구간 집합, 구간별 사진",
+      "output": "사진이 채워진 새 단계 목록(바뀐 게 없으면 같은 목록)",
+      "reason": "나눈 단계 사진이 비어 있다가 다른 버튼을 누르면 나왔습니다.",
+      "question": "찍기에 실패한 구간은 계속 다시 찍나요?",
+      "answer": "아니요. tried 집합에 넣어 한 번만 시도합니다. 그래서 무한 반복하지 않습니다.",
+      "next": [
+        "result"
+      ]
+    },
+    {
+      "id": "result",
+      "title": "6. 결과 화면에서 바로 다시 찍기",
+      "source_ids": [
+        "result"
+      ],
+      "explanation": "결과 화면은 단계 목록이 바뀔 때마다 needsThumb로 빈 사진을 찾고 Media.stepShots로 찍은 뒤 fillThumbs로 최신 draft(live)에 붙입니다. shooting 상태로 한 번에 하나만 돌고, 끝나면 다시 확인해 그 사이 생긴 빈 사진도 채웁니다.",
+      "input": "draft.steps, draftUri",
+      "output": "setDraft로 사진이 채워진 draft",
+      "reason": "고친 직후 사진이 바로 보여야 합니다.",
+      "question": "찍는 동안 사용자가 화면을 나가면요?",
+      "answer": "live.current가 비면(저장해 draft가 지워짐) 아무것도 하지 않습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "unread",
+      "to": "minlen",
+      "kind": "reading_order",
+      "source_ids": [
+        "unread",
+        "minlen"
+      ]
+    },
+    {
+      "from": "result",
+      "to": "domain",
+      "kind": "calls",
+      "source_ids": [
+        "result",
+        "domain"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-486",
+    "walkthrough_id": "S15P31E109-486",
+    "snapshot_digest": "9fa2f0329e01faf40d81b7b77780334f1a2784d42018a2f8c11b5f84e52a7630"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

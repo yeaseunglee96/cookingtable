@@ -1,0 +1,253 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-497",
+  "title": "S3 판독을 고정하고 S4 묶기만 학습하는 경로",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-497",
+  "snapshot": {
+    "head": "2d545ab260fdcf2aac17e71affcb6f69542de087",
+    "dirty": false,
+    "digest": "de408dd941f402b44f5637e75c5c8e6e8b2b096325a7c64a3d0bedcbcc580c06",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "control": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-497_s4_train/controller.py",
+      "sha256": "21dc5a8d22abf1854ec16835473bac81e57f0b8abb913a614a489e29812c6eb3",
+      "start_line": 43,
+      "end_line": 172
+    },
+    "guard": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-497_s4_train/self_guard.py",
+      "sha256": "14ef210238109d063c8114d06b909ceef01c4e19b92c9a59c18d90affac72fb4",
+      "start_line": 5,
+      "end_line": 16
+    },
+    "input": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-497_s4_train/core.py",
+      "sha256": "6bcea12088ccd0e16cb422a8196229ec8f7ce2bade6265dfa01d951cc61a6f76",
+      "start_line": 7,
+      "end_line": 83
+    },
+    "train": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-497_s4_train/train.py",
+      "sha256": "db85ac90b853a60f85d4eea2e1d50e1aedb4c2a761da5ae7f76f9ceed25c44f0",
+      "start_line": 8,
+      "end_line": 34
+    },
+    "compare": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-497_s4_train/evaluate.py",
+      "sha256": "5a8636ddb740374ac0b34b0f02b2a816ee5d243ccb6e48d1670009fef6458f39",
+      "start_line": 9,
+      "end_line": 40
+    },
+    "repair": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-497_s4_train/reassemble.py",
+      "sha256": "9cae04302f5d4b04dc9ae61405c05ee7c1d68284633d4e316a691b383d01ebd4",
+      "start_line": 7,
+      "end_line": 21
+    },
+    "select": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-497_s4_train/score.py",
+      "sha256": "4c6bbd7050a8f5d94096099601534613033f1bb274e8e28dae359dfb464ad379",
+      "start_line": 23,
+      "end_line": 44
+    },
+    "shutdown": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-497_s4_train/controller.py",
+      "sha256": "21dc5a8d22abf1854ec16835473bac81e57f0b8abb913a614a489e29812c6eb3",
+      "start_line": 156,
+      "end_line": 184
+    }
+  },
+  "steps": [
+    {
+      "id": "control",
+      "title": "1. 누적 예산으로 Pod 만들기",
+      "source_ids": [
+        "control"
+      ],
+      "explanation": "외부 제어기는 앞선 사용료와 실패 비용을 합산해 예산을 계산하고 EU-RO-1 Pod 한 대를 만듭니다. 키는 저장 사양이 아니라 런타임 복사본 환경에만 주입합니다.",
+      "input": "사용료와 제한 시간",
+      "output": "Pod와 감시 루프",
+      "reason": "예산이 자정에 초기화되거나 비밀 키가 Git에 남는 일을 방지합니다.",
+      "question": "인증 키가 사양 파일에 남나요?",
+      "answer": "공개 사양 저장 뒤 별도 복사본에만 주입하고 Pod 응답의 환경도 저장하지 않습니다.",
+      "next": [
+        "guard"
+      ]
+    },
+    {
+      "id": "guard",
+      "title": "2. 내부 인증과 자기 종료",
+      "source_ids": [
+        "guard"
+      ],
+      "explanation": "자기 Pod 조회의 HTTP200을 확인하고 실행 종료나 시간 상한에 자기 Pod 삭제를 시도합니다. API 응답 본문과 키는 기록하지 않습니다.",
+      "input": "런타임 키와 자기 Pod ID",
+      "output": "인증 확인과 삭제 시도 기록",
+      "reason": "외부 감시기와 별도로 동작합니다.",
+      "question": "조회200이면 삭제 성공까지 검증된 건가요?",
+      "answer": "아니요. 인증 확인, 삭제 시도, 외부에서 확인한 실제 부재를 구분합니다.",
+      "next": [
+        "input"
+      ]
+    },
+    {
+      "id": "input",
+      "title": "3. 모든 관측을 보존하는 입력과 목표",
+      "source_ids": [
+        "input"
+      ],
+      "explanation": "240초 코어에 앞뒤12초를 붙이고 반복 관측의 시간·동사·대상·상태·가시성을 보존합니다. 교사 경계는 실제 관측 시각으로 옮기고 문구는 학생 관측에서만 만듭니다.",
+      "input": "고정 S3 관측과 기존 AI 단계",
+      "output": "코어별 입력과 관측에 근거한 목표",
+      "reason": "후반 삭제와 근거 없는 세부 내용 강제를 방지합니다.",
+      "question": "같은 관측이 반복되면 연속 행동인가요?",
+      "answer": "아니요. 관측 시각을 보존하되 그 사이를 연속 증거로 취급하지 않습니다.",
+      "next": [
+        "train"
+      ]
+    },
+    {
+      "id": "train",
+      "title": "4. S4 전용 LoRA 두 바퀴 학습",
+      "source_ids": [
+        "train"
+      ],
+      "explanation": "main은 각 훈련 코어의 입력과 목표 토큰을 만들고 입력 부분을 손실에서 가립니다. 원본 2B에 새로운 언어 LoRA를 학습하고 바퀴마다 어댑터와 optimizer를 저장합니다.",
+      "input": "train36 학생 관측과 기존 Luna 경계",
+      "output": "별도 S4 어댑터 두 개와 학습 기록",
+      "reason": "S3 판독 어댑터를 덮어쓰지 않고 묶기 능력을 분리합니다.",
+      "question": "교사의 구체 레시피 문장 전체를 배우나요?",
+      "answer": "아니요. 단계 경계와 학생 관측의 짧은 문구를 배우고 원문·변환 기록을 남깁니다.",
+      "next": [
+        "compare"
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "5. 같은 입력으로 기본과 학습 모델 비교",
+      "source_ids": [
+        "compare"
+      ],
+      "explanation": "기본 모델·ep1·ep2에 같은 고정 dev10 판독과 출력 제약을 전달합니다. 모든 코어를 처리하고 continuation으로 구간을 연결하며 호출 원문을 저장합니다.",
+      "input": "동일 S3 dev10",
+      "output": "모델별 전체 레시피와 원시 출력",
+      "reason": "전체 후보를24개로 잘라 후반이 사라지는 실패를 피합니다.",
+      "question": "끝 시각까지 구간이 있으면 후반을 잘 설명했나요?",
+      "answer": "아니요. 전체 코어 처리와 의미상 후반 설명을 별도로 점검해야 합니다.",
+      "next": [
+        "repair"
+      ]
+    },
+    {
+      "id": "repair",
+      "title": "6. 연속 문구 누락 복구",
+      "source_ids": [
+        "repair"
+      ],
+      "explanation": "이미 생성된 원시 호출을 다시 조립해 연속 코어의 요약을 보존합니다. 원본30개를 먼저 남기고 경계·정규화가 전혀 바뀌지 않았는지 확인합니다.",
+      "input": "저장된 원시 호출과 기존 레시피",
+      "output": "summary_parts와 복구된 문구·검증 기록",
+      "reason": "모델이 출력한 투입 요약을 연결 코드가 버리는 문제를 고쳤습니다.",
+      "question": "경계를 다시 추론했나요?",
+      "answer": "아니요. 새 모델 호출 없이 동일 원문을 조립하고 경계 불변을 검사합니다.",
+      "next": [
+        "select"
+      ]
+    },
+    {
+      "id": "select",
+      "title": "7. 개발에서 고른 뒤 확인 세트 채점",
+      "source_ids": [
+        "select"
+      ],
+      "explanation": "개발 앞6의 영상별 F1로 ep1·ep2 중 하나를 고르고 선택 근거를 먼저 저장합니다. 그 뒤 기본과 고른 모델만 노출 이력 있는 확인뒤4에서 채점합니다.",
+      "input": "완료 manifest와 레시피·AI 참조",
+      "output": "고른 체크포인트와 두 집계의 경계 점수",
+      "reason": "확인 세트 점수로 모델을 고르는 누출을 피합니다.",
+      "question": "뒤4 결과를 독립 최종 성능이라고 부르나요?",
+      "answer": "아니요. 이전 노출 이력이 있어 확인 비교로만 기록하고 final18은 사용하지 않습니다.",
+      "next": [
+        "shutdown"
+      ]
+    },
+    {
+      "id": "shutdown",
+      "title": "8. 실제 Pod 부재 확인",
+      "source_ids": [
+        "shutdown"
+      ],
+      "explanation": "완료나 오류에 상관없이 이 실행 Pod만 삭제하고 공급자 목록에서 사라졌는지 다시 확인합니다. 경과 시간과 보수 비용 추정도 남깁니다.",
+      "input": "이 실행 Pod ID",
+      "output": "삭제 확인과 비용 기록",
+      "reason": "종료 명령 전송만으로 비용 중단을 주장하지 않습니다.",
+      "question": "EXIT_CODE가0이면 성공인가요?",
+      "answer": "아니요. 완료 manifest와 학습·비교 산출물이 필요하고 삭제는 실제 부재를 별도로 확인합니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "train",
+      "to": "input",
+      "kind": "calls",
+      "source_ids": [
+        "train",
+        "input"
+      ],
+      "explanation": "train.main이 chunks·prompt·target·pack_tokens를 호출해 입력과 목표를 구성합니다."
+    },
+    {
+      "from": "compare",
+      "to": "input",
+      "kind": "calls",
+      "source_ids": [
+        "compare",
+        "input"
+      ],
+      "explanation": "evaluate.main이 chunks·prompt·stitch를 호출해 같은 입력을 묶고 연결합니다."
+    },
+    {
+      "from": "compare",
+      "to": "select",
+      "kind": "data_flow",
+      "source_ids": [
+        "compare",
+        "select"
+      ],
+      "explanation": "저장된 recipes와 DONE을 로컬 score.main이 읽습니다. 평가 참조는 GPU 호출에 넣지 않습니다."
+    },
+    {
+      "from": "repair",
+      "to": "input",
+      "kind": "calls",
+      "source_ids": [
+        "repair",
+        "input"
+      ],
+      "explanation": "reassemble.main이 같은 stitch로 저장된 호출을 재조립하고 경계 불변을 확인합니다."
+    },
+    {
+      "from": "control",
+      "to": "shutdown",
+      "kind": "reading_order",
+      "source_ids": [
+        "control",
+        "shutdown"
+      ],
+      "explanation": "같은 main의 finally를 마지막에 읽어 실패 때도 실행되는 정리 경로를 확인합니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-497",
+    "walkthrough_id": "S15P31E109-497",
+    "snapshot_digest": "de408dd941f402b44f5637e75c5c8e6e8b2b096325a7c64a3d0bedcbcc580c06"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

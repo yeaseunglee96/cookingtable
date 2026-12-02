@@ -1,0 +1,249 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-218",
+  "title": "How can local staging recover without overwriting evidence or misreporting decode?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-218",
+  "sources": {
+    "storage": {
+      "path": "services/request-service/src/main/java/com/robotable/service/ArtifactStore.java",
+      "sha256": "21a3b0f9650dd6759610c297c721f55a2165007ebd1d9bf249e33a254073e136",
+      "start_line": 1,
+      "end_line": 99
+    },
+    "api": {
+      "path": "services/request-service/src/main/java/com/robotable/service/Api.java",
+      "sha256": "8aea29dab8dc019a3b47e31a818e61ef92351fc9a8adb45a1e8e3e30a7180e33",
+      "start_line": 1,
+      "end_line": 76
+    },
+    "fence": {
+      "path": "services/request-service/src/main/java/com/robotable/service/Requests.java",
+      "sha256": "6ffb270a59833673c981fe8f48dc36f62169d2e59f6b9db2b292f11b5419c7ba",
+      "start_line": 1,
+      "end_line": 269
+    },
+    "tests": {
+      "path": "services/request-service/src/test/java/com/robotable/service/ArtifactRecoveryTest.java",
+      "sha256": "9a5151adc02fd7f8ba0975579ef038a22de329c994f99ba828d1afa035d57f91",
+      "start_line": 1,
+      "end_line": 50
+    },
+    "contract": {
+      "path": "services/request-service/STORAGE_RECOVERY.md",
+      "sha256": "f461440ab36cc99c8e5a63c8ec3e3dd048beb250de4b1a464d29ca1b1f98d999",
+      "start_line": 1,
+      "end_line": 44
+    },
+    "worker-errors": {
+      "path": "tools/media_worker/service_worker.py",
+      "sha256": "fcdae8e146156c3ce2577718245881cca91bb35055fe5e5f583018bc94be439a",
+      "start_line": 28,
+      "end_line": 81
+    },
+    "worker-api": {
+      "path": "tools/media_worker/service_worker.py",
+      "sha256": "fcdae8e146156c3ce2577718245881cca91bb35055fe5e5f583018bc94be439a",
+      "start_line": 89,
+      "end_line": 128
+    },
+    "worker-map": {
+      "path": "tools/media_worker/service_worker.py",
+      "sha256": "fcdae8e146156c3ce2577718245881cca91bb35055fe5e5f583018bc94be439a",
+      "start_line": 68,
+      "end_line": 81
+    },
+    "worker-run": {
+      "path": "tools/media_worker/service_worker.py",
+      "sha256": "fcdae8e146156c3ce2577718245881cca91bb35055fe5e5f583018bc94be439a",
+      "start_line": 202,
+      "end_line": 281
+    },
+    "worker-tests": {
+      "path": "tools/media_worker/test_service_failures.py",
+      "sha256": "dc12777e087bc7d5e040cef2ad97c4dd941ee822251890f3aef70b8be603b480",
+      "start_line": 1,
+      "end_line": 114
+    }
+  },
+  "steps": [
+    {
+      "id": "storage",
+      "title": "1. Check root and recover staging without replacing evidence",
+      "source_ids": [
+        "storage"
+      ],
+      "explanation": "Check root and recover staging without replacing evidence. Preserve existing DB/row/file evidence, local roles and explicit retry boundaries.",
+      "question": "Can health silently recreate a missing directory?",
+      "answer": "No. Only an explicit stage write recovers the staged child of an existing valid root.",
+      "input": "Pinned source and actual focused evidence",
+      "output": "Safe local storage boundary",
+      "reason": "Distinguish observed IO/media failures from unknown historical cause",
+      "next": [
+        "api"
+      ]
+    },
+    {
+      "id": "api",
+      "title": "2. Observe metadata-only storage health",
+      "source_ids": [
+        "api"
+      ],
+      "explanation": "Observe metadata-only storage health. Preserve existing DB/row/file evidence, local roles and explicit retry boundaries.",
+      "question": "Does ready prove free disk or successful media?",
+      "answer": "No. It reports directory presence/OS writable metadata; reconciliation and actual publication remain separate.",
+      "input": "Pinned source and actual focused evidence",
+      "output": "Safe local storage boundary",
+      "reason": "Distinguish observed IO/media failures from unknown historical cause",
+      "next": [
+        "fence"
+      ]
+    },
+    {
+      "id": "fence",
+      "title": "3. Record service errors under existing attempt fencing",
+      "source_ids": [
+        "fence"
+      ],
+      "explanation": "Record service errors under existing attempt fencing. Preserve existing DB/row/file evidence, local roles and explicit retry boundaries.",
+      "question": "Is service HTTP503 a measured decode failure?",
+      "answer": "No. service_operation_failed preserves the distinct failure domain; retry remains explicit.",
+      "input": "Pinned source and actual focused evidence",
+      "output": "Safe local storage boundary",
+      "reason": "Distinguish observed IO/media failures from unknown historical cause",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "4. Test actual files, Windows junction and role HTTP",
+      "source_ids": [
+        "tests"
+      ],
+      "explanation": "Test actual files, Windows junction and role HTTP. Preserve existing DB/row/file evidence, local roles and explicit retry boundaries.",
+      "question": "What protects existing artifact bytes?",
+      "answer": "CREATE_NEW conflicts preserve bytes; alias checks reject junction writes and exact hashes gate publication.",
+      "input": "Pinned source and actual focused evidence",
+      "output": "Safe local storage boundary",
+      "reason": "Distinguish observed IO/media failures from unknown historical cause",
+      "next": [
+        "contract"
+      ]
+    },
+    {
+      "id": "contract",
+      "title": "5. Read actual evidence and its limits",
+      "source_ids": [
+        "contract"
+      ],
+      "explanation": "Read actual evidence and its limits. Preserve existing DB/row/file evidence, local roles and explicit retry boundaries.",
+      "question": "Was the historical503 root cause proven?",
+      "answer": "No. Original IOException was not retained; the decoded output and service503 are known while deletion/cause remains unconfirmed.",
+      "input": "Pinned source and actual focused evidence",
+      "output": "Safe local storage boundary",
+      "reason": "Distinguish observed IO/media failures from unknown historical cause",
+      "next": [
+        "worker-errors"
+      ]
+    },
+    {
+      "id": "worker-errors",
+      "title": "6. Separate service, transport and actual media failures",
+      "source_ids": [
+        "worker-errors"
+      ],
+      "explanation": "Separate service, transport and actual media failures. Preserve existing DB/row/file evidence, local roles and explicit retry boundaries.",
+      "question": "Does configured new code prove a fresh actual media E2E?",
+      "answer": "No. Owner unit/loopback checks, actual phase1 old-pin browser success and phase2 new-pin readiness are distinct evidence.",
+      "input": "Pinned source and actual focused evidence",
+      "output": "Safe local storage boundary",
+      "reason": "Distinguish observed IO/media failures from unknown historical cause",
+      "next": [
+        "worker-api"
+      ]
+    },
+    {
+      "id": "worker-api",
+      "title": "7. Close and bound local service responses",
+      "source_ids": [
+        "worker-api"
+      ],
+      "explanation": "Close and bound local service responses. Preserve existing DB/row/file evidence, local roles and explicit retry boundaries.",
+      "question": "Does configured new code prove a fresh actual media E2E?",
+      "answer": "No. Owner unit/loopback checks, actual phase1 old-pin browser success and phase2 new-pin readiness are distinct evidence.",
+      "input": "Pinned source and actual focused evidence",
+      "output": "Safe local storage boundary",
+      "reason": "Distinguish observed IO/media failures from unknown historical cause",
+      "next": [
+        "worker-map"
+      ]
+    },
+    {
+      "id": "worker-map",
+      "title": "8. Map safe fenced failure codes without false decode blame",
+      "source_ids": [
+        "worker-map"
+      ],
+      "explanation": "Map safe fenced failure codes without false decode blame. Preserve existing DB/row/file evidence, local roles and explicit retry boundaries.",
+      "question": "Does configured new code prove a fresh actual media E2E?",
+      "answer": "No. Owner unit/loopback checks, actual phase1 old-pin browser success and phase2 new-pin readiness are distinct evidence.",
+      "input": "Pinned source and actual focused evidence",
+      "output": "Safe local storage boundary",
+      "reason": "Distinguish observed IO/media failures from unknown historical cause",
+      "next": [
+        "worker-run"
+      ]
+    },
+    {
+      "id": "worker-run",
+      "title": "9. Preserve original failure and do not retry or complete after failure",
+      "source_ids": [
+        "worker-run"
+      ],
+      "explanation": "Preserve original failure and do not retry or complete after failure. Preserve existing DB/row/file evidence, local roles and explicit retry boundaries.",
+      "question": "Does configured new code prove a fresh actual media E2E?",
+      "answer": "No. Owner unit/loopback checks, actual phase1 old-pin browser success and phase2 new-pin readiness are distinct evidence.",
+      "input": "Pinned source and actual focused evidence",
+      "output": "Safe local storage boundary",
+      "reason": "Distinguish observed IO/media failures from unknown historical cause",
+      "next": [
+        "worker-tests"
+      ]
+    },
+    {
+      "id": "worker-tests",
+      "title": "10. Inspect actual loopback errors and after-claim fixture checks",
+      "source_ids": [
+        "worker-tests"
+      ],
+      "explanation": "Inspect actual loopback errors and after-claim fixture checks. Preserve existing DB/row/file evidence, local roles and explicit retry boundaries.",
+      "question": "Does configured new code prove a fresh actual media E2E?",
+      "answer": "No. Owner unit/loopback checks, actual phase1 old-pin browser success and phase2 new-pin readiness are distinct evidence.",
+      "input": "Pinned source and actual focused evidence",
+      "output": "Safe local storage boundary",
+      "reason": "Distinguish observed IO/media failures from unknown historical cause",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "limitations": [
+    "Trusted configured local filesystem; not a hostile-host OS sandbox.",
+    "Metadata health does not prove DB/file consistency or write allocation.",
+    "Old failure evidence is unchanged; no automatic job retry.",
+    "Actual old-pin phase1 browser success is separate from new-pin phase2 configured readiness.",
+    "Subsequent actual integration passed; see docs/handoffs/S15P31E109-218/actual-integration-final.json and current MR description. Original pinned source bytes are unchanged; this remains local fixture, unmerged and not a semantic quality claim."
+  ],
+  "snapshot": {
+    "head": "3868c8b61aa7c84d98d76ccbf0828988d27a430a",
+    "dirty": false,
+    "digest": "8189bec22730b6488bf569c411b47af12bafbe33008e9b8373a226c333ef7a54",
+    "mode": "worktree-file-hashes"
+  },
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-218",
+    "walkthrough_id": "S15P31E109-218",
+    "snapshot_digest": "8189bec22730b6488bf569c411b47af12bafbe33008e9b8373a226c333ef7a54"
+  }
+}

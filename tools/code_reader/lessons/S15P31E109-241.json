@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-241",
+  "title": "코드 MR 도우미: Jira별 그림과 현재 범위를 master에 중간 공유",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-241",
+  "sources": {
+    "overview": {
+      "path": "docs/handoffs/S15P31E109-241/README.md",
+      "sha256": "f4f0f97be70e8fab791b3550c9c5f849412a5a693e39f36a0223867a94d03d9c",
+      "start_line": 1,
+      "end_line": 99
+    },
+    "tasks": {
+      "path": "docs/handoffs/S15P31E109-241/tasks.json",
+      "sha256": "fbb0f0abb8f76118c44c56bbdc89709fb473c2ce1c04ba8440fdcc10a6869806",
+      "start_line": 1,
+      "end_line": 1038
+    },
+    "history": {
+      "path": "docs/handoffs/S15P31E109-241/source-merges.json",
+      "sha256": "27a6c51726f793538d24f4e2c40f64047a4275c8936c42f0acf0efb62c00a786",
+      "start_line": 1,
+      "end_line": 186
+    },
+    "verification": {
+      "path": "tools/pc_resume/verify_integration.py",
+      "sha256": "d73a39499a62dde4994d186fad40fe6a3fb2eb9c78e5310119553837f14d6280",
+      "start_line": 1,
+      "end_line": 72
+    }
+  },
+  "steps": [
+    {
+      "id": "overview",
+      "title": "이번에 무엇을 공유하나요?",
+      "explanation": "모델·앱·서비스·운영 화면과 인계 자료를 팀원이 볼 수 있도록 중간 공유합니다. 그림과 실제 화면을 구분하고 미완료 Jira의 상태를 유지합니다.",
+      "question": "master에 반영하면 연구도 완료되나요?",
+      "answer": "아니요. 코드 공개와 연구 전체 평가·사람 검수·배포는 서로 다른 완료 조건입니다.",
+      "source_ids": [
+        "overview"
+      ],
+      "input": "앞 단계에서 확인한 공유 목적과 원본 기록",
+      "output": "검토할 작업 범위와 근거",
+      "reason": "팀원이 작업의 현재 상태를 이해하도록 연결",
+      "next": [
+        "tasks"
+      ]
+    },
+    {
+      "id": "tasks",
+      "title": "Jira별 목적·그림·남은 일을 확인",
+      "explanation": "35개 작업의 원래 브랜치와 MR, 목적과 남은 일, 설명 그림·README를 연결합니다. 각 작업의 README는 해당 MR 본문으로도 제출합니다.",
+      "question": "그림을 보면 실제 실행이 증명되나요?",
+      "answer": "설명 도식과 이전 PC의 실제 화면을 캡션에서 구분합니다. 새 PC의 현재 실행 상태로 확대하지 않습니다.",
+      "source_ids": [
+        "tasks"
+      ],
+      "input": "앞 단계에서 확인한 공유 목적과 원본 기록",
+      "output": "검토할 작업 범위와 근거",
+      "reason": "팀원이 작업의 현재 상태를 이해하도록 연결",
+      "next": [
+        "history"
+      ]
+    },
+    {
+      "id": "history",
+      "title": "어떤 원본을 합쳤고 무엇을 유지했나요?",
+      "explanation": "기능별 원본 이력을 합치면서 이미 검증된 최신 실행 소스와 팀원이 작업 중인 실험 목록을 유지했습니다. 과거 화면 시안과 과거 서비스 보관본은 실행 소스 채택 대상에서 제외합니다.",
+      "question": "오래된 브랜치로 최신 실행 코드가 되돌아가도 되나요?",
+      "answer": "최신 실행 소스와의 원본 일치 검사를 통과해야 합니다. 과거 작업 이력의 보존과 현재 실행 소스 선택은 구분합니다.",
+      "source_ids": [
+        "history"
+      ],
+      "input": "앞 단계에서 확인한 공유 목적과 원본 기록",
+      "output": "검토할 작업 범위와 근거",
+      "reason": "팀원이 작업의 현재 상태를 이해하도록 연결",
+      "next": [
+        "verification"
+      ]
+    },
+    {
+      "id": "verification",
+      "title": "검증 프로그램의 입력과 확인 범위",
+      "explanation": "검증기는 고정 소스 목록과 복구 묶음 해시를 읽고, 원본 브랜치의 실행 소스 및 과거 코드 보관본을 검사합니다. DB에 복원하거나 새 모델을 실행하는 프로그램이 아닙니다.",
+      "question": "DB 복구 파일 검사가 실제 복원 성공인가요?",
+      "answer": "아니요. 복구 자료의 원본 일치 검사와 새 PC의 실제 DB 복원은 구분합니다.",
+      "source_ids": [
+        "verification"
+      ],
+      "input": "앞 단계에서 확인한 공유 목적과 원본 기록",
+      "output": "검토할 작업 범위와 근거",
+      "reason": "팀원이 작업의 현재 상태를 이해하도록 연결",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "overview",
+      "to": "tasks",
+      "kind": "reading_order",
+      "source_ids": [
+        "overview",
+        "tasks"
+      ],
+      "explanation": "공유 목적에서 작업별 상태·원본 보존·검증 코드 순서로 읽습니다. 실행 호출을 뜻하지 않습니다."
+    },
+    {
+      "from": "tasks",
+      "to": "history",
+      "kind": "reading_order",
+      "source_ids": [
+        "tasks",
+        "history"
+      ],
+      "explanation": "공유 목적에서 작업별 상태·원본 보존·검증 코드 순서로 읽습니다. 실행 호출을 뜻하지 않습니다."
+    },
+    {
+      "from": "history",
+      "to": "verification",
+      "kind": "reading_order",
+      "source_ids": [
+        "history",
+        "verification"
+      ],
+      "explanation": "공유 목적에서 작업별 상태·원본 보존·검증 코드 순서로 읽습니다. 실행 호출을 뜻하지 않습니다."
+    }
+  ],
+  "snapshot": {
+    "head": "abd521a12688d76af015da8513ba1d3e9a4ce5e7",
+    "dirty": true,
+    "digest": "0129ee5565bc7f74621e250e94fbbc5188c7327120bc657aedf6ef30a4b4f177",
+    "mode": "worktree-file-hashes"
+  },
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-241",
+    "walkthrough_id": "S15P31E109-241",
+    "snapshot_digest": "0129ee5565bc7f74621e250e94fbbc5188c7327120bc657aedf6ef30a4b4f177"
+  },
+  "limitations": [
+    "원격 MR 렌더링은 API 인증·브라우저 승인 제약으로 재조회하지 못했습니다.",
+    "그림·기존 검증 기록을 공유하며 새 모델 실험·DB 복원·배포를 수행하지 않습니다."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-756",
+  "title": "번호 고정 업그레이드 시험",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-756",
+  "issues": [
+    {
+      "key": "S15P31E109-756",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-756",
+      "relation": "implements"
+    }
+  ],
+  "snapshot": {
+    "head": "054272028452b665b6ef7c9d379b56029d1306e5",
+    "dirty": false,
+    "digest": "8a87e34841ba3c44774cad44af4bba93e3adf9fa3deb1e2ff5f403eab104bd33",
+    "mode": "commit-blob-hashes"
+  },
+  "sources": {
+    "reward-upgrade": {
+      "path": "services/app-service/src/test/java/com/robotable/app/RecruitmentRewardUpgradeTest.java",
+      "sha256": "cf3ac1ee8c4b2d46bc96c8510411eee35aba34f8db484ea16394308f19d94489",
+      "start_line": 49,
+      "end_line": 55,
+      "commit": "054272028452b665b6ef7c9d379b56029d1306e5"
+    },
+    "review-upgrade": {
+      "path": "services/app-service/src/test/java/com/robotable/app/ReviewUpgradeIntegrationTest.java",
+      "sha256": "2028d8a735a58a0f4b2cb820710ba796481b7f52e82c9a2efbaa5a535578763a",
+      "start_line": 20,
+      "end_line": 23,
+      "commit": "054272028452b665b6ef7c9d379b56029d1306e5"
+    }
+  },
+  "steps": [
+    {
+      "id": "reward-upgrade",
+      "title": "리워드 업그레이드 시험",
+      "source_ids": [
+        "reward-upgrade"
+      ],
+      "explanation": "V34에서 대표 사진을 넣고 끝까지 올린 뒤, 마지막 번호(\"38\") 대신 V35~V38 네 개가 성공으로 적용됐는지와 남은 마이그레이션이 없는지(Flyway info().pending() 0)를 봅니다.",
+      "input": "V34까지 올린 임시 DB",
+      "output": "V35~V38 적용, 남은 것 0",
+      "reason": "V43·V44가 들어오며 마지막 번호가 44가 되어 \"38\" 고정이 깨졌습니다.",
+      "question": "새 마이그레이션이 또 생기면요?",
+      "answer": "보는 것이 V35~V38과 남은 것 0이라 그대로 통과합니다.",
+      "next": [
+        "review-upgrade"
+      ]
+    },
+    {
+      "id": "review-upgrade",
+      "title": "검수 업그레이드 시험",
+      "source_ids": [
+        "review-upgrade"
+      ],
+      "explanation": "V20 DB가 앱을 켜며 검수 마이그레이션 V27~V36 열 개를 모두 적용했는지와 남은 마이그레이션이 없는지를 봅니다. 앞뒤의 다른 확인(행 보존, review_video_claim 표)은 그대로입니다.",
+      "input": "V20 DB + 앱 기동",
+      "output": "V27~V36 적용, 남은 것 0",
+      "reason": "\"42\" 고정이 V43·V44 뒤 깨졌습니다.",
+      "question": "리워드나 검수 동작이 바뀌나요?",
+      "answer": "아니요. 시험의 기대값만 바꿨습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "reward-upgrade",
+      "to": "review-upgrade",
+      "kind": "reading_order",
+      "source_ids": [
+        "reward-upgrade",
+        "review-upgrade"
+      ],
+      "explanation": "다음으로 읽습니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-756",
+    "walkthrough_id": "S15P31E109-756",
+    "snapshot_digest": "8a87e34841ba3c44774cad44af4bba93e3adf9fa3deb1e2ff5f403eab104bd33"
+  },
+  "limitations": [
+    "시험 코드만 바꿨습니다."
+  ]
+}

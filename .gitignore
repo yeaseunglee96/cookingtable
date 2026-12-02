@@ -1,0 +1,70 @@
+# Reconstructed, lossless research assets and local execution caches
+__pycache__/
+.venv/
+node_modules/
+**/runtime/
+**/codex_runtime/
+**/database/
+**/native/
+*.sqlite*
+*.lock
+*.tmp
+/research/.asset_cache/
+/research/restore.log
+/experiments/**/*.png
+/experiments/**/*.jpg
+/experiments/**/*.jpeg
+/experiments/**/*.npz
+/presentations/**/*.png
+/presentations/**/*.jpg
+/presentations/**/*.jpeg
+/presentations/**/*.pdf
+/presentations/**/*.woff2
+
+# Local work and PDF layout verification; final reports remain shared.
+/tmp/
+/docs/reports/pdf/**/page_*.png
+/docs/reports/pdf/**/verified-*.png
+/docs/reports/pdf/**/contact.png
+
+# Scientific benchmark figures are published results, not frame caches.
+!/experiments/all_methods_20261013/ranking_top20.png
+!/experiments/all_methods_20261013/quality_vs_tokens.png
+!/experiments/all_methods_20261013/stage_iou_top20.png
+!/experiments/s1_five_methods_20261013/scores.png
+!/experiments/boundary_detection/20261020_s1bench_unified/report/figures/*.png
+.axmap/
+.axmap-bus-seen.json
+
+# Local agent settings and media caches
+.env
+.env.*
+!.env.example
+/tools/labeling_desktop/__pycache__/
+*.project.json
+!/video/**/*.project.json
+.codex/
+/video/**/*.info.json
+!/experiments/**/runs/**/images/*.png
+!/experiments/**/runs/**/images/*.jpg
+!/experiments/**/runs/**/images/*.jpeg
+
+/research/collections/video/*.info.json
+*.log
+
+# Database maintenance source is not an execution-cache database.
+!/tools/database/
+!/tools/database/**
+
+# Published scientific figures and requested pipeline image.
+!/experiments/boundary_detection/20261020_S15P31E109-91_supervised_observation/runs/20261020_full40_comparison_v1/budget_curves.png
+!/experiments/boundary_detection/20261020_S15P31E109-91_supervised_observation/runs/20261020_full41_comparison_v1/budget_curves.png
+!/experiments/boundary_detection/20261020_S15P31E109-91_supervised_observation/runs/20261020_full41_comparison_v2/budget_curves.png
+!/experiments/boundary_detection/20261020_S15P31E109-91_supervised_observation/runs/20261020_gap3_rescore_v1/fixed_budget_1s_3s.png
+!/experiments/boundary_detection/20261020_S15P31E109-91_supervised_observation/runs/20261020_gap3_rescore_v1/gap_comparison.png
+!/experiments/boundary_detection/20261020_S15P31E109-91_supervised_observation/runs/20261020_visual_cases41_v2/cases_01.png
+!/experiments/boundary_detection/20261020_S15P31E109-91_supervised_observation/runs/20261020_visual_cases41_v2/cases_02.png
+!/experiments/boundary_detection/20261020_S15P31E109-91_supervised_observation/runs/20261020_visual_cases41_v2/cases_03.png
+!/experiments/boundary_detection/20261020_S15P31E109-91_supervised_observation/runs/20261020_visual_cases41_v2/cases_04.png
+!/experiments/boundary_detection/20261020_S15P31E109-91_supervised_observation/runs/20261020_visual_cases41_v2/cases_05.png
+!/experiments/boundary_detection/20261020_s1_model_explainer/small-fusion-pipeline.png

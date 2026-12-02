@@ -1,0 +1,15 @@
+{
+  "task": "S15P31E109-116",
+  "base_run": "experiments/boundary_detection/20261021_S15P31E109-109_gemma_mobile_tcn/runs/matched_v2",
+  "split_source": "experiments/boundary_detection/20261020_S15P31E109-108_luna_teacher_student/cohort.json",
+  "seeds": [104, 205, 306, 407, 508],
+  "expected_videos": {"train": 22, "validation": 4, "test": 6},
+  "expected_boundaries": {"train": 289, "validation": 84, "test": 46},
+  "training": "Exact 109 frozen noncausal TCN, 1fps,400updates, train-only normalization/classweight and validation BCE checkpoint selection. Only split changes. Fresh models, no OOF model reuse.",
+  "ensemble": "Equal mean of all five per-time sigmoid scores; also report individual seeds and first2, no post-test selection or tuning",
+  "primary": {"rate_per_minute": 4, "tolerance_s": 1},
+  "secondary_teacher_student_policy": {"threshold": 0.5, "refractory_s": 2, "base_interval_s": 10, "burst_s": 2, "tolerances_s": [1, 3, 5]},
+  "status": "frozen_before_training",
+  "paid_calls": 0,
+  "new_encoder_forwards": 0
+}

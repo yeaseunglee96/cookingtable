@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-279",
+  "title": "앱 서비스는 호출한 사용자를 어디서 정하는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-279",
+  "snapshot": {
+    "head": "f69e13ab38b770be32b3848951e25460bf4e31a8",
+    "dirty": true,
+    "digest": "d3344126888bff9d49ce271c91105528330ed1b98e80aac95c24c546d4b2fbd4",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "resolve": {
+      "path": "services/app-service/src/main/java/com/robotable/app/Caller.java",
+      "sha256": "e9a5c51d54427a8ecf36d42deaf6c408c72073b5d4063388c6e354d0b3afcb50",
+      "start_line": 38,
+      "end_line": 41
+    }
+  },
+  "steps": [
+    {
+      "id": "resolve",
+      "title": "호출한 사용자를 정하는 한 곳",
+      "source_ids": [
+        "resolve"
+      ],
+      "explanation": "app.auth.mode가 dev-header일 때만 X-Owner-Id 헤더(영문·숫자 등 1~128자)를 사용자로 인정하고, 그 밖에는 모두 401입니다. 기본값은 none이라 설정을 깜빡해도 아무도 통과하지 못합니다.",
+      "input": "설정 모드, 헤더 값",
+      "output": "owner 문자열 또는 401",
+      "reason": "운영 로그인이 정해지면 이 함수만 바꾸면 모든 API에 적용됩니다.",
+      "question": "API 코드는 헤더를 직접 읽나요?",
+      "answer": "아니요. @Caller.Owner 매개변수로만 받습니다(7곳).",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-279",
+    "walkthrough_id": "S15P31E109-279",
+    "snapshot_digest": "d3344126888bff9d49ce271c91105528330ed1b98e80aac95c24c546d4b2fbd4"
+  },
+  "limitations": [
+    "검증: mvnw test — 통합 6/6(dev-header 모드), CallerTest 2/2(기본 모드 거부, 이상한 헤더 거부). 운영 인증은 장효준 결정 후.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

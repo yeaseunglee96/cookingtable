@@ -1,0 +1,42 @@
+# S15P31E109-305: app-service systemd 유닛 템플릿 (request-service S15P31E109-289와 같은 형식).
+# 설치: sudo install -m 644 robotable-app.service /etc/systemd/system/robotable-app.service
+#       sudo systemctl daemon-reload && sudo systemctl enable --now robotable-app
+[Unit]
+Description=Robotable app-service (쿠킹테이블 records, steps, consent, ranking; Spring Boot)
+# DB가 먼저 떠 있어야 Flyway 마이그레이션이 돌 수 있습니다.
+After=network-online.target postgresql.service
+Wants=network-online.target
+# 5분 안에 5번 연속 실패하면 재시작을 멈춥니다(설정 오류로 계속 도는 것을 막음). journalctl -u robotable-app 로 원인을 봅니다.
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=robotable-app
+Group=robotable-app
+EnvironmentFile=/etc/robotable-app/app-service.env
+WorkingDirectory=/srv/robotable-app
+# JSON만 다루고 영상은 받지 않으므로 힙은 512MiB면 충분합니다(16GB 서버에서 request-service·PostgreSQL과 함께 씀).
+ExecStart=/usr/bin/java -Xms128m -Xmx512m -XX:+ExitOnOutOfMemoryError -jar /opt/robotable-app/app-service.jar
+# JVM 은 SIGTERM 에 143 으로 끝납니다. 정상 종료로 봅니다.
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0027
+LimitNOFILE=4096
+
+# 파일을 쓰지 않습니다. 작업 폴더만 쓰기 가능하고 나머지는 읽기 전용입니다.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/robotable-app
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,66 @@
+{
+  "observed_at": "2026-10-27T07:16:03.177399+09:00",
+  "observation_id": "ddc84531-5271-40ae-9dae-b2471269a4c5",
+  "owner_GET": 200,
+  "OPS_GET": 200,
+  "actual_pairs": 6,
+  "GET_fields": 16,
+  "all_metric_only_eligible": true,
+  "deltas": [
+    {
+      "left": "dev107-fixed-v1/baseline",
+      "right": "dev107-fixed-v1/mobile",
+      "right_minus_left": -0.07894736842105265
+    },
+    {
+      "left": "dev107-fixed-v1/baseline",
+      "right": "dev107-fixed-v1/contextual_exact_label_grid",
+      "right_minus_left": 0.26953748006379585
+    },
+    {
+      "left": "dev107-fixed-v1/baseline",
+      "right": "dev107-fixed-v1/hsv_top13_offline",
+      "right_minus_left": -0.07894736842105265
+    },
+    {
+      "left": "dev107-fixed-v1/mobile",
+      "right": "dev107-fixed-v1/contextual_exact_label_grid",
+      "right_minus_left": 0.3484848484848485
+    },
+    {
+      "left": "dev107-fixed-v1/mobile",
+      "right": "dev107-fixed-v1/hsv_top13_offline",
+      "right_minus_left": 0.0
+    },
+    {
+      "left": "dev107-fixed-v1/contextual_exact_label_grid",
+      "right": "dev107-fixed-v1/hsv_top13_offline",
+      "right_minus_left": -0.3484848484848485
+    }
+  ],
+  "returned_groups": 11,
+  "returned_records": 22,
+  "normalized_groups": 13,
+  "normalized_run_keys": 24,
+  "group_conditions_fingerprints_methods_config_and_all_run_identities_preserved": true,
+  "legacy_flags": false,
+  "provider_identity": null,
+  "other_metric_gates": "Closed; all22 legacy run records including raw quality/latency/cost/usage/resources/refs/versions/config are exactly unchanged versus the pre-rollout v11 snapshot. Existing reported counters are not monetary-price evidence or comparable deltas.",
+  "reported_events_added": 22,
+  "state_transitions": 0,
+  "D2_event_count": "3 -> 4 reported events, repeated completed; no second transition",
+  "new_model_calls": 0,
+  "new_workers_jobs": 0,
+  "service_POSTs": 0,
+  "new_campaign_group_run_method_identities": 0,
+  "native35_publication_bytes": 11585,
+  "native35_publication_sha256": "3ce1cc6969d4b35a2705094b8312668dee7fcadb3a444aff89f714c29d76524f",
+  "other_research_owner": 404,
+  "scope": "Independent service GET/read-only SQL verification of the producer sole200/replayedfalse receipt. No POST/replay/import/restart.",
+  "OPS_UI": "Await independent Task232 owner visual proof; not claimed by service",
+  "MR": "https://lab.ssafy.com/s15-final/S15P31E109/-/merge_requests/129",
+  "reader": "http://127.0.0.1:8766/read/S15P31E109-233",
+  "reader_digest": "56b9a9bc409ae65016de2f430417855a33ac60c6b1a0a5f3c426d41257829c86",
+  "all22_legacy_run_records_exactly_preserved": true,
+  "verification_note": "Initial GET-only verification stopped on an incorrect verifier assumption that every cost object was null. The product preserves existing reported usage objects. Corrected the verifier assumption and then independently compared all22 complete legacy run records byte-domain JSON equality; no service change, POST, test/build rerun or import."
+}

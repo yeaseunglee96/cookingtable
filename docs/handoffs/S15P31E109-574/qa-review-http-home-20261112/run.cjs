@@ -1,0 +1,20 @@
+const assert=require('node:assert/strict'),path=require('node:path'),Module=require('node:module'),crypto=require('node:crypto');
+const app=path.resolve('apps/cooking_app'),esbuild=require(path.join(app,'node_modules/esbuild'));
+(async()=>{
+ const values=new Map(),requests=[]; let offline=false;
+ global.__reviewHttp={storage:{getItem:async k=>values.get(k)??null,setItem:async(k,v)=>values.set(k,v)},uuid:()=>crypto.randomUUID(),draft:r=>({steps:r.firstSteps.map(x=>({label:x.label,start_s:x.start,end_s:x.end})),postprocess_version:'fixture',record_id:r.id}),call:async(url,opts={})=>{
+  assert.match(url,/^\/(me|reads\/|reviews\/)/); if(offline)throw Error('합성 오프라인');
+  const body=opts.body?JSON.parse(opts.body):null; const res=await fetch('http://127.0.0.1:18975/api/app/v1'+url,{...opts,headers:{'Content-Type':'application/json','X-Owner-Id':'review-fixture'}}); const data=await res.json();requests.push({url,status:res.status,body,response:data});if(!res.ok){const e=Error(`${res.status} ${JSON.stringify(data)}`);e.status=res.status;throw e;}return data;
+ }};
+ const mocks={'@react-native-async-storage/async-storage':'export default globalThis.__reviewHttp.storage','expo-crypto':'export const randomUUID=()=>globalThis.__reviewHttp.uuid()','react-native':'export const Platform={OS:"web"}','./appsvc':'export const call=(...a)=>globalThis.__reviewHttp.call(...a)','./readtrail':'export const draftBody=(...a)=>globalThis.__reviewHttp.draft(...a)','./chunksource':'export const fileSource=()=>{}','./chunkcore':'export const hashSource=()=>{}','./reviewdecision':'export const sourceRecovery=()=>"ok"'};
+ const built=await esbuild.build({entryPoints:[path.join(app,'src/lib/reviewqueue.ts')],bundle:true,platform:'node',format:'cjs',write:false,plugins:[{name:'fixture',setup(b){b.onResolve({filter:/.*/},a=>mocks[a.path]?{path:a.path,namespace:'fixture'}:null);b.onLoad({filter:/.*/,namespace:'fixture'},a=>({contents:mocks[a.path],loader:'js'}));}}]});
+ const m=new Module(path.join(app,'qa-review-home.cjs'),module);m.filename=path.join(app,'qa-review-home.cjs');m.paths=module.paths;m._compile(built.outputFiles[0].text,m.filename);const q=m.exports;
+ const steps=[{label:'재료 손질',start:0,end:5},{label:'볶기',start:5,end:10}]; const make=n=>({id:'review-fixture-record',readId:`00000000-0000-4000-8000-000000000${n}`,origin:'read',duration:10,firstSteps:steps,steps});
+ const accept=make(573);await q.observeReview(accept);await q.completeReview(accept);offline=true;const before=requests.length;await assert.rejects(q.flushReview(accept),/합성 오프라인/);assert.equal(requests.length,before);offline=false;assert.equal(await q.flushReview(accept),'sent');
+ const edit=make(580);await q.observeReview(edit);const revised=[{...steps[0],label:'양파 손질'},steps[1]];await q.recordReviewChange(edit,edit.steps,revised,'label_change');edit.steps=revised;await q.completeReview(edit);assert.equal(await q.flushReview(edit),'sent');
+ const feedback=make(576);await q.observeReview(feedback);await q.addReviewFeedback(feedback,{problem_seconds:[],comment:'합성 의견: 구간을 다시 살펴 주세요',relabel:true});assert.equal(await q.flushReview(feedback),'sent');
+ const posts=requests.filter(x=>x.body?.kind);for(const kind of ['accepted_unchanged','corrected','dissatisfied','relabel_requested'])assert.equal(posts.filter(x=>x.body.kind===kind&&x.status===201).length,1,kind);
+ const starts=requests.filter(x=>x.url.endsWith('/reviews'));assert.equal(starts.length,3);const state=[];for(const item of starts){const id=item.response.review_id;const out=await global.__reviewHttp.call(`/reviews/${id}`);state.push({kinds:out.events.map(x=>x.kind),revisions:out.revisions.length});}
+ assert.deepEqual(state.map(x=>x.kinds),[['accepted_unchanged'],['corrected'],['dissatisfied','relabel_requested']]);assert.equal(state[1].revisions,1);
+ console.log(JSON.stringify({result:'PASS',offline:{before_send:'rejected',http_requests:0,after_online:'sent'},events:posts.map(x=>({kind:x.body.kind,status:x.status})),server_states:state,total_http:requests.length},null,2));
+})().catch(e=>{console.error(e.stack);process.exitCode=1});

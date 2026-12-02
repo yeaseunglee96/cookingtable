@@ -1,0 +1,11 @@
+{
+  "kind": "synthetic_fixture_only",
+  "scenario": "testimonial_withdrawal_after_prior_synthetic_grant",
+  "first_http": 201,
+  "same_event_retry_http": 200,
+  "retry_duplicate": true,
+  "final_states": [
+    {"purpose":"testimonial_use","state":"withdrawn","seq":2,"paper_effective_present":false},
+    {"purpose":"video_use","state":"withdrawn","seq":1,"paper_effective_present":false}
+  ]
+}

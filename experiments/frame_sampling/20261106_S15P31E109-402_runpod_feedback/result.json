@@ -1,0 +1,69 @@
+{
+  "status": "stopped_by_agent_quality_gate",
+  "completed_10clip_comparison": false,
+  "completed_clips": 1,
+  "partially_processed_clips": 2,
+  "recipes": [
+    {
+      "clip": "ai100-58f1dc67930d",
+      "arm": "baseline",
+      "steps": 24,
+      "last_step_start": 369,
+      "seconds": 1313
+    },
+    {
+      "clip": "ai100-886cc7d97a57",
+      "arm": "baseline",
+      "steps": 24,
+      "last_step_start": 360,
+      "seconds": 1407
+    },
+    {
+      "clip": "ai100-58f1dc67930d",
+      "arm": "random_r1",
+      "steps": 24,
+      "last_step_start": 369,
+      "seconds": 1313
+    },
+    {
+      "clip": "ai100-886cc7d97a57",
+      "arm": "random_r1",
+      "steps": 24,
+      "last_step_start": 480,
+      "seconds": 1407
+    },
+    {
+      "clip": "ai100-58f1dc67930d",
+      "arm": "selected_r1",
+      "steps": 24,
+      "last_step_start": 369,
+      "seconds": 1313
+    },
+    {
+      "clip": "ai100-886cc7d97a57",
+      "arm": "selected_r1",
+      "steps": 24,
+      "last_step_start": 369,
+      "seconds": 1407
+    }
+  ],
+  "calls": 85,
+  "input_tokens": 126413,
+  "output_tokens": 47531,
+  "new_frames_selected": 16,
+  "new_frames_random": 16,
+  "audit_issue_count": 92,
+  "audit_copied_example_interval_1_3": 72,
+  "reason": "S4 global aggregation copies early candidates and drops supported late actions; audit time anchoring also fails. Do not spend more S3 frames to repair S4 failures.",
+  "new_training_performed": false,
+  "promotion_allowed": false,
+  "cost_estimate_new_runs_usd": 0.3699,
+  "all_created_pods_confirmed_absent": true,
+  "billing_delay": "Provider daily billing still omits these runs; estimates retained separately.",
+  "pod_internal_self_stop_authenticated": false,
+  "internal_stop_failure": "runpodctl missing config and HTTP401; external controller performed and verified deletion",
+  "worker_exit_zero_is_not_completion_proof": true,
+  "unattended_continuous_operation_ready": false,
+  "audit_copied_example_rejected_by_chunk_range": 70,
+  "audit_copied_example_inside_first_chunk": 2
+}

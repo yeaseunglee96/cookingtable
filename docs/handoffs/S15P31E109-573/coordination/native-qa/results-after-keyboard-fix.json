@@ -1,0 +1,72 @@
+{
+  "observed_at": "2026-11-11T23:18:00+09:00",
+  "source_commit": "a37b77131e00131c8f8c9bceb8938d49a359ee0e",
+  "apk_sha256": "2e7d30422c8d0923071ebd2832d90c0dec5bb88dfd6f56d120f374b90d5d2bae",
+  "artifact_kind": "x86_64 시험 서명 APK; 실사용자 배포본 아님",
+  "environment": "Windows WHPX, Android API36 google_apis 에뮬레이터37.2.13, RAM2048MiB, density480",
+  "installation": "adb install -r Success; am start Status ok, COLD 4164ms. 호스트 경합 조건으로 실제 기기 성능 지표 아님",
+  "input": "공개 청경채 볶음 216초 샘플과 미리 준비된 7단계. 새 모델 호출·개인 계정·운영 검수 저장 없음",
+  "checks": [
+    {
+      "result": "통과",
+      "behavior": "샘플 단계 보기와 미리 준비한 단계라는 안내",
+      "evidence": [
+        "21-new-sample.png",
+        "22-sample-progress.png"
+      ]
+    },
+    {
+      "result": "통과",
+      "behavior": "1080×2340에서 첫 단계 입력란에 _QA를 입력하면 영상·하단 고정 버튼이 숨고 입력란이 키보드 위에 노출",
+      "evidence": [
+        "27-keyboard-fixed.png"
+      ]
+    },
+    {
+      "result": "통과",
+      "behavior": "_QA 제거와 키보드 닫기 후 영상·하단 버튼 복원",
+      "evidence": [
+        "28-keyboard-dismiss.png"
+      ]
+    },
+    {
+      "result": "통과",
+      "behavior": "1248×1972, 약416×657dp 화면 크기에서 키보드 위 입력란 노출",
+      "evidence": [
+        "30-fold-cover-settled.png",
+        "32-fold-cover-keyboard.png"
+      ]
+    },
+    {
+      "result": "통과",
+      "behavior": "1848×2448, 약616×816dp 화면 크기에서 키보드 위 입력란 노출",
+      "evidence": [
+        "33-fold-open.png",
+        "35-fold-open-keyboard-settled.png"
+      ]
+    }
+  ],
+  "incidents": [
+    "부팅 직후 Android System UI 응답 없음 대화상자에서 Wait 선택 후 복구. 앱 원인으로 확정하지 않음",
+    "25 UI hierarchy가 idle 상태를 얻지 못해 XML 실패. PNG만 유효하며 이전 XML을 재사용하지 않음",
+    "31·34는 키보드 표시 전 전환 중 화면. 판정은 안정화된 32·35 사용",
+    "폴드 커버 크기에서 키보드 표시 지연 중 두 번째 탭이 t를 입력함. 32에 기록했고 다음 단계에서 삭제함. 자동 조작 오류이며 사용자 관측이 아님"
+  ],
+  "limitations": [
+    "화면 크기 변경은 Galaxy Fold8 실기기·OneUI·힌지·접힘 전환 검증이 아님",
+    "약 dp 크기는 전체 디스플레이이며 시스템 바를 제외한 앱 영역과 다름",
+    "아이폰 네이티브·물리 Android·스크린리더·개인 영상 분석·운영 로그인은 이 시험에서 미검증",
+    "이후 웹 전용 접근성 변경은 이 APK에 포함되지 않음"
+  ],
+  "additional_font_scale": {
+    "value": 1.3,
+    "base_size": "1080x2340/density480",
+    "observed": "홈·샘플 선택 화면의 확대·줄바꿈을 확인. font_scale 변경으로 activity가 재생성되어 샘플 수정 화면에서 홈으로 이동. 샘플은 저장 대상 아님. 비샘플 복구 미검증.",
+    "evidence": [
+      "36-font130.png",
+      "37-font130-home.png",
+      "38-font130-sample.png"
+    ],
+    "restored_to": 1.0
+  }
+}

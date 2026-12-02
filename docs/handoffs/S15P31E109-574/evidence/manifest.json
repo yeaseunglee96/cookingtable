@@ -1,0 +1,24 @@
+{
+  "scope": "합성 UI fixture; 실제 사용자 영상·모델 분석 아님",
+  "video": {
+    "file": "fixture-10s.mp4",
+    "sha256": "94c9043f7656ea1234482d3dd5bb415f8108376e5d59e9026a4c0f92dba01b67",
+    "duration_seconds": 10,
+    "fps": 25,
+    "generation": "ffmpeg -f lavfi -i testsrc2=size=360x640:rate=25:duration=10 -c:v libx264 -pix_fmt yuv420p -movflags +faststart -an"
+  },
+  "browser": "Edge headless Playwright / CSS px; 실기기 아님",
+  "service": "127.0.0.1:18975 격리 PostgreSQL, X-Owner-Id fixture. 실제 HTTP 성공·오류를 스크립트별 기록",
+  "screens": {
+    "360-result.png": "360x780 결과 기본",
+    "360-feedback.png": "360x780 문제구간 선택 열린 상태",
+    "360-offline.png": "360x780 통신차단 뒤 기기보관·재시도",
+    "fold-main.png": "360x780에서 616x816으로 크기 변경, 열린 상태 유지",
+    "360-followup.png": "합성 최초 수락 후 수정 완료의 실제 HTTP 화면; 실행된 서버 버전 구분 필요",
+    "360-accepted.png": "10초 25fps 합성 패턴 영상과 동일 길이 단계, 격리 HTTP 수락 접수",
+    "360-corrected.png": "이전 캡처: 4:18 공개 샘플 영상과 10초 합성 단계. 수정 UI 확인용, 영상-라벨 일치 시험 아님",
+    "360-feedback-sent.png": "10초 25fps 합성 패턴 영상과 합성 단계, 실제 격리 HTTP 접수 화면",
+    "360-followup-rating.png": "소유 fixture 재라벨 결과를 표시하고 후속만족 응답한 격리 HTTP 시험"
+  },
+  "precision": "선택 시 플레이어 시각을 1ms 단위로 반올림하여 초로 기록, 표시는 약 0.1초; 영상 전체 선택은 앱 duration 원값. 영상 duration 상한은 client_reported 1ms 올림. 원본 frame index나 프레임 정답 근거가 아님."
+}

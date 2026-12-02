@@ -1,0 +1,78 @@
+﻿method,family,definition,raw_candidates,selected_frames,width,pack_capacity,alias_of,plan_sha256
+uniform_frames,baseline,422 uniformly distributed .5s-grid frames; exact matched budget,0,422,512,9,,d15836d8143a1fcf9a50758069aa820179f65414d2262ce0adbb807f274313ff
+uniform_candidates,baseline,50 uniform candidates plus guard and shared allocator,50,422,512,9,,a4603dd6f3428b0b66c32b20e92b25944e190079b7041af59b767de4e6589649
+every_interior_boundary,baseline,all sampled boundaries; ranking/422-frame cap still enforced,1970,422,512,9,,053a790f82b9d44499342621ee780f75defaf75c24d16bac23a4e9e60af23c19
+adjacent_gray,adjacent_roi,adjacent grayscale or HS24x16/V16; hsv is equal percentile-rank fusion,50,422,512,9,,9e42c5deb058bef751518ff393982aa5ca9d3acc61d4e1462ebce22f3571225a
+adjacent_full_hs,adjacent_roi,adjacent grayscale or HS24x16/V16; hsv is equal percentile-rank fusion,50,422,512,9,,f8c1b2384a39d4291f6e4bb7f4ebb92f6fcc30b95da05c71d76c00a8687297f1
+adjacent_full_v,adjacent_roi,adjacent grayscale or HS24x16/V16; hsv is equal percentile-rank fusion,50,422,512,9,,f8a61f6cd21264030042bab03cf7194faed6b7f58dd97e671ae8457f2a6375eb
+adjacent_full_hsv,adjacent_roi,adjacent grayscale or HS24x16/V16; hsv is equal percentile-rank fusion,50,422,512,9,,68649e03b2659ba011fa4d72b0ef0cc7e1cdc9095f05eed16ff316d94b351fa7
+adjacent_center_hs,adjacent_roi,adjacent grayscale or HS24x16/V16; hsv is equal percentile-rank fusion,50,422,512,9,,771f8aeb09c02a567f659268c6b9dddc0efa05256bd80caf22c13b224c74f66d
+adjacent_center_v,adjacent_roi,adjacent grayscale or HS24x16/V16; hsv is equal percentile-rank fusion,50,422,512,9,,6590eb90600c10c323e950fb154717eab77be6ab0f87b8ffc262125f26bdc362
+adjacent_center_hsv,adjacent_roi,adjacent grayscale or HS24x16/V16; hsv is equal percentile-rank fusion,50,422,512,9,,8191259a33987a7f3a5b3726fff1234cfb12f4d2f1c43252e1572a99be3dc2c3
+adjacent_fixed_hs,adjacent_roi,adjacent grayscale or HS24x16/V16; hsv is equal percentile-rank fusion,50,422,512,9,,b8caa1b479a9ca615860b08627f3ad50b47d5b2737cc4c628f8b549ef5e5a645
+adjacent_fixed_v,adjacent_roi,adjacent grayscale or HS24x16/V16; hsv is equal percentile-rank fusion,50,422,512,9,,a00d3bb84419bab5b6b3a19d78fc98021c7e04168cad72f13047e11f7d500d63
+adjacent_fixed_hsv,adjacent_roi,adjacent grayscale or HS24x16/V16; hsv is equal percentile-rank fusion,50,422,512,9,,401afca2476fe12827a5ecb19150c2a18ab5cfa2ecb5bb0018fe842dae7e30e4
+adjacent_tracked_hs,adjacent_roi,adjacent grayscale or HS24x16/V16; hsv is equal percentile-rank fusion,50,422,512,9,,7d89c5ac682eb78104ca7ead8dd0367cbb8f9b83357d246589dc960fd874f807
+adjacent_tracked_v,adjacent_roi,adjacent grayscale or HS24x16/V16; hsv is equal percentile-rank fusion,50,422,512,9,,22551db61f4759d31a8c7d43dad50d2568a20f914aa33b294ed9b4077fed816f
+adjacent_tracked_hsv,adjacent_roi,adjacent grayscale or HS24x16/V16; hsv is equal percentile-rank fusion,50,422,512,9,,7bdb68974602c5aa4c05e12100cae3e772c68ca95b347846efd1411521d6024c
+adjacent_full_fixed_mean,adjacent_roi,adjacent grayscale or HS24x16/V16; hsv is equal percentile-rank fusion,50,422,512,9,,c359aadb7efde4852b212ca026591fa09b75528859dcf534a856ed88016e479b
+adjacent_full_fixed_max,adjacent_roi,adjacent grayscale or HS24x16/V16; hsv is equal percentile-rank fusion,50,422,512,9,,34779259011ee58a981170d7310e628454496ac939f1bf2e6240e26a2a30066f
+adjacent_full_tracked_mean,adjacent_roi,adjacent grayscale or HS24x16/V16; hsv is equal percentile-rank fusion,50,422,512,9,,54be79f9c82548cfe358390ef0d4020fdd24950e802ad6f02ea5e08c0d50c8f6
+adjacent_full_tracked_max,adjacent_roi,adjacent grayscale or HS24x16/V16; hsv is equal percentile-rank fusion,50,422,512,9,,0c39da9e4c18728a65fb20d0fdb23fbc4433b8e97c6d503f25d0651bda45dae7
+gray_roi_meanrank,feature_fusion,,50,422,512,9,,d5faacd3a83c3f0a49a08d9b07cc865334499dccc7a9ed4e58bdbaff3d1d8a6a
+all_meanrank,feature_fusion,,50,422,512,9,,ddcac096afff31543fd2db29471ea45e644b2af462be92329e6157916a75f200
+full_roi_meanrank,feature_fusion,equal rank fusion of full and center ROI,50,422,512,9,,b38bf65c64f5672ee2f194a5e30a4db3bb27ffaf46b740450be497ed0e939717
+visual_change_peaks,baseline,grayscale local maxima NMS 3s; reconstructed A baseline,50,422,512,9,,15d59d3639cd02166fc675c0d9dd43bdb0ffad347bbc88c4181d570434f8e5a5
+even_frames,allocation_persistence,same exact uniform 422-frame baseline; identical input reused,0,422,512,9,uniform_frames,d15836d8143a1fcf9a50758069aa820179f65414d2262ce0adbb807f274313ff
+vote2_q95,feature_fusion,native q95 vote candidates; common residual fill restores exact budget,74,422,512,9,,0e81660affb442b7619a36de95afad56049f7f69eae15a671c772506e79c20aa
+vote3_q95,feature_fusion,native q95 vote candidates; common residual fill restores exact budget,26,422,512,9,,d27ccce68158e57f3fea299d1cfc899fd143980be12302a1649e17bae9f83ee8
+hsv_two_window_5s,two_window,mean of preceding/following 10 samples; NMS 3s; offline,50,422,512,9,,a0e9b42188529d3e4c876c29fa386fda90ca67514dd2e289c292fd3478b92c1d
+dino_two_window_5s,two_window,mean of preceding/following 10 samples; NMS 3s; offline,50,422,512,9,,36bdc1edf8b776851170f5dceb3fc86dee3c919755b5b144f4767fa0b39ac680
+clip_two_window_5s,two_window,mean of preceding/following 10 samples; NMS 3s; offline,50,422,512,9,,04f8eefee638117e983038c212ba88c8d671147b72b760e0dcd92c56238bd25d
+dino_hsv_rank_fusion,two_window,mean of preceding/following 10 samples; NMS 3s; offline,50,422,512,9,,f02f4666047fa0ba6b7cd83f8e6e1a17dfce94b5787db4cb646819be5630b674
+hsv_two_window_minute_quota,two_window,at most ceil(3.04)=4 peaks per 60s bucket; reconstructed quota,50,422,512,9,,6783e3f5cd943ff9e2bd105b51bb3ed826064f4ba80e90bf4b8849c89ba06cd4
+hsv_two_window_3s,two_window_ablation,,50,422,512,9,,87770d41ef755a7b773b0645d84aa2cdc1407eb9eb2387d8407f202a2809eea6
+hsv_two_window_10s,two_window_ablation,,50,422,512,9,,e3fadc9b8b01a0f1fdc30fac1cb6d1e7752fd0b5f8a104108dc025bf4c58ce22
+wok_roi_two_window,two_window_ablation,tracked pan HS only; benchmark-specific ROI variant,50,422,512,9,,15e7777558ac4bc2cbc0d9fb85ae4241b09a3735e64ad1bb121d441627c2d8e9
+abd_smoothed_adjacent_reconstruction,two_window,5-second smoothed DINO adjacent cosine; not exact original ABD model,50,422,512,9,,54e6da9f08e679744583ae43cc5b4bc5762a73c9ed222e5b86c568d2e74449a8
+half_half_candidate_reconstruction,feature_fusion,half gray candidates plus half HSV; PDF method 3 internals unavailable,50,422,512,9,,8585ac6eee1cbf2a2a5248cc91e150e724b9192adba79bf5102d61b1d0be7fb5
+foote_checkerboard_clip,two_window_ablation,cosine checkerboard novelty; sum of four quadrants /w^2,50,422,512,9,clip_two_window_5s,04f8eefee638117e983038c212ba88c8d671147b72b760e0dcd92c56238bd25d
+gap0,allocation_persistence,exact 422-frame allocator; all eligible score locations,1970,422,512,9,,9e28653a40846e48df08295d39233124c50d5720ca41e54731024a15a314b768
+partial_full_hsv,allocation_persistence,exact 422-frame allocator; all eligible score locations,1970,422,512,9,,5423da6c2ceca4f51a4ed0dc95da720c7318a88affa23988079681dd024d8768
+partial_mean,allocation_persistence,exact 422-frame allocator; all eligible score locations,1970,422,512,9,,e69b09f694483cd5c1bd439b8ecc5530a4090319437e942198df5d0230ac18ab
+quota10,allocation_persistence,exact 422-frame allocator; all eligible score locations,1970,422,512,9,,b6db5e16f22ace9b4df97262d7c9e23eeb6be0423b2624e884b145749ad2b0b4
+quota20,allocation_persistence,exact 422-frame allocator; all eligible score locations,1970,422,512,9,,6369671410c642820452946e8932ec0f25a25c97956c440dcb8dd3ea8d794ced
+quota30,allocation_persistence,exact 422-frame allocator; all eligible score locations,1970,422,512,9,,f3ee3953f5b52a9b2a183e8c3cd0fa90a72d17eb0cfbde725f5ac674afde2e41
+persist_global,allocation_persistence,exact 422-frame allocator; all eligible score locations,1970,422,512,9,,7c44969625c67c34d4d5ff40b56e511085aff13abdb603e17726fb0dae8041ef
+persist_gap0,allocation_persistence,exact 422-frame allocator; all eligible score locations,1970,422,512,9,,39c76dc40dc44233c19610e7a3438d2b484697f9b8fa2394d95884cbd290fe86
+persist_quota20,allocation_persistence,exact 422-frame allocator; all eligible score locations,1970,422,512,9,,a748a676c777db347d52ced69ee1512e868eee6273ad61da0ca5bcd9c88b09de
+persist_max_global,allocation_persistence,exact 422-frame allocator; all eligible score locations,1970,422,512,9,,bef0b488bc92daf34e861c8b30ea101853629affba446ebaa5a53e96e9035bbd
+persist_max_quota20,allocation_persistence,exact 422-frame allocator; all eligible score locations,1970,422,512,9,,22ed5dadc809ae99fd6b4bc32427215849b7c0a21bea41b24958ae060dc0c0fd
+embedding_kmeans,temporal_structure,"DINO, 51 clusters, seed17, n_init5; timestamp weight .5 when enabled",247,422,512,9,,3399ce5458c877c969e45e9051ab7e008237a9cf0f961d5e367c32babd56e516
+timestamp_weighted_kmeans,temporal_structure,"DINO, 51 clusters, seed17, n_init5; timestamp weight .5 when enabled",228,422,512,9,,774ce00792cb6c207eed27624b0bbde0faff2b69363dcf178efa2581989174b9
+binary_segmentation_l2,temporal_structure,ruptures; min_size2s jump1; Window width10s; fixed candidate target50,50,422,512,9,,4b666138bbc579180f9a3aedc9ef8b5459e9f4a7a2a9cf611d38ea42d6de76c8
+bottom_up_segmentation_l2,temporal_structure,ruptures; min_size2s jump1; Window width10s; fixed candidate target50,50,422,512,9,,a7d07224d865cba66da7fe46fb8af2a6dd1786eb4998554526f41def54eca8c2
+sliding_window_l2,temporal_structure,ruptures; min_size2s jump1; Window width10s; fixed candidate target50,50,422,512,9,,792f4e922b687830c0ac858ce4eac592d438bf3535715132edcd8cd0e912615d
+l2_pelt_pen1,temporal_structure,"ruptures KernelCPD; fixed penalty, not best-GT tuned; shared frame budget",27,422,512,9,,fd4eff0d2b400d5736e1487bf01a1556d3f906911a1ef76f0189e1375f12eed5
+l2_pelt_pen3,temporal_structure,"ruptures KernelCPD; fixed penalty, not best-GT tuned; shared frame budget",13,422,512,9,,147a5c90ad078f9d779d676b92cb913ab9916990220547072ac077cbf7eb849d
+l2_pelt_pen10,temporal_structure,"ruptures KernelCPD; fixed penalty, not best-GT tuned; shared frame budget",6,422,512,9,,81012cd3d5df82613b2fcc8821df565090b89e464c8748f09e8c117b425bc9e1
+l2_temporal_tree,temporal_structure,greedy contiguous cost-reduction hierarchy; split max gain; no GT,50,422,512,9,,706db18d78a017cba60b0dda485e5f23cc5790aa2502f29070a9e827ab48ba62
+binary_segmentation_rbf,temporal_structure,ruptures; min_size2s jump1; Window width10s; fixed candidate target50,50,422,512,9,,d7bdef2319dbf565b2faf2f09bd2b436d515096b8d18b4c9f7493e8a8ba0d652
+bottom_up_segmentation_rbf,temporal_structure,ruptures; min_size2s jump1; Window width10s; fixed candidate target50,50,422,512,9,,06199acdd1397cbd31350d9ca2161a91022398af6a9e8318297a7d1d5db231cd
+sliding_window_rbf,temporal_structure,ruptures; min_size2s jump1; Window width10s; fixed candidate target50,50,422,512,9,,d6556303bd2fb17b136e6a642e78e55d7a5af138b167877aefe2aaf780420b69
+rbf_pelt_pen1,temporal_structure,"ruptures KernelCPD; fixed penalty, not best-GT tuned; shared frame budget",46,422,512,9,,b1bdba242e53787cdd1f1a0cfc89832bcc1511a4a03f02c9d4f810c14f84a4c9
+rbf_pelt_pen3,temporal_structure,"ruptures KernelCPD; fixed penalty, not best-GT tuned; shared frame budget",17,422,512,9,,38475fcdfc1d68da7e588b79bafe86f9bc617b2e36f59148cb9706ae833459df
+rbf_pelt_pen10,temporal_structure,"ruptures KernelCPD; fixed penalty, not best-GT tuned; shared frame budget",8,422,512,9,,a80d491760fd384de235cd4b1b7084f01cac4679773b4bf3478521535773e8dc
+rbf_temporal_tree,temporal_structure,greedy contiguous cost-reduction hierarchy; split max gain; no GT,50,422,512,9,,125b118f793673741a005e7f4cd471bda33037cb42e7f31971566c13778d615d
+kmeans_temporal_tree,temporal_structure,contiguous L2 gain among local 2-means switches; benchmark reconstruction,50,422,512,9,,36bbda3b26229e81481b09126775b52cd958624fd42acf22b82117646f4437f3
+rtp_inspired_recursive_partition,temporal_structure,recursive temporal L2 cost splitting with fixed gain .05; PDF implementation unavailable,50,422,512,9,l2_temporal_tree,706db18d78a017cba60b0dda485e5f23cc5790aa2502f29070a9e827ab48ba62
+tw_finch_level0,temporal_structure,"author TW-FINCH code; native hierarchy level, no GT choice",276,422,512,9,,a675ffed4388fb3bfa227fecf93e31e204cf5744fc210ef76b79ad3e485cfb05
+tw_finch_level1,temporal_structure,"author TW-FINCH code; native hierarchy level, no GT choice",83,422,512,9,,911ad840d687956ff0412583b4e0043f72a586cd60ac24b8c9d53cde238ada22
+graph_permutation_adaptation,temporal_structure,local 20s cosine 3NN cross-edge permutation test; 49 permutations p<=.05; reconstructed adaptation,859,422,512,9,,ce2d2276cd003e9243efb95fa8fa401739e0c1545c14a28b3e0dde18b64ebdc3
+clip_text_state_probe,two_window_ablation,zero-shot fixed seven English prompts; label-switch cosine score; not PDF exact prompts,50,422,512,9,,4f953c3058d1ee1848eb1f637b67d4b92a639b3ec131e0ce69ec6e3748bd2756
+uniform_input_w512_pack1,input_format,same uniform 422 frames; only attachment pixels/capacity change,0,422,512,1,,67085fb6094ae049ced3a95910132a73ec74efbb1bb5120ad58b38b7b085b2e5
+uniform_input_w512_pack4,input_format,same uniform 422 frames; only attachment pixels/capacity change,0,422,512,4,,2dcf074dcd5c17c969be5aa7e823d955a08da7e2818c56e5788aadd77bbb023a
+uniform_input_w320_pack1,input_format,same uniform 422 frames; only attachment pixels/capacity change,0,422,320,1,,de803b3104df8294c80e4e3406fd3fa7a0f9f1a7a96162e50449c8ea3c074c32
+uniform_input_w320_pack4,input_format,same uniform 422 frames; only attachment pixels/capacity change,0,422,320,4,,0018f933472ef3147ad17d82ceb60ab841f75d973b2dda331a7599e0662e0d99
+uniform_input_w320_pack9,input_format,same uniform 422 frames; only attachment pixels/capacity change,0,422,320,9,,344e92de572b61b766639685244f9873c53a5fc12a1d146b5d07d6dd36cfa68d
+uniform_input_w854_pack9,input_format,same uniform 422 frames; only attachment pixels/capacity change,0,422,854,9,,ed41f2d97c0f3caf97641c539290caa9deacf19a837fa6a55e67d106c747338e

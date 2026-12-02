@@ -1,0 +1,296 @@
+{
+ "schema_version": "1.0",
+ "id": "S15P31E109-376-recompute",
+ "title": "1초·2초·3초 판독 비교를 같은 기준으로 다시 계산한 코드 읽기",
+ "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-376",
+ "issues": [
+  {
+   "key": "S15P31E109-376",
+   "url": "https://ssafy.atlassian.net/browse/S15P31E109-376",
+   "relation": "작업"
+  }
+ ],
+ "snapshot": {
+  "head": "1751d47103866c7506deabe256c15c8fab1e63cf",
+  "dirty": false,
+  "digest": "574099fc2716a9ae9b3120c5ecd37ca2f38e9689080f3060cb8e946c99a43791",
+  "mode": "worktree-file-hashes"
+ },
+ "sources": {
+  "curve": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-375_s1_strength/lab.py",
+   "sha256": "3e7be04da227400e0296009eaae10f92703d93f782527bf35913a5580508f32b",
+   "start_line": 122,
+   "end_line": 133
+  },
+  "setup": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-376_recompute_fixed_d/analyze.py",
+   "sha256": "54848101292ff81b1bfff901047036abae84a666866be7205d29bf9ec59ed4a7",
+   "start_line": 4,
+   "end_line": 12
+  },
+  "cpu-text": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-376_recompute_fixed_d/analyze.py",
+   "sha256": "54848101292ff81b1bfff901047036abae84a666866be7205d29bf9ec59ed4a7",
+   "start_line": 13,
+   "end_line": 30
+  },
+  "scores": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-376_recompute_fixed_d/analyze.py",
+   "sha256": "54848101292ff81b1bfff901047036abae84a666866be7205d29bf9ec59ed4a7",
+   "start_line": 32,
+   "end_line": 37
+  },
+  "best-d": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-376_recompute_fixed_d/analyze.py",
+   "sha256": "54848101292ff81b1bfff901047036abae84a666866be7205d29bf9ec59ed4a7",
+   "start_line": 39,
+   "end_line": 41
+  },
+  "fixed-d": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-376_recompute_fixed_d/analyze.py",
+   "sha256": "54848101292ff81b1bfff901047036abae84a666866be7205d29bf9ec59ed4a7",
+   "start_line": 42,
+   "end_line": 60
+  },
+  "boot376": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-376_recompute_fixed_d/analyze.py",
+   "sha256": "54848101292ff81b1bfff901047036abae84a666866be7205d29bf9ec59ed4a7",
+   "start_line": 61,
+   "end_line": 71
+  },
+  "write": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-376_recompute_fixed_d/analyze.py",
+   "sha256": "54848101292ff81b1bfff901047036abae84a666866be7205d29bf9ec59ed4a7",
+   "start_line": 72,
+   "end_line": 73
+  }
+ },
+ "steps": [
+  {
+   "id": "cause",
+   "title": "0.623과 0.627이 갈린 곳: lab.curve가 분당 경계 수를 고르는 방식",
+   "source_ids": [
+    "curve"
+   ],
+   "explanation": "lab.curve는 분당 경계 수(d) 후보마다 F1을 잰 뒤, 행위·대상 층마다 F1이 가장 큰 d를 고른다(best). 같은 잠금 세트에서 d를 고르므로 낙관적이다. 375 locked_eval은 개발 세트에서 고른 d(행위 12·대상 8)를 고정했다. 그래서 같은 1초 판독 라벨이 375에서는 0.623, 376에서는 0.627(행위 15·대상 10)이 됐다. 라벨 차이는 없다.",
+   "input": "영상별 경계 강도 점수, 잠금 35구간 사람 주석",
+   "output": "summary(층별 최고 d와 F1, main), res(d별 F1)",
+   "reason": "두 숫자가 다른 이유를 코드에서 확인하려고",
+   "next": [
+    "setup"
+   ],
+   "question": "best를 고르는 줄이 왜 낙관적인가?",
+   "answer": "평가할 자료 안에서 가장 좋은 d를 고르므로, 고르는 과정이 점수에 섞인다. 개발에서 고른 d를 고정한 값(0.623)이 덜 낙관적이다."
+  },
+  {
+   "id": "setup",
+   "title": "376 브랜치 코드를 그대로 부르고 경로만 이 PC로 바꾸기",
+   "source_ids": [
+    "setup"
+   ],
+   "explanation": "analyze.py는 375·376 실험 폴더를 import 경로에 넣고, lab.ROOT·lab.WORK·ek_eval.EK_DATA만 shared-data/ek100으로 바꾼다. sim을 import하면 376이 등록한 3초 판독(b120e3) 경로와 luna_rows 교체가 그대로 적용된다.",
+   "input": "shared-data/ek100 아래 프레임·CLIP 임베딩·주석, 376 브랜치 코드 사본",
+   "output": "376과 같은 상태의 lab·run_iter 모듈",
+   "reason": "계산 코드를 새로 쓰지 않고 375·376과 같은 함수로 재기 위해",
+   "next": [
+    "cpu-text"
+   ],
+   "question": "경로를 바꾸는 줄이 import 순서에 왜 묶여 있나?",
+   "answer": "lab을 import한 직후 경로를 바꿔야, 뒤에 import하는 sim·run_iter가 바뀐 경로로 자료를 읽는다."
+  },
+  {
+   "id": "cpu-text",
+   "title": "라벨 글 임베딩만 CPU로 돌리기",
+   "source_ids": [
+    "cpu-text"
+   ],
+   "explanation": "원래 zeroshot.text_embed는 open_clip 글 인코더를 CUDA에 올린다. 측정 당시 다른 세션이 GPU 메모리를 거의 다 써서, 같은 모델·같은 정규화로 CPU에서 계산하는 함수로 바꿨다. luna_text_change가 모듈 전역 text_embed를 부르므로 교체가 적용된다.",
+   "input": "라벨 문장 목록",
+   "output": "L2 정규화한 글 임베딩 배열",
+   "reason": "GPU를 쓰지 않고 같은 값을 내려고",
+   "next": [
+    "scores"
+   ],
+   "question": "CPU로 바꿔도 결과가 같다고 어떻게 확인했나?",
+   "answer": "1초 판독 값 0.623(고정 d)과 0.6269(최고 d), 3초 판독 차이 −0.0166 [−0.0248, −0.0067]이 375·376 결과 파일과 같게 나왔다."
+  },
+  {
+   "id": "scores",
+   "title": "네 가지 점수 만들기: 판독 없음과 1·2·3초 판독",
+   "source_ids": [
+    "scores"
+   ],
+   "explanation": "잠금 35구간이 맞는지 확인한 뒤, 판독 없음(base_b16_w1: CLIP B/16 앞뒤 1초 변화)과 lfuse(사진 변화 + 라벨 바뀜 + 라벨 글 의미 거리)를 1초(b120f)·2초(b120e2)·3초(b120e3) 판독마다 만든다. 새 Luna 호출은 없고 저장된 라벨만 읽는다.",
+   "input": "잠금 35구간 임베딩과 저장된 Luna 라벨",
+   "output": "S[방법][영상] = 초마다 경계 강도",
+   "reason": "같은 함수로 네 경우를 나란히 재기 위해",
+   "next": [
+    "best-d",
+    "fixed-d"
+   ],
+   "question": "assert len(vids) == 35는 무엇을 막나?",
+   "answer": "자료가 덜 받아졌거나 경로가 틀려 일부 구간만으로 점수를 내는 일을 막는다."
+  },
+  {
+   "id": "best-d",
+   "title": "376 방식: 잠금 세트에서 최고 d 고르기",
+   "source_ids": [
+    "best-d"
+   ],
+   "explanation": "lab.curve를 그대로 불러 d별 곡선(curves)과 층별 최고 d 점수(best_d)를 저장한다. 1초 판독 0.6269와 3초 판독 0.6103이 376과 같게 나오는지 보는 재현 확인이다.",
+   "input": "S",
+   "output": "analyze_out.json의 curves, best_d",
+   "reason": "376 숫자를 재현하려고",
+   "next": [
+    "boot376"
+   ],
+   "question": "best_d의 2초 판독 값은 왜 새로 생겼나?",
+   "answer": "376은 3초 판독만 최고 d 방식으로 쟀다. 2초 판독(375 A2)은 고정 d 값만 있어서 같은 기준으로 다시 쟀다."
+  },
+  {
+   "id": "fixed-d",
+   "title": "375 방식: 개발에서 고른 d를 고정한 쌍 부트스트랩",
+   "source_ids": [
+    "fixed-d"
+   ],
+   "explanation": "counts는 영상마다 맞은 수·방법 경계 수·정답 경계 수를 세고, f1은 영상을 합산해 F1을 낸다. 부트스트랩 표본(boots)을 미리 한 번 뽑아 모든 비교에 같은 표본을 쓴다(375 locked_eval과 같은 방식). 판독 있음은 행위 12·대상 8, 판독 없음은 행위 15·대상 10, 2초 판독은 375 A2의 12/10도 함께 잰다.",
+   "input": "S, 고정 d",
+   "output": "analyze_out.json의 fixed_d, fixed_d_diffs(점 추정과 95% 구간)",
+   "reason": "낙관적 선택 없이 1·2·3초 판독을 비교하려고",
+   "next": [
+    "write"
+   ],
+   "question": "3초 판독의 12/8은 개발에서 고른 값인가?",
+   "answer": "아니다. 3초 판독은 개발 세트에서 d를 고른 적이 없어 1초 판독의 12/8을 빌려 썼다. README와 MR에 적었다."
+  },
+  {
+   "id": "boot376",
+   "title": "376 방식의 쌍 부트스트랩: 반복마다 최고 d를 다시 고름",
+   "source_ids": [
+    "boot376"
+   ],
+   "explanation": "376 boot.py와 같은 계산이다. 영상을 복원 추출한 표본마다 lab.curve로 두 방법의 최고 d 점수를 다시 구해 차이를 쌓고, 2.5·97.5 백분위를 구간으로 쓴다.",
+   "input": "S, 시드 20261102, 2000회",
+   "output": "best_d_diffs(3초−1초, 2초−1초)",
+   "reason": "376의 3초 판독 구간을 재현하고 2초 판독을 같은 기준으로 재려고",
+   "next": [
+    "write"
+   ],
+   "question": "고정 d 방식과 구간 계산이 왜 다른가?",
+   "answer": "고정 d는 375 locked_eval처럼 정렬한 표본의 인덱스로, 376 방식은 boot.py처럼 np.percentile로 구간을 낸다. 각 원래 계산을 그대로 따랐다."
+  },
+  {
+   "id": "write",
+   "title": "결과 파일 쓰기",
+   "source_ids": [
+    "write"
+   ],
+   "explanation": "모든 결과를 인자로 받은 JSON 경로에 쓰고, 요약을 화면에 출력한다. 커밋된 analyze_out.json이 이 출력이다.",
+   "input": "out",
+   "output": "analyze_out.json",
+   "reason": "숫자를 파일로 고정하려고",
+   "next": [],
+   "question": "이 스크립트를 다른 PC에서 바로 돌릴 수 있나?",
+   "answer": "아니다. 4~10줄의 경로가 이 PC의 shared-data/ek100에 고정돼 있고, EK100 영상·프레임·임베딩은 사용 조건 때문에 저장소에 없다. 같은 폴더의 준비 스크립트로 먼저 만들어야 한다."
+  }
+ ],
+ "edges": [
+  {
+   "from": "scores",
+   "to": "best-d",
+   "kind": "data_flow",
+   "source_ids": [
+    "scores",
+    "best-d"
+   ]
+  },
+  {
+   "from": "scores",
+   "to": "fixed-d",
+   "kind": "data_flow",
+   "source_ids": [
+    "scores",
+    "fixed-d"
+   ]
+  },
+  {
+   "from": "best-d",
+   "to": "cause",
+   "kind": "calls",
+   "source_ids": [
+    "best-d",
+    "curve"
+   ]
+  },
+  {
+   "from": "boot376",
+   "to": "cause",
+   "kind": "calls",
+   "source_ids": [
+    "boot376",
+    "curve"
+   ]
+  },
+  {
+   "from": "cause",
+   "to": "setup",
+   "kind": "reading_order",
+   "source_ids": [
+    "curve"
+   ]
+  },
+  {
+   "from": "setup",
+   "to": "cpu-text",
+   "kind": "reading_order",
+   "source_ids": [
+    "setup"
+   ]
+  },
+  {
+   "from": "cpu-text",
+   "to": "scores",
+   "kind": "reading_order",
+   "source_ids": [
+    "cpu-text"
+   ]
+  },
+  {
+   "from": "best-d",
+   "to": "boot376",
+   "kind": "reading_order",
+   "source_ids": [
+    "best-d"
+   ]
+  },
+  {
+   "from": "fixed-d",
+   "to": "write",
+   "kind": "reading_order",
+   "source_ids": [
+    "fixed-d"
+   ]
+  },
+  {
+   "from": "boot376",
+   "to": "write",
+   "kind": "reading_order",
+   "source_ids": [
+    "boot376"
+   ]
+  }
+ ],
+ "action": {
+  "type": "code_reading.open",
+  "method": "GET",
+  "href": "/read/S15P31E109-376-recompute",
+  "walkthrough_id": "S15P31E109-376-recompute",
+  "snapshot_digest": "574099fc2716a9ae9b3120c5ecd37ca2f38e9689080f3060cb8e946c99a43791"
+ },
+ "limitations": [
+  "analyze.py를 이 PC에서 한 번 실행해 결과 파일을 만들었다. 이 읽기 자료 자체는 코드를 실행하지 않는다.",
+  "자료 준비 스크립트(ek_table·dl_full·fetch_clips·frames_embed)는 단계에 넣지 않았다. README에 역할만 적었다.",
+  "lab·run_iter·sim·zeroshot 내부(lfuse 등)는 375·376 읽기 자료와 각 README를 따른다."
+ ]
+}

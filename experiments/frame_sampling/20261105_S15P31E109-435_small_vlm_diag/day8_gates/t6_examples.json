@@ -1,0 +1,289 @@
+{
+ "rule": "train 분할 클립을 sha256(\"435-t6|clip\") 순으로 보며, 24초 격자 창(시작 0·24·48…) 가운데\n  보류 프레임이 없고 verb가 none이 아닌 사진이 4장 이상인 첫 창을 클립마다 하나씩, 첫 4클립. 목표는 t6_train_wiring.target_rows 규칙(교사 Luna 1초 라벨, 학생 시각에만).",
+ "examples": [
+  {
+   "clip": "ai100-d2e08de43d28",
+   "ts": [
+    120,
+    123,
+    126,
+    129,
+    132,
+    135,
+    138,
+    141
+   ],
+   "target": [
+    {
+     "id": 1,
+     "verb": "idle",
+     "object": "",
+     "state": "",
+     "visibility": "observed"
+    },
+    {
+     "id": 2,
+     "verb": "idle",
+     "object": "",
+     "state": "",
+     "visibility": "observed"
+    },
+    {
+     "id": 3,
+     "verb": "idle",
+     "object": "",
+     "state": "",
+     "visibility": "observed"
+    },
+    {
+     "id": 4,
+     "verb": "idle",
+     "object": "",
+     "state": "",
+     "visibility": "observed"
+    },
+    {
+     "id": 5,
+     "verb": "idle",
+     "object": "",
+     "state": "",
+     "visibility": "observed"
+    },
+    {
+     "id": 6,
+     "verb": "idle",
+     "object": "",
+     "state": "",
+     "visibility": "observed"
+    },
+    {
+     "id": 7,
+     "verb": "idle",
+     "object": "",
+     "state": "",
+     "visibility": "observed"
+    },
+    {
+     "id": 8,
+     "verb": "",
+     "object": "",
+     "state": "",
+     "visibility": "not_visible"
+    }
+   ]
+  },
+  {
+   "clip": "ai100-4fcdab5c5774",
+   "ts": [
+    24,
+    27,
+    30,
+    33,
+    36,
+    39,
+    42,
+    45
+   ],
+   "target": [
+    {
+     "id": 1,
+     "verb": "",
+     "object": "",
+     "state": "",
+     "visibility": "not_visible"
+    },
+    {
+     "id": 2,
+     "verb": "",
+     "object": "",
+     "state": "",
+     "visibility": "not_visible"
+    },
+    {
+     "id": 3,
+     "verb": "transfer",
+     "object": "egg",
+     "state": "",
+     "visibility": "observed"
+    },
+    {
+     "id": 4,
+     "verb": "idle",
+     "object": "",
+     "state": "",
+     "visibility": "observed"
+    },
+    {
+     "id": 5,
+     "verb": "",
+     "object": "",
+     "state": "",
+     "visibility": "not_visible"
+    },
+    {
+     "id": 6,
+     "verb": "wipe",
+     "object": "cutting board",
+     "state": "",
+     "visibility": "observed"
+    },
+    {
+     "id": 7,
+     "verb": "cut",
+     "object": "meat",
+     "state": "",
+     "visibility": "observed"
+    },
+    {
+     "id": 8,
+     "verb": "cut",
+     "object": "meat",
+     "state": "",
+     "visibility": "observed"
+    }
+   ]
+  },
+  {
+   "clip": "ai100-6baf959345da",
+   "ts": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21
+   ],
+   "target": [
+    {
+     "id": 1,
+     "verb": "idle",
+     "object": "",
+     "state": "",
+     "visibility": "observed"
+    },
+    {
+     "id": 2,
+     "verb": "idle",
+     "object": "",
+     "state": "",
+     "visibility": "observed"
+    },
+    {
+     "id": 3,
+     "verb": "arrange",
+     "object": "herbs",
+     "state": "",
+     "visibility": "observed"
+    },
+    {
+     "id": 4,
+     "verb": "idle",
+     "object": "",
+     "state": "",
+     "visibility": "observed"
+    },
+    {
+     "id": 5,
+     "verb": "arrange",
+     "object": "herbs",
+     "state": "",
+     "visibility": "observed"
+    },
+    {
+     "id": 6,
+     "verb": "idle",
+     "object": "",
+     "state": "",
+     "visibility": "observed"
+    },
+    {
+     "id": 7,
+     "verb": "idle",
+     "object": "",
+     "state": "",
+     "visibility": "observed"
+    },
+    {
+     "id": 8,
+     "verb": "arrange",
+     "object": "herbs",
+     "state": "",
+     "visibility": "observed"
+    }
+   ]
+  },
+  {
+   "clip": "ai100-0bdda5ae9ac6",
+   "ts": [
+    96,
+    99,
+    102,
+    105,
+    108,
+    111,
+    114,
+    117
+   ],
+   "target": [
+    {
+     "id": 1,
+     "verb": "",
+     "object": "",
+     "state": "",
+     "visibility": "not_visible"
+    },
+    {
+     "id": 2,
+     "verb": "",
+     "object": "",
+     "state": "",
+     "visibility": "not_visible"
+    },
+    {
+     "id": 3,
+     "verb": "transfer",
+     "object": "fish",
+     "state": "",
+     "visibility": "observed"
+    },
+    {
+     "id": 4,
+     "verb": "place",
+     "object": "fish",
+     "state": "",
+     "visibility": "observed"
+    },
+    {
+     "id": 5,
+     "verb": "arrange",
+     "object": "fish",
+     "state": "",
+     "visibility": "observed"
+    },
+    {
+     "id": 6,
+     "verb": "arrange",
+     "object": "fish",
+     "state": "",
+     "visibility": "observed"
+    },
+    {
+     "id": 7,
+     "verb": "arrange",
+     "object": "fish",
+     "state": "",
+     "visibility": "observed"
+    },
+    {
+     "id": 8,
+     "verb": "arrange",
+     "object": "fish",
+     "state": "",
+     "visibility": "observed"
+    }
+   ]
+  }
+ ]
+}

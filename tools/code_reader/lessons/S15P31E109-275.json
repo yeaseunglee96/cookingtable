@@ -1,0 +1,301 @@
+{
+ "schema_version": "1.0",
+ "id": "S15P31E109-275",
+ "title": "!167 S5를 사람 검수 16편에 적용해 Gemini와 같은 표로 채점하는 코드는 어떻게 흐르는가?",
+ "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-275",
+ "snapshot": {
+  "head": "7cd0a8d96cd8c3fed8ab3adfe677b6fc346493d3",
+  "dirty": false,
+  "digest": "dbb5fdb5391b361407649f223c73f14ffec56dc6ac942a555c33a005187854a1",
+  "mode": "worktree-file-hashes"
+ },
+ "sources": {
+  "entry": {
+   "path": "experiments/frame_sampling/20261028_S15P31E109-275_s1_s5_vs_video_chunk/run.py",
+   "sha256": "d99a847a5a3097837305cc7a6b0b70bf28b8b548cd7f46bfba55828b6e6b0b2a",
+   "start_line": 17,
+   "end_line": 26
+  },
+  "m167": {
+   "path": "experiments/frame_sampling/20261028_S15P31E109-275_s1_s5_vs_video_chunk/paths.py",
+   "sha256": "d0596d0132b3234735cd6f1d15101caeb8cd7a39d1f30d3c346dadbf00421aca",
+   "start_line": 28,
+   "end_line": 48
+  },
+  "features": {
+   "path": "experiments/frame_sampling/20261028_S15P31E109-275_s1_s5_vs_video_chunk/extract_dev16.py",
+   "sha256": "27f87b2dff9bbb8b17c4f3ac5603ac77083ba169f4601cf1ee570d4cc595cf11",
+   "start_line": 41,
+   "end_line": 68
+  },
+  "dev-clips": {
+   "path": "experiments/frame_sampling/20261028_S15P31E109-275_s1_s5_vs_video_chunk/apply_dev16.py",
+   "sha256": "5befeb86a07f0a6024a8750d57e855a0b7fde310f71ed85855f48935d552f57f",
+   "start_line": 13,
+   "end_line": 24
+  },
+  "train-apply": {
+   "path": "experiments/frame_sampling/20261028_S15P31E109-275_s1_s5_vs_video_chunk/apply_dev16.py",
+   "sha256": "5befeb86a07f0a6024a8750d57e855a0b7fde310f71ed85855f48935d552f57f",
+   "start_line": 27,
+   "end_line": 49
+  },
+  "op-c": {
+   "path": "experiments/frame_sampling/20261028_S15P31E109-275_s1_s5_vs_video_chunk/score_dev16.py",
+   "sha256": "d7379d32aee1c853310ffc3a1bd9c12a936663d66c21ca3997f271e95f3fc7ce",
+   "start_line": 38,
+   "end_line": 70
+  },
+  "table": {
+   "path": "experiments/frame_sampling/20261028_S15P31E109-275_s1_s5_vs_video_chunk/score_dev16.py",
+   "sha256": "d7379d32aee1c853310ffc3a1bd9c12a936663d66c21ca3997f271e95f3fc7ce",
+   "start_line": 73,
+   "end_line": 94
+  },
+  "boot": {
+   "path": "experiments/frame_sampling/20261028_S15P31E109-275_s1_s5_vs_video_chunk/score_dev16.py",
+   "sha256": "d7379d32aee1c853310ffc3a1bd9c12a936663d66c21ca3997f271e95f3fc7ce",
+   "start_line": 97,
+   "end_line": 112
+  }
+ },
+ "steps": [
+  {
+   "id": "entry",
+   "title": "1. run.py가 단계 이름을 스크립트로 바꿔 실행",
+   "source_ids": [
+    "entry"
+   ],
+   "explanation": "python run.py apply처럼 단계 이름을 주면 STEPS 표에서 파일을 찾아 runpy.run_path로 같은 프로세스에서 실행합니다. all이면 motion → repro → features → apply → score 순서입니다. 경로·실행ID는 환경변수 S275_DATA_ROOT, S275_RUN으로만 바꿉니다.",
+   "input": "명령행 단계 이름",
+   "output": "해당 스크립트 실행(결과는 runs/<실행ID>/ 또는 cache/)",
+   "reason": "원래 이전 세션 scratchpad의 독립 스크립트 4개를 그대로 보존하면서, 실험 폴더 규칙(run.py 진입점)을 지키려고 얇은 분배기만 두었습니다.",
+   "question": "run.py score만 실행해도 결과가 나오는 이유는?",
+   "answer": "score는 runs/<실행ID>/apply_dev16.json만 읽기 때문입니다. 이 파일이 커밋돼 있으므로 GPU·LFS 없이 채점·부트스트랩을 다시 계산할 수 있습니다.",
+   "next": [
+    "m167"
+   ]
+  },
+  {
+   "id": "m167",
+   "title": "2. 미병합 !167 코드를 고정 커밋에서 꺼내 import",
+   "source_ids": [
+    "m167"
+   ],
+   "explanation": "m167()은 cache/m167/bench.py가 없으면 git archive 5e4885e80 <!167 폴더>를 풀어 cache/m167에 쓰고 sys.path 맨 앞에 넣습니다. workspace()는 !167이 WS / \"S15P31E109/<경로>\"로 입력을 읽는 방식에 맞춰 DATA_ROOT의 부모를 돌려주고, 폴더 이름이 S15P31E109인지 확인합니다.",
+   "input": "M167_COMMIT·M167_DIR 상수, DATA_ROOT",
+   "output": "import 가능한 bench·extract_motion 모듈, !167용 WS 경로",
+   "reason": "!167은 Draft MR이라 master에 없습니다. 코드를 복사해 오면 원본과 갈라질 수 있어 커밋 SHA로 고정해 그대로 씁니다.",
+   "question": "다른 PC에서 m167()이 실패한다면 무엇부터 확인하나?",
+   "answer": "로컬 저장소에 커밋 5e4885e80이 있는지입니다. 없으면 git fetch origin exp/S15P31E109-193-s1-context-f1-20261028 후 다시 실행하라는 메시지를 내고 종료합니다.",
+   "next": [
+    "features"
+   ]
+  },
+  {
+   "id": "features",
+   "title": "3. 16편에 학습 클립과 같은 특징을 만든다",
+   "source_ids": [
+    "features"
+   ],
+   "explanation": "MobileNetV3-small 가중치를 해시 확인 후 불러 1fps 224 레터박스 프레임의 576D 임베딩을 GPU에서 계산하고, spatial_difference로 45D 타일 차이를 만듭니다. 움직임은 !167 extract_motion.decode/features를 원본 전체 프레임 crop으로 호출합니다. 결과는 cache/dev16_feat/<video_id>.npz(Git 제외)입니다.",
+   "input": "inputs/dev16.json의 path(LFS 원본, DATA_ROOT 기준)",
+   "output": "timestamps_s, embedding, difference, motion 배열",
+   "reason": "학습 데이터(-128 특징 + !167 움직임)와 다른 추출기를 쓰면 모델 성능 차이가 특징 차이로 섞이므로, -128 코드를 복제하고 !167 코드는 import합니다.",
+   "question": "이 단계가 다시 실행되지 않고 넘어가는 경우는?",
+   "answer": "출력 npz가 이미 있으면 영상별로 건너뜁니다(out.exists()). 이번 커밋에서는 이 단계를 다시 실행하지 않고 이전 세션 캐시를 썼고, 해시는 protocol.json에 있습니다.",
+   "next": [
+    "dev-clips"
+   ]
+  },
+  {
+   "id": "dev-clips",
+   "title": "4. 16편을 !167 클립 형식으로 바꾼다",
+   "source_ids": [
+    "dev-clips"
+   ],
+   "explanation": "dev_clips는 npz를 읽어 !167 bench가 기대하는 dict(emb, dif, ev, dv, cand, y, refs …)를 만듭니다. 정답은 넣지 않으므로 y는 0, refs는 빈 배열이고 cand는 첫 표본만 빼고 전부 True입니다. 움직임 배열은 bench.motion_cols가 읽는 cache/m167/data/motion/<video_id>.npz로 따로 씁니다.",
+   "input": "cache/dev16_feat/*.npz",
+   "output": "평가용 클립 16개(정답 없음)와 움직임 npz",
+   "reason": "!167 코드를 고치지 않고 S5 함수에 테스트 클립으로 넘기기 위한 어댑터입니다. 사람 정답은 이 단계에서 모델로 흘러가지 않습니다.",
+   "question": "y를 0으로 채워도 학습에 문제가 없는 이유는?",
+   "answer": "16편은 test 인자로만 들어가고 학습은 train(34원본 AI 라벨)으로만 하기 때문입니다. y·refs는 bench의 채점용 필드라 이 실험에서는 쓰지 않고 score 단계에서 사람 정답으로 따로 채점합니다.",
+   "next": [
+    "train-apply"
+   ]
+  },
+  {
+   "id": "train-apply",
+   "title": "5. R0·R3 × 운영점 A·B로 학습·적용",
+   "source_ids": [
+    "train-apply"
+   ],
+   "explanation": "라벨 규칙마다 bench.LABELS를 바꾸고 bench.load(\"primary\")로 34원본 56클립을 읽습니다. bench.supervised(\"hgb\", True, motion=True, min_precision=None|0.90)(train, test, ctx)가 학습 OOF로 임계값을 정하고 16편 예측과 ctx[\"scores\"](1초 점수)를 돌려줍니다. R3 + 정밀도 0.90은 운영점이 없어 TypeError가 나며 실패로 기록합니다.",
+   "input": "!167 data/context_labels*.json, -128 특징(LFS), 학습 움직임 캐시",
+   "output": "runs/<실행ID>/apply_dev16.json(preds, pred_idx, scores, times, info)",
+   "reason": "운영점 A·B는 16편을 전혀 보지 않고 정해집니다. 점수 곡선까지 저장해 두면 score 단계에서 운영점 C를 추가로 계산할 수 있습니다.",
+   "question": "16편 출력이 분당 31.9개로 많은 이유는 이 코드의 어디에서 정해지나?",
+   "answer": "운영점 A의 threshold·min_distance가 학습 OOF(AI 라벨, 분당 23.4개 경계)에서 ±1초 F1을 최대로 하도록 정해지기 때문입니다. 출력 밀도가 학습 라벨 밀도를 따라갑니다.",
+   "next": [
+    "op-c"
+   ]
+  },
+  {
+   "id": "op-c",
+   "title": "6. 예측 시각 변환과 사람 CV 운영점 C",
+   "source_ids": [
+    "op-c"
+   ],
+   "explanation": "to_time은 1초 표본 i의 예측을 (t[i-1]+t[i])/2로 바꿉니다(민감도로 t[i]도 계산). peaks는 점수가 높은 순으로 억제 간격 안의 이웃을 막으며 고릅니다. op_c는 16편을 random.Random(7)로 섞어 4-fold로 나누고, 학습 fold 12편에서 점수 분위 0.50~0.995 × 억제 간격 1~12초 격자 중 ±3초 F1 최대를 골라 나머지 4편에 적용합니다.",
+   "input": "apply_dev16.json의 scores·times",
+   "output": "운영점 C 예측 시각, fold별 선택값",
+   "reason": "AI 라벨 운영점이 밀도 때문에 진다면, 사람 정답으로 밀도만 맞췄을 때 어디까지 오르는지 보려는 것입니다. 점수 자체(모델)는 바꾸지 않습니다.",
+   "question": "운영점 C 결과가 16편에 낙관적일 수 있는 이유는?",
+   "answer": "평가 영상은 선택에 쓰지 않았지만, 같은 16편 안에서 임계값을 골랐고 16편은 다른 실험에서도 개발에 노출된 자료이기 때문입니다.",
+   "next": [
+    "table"
+   ]
+  },
+  {
+   "id": "table",
+   "title": "7. Gemini 판독과 같은 표로 채점",
+   "source_ids": [
+    "table"
+   ],
+   "explanation": "add는 방법마다 ±1·2·3·5초 P/R/F1(-180 C.match 일대일)과 같은 개수 무작위 F1(50회 평균)을 계산하고, 영상별 출력·정답·일치 수를 per_video에 남깁니다. Gemini 4조건은 -180·-253 판독 CSV를 -253 unify.bounds(U0)로 경계로 바꿔 같은 함수로 채점합니다.",
+   "input": "-180·-253 판독 기록, -253 U0 정답 280개, S5 예측",
+   "output": "rows, per_video, op_info, 민감도",
+   "reason": "정답 변환·매칭을 -253과 똑같이 써야 F1을 같은 표에 놓을 수 있습니다. 출력 밀도가 다르므로 무작위 기준선을 함께 둡니다.",
+   "question": "S5 R0 운영점 A의 F1±3 0.204를 \"낮다\"고만 하지 않고 무작위 0.196과 비교하는 이유는?",
+   "answer": "분당 31.9개를 찍으면 아무 시각이나 찍어도 ±3초 안에 많이 걸리기 때문입니다. 같은 개수 무작위와의 차이(+0.008)가 모델의 실제 기여입니다.",
+   "next": [
+    "boot"
+   ]
+  },
+  {
+   "id": "boot",
+   "title": "8. 같은 밀도 비교의 부트스트랩 구간",
+   "source_ids": [
+    "boot"
+   ],
+   "explanation": "boot는 16편을 복원 추출(2,000회, seed 0)해 두 방법의 micro F1 차이를 계산하고 2.5%·97.5% 분위를 돌려줍니다. PAIRS는 출력 밀도가 비슷한 S5 운영점 C와 Gemini 대조군·p2·vc_f1을 짝짓습니다.",
+   "input": "per_video의 tp3·tp1·n_pred·n_gt",
+   "output": "bootstrap(ΔF1과 95% 구간) → score_dev16.json, score.txt",
+   "reason": "영상 16편이라 차이가 우연인지 보려면 영상 단위 불확실성이 필요합니다. -253과 같은 방식(영상 단위 짝지은 부트스트랩)입니다.",
+   "question": "R3_C − 대조군 ΔF1±3 구간이 −0.229 ~ −0.028이라는 것은 무엇을 뜻하나?",
+   "answer": "구간 전체가 0보다 작으므로, 16편 표본 변동을 고려해도 같은 밀도에서 S5 운영점 C가 Gemini 대조군보다 낮다는 뜻입니다(16편·개발 노출 자료라는 한계 안에서).",
+   "next": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "entry",
+   "to": "features",
+   "kind": "calls",
+   "source_ids": [
+    "entry"
+   ],
+   "explanation": "STEPS[\"features\"] → runpy.run_path(extract_dev16.py)."
+  },
+  {
+   "from": "entry",
+   "to": "train-apply",
+   "kind": "calls",
+   "source_ids": [
+    "entry"
+   ],
+   "explanation": "STEPS[\"apply\"] → runpy.run_path(apply_dev16.py)."
+  },
+  {
+   "from": "entry",
+   "to": "table",
+   "kind": "calls",
+   "source_ids": [
+    "entry"
+   ],
+   "explanation": "STEPS[\"score\"] → runpy.run_path(score_dev16.py)."
+  },
+  {
+   "from": "features",
+   "to": "m167",
+   "kind": "imports",
+   "source_ids": [
+    "m167",
+    "features"
+   ],
+   "explanation": "extract_dev16는 paths.m167() 뒤 extract_motion을 import해 em.decode/em.features를 호출합니다."
+  },
+  {
+   "from": "train-apply",
+   "to": "m167",
+   "kind": "imports",
+   "source_ids": [
+    "m167",
+    "train-apply"
+   ],
+   "explanation": "apply_dev16는 paths.m167() 뒤 bench를 import하고 bench.WS = paths.workspace()로 둡니다."
+  },
+  {
+   "from": "features",
+   "to": "dev-clips",
+   "kind": "data_flow",
+   "source_ids": [
+    "features",
+    "dev-clips"
+   ],
+   "explanation": "cache/dev16_feat/<video_id>.npz를 dev_clips가 읽습니다."
+  },
+  {
+   "from": "dev-clips",
+   "to": "train-apply",
+   "kind": "calls",
+   "source_ids": [
+    "train-apply"
+   ],
+   "explanation": "운영점마다 test = dev_clips()를 새로 만들어 bench.supervised(...)(train, test, ctx)에 넘깁니다."
+  },
+  {
+   "from": "train-apply",
+   "to": "op-c",
+   "kind": "data_flow",
+   "source_ids": [
+    "train-apply",
+    "op-c"
+   ],
+   "explanation": "apply_dev16.json의 scores·times·pred_idx를 score_dev16가 R로 읽습니다."
+  },
+  {
+   "from": "op-c",
+   "to": "table",
+   "kind": "calls",
+   "source_ids": [
+    "table"
+   ],
+   "explanation": "to_time과 op_c 결과를 add(...)로 넘겨 표 행을 만듭니다."
+  },
+  {
+   "from": "table",
+   "to": "boot",
+   "kind": "data_flow",
+   "source_ids": [
+    "table",
+    "boot"
+   ],
+   "explanation": "add가 채운 per_video를 boot가 다시 뽑아 ΔF1을 계산합니다."
+  }
+ ],
+ "action": {
+  "type": "code_reading.open",
+  "method": "GET",
+  "href": "/read/S15P31E109-275",
+  "walkthrough_id": "S15P31E109-275",
+  "snapshot_digest": "dbb5fdb5391b361407649f223c73f14ffec56dc6ac942a555c33a005187854a1"
+ },
+ "limitations": [
+  "실제 호출 순서와 정적 코드 근거로 작성한 읽기 순서입니다. 전체 저장소의 자동 호출 그래프가 아닙니다.",
+  "!167 bench.py(supervised·fit_decoder·motion_cols)는 master에 없는 미병합 커밋 5e4885e80의 코드라 이 walkthrough의 소스로 등록하지 않았습니다. MR !167에서 읽습니다.",
+  "-180 common.py와 -253 unify.py 내부는 다루지 않았습니다(S15P31E109-253 walkthrough 참고).",
+  "apply·score는 이 커밋 코드로 다시 실행해 원 결과와 같음을 확인했고, features·motion·repro는 다시 실행하지 않았습니다.",
+  "코드 바이트가 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가·Jira 완료가 아닙니다."
+ ]
+}

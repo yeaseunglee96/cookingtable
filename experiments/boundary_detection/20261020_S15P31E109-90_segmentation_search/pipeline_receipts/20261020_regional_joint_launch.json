@@ -1,0 +1,40 @@
+{
+  "status": "started_not_complete",
+  "created_utc": "2026-10-20T04:34:35.059555+00:00",
+  "run_id": "20261020_wave46_regional_joint32",
+  "processes": {
+    "producer": {
+      "pid": 29812,
+      "create_time": 1792470868.0087485,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "regional_joint_search.py",
+        "--run-id",
+        "20261020_wave46_regional_joint32"
+      ]
+    },
+    "postprocess": {
+      "pid": 15280,
+      "create_time": 1792470875.0483873,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "postprocess_proposal_job.py",
+        "20261020_wave46_regional_joint32",
+        "--producer-pid",
+        "29812"
+      ]
+    }
+  },
+  "immutable_protocol_sha256": "d3b61b2f5bc85332241e3e150ed6a12356e2476043121c0e4dcdec49ddc10617",
+  "execution_code_commit": "d0cb6c4bce5a402db158ed2b3f87483ab1cffcd3",
+  "unit_tests_passed": 154,
+  "loader_validation_sha256": "55df0900ac0519dc3e262446cac3ad2974b7905017f3e2f72322ae92ede91190",
+  "expected_configurations": 4036,
+  "expected_saved_predictions": 129152,
+  "expected_curves": 3072,
+  "fixed_content_weight": 0.75,
+  "source_local_feature_publication_sha256": "c4a102200746d23ad032a95904ee3e03a290ec30a0fc060ff8a54184f75e6c57",
+  "new_model_forwards_in_benchmark": 0,
+  "paid_calls": 0,
+  "scope": "Actual W46 launch only;not completed detector accuracy. Fixed75pct regional content plus global activity before nearest-neighbor selection."
+}

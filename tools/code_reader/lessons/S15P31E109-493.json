@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-493",
+  "title": "묶기 지시문 v2 시험",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-493",
+  "snapshot": {
+    "head": "095dcb315e9c2c2690ce767ab4f91e8275fa8cc5",
+    "dirty": false,
+    "digest": "ad364b462af90d3bbc3d714038ee33c4289ff318743b223254449cb96e41497d",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "v2": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-493_v6_recipe_split/prompt_recipe_v2.txt",
+      "sha256": "a37cfcd16d6405a8155a599bf1caa35e7570ccd575aa5323d0e97fc23b66e114",
+      "start_line": 15,
+      "end_line": 18,
+      "commit": "095dcb315e9c2c2690ce767ab4f91e8275fa8cc5"
+    },
+    "regroup": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-493_v6_recipe_split/run.py",
+      "sha256": "73e9b62a22443b548876534bdc50a7fa4d3c35d57b67d7c69612ebb48c7d6e7e",
+      "start_line": 301,
+      "end_line": 322,
+      "commit": "095dcb315e9c2c2690ce767ab4f91e8275fa8cc5"
+    },
+    "any": {
+      "path": "experiments/frame_sampling/20261106_S15P31E109-493_v6_recipe_split/apply.ts",
+      "sha256": "4f332cd809b6a48bde4e07c7c2ef31c7cfe95ea9b50944791d0c11fa1b908dc6",
+      "start_line": 22,
+      "end_line": 23,
+      "commit": "095dcb315e9c2c2690ce767ab4f91e8275fa8cc5"
+    }
+  },
+  "steps": [
+    {
+      "id": "v2",
+      "title": "묶기 지시문 v2: 규칙 두 줄",
+      "source_ids": [
+        "v2"
+      ],
+      "explanation": "v1(지금 앱·서버)에 \"팬 준비는 한 단계\", \"같은 재료를 계속 볶기·섞기는 새 단계가 아님\" 두 줄만 더했습니다. -470 3차에서 v6이 잘게 나눠 진 곳을 겨냥했습니다.",
+      "input": "판독 기록",
+      "output": "레시피 단계",
+      "reason": "v6이 진 원인이 묶기였습니다.",
+      "question": "결과는요?",
+      "answer": "새 영상에서 단계를 너무 합쳐 사람 경계를 잡는 비율이 0.60 → 0.41로 떨어져 보류했습니다."
+    },
+    {
+      "id": "regroup",
+      "title": "같은 판독을 다시 묶기",
+      "source_ids": [
+        "regroup"
+      ],
+      "explanation": "regroup은 원본 실행의 labels.json을 그대로 쓰고 묶기와 한국어 이름만 다시 부릅니다. 그래서 C(묶기만 v2)는 A와 판독이 같고, 차이는 묶기에서만 납니다.",
+      "input": "원본 판독 폴더",
+      "output": "새 recipe.json",
+      "reason": "판독 흔들림을 빼고 묶기만 비교하기 위해서입니다.",
+      "question": "새 이미지 호출이 있나요?",
+      "answer": "없습니다. 글만 보내는 호출 2번(묶기·한국어)입니다."
+    },
+    {
+      "id": "any",
+      "title": "라벨 문구에 기대지 않는 지표",
+      "source_ids": [
+        "any"
+      ],
+      "explanation": "사람마다 라벨 쓰는 꼴이 달라(진미리 \"Adding X\", 이예승 명령문) 구간 경계 전체를 기준으로 삼는 near_any를 더했습니다. 단, 이 지표는 낸 시작점의 정밀도만 보므로 단계를 덜 나누면 유리합니다. 사후 재현율로 그 한계를 확인했습니다.",
+      "input": "사람 라벨",
+      "output": "near_any",
+      "reason": "다른 사람 영상으로 확인하려면 필요했습니다.",
+      "question": "다음에는?",
+      "answer": "정밀도와 재현율을 함께 보는 ±5초 경계 F1을 사전 등록해야 합니다."
+    }
+  ],
+  "edges": [
+    {
+      "from": "v2",
+      "to": "regroup",
+      "kind": "reading_order",
+      "source_ids": [
+        "v2",
+        "regroup"
+      ]
+    },
+    {
+      "from": "regroup",
+      "to": "any",
+      "kind": "reading_order",
+      "source_ids": [
+        "regroup",
+        "any"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-493",
+    "walkthrough_id": "S15P31E109-493",
+    "snapshot_digest": "ad364b462af90d3bbc3d714038ee33c4289ff318743b223254449cb96e41497d"
+  },
+  "limitations": [
+    "확인 6편, 같은 모델, 재현율은 사후 분석입니다."
+  ]
+}

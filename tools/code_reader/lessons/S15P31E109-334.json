@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-334",
+  "title": "로그인 전용 화면",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-334",
+  "snapshot": {
+    "head": "07043a33640ae40e362dbb8480c420091c794d8b",
+    "dirty": true,
+    "digest": "cc688ca339285cbb7bd9bf71fe45a7acca9d93293f7fccc62ccc7605794a7fbe",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "screen": {
+      "path": "apps/cooking_app/src/app/login.tsx",
+      "sha256": "2de919cc07eac01b3b0a3b60c61b00b1078e1430d08f110eab7bc88f2a81165a",
+      "start_line": 16,
+      "end_line": 21
+    },
+    "join": {
+      "path": "apps/cooking_app/src/lib/appsvc.ts",
+      "sha256": "50bc332bfbe30a74b526f29a7912cb521cb378799a1346ace96dbfd96c302ac5",
+      "start_line": 52,
+      "end_line": 56
+    },
+    "settings": {
+      "path": "apps/cooking_app/src/app/(tabs)/settings.tsx",
+      "sha256": "8d33ea9a72f2f58ead63bf4db379c624a157bee5584e31785bb9858d7708d95c",
+      "start_line": 101,
+      "end_line": 102
+    }
+  },
+  "steps": [
+    {
+      "id": "screen",
+      "title": "로그인 전용 화면",
+      "source_ids": [
+        "screen"
+      ],
+      "explanation": "로그인을 설정 화면의 버튼 묶음에서 전용 화면으로 옮겼습니다. next= 로 열린 곳을 받아 로그인이 끝나면 그리로 돌아갑니다.",
+      "input": "?next=/settings 같은 돌아갈 경로",
+      "output": "로그인 + 팀 서버 연결 후 원래 화면",
+      "reason": "10-30 사용자: '설정에서 로그인하는 것이 아주 어색하다'",
+      "question": "웹은 어떻게 돌아오나요?",
+      "answer": "웹은 카카오·구글로 페이지를 떠났다가 /app/login?next=... 로 돌아오고, 화면이 열리며 토큰을 확인해 같은 마무리를 합니다.",
+      "next": [
+        "join"
+      ]
+    },
+    {
+      "id": "join",
+      "title": "로그인 직후 자동 연결",
+      "source_ids": [
+        "join"
+      ],
+      "explanation": "팀 앱 서비스를 켜고, 새 계정이면 임시 닉네임으로 가입합니다. 이미 가입한 계정은 서버 닉네임을 그대로 씁니다(-331).",
+      "input": "이 기기 설정",
+      "output": "연결 결과 문구",
+      "reason": "예전에는 설정 화면이 열려 있어야 자동 연결이 됐습니다",
+      "question": "연결이 실패하면요?",
+      "answer": "로그인은 유지되고, 설정의 '연결하기'로 다시 붙일 수 있습니다.",
+      "next": [
+        "settings"
+      ]
+    },
+    {
+      "id": "settings",
+      "title": "설정은 프로필 카드만",
+      "source_ids": [
+        "settings"
+      ],
+      "explanation": "설정 맨 위 프로필 카드에 '로그인' 또는 '로그아웃' 버튼 하나만 둡니다. 닉네임 칸과 연결하기는 고급 설정으로 옮겼습니다.",
+      "input": "로그인 상태",
+      "output": "버튼",
+      "reason": "화면이 다시 보일 때마다(useFocusEffect) 로그인 상태를 다시 읽습니다",
+      "question": "닉네임은 어디서 바꾸나요?",
+      "answer": "지금은 서버가 처음 가입한 닉네임을 유지하므로 일반 화면에서는 숨겼습니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-334",
+    "walkthrough_id": "S15P31E109-334",
+    "snapshot_digest": "cc688ca339285cbb7bd9bf71fe45a7acca9d93293f7fccc62ccc7605794a7fbe"
+  },
+  "limitations": [
+    "닉네임 변경 기능은 서버에 아직 없음",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

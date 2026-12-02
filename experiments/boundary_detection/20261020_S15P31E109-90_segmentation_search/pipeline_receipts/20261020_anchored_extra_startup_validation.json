@@ -1,0 +1,61 @@
+{
+  "status": "verified_all_three_jobs_live_not_completed",
+  "checked_utc": "2026-10-20T05:25:02.758320+00:00",
+  "processes": {
+    "producer": {
+      "pid": 23776,
+      "create_time": 1792473554.692129,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "anchored_profile_search.py",
+        "--run-id",
+        "20261020_wave47_anchored_profiles32"
+      ],
+      "status": "running",
+      "cpu_seconds": 340.953125,
+      "rss_bytes": 798785536
+    },
+    "postprocess": {
+      "pid": 28000,
+      "create_time": 1792473561.8748543,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "postprocess_proposal_job.py",
+        "20261020_wave47_anchored_profiles32",
+        "--producer-pid",
+        "23776"
+      ],
+      "status": "running",
+      "cpu_seconds": 0.59375,
+      "rss_bytes": 96780288
+    },
+    "extra": {
+      "pid": 14244,
+      "create_time": 1792473848.3492732,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "postprocess_anchored_extra_job.py",
+        "20261020_wave47_anchored_profiles32"
+      ],
+      "status": "running",
+      "cpu_seconds": 0.4375,
+      "rss_bytes": 96296960
+    }
+  },
+  "completed_queries": 2,
+  "completed_curves": 71,
+  "last_event": {
+    "event": "curve_ready",
+    "fold": 0,
+    "video": "085047651fea",
+    "representation": "warp2",
+    "window": 4,
+    "negative": "uniform",
+    "elapsed_seconds": 345.1443561000051
+  },
+  "producer_dependencies_unchanged": true,
+  "extra_job_dependencies_unchanged": true,
+  "new_model_forwards": 0,
+  "paid_calls": 0,
+  "scope": "Live identity/CPU/source checks only;no W47 completed performance yet."
+}

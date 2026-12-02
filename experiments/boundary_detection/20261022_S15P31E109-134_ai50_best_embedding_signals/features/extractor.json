@@ -1,0 +1,18 @@
+{
+  "id": "google/embeddinggemma-2",
+  "revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+  "dtype": "bfloat16",
+  "storage_dtype": "float32",
+  "math": "Official-recommended BF16; strict-FP32 parity checked on16 actual frames before full extraction; TF32 allowed for any FP32 operations",
+  "tokens": 280,
+  "batch_size": 32,
+  "processor": "<class 'transformers.models.embedding_gemma2.processing_embedding_gemma2.EmbeddingGemma2Processor'>",
+  "max_soft_tokens": 280,
+  "transformers": "5.20.2",
+  "sentence_transformers": "6.2.0",
+  "input": "full native-resolution RGB, already cropped media; no second ROI/crop/letterbox",
+  "filter": "setpts=PTS-STARTPTS,select='isnan(prev_selected_t)+gte(t,floor(prev_selected_t)+1)',showinfo",
+  "weights_sha256": "197a32965d4b1105faf060417baa899e193fb73cd401f42ec9295234d5553d79",
+  "code_sha256": "4647f6ac98d795aaea4f4d64249ba437a5f5d6a6da0c3c1eb9a73029ed653960",
+  "note": "Original Robotable wrapper absent; official ST implementation, not old-cache bitwise equivalence claim"
+}

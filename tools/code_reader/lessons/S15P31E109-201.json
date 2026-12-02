@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-201",
+  "title": "Spring·DB 카드의 쉬운 설명은 어디서 오나요?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-201",
+  "snapshot": {
+    "head": "6fb8d4ed3d28f5dd03a6e5895f0fd7e2eefd46c1",
+    "dirty": true,
+    "digest": "eae83882060ee640c2c950ace6201a312dfc6c306b91e3d175c259dc624d27ff",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "overview": {
+      "path": "tools/coordination_dashboard/contract_explanations.json",
+      "sha256": "14a98823430fc8f21238194e3393751aa33394a334f05414e4b47ffa9d5c9d5b",
+      "start_line": 3,
+      "end_line": 20
+    },
+    "case": {
+      "path": "tools/coordination_dashboard/contract_explanations.json",
+      "sha256": "14a98823430fc8f21238194e3393751aa33394a334f05414e4b47ffa9d5c9d5b",
+      "start_line": 9,
+      "end_line": 29
+    },
+    "next": {
+      "path": "tools/coordination_dashboard/contract_explanations.json",
+      "sha256": "14a98823430fc8f21238194e3393751aa33394a334f05414e4b47ffa9d5c9d5b",
+      "start_line": 10,
+      "end_line": 29
+    }
+  },
+  "steps": [
+    {
+      "id": "overview",
+      "title": "1. 사용자가 보는 전체 흐름",
+      "source_ids": [
+        "overview"
+      ],
+      "explanation": "사용자 요청부터 결과 확인까지를 쉬운 한국어로 설명하는 데이터입니다. 실제 기능 구현 완료 표시와 구분합니다.",
+      "input": "overview 데이터",
+      "output": "화면 상단의 동작 설명",
+      "reason": "개발 용어를 먼저 몰라도 맥락을 읽게 합니다.",
+      "question": "이 설명이 있으면 API가 구현된 건가요?",
+      "answer": "아니요. 설계 설명입니다.",
+      "next": [
+        "case"
+      ]
+    },
+    {
+      "id": "case",
+      "title": "2. 카드별 동작·예시·용어",
+      "source_ids": [
+        "case"
+      ],
+      "explanation": "case id에 맞춰 무엇을 하는지, 언제 필요한지, 단계, 예시와 용어를 제공합니다. 원본 계약은 덮어쓰지 않습니다.",
+      "input": "C01 등 원본 계약 id",
+      "output": "쉬운 설명 데이터",
+      "reason": "사용자 설명과 개발자 원본을 함께 유지합니다.",
+      "question": "개별 검증 근거도 이 JSON이 만드나요?",
+      "answer": "아니요. 수락 근거는 원본 계약에서 별도로 확인합니다.",
+      "next": [
+        "next"
+      ]
+    },
+    {
+      "id": "next",
+      "title": "3. 다른 카드에도 같은 설명 규격",
+      "source_ids": [
+        "next"
+      ],
+      "explanation": "다른 사례도 같은 설명 필드를 사용합니다. 단순 문장 반복 대신 사례별 상황과 동작 차이를 남깁니다.",
+      "input": "다른 case id",
+      "output": "일관된 카드와 상세 설명",
+      "reason": "가독성과 원본 추적을 함께 유지합니다.",
+      "question": "설명을 고치면 DB도 바뀌나요?",
+      "answer": "이 데이터는 화면 설명이며 DB migration을 수행하지 않습니다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-201",
+    "walkthrough_id": "S15P31E109-201",
+    "snapshot_digest": "eae83882060ee640c2c950ace6201a312dfc6c306b91e3d175c259dc624d27ff"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

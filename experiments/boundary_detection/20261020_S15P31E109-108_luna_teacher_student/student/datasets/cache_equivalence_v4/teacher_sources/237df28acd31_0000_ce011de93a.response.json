@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "job_id": "237df28acd31_0000_ce011de93a",
+  "requested_model": "gpt-6-luna",
+  "actual_model": null,
+  "actual_model_source": "unknown",
+  "segments": [
+    {
+      "start_s": 0,
+      "end_s": 1,
+      "description": "A round pan with scattered droplets rests on the stovetop; no clear cooking action is visible.",
+      "reviewed": false
+    },
+    {
+      "start_s": 1,
+      "end_s": 5,
+      "description": "A hand reaches to and turns the control beside the pan; the pan remains empty of food.",
+      "reviewed": false
+    },
+    {
+      "start_s": 5,
+      "end_s": 8,
+      "description": "An orange flame is visible beneath the pan; no solid ingredients are visible.",
+      "reviewed": false
+    },
+    {
+      "start_s": 8,
+      "end_s": 12,
+      "description": "A cropped green-and-white object is held over the pan as liquid spreads across its center; a thin stream is visible at 11 seconds.",
+      "reviewed": false
+    },
+    {
+      "start_s": 12,
+      "end_s": 30,
+      "description": "The liquid remains spread in the center of the pan over the burner; no further hand, utensil, or food action is visible.",
+      "reviewed": false
+    }
+  ],
+  "boundaries": [
+    {
+      "time_s": 1,
+      "kind": "cooking_event",
+      "confidence": 0.83,
+      "uncertain": false
+    },
+    {
+      "time_s": 5,
+      "kind": "cooking_event",
+      "confidence": 0.76,
+      "uncertain": false
+    },
+    {
+      "time_s": 8,
+      "kind": "cooking_event",
+      "confidence": 0.85,
+      "uncertain": false
+    },
+    {
+      "time_s": 12,
+      "kind": "cooking_event",
+      "confidence": 0.91,
+      "uncertain": false
+    }
+  ],
+  "quality_notes": [
+    "All 32 request frames were readable, SHA-256 verified, and 1280x720; there is no visible scene cut.",
+    "The fixed view shows the pan and stove only; its contents are sparse and the green-and-white item is cropped and unidentified.",
+    "The 1 fps sampling limits event timing to sampled seconds; the burner flame is only intermittently visible below the pan."
+  ],
+  "created_utc": "2026-10-20T07:57:52.769106+00:00"
+}

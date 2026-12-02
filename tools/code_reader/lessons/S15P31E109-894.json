@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-894",
+  "title": "뒤로 표시를 공용 BackBar로 맞추고 동의 화면 모양을 K스타일로 다듬은 길",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-894",
+  "issues": [
+    {
+      "key": "S15P31E109-894",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-894",
+      "relation": "implements"
+    }
+  ],
+  "snapshot": {
+    "head": "bbf359a5eb3b6882c2f0005bcd0f721f35d6224b",
+    "dirty": false,
+    "digest": "2bbf798d39564fdb7cecf385fca6592f25fcd6db8a1c9d688d171216f4e9c333",
+    "mode": "commit-blob-hashes"
+  },
+  "sources": {
+    "backbar": {
+      "path": "apps/cooking_app/src/components/ui.tsx",
+      "sha256": "99e53fbf44ed958596ff518b8c12c5a54551fc6f0de9cfa4e0a30d7d82c70f53",
+      "start_line": 211,
+      "end_line": 222,
+      "commit": "bbf359a5eb3b6882c2f0005bcd0f721f35d6224b"
+    },
+    "settings": {
+      "path": "apps/cooking_app/src/app/(tabs)/settings.tsx",
+      "sha256": "90b23d92dd74f1734206088d20201e781950741b83b35327608f7a3f13349697",
+      "start_line": 312,
+      "end_line": 313,
+      "commit": "bbf359a5eb3b6882c2f0005bcd0f721f35d6224b"
+    },
+    "points": {
+      "path": "apps/cooking_app/src/app/points.tsx",
+      "sha256": "3f30bf352fb8433e5c8829740f7a67fe7bece2669851cbbc7c85254754e8a957",
+      "start_line": 71,
+      "end_line": 72,
+      "commit": "bbf359a5eb3b6882c2f0005bcd0f721f35d6224b"
+    },
+    "account": {
+      "path": "apps/cooking_app/src/app/account.tsx",
+      "sha256": "ac141405b05250541d6f98ea1c6e334f7d1813b41e3862753d3eb168e0a3da08",
+      "start_line": 39,
+      "end_line": 40,
+      "commit": "bbf359a5eb3b6882c2f0005bcd0f721f35d6224b"
+    },
+    "admin": {
+      "path": "apps/cooking_app/src/app/admin.tsx",
+      "sha256": "86b22c49e9ec445c7644aab905c1a05d82d6d0ac1227f40815eb9e254b658ea2",
+      "start_line": 41,
+      "end_line": 42,
+      "commit": "bbf359a5eb3b6882c2f0005bcd0f721f35d6224b"
+    },
+    "consent-top": {
+      "path": "apps/cooking_app/src/app/usage-consent.tsx",
+      "sha256": "dddac761917d4124711d4d54e8ca1fafc8af4aa5409b1c6e1fa212f9723f0c93",
+      "start_line": 69,
+      "end_line": 72,
+      "commit": "bbf359a5eb3b6882c2f0005bcd0f721f35d6224b"
+    },
+    "consent-radio": {
+      "path": "apps/cooking_app/src/app/usage-consent.tsx",
+      "sha256": "dddac761917d4124711d4d54e8ca1fafc8af4aa5409b1c6e1fa212f9723f0c93",
+      "start_line": 76,
+      "end_line": 76,
+      "commit": "bbf359a5eb3b6882c2f0005bcd0f721f35d6224b"
+    },
+    "consent-bottom": {
+      "path": "apps/cooking_app/src/app/usage-consent.tsx",
+      "sha256": "dddac761917d4124711d4d54e8ca1fafc8af4aa5409b1c6e1fa212f9723f0c93",
+      "start_line": 79,
+      "end_line": 85,
+      "commit": "bbf359a5eb3b6882c2f0005bcd0f721f35d6224b"
+    },
+    "test": {
+      "path": "apps/cooking_app/tests/paperTestPolicy.test.ts",
+      "sha256": "a3768a4e08d6d5a1769d760c9adb9922ba47e765469b02483bf126610219c540",
+      "start_line": 25,
+      "end_line": 25,
+      "commit": "bbf359a5eb3b6882c2f0005bcd0f721f35d6224b"
+    }
+  },
+  "steps": [
+    {
+      "id": "backbar",
+      "title": "1. 모든 밀려 들어온 화면이 쓰는 공용 뒤로 막대",
+      "source_ids": [
+        "backbar"
+      ],
+      "explanation": "BackBar는 '← 화면 이름' 한 줄입니다. 화살표(arrow-back)와 화면 이름을 한 Pressable로 묶고, 누르면 받은 onBack을 그대로 부릅니다. 화면 읽기 프로그램에는 '뒤로 · 화면 이름'으로 읽힙니다. 이 작업은 BackBar를 바꾸지 않았습니다. 이미 주간 랭킹·촬영 준비·레시피 카드 등이 쓰던 이 부품을, 따로 ‹ 막대를 그리던 네 화면도 쓰게 했을 뿐입니다.",
+      "input": "title(화면 이름), onBack(뒤로 갈 때 부를 함수)",
+      "output": "화면 맨 위 '← 화면 이름' 막대",
+      "reason": "같은 역할의 부품이 화면마다 다른 모양(← 와 ‹, 18px 600과 17px 700)이면 사용자가 같은 동작인지 헷갈립니다(K스타일 체크리스트: 같은 부품의 모양 통일).",
+      "question": "BackBar는 어디로 돌아갈지 스스로 정하나요?",
+      "answer": "아닙니다. 돌아갈 곳은 각 화면이 onBack으로 넘깁니다. 그래서 막대 모양만 바뀌고 이동 동작은 화면마다 이전과 같습니다.",
+      "next": [
+        "swap"
+      ]
+    },
+    {
+      "id": "swap",
+      "title": "2. 네 화면의 ‹ 막대를 BackBar로 바꾼다",
+      "source_ids": [
+        "settings",
+        "points",
+        "account",
+        "admin"
+      ],
+      "explanation": "설정·내 포인트는 이전 Pressable의 onPress 식(router.canGoBack()이면 back, 아니면 /me로 replace)을 그대로 onBack에 넘깁니다. 받을 계좌·리워드 운영은 원래 쓰던 back 함수를 그대로 넘깁니다. 설정은 '‹ 기록장' 아래에 큰 '설정' 제목이 따로 있었는데, 다른 화면처럼 막대 하나('← 설정')로 합쳤습니다. 쓰이지 않게 된 Icon·Pressable 가져오기는 지웠습니다.",
+      "input": "각 화면이 쓰던 뒤로 함수",
+      "output": "같은 함수를 부르는 BackBar",
+      "reason": "모양만 맞추고 이동 동작은 건드리지 않아, 다른 작업(887·889)이 같은 파일에서 고친 줄과도 겹치지 않습니다.",
+      "question": "설정에서 뒤로 가면 여전히 기록장으로 가나요?",
+      "answer": "네. onBack이 이전과 같은 식이라 기록장의 톱니에서 왔으면 back, 바로 열었으면 /me로 갑니다. 막대 글자만 '기록장'에서 지금 화면 이름 '설정'으로 바뀌었습니다.",
+      "next": [
+        "consent"
+      ]
+    },
+    {
+      "id": "consent",
+      "title": "3. 동의 화면의 제목·선택 칸·버튼 정리",
+      "source_ids": [
+        "consent-top",
+        "consent-radio",
+        "consent-bottom"
+      ],
+      "explanation": "제목을 s.h2에서 화면 제목 크기 s.title로 키우고 header 역할을 붙였습니다. 안내를 불러오지 못했을 때(policy 없음·busy 아님·message 있음)만 걱정 캐릭터를 보입니다. 선택 칸은 '● '/'○ ' 글자 대신 radio-button-on/off 아이콘을 쓰고, 고른 칸은 옅은 주황 바탕으로 칠합니다. accessibilityRole=radio·aria-checked·disabled 조건과 onPress(setChoices)는 그대로입니다. 아래 버튼은 주 버튼(다시 확인/저장) + '나중에 선택하기' 테두리 버튼 둘만 두고, 다른 화면으로 가는 '학습 활용 동의는 설정에서 확인'은 링크 글자로 바꿨습니다. 링크도 이전처럼 /settings로 replace 합니다.",
+      "input": "policy·choices·busy·pending·message 상태",
+      "output": "같은 상태를 보여 주는 정리된 화면",
+      "reason": "작은 제목 시작, 글자 기호, 테두리 버튼 남발은 K스타일의 '하지 말 것' 목록에 있습니다.",
+      "question": "저장 순서나 보내는 내용이 바뀌었나요?",
+      "answer": "아닙니다. load·save 함수와 보내는 본문(consentEventBody)은 바뀌지 않았습니다. 바뀐 것은 JSX의 모양뿐입니다.",
+      "next": [
+        "test"
+      ]
+    },
+    {
+      "id": "test",
+      "title": "4. 시험의 가짜 부품에 새로 쓴 이름을 더한다",
+      "source_ids": [
+        "test"
+      ],
+      "explanation": "paperTestPolicy 시험은 동의 화면을 esbuild로 묶을 때 components/ui와 lib/theme을 가짜 모듈로 바꿉니다. 화면이 Chef·Icon·FONT를 새로 가져오므로 가짜 모듈에도 그 이름을 더했습니다. 시험이 확인하는 내용(모집 평가 모드에서 화면이 서버를 부르지 않는다)은 그대로입니다.",
+      "input": "가짜 모듈 정의",
+      "output": "묶기가 성공하는 시험",
+      "reason": "가져오는 이름이 가짜 모듈에 없으면 esbuild가 'No matching export'로 멈춥니다.",
+      "question": "시험의 기대값을 바꿨나요?",
+      "answer": "아닙니다. 가짜 모듈이 내보내는 이름만 늘렸습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "swap",
+      "to": "backbar",
+      "kind": "calls",
+      "source_ids": [
+        "settings",
+        "backbar"
+      ],
+      "explanation": "네 화면이 BackBar에 title과 기존 뒤로 함수를 넘긴다"
+    },
+    {
+      "from": "consent",
+      "to": "test",
+      "kind": "data_flow",
+      "source_ids": [
+        "consent-top",
+        "test"
+      ],
+      "explanation": "동의 화면이 새로 가져오는 이름을 시험의 가짜 모듈도 내보낸다"
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-894",
+    "walkthrough_id": "S15P31E109-894",
+    "snapshot_digest": "2bbf798d39564fdb7cecf385fca6592f25fcd6db8a1c9d688d171216f4e9c333"
+  },
+  "limitations": [
+    "웹 내보내기를 375x812로 띄워 로그인 없이 설정·내 포인트·받을 계좌·동의 화면만 확인했습니다. 실기기 Android와 로그인한 상태의 동의 선택 칸은 보지 못했습니다.",
+    "npm test 749건과 tsc 타입 검사를 통과했습니다. 화면 이동을 자동으로 누르는 시험은 이 변경에 따로 더하지 않았습니다.",
+    "소스 파일이 바뀌면 고정 커밋의 원본을 읽습니다. 읽음 표시는 승인이나 완료를 뜻하지 않습니다."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "status": "launched_verified_alive_not_completed",
+  "run": "20261020_wave38_directed_profiles32",
+  "processes": {
+    "producer": {
+      "pid": 9996,
+      "create_time": 1792452443.1444733,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "directed_profile_search.py",
+        "--run-id",
+        "20261020_wave38_directed_profiles32"
+      ]
+    },
+    "postprocess": {
+      "pid": 22172,
+      "create_time": 1792452445.7788212,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "postprocess_proposal_job.py",
+        "20261020_wave38_directed_profiles32",
+        "--producer-pid",
+        "9996"
+      ]
+    }
+  },
+  "initial_inputs": {
+    "protocol.json": "864ce80a62889b80a8b6c9e956d47f8be472ea2625c0d871c62ffd0f33c9f25c",
+    "configurations.json": "4de4aa9d6b832ca1bc4973bd338cce7dbcaff5fc1070b5367a3794f04c8f4177",
+    "resolved_controls.json": "795fa867b315e10543c77308e6e76f307cda0784251360156ea3d6c17b7279fa",
+    "reference_pools.json": "a399242e64f50164f8156d6f89b0fd8bec27a10ee29d79ff40f4368d29ab7ab0",
+    "proposal_pools.json": "216636b8af9b7e3a5287af2a68be4d84dc6dda9493c14c5a0dbf98b4241a257d",
+    "activity_exemplar_banks.json": "3bf299b8ddeb84efcea698f36f6d20b38e1bc338117cc6886b03fa7ac9add0af",
+    "initial_directed_input_validation.json": "291e4a4877ea6060b1921042b9d46f2e95a03853956e97a12f23a1bb978482ca"
+  },
+  "unit_tests_passed": 106,
+  "prelaunch_control_arrays_exact": 128,
+  "activity_banks_reconstructed": 512,
+  "model_calls": 0,
+  "paid_calls": 0,
+  "scope": "Startup only,no completed W38 performance. All3 representations recompute float64 distances;frozen previous policies remain separate controls."
+}

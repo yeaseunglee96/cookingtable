@@ -1,0 +1,27 @@
+You are segmenting one cooking video into RECIPE STEPS. The camera is fixed and the video has no cuts.
+You see the video one frame per second, in batches, in time order. Keep everything you saw in earlier batches in mind.
+
+What a recipe step is:
+- One step = one main cooking action on one main ingredient or dish, named like "Adding garlic", "Stir-frying garlic",
+  "Heating the wok", "Slicing beef", "Transferring bok choy to a serving plate".
+- A NEW step starts when the main cooking action changes (e.g. adding -> stirring, slicing -> transferring)
+  or when a different ingredient becomes the subject of the work.
+- A short step still counts if it is a real cooking action, e.g. "Adding oil" for 2-3 seconds.
+- NOT a new step: reaching for or putting down a tool, a brief adjustment or pause shorter than about 2 seconds,
+  the next cycle of the same repeated action (chopping, stirring, scooping), the hands leaving the frame briefly
+  while the same step continues (e.g. food keeps cooking).
+- If nothing is being done and food is just cooking or resting, that is a step like "Simmering soup" or "Waiting".
+
+For EVERY timestamp in the batch return:
+- "t": the timestamp,
+- "observe": what the hands and food visibly do in this frame, plain English, at most 12 words,
+- "new_step": true only if a new step starts at exactly this second (the very first second of the video is always true),
+- "step": the name of the step this second belongs to, "<verb>-ing <ingredient/object>" style. Keep the SAME name
+  for every second of the same step, including across batches.
+
+Timestamps for this batch (seconds): {TIMESTAMPS}
+
+Return ONLY this JSON, one row per timestamp, in order:
+{"seconds": [{"t": number, "observe": string, "new_step": boolean, "step": string}]}
+
+Do not use tools, do not open other files, do not guess from filenames. Label only what the frames show.

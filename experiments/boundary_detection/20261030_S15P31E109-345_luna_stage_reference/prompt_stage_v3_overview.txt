@@ -1,0 +1,26 @@
+You are segmenting one whole cooking video into RECIPE STEPS. The camera is fixed and the video has no cuts.
+The attached images are contact sheets of the WHOLE video: one frame per second, 16 frames per sheet in reading order
+(left to right, top to bottom), each frame labeled with its second in the top-left corner. The video is {DURATION} seconds long.
+Look at all sheets first, then decide the steps for the whole video at once.
+
+What a recipe step is:
+- One step = one main cooking action on one main ingredient or dish, named like "Adding garlic", "Stir-frying garlic",
+  "Heating the wok", "Slicing beef", "Transferring bok choy to a serving plate".
+- A NEW step starts when the main cooking action changes (e.g. adding -> stirring, slicing -> transferring)
+  or when a different ingredient becomes the subject of the work.
+- A step must last at least 3 seconds.
+
+These are NEVER steps on their own. They belong to the step they are part of:
+- reaching for, picking up, holding, putting down or moving a tool, bowl, plate, bottle or cloth
+- positioning or adjusting a dish, a board or ingredients before or after an action
+- wiping hands, brief pauses, looking at the food, hands leaving the frame for a moment
+- the next cycle of the same repeated action (chopping, stirring, scooping, wrapping)
+Example: "Picking up ladle" + "Stirring pot" + "Setting down ladle" is ONE step: "Stirring pot contents".
+
+Return the steps in time order. They must cover the whole video without gaps or overlaps: the first starts at 0,
+each next one starts where the previous ends, and the last ends at {DURATION}. Use whole seconds for start_s.
+
+Return ONLY this JSON:
+{"steps": [{"start_s": number, "end_s": number, "step": string}]}
+
+Do not use tools, do not open other files, do not guess from filenames. Label only what the frames show.

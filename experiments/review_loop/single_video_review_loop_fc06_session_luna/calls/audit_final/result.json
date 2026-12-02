@@ -1,0 +1,28 @@
+{
+  "mappings": [
+    {"event_id":"initial-B00-E01","term_code":"ingredient_addition","mapping_status":"matched","reason":"병의 액체가 팬으로 직접 흘러드는 관찰이며, 물질이 팬에 들어오는 재료 투입 정의에 부합한다. 액체의 종류와 양은 미확정이다."},
+    {"event_id":"initial-B00-E02","term_code":null,"mapping_status":"ambiguous","reason":"팬을 기울이고 돌린 뒤 액체 자국이 남았다는 전후 추론이다. 팬 밖으로 재료가 나갔다는 직접 관찰이 없어 배출로 확정하지 않는다."},
+    {"event_id":"initial-B00-E03","term_code":"ingredient_addition","mapping_status":"matched","reason":"재관찰에서 칼 위 조각을 손으로 팬 쪽에 밀고 조각이 팬 안에 모이는 것이 관찰되어 재료 투입에 부합한다. 조각의 재료는 알 수 없다."},
+    {"event_id":"initial-B00-E04","term_code":"idle_observe","mapping_status":"matched","reason":"관찰 가능한 팬에서 조작 없이 가열되는 구간을 나타낸다. 이는 기록된 구간의 비조작 상태만 뜻한다."},
+    {"event_id":"initial-B00-E05","term_code":"ingredient_addition","mapping_status":"matched","reason":"채소 조각이 팬 안으로 들어오는 것이 직접 관찰되며 재료 투입 정의에 부합한다."},
+    {"event_id":"initial-B00-E06","term_code":"stir_mix","mapping_status":"matched","reason":"도구가 팬 속 채소를 반복해서 밀고 섞는 구간이 직접 관찰된다."},
+    {"event_id":"initial-B01-E01","term_code":"stir_mix","mapping_status":"matched","reason":"도구로 팬 속 채소를 젓고 섞는 구간이다. 표본 사이의 연속성은 별도 쟁점이며 이 구간 라벨만으로 연속성을 확정하지 않는다."},
+    {"event_id":"initial-B01-E02","term_code":null,"mapping_status":"ambiguous","reason":"팬을 기울여 채소가 위로 움직이는 동작은 서술되지만 도구로 내용물을 섞는 정의와 일치한다고 보기 어렵고, 제공된 후보 중 맞는 정의가 없다."},
+    {"event_id":"initial-B01-E03","term_code":null,"mapping_status":"ambiguous","reason":"팬을 기울이며 채소를 뒤집는 동작은 서술되지만 제공된 후보의 재료 투입·젓기·배출 정의로 정당화되지 않는다."},
+    {"event_id":"initial-B02-E01","term_code":"ingredient_addition","mapping_status":"matched","reason":"팬 위에서 양념 재료를 뿌리는 동작으로 서술되어 재료가 팬에 들어오는 투입에 부합한다. 양념의 정체는 미확정이다."},
+    {"event_id":"initial-B02-E02","term_code":null,"mapping_status":"ambiguous","reason":"팬의 재료가 그릇에 보이지 않는다는 전후 비교만으로 옮겨 담았을 가능성을 제시한다. 팬을 떠나 그릇으로 이동하는 직접 근거가 없어 배출로 확정할 수 없다."},
+    {"event_id":"reobserve-B00-E01","term_code":"ingredient_addition","mapping_status":"matched","reason":"재관찰에서 얇은 조각이 칼 위에서 팬 쪽으로 밀리고 팬 안에 조각들이 나타나는 전이가 확인되어 투입에 부합한다. 재료는 식별되지 않는다."},
+    {"event_id":"reobserve-B00-E02","term_code":"stir_mix","mapping_status":"matched","reason":"조리도구가 팬 속 조각들을 밀고 젓는 모습이 여러 프레임에서 직접 관찰된다."},
+    {"event_id":"reobserve-B00-E03","term_code":"stir_mix","mapping_status":"matched","reason":"도구로 팬 속 채소 조각을 움직이는 구간이 관찰되어 젓기·혼합에 부합한다."},
+    {"event_id":"reobserve-B00-E04","term_code":null,"mapping_status":"ambiguous","reason":"도구를 든 손이 팬 위에 있는 정황은 있으나 팬 내용물이 팬 밖으로 이동하는 장면은 관찰되지 않는다. 배출 후보를 뒷받침하지 않는다."},
+    {"event_id":"reobserve-B00-E05","term_code":"stir_mix","mapping_status":"matched","reason":"팬 속 채소 조각을 반복해서 젓고 섞는 동작이 관찰된다. 표본 간 공백을 넘어 끊김 없이 계속됐다고 단정하지 않는다."}
+  ],
+  "issues": [],
+  "resolutions": [
+    {"issue_id":"audit-I01","status":"supported_by_new_observations","reason":"20–30초 재관찰에서 22.5–23초 무렵 칼 위 조각이 팬 쪽으로 이동하고 이후 팬 안에 조각이 모인 것이 관찰되어, 이전에 제기된 조각 유입 전이의 존재를 뒷받침한다. 정확한 첫 유입 순간은 프레임 간에 가려져 있다."},
+    {"issue_id":"audit-I02","status":"unresolved","reason":"105–142.5초 구간에 젓기와 조각 이동을 보여주는 새 표본이 추가되었지만 표본 간 간격이 남아 있어 동작이 중단되거나 다른 조작으로 바뀌지 않았다고 판단할 수 없다."},
+    {"issue_id":"audit-I03","status":"unresolved","reason":"새 관찰은 161–174.5초 구간을 포함하지 않는다. 기존의 성긴 표본만으로 채소 뒤집기 횟수와 전후 젓기의 연속성을 해결할 수 없다."},
+    {"issue_id":"audit-I04","status":"unresolved","reason":"211.5–213.5초 이동 구간에 대한 새 관찰이 없다. 기존 전후 표본은 팬에서 그릇으로의 직접 이동을 보여주지 않아 배출 여부와 팬에 남은 양이 확인되지 않는다."}
+  ],
+  "note":"텍스트 전용 일관성 감사이며 영상의 시각적 사실이나 사람의 수용을 인증하지 않는다. 재료 정체와 양, 표본 간 연속성, 직접 보이지 않는 이동은 미확정으로 남겼다."
+}

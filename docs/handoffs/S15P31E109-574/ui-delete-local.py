@@ -1,0 +1,11 @@
+import os,json,subprocess,hashlib
+from pathlib import Path
+video=Path(os.environ["TEMP"])/"robotable-qa-31s.mp4"
+if not video.exists(): subprocess.run(["ffmpeg","-v","error","-f","lavfi","-i","testsrc2=size=160x284:rate=5:duration=31","-c:v","libx264","-pix_fmt","yuv420p","-movflags","+faststart","-an","-y",str(video)],check=True)
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+ b=p.chromium.launch(channel='msedge',headless=True);page=b.new_page(viewport={'width':360,'height':780});page.route('**/api/**',lambda route:route.abort())
+ page.goto('http://localhost:18974/',wait_until='domcontentloaded');page.get_by_text('화면을 눌러 시작하세요').click();page.get_by_text('건너뛰기',exact=True).click();page.get_by_text('로그인 없이 둘러볼게요').click();page.wait_for_timeout(500)
+ with page.expect_file_chooser() as f:page.get_by_text('찍어 둔 영상 고르기',exact=False).first.click()
+ f.value.set_files(os.path.join(os.environ['TEMP'],'robotable-qa-31s.mp4'));page.wait_for_timeout(1800)
+ page.get_by_text('단계 나누기',exact=True).click();page.wait_for_timeout(4500);page.get_by_text('요리 영상이 맞아요, 직접 나눌게요',exact=True).click();page.wait_for_timeout(1500);page.get_by_label('1단계 단계 1').click();page.get_by_label('1단계 이름').fill('준비');page.get_by_text('여기서 둘로 나누기',exact=True).click();page.get_by_text('레시피 카드 만들기',exact=True).click();page.wait_for_timeout(1200);page.get_by_text('기록장에 저장하기',exact=True).click();page.wait_for_timeout(1500);page.get_by_text('동의 없이 저장',exact=True).click();page.wait_for_timeout(1800);page.get_by_text('이 기록 지우기',exact=True).click();page.wait_for_timeout(300);page.get_by_text('닫기',exact=True).last.click();page.wait_for_timeout(400);assert page.get_by_text('이 기록 지우기',exact=True).count()==1;page.get_by_text('이 기록 지우기',exact=True).click();page.get_by_text('지우기',exact=True).last.click();page.wait_for_url('**/me',timeout=15000);body=page.locator('body').inner_text();assert '모든 기록' in body and '0개' in body;result={'source':'31초 합성 패턴, 격리 브라우저, /api 차단','cancel_preserved':True,'delete_completed':True,'destination':page.url,'record_count_text':'0개','score_after_delete':'220점' if '220점' in body else '다른 값 또는 미확인'};(Path(__file__).parent/'evidence'/'delete-local.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8');print(json.dumps(result,ensure_ascii=False));b.close()

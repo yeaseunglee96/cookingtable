@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-257",
+  "title": "결과 화면 타임라인 끌기는 어떤 코드로 경계를 옮기는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-257",
+  "snapshot": {
+    "head": "73395c4c59a1b52ea76358faaf0d4519e49e6a70",
+    "dirty": true,
+    "digest": "63c0ec603046697dc02a0b50ddf6ace52068bf7ad91808b3b28f0c2c63a3b741",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "rule": {
+      "path": "apps/cooking_app/src/lib/domain.ts",
+      "sha256": "58a48a73321d9f8358142d8666bfe89fa9db993bd03719620bae2f2c66539ec2",
+      "start_line": 51,
+      "end_line": 57
+    },
+    "view": {
+      "path": "apps/cooking_app/src/components/Timeline.tsx",
+      "sha256": "781ce448c34d6f343124e8bb8ac9ba72acbeb2325cb3f15a262161e4fb52f910",
+      "start_line": 21,
+      "end_line": 50
+    }
+  },
+  "steps": [
+    {
+      "id": "rule",
+      "title": "경계 끌기 규칙(순수 함수)",
+      "source_ids": [
+        "rule"
+      ],
+      "explanation": "moveBoundary는 i-1단계 끝과 i단계 시작을 함께 t초로 옮깁니다. 양쪽 단계가 최소 1초를 갖도록 자르고 0.5초 단위로 맞춘 뒤, 바뀐 두 단계에 edited 표시를 남깁니다. 바뀌지 않으면 같은 목록을 돌려줍니다.",
+      "input": "단계 목록, 경계 번호, 시각",
+      "output": "새 단계 목록",
+      "reason": "화면과 상관없는 규칙이라 단위 시험으로 확인합니다(스냅·양끝 제한·첫 단계·변화 없음).",
+      "question": "1초 규칙은 왜?",
+      "answer": "0초짜리 단계가 생기면 학습 데이터로 쓸 수 없기 때문입니다.",
+      "next": [
+        "view"
+      ]
+    },
+    {
+      "id": "view",
+      "title": "타임라인 손잡이 끌기",
+      "source_ids": [
+        "view"
+      ],
+      "explanation": "단계마다 영상 길이 비율로 색 구간을 그리고, 안쪽 경계마다 손잡이를 둡니다. PanResponder가 손잡이를 잡은 위치(x0)에서 끈 거리(dx)를 시간으로 바꿔 moveBoundary를 부르고, 손을 떼면 그 경계로 영상을 옮깁니다. ScrollView 안에서도 제스처를 뺏기지 않게 종료 요청을 거절합니다.",
+      "input": "손가락 이동",
+      "output": "onChange(새 단계), onSeek(시각)",
+      "reason": "1초씩 누르던 버튼보다 빠르고 정확하게 사람 검수 경계를 얻습니다.",
+      "question": "예전 버튼은?",
+      "answer": "그대로 있습니다. 미세 조정에 씁니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "view",
+      "to": "rule",
+      "kind": "calls",
+      "source_ids": [
+        "view",
+        "rule"
+      ],
+      "explanation": "끄는 동안 moveBoundary를 호출합니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-257",
+    "walkthrough_id": "S15P31E109-257",
+    "snapshot_digest": "63c0ec603046697dc02a0b50ddf6ace52068bf7ad91808b3b28f0c2c63a3b741"
+  },
+  "limitations": [
+    "검증: Galaxy S22 실기기에서 12초 촬영 → 결과 화면 타임라인 첫 손잡이를 끌어 경계 0:03→0:06 이동, 두 단계 '고침' 표시 확인. 단위 시험 9/9, tsc 0.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

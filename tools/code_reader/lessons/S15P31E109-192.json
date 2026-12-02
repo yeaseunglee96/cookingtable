@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-192",
+  "title": "설명에서 실제 코드로 이동하는 API는 어떻게 동작하는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-192",
+  "snapshot": {
+    "head": "c68256e99ecfc601aec0e977f484c582cd7bf0d1",
+    "dirty": false,
+    "digest": "d00561da51b9c5bc34b3fe6c5368dfee1296643acc0c48395f0b2a18d2fcc85e",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "entry": {
+      "path": "tools/code_reader/server.py",
+      "sha256": "fd9b2d597c01bcd453d387bf5d4234b4bf1b15ab37a76934fb2ad879994c30d9",
+      "start_line": 106,
+      "end_line": 140
+    },
+    "manifest": {
+      "path": "tools/code_reader/server.py",
+      "sha256": "fd9b2d597c01bcd453d387bf5d4234b4bf1b15ab37a76934fb2ad879994c30d9",
+      "start_line": 60,
+      "end_line": 74
+    },
+    "source": {
+      "path": "tools/code_reader/server.py",
+      "sha256": "fd9b2d597c01bcd453d387bf5d4234b4bf1b15ab37a76934fb2ad879994c30d9",
+      "start_line": 75,
+      "end_line": 89
+    },
+    "screen": {
+      "path": "tools/code_reader/web/app.js",
+      "sha256": "7c5c0b95f20557a6c77e249e44ccf43e0b0f35edd70e00b5717beac5e41c4a1e",
+      "start_line": 8,
+      "end_line": 58
+    }
+  },
+  "steps": [
+    {
+      "id": "entry",
+      "title": "1. 서버가 허용하는 요청",
+      "source_ids": [
+        "entry"
+      ],
+      "explanation": "로컬 HTTP 서버는 Host와 Origin을 확인하고 정해진 API만 처리합니다. 외부 파일 경로를 입력받는 실행 API는 없습니다.",
+      "input": "localhost의 GET 요청",
+      "output": "정적 읽기 화면 또는 JSON 응답",
+      "reason": "코드 열람과 코드 실행 권한을 분리합니다.",
+      "question": "이 API로 파이썬 코드를 실행할 수 있나요?",
+      "answer": "아니요. 등록된 설명과 소스만 읽습니다.",
+      "next": [
+        "manifest"
+      ]
+    },
+    {
+      "id": "manifest",
+      "title": "2. 표준 읽기 지도 로드",
+      "source_ids": [
+        "manifest"
+      ],
+      "explanation": "Jira 키로 등록 JSON을 찾고 manifest와 소스 경로를 검증합니다. 단계는 기능의 의미와 실제 코드 참조를 묶습니다.",
+      "input": "Jira 키",
+      "output": "검증된 walkthrough JSON",
+      "reason": "폴더를 찾는 대신 기능의 읽기 순서를 제공합니다.",
+      "question": "next는 항상 함수 호출인가요?",
+      "answer": "아니요. next는 읽기 순서입니다. 실제 호출은 edges.kind=calls로 별도 표시합니다.",
+      "next": [
+        "source"
+      ]
+    },
+    {
+      "id": "source",
+      "title": "3. 코드 버전 확인 후 줄 반환",
+      "source_ids": [
+        "source"
+      ],
+      "explanation": "등록된 source_id의 파일 해시를 검사합니다. 코드가 바뀌면 409로 중단하고, 일치할 때만 원본 줄 번호를 반환합니다.",
+      "input": "source_id와 고정 SHA-256",
+      "output": "줄 번호·텍스트 또는 source_changed 오류",
+      "reason": "설명과 코드가 서로 다른 버전이 되는 오류를 드러냅니다.",
+      "question": "코드가 바뀌었을 때 줄 번호만 자동 보정해도 되나요?",
+      "answer": "아니요. 설명의 의미까지 바뀔 수 있어 새 해시와 코드를 보고 읽기 지도를 다시 검토해야 합니다.",
+      "next": [
+        "screen"
+      ]
+    },
+    {
+      "id": "screen",
+      "title": "4. 읽기 단계와 실제 코드 표시",
+      "source_ids": [
+        "screen"
+      ],
+      "explanation": "현재 Task215 확장 화면은 파일 탐색·단계 탭·구문 색상을 제공하지만 고정 API와 textContent 경계를 유지합니다. Task192 원래 완료 범위와 구분합니다.",
+      "input": "walkthrough JSON과 source JSON",
+      "output": "설명·입출력·질문·실제 코드가 함께 있는 화면",
+      "reason": "문서와 도구가 같은 표준 자료를 사용합니다.",
+      "question": "읽음 버튼이 Jira를 완료하거나 MR을 승인하나요?",
+      "answer": "아니요. 로컬 브라우저의 학습 진행만 저장합니다. 실제 승인은 사용자와 별도로 확인합니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "entry",
+      "to": "manifest",
+      "kind": "calls",
+      "source_ids": [
+        "entry"
+      ],
+      "explanation": "등록된 키에 대해 load_lesson을 호출합니다."
+    },
+    {
+      "from": "entry",
+      "to": "source",
+      "kind": "calls",
+      "source_ids": [
+        "entry"
+      ],
+      "explanation": "sources 경로의 요청이면 read_source를 호출합니다."
+    },
+    {
+      "from": "screen",
+      "to": "entry",
+      "kind": "http",
+      "source_ids": [
+        "screen"
+      ],
+      "explanation": "브라우저가 GET API로 소스와 설명을 읽습니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-192",
+    "walkthrough_id": "S15P31E109-192",
+    "snapshot_digest": "d00561da51b9c5bc34b3fe6c5368dfee1296643acc0c48395f0b2a18d2fcc85e"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다.",
+    "현재 source는 Task215 추가 renderer를 포함; 원래192 manifest는 Task215 handoff에 보존.",
+    "현재 source는 Task215 추가 renderer를 포함; 원래192 manifest는 Task215 handoff에 보존.",
+    "현재 source는 Task215 추가 renderer를 포함; 원래192 manifest는 Task215 handoff에 보존."
+  ]
+}

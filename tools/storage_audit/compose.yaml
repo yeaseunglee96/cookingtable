@@ -1,0 +1,25 @@
+services:
+  storage-map:
+    build:
+      context: .
+    ports:
+      - "127.0.0.1:${STORAGE_MAP_PORT:-8765}:8080"
+    read_only: true
+    volumes:
+      - type: bind
+        source: ./output
+        target: /app/report
+        read_only: true
+        bind:
+          create_host_path: false
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-B", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/', timeout=3).close()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

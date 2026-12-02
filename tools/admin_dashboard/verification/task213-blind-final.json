@@ -1,0 +1,56 @@
+{
+  "study": "Blind Luna usability observation",
+  "date_local": "2026-10-27",
+  "method": {
+    "view": "Fresh dedicated browser tab at http://127.0.0.1:8875/",
+    "allowed_evidence": "Visible interface and labels only; no product docs, source, prior reviews, or coordination records read",
+    "interactions": [
+      "Opened the first page",
+      "Scrolled to research records",
+      "Expanded the first run's evidence details"
+    ],
+    "viewport": "Existing browser viewport; no override"
+  },
+  "understood": {
+    "current_work": "A research effort asks whether retaining surrounding video context makes AI labels more consistent while not missing short events. The current stage appears to be auditing label provenance and preparing a comparison experiment.",
+    "improvement_target": "Reduce wording inconsistency without losing short events.",
+    "comparable_results": "Two records appear: an existing AI100 provenance audit and a contextual 107-frame AI draft. The screen explicitly says direct quality comparison is unavailable. The audit reports 100 sources, 129 clips, and 8.0209 seconds for JSON/hash/read/aggregation only; this is not inference or end-to-end service time. Contextual draft reports 107 images received, with quality, latency, cost/usage, and resources unmeasured. Neither has human-reviewed truth.",
+    "next_action": "Fix a comparison group using public development videos and measure a visual-based alternative. A visible link leads to local execution observations; another leads to 43 historical records."
+  },
+  "screen_evidence": [
+    "Page title is '현재 연구 Research'; subtitle asks the user to check what is being improved and what evidence informs the next trial.",
+    "Main research card asks '영상의 앞뒤 맥락을 유지하면 AI 라벨이 더 일관될까?' and shows status '라벨 출처 감사 완료 · 비교 실험 준비'.",
+    "Result summary says provenance audit complete for 100 originals and 129 clips; labels remain AI drafts and quality improvement has not been evaluated.",
+    "Next attempt says to fix comparison videos and measure a visual-based alternative.",
+    "Two explanatory cards distinguish current research, local execution, and historical catalog, and say results must not be combined to claim performance improvement.",
+    "Expanded AI100 run row identifies a read-only provenance audit, completed at 2026-10-26T16:32:58.933762+00:00; quality unmeasured and no inference/service E2E. Raw historical usage is available but not normalized; amount null.",
+    "Expanded details show the historical package has no assigned split and downstream development selection is still being verified; sampling 1 fps, core 30 seconds, context 2 seconds; quality_comparable_to_contextual107=false."
+  ],
+  "usability_issues": [
+    {
+      "priority": 1,
+      "issue": "The primary card has a clear research question but does not expose an obvious concrete action to begin the next experiment. '지금 조회' and '기록 새로고침' read like data refresh, not experiment start.",
+      "evidence": "Next action is written as a sentence; visible primary actions are refresh/query and navigation links."
+    },
+    {
+      "priority": 2,
+      "issue": "The page mixes Korean and English labels, abbreviations, and run identifiers, which can interrupt quick scanning for a new reader.",
+      "evidence": "Examples include Research, Operations, S15P31E109-193, local-owner-export-snapshot, AI100, JSON, OPS, and B2C adjacent terminology."
+    },
+    {
+      "priority": 3,
+      "issue": "Important caveats and provenance details are collapsed behind disclosure rows. A new user can miss why the audit's 8-second figure is not model speed or why results cannot be compared.",
+      "evidence": "Run details are behind '실행 1건 · 조건·측정값·출처 펼치기'; the main card's hypothesis/source scope is collapsed."
+    },
+    {
+      "priority": 4,
+      "issue": "The two records are visible in sequence but have no compact side-by-side comparison; repeated metric labels and '미측정' values require scanning down the page.",
+      "evidence": "Each record separately lists quality, latency, cost/usage, label trust, and resources; explanatory text says quality improvement cannot be calculated."
+    }
+  ],
+  "limitations": [
+    "This is one screen-only session with no task completion trial or interview.",
+    "The visible interface identifies a local owner export snapshot and says API observation is not connected; freshness beyond the displayed snapshot could not be confirmed.",
+    "The interpretation is limited to visible interface language and does not infer intended behavior beyond displayed labels and links."
+  ]
+}

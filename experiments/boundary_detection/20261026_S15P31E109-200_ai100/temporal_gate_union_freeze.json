@@ -1,0 +1,87 @@
+{
+  "at": "2026-10-26T04:56:07.259979+00:00",
+  "jira": "S15P31E109-200",
+  "question": "Do isolated18D score spikes cause avoidable extra candidates: can minimum-neighborhood-score persistence filter prior additions while maintaining its validationP/R and strictly improvingF1?",
+  "motivation": "1170D family failed; train-only qualitative observations include repeated movements and local activity changes. Neither proves a persistence gate will help; brief genuine boundaries may be lost.",
+  "rule": "Freeze selected18D lambda.01/peakthreshold.65 and every resulting added candidate. Keep every originalMobile prediction. Retain an old added candidate only if min(raw18Dscore[i-k:i+k+1])>=gate threshold. No re-peaking/NMS/newcandidates/deletionofMobile.",
+  "configs": [
+    {
+      "radius": 1,
+      "gate_threshold": 0.2
+    },
+    {
+      "radius": 1,
+      "gate_threshold": 0.35
+    },
+    {
+      "radius": 1,
+      "gate_threshold": 0.5
+    },
+    {
+      "radius": 1,
+      "gate_threshold": 0.65
+    },
+    {
+      "radius": 1,
+      "gate_threshold": 0.8
+    },
+    {
+      "radius": 2,
+      "gate_threshold": 0.2
+    },
+    {
+      "radius": 2,
+      "gate_threshold": 0.35
+    },
+    {
+      "radius": 2,
+      "gate_threshold": 0.5
+    },
+    {
+      "radius": 2,
+      "gate_threshold": 0.65
+    },
+    {
+      "radius": 2,
+      "gate_threshold": 0.8
+    },
+    {
+      "radius": 3,
+      "gate_threshold": 0.2
+    },
+    {
+      "radius": 3,
+      "gate_threshold": 0.35
+    },
+    {
+      "radius": 3,
+      "gate_threshold": 0.5
+    },
+    {
+      "radius": 3,
+      "gate_threshold": 0.65
+    },
+    {
+      "radius": 3,
+      "gate_threshold": 0.8
+    }
+  ],
+  "selection": "validation19 common support only;P>=selected18DunionP,R>=itsR,F1>itsF1;highestF1,lowerFP,feweradded,largerradius,highergatethreshold. None feasible=>no new selected gate; preserve prior research policy and operatingMobile.",
+  "support": "Same common i-11..i+8. Parent18D own support i-4..i+3 plus radius<=3 fits i-7..i+6 inside common; full-valid/closed guard thus still applies. Boundary support/sample/reference counts unchanged; point-valid refs remainFN denominator;1/3/5s one-to-one max matching.",
+  "scope": "Initial125/96originals;train106descriptiveafterselection,validation19onlychoice;historical4 feature/target/score/selection/evalexcluded,sharedguardJSONparsedwhole;officialfinal6unknown;unreviewedAIonly.",
+  "budget": "15fixed policies,zero newoptimizer/encoder/decode/download/API/paid/environment/server;STOPbetweenpolicies,do not widen after outcomes.",
+  "exposure": "fourth family adds15 to three-family45=60 policies for these4families only; repeatedvalidation19,not independent evaluation or whole-project count.",
+  "source_sha256": {
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/temporal_gate_union.py": "79fa7c25b15ace1d0b48f79b01db888e69ba52b1ab413b9fc5f3c61f74ca1853",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/linear_union.py": "86ff87a71c699d5eee547e60b579ba360333ecf85409fc92d5b336fa30c6decb",
+    "experiments/boundary_detection/20261026_S15P31E109-200_ai100/compare.py": "c62be325ecb7acc255695406586dfaea6745578317ef05dab22d41a7d79a4b5c",
+    "experiments/boundary_detection/20261022_S15P31E109-134_ai50_best_embedding_signals/ai50_model.py": "082c296ba3559b5da329ed3f5a136b7728376ab4b2fa31b7be81fe949159e9bf",
+    "experiments/boundary_detection/20261022_S15P31E109-134_ai50_best_embedding_signals/ai50_evaluate.py": "e7454a940a3fd80473886c0c151da960e466faf220ec2b4dba323557c1bb737b"
+  },
+  "parent_predictions_sha256": "dd467479a94df7c0e7d5e67b341918e9b2207c6235d9d49c1491f8d54e3c61f3",
+  "parent_results_sha256": "39f64354cea447f2e4280cf8695178ac654ee164aa61abe30f278de55a3b43ae",
+  "score_file_sha256": "b44a06e4880dca662b7975f3ed8c798d3270c728ca7b7ded03f5f381e2369cab",
+  "baseline_sha256": "a8dad8a4aac83ec559df4280d8cf922aab5c6eb5bbc17ed4ae57b5249ba8949b",
+  "paid_calls": 0,
+  "promotion_allowed": false
+}

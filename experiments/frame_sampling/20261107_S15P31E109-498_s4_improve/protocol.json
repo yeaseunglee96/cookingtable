@@ -1,0 +1,43 @@
+{
+  "jira": "S15P31E109-498",
+  "created_before_gpu_run": true,
+  "human_reviewed": false,
+  "source": "AI100 user-authorized AI pseudo labels",
+  "train": 36,
+  "dev_select": 6,
+  "confirmation_exposed": 4,
+  "final18_used": false,
+  "initial_adapter": "s4train497/20261106_v5/out/train/ckpt_ep2",
+  "changed": [
+    "same S3, left context 12->60s",
+    "salient observed facts max8, 240chars; critical add/pour/transfer/season/coat before utensil handling",
+    "train core offsets0/120, all timestamps retained",
+    "continued LoRA training 2epochs lr5e-5",
+    "all compared arms max24 boundaries, output2400tokens",
+    "one S4-only missing-critical retry per core; preserve initial and retry outputs"
+  ],
+  "primary_comparison": "previous ep2 and new ep1/ep2 with identical updated prompt/schema/context; initial outputs before feedback",
+  "checkpoint_selection": "on dev first6 initial outputs: new candidates require boundary F1±5 >= previous adapter minus0.02; include previous adapter as retention candidate, choose highest localized exact-critical-support coverage, then F1±5, then previous adapter, then ep1. No confirmation selection.",
+  "secondary": "bounded-feedback vs initial on same model; raw omission and support checks, not recipe semantic accuracy",
+  "feedback_acceptance": "fewer core-wide missing critical facts and no unsupported exact clauses; 1 retry max; never promote reach->season; primary score uses initial only",
+  "budget_prior_usd": 11.820677072722091,
+  "budget_cap_usd": 20,
+  "reserve_usd": 2,
+  "max_run_minutes": 40,
+  "absolute_cutoff_utc": "2026-11-07T04:30:00Z",
+  "no_new_s3_calls": true,
+  "no_new_large_model_calls": true,
+  "failures": "never excluded; failed clip zero support, zero matched boundary F1",
+  "gpu": "NVIDIA RTX A4500",
+  "gpu_vram_gib": 20,
+  "quoted_hourly_usd": 0.25,
+  "reserved_hourly_usd": 0.35,
+  "max_train_seconds": 1500,
+  "actual_gpu_fallback": {
+    "v1": "A4500 unavailable at creation; no Pod allocated",
+    "v2": "NVIDIA RTX PRO 4000 Blackwell",
+    "quoted_hourly_usd": 0.57,
+    "reserved_hourly_usd": 0.65,
+    "max_minutes": 40
+  }
+}

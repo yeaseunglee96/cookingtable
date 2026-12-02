@@ -1,0 +1,56 @@
+{
+  "_note": "JSON is valid YAML; kept JSON so run.py needs only the standard library.",
+  "jira": "S15P31E109-98",
+  "base_simulator": "experiments/frame_sampling/20261020_S15P31E109-94_s2_oracle_budget",
+  "grid_step_s": 0.5,
+  "score_sources": {
+    "w35_density": {
+      "cohort": "all32",
+      "from": "base simulator S1 candidates (S15P31E109-90 W35 cross-fitted boundary_f1 predictions, times only)",
+      "kernel_sigma_s": 2.0
+    },
+    "lf_rank": {
+      "cohort": "all32",
+      "from": "experiments/boundary_detection/20261019_label_frequency_benchmark/runs/20261019_fixed_labels_v1/predictions.json",
+      "budget_key": "12",
+      "methods": ["lab_tw5", "hsv_tw5", "pmsc_full_w5", "gray_adjacent"],
+      "order_evidence": "label_frequency run.py:146 selects by descending score with spacing suppression, so list order is score rank",
+      "kernel_sigma_s": 2.0
+    },
+    "signal": {
+      "cohort": "sub13",
+      "from": "experiments/boundary_detection/20261016_S15P31E109-31_weekend/runs/20261016_initial/signals/<id>.npz (2 fps curves)",
+      "methods": ["lab_tw5", "hsv_tw5", "pmsc_full_w5", "gray_adjacent"]
+    }
+  },
+  "features_for_placement": {
+    "cohort": "sub13",
+    "lab15": "weekend features/<id>.npz full_features[:, :15], robust-scaled per video",
+    "full35": "weekend features/<id>.npz full_features, robust-scaled per video",
+    "dino": "weekend embedding/<id>.npz dino_mean (L2-normalised)"
+  },
+  "strategies": {
+    "reference": {"uniform_fps": [0.25, 0.5, 1], "adaptive_s1_floor_s": 8},
+    "its": {"alpha": [0, 0.5, 1, 2, 3], "frames_per_min": [15, 20, 25, 30], "floor_s": [0, 16]},
+    "its_refine": {"alpha": [1, 2], "frames_per_min": [10, 15], "floor_s": [16], "refine_to_s": 1},
+    "ada": {"threshold": [0.05, 0.1, 0.2, 0.3], "frames_per_min": [15, 20, 25, 30], "min_gap_s": 1.0},
+    "stop_interval": {"floor_s": 8, "refine_to_s": [1, 2, 4, 8], "placement": ["midpoint", "lab15", "full35", "dino"]},
+    "safety_net": {
+      "_added_in": "run 20261020_v2; v1 ran without this block",
+      "floor_s": 8, "refine_to_s": 1,
+      "s1_window": [[0, 1], [1, 1], [2, 1]],
+      "its_alpha": [1, 2, 3],
+      "its_extra_frames_per_min": [2, 4, 6, 8, 10]
+    }
+  },
+  "noise": {
+    "misread_rate": 0.1,
+    "seeds": [0, 1, 2],
+    "predeclared_strategies": [
+      "reference adaptive+S1 floor8s →1s",
+      "reference uniform 0.5fps",
+      "its w35_density a1 25f/min floor16s",
+      "ada w35_density thr0.1 25f/min"
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+package com.robotable.service;
+
+import com.nimbusds.jose.JOSEObjectType;
+import com.nimbusds.jose.JWSAlgorithm;
+import com.nimbusds.jose.JWSHeader;
+import com.nimbusds.jose.crypto.MACSigner;
+import com.nimbusds.jose.crypto.RSASSASigner;
+import com.nimbusds.jose.jwk.JWKSet;
+import com.nimbusds.jose.jwk.RSAKey;
+import com.nimbusds.jose.jwk.gen.RSAKeyGenerator;
+import com.nimbusds.jwt.JWTClaimsSet;
+import com.nimbusds.jwt.PlainJWT;
+import com.nimbusds.jwt.SignedJWT;
+import com.sun.net.httpserver.HttpServer;
+import io.zonky.test.db.postgres.embedded.EmbeddedPostgres;
+import org.junit.jupiter.api.*;
+import org.springframework.boot.builder.SpringApplicationBuilder;
+import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.jdbc.core.JdbcTemplate;
+
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.time.Instant;
+import java.util.*;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * prod-jwt profile against a loopback JWKS and disposable PostgreSQL16. Tokens follow the login token
+ * contract draft v0.1 (team agreement pending); signing keys exist only inside this test.
+ */
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+class CrossAuthServiceTest {
+    static final String ISS = "https://k15e109.p.ssafy.io/api/auth";
+    EmbeddedPostgres pg;
+    ConfigurableApplicationContext app;
+    HttpServer jwks;
+    String base;
+    RSAKey key, stranger, localTestKey;
+    final HttpClient client = HttpClient.newHttpClient();
+    final String alice = UUID.randomUUID().toString(), bob = UUID.randomUUID().toString();
+
+    @BeforeAll void start() throws Exception {
+        // LOCAL CROSS-CHECK ONLY (not committed): JWKS and tokens made by auth-service's real signing code
+        byte[] body = Files.readAllBytes(java.nio.file.Path.of(System.getProperty("xdir"), "jwks.json"));
+        jwks = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
+        jwks.createContext("/api/auth/.well-known/jwks.json", x -> {
+            x.getResponseHeaders().add("Content-Type", "application/json");
+            x.sendResponseHeaders(200, body.length); x.getResponseBody().write(body); x.close();
+        });
+        jwks.start();
+        pg = EmbeddedPostgres.builder().setPort(0).setServerConfig("listen_addresses", "127.0.0.1").start();
+        new JdbcTemplate(pg.getPostgresDatabase()).execute("CREATE DATABASE robotable_service_task283");
+        app = new SpringApplicationBuilder(Application.class).profiles("prod-jwt").run(
+            "--server.port=0", "--spring.datasource.url=jdbc:postgresql://127.0.0.1:" + pg.getPort() + "/robotable_service_task283",
+            "--spring.datasource.username=postgres", "--spring.datasource.password=",
+            "--service.artifact-root=" + Files.createTempDirectory("robotable-task283-"), "--spring.main.banner-mode=off",
+            "--service.auth.jwks-uri=http://127.0.0.1:" + jwks.getAddress().getPort() + "/api/auth/.well-known/jwks.json");
+        base = "http://127.0.0.1:" + app.getEnvironment().getProperty("local.server.port");
+    }
+
+    @AfterAll void stop() throws Exception { if (app != null) app.close(); if (pg != null) pg.close(); if (jwks != null) jwks.stop(0); }
+
+    int call(String token, String method, String path, String json) throws Exception {
+        var b = HttpRequest.newBuilder(URI.create(base + path)).header("Content-Type", "application/json")
+            .header("Idempotency-Key", UUID.randomUUID().toString());
+        if (token != null) b.header("Authorization", "Bearer " + token);
+        b.method(method, json == null ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofString(json));
+        return client.send(b.build(), HttpResponse.BodyHandlers.discarding()).statusCode();
+    }
+
+    String create(String token) throws Exception {
+        var r = client.send(HttpRequest.newBuilder(URI.create(base + "/api/v1/requests")).header("Content-Type", "application/json")
+            .header("Idempotency-Key", UUID.randomUUID().toString()).header("Authorization", "Bearer " + token)
+            .POST(HttpRequest.BodyPublishers.ofString("{\"input_ref\":\"fixture:sample-v1\"}")).build(), HttpResponse.BodyHandlers.ofString());
+        assertEquals(201, r.statusCode(), r.body());
+        var m = java.util.regex.Pattern.compile("\"request_id\"\\s*:\\s*\"([0-9a-f-]{36})\"").matcher(r.body());
+        assertTrue(m.find(), r.body());
+        return m.group(1);
+    }
+
+    @Test void authServiceTokensPassRequestServiceProdJwt() throws Exception {
+        var d = java.nio.file.Path.of(System.getProperty("xdir"));
+        String a = Files.readString(d.resolve("token_a.txt")).trim(), b = Files.readString(d.resolve("token_b.txt")).trim();
+        String id = create(a);
+        assertEquals(200, call(a, "GET", "/api/v1/requests/" + id, null));
+        assertEquals(404, call(b, "GET", "/api/v1/requests/" + id, null));
+        String tampered = a.substring(0, a.length() - 4) + (a.endsWith("AAAA") ? "BBBB" : "AAAA");
+        assertEquals(401, call(tampered, "GET", "/api/v1/requests/" + id, null));
+        assertEquals(401, call(null, "GET", "/api/v1/requests/" + id, null));
+    }
+}

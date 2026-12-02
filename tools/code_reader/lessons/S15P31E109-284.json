@@ -1,0 +1,367 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-284",
+  "title": "로그인 담당은 어떻게 카카오·구글 로그인을 받아 토큰을 만들고, 갱신 토큰 도난을 막는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-284",
+  "snapshot": {
+    "head": "9c40fcc7d4ec9d9ac26571022b736556eb547206",
+    "dirty": false,
+    "digest": "71df6eb4b88fa85909f2b0780de151be50e3aaa0919e139e62ac21e2d6f08916",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "keys": {
+      "path": "services/auth-service/src/main/java/com/robotable/auth/SigningKeys.java",
+      "sha256": "a49c1d789b647ee2bad2a0dbe40379af4984125a7ddf3e11872a616ff2dcad94",
+      "start_line": 36,
+      "end_line": 66
+    },
+    "issue": {
+      "path": "services/auth-service/src/main/java/com/robotable/auth/TokenIssuer.java",
+      "sha256": "6c003261a010357fe0d523899154f3cb6409d5c1e49b583e3368ff153e5ffbcb",
+      "start_line": 43,
+      "end_line": 57
+    },
+    "login": {
+      "path": "services/auth-service/src/main/java/com/robotable/auth/Sessions.java",
+      "sha256": "1e984e70ea62403805322cb32fee632b2a4740f93ba56b04bee2b2a75156629f",
+      "start_line": 52,
+      "end_line": 60
+    },
+    "rotate": {
+      "path": "services/auth-service/src/main/java/com/robotable/auth/Sessions.java",
+      "sha256": "1e984e70ea62403805322cb32fee632b2a4740f93ba56b04bee2b2a75156629f",
+      "start_line": 63,
+      "end_line": 78
+    },
+    "start": {
+      "path": "services/auth-service/src/main/java/com/robotable/auth/Sessions.java",
+      "sha256": "1e984e70ea62403805322cb32fee632b2a4740f93ba56b04bee2b2a75156629f",
+      "start_line": 90,
+      "end_line": 98
+    },
+    "api": {
+      "path": "services/auth-service/src/main/java/com/robotable/auth/AuthApi.java",
+      "sha256": "47cbba818bdab8a200e48d96fef5022f1e290818ebc5989bcdc84c4bec4bfa7b",
+      "start_line": 41,
+      "end_line": 87
+    },
+    "schema": {
+      "path": "services/auth-service/src/main/resources/db/migration/V1__auth_service.sql",
+      "sha256": "dfb9de970c5b77fb42e843e521f83c183531979a1e43427dd1a44998cd3634ac",
+      "start_line": 1,
+      "end_line": 26
+    },
+    "test": {
+      "path": "services/auth-service/src/test/java/com/robotable/auth/AuthServiceIntegrationTest.java",
+      "sha256": "fe9e88a68bd7f4b26d80c521a70cb65a40f57455da4ef42ff2c1bb56e62e6196",
+      "start_line": 95,
+      "end_line": 135
+    },
+    "oauth-start": {
+      "path": "services/auth-service/src/main/java/com/robotable/auth/OAuthLogin.java",
+      "sha256": "890ac6500be45c4f279b787fd2b1a004212824a48b068d3dfe8af81ae9ada2fa",
+      "start_line": 70,
+      "end_line": 93
+    },
+    "oauth-callback": {
+      "path": "services/auth-service/src/main/java/com/robotable/auth/OAuthLogin.java",
+      "sha256": "890ac6500be45c4f279b787fd2b1a004212824a48b068d3dfe8af81ae9ada2fa",
+      "start_line": 96,
+      "end_line": 125
+    },
+    "oauth-exchange": {
+      "path": "services/auth-service/src/main/java/com/robotable/auth/OAuthLogin.java",
+      "sha256": "890ac6500be45c4f279b787fd2b1a004212824a48b068d3dfe8af81ae9ada2fa",
+      "start_line": 128,
+      "end_line": 169
+    },
+    "oauth-test": {
+      "path": "services/auth-service/src/test/java/com/robotable/auth/OAuthLoginIntegrationTest.java",
+      "sha256": "5c171c1e60527c7aef19cac2371f7f9817cb1bd527451a6f1ecdcb3df832f3cb",
+      "start_line": 127,
+      "end_line": 155
+    },
+    "schema2": {
+      "path": "services/auth-service/src/main/resources/db/migration/V2__oauth_attempt.sql",
+      "sha256": "b72d03eafe581516d816374eb5eae9ddef0bc3e55caf52a105cee41f60bd444b",
+      "start_line": 1,
+      "end_line": 10
+    }
+  },
+  "steps": [
+    {
+      "id": "keys",
+      "title": "서명 키를 읽고 kid를 붙인다",
+      "source_ids": [
+        "keys"
+      ],
+      "explanation": "서버의 PKCS#8 PEM 파일에서 RSA 개인키를 읽어 2048비트 이상인지 확인하고, 공개키를 다시 만들어 RFC 7638 지문 앞 16자를 kid로 붙입니다. 키를 바꾸는 동안에는 이전 키의 공개키도 JWKS에 함께 올립니다.",
+      "input": "AUTH_SIGNING_KEY_FILE(, AUTH_PREVIOUS_KEY_FILE)",
+      "output": "서명용 RSAKey, 공개키만 담은 JWKS",
+      "reason": "같은 키는 늘 같은 kid, 새 키는 다른 kid라 검사하는 쪽이 kid로 키를 고를 수 있습니다.",
+      "question": "개인키가 밖으로 나갈 수 있나요?",
+      "answer": "jwks()는 toJSONObject(true)로 공개 값만 내보내고, 시험이 d·p·q 같은 개인 값이 없는지 확인합니다.",
+      "next": [
+        "issue"
+      ]
+    },
+    {
+      "id": "issue",
+      "title": "약속 v0.1대로 접근 토큰을 서명한다",
+      "source_ids": [
+        "issue"
+      ],
+      "explanation": "iss·aud(두 서비스)·sub(owner_id UUID)·roles(CUSTOMER)·iat·exp(1시간)·jti를 넣고 RS256과 kid로 서명합니다. 이름·이메일은 넣지 않습니다.",
+      "input": "owner_id",
+      "output": "JWT 문자열과 만료 초",
+      "reason": "효준님 시험 도구(tools/auth_token_fixture)와 같은 claim 모양이라 request-service 운영 검사와 바로 맞습니다.",
+      "question": "시각은 왜 초 단위로 자르나요?",
+      "answer": "JWT의 iat·exp는 초 단위라, 자른 값으로 계산해야 exp−iat가 정확히 3600이 됩니다.",
+      "next": [
+        "login"
+      ]
+    },
+    {
+      "id": "login",
+      "title": "카카오·구글 계정을 owner_id에 잇는다",
+      "source_ids": [
+        "login",
+        "schema"
+      ],
+      "explanation": "provider와 provider 계정 번호로 owner_link를 찾고, 없으면 새 UUID로 만듭니다(ON CONFLICT로 한 번에). 이미 있으면 마지막 로그인 시각만 바꿉니다. 그 뒤 새 로그인 묶음(family)을 시작합니다.",
+      "input": "provider, provider_subject(콜백에서 받은 값)",
+      "output": "owner_id, 접근 토큰, 갱신 토큰",
+      "reason": "provider 번호는 이 표 밖으로 나가지 않고, 토큰에는 우리 UUID만 들어갑니다.",
+      "question": "동시에 두 번 로그인하면 owner가 둘 생기나요?",
+      "answer": "기본 키(provider, provider_subject)와 ON CONFLICT 덕분에 한 계정에는 owner가 하나만 생깁니다.",
+      "next": [
+        "start"
+      ]
+    },
+    {
+      "id": "start",
+      "title": "갱신 토큰을 만들고 해시만 저장한다",
+      "source_ids": [
+        "start"
+      ],
+      "explanation": "32바이트 난수를 base64url로 만든 갱신 토큰을 응답에만 담고, DB에는 SHA-256과 family·owner·만료(14일)만 저장합니다.",
+      "input": "owner_id, family_id",
+      "output": "갱신 토큰 원문(응답), 해시 행(DB)",
+      "reason": "DB가 새어 나가도 해시로는 로그인을 이어 갈 수 없습니다.",
+      "question": "난수는 충분한가요?",
+      "answer": "SecureRandom 256비트라 추측할 수 없고, 해시는 원문 전체에 대해 계산합니다.",
+      "next": [
+        "rotate"
+      ]
+    },
+    {
+      "id": "rotate",
+      "title": "갱신마다 회전하고, 재사용이면 로그인 전체를 끊는다",
+      "source_ids": [
+        "rotate"
+      ],
+      "explanation": "해시로 행을 잠그고(FOR UPDATE) 끊겼거나 만료됐으면 거절합니다. 이미 회전된 토큰이 다시 오면 family 전체를 끊고 거절합니다. 정상이면 지금 토큰을 회전 처리하고 같은 family로 새 토큰을 줍니다.",
+      "input": "갱신 토큰 원문",
+      "output": "새 접근 토큰·새 갱신 토큰 또는 InvalidRefreshToken",
+      "reason": "도둑맞은 복사본과 진짜 앱이 둘 다 계속 쓸 수 없게 합니다(OAuth 2.0 Security BCP의 refresh token rotation).",
+      "question": "거절했는데 family 폐기가 되돌려지지 않나요?",
+      "answer": "@Transactional(noRollbackFor = InvalidRefreshToken)이라 예외를 던져도 폐기는 저장됩니다. 시험이 두 토큰 모두 401인 것으로 확인합니다.",
+      "next": [
+        "api"
+      ]
+    },
+    {
+      "id": "api",
+      "title": "HTTP 주소와 쿠키·본문 두 가지 전달",
+      "source_ids": [
+        "api"
+      ],
+      "explanation": "JWKS는 5분 캐시로 공개합니다. 갱신·로그아웃은 웹이면 robotable_rt 쿠키(HttpOnly·Secure·SameSite=Strict·Path=/api/auth), 휴대폰이면 JSON 본문으로 받습니다. 웹 응답 본문에는 갱신 토큰을 넣지 않고, 실패는 모두 같은 401입니다.",
+      "input": "쿠키 또는 {refresh_token}",
+      "output": "{access_token, token_type, expires_in}(+휴대폰은 refresh_token)",
+      "reason": "페이지 스크립트가 갱신 토큰을 못 보게 하고, 다른 사이트가 쿠키를 보낼 수 없게 합니다.",
+      "question": "왜 실패 이유를 안 알려 주나요?",
+      "answer": "없음·만료·폐기·재사용을 구분해 주면 토큰을 훔친 쪽이 상태를 알아낼 수 있어서 한 가지 답만 줍니다.",
+      "next": [
+        "test"
+      ]
+    },
+    {
+      "id": "test",
+      "title": "독립 검사기로 결과를 확인한다",
+      "source_ids": [
+        "test"
+      ],
+      "explanation": "시험은 임시 PostgreSQL과 임시 키로 서비스를 띄우고, Spring Security NimbusJwtDecoder가 우리 JWKS 주소에서 공개키를 받아 토큰을 검사합니다. 회전·재사용·쿠키·로그아웃·해시 저장·키 교체까지 8개입니다.",
+      "input": "실제 HTTP 응답",
+      "output": "통과/실패",
+      "reason": "서명한 코드로 스스로 검사하면 같은 실수를 놓칠 수 있어, request-service와 같은 종류의 검사기를 씁니다.",
+      "question": "request-service 운영 검사까지 통과했나요?",
+      "answer": "교차 확인으로 통과했습니다(services/auth-service/crosscheck/). 이어서 카카오·구글 로그인 흐름을 봅니다.",
+      "next": [
+        "oauth-start"
+      ]
+    },
+    {
+      "id": "oauth-start",
+      "title": "로그인 시작: state·PKCE를 만들고 카카오·구글로 보낸다",
+      "source_ids": [
+        "oauth-start",
+        "schema2"
+      ],
+      "explanation": "무작위 state와 PKCE verifier를 만들어 state는 해시로, verifier는 그대로 oauth_attempt에 10분 둡니다. 같은 state를 이 브라우저에만 HttpOnly·SameSite=Lax 쿠키로 주고, 카카오·구글에는 verifier의 SHA-256(S256)만 보냅니다. return_to는 /app/ 아래 경로만 받습니다.",
+      "input": "GET /api/auth/oauth2/authorization/{provider}?return_to=/app/...",
+      "output": "302 → 카카오·구글 로그인 화면, state 쿠키",
+      "reason": "남의 브라우저로 로그인을 끝내게 하는 공격(login CSRF)과 code 가로채기를 막습니다.",
+      "question": "쿠키를 왜 Lax로 두나요?",
+      "answer": "카카오·구글이 다른 사이트에서 브라우저를 되돌려 보내는 top-level GET이라 Strict면 쿠키가 빠집니다. Lax는 이 경우만 보내고, 경로도 콜백 하나로 좁혔습니다.",
+      "next": [
+        "oauth-callback"
+      ]
+    },
+    {
+      "id": "oauth-callback",
+      "title": "콜백: state를 한 번만 쓰고 owner_id로 잇는다",
+      "source_ids": [
+        "oauth-callback"
+      ],
+      "explanation": "주소의 state와 브라우저 쿠키가 같고 DB에 아직 남아 있을 때만 받습니다(DELETE … RETURNING으로 읽자마자 지워 재사용 불가). 그다음 code를 계정 번호로 바꾸고 Sessions.login으로 owner_id·갱신 쿠키를 만든 뒤 /app/...으로 돌려보냅니다. 실패는 모두 /app/?login=failed 하나입니다.",
+      "input": "code, state, state 쿠키",
+      "output": "302 /app/... + robotable_rt 쿠키",
+      "reason": "브라우저에는 우리 갱신 쿠키만 남고, 앱은 /token/refresh로 접근 토큰을 받습니다.",
+      "question": "실패 이유는 어디서 보나요?",
+      "answer": "서버 기록에 oauth login failed 뒤로 카카오 오류 코드(예: KOE010)만 남깁니다. code·토큰·계정 번호는 쓰지 않습니다.",
+      "next": [
+        "oauth-exchange"
+      ]
+    },
+    {
+      "id": "oauth-exchange",
+      "title": "code를 서버끼리 바꿔 계정 번호만 읽는다",
+      "source_ids": [
+        "oauth-exchange"
+      ],
+      "explanation": "client_id·client_secret·redirect_uri·code·code_verifier로 토큰을 받고, 그 토큰으로 사용자 정보에서 계정 번호(카카오 id, 구글 sub)만 읽습니다. 카카오·구글 토큰은 저장하지 않고 버립니다. 실패 응답은 error·error_code 필드만 남깁니다.",
+      "input": "provider 설정, code, verifier",
+      "output": "계정 번호 문자열",
+      "reason": "개인정보를 최소로 받고(카카오 동의항목 없음, 구글 openid만), 다른 회사 토큰을 쌓아 두지 않습니다.",
+      "question": "카카오가 PKCE를 받나요?",
+      "answer": "받습니다. 2026-10-28 실제 카카오 로그인이 code_challenge S256과 함께 성공했습니다(KAKAO_PKCE로 끌 수 있음).",
+      "next": [
+        "oauth-test"
+      ]
+    },
+    {
+      "id": "oauth-test",
+      "title": "가짜 카카오로 전체 흐름을 시험한다",
+      "source_ids": [
+        "oauth-test"
+      ],
+      "explanation": "루프백의 가짜 카카오가 진짜처럼 client id·secret·redirect URI·PKCE verifier를 검사합니다. 시작 → 콜백 → 갱신 쿠키 → 접근 토큰, 같은 계정 재로그인은 같은 owner, 시도 표가 비는 것까지 확인하고, 다른 시험에서 CSRF·재사용·PKCE 불일치·외부 주소를 거절합니다.",
+      "input": "가짜 provider 응답",
+      "output": "통과/실패",
+      "reason": "네트워크와 실제 계정 없이도 흐름 전체를 매번 다시 확인할 수 있습니다.",
+      "question": "실제 카카오·구글로도 해 봤나요?",
+      "answer": "네. 2026-10-28 이 PC(LocalDevRun)에서 둘 다 성공했고, 결과는 README에 있습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "keys",
+      "to": "issue",
+      "kind": "calls",
+      "source_ids": [
+        "issue"
+      ]
+    },
+    {
+      "from": "login",
+      "to": "start",
+      "kind": "calls",
+      "source_ids": [
+        "login",
+        "start"
+      ]
+    },
+    {
+      "from": "start",
+      "to": "issue",
+      "kind": "calls",
+      "source_ids": [
+        "start"
+      ]
+    },
+    {
+      "from": "rotate",
+      "to": "start",
+      "kind": "calls",
+      "source_ids": [
+        "rotate"
+      ]
+    },
+    {
+      "from": "api",
+      "to": "rotate",
+      "kind": "http",
+      "source_ids": [
+        "api"
+      ]
+    },
+    {
+      "from": "test",
+      "to": "api",
+      "kind": "http",
+      "source_ids": [
+        "test"
+      ]
+    },
+    {
+      "from": "oauth-start",
+      "to": "oauth-callback",
+      "kind": "http",
+      "source_ids": [
+        "oauth-start",
+        "oauth-callback"
+      ]
+    },
+    {
+      "from": "oauth-callback",
+      "to": "oauth-exchange",
+      "kind": "calls",
+      "source_ids": [
+        "oauth-callback",
+        "oauth-exchange"
+      ]
+    },
+    {
+      "from": "oauth-callback",
+      "to": "login",
+      "kind": "calls",
+      "source_ids": [
+        "oauth-callback",
+        "login"
+      ]
+    },
+    {
+      "from": "oauth-test",
+      "to": "oauth-start",
+      "kind": "http",
+      "source_ids": [
+        "oauth-test"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-284",
+    "walkthrough_id": "S15P31E109-284",
+    "snapshot_digest": "71df6eb4b88fa85909f2b0780de151be50e3aaa0919e139e62ac21e2d6f08916"
+  },
+  "limitations": [
+    "서버 설치 전이라 실제 서버에서의 흐름은 확인하지 않았습니다.",
+    "digest는 소스 경로·SHA-256 목록의 SHA-256입니다."
+  ]
+}

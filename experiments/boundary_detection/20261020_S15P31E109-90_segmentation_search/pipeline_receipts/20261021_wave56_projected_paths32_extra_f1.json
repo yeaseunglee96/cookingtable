@@ -1,0 +1,186 @@
+{
+  "status": "automatic_extra_f1_analysis_complete_actual_frame_review_pending",
+  "started_utc": "2026-10-20T16:25:00.769410+00:00",
+  "execution_code_commit": "fddab38f94b2b7c60325a34e7fcf28c85aac911c",
+  "pid": 18360,
+  "create_time": 1792513499.5444732,
+  "command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "watch_projected_extra_f1.py"
+  ],
+  "source_hashes": {
+    "export_projected_path_condition.py": "99fbd6a210faced32344c4ac7e4b4455d2951ca5dc8b418aa7d1eb57f121fa3d",
+    "verify_interval_matching.py": "3c26d71ead35274bb0eae8ec9a8770c9e984ed3dba3464dfcb5007079ae6d7d4",
+    "analyze_run.py": "3eb682bb5219873fb5bb7d5db2a0b4be42a7fd857fbb3396cdc8efb2b060b45c",
+    "make_viewer.py": "1be6d18b7d22297e518e8ca386eca29e7322ec3ad0a3b32f0e365579410ac6f8",
+    "verify_viewer.cjs": "97ec6240c914c1bc9ef0919664a211f578773a8adeb265c1c5240d166215a398",
+    "extract_unmatched_predictions.py": "6d7a8c64c8086e80a7a911895fb5f6166fb0c00985d02e2c1e2e326d61c0da83",
+    "compare_runs.py": "ff3dbb9bfb431298caab0aea38d29236b768bc2851208c5931389b03b9f262e2",
+    "watch_projected_extra_f1.py": "567feaf047284c5740b738e82bf5da5af4fe030b3877821cd66079e98fdc4873"
+  },
+  "posthoc": true,
+  "rationale": "Additional posthoc review because positioned/reference_halves_a0 has the observed conditional F1 point high. Not independent selection/confirmation. Original main/positioned-a025/sorted-a025 review is retained.",
+  "source_summary_sha256": "8414ab2a40aba91ca2f79d3c22b7fc4e9376407fd2ba9bc249cae22f471b7972",
+  "observed_f1": 0.5364077669902912,
+  "observed_same_policy_iou": 0.554665964594112,
+  "planned_steps": 8,
+  "completed_steps": [
+    {
+      "name": "export",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\export_projected_path_condition.py",
+        "20261021_wave56_projected_paths32",
+        "--family",
+        "positioned/reference_halves_a0",
+        "--short-name",
+        "r"
+      ],
+      "pid": 27644,
+      "create_time": 1792515116.44707,
+      "stdout": "pipeline_receipts/w56_extra/1.out.txt",
+      "stderr": "pipeline_receipts/w56_extra/1.err.txt",
+      "exit_code": 0,
+      "seconds": 1.3644522999966284,
+      "stdout_sha256": "9e9913c0cbce0e0ec2422afc74d26d26cd643bed884362649439d3c77599744c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "intervals",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_interval_matching.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32\\r"
+      ],
+      "pid": 13908,
+      "create_time": 1792515117.8269403,
+      "stdout": "pipeline_receipts/w56_extra/2.out.txt",
+      "stderr": "pipeline_receipts/w56_extra/2.err.txt",
+      "exit_code": 0,
+      "seconds": 0.4581270000053337,
+      "stdout_sha256": "a5c77c74ec6268f96b28f473cbd6c18a0dd1ed4cd4158c8dd923d2a92c5503d9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "analysis",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\analyze_run.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32\\r"
+      ],
+      "pid": 31500,
+      "create_time": 1792515118.2985284,
+      "stdout": "pipeline_receipts/w56_extra/3.out.txt",
+      "stderr": "pipeline_receipts/w56_extra/3.err.txt",
+      "exit_code": 0,
+      "seconds": 28.83407760001137,
+      "stdout_sha256": "46cc84a4c4c4b5c2aff8a674ed8b6811722d0476e425fdfda0bf8dbcba0b7d8e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "viewer",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\make_viewer.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32\\r"
+      ],
+      "pid": 30412,
+      "create_time": 1792515147.144234,
+      "stdout": "pipeline_receipts/w56_extra/4.out.txt",
+      "stderr": "pipeline_receipts/w56_extra/4.err.txt",
+      "exit_code": 0,
+      "seconds": 46.20183849999739,
+      "stdout_sha256": "1936e1ec90137c797013bd18ec76d9c85d88173f3c247a3c360042b55635686e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "dom",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\verify_viewer.cjs",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32\\r\\timeline_viewer.html"
+      ],
+      "pid": 34280,
+      "create_time": 1792515193.361889,
+      "stdout": "pipeline_receipts/w56_extra/5.out.txt",
+      "stderr": "pipeline_receipts/w56_extra/5.err.txt",
+      "exit_code": 0,
+      "seconds": 0.0931638999900315,
+      "stdout_sha256": "fb3c8033d0683a6c3a1fcfc2eab8b5fc0b284bc186dc9feb0ef7b936c78dfd66",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "extra_predictions",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\extract_unmatched_predictions.py",
+        "20261021_wave56_projected_paths32/r"
+      ],
+      "pid": 34152,
+      "create_time": 1792515193.470971,
+      "stdout": "pipeline_receipts/w56_extra/6.out.txt",
+      "stderr": "pipeline_receipts/w56_extra/6.err.txt",
+      "exit_code": 0,
+      "seconds": 31.053669900007662,
+      "stdout_sha256": "d0155113d195758cde3853c134ea2642770dd6c3aa76b3f46dc6281709f7c616",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "prior_best_comparison",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261020_wave55_segment_paths32\\c",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32\\r",
+        "--output-name",
+        "comparison_prior_best"
+      ],
+      "pid": 32964,
+      "create_time": 1792515224.5385,
+      "stdout": "pipeline_receipts/w56_extra/7.out.txt",
+      "stderr": "pipeline_receipts/w56_extra/7.err.txt",
+      "exit_code": 0,
+      "seconds": 0.8087914999923669,
+      "stdout_sha256": "618a68d1ba441f29f0d6923204068cd5763a6cf8065db20e3ad46ff6a766e039",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "matched_a025_comparison",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\compare_runs.py",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32\\family_conditions",
+        "C:\\Users\\rlead\\Desktop\\git\\robotable_hj_workspace\\S15P31E109\\experiments\\boundary_detection\\20261020_S15P31E109-90_segmentation_search\\runs\\20261021_wave56_projected_paths32\\r",
+        "--before-variant",
+        "positioned/reference_halves_a025",
+        "--output-name",
+        "comparison_matched_a025"
+      ],
+      "pid": 28852,
+      "create_time": 1792515225.3612568,
+      "stdout": "pipeline_receipts/w56_extra/8.out.txt",
+      "stderr": "pipeline_receipts/w56_extra/8.err.txt",
+      "exit_code": 0,
+      "seconds": 0.7749531000008574,
+      "stdout_sha256": "83f1c26051ea190e6f8dbbc7615e29a7f629849b622d4c1903e7565daacc5091",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "current_step": null,
+  "agent_frame_review_complete": false,
+  "paid_calls": 0,
+  "last_observed_utc": "2026-10-20T16:51:40.401203+00:00",
+  "original_analysis_live": true,
+  "original_analysis_status": "running",
+  "seconds": 1725.3681309000094,
+  "original_continuation_sha256": "cb6a1268652d0620f1682fe5e74160a5f13af16a026554490e999baf42783044",
+  "completed_utc": "2026-10-20T16:53:46.138056+00:00"
+}

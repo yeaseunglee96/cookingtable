@@ -1,0 +1,38 @@
+{
+  "status": "started_not_complete",
+  "created_utc": "2026-10-20T03:37:17.743610+00:00",
+  "run_id": "20261020_wave44_view_profiles32",
+  "processes": {
+    "producer": {
+      "pid": 31548,
+      "create_time": 1792467433.700564,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "view_profile_search.py",
+        "--run-id",
+        "20261020_wave44_view_profiles32"
+      ]
+    },
+    "postprocess": {
+      "pid": 31916,
+      "create_time": 1792467437.7318404,
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "postprocess_proposal_job.py",
+        "20261020_wave44_view_profiles32",
+        "--producer-pid",
+        "31548"
+      ]
+    }
+  },
+  "immutable_protocol_sha256": "5a38e0bd9c6b006a1884e135582a3899a8a63ed17cd8fe2d070691cd532b40d4",
+  "execution_code_commit": "63deac8f3dcacf7b343b0619c9863a3bb5ccac09",
+  "unit_tests_passed": 148,
+  "expected_configurations": 3364,
+  "expected_saved_predictions": 107648,
+  "expected_curves": 2560,
+  "full_feature_publication_sha256": "9003198cca9d369e1ac30060a6983e236a7646ee0287ceaa23cd0d1291c57dfe",
+  "new_model_forwards_in_benchmark": 0,
+  "paid_calls": 0,
+  "scope": "Actual W44 launch;not completed detector result. Upstream DINO17778 image forwards recorded separately."
+}

@@ -1,0 +1,10 @@
+{
+ "declared": "2026-11-02, 실제 3초마다 판독(b120e3) 실행 전",
+ "question": "Luna를 3초마다 한 번만 실제로 읽혀도(판독량 1/3) 375 최종 결합의 EK100 사람 기준 점수가 유지되는가",
+ "method": "run_iter.lfuse(kinds=('b120e3',)) — 369 run_luna.py --batch 120 --width 448 --every 3 --prompt prompt_v4f.txt, 읽지 않은 초는 가장 가까운 판독 초(evaluate_runs.dense)",
+ "baseline": "run_iter.lfuse(kinds=('b120f',)) — 같은 잠금 세트의 1초 판독(375 판정 A의 0.623과 같은 방식)",
+ "set": "375 lab.dataset('locked') 35개",
+ "metric": "375 주 점수(두 층 최고 F1 평균), 차이의 영상 단위 쌍 부트스트랩 2000회 95% 구간(seed 20261102)",
+ "verdict_rule": "구간 하한 > -0.02 이면 '유지'(비열등 여유 0.02), 아니면 '유지 안 됨'",
+ "also_report": ["입력 토큰/영상 1분(실측)", "1초 판독 경계 재현도"]
+}

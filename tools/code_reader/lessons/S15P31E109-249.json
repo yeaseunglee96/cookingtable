@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-249",
+  "title": "문서 기반 에셋과 이미지 단독 평가 따라 읽기",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-249",
+  "sources": {
+    "catalog": {
+      "path": "tools/visual_assets/catalog.json",
+      "sha256": "a5bf3b9bb0b982c1b7bf616f66e72a082d89ea2df90f01e53231540b6e7f2412",
+      "start_line": 1,
+      "end_line": 186
+    },
+    "build": {
+      "path": "tools/visual_assets/build.py",
+      "sha256": "eff38e868318cc11ebac89b97ab4b88ad3afe762f939072743f4cb1ec699ffed",
+      "start_line": 1,
+      "end_line": 126
+    },
+    "evaluate": {
+      "path": "tools/visual_assets/evaluate.py",
+      "sha256": "032f239075cc44c6f56787d464a3e71291e20444f0bfd0ced1879c045e82dacc",
+      "start_line": 1,
+      "end_line": 84
+    },
+    "batch": {
+      "path": "tools/visual_assets/run_batch.py",
+      "sha256": "45341ee8bb99a70cf8aa6f84ed147877e633f978f025a2cc77a334032d562b0c",
+      "start_line": 1,
+      "end_line": 21
+    },
+    "protocol": {
+      "path": "docs/handoffs/S15P31E109-249/protocol.json",
+      "sha256": "2ef9acc2b095c05fe262240f309bf0f3f484cd8bcc28e48f97e993e7dbef25f7",
+      "start_line": 1,
+      "end_line": 99
+    },
+    "gallery": {
+      "path": "tools/visual_assets/publish_gallery.py",
+      "sha256": "ce11175091b09009b8d4d9368a59e92839c3a9ba9e50abf5a998de9b23055c24",
+      "start_line": 1,
+      "end_line": 23
+    },
+    "view": {
+      "path": "tools/visual_assets/gallery_template.js",
+      "sha256": "8514308d360cd5991e4d8a3a2c78f013085de96146aeed917e50a6de1d748bce",
+      "start_line": 1,
+      "end_line": 22
+    },
+    "selection": {
+      "path": "docs/handoffs/S15P31E109-249/selection.json",
+      "sha256": "e611cd588373b93a44bd4779da17897c6c0403bfe7fe1e27a8673533b7ac44cd",
+      "start_line": 1,
+      "end_line": 18
+    }
+  },
+  "steps": [
+    {
+      "id": "catalog",
+      "title": "1. 문서와 그림의 의미 기준부터 읽기",
+      "source_ids": [
+        "catalog"
+      ],
+      "explanation": "에셋별 출처 경로·SHA와 호출 전 고정한 의미 기준을 읽습니다. 평가한 네 종류와 아직 대기인 여덟 종류를 구분합니다.",
+      "input": "문서 근거·같은 질문·렌더링한 이미지 한 장",
+      "output": "재사용할 시각 에셋과 원문이 남는 관찰",
+      "reason": "맥락을 모르는 독자가 대상을 잘못 읽는 부분을 찾아 그림을 개선합니다.",
+      "question": "Gemini가 읽었다면 사람 사용자의 이해도도 증명되나요?",
+      "answer": "아니요. 같은 모델의 제한된 이미지 관찰이며 인간 검수·움직임·일반화 검증과 다릅니다.",
+      "next": [
+        "build"
+      ]
+    },
+    {
+      "id": "build",
+      "title": "2. 초안에서 개선본으로 관계를 고치는 곳",
+      "source_ids": [
+        "build"
+      ],
+      "explanation": "asset()과 revised_asset()을 대조합니다. 영상은 방법 A/B로, 정답은 평가로만 전달하도록 경로를 분리합니다. build()는 Pretendard를 내장해 SVG를 저장합니다.",
+      "input": "문서 근거·같은 질문·렌더링한 이미지 한 장",
+      "output": "재사용할 시각 에셋과 원문이 남는 관찰",
+      "reason": "맥락을 모르는 독자가 대상을 잘못 읽는 부분을 찾아 그림을 개선합니다.",
+      "question": "Gemini가 읽었다면 사람 사용자의 이해도도 증명되나요?",
+      "answer": "아니요. 같은 모델의 제한된 이미지 관찰이며 인간 검수·움직임·일반화 검증과 다릅니다.",
+      "next": [
+        "evaluate"
+      ]
+    },
+    {
+      "id": "evaluate",
+      "title": "3. 이미지만 전송하고 원문을 보존하는 곳",
+      "source_ids": [
+        "evaluate"
+      ],
+      "explanation": "evaluate(image, run)을 요청 구성부터 따라갑니다. 키·문서·정답·이전 대화는 contents에 넣지 않습니다. 원문을 먼저 저장하고 실제 모델·사용량과 요청 설정을 따로 기록합니다.",
+      "input": "문서 근거·같은 질문·렌더링한 이미지 한 장",
+      "output": "재사용할 시각 에셋과 원문이 남는 관찰",
+      "reason": "맥락을 모르는 독자가 대상을 잘못 읽는 부분을 찾아 그림을 개선합니다.",
+      "question": "Gemini가 읽었다면 사람 사용자의 이해도도 증명되나요?",
+      "answer": "아니요. 같은 모델의 제한된 이미지 관찰이며 인간 검수·움직임·일반화 검증과 다릅니다.",
+      "next": [
+        "batch"
+      ]
+    },
+    {
+      "id": "batch",
+      "title": "4. 같은 호출을 반복하지 않는 실행기",
+      "source_ids": [
+        "batch"
+      ],
+      "explanation": "main()은 명시한 phase와 에셋만 실행합니다. 기존 실패는 자동 재시도하지 않고, 같은 실행 이름과 최대12회 한도를 검사합니다.",
+      "input": "문서 근거·같은 질문·렌더링한 이미지 한 장",
+      "output": "재사용할 시각 에셋과 원문이 남는 관찰",
+      "reason": "맥락을 모르는 독자가 대상을 잘못 읽는 부분을 찾아 그림을 개선합니다.",
+      "question": "Gemini가 읽었다면 사람 사용자의 이해도도 증명되나요?",
+      "answer": "아니요. 같은 모델의 제한된 이미지 관찰이며 인간 검수·움직임·일반화 검증과 다릅니다.",
+      "next": [
+        "protocol"
+      ]
+    },
+    {
+      "id": "protocol",
+      "title": "5. 평가에 제공하지 않는 프로토콜과 한계",
+      "source_ids": [
+        "protocol"
+      ],
+      "explanation": "고정 중립 질문·이미지1장·상한·모델 설정과 평가 한계를 읽습니다. 사전 의미 기준은 별도의 작성자 점검용이며 모델에게 전송하지 않습니다.",
+      "input": "문서 근거·같은 질문·렌더링한 이미지 한 장",
+      "output": "재사용할 시각 에셋과 원문이 남는 관찰",
+      "reason": "맥락을 모르는 독자가 대상을 잘못 읽는 부분을 찾아 그림을 개선합니다.",
+      "question": "Gemini가 읽었다면 사람 사용자의 이해도도 증명되나요?",
+      "answer": "아니요. 같은 모델의 제한된 이미지 관찰이며 인간 검수·움직임·일반화 검증과 다릅니다.",
+      "next": [
+        "gallery"
+      ]
+    },
+    {
+      "id": "gallery",
+      "title": "6. 저장된 원문으로 갤러리 만들기",
+      "source_ids": [
+        "gallery"
+      ],
+      "explanation": "generate()는 catalog와 응답 영수증, selection을 읽습니다. API 호출 없이 판독 원문과 버전별 그림을 대시보드 데이터로 옮깁니다.",
+      "input": "문서 근거·같은 질문·렌더링한 이미지 한 장",
+      "output": "재사용할 시각 에셋과 원문이 남는 관찰",
+      "reason": "맥락을 모르는 독자가 대상을 잘못 읽는 부분을 찾아 그림을 개선합니다.",
+      "question": "Gemini가 읽었다면 사람 사용자의 이해도도 증명되나요?",
+      "answer": "아니요. 같은 모델의 제한된 이미지 관찰이며 인간 검수·움직임·일반화 검증과 다릅니다.",
+      "next": [
+        "view"
+      ]
+    },
+    {
+      "id": "view",
+      "title": "7. 그림 전환과 실제 판독 기록 표시",
+      "source_ids": [
+        "view"
+      ],
+      "explanation": "mount(host)에서 card(a)를 따라 읽습니다. 초안·개선본을 누르면 이미지와 내려받기 주소를 함께 바꾸고, 원문은 HTML 특수문자를 처리해 표시합니다.",
+      "input": "문서 근거·같은 질문·렌더링한 이미지 한 장",
+      "output": "재사용할 시각 에셋과 원문이 남는 관찰",
+      "reason": "맥락을 모르는 독자가 대상을 잘못 읽는 부분을 찾아 그림을 개선합니다.",
+      "question": "Gemini가 읽었다면 사람 사용자의 이해도도 증명되나요?",
+      "answer": "아니요. 같은 모델의 제한된 이미지 관찰이며 인간 검수·움직임·일반화 검증과 다릅니다.",
+      "next": [
+        "selection"
+      ]
+    },
+    {
+      "id": "selection",
+      "title": "8. 개선본 채택 이유와 미해결점 읽기",
+      "source_ids": [
+        "selection"
+      ],
+      "explanation": "네 그림을 개선본으로 채택한 관찰 근거와 점선·재생 기호의 남은 오해 가능성을 읽습니다. 사람 이해도나 성능 점수로 바꾸지 않습니다.",
+      "input": "문서 근거·같은 질문·렌더링한 이미지 한 장",
+      "output": "재사용할 시각 에셋과 원문이 남는 관찰",
+      "reason": "맥락을 모르는 독자가 대상을 잘못 읽는 부분을 찾아 그림을 개선합니다.",
+      "question": "Gemini가 읽었다면 사람 사용자의 이해도도 증명되나요?",
+      "answer": "아니요. 같은 모델의 제한된 이미지 관찰이며 인간 검수·움직임·일반화 검증과 다릅니다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "limitations": [
+    "모델에는 이미지와 같은 중립 질문만 전달합니다. 그림 안의 글자는 포함합니다.",
+    "사람 이해도·독립 검토·실제 작업 상태·움직임 이해도 검증이 아닙니다.",
+    "초기 응답 저장 오류와 사용량 미확인 호출을 보존하며 비용을0으로 채우지 않습니다."
+  ],
+  "snapshot": {
+    "head": "96a4616f2f00be5a76e099c0d38e80e7e44c836e",
+    "dirty": false,
+    "digest": "20f640a77c02e684f2007cf44e9a28dc83c13c57a9d4c65700757c98c17a568b",
+    "mode": "worktree-file-hashes"
+  },
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-249",
+    "walkthrough_id": "S15P31E109-249",
+    "snapshot_digest": "20f640a77c02e684f2007cf44e9a28dc83c13c57a9d4c65700757c98c17a568b"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "observed_at_kst": "2026-11-12T08:04:56.751584+09:00",
+  "method": "공개 HTTPS 비인증 GET, 운영 데이터 쓰기·모델 호출 없음",
+  "results": [
+    {
+      "path": "/api/auth/healthz",
+      "status": 200,
+      "body": "{\"status\":\"ok\",\"database\":\"ok\",\"signing_key\":\"ok\"}"
+    },
+    {
+      "path": "/api/auth/email/capabilities",
+      "status": 200,
+      "body": "{\"enabled\":false}"
+    },
+    {
+      "path": "/api/app/v1/me",
+      "status": 401,
+      "body": "{\"timestamp\":\"2026-11-11T23:04:56.688Z\",\"status\":401,\"error\":\"Unauthorized\",\"path\":\"/api/app/v1/me\"}"
+    },
+    {
+      "path": "/api/app/v1/me/usage-consents",
+      "status": 401,
+      "body": "{\"timestamp\":\"2026-11-11T23:04:56.755Z\",\"status\":401,\"error\":\"Unauthorized\",\"path\":\"/api/app/v1/me/usage-consents\"}"
+    },
+    {
+      "path": "/api/app/v1/reviews/00000000-0000-4000-8000-000000000001",
+      "status": 401,
+      "body": "{\"timestamp\":\"2026-11-11T23:04:56.842Z\",\"status\":401,\"error\":\"Unauthorized\",\"path\":\"/api/app/v1/reviews/00000000-0000-4000-8000-000000000001\"}"
+    }
+  ],
+  "limits": "실제 계정 로그인·검수·DB 전체 무결성 검증 아님"
+}

@@ -1,0 +1,33 @@
+# 논문 기반 인코더·분할기 비교 — 사전 고정 설정(2026-10-28, 채점 전 작성)
+# 질문: Gemma · KTS(학습 없는 S1 기준)보다 경계를 잘 찾는 최신 인코더·분할기가 있는가. 모델 API 호출 없음.
+
+benchmarks: same as ../20261028_nokey_s1_method_families/config.yaml (A Dataset 16편, B 로보터블 시트 15편)
+budgets_per_min: [2, 4, 8]
+tolerances_s: [0.5, 1, 2, 3, 5]
+matching: s1bench.evaluate.match
+primary: {metric: pooled F1, budget: 4, tolerance: 3}
+secondary:
+  - {metric: pooled F1, budget: 4, tolerance: 1}
+  - {metric: pooled F1, budget: 4, tolerance: 5}
+  - {metric: pooled recall, budget: 8, tolerance: 3}
+comparison:
+  reference: ref_egemma_kts_1fps          # s1bench 저장 후보
+  bootstrap: {resamples: 2000, seed: 20261028, cluster: "A source_group / B 요리"}
+  claim_rule: "하한 > 0 앞섬, 상한 < 0 뒤짐, 그 외 차이 확인 안 됨"
+
+encoders:                                  # 모두 1초에 벡터 하나, 경계 시각 = 초 번호
+  gemma:   {source: s1bench runs/20261019_unified/features egemma2_280tok_full_1fps_fp32, videos: "A16 + B13"}
+  ivn:     {source: 20261021_nokey_internvideo_next_features clip(4초 창 토큰 평균), videos: "A16 + B13", paper: "InternVideo-Next (팀 선행 결과 재사용)"}
+  siglip2: {model: google/siglip2-so400m-patch14-384, input: 1fps 전체 프레임, paper: "SigLIP 2 (Tschannen et al., 2025)"}
+  pecore:  {model: timm vit_pe_core_large_patch14_336.fb, input: 1fps, paper: "Perception Encoder (Bolya et al., 2025)"}
+  vjepa2:  {model: facebook/vjepa2-vitl-fpc64-256, input: "4초 창 16장(4fps), 짧은 변 256 중앙 자르기", paper: "V-JEPA 2 (Assran et al., 2025)"}
+  not_run:
+    dinov3: "facebook/dinov3-* 게이트(401), 로그인 없이 받을 수 없음"
+    internvideo2_1b: "OpenGVLab InternVideo2-Stage2 1B 게이트(401). STITCH(2026) 원 백본. 같은 계열 IVN으로 대체"
+
+decoders:                                  # 모든 인코더에 같은 규칙, 특징은 L2 정규화 후 사용
+  kts:  {impl: s1bench kts_boundaries, min_len: 3, note: "정규화 특징의 선형 커널 = 코사인 커널 변화점(STITCH의 kernel CPD, 개수는 예산으로 고정)"}
+  wc2:  {score: "1 - cos(앞 2초 평균, 뒤 2초 평균)", peaks: "s1bench ranked_peaks gap 3초"}
+  wc3:  {score: "1 - cos(앞 3초 평균, 뒤 3초 평균)", peaks: "gap 3초"}
+  not_run:
+    asot: "ASOT(Xu & Gould, CVPR 2024, MIT 코드) 무학습 적용을 계획했으나, 내려받은 외부 코드 실행이 자동 권한 검사에서 막혀 실행하지 않음. 사용자 결정 후 별도 run"

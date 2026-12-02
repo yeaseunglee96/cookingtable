@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-193",
+  "title": "AI100 전체 재라벨링 전에 문맥·짧은 사건 규칙을 어떻게 시험하는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-193",
+  "snapshot": {
+    "head": "79cbbc4b219d2d5f6ee32cc88f0e8a099304989d",
+    "dirty": true,
+    "digest": "13ac5a9c4b159a148855e5c5831c2812e34666ba97d554fd5456ef1079002fb6",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "prepare": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_context_rules_pilot/run.py",
+      "sha256": "63421270d04a7d680c6df5b75300d17e0c5480a68bb13c8d4eded054e49e263a",
+      "start_line": 51,
+      "end_line": 96
+    },
+    "rules": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_context_rules_pilot/rules.md",
+      "sha256": "a0650ef1053a4fc4bff3285268d10abfa4f1a5a2d91951a03b2d7f4b38dcd67a",
+      "start_line": 5,
+      "end_line": 14
+    },
+    "prompt": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_context_rules_pilot/repetition_pilot.py",
+      "sha256": "22f12f0190e33b9ba146e7f64cc5cd715fcb4903c3feeb1c53a171e37e9a5261",
+      "start_line": 42,
+      "end_line": 99
+    },
+    "submit": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_context_rules_pilot/repetition_pilot.py",
+      "sha256": "22f12f0190e33b9ba146e7f64cc5cd715fcb4903c3feeb1c53a171e37e9a5261",
+      "start_line": 18,
+      "end_line": 42
+    },
+    "collect": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_context_rules_pilot/run.py",
+      "sha256": "63421270d04a7d680c6df5b75300d17e0c5480a68bb13c8d4eded054e49e263a",
+      "start_line": 183,
+      "end_line": 245
+    },
+    "summary": {
+      "path": "experiments/boundary_detection/20261027_S15P31E109-193_context_rules_pilot/summarize_repetition.py",
+      "sha256": "ce0e1099c62998ef8daa7d758d31a515cd9b22dc6fea068e21c60d5ef4d824b3",
+      "start_line": 11,
+      "end_line": 41
+    }
+  },
+  "steps": [
+    {
+      "id": "prepare",
+      "title": "1. 입력을 고정하고 원본 시각을 확인",
+      "source_ids": [
+        "prepare"
+      ],
+      "explanation": "AI100 TRAIN 원본의 SHA를 확인하고 실제 decode PTS에서 1초 표본을 고릅니다. 기존 라벨을 수정하지 않고 별도 프레임·조건 파일을 만듭니다.",
+      "input": "기존 로컬 영상과 고정 SHA",
+      "output": "38개 표본·원본 PTS·프레임 SHA·protocol",
+      "reason": "라벨을 보기 전에 원본과 실행 범위를 고정합니다.",
+      "question": "38장은 사람이 검수한 정답인가요?",
+      "answer": "아닙니다. 입력 이미지이며 출력도 미검수 AI입니다.",
+      "next": [
+        "rules"
+      ]
+    },
+    {
+      "id": "rules",
+      "title": "2. 큰 단계와 짧은 사건을 분리",
+      "source_ids": [
+        "rules"
+      ],
+      "explanation": "큰 조리 단계가 유지돼도 관찰되는 뜨기·옮기기·붓기·복귀와 반복 회차를 별도로 남깁니다. v3의 같은 재료 반복 병합은 사용자 정정에 따라 철회했고, 병합 판단은 S3·S4로 넘깁니다.",
+      "input": "순차 이미지와 이전 관찰 요약",
+      "output": "관찰·사건·불확실성 규칙",
+      "reason": "문맥 안정성과 짧은 사건 보존을 동시에 요구합니다.",
+      "question": "규칙이면 1fps 사이의 모든 사건도 찾을 수 있나요?",
+      "answer": "아닙니다. 입력에 없는 사건이나 가려진 동작은 보장하지 않습니다.",
+      "next": [
+        "prompt"
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "3. 같은 대화에서16표본 교정 입력 구성",
+      "source_ids": [
+        "prompt"
+      ],
+      "explanation": "기존 대화 UUID·idle·미확정 요청을 확인하고22..37초 JPEG16장을 재사용합니다. v3의 병합 규칙을 명시적으로 폐기한 프롬프트와 원래 입력 해시를 기록합니다.",
+      "input": "동일 원본16표본·현재 v4 규칙",
+      "output": "한 번의 교정 요청·입력 manifest",
+      "reason": "전체 재라벨링 대신 알려진 국자 구간만 제한적으로 다시 봅니다.",
+      "question": "이 시험이 처음 보는 영상의 일반화 평가인가요?",
+      "answer": "아닙니다. 같은 대화에서 이미 본 TRAIN 구간을 다시 보는 교정 진단입니다.",
+      "next": [
+        "submit"
+      ]
+    },
+    {
+      "id": "submit",
+      "title": "4. 세부 동작과 반복 회차 보존 검사",
+      "source_ids": [
+        "submit"
+      ],
+      "explanation": "각 표본의 phase를 확인하고 사건 행이 서로 다른 동작 상태를 가로질러 합쳐지면 거절합니다. 중간 동작 뒤 다시 나타나는 뜨기는 새로운 occurrence_id를 가져야 합니다.",
+      "input": "표본별 phase와 occurrence 목록",
+      "output": "누락·중첩·회차 재사용을 거절하는 구조 판정",
+      "reason": "큰 단계 수준의 병합을 현재 라벨링에서 하지 않도록 검사합니다.",
+      "question": "같은 재료이면 뜨기와 붓기를 하나로 합쳐도 되나요?",
+      "answer": "아닙니다. 관찰 전환을 보존하고 S3·S4에서 병합을 판단합니다.",
+      "next": [
+        "collect"
+      ]
+    },
+    {
+      "id": "collect",
+      "title": "5. 원본 응답과 이미지 도구 증거 검증",
+      "source_ids": [
+        "collect"
+      ],
+      "explanation": "완료 요청의 원본 공개 final을 회수합니다. 도구 read_file 결과와 이미지 순서·해시, 동일 대화, 출력 schema를 확인한 뒤 validated를 씁니다. 중간 생략된 bridge 미리보기로 누락 내용을 추정하지 않습니다.",
+      "input": "request ID·원본 로그·입력 manifest",
+      "output": "공개 응답·도구 영수증·validated JSON",
+      "reason": "모델의 읽었다는 자기보고와 실제 도구 실행 근거를 구분합니다.",
+      "question": "검증 통과면 의미 정확성도 증명되나요?",
+      "answer": "아닙니다. 구조·출처·이미지 접근 검증이며 의미 판단과 사람 검수는 별도입니다.",
+      "next": [
+        "summary"
+      ]
+    },
+    {
+      "id": "summary",
+      "title": "6. 교정 원본을 병합 없이 전달",
+      "source_ids": [
+        "summary"
+      ],
+      "explanation": "16개 실제 이미지 영수증과 동일 대화를 확인하고 phase 변화의 관찰 구간을 기록합니다. 원본 occurrence 목록을 그대로 유지하며 재료·레시피 목적에 따른 병합을 수행하지 않습니다.",
+      "input": "교정 validated·실제 도구 증거",
+      "output": "사건 회차·관찰 구간·미측정 한계",
+      "reason": "후속 S3·S4가 병합할 수 있도록 정보와 불확실성을 보존합니다.",
+      "question": "표본 사이 동작의 정확한 시작 시각도 알 수 있나요?",
+      "answer": "아닙니다. 1fps 관찰 사이 구간만 남기며 보이지 않은 회차는 만들지 않습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "prepare",
+      "to": "rules",
+      "kind": "reading_order",
+      "source_ids": [
+        "prepare",
+        "rules"
+      ]
+    },
+    {
+      "from": "rules",
+      "to": "prompt",
+      "kind": "reading_order",
+      "source_ids": [
+        "rules",
+        "prompt"
+      ]
+    },
+    {
+      "from": "prompt",
+      "to": "submit",
+      "kind": "reading_order",
+      "source_ids": [
+        "prompt",
+        "submit"
+      ]
+    },
+    {
+      "from": "submit",
+      "to": "collect",
+      "kind": "reading_order",
+      "source_ids": [
+        "submit",
+        "collect"
+      ]
+    },
+    {
+      "from": "collect",
+      "to": "summary",
+      "kind": "reading_order",
+      "source_ids": [
+        "collect",
+        "summary"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-193",
+    "walkthrough_id": "S15P31E109-193",
+    "snapshot_digest": "13ac5a9c4b159a148855e5c5831c2812e34666ba97d554fd5456ef1079002fb6"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

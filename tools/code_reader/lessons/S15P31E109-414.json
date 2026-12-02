@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-414",
+  "title": "쿠킹테이블 와이어프레임 v3 저장소 등록",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-414",
+  "snapshot": {
+    "head": "21e269c3936ca4ff6deb77f239ff272d3c4732e8",
+    "dirty": false,
+    "digest": "8148e43ab9a1dd1a0fa3987557ff812998bbcb3405aebb5e08c8b6bc49158d58",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "readme": {
+      "path": "apps/cooking_app/README.md",
+      "sha256": "ad37fa6b4fc08ab843aefa7935375f0376f0c3543dcc8cdb68785ff4ab8f594d",
+      "start_line": 7,
+      "end_line": 11,
+      "commit": "21e269c3936ca4ff6deb77f239ff272d3c4732e8"
+    }
+  },
+  "steps": [
+    {
+      "id": "readme",
+      "title": "README에서 와이어프레임 열기",
+      "source_ids": [
+        "readme"
+      ],
+      "explanation": "앱 README 맨 위 \"실행\" 앞에 와이어프레임 절을 두었습니다. 링크는 같은 폴더의 docs/wireframe/cookingtable-wireframe-v3.pdf(27쪽, sha256 4171ee42…)를 가리키고, GitLab에서 누르면 PDF 미리 보기로 열립니다. 본문은 무엇을 그대로 옮겼고(화면 구성·탭·문구·색) 무엇만 바꿨는지(이름·캐릭터)를 한 문단으로 적었습니다.",
+      "input": "README 링크",
+      "output": "PDF 미리 보기",
+      "reason": "와이어프레임이 각자 Downloads 폴더에만 있어 팀이 같은 판을 볼 수 없었습니다.",
+      "question": "PDF는 LFS인가요?",
+      "answer": "아니요. 저장소의 다른 보고서 PDF처럼 일반 Git 파일입니다(약 7MB)."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-414",
+    "walkthrough_id": "S15P31E109-414",
+    "snapshot_digest": "8148e43ab9a1dd1a0fa3987557ff812998bbcb3405aebb5e08c8b6bc49158d58"
+  },
+  "limitations": [
+    "PDF 내용은 코드가 아니라 읽기 자료에 줄 범위로 고정하지 않았습니다. 파일 해시로 판을 구분합니다."
+  ]
+}

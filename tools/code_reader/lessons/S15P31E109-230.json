@@ -1,0 +1,255 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-230",
+  "title": "How do first-contact navigation, filters and authentication retain honest data scopes?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-230",
+  "snapshot": {
+    "head": "223c0c2482dfabf5ff517a2994d6cac047f9d582",
+    "dirty": true,
+    "digest": "090558d5f4bef373cbcbfceda5a23c16e5f97dfdd034bbc0fda5b147668f9ba9",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "navigation": {
+      "path": "tools/admin_dashboard/index.html",
+      "sha256": "a9ad0990cb6770fa61f2fd3521671b401bc2ae2b20cd6c8fb574f95d43aa32f0",
+      "start_line": 6,
+      "end_line": 13
+    },
+    "catalog": {
+      "path": "tools/admin_dashboard/dashboard.js",
+      "sha256": "f50be3936d2c85dc14223410dc00723f568176e7cfd70632741809464ec89c88",
+      "start_line": 1934,
+      "end_line": 1939
+    },
+    "methods": {
+      "path": "tools/admin_dashboard/dashboard.js",
+      "sha256": "f50be3936d2c85dc14223410dc00723f568176e7cfd70632741809464ec89c88",
+      "start_line": 1941,
+      "end_line": 1941
+    },
+    "connection": {
+      "path": "tools/admin_dashboard/runtime.js",
+      "sha256": "39ec68c981c14485e5d9207921a617ddf09eb8c1cc991fa6a0f3d5f29ffdf70c",
+      "start_line": 59,
+      "end_line": 96
+    },
+    "tests": {
+      "path": "tools/admin_dashboard/test_navigation_scope.js",
+      "sha256": "d3d13e50145ea0e1afb7630a05f21bf05ba9ade29d4681bc90c122528db57629",
+      "start_line": 1,
+      "end_line": 49
+    },
+    "original": {
+      "path": "tools/admin_dashboard/verification/task230-blind-navigation-original.json",
+      "sha256": "b4720c01110f40ffb250f0b6c4329c8650d9c5e8c51cac1c3222513f561366b8",
+      "start_line": 1,
+      "end_line": 51
+    },
+    "checks": {
+      "path": "tools/admin_dashboard/verification/task230-checks-final.json",
+      "sha256": "8f1b527bfff24c09a6d340330d8ac5b4a78c4bccf9488d1ce4af8bf84111c79f",
+      "start_line": 1,
+      "end_line": 48
+    },
+    "followup": {
+      "path": "tools/admin_dashboard/verification/task230-blind-navigation-followup.json",
+      "start_line": 1,
+      "end_line": 156,
+      "sha256": "a4e160bef69ac36f300f6ddbc0e4d7be42a094bff8e8d5cfcf54fda94ec0d278"
+    }
+  },
+  "steps": [
+    {
+      "id": "navigation",
+      "title": "1. Identify each menu by its data population",
+      "source_ids": [
+        "navigation"
+      ],
+      "explanation": "Visible menu labels distinguish current observer and historical catalog/ranking. Routes and authorization are unchanged.",
+      "input": "Visible navigation state or explicitly identified source/test evidence",
+      "output": "Identify each menu by its data population",
+      "reason": "Avoid population, freshness and authentication assumptions",
+      "question": "Does a blank value or filtered-out row establish zero work?",
+      "answer": "No. Connection status, global counts, returned subset and historical files are separate scopes.",
+      "next": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "catalog",
+      "title": "2. Keep full population and selected subset separate",
+      "source_ids": [
+        "catalog"
+      ],
+      "explanation": "pipelineSummary always uses all videos; renderVideos shows selected count, filter/search, reset and explicit board category totals.",
+      "input": "Visible navigation state or explicitly identified source/test evidence",
+      "output": "Keep full population and selected subset separate",
+      "reason": "Avoid population, freshness and authentication assumptions",
+      "question": "Does a blank value or filtered-out row establish zero work?",
+      "answer": "No. Connection status, global counts, returned subset and historical files are separate scopes.",
+      "next": [
+        "methods"
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "3. Read the ranking file scope and token rule",
+      "source_ids": [
+        "methods"
+      ],
+      "explanation": "The77file rows and10visible rows are separate. No blanket samecondition claim; catalog/preprocessing/currentresearch are distinct.",
+      "input": "Visible navigation state or explicitly identified source/test evidence",
+      "output": "Read the ranking file scope and token rule",
+      "reason": "Avoid population, freshness and authentication assumptions",
+      "question": "Does a blank value or filtered-out row establish zero work?",
+      "answer": "No. Connection status, global counts, returned subset and historical files are separate scopes.",
+      "next": [
+        "connection"
+      ]
+    },
+    {
+      "id": "connection",
+      "title": "4. Explain the state before the first authenticated response",
+      "source_ids": [
+        "connection"
+      ],
+      "explanation": "connectionGuide explains why blank is notzero; preconnect fields stay collapsed. populationNote distinguishes fullserver counts from recentfilteredrows. No defaultcredentials or bypass.",
+      "input": "Visible navigation state or explicitly identified source/test evidence",
+      "output": "Explain the state before the first authenticated response",
+      "reason": "Avoid population, freshness and authentication assumptions",
+      "question": "Does a blank value or filtered-out row establish zero work?",
+      "answer": "No. Connection status, global counts, returned subset and historical files are separate scopes.",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "5. Check navigation, authentication and subset regressions",
+      "source_ids": [
+        "tests"
+      ],
+      "explanation": "Fixturechecks cover default/filter/reset/retention, actualscopewording, no preauthHTTP, authrejection and fullcounts versus recentrows. They do not claim a realservicefault.",
+      "input": "Visible navigation state or explicitly identified source/test evidence",
+      "output": "Check navigation, authentication and subset regressions",
+      "reason": "Avoid population, freshness and authentication assumptions",
+      "question": "Does a blank value or filtered-out row establish zero work?",
+      "answer": "No. Connection status, global counts, returned subset and historical files are separate scopes.",
+      "next": [
+        "original"
+      ]
+    },
+    {
+      "id": "original",
+      "title": "6. Preserve the original first-contact findings",
+      "source_ids": [
+        "original"
+      ],
+      "explanation": "The original report bytes are copied unchanged and SHAverified. Newreviewrequest omits oldfeedback/expectedanswers; originalPNGhashes are recorded.",
+      "input": "Visible navigation state or explicitly identified source/test evidence",
+      "output": "Preserve the original first-contact findings",
+      "reason": "Avoid population, freshness and authentication assumptions",
+      "question": "Does a blank value or filtered-out row establish zero work?",
+      "answer": "No. Connection status, global counts, returned subset and historical files are separate scopes.",
+      "next": [
+        "followup"
+      ]
+    },
+    {
+      "id": "followup",
+      "title": "7. Read the actual fresh navigation feedback and its limits",
+      "source_ids": [
+        "followup"
+      ],
+      "explanation": "The freshreview correctly interpreted core scopes and recorded jargon/ranking/roundingresiduals. It saved no screenshots and did not enter credentials or change filters. OPS addressed supportedresiduals without a thirdreview.",
+      "input": "Actual coordinator-delivered context-free observations",
+      "output": "Bounded qualitative findings; no postauth orstatisticalPASS",
+      "reason": "Preserve original evidence and avoid pretending that manualQA is another independentreview",
+      "question": "Did the reviewer test connectedruntime orsave screenshots?",
+      "answer": "No. The rawreport explicitlyrecords those limits; OPS screenshots are separatelyidentified.",
+      "next": [
+        "checks"
+      ]
+    },
+    {
+      "id": "checks",
+      "title": "8. Verify final manual QA and unchanged permission boundaries",
+      "source_ids": [
+        "checks"
+      ],
+      "explanation": "59regressionchecks and actualdesktop/mobile post-feedback fixes are recorded. Reviewerlimitations remain explicit; previousreaderroot preserved; no credentials or runtimeactions added.",
+      "input": "Finalproof and sourcehashes",
+      "output": "Current verification with honestlimits",
+      "reason": "Avoid population, freshness and authentication assumptions",
+      "question": "Does a blank value or filtered-out row establish zero work?",
+      "answer": "No. Connection status, global counts, returned subset and historical files are separate scopes.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "navigation",
+      "to": "catalog",
+      "kind": "reading_order",
+      "source_ids": [
+        "navigation",
+        "catalog"
+      ],
+      "explanation": "The historical catalog is reached through its existing hash route."
+    },
+    {
+      "from": "navigation",
+      "to": "connection",
+      "kind": "reading_order",
+      "source_ids": [
+        "navigation",
+        "connection"
+      ],
+      "explanation": "The localobserver route still requires existingOPSrights."
+    },
+    {
+      "from": "catalog",
+      "to": "methods",
+      "kind": "reading_order",
+      "source_ids": [
+        "catalog",
+        "methods"
+      ],
+      "explanation": "Differenthistoricalpopulations must not becombined."
+    },
+    {
+      "from": "tests",
+      "to": "checks",
+      "kind": "data_flow",
+      "source_ids": [
+        "tests",
+        "checks"
+      ],
+      "explanation": "Fixturetestoutcomes are recorded separately from actualbrowser observations."
+    },
+    {
+      "from": "followup",
+      "to": "connection",
+      "kind": "reading_order",
+      "source_ids": [
+        "followup",
+        "connection"
+      ],
+      "explanation": "OPS reads independent findings only after the review, then adjusts account/test-data explanation. This is not reviewerpriming or automaticexecution."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-230",
+    "walkthrough_id": "S15P31E109-230",
+    "snapshot_digest": "090558d5f4bef373cbcbfceda5a23c16e5f97dfdd034bbc0fda5b147668f9ba9"
+  },
+  "limitations": [
+    "Agent-authored reading map, not automatic full call graph.",
+    "Rawwholefilepins/ranges; changedbytes must fail409.",
+    "Actualfollowup had no screenshots/credentials/filteractions; no postauthusabilityPASS.",
+    "Finalresidualfixes have manualQA, not a thirdblindreview."
+  ]
+}

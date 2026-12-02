@@ -1,0 +1,266 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-863",
+  "title": "웹앱과 모집 페이지가 기기에 따라 휴대폰 안내를 다르게 보여 주는 경로",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-863",
+  "snapshot": {
+    "head": "abb3cda5a7d4b2f9e8442b5cf0444ec244871e91",
+    "dirty": false,
+    "digest": "a714ac4e698dfd08c78fec346574384a4f038ffafc323b28f424145df1a886a8",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "layout": {
+      "path": "apps/cooking_app/src/app/_layout.tsx",
+      "sha256": "760cb3852536dd2d0ef7f20faac57599b9b7fd06bd5dbf02dda29aee131f98c5",
+      "start_line": 100,
+      "end_line": 119
+    },
+    "kind": {
+      "path": "apps/cooking_app/src/lib/deviceGuide.ts",
+      "sha256": "450d4299b75f3ccfa6ab4c1ee641c961c71362854ca244933112ca3822b3a7ff",
+      "start_line": 28,
+      "end_line": 47
+    },
+    "closed": {
+      "path": "apps/cooking_app/src/lib/deviceGuide.ts",
+      "sha256": "450d4299b75f3ccfa6ab4c1ee641c961c71362854ca244933112ca3822b3a7ff",
+      "start_line": 42,
+      "end_line": 47
+    },
+    "view": {
+      "path": "apps/cooking_app/src/components/DeviceGuide.tsx",
+      "sha256": "fa92fb8bdee911421d1e689c3186edf22c440e40dd25ddbfb461ad9b6abae4ab",
+      "start_line": 26,
+      "end_line": 45
+    },
+    "pc": {
+      "path": "apps/cooking_app/src/components/DeviceGuide.tsx",
+      "sha256": "fa92fb8bdee911421d1e689c3186edf22c440e40dd25ddbfb461ad9b6abae4ab",
+      "start_line": 43,
+      "end_line": 62
+    },
+    "qr": {
+      "path": "apps/cooking_app/src/lib/qrcode.ts",
+      "sha256": "768b453c6e820421449b426d3117fc891810fc5afcb671f9a010f92df36eeccb",
+      "start_line": 66,
+      "end_line": 85
+    },
+    "participate": {
+      "path": "apps/participant-guide-preview/a-participation.js",
+      "sha256": "cb4e5a0a0579eb06cf1b216779ee705cabddba3f055754f8064f0b18910b5b49",
+      "start_line": 37,
+      "end_line": 56
+    },
+    "check": {
+      "path": "apps/cooking_app/tools/web-release-check.py",
+      "sha256": "cd93445bbdf52b4b8557ea8716636e2ead65c1fbf2f2677102548d452a021b4f",
+      "start_line": 56,
+      "end_line": 75
+    }
+  },
+  "steps": [
+    {
+      "id": "layout",
+      "title": "1. 웹에서만 띠를 화면 위에 얹기",
+      "source_ids": [
+        "layout"
+      ],
+      "explanation": "앱의 맨 바깥 화면 묶음(Stack)을 변수로 만든 뒤, 웹이면 그 위에 DeviceGuide를 놓고 아래에 화면을 둔다. 설치형 앱(Android·iOS)은 예전과 똑같이 Stack만 그린다.",
+      "input": "Platform.OS",
+      "output": "웹: [안내 띠, 화면] 세로 배치 / 앱: 화면만",
+      "reason": "설치형 앱의 화면 구조를 한 줄도 바꾸지 않으려고 웹 분기에서만 감싼다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "웹: [안내 띠, 화면] 세로 배치 / 앱: 화면만",
+      "next": [
+        "kind"
+      ]
+    },
+    {
+      "id": "kind",
+      "title": "2. 기기 판별",
+      "source_ids": [
+        "kind"
+      ],
+      "explanation": "아이폰·아이패드(데스크톱 모드 포함)면 띠 없음, User-Agent에 Android가 있으면 앱 설치 안내, 창 폭 840px 이상이면서 마우스 같은 정밀 포인터·hover가 있고 터치가 0이면 PC 안내로 정한다.",
+      "input": "userAgent, maxTouchPoints, (pointer: fine), (hover: hover), 창 폭",
+      "output": "\"pc\" | \"android\" | null",
+      "reason": "User-Agent만으로 PC를 정하면 데스크톱 모드 휴대폰이 PC로 잡히므로 포인터·터치를 함께 본다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "\"pc\" | \"android\" | null",
+      "next": [
+        "closed"
+      ]
+    },
+    {
+      "id": "closed",
+      "title": "3. 닫은 기기 기억",
+      "source_ids": [
+        "closed"
+      ],
+      "explanation": "localStorage에 종류별 키를 \"1\"로 남기고 읽는다. 저장소가 막힌 브라우저에서는 예외를 삼키고 다음 방문에 다시 보인다.",
+      "input": "localStorage",
+      "output": "true/false",
+      "reason": "개인 정보 보호 모드에서 앱이 멈추지 않게 한다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "true/false",
+      "next": [
+        "view"
+      ]
+    },
+    {
+      "id": "view",
+      "title": "4. 띠 그리기",
+      "source_ids": [
+        "view"
+      ],
+      "explanation": "판별 결과와 닫음 기록을 보고 PC 띠, Android 띠, 아무것도 안 그림 중 하나를 고른다. 닫기 버튼은 화면 읽기 이름 \"휴대폰 안내 닫기\"를 가진다.",
+      "input": "guideKind, wasClosed",
+      "output": "PcGuide 또는 AndroidGuide",
+      "reason": "닫으면 상태와 저장소를 함께 바꿔 바로 사라지고 새로고침해도 다시 안 뜬다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "PcGuide 또는 AndroidGuide",
+      "next": [
+        "pc"
+      ]
+    },
+    {
+      "id": "pc",
+      "title": "5. PC 띠와 QR 코드",
+      "source_ids": [
+        "pc"
+      ],
+      "explanation": "지금 주소에서 쿼리·해시를 뺀 origin+pathname으로 QR 행렬을 만들고 SVG 경로 하나로 그린다. Android 앱 받기는 실제 <a href>라 같은 탭에서 내려받는다.",
+      "input": "location.origin, location.pathname",
+      "output": "QR SVG, 안내 문구, 앱 받기 링크",
+      "reason": "로그인 링크의 일회용 토큰이 QR에 실리지 않게 쿼리를 뺀다. 외부 QR 서비스는 /app/ 보안 정책(CSP)에 막히므로 로컬에서 만든다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "QR SVG, 안내 문구, 앱 받기 링크",
+      "next": [
+        "qr"
+      ]
+    },
+    {
+      "id": "qr",
+      "title": "6. QR 인코더",
+      "source_ids": [
+        "qr"
+      ],
+      "explanation": "주소를 UTF-8 바이트로 바꿔 가장 작은 버전(1~10, 오류 정정 M)을 고르고, 데이터·Reed-Solomon 오류 정정 코드를 블록별로 섞어 지그재그로 놓은 뒤 벌점이 가장 낮은 마스크를 고른다.",
+      "input": "주소 문자열",
+      "output": "검은 칸 true / 흰 칸 false 행렬, 너무 길면 null",
+      "reason": "새 패키지 없이 표준 절차대로 만든다. 독립 파이썬 구현과 코드워드가 같고 OpenCV로 읽히는 것을 확인했다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "검은 칸 true / 흰 칸 false 행렬, 너무 길면 null",
+      "next": [
+        "participate"
+      ]
+    },
+    {
+      "id": "participate",
+      "title": "7. 모집 페이지 PC 버튼",
+      "source_ids": [
+        "participate"
+      ],
+      "explanation": "같은 기준(아이폰 아님, Android 아님, 터치 0, 정밀 포인터, hover)으로 PC를 가린다. PC면 접수 화면에 휴대폰으로 여는 QR 상자를 먼저 놓고, 넓은 버튼은 웹 보내기, APK는 아래 글자 링크로 둔다.",
+      "input": "navigator, matchMedia",
+      "output": "PC: QR + 웹 보내기 버튼 + APK 링크 / Android·아이폰: 이전과 같음",
+      "reason": "PC에서 큰 버튼이 휴대폰용 APK 내려받기가 되던 문제를 고친다. qr.js는 qrcode.ts를 그대로 묶은 파일이다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "PC: QR + 웹 보내기 버튼 + APK 링크 / Android·아이폰: 이전과 같음",
+      "next": [
+        "check"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "8. 배포 전 결과물 검사",
+      "source_ids": [
+        "check"
+      ],
+      "explanation": "index.html과 JS 번들이 가리키는 /app/_expo·/app/assets 파일이 결과물에 모두 있는지, LFS 포인터가 섞이지 않았는지 본다. compare는 운영 폴더와 비교해 추가·교체·남는 파일을 나눈다.",
+      "input": "web export 폴더, 운영 sha256 목록",
+      "output": "missing, lfs_pointers, added, replaced, hashed_name_bytes_changed",
+      "reason": "S15P31E109-827에서 긴 경로 때문에 글꼴 29개가 빠졌던 사고를 배포 전에 잡는다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "missing, lfs_pointers, added, replaced, hashed_name_bytes_changed",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "layout",
+      "to": "kind",
+      "kind": "data_flow",
+      "source_ids": [
+        "layout"
+      ],
+      "explanation": "웹에서만 띠를 화면 위에 얹기의 결과가 기기 판별로 이어진다."
+    },
+    {
+      "from": "kind",
+      "to": "closed",
+      "kind": "data_flow",
+      "source_ids": [
+        "kind"
+      ],
+      "explanation": "기기 판별의 결과가 닫은 기기 기억로 이어진다."
+    },
+    {
+      "from": "closed",
+      "to": "view",
+      "kind": "data_flow",
+      "source_ids": [
+        "closed"
+      ],
+      "explanation": "닫은 기기 기억의 결과가 띠 그리기로 이어진다."
+    },
+    {
+      "from": "view",
+      "to": "pc",
+      "kind": "data_flow",
+      "source_ids": [
+        "view"
+      ],
+      "explanation": "띠 그리기의 결과가 PC 띠와 QR 코드로 이어진다."
+    },
+    {
+      "from": "pc",
+      "to": "qr",
+      "kind": "data_flow",
+      "source_ids": [
+        "pc"
+      ],
+      "explanation": "PC 띠와 QR 코드의 결과가 QR 인코더로 이어진다."
+    },
+    {
+      "from": "qr",
+      "to": "participate",
+      "kind": "data_flow",
+      "source_ids": [
+        "qr"
+      ],
+      "explanation": "QR 인코더의 결과가 모집 페이지 PC 버튼로 이어진다."
+    },
+    {
+      "from": "participate",
+      "to": "check",
+      "kind": "data_flow",
+      "source_ids": [
+        "participate"
+      ],
+      "explanation": "모집 페이지 PC 버튼의 결과가 배포 전 결과물 검사로 이어진다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-863",
+    "walkthrough_id": "S15P31E109-863",
+    "snapshot_digest": "a714ac4e698dfd08c78fec346574384a4f038ffafc323b28f424145df1a886a8"
+  },
+  "limitations": [
+    "코드 경로, 단위 시험, 로컬·운영 Chrome 3기기 흉내(PC·Android·iPhone) 캡처로 확인한 설명이다. 실제 아이폰 사파리는 별도 실기기 QA다.",
+    "소스 파일이 바뀌면 고정 커밋의 원본을 읽는다. 읽음 표시는 승인이나 완료를 뜻하지 않는다."
+  ]
+}

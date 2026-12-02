@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-467",
+  "title": "요리 아닌 영상 실패 화면과 직접 나누기",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-467",
+  "snapshot": {
+    "head": "9f25ee3406fc83e00c0eedd387fe9871d5d6dcf0",
+    "dirty": false,
+    "digest": "82f40a1aab8bd22fc90103a22a65918cb657e54f28e710f0124f6d358cda1d8e",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "share": {
+      "path": "apps/cooking_app/src/lib/readsteps.ts",
+      "sha256": "75ca1503e384732a285404098a7d98320c9dd58c55b91e22cb1236a57fbbb740",
+      "start_line": 24,
+      "end_line": 34,
+      "commit": "9f25ee3406fc83e00c0eedd387fe9871d5d6dcf0"
+    },
+    "judge": {
+      "path": "apps/cooking_app/src/lib/readsteps.ts",
+      "sha256": "75ca1503e384732a285404098a7d98320c9dd58c55b91e22cb1236a57fbbb740",
+      "start_line": 112,
+      "end_line": 133,
+      "commit": "9f25ee3406fc83e00c0eedd387fe9871d5d6dcf0"
+    },
+    "serve": {
+      "path": "apps/cooking_app/src/lib/readserve.ts",
+      "sha256": "897025301a2a3c0bbd41ee3637ec69a8a5071bd2d1ba0beadd26fbed03d85b4b",
+      "start_line": 26,
+      "end_line": 63,
+      "commit": "9f25ee3406fc83e00c0eedd387fe9871d5d6dcf0"
+    },
+    "analyze": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "936fbdb36999a18b42a25d42b3bbb85caa0425740ccaa0bc9ddf70c4d699d545",
+      "start_line": 72,
+      "end_line": 96,
+      "commit": "9f25ee3406fc83e00c0eedd387fe9871d5d6dcf0"
+    },
+    "test": {
+      "path": "apps/cooking_app/tests/readsteps.test.ts",
+      "sha256": "91bcf3bbab02fa2b7e6c3788ff3df1cf551b5b0ed0f0eef306a5ca8613bd4da5",
+      "start_line": 45,
+      "end_line": 75,
+      "commit": "9f25ee3406fc83e00c0eedd387fe9871d5d6dcf0"
+    }
+  },
+  "steps": [
+    {
+      "id": "share",
+      "title": "요리인지 재는 값: 주방 동작 비율",
+      "source_ids": [
+        "share"
+      ],
+      "explanation": "서버 판독은 3초마다 장면 하나에 동작(cut, stir, heat, none…)을 적어 돌려줍니다. cookingShare는 그중 주방 일(음식 다루기, 가열, 뚜껑, 수도, 설거지)의 비율입니다. 그래픽 영상은 'none'(손 없음)뿐이라 0에 가깝고, 팀 판독 기록의 실제 요리 영상 117편은 중앙값 0.50, 1백분위 0.25였습니다. 기준은 0.1입니다.",
+      "input": "판독 행 {t, verb}",
+      "output": "0~1 비율",
+      "reason": "음식 동작만 세면 설거지가 긴 주방 영상이 0.01까지 내려가서 주방 동작 전체로 넓혔습니다.",
+      "question": "요리 영상인데 0.1 아래로 나올 수 있나요?",
+      "answer": "117편 중 1편(0.04)이 그랬고, 장면의 86%가 손이 안 보이는 영상이었습니다. 그런 영상은 실패 화면이 뜹니다.",
+      "next": [
+        "judge"
+      ]
+    },
+    {
+      "id": "judge",
+      "title": "판독 결과 세 갈래",
+      "source_ids": [
+        "judge"
+      ],
+      "explanation": "judgeReading은 판독이 영상의 절반 이상을 덮었을 때만 '요리 아님'을 말할 수 있게 합니다. 비율이 기준 아래면 not_cooking, 단계가 없거나(빈 결과·한 단계·반복) 못 쓰면 unread(failed), 쓸 만하면 steps입니다. 예전처럼 예시 단계로 넘어가는 길은 없습니다.",
+      "input": "판독 행, 보낸 장면 수, 묶은 단계",
+      "output": "steps / not_cooking / unread",
+      "reason": "서버가 ok:false여도 판독 행이 충분하면 요리인지 판단할 수 있습니다.",
+      "question": "판독이 일부만 왔는데 거의 none이면요?",
+      "answer": "절반 미만이면 판단하지 않고 직접 나누기로 보냅니다. 잘못 '요리 아님'이라 하지 않으려는 것입니다.",
+      "next": [
+        "serve"
+      ]
+    },
+    {
+      "id": "serve",
+      "title": "서버를 부르기 전에 걸러지는 경우",
+      "source_ids": [
+        "serve"
+      ],
+      "explanation": "readSteps는 상태를 먼저 묻습니다. 답이 없으면 로그인 안 함(login), 꺼짐(off), 하루 한도(limit), 8분 초과(long, 서버가 160장까지만 받음)를 이유와 함께 돌려줍니다. 보낸 뒤 429면 limit, 그 밖의 오류는 failed입니다.",
+      "input": "영상·길이·요리 이름",
+      "output": "ReadOutcome",
+      "reason": "이유를 알아야 사용자에게 왜 직접 나눠야 하는지 말할 수 있습니다.",
+      "question": "8분 넘는 영상은 영영 못 읽나요?",
+      "answer": "지금 서버 한도로는 그렇습니다. 장면 간격을 늘리려면 서버 StepReader도 바꿔야 해서 이번 범위 밖입니다.",
+      "next": [
+        "analyze"
+      ]
+    },
+    {
+      "id": "analyze",
+      "title": "분석 화면의 분기",
+      "source_ids": [
+        "analyze"
+      ],
+      "explanation": "not_cooking이면 단계를 만들지 않고 기존 '잘못된 파일' 화면(걱정 셰프, 다른 영상 고르기·홈으로)에 '요리 영상이 아닌 것 같아요'를 띄웁니다. unread면 단계 1개(영상 전체)로 결과 화면에 가서 직접 나누게 하고, 이유를 토스트로 알립니다.",
+      "input": "ReadOutcome",
+      "output": "실패 화면 / 직접 나누기 / 판독 단계",
+      "reason": "요리 아닌 영상은 실패, 요리인데 못 읽으면 직접 라벨링(진미리 2026-11-06).",
+      "question": "샘플과 '직접 나눌게요'는요?",
+      "answer": "그대로입니다. 두 경우는 판독을 부르지 않습니다.",
+      "next": [
+        "test"
+      ]
+    },
+    {
+      "id": "test",
+      "title": "시험",
+      "source_ids": [
+        "test"
+      ],
+      "explanation": "손 없음뿐인 그래픽 판독은 단계가 만들어져 와도 not_cooking, 달걀 영상(3분의 1이 조리, 나머지 idle)은 steps, 설거지·가열은 주방 동작으로 셈, 판독이 적으면 unread, 단계가 없거나 하나면 unread인지 봅니다.",
+      "input": "시험용 판독",
+      "output": "세 갈래",
+      "reason": "기준값 경계와 '판독이 적을 때 판단 안 함'을 고정합니다.",
+      "question": "실서버로 확인했나요?",
+      "answer": "로컬 웹에서 판독 불가 → 직접 나누기 갈래만 봤습니다. 요리 아님 갈래는 배포 뒤 로그인해 확인해야 합니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "judge",
+      "to": "share",
+      "kind": "calls",
+      "source_ids": [
+        "judge"
+      ],
+      "explanation": "judgeReading이 cookingShare를 부릅니다."
+    },
+    {
+      "from": "serve",
+      "to": "judge",
+      "kind": "calls",
+      "source_ids": [
+        "serve"
+      ],
+      "explanation": "readSteps가 서버 답을 judgeReading에 넘깁니다."
+    },
+    {
+      "from": "analyze",
+      "to": "serve",
+      "kind": "calls",
+      "source_ids": [
+        "analyze"
+      ],
+      "explanation": "분석 화면이 readSteps를 부릅니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-467",
+    "walkthrough_id": "S15P31E109-467",
+    "snapshot_digest": "82f40a1aab8bd22fc90103a22a65918cb657e54f28e710f0124f6d358cda1d8e"
+  },
+  "limitations": [
+    "요리 아님 갈래는 실서버 판독으로 아직 확인하지 않았습니다(배포·로그인 필요).",
+    "8분 넘는 영상은 판독하지 못하고 직접 나누기로 갑니다.",
+    "휴대폰 앱에서는 아직 확인하지 않았습니다."
+  ]
+}

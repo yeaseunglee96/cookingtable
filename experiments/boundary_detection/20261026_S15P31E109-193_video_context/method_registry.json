@@ -1,0 +1,199 @@
+{
+  "research_state": "paused_by_user",
+  "methods": [
+    {
+      "run": "contrast_v1",
+      "method": "Gemma 대조 요약",
+      "hypothesis": [
+        "OOF stage1 candidate training avoids in-sample verifier leakage",
+        "before-vs-after compact temporal contrast rejects persistent stirring and transient motion",
+        "MLP confirmation may improve precision without dense high-dimensional head inference",
+        "all rejected and proposal-missed references remain in final FN"
+      ],
+      "condition_count": 16,
+      "fitted_verifier_count": 8,
+      "decision": "hold",
+      "reason": "No joint precision/recall improvement established; exposed development only",
+      "protocol_path": "experiments/boundary_detection/20261026_S15P31E109-193_context_confirm/runs/contrast_v1/protocol.json"
+    },
+    {
+      "run": "mobile_v1",
+      "method": "MobileNet 대조 요약",
+      "hypothesis": [
+        "Cached MobileNet576 may retain temporal state-change signal at far lower encoder cost than Gemma",
+        "2second-only contrast may preserve short ingredient additions"
+      ],
+      "condition_count": 8,
+      "fitted_verifier_count": 4,
+      "decision": "hold",
+      "reason": "No joint precision/recall improvement established; exposed development only",
+      "protocol_path": "experiments/boundary_detection/20261026_S15P31E109-193_mobile_context/runs/mobile_v1/protocol.json"
+    },
+    {
+      "run": "robust_hybrid_v1",
+      "method": "영상 내부 정규화·혼합",
+      "hypothesis": [
+        "Cached MobileNet576 may retain temporal state-change signal at far lower encoder cost than Gemma",
+        "2second-only contrast may preserve short ingredient additions"
+      ],
+      "condition_count": 8,
+      "fitted_verifier_count": 4,
+      "decision": "hold",
+      "reason": "No joint precision/recall improvement established; exposed development only",
+      "protocol_path": "experiments/boundary_detection/20261026_S15P31E109-193_mobile_context/runs/robust_hybrid_v1/protocol.json"
+    },
+    {
+      "run": "robust_only_v1",
+      "method": "영상 내부 정규화",
+      "hypothesis": [
+        "Cached MobileNet576 may retain temporal state-change signal at far lower encoder cost than Gemma",
+        "2second-only contrast may preserve short ingredient additions"
+      ],
+      "condition_count": 8,
+      "fitted_verifier_count": 4,
+      "decision": "hold",
+      "reason": "No joint precision/recall improvement established; exposed development only",
+      "protocol_path": "experiments/boundary_detection/20261026_S15P31E109-193_mobile_context/runs/robust_only_v1/protocol.json"
+    },
+    {
+      "run": "union_native_v1",
+      "method": "움직임+의미 후보 합집합",
+      "hypothesis": [
+        "Cached MobileNet576 may retain temporal state-change signal at far lower encoder cost than Gemma",
+        "2second-only contrast may preserve short ingredient additions"
+      ],
+      "condition_count": 8,
+      "fitted_verifier_count": 4,
+      "decision": "hold",
+      "reason": "No joint precision/recall improvement established; exposed development only",
+      "protocol_path": "experiments/boundary_detection/20261026_S15P31E109-193_mobile_context/runs/union_native_v1/protocol.json"
+    },
+    {
+      "run": "union_samecap_v1",
+      "method": "동일 후보 수 합집합",
+      "hypothesis": [
+        "Cached MobileNet576 may retain temporal state-change signal at far lower encoder cost than Gemma",
+        "2second-only contrast may preserve short ingredient additions"
+      ],
+      "condition_count": 8,
+      "fitted_verifier_count": 4,
+      "decision": "hold",
+      "reason": "No joint precision/recall improvement established; exposed development only",
+      "protocol_path": "experiments/boundary_detection/20261026_S15P31E109-193_mobile_context/runs/union_samecap_v1/protocol.json"
+    },
+    {
+      "run": "internvideo_v1",
+      "method": "InternVideo 대조 요약",
+      "hypothesis": "video-domain 4second motion context may reject persistent action changes more reliably than image-domain pooled features",
+      "condition_count": 8,
+      "fitted_verifier_count": 4,
+      "decision": "hold",
+      "reason": "No joint precision/recall improvement established; exposed development only",
+      "protocol_path": "experiments/boundary_detection/20261026_S15P31E109-193_video_context/runs/internvideo_v1/protocol.json"
+    },
+    {
+      "run": "pair_mobile_v1",
+      "method": "MobileNet 전체 벡터 관계 학습",
+      "hypothesis": "scalar cosine/variance summaries discarded useful directional semantics; learned relation may separate event change from continued action",
+      "condition_count": 8,
+      "fitted_verifier_count": 4,
+      "decision": "hold",
+      "reason": "No joint precision/recall improvement established; exposed development only",
+      "protocol_path": "experiments/boundary_detection/20261026_S15P31E109-193_video_context/runs/pair_mobile_v1/protocol.json"
+    },
+    {
+      "run": "pair_video_v1",
+      "method": "InternVideo 전체 벡터 관계 학습",
+      "hypothesis": "scalar cosine/variance summaries discarded useful directional semantics; learned relation may separate event change from continued action",
+      "condition_count": 8,
+      "fitted_verifier_count": 4,
+      "decision": "hold",
+      "reason": "No joint precision/recall improvement established; exposed development only",
+      "protocol_path": "experiments/boundary_detection/20261026_S15P31E109-193_video_context/runs/pair_video_v1/protocol.json"
+    },
+    {
+      "run": "pair_gemma_v1",
+      "method": "Gemma 전체 벡터 관계 학습",
+      "hypothesis": "scalar cosine/variance summaries discarded useful directional semantics; learned relation may separate event change from continued action",
+      "condition_count": 8,
+      "fitted_verifier_count": 4,
+      "decision": "hold",
+      "reason": "No joint precision/recall improvement established; exposed development only",
+      "protocol_path": "experiments/boundary_detection/20261026_S15P31E109-193_video_context/runs/pair_gemma_v1/protocol.json"
+    },
+    {
+      "run": "global_segments_v2",
+      "method": "전역 구간화·초기 벌점",
+      "hypothesis": "Global segment consistency may suppress repeated-motion false positives without more encoder/LLM compute",
+      "condition_count": 10,
+      "fitted_verifier_count": 0,
+      "decision": "hold",
+      "reason": "No joint precision/recall improvement established; exposed development only",
+      "protocol_path": "experiments/boundary_detection/20261026_S15P31E109-193_video_context/runs/global_segments_v2/protocol.json"
+    },
+    {
+      "run": "global_segments_fine_v1",
+      "method": "전역 구간화·낮은 벌점",
+      "hypothesis": "Global segment consistency may suppress repeated-motion false positives without more encoder/LLM compute",
+      "condition_count": 10,
+      "fitted_verifier_count": 0,
+      "decision": "hold",
+      "reason": "No joint precision/recall improvement established; exposed development only",
+      "protocol_path": "experiments/boundary_detection/20261026_S15P31E109-193_video_context/runs/global_segments_fine_v1/protocol.json"
+    },
+    {
+      "run": "obal_v2",
+      "method": "원본 먼저 균등 추출",
+      "hypothesis": "Uniform candidate sampling overweights long originals; sampling original first may reduce source-specific false positives",
+      "condition_count": 8,
+      "fitted_verifier_count": 4,
+      "decision": "hold",
+      "reason": "No joint precision/recall improvement established; exposed development only",
+      "protocol_path": "experiments/boundary_detection/20261026_S15P31E109-193_mobile_context/runs/obal_v2/protocol.json"
+    },
+    {
+      "run": "soft075_v1",
+      "method": "Gaussian σ0.75초",
+      "hypothesis": "Hard 1s targets may reject temporally uncertain boundaries; Gaussian targets may improve recall without encoder/token expansion",
+      "condition_count": 8,
+      "fitted_verifier_count": 4,
+      "decision": "hold",
+      "reason": "No joint precision/recall improvement established; exposed development only",
+      "protocol_path": "experiments/boundary_detection/20261026_S15P31E109-193_mobile_context/runs/soft075_v1/protocol.json"
+    },
+    {
+      "run": "soft150_v1",
+      "method": "Gaussian σ1.5초",
+      "hypothesis": "Hard 1s targets may reject temporally uncertain boundaries; Gaussian targets may improve recall without encoder/token expansion",
+      "condition_count": 8,
+      "fitted_verifier_count": 4,
+      "decision": "hold",
+      "reason": "No joint precision/recall improvement established; exposed development only",
+      "protocol_path": "experiments/boundary_detection/20261026_S15P31E109-193_mobile_context/runs/soft150_v1/protocol.json"
+    },
+    {
+      "run": "soft250_v1",
+      "method": "Gaussian σ2.5초",
+      "hypothesis": "Hard 1s targets may reject temporally uncertain boundaries; Gaussian targets may improve recall without encoder/token expansion",
+      "condition_count": 8,
+      "fitted_verifier_count": 4,
+      "decision": "hold",
+      "reason": "No joint precision/recall improvement established; exposed development only",
+      "protocol_path": "experiments/boundary_detection/20261026_S15P31E109-193_mobile_context/runs/soft250_v1/protocol.json"
+    }
+  ],
+  "execution_methods": [
+    {
+      "method": "fixed32 channels_last matched warmup",
+      "status": "3-file measured candidate, RGB-derived features and final boundaries identical"
+    },
+    {
+      "method": "persistent cooking-context summary",
+      "status": "one TRAIN clip structural probe only"
+    },
+    {
+      "method": "NVDEC hardware decode",
+      "status": "2-profile RGB/PTS exact decode-only pilot completed; no full-model route adoption"
+    }
+  ]
+}

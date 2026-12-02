@@ -1,0 +1,49 @@
+{
+  "task": "S15P31E109-90",
+  "source_semantic_run": "20261020_wave33_relative_context32/p",
+  "proposal_source": "20261020_wave19_late_fusion_all32",
+  "activity_feature_set": "20261020_activity_profiles_4fps_v1",
+  "seed": "S15P31E109-90-v1",
+  "inherited_policies": [
+    "boundary_f1",
+    "interval_iou"
+  ],
+  "profile_windows_s": [
+    2,
+    4
+  ],
+  "negative_modes": [
+    "uniform",
+    "proposals"
+  ],
+  "neighbors": 3,
+  "hybrid_profile_weights": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "floors": [
+    0.35,
+    0.45,
+    0.5,
+    0.55
+  ],
+  "spacing_s": [
+    0.5,
+    1,
+    2
+  ],
+  "cap_per_min": [
+    null,
+    3,
+    6
+  ],
+  "neutral_zero_distance_score": 0.5,
+  "neutral_distance_epsilon": 1e-12,
+  "expected_configurations": 1010,
+  "paid_api_calls_allowed": false,
+  "new_encoder_training": false,
+  "new_trainable_head": false,
+  "status": "implementation_ready_not_executed",
+  "scope": "Frozen inherited score rules plus fixed temporal activity-exemplar distances,no new model training or query GT counts."
+}

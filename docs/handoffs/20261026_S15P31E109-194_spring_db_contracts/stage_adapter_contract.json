@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "jira_key": "S15P31E109-194",
+  "state": "proposal_not_implemented",
+  "runtime_adapter_implemented": false,
+  "api_ddl_changes": false,
+  "model_calls": 0,
+  "acceptance_tests_executed": 0,
+  "source_observation": "s2_observed_contract.json",
+  "identity": {
+    "video": ["full_processing_asset_oid", "full_source_original_oid", "validated_clip_time_transform", "crop_transform_version"],
+    "video_id_prefix": "source-local only; reject ambiguous full-OID mapping",
+    "principal": "authenticated identity; never CSV owner or annotator",
+    "envelope": ["stage_id", "schema_version", "input_hashes", "parent_artifact_hashes", "time_mapping", "selector_version", "reader_version", "code_hash", "model_requested", "model_reported_or_null_with_reason", "prompt_version", "policy_hash", "reader_mode"],
+    "request_hash": "immutable resolved specification before execution",
+    "completed_run_hash": "request hash plus observed callback trace and output hashes"
+  },
+  "s1_projection": {
+    "allowed": "selected method prediction times and verified input/model/policy identity",
+    "forbidden": ["references", "ground_truth", "evaluation_payload"],
+    "target_csv": ["video_id", "t_s"],
+    "isolated_workspace": true,
+    "ai100_direct_compatibility_verified": false
+  },
+  "s2": {
+    "requested_time": "video-relative integer seconds in 0..floor(duration)-1 under current source policy",
+    "selection_csv": ["t_s", "source", "step", "status"],
+    "source_values": ["safety", "margin", "bisect"],
+    "status_values": ["ok", "failed"],
+    "b1_requires": "interactive reader callback label or None with request-response-next-request trace",
+    "failed_read": "preserve failure and gap; never infer a negative or unchanged label",
+    "materialization": ["requested_time", "actual_decoded_pts_or_null_with_reason", "frame_index", "timebase", "pixel_hash", "preprocess_transform"],
+    "selection_csv_is_materialization_evidence": false
+  },
+  "reader": {
+    "modes": ["oracle", "live", "replay"],
+    "oracle_or_gt_in_production": "reject",
+    "csv_columns": ["video_id", "t_s", "label", "description", "flags", "label_norm", "status", "model_requested", "model_reported", "thinking", "temperature", "prompt_version", "prompt_tokens", "output_tokens", "call_id", "runner"],
+    "cache_fingerprint": ["actual_pixel_hash", "preprocess", "reader_implementation", "model_identity", "prompt", "full_context", "settings", "mode"],
+    "legacy_resume_key": "video_id,t_s,prompt_version is insufficient for interchangeable readers",
+    "replay_conflict": "reject ambiguous mixed model/prompt rows instead of silently taking last row",
+    "replay_tokens": "recorded historical usage; not new paid calls"
+  },
+  "invalidation": {
+    "s1_or_video_time_mapping": "S2 and all downstream artifacts",
+    "s2_policy_code": "selection and downstream; exact fingerprint frame-read reuse only",
+    "reader_model_prompt_context_mode": "reads and adaptive b1 selection; independent b0 static plan may survive",
+    "evaluation_reference_matching": "evaluation only, except oracle-driven selection also invalidated",
+    "rollback": "new immutable spec/run for new jobs; in-flight versions pinned; verify old artifact hashes and environment compatibility"
+  },
+  "evaluation": {
+    "observed_s2_matcher": "distance-sorted greedy",
+    "observed_ai100_matcher": "maximum-cardinality matching",
+    "metrics_equivalent": false,
+    "comparison_requires": ["matching_policy", "tolerance", "reference_identity", "cohort", "evaluator_version"]
+  },
+  "errors": ["adapter_schema_mismatch", "input_oid_ambiguous", "time_mapping_unverified", "module_unavailable", "reader_callback_missing", "read_timeout", "budget_exhausted", "stale_attempt"],
+  "storage": "proposed stage metadata/events/artifacts under job/attempt; independent stage leases require further design; no per-plugin DDL implemented",
+  "acceptance_cases": [
+    {"id":"X01","purpose":"전체 OID·클립 시간 매핑과 요청 격자 검증; 미확인 매핑 거절","state":"미실행","acceptance_evidence":null},
+    {"id":"X02","purpose":"예측 전용 S1 투영과 GT·oracle 운영 유입 거절","state":"미실행","acceptance_evidence":null},
+    {"id":"X03","purpose":"b1 callback 인과와 reader/model/prompt 변경 무효화","state":"미실행","acceptance_evidence":null},
+    {"id":"X04","purpose":"요청 정수 초와 실제 decoded PTS·pixel hash 분리","state":"미실행","acceptance_evidence":null},
+    {"id":"X05","purpose":"mode/context 포함 cache 무효화와 선택 재사용","state":"미실행","acceptance_evidence":null},
+    {"id":"X06","purpose":"모듈·판독·예산 실패의 부분 상태 보존과 추정 금지","state":"미실행","acceptance_evidence":null},
+    {"id":"X07","purpose":"실행 중 버전 고정과 새 작업의 검증된 복원","state":"미실행","acceptance_evidence":null},
+    {"id":"X08","purpose":"평가 matching·reference·cohort 호환과 운영 GT 차단","state":"미실행","acceptance_evidence":null}
+  ],
+  "limitations": ["원본 S2 코드·입력·팀원 claim 경로는 수정하지 않음", "실제 단계 교체·모델 호출·API/DB 수락시험 미실행", "로컬 미커밋·원격 미공유", "원본 파일의 동시 변경은 새 snapshot으로 재검증 필요"]
+}

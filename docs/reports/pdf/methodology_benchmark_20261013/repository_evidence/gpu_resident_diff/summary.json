@@ -1,0 +1,335 @@
+{
+  "protocol": {
+    "date": "2026-10-11",
+    "repeats": 3,
+    "sample_fps": 2,
+    "decoder_batch_size": 32,
+    "decoder_buffer_size": 64,
+    "compute_batch_size": 32,
+    "source_resolution": [
+      1280,
+      720
+    ],
+    "signal_resolution": [
+      320,
+      180
+    ],
+    "pixel_rule": "Native 8-bit Y luma plane, exact decimation y[::4,::4]; no RGB/HSV or Gaussian blur",
+    "score_rule": "mean(abs(current_Y - previous_Y))/255; reset at clip edges",
+    "gpu_path": "NVDEC device frames -> zero-copy DLPack -> GPU luma selection/copy -> CUDA absdiff/mean -> CPU score vector",
+    "cuda_compute_library": "PyTorch CUDA; installed OpenCV has no CUDA support",
+    "timing": "Includes decoder construction/teardown, full sequential decode, selected-frame processing, synchronization, final score download; excludes imports and one-time CUDA warmup",
+    "caching": "Warm repeated file-cache runs; backend order rotates per repeat",
+    "limits": [
+      "Luma-only decimation benchmark is different from previous BGR-gray/blur/HSV experiment",
+      "GPU batch32 groups up to 16 seconds of source samples; offline throughput, not per-frame response latency",
+      "Peak PyTorch memory excludes NVDEC driver allocations",
+      "No semantic accuracy or labeling performance measured"
+    ]
+  },
+  "environment": {
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "torch": "2.11.0+cu128",
+    "torch_cuda": "12.8",
+    "nvcodec": "2.0.3",
+    "opencv": "4.11.0",
+    "initialization_s": 2.593270699999948
+  },
+  "clips": [
+    "FC01",
+    "FC02",
+    "FC03",
+    "FC04",
+    "FC05",
+    "FC06",
+    "FC07",
+    "FC08",
+    "FC09",
+    "FC10"
+  ],
+  "total_video_s": 1934.9729,
+  "sampled_frames": 3870,
+  "score_count": 3860,
+  "aggregate": [
+    {
+      "mode": "cpu_full",
+      "median_elapsed_s": 18.541125799999918,
+      "min_elapsed_s": 18.36320889999979,
+      "max_elapsed_s": 18.846528900000294,
+      "times_s": [
+        18.36320889999979,
+        18.541125799999918,
+        18.846528900000294
+      ],
+      "downloaded_image_bytes": 0,
+      "downloaded_score_bytes": 0,
+      "max_abs_delta": 0.0,
+      "speedup_vs_cpu": 1.0,
+      "video_seconds_per_wall_s": 104.36113323819897
+    },
+    {
+      "mode": "nvdec_cpu_diff",
+      "median_elapsed_s": 12.571536299999934,
+      "min_elapsed_s": 12.262275499999987,
+      "max_elapsed_s": 14.771787899999708,
+      "times_s": [
+        12.262275499999987,
+        12.571536299999934,
+        14.771787899999708
+      ],
+      "downloaded_image_bytes": 222912000,
+      "downloaded_score_bytes": 0,
+      "max_abs_delta": 0.0,
+      "speedup_vs_cpu": 1.4748496410896108,
+      "video_seconds_per_wall_s": 153.9169799000628
+    },
+    {
+      "mode": "nvdec_gpu_diff",
+      "median_elapsed_s": 11.749932900000204,
+      "min_elapsed_s": 11.506621999999425,
+      "max_elapsed_s": 14.428199899999754,
+      "times_s": [
+        11.506621999999425,
+        11.749932900000204,
+        14.428199899999754
+      ],
+      "downloaded_image_bytes": 0,
+      "downloaded_score_bytes": 15440,
+      "max_abs_delta": 2.471294277550662e-08,
+      "speedup_vs_cpu": 1.5779771644482836,
+      "video_seconds_per_wall_s": 164.67948510582272
+    }
+  ],
+  "microbenchmark": {
+    "input_shape": [
+      720,
+      180,
+      320
+    ],
+    "upload_s": 0.018616900000097303,
+    "upload_bytes": 41472000,
+    "runs": [
+      {
+        "backend": "cpu",
+        "batch_size": 1,
+        "repeat": 1,
+        "frame_count": 720,
+        "passes": 4,
+        "elapsed_s": 0.018948299999919982,
+        "ms_per_comparison": 0.006588421418609173,
+        "cuda_event_ms": null,
+        "max_abs_delta": 0.0
+      },
+      {
+        "backend": "cpu",
+        "batch_size": 1,
+        "repeat": 2,
+        "frame_count": 720,
+        "passes": 4,
+        "elapsed_s": 0.018280899999808753,
+        "ms_per_comparison": 0.006356363004105964,
+        "cuda_event_ms": null,
+        "max_abs_delta": 0.0
+      },
+      {
+        "backend": "cpu",
+        "batch_size": 1,
+        "repeat": 3,
+        "frame_count": 720,
+        "passes": 4,
+        "elapsed_s": 0.018209500000011758,
+        "ms_per_comparison": 0.0063315368567495684,
+        "cuda_event_ms": null,
+        "max_abs_delta": 0.0
+      },
+      {
+        "backend": "cpu",
+        "batch_size": 1,
+        "repeat": 4,
+        "frame_count": 720,
+        "passes": 4,
+        "elapsed_s": 0.02306399999997666,
+        "ms_per_comparison": 0.00801947148816991,
+        "cuda_event_ms": null,
+        "max_abs_delta": 0.0
+      },
+      {
+        "backend": "cpu",
+        "batch_size": 1,
+        "repeat": 5,
+        "frame_count": 720,
+        "passes": 4,
+        "elapsed_s": 0.01974829999994654,
+        "ms_per_comparison": 0.006866585535447336,
+        "cuda_event_ms": null,
+        "max_abs_delta": 0.0
+      },
+      {
+        "backend": "gpu_frame",
+        "batch_size": 1,
+        "repeat": 1,
+        "frame_count": 720,
+        "passes": 4,
+        "elapsed_s": 0.24853959999995823,
+        "ms_per_comparison": 0.0864184979137546,
+        "cuda_event_ms": 248.03433227539062,
+        "max_abs_delta": 1.9272947626713943e-08
+      },
+      {
+        "backend": "gpu_frame",
+        "batch_size": 1,
+        "repeat": 2,
+        "frame_count": 720,
+        "passes": 4,
+        "elapsed_s": 0.21899469999993926,
+        "ms_per_comparison": 0.07614558414462422,
+        "cuda_event_ms": 218.52767944335938,
+        "max_abs_delta": 1.9272947626713943e-08
+      },
+      {
+        "backend": "gpu_frame",
+        "batch_size": 1,
+        "repeat": 3,
+        "frame_count": 720,
+        "passes": 4,
+        "elapsed_s": 0.23608360000002904,
+        "ms_per_comparison": 0.0820874826147528,
+        "cuda_event_ms": 235.56256103515625,
+        "max_abs_delta": 1.9272947626713943e-08
+      },
+      {
+        "backend": "gpu_frame",
+        "batch_size": 1,
+        "repeat": 4,
+        "frame_count": 720,
+        "passes": 4,
+        "elapsed_s": 0.22331100000019433,
+        "ms_per_comparison": 0.07764638386654879,
+        "cuda_event_ms": 222.75439453125,
+        "max_abs_delta": 1.9272947626713943e-08
+      },
+      {
+        "backend": "gpu_frame",
+        "batch_size": 1,
+        "repeat": 5,
+        "frame_count": 720,
+        "passes": 4,
+        "elapsed_s": 0.222273899999891,
+        "ms_per_comparison": 0.07728577885948922,
+        "cuda_event_ms": 221.8055419921875,
+        "max_abs_delta": 1.9272947626713943e-08
+      },
+      {
+        "backend": "gpu_batch32",
+        "batch_size": 32,
+        "repeat": 1,
+        "frame_count": 720,
+        "passes": 4,
+        "elapsed_s": 0.011656099999981961,
+        "ms_per_comparison": 0.004052885952705828,
+        "cuda_event_ms": 11.48969554901123,
+        "max_abs_delta": 1.9272947626713943e-08
+      },
+      {
+        "backend": "gpu_batch32",
+        "batch_size": 32,
+        "repeat": 2,
+        "frame_count": 720,
+        "passes": 4,
+        "elapsed_s": 0.011038099999950646,
+        "ms_per_comparison": 0.0038380041724445915,
+        "cuda_event_ms": 10.887295722961426,
+        "max_abs_delta": 1.9272947626713943e-08
+      },
+      {
+        "backend": "gpu_batch32",
+        "batch_size": 32,
+        "repeat": 3,
+        "frame_count": 720,
+        "passes": 4,
+        "elapsed_s": 0.011115799999970477,
+        "ms_per_comparison": 0.0038650208622984968,
+        "cuda_event_ms": 10.928544044494629,
+        "max_abs_delta": 1.9272947626713943e-08
+      },
+      {
+        "backend": "gpu_batch32",
+        "batch_size": 32,
+        "repeat": 4,
+        "frame_count": 720,
+        "passes": 4,
+        "elapsed_s": 0.011183500000015556,
+        "ms_per_comparison": 0.003888560500700819,
+        "cuda_event_ms": 10.93337631225586,
+        "max_abs_delta": 1.9272947626713943e-08
+      },
+      {
+        "backend": "gpu_batch32",
+        "batch_size": 32,
+        "repeat": 5,
+        "frame_count": 720,
+        "passes": 4,
+        "elapsed_s": 0.011449000000084197,
+        "ms_per_comparison": 0.003980876216997287,
+        "cuda_event_ms": 11.246432304382324,
+        "max_abs_delta": 1.9272947626713943e-08
+      },
+      {
+        "backend": "gpu_batch128",
+        "batch_size": 128,
+        "repeat": 1,
+        "frame_count": 720,
+        "passes": 4,
+        "elapsed_s": 0.017978800000037154,
+        "ms_per_comparison": 0.006251321279567856,
+        "cuda_event_ms": 17.70137596130371,
+        "max_abs_delta": 1.9272947626713943e-08
+      },
+      {
+        "backend": "gpu_batch128",
+        "batch_size": 128,
+        "repeat": 2,
+        "frame_count": 720,
+        "passes": 4,
+        "elapsed_s": 0.017918799999961266,
+        "ms_per_comparison": 0.006230458970779299,
+        "cuda_event_ms": 17.707136154174805,
+        "max_abs_delta": 1.9272947626713943e-08
+      },
+      {
+        "backend": "gpu_batch128",
+        "batch_size": 128,
+        "repeat": 3,
+        "frame_count": 720,
+        "passes": 4,
+        "elapsed_s": 0.017933599999878425,
+        "ms_per_comparison": 0.0062356050069118305,
+        "cuda_event_ms": 17.685632705688477,
+        "max_abs_delta": 1.9272947626713943e-08
+      },
+      {
+        "backend": "gpu_batch128",
+        "batch_size": 128,
+        "repeat": 4,
+        "frame_count": 720,
+        "passes": 4,
+        "elapsed_s": 0.017911200000071403,
+        "ms_per_comparison": 0.006227816411707721,
+        "cuda_event_ms": 17.700576782226562,
+        "max_abs_delta": 1.9272947626713943e-08
+      },
+      {
+        "backend": "gpu_batch128",
+        "batch_size": 128,
+        "repeat": 5,
+        "frame_count": 720,
+        "passes": 4,
+        "elapsed_s": 0.018223599999828366,
+        "ms_per_comparison": 0.006336439499244912,
+        "cuda_event_ms": 18.034656524658203,
+        "max_abs_delta": 1.9272947626713943e-08
+      }
+    ],
+    "scope": "Same CPU/GPU-resident uint8 luma frames; includes score download, excludes one-time image upload and decoding"
+  }
+}

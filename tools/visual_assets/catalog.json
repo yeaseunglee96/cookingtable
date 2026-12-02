@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "task": "S15P31E109-249",
+  "assets": [
+    {
+      "id": "pipeline",
+      "title": "영상 분석 네 단계의 역할",
+      "priority": "P0",
+      "criteria": [
+        "변화 후보→프레임 선별→VLM 판독→구간·경계의 순서를 읽는다.",
+        "네 단계의 서로 다른 역할을 구분한다.",
+        "변화 탐지와 의미 판독을 같은 작업으로 혼동하지 않는다.",
+        "도식을 현재 실행·완료나 품질 수치로 해석하지 않는다."
+      ],
+      "source_refs": [
+        {
+          "path": "docs/team-convention.md",
+          "sha256": "88134b398ebee5674eda4b958761e9337de7a3ef7196086644323f044973b7ec"
+        }
+      ],
+      "status": "draft-v1"
+    },
+    {
+      "id": "context",
+      "title": "1fps 관찰과 문맥 요약 전달",
+      "priority": "P0",
+      "criteria": [
+        "현재 프레임과 이전 관찰 요약이 다음 관찰에 함께 쓰임을 읽는다.",
+        "t→t+1→t+2의 순서와 초당1장임을 구분한다.",
+        "관찰 요약을 다음 관찰로 전달하는 관계를 읽는다.",
+        "이전 라벨로 안 보이는 내용을 단정하거나 성능 향상을 주장하지 않는다."
+      ],
+      "source_refs": [
+        {
+          "path": "experiments/boundary_detection/20261027_S15P31E109-193_ai100_provenance/PORTABLE_HANDOFF.json",
+          "sha256": "8eceb2df5e8073670af617f8c481d545adee9eafe9a4d48c994bcdf93ee216b3"
+        },
+        {
+          "path": "experiments/boundary_detection/20261027_S15P31E109-193_agy_context_1fps/runs/agy-1fps-001/protocol.json",
+          "sha256": "9e210a1f1046783547c40bc00f14c0f426f1fcb346eacc2ec543a76ba4f8dfd6"
+        }
+      ],
+      "status": "draft-v1"
+    },
+    {
+      "id": "comparison",
+      "title": "서로 다른 방법의 공통 평가 기준",
+      "priority": "P0",
+      "criteria": [
+        "입력과 정답을 고정한 비교임을 읽는다.",
+        "방법 A와 B가 병렬 대안이며 직렬 처리 단계가 아님을 읽는다.",
+        "각 예측을 같은 평가 기준으로 평가함을 읽는다.",
+        "실제 수치·우열·독립 검증 결과를 만들어내지 않는다."
+      ],
+      "source_refs": [
+        {
+          "path": "tools/admin_dashboard/research_contract.js",
+          "sha256": "129774ed1f8db9f14ea5fdc4745246ce00e636c77fca43dbd31a10d5f17aadc9"
+        },
+        {
+          "path": "tools/admin_dashboard/DESIGN_SYSTEM.md",
+          "sha256": "8e4cf6f1757ce637431093d145c648bbbd7f347ef73576dee21e68b4e7da9b82"
+        }
+      ],
+      "status": "draft-v1"
+    },
+    {
+      "id": "review",
+      "title": "AI 초안·구간별 사람 검수·수집",
+      "priority": "P0",
+      "criteria": [
+        "AI 초안은 사람 미검수이며 정답으로 확정된 상태가 아님을 읽는다.",
+        "사람의 개별 구간 확인을 거치는 관계를 읽는다.",
+        "reviewed:true인 확인된 구간만 일반 수집됨을 읽는다.",
+        "AI100 별도 정책 제외라는 범위를 보존하거나 일반화를 하지 않는다."
+      ],
+      "source_refs": [
+        {
+          "path": "AGENTS.md",
+          "sha256": "6a5c9275bf0992193644c9d8c2a453be6f853512da47ec2c46a0e497e734f635"
+        },
+        {
+          "path": "tools/labeling_desktop/README.md",
+          "sha256": "6e1820fbf12207e21a72cab86cf49b55545034593ac1c740cf168bb99f8baf74"
+        }
+      ],
+      "status": "draft-v1"
+    },
+    {
+      "id": "request",
+      "title": "고객 입력부터 검증된 미디어 결과까지",
+      "priority": "P1",
+      "source_refs": [
+        {
+          "path": "tools/media_worker/README.md",
+          "sha256": "8a04d5247fc220f71199113e340e42417f9bb7379fe4f6a4b74fb5580d124237"
+        }
+      ],
+      "status": "planned-not-tested"
+    },
+    {
+      "id": "retry",
+      "title": "재시도·같은 요청 재전송·충돌 취소",
+      "priority": "P1",
+      "source_refs": [
+        {
+          "path": "docs/handoffs/S15P31E109-226/mr.md",
+          "sha256": "bf16a116c3d820fc9c8134a1d0e4696e95a477ce57c1b6d1e20c7c6ce0c0e0d2"
+        }
+      ],
+      "status": "planned-not-tested"
+    },
+    {
+      "id": "publication",
+      "title": "AI 초안 게시 동의와 미래 권한 철회",
+      "priority": "P1",
+      "source_refs": [
+        {
+          "path": "tools/admin_dashboard/README.md",
+          "sha256": "37d22df37d359311ae5550c631c2d2ac9f67e60f8bc9f79daf00abf966b39a17"
+        }
+      ],
+      "status": "planned-not-tested"
+    },
+    {
+      "id": "storage",
+      "title": "Git 코드·LFS 파일·로컬 DB의 다른 보존 범위",
+      "priority": "P1",
+      "source_refs": [
+        {
+          "path": "docs/handoffs/S15P31E109-237/README.md",
+          "sha256": "bd6ac9ba83ea52b405d80582eeb4ecf50203b8a5dc0df9fce225ac52d024d50d"
+        }
+      ],
+      "status": "planned-not-tested"
+    },
+    {
+      "id": "clocks",
+      "title": "관측 시각·실제 처리 시간·대기 시간 구분",
+      "priority": "P1",
+      "source_refs": [
+        {
+          "path": "tools/admin_dashboard/README.md",
+          "sha256": "37d22df37d359311ae5550c631c2d2ac9f67e60f8bc9f79daf00abf966b39a17"
+        }
+      ],
+      "status": "planned-not-tested"
+    },
+    {
+      "id": "provenance",
+      "title": "사람 검수 자료·AI 참조·개발 노출 구분",
+      "priority": "P1",
+      "source_refs": [
+        {
+          "path": "AGENTS.md",
+          "sha256": "6a5c9275bf0992193644c9d8c2a453be6f853512da47ec2c46a0e497e734f635"
+        }
+      ],
+      "status": "planned-not-tested"
+    },
+    {
+      "id": "code-reading",
+      "title": "설명에서 함수 위치와 고정 코드로 이동",
+      "priority": "P1",
+      "source_refs": [
+        {
+          "path": "docs/code-reading-standard.md",
+          "sha256": "601a66094e48a6e64437bf2527397b67af90e42886537c5f0f3839b897552f9c"
+        }
+      ],
+      "status": "planned-not-tested"
+    },
+    {
+      "id": "motion",
+      "title": "설명용 재생과 실제 실행 상태의 차이",
+      "priority": "P1",
+      "source_refs": [
+        {
+          "path": "docs/handoffs/S15P31E109-245/motion.md",
+          "sha256": "bb80f05e6e27c0cf0b85b55620c9459e5afaff28f96780ae7efbefab5e5a4e58"
+        }
+      ],
+      "status": "planned-not-tested"
+    }
+  ]
+}

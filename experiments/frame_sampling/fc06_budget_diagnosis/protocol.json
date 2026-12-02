@@ -1,0 +1,313 @@
+{
+  "config": {
+    "version": 1,
+    "input": "reuse frozen 2fps 320x180 HS/V and fixed/tracked histograms, no rescan",
+    "budget": "exact per-video old 3pm equal-frame budget, FC06=114; fixed10=999; BG=491",
+    "unchanged": "same grid .5s and mandatory 10s guards; no model calls",
+    "temporal_bins_s": [
+      10,
+      20,
+      30
+    ],
+    "temporal_policy": "divide non-guard slots equally by fixed bins, remainder goes to chronological early bins; same score priority and 6s center gap; +/-2s windows clipped at bin boundaries; use pair endpoints for leftover slots; no reference times passed",
+    "gap0": "same global allocator, only minimum center gap changed from 6s to zero",
+    "partial": "same descending priority and 6s gap; if a window does not fit, allocate remaining nearest-to-center missing grid slots, later time wins equal-distance tie; no extra frame slots",
+    "even": "guard frames then uniformly spaced indices among remaining grid; exact same count",
+    "persistent": "at each adjacent pair, medians of four histograms before (includes left) and four after (includes right), each L1 re-normalized; Bhattacharyya; not adjacent distance persistence",
+    "persistent_fallback": "full window invalid at clip edges -> full adjacent raw distance; any invalid tracked state in eight-sample window -> full persistent ranked HSV score",
+    "lookahead": "four-sample after window ends 1.75s after pair midpoint, offline",
+    "reference_leakage": "FC06 known failure motivated this development comparison; not held-out and not a production success test",
+    "evaluation": "old selected three action drafts and seven BG broad phase drafts; no complete independent human truth",
+    "new_vlm_calls": 0,
+    "second_round": "persistent gap0 control added after tracing persistent_global rejection by 17.25s center; known-case development, not blind selection"
+  },
+  "variants": {
+    "old_center": [
+      "center_hsv",
+      "old",
+      "기존 중앙 HSV"
+    ],
+    "old_full_hs": [
+      "full_hs",
+      "old",
+      "기존 전체 HS"
+    ],
+    "old_full_hsv": [
+      "full_hsv",
+      "old",
+      "기존 전체 HSV"
+    ],
+    "old_mean": [
+      "full_tracked_mean",
+      "old",
+      "기존 전체+추적 평균"
+    ],
+    "old_max": [
+      "full_tracked_max",
+      "old",
+      "기존 전체+추적 MAX"
+    ],
+    "gap0": [
+      "full_tracked_mean",
+      "gap0",
+      "같은 신호 · 간격 제한 해제"
+    ],
+    "partial_full_hsv": [
+      "full_hsv",
+      "partial",
+      "전체 HSV · 마지막 창 부분 배정"
+    ],
+    "partial_mean": [
+      "full_tracked_mean",
+      "partial",
+      "전체+추적 · 마지막 창 부분 배정"
+    ],
+    "quota10": [
+      "full_tracked_mean",
+      "quota10",
+      "같은 신호 · 10초 예산 분산"
+    ],
+    "quota20": [
+      "full_tracked_mean",
+      "quota20",
+      "같은 신호 · 20초 예산 분산"
+    ],
+    "quota30": [
+      "full_tracked_mean",
+      "quota30",
+      "같은 신호 · 30초 예산 분산"
+    ],
+    "even_frames": [
+      "full_tracked_mean",
+      "even",
+      "같은 예산 · 균일 프레임"
+    ],
+    "persist_global": [
+      "persistent_mean",
+      "global",
+      "지속 변화 · 기존 전역 배정"
+    ],
+    "persist_gap0": [
+      "persistent_mean",
+      "gap0",
+      "지속 변화 · 간격 제한 해제"
+    ],
+    "persist_quota20": [
+      "persistent_mean",
+      "quota20",
+      "지속 변화 · 20초 예산 분산"
+    ],
+    "persist_max_global": [
+      "persistent_max",
+      "global",
+      "지속 변화 MAX · 기존 배정"
+    ],
+    "persist_max_quota20": [
+      "persistent_max",
+      "quota20",
+      "지속 변화 MAX · 20초 분산"
+    ]
+  },
+  "frozen_references": [
+    {
+      "id": "FC01_start",
+      "clip_id": "FC01",
+      "cohort": "short_additions",
+      "interval_s": [
+        18,
+        19
+      ],
+      "label": "잘게 썬 재료를 여러 차례 투입 시작",
+      "evidence": "18초에는 그릇이 팬 위로 접근하고, 19초에는 흰 조각이 팬 안에 보인다. 23초에는 붉은 조각이 추가되고, 28초에는 흰 조각을 다시 넣는다. 29초에는 투입하는 손이 물러나 있다.",
+      "action_start_s": [
+        18,
+        19
+      ],
+      "action_end_s": [
+        28,
+        29
+      ]
+    },
+    {
+      "id": "FC01_end",
+      "clip_id": "FC01",
+      "cohort": "short_additions",
+      "interval_s": [
+        28,
+        29
+      ],
+      "label": "잘게 썬 재료를 여러 차례 투입 종료",
+      "evidence": "18초에는 그릇이 팬 위로 접근하고, 19초에는 흰 조각이 팬 안에 보인다. 23초에는 붉은 조각이 추가되고, 28초에는 흰 조각을 다시 넣는다. 29초에는 투입하는 손이 물러나 있다.",
+      "action_start_s": [
+        18,
+        19
+      ],
+      "action_end_s": [
+        28,
+        29
+      ]
+    },
+    {
+      "id": "FC06_start",
+      "clip_id": "FC06",
+      "cohort": "short_additions",
+      "interval_s": [
+        22,
+        23
+      ],
+      "label": "밝은색 얇은 조각 투입 시작",
+      "evidence": "22초에는 팬 안에 조각이 없고, 23초에는 밝은색 조각이 모여 있다. 24초에는 도마가 물러나고 조각이 팬 안에 남아 있다.",
+      "action_start_s": [
+        22,
+        23
+      ],
+      "action_end_s": [
+        23,
+        24
+      ]
+    },
+    {
+      "id": "FC06_end",
+      "clip_id": "FC06",
+      "cohort": "short_additions",
+      "interval_s": [
+        23,
+        24
+      ],
+      "label": "밝은색 얇은 조각 투입 종료",
+      "evidence": "22초에는 팬 안에 조각이 없고, 23초에는 밝은색 조각이 모여 있다. 24초에는 도마가 물러나고 조각이 팬 안에 남아 있다.",
+      "action_start_s": [
+        22,
+        23
+      ],
+      "action_end_s": [
+        23,
+        24
+      ]
+    },
+    {
+      "id": "FC09_start",
+      "clip_id": "FC09",
+      "cohort": "short_additions",
+      "interval_s": [
+        18,
+        19
+      ],
+      "label": "국자로 흰색 재료 투입 시작",
+      "evidence": "18초에는 국자가 접근하고, 19초에는 국자 아래 흰 재료가 팬 안으로 들어간다. 20초에는 국자가 물러난 뒤 흰 재료가 팬 안에 남아 있다.",
+      "action_start_s": [
+        18,
+        19
+      ],
+      "action_end_s": [
+        19,
+        20
+      ]
+    },
+    {
+      "id": "FC09_end",
+      "clip_id": "FC09",
+      "cohort": "short_additions",
+      "interval_s": [
+        19,
+        20
+      ],
+      "label": "국자로 흰색 재료 투입 종료",
+      "evidence": "18초에는 국자가 접근하고, 19초에는 국자 아래 흰 재료가 팬 안으로 들어간다. 20초에는 국자가 물러난 뒤 흰 재료가 팬 안에 남아 있다.",
+      "action_start_s": [
+        18,
+        19
+      ],
+      "action_end_s": [
+        19,
+        20
+      ]
+    },
+    {
+      "id": "BG_1",
+      "clip_id": "BG",
+      "cohort": "broad_phases",
+      "interval_s": [
+        26.25,
+        26.5
+      ],
+      "label": "고기 투입",
+      "evidence": "Beef first visible inside pan, rather than the approaching bowl."
+    },
+    {
+      "id": "BG_2",
+      "clip_id": "BG",
+      "cohort": "broad_phases",
+      "interval_s": [
+        340.5,
+        341
+      ],
+      "label": "고기 배출 시작",
+      "evidence": "First loaded spatula transfer into strainer above pan."
+    },
+    {
+      "id": "BG_3",
+      "clip_id": "BG",
+      "cohort": "broad_phases",
+      "interval_s": [
+        397,
+        397.5
+      ],
+      "label": "고기 배출 종료",
+      "evidence": "Last removal/scrape ends and a mostly emptied pan remains."
+    },
+    {
+      "id": "BG_4",
+      "clip_id": "BG",
+      "cohort": "broad_phases",
+      "interval_s": [
+        426,
+        426.5
+      ],
+      "label": "채소 투입",
+      "evidence": "First shredded onion pieces transferred into pan."
+    },
+    {
+      "id": "BG_5",
+      "clip_id": "BG",
+      "cohort": "broad_phases",
+      "interval_s": [
+        597,
+        597.5
+      ],
+      "label": "고기 재투입",
+      "evidence": "Cooked beef visibly falls from strainer onto vegetables."
+    },
+    {
+      "id": "BG_6",
+      "clip_id": "BG",
+      "cohort": "broad_phases",
+      "interval_s": [
+        683,
+        683.5
+      ],
+      "label": "첫 소스 투입",
+      "evidence": "First dark liquid stream/pool from saucepan, not the subsequent second pour."
+    },
+    {
+      "id": "BG_7",
+      "clip_id": "BG",
+      "cohort": "broad_phases",
+      "interval_s": [
+        921.5,
+        922
+      ],
+      "label": "버터 투입",
+      "evidence": "First visible yellow butter piece enters pan; text alone ignored."
+    }
+  ],
+  "input_hashes": {
+    "scripts/fc06_budget_diagnosis.py": "7e25ef1b2da8e3f527bbfc5dd97d72446e7e2dff39d2407bcf712ed903bd8033",
+    "scripts/fc06_budget_report.html": "b0f490fd6dcfced9b5d263fa1c40a25effa10b912595a333ccef1a08d55a89f7",
+    "scripts/compare_hs_v.py": "88db3470d515ce9e9db89b4762daba51ac15ff19c9361c93bfea0aac10dd1bca",
+    "scripts/compare_pan_full.py": "2722b1e831d036180b1aad58498870dc900ccaa60700f19ef68687c184255017",
+    "experiments/pan_full_hsv/summary.json": "cdfab82fe678bece49b0d5f17ee3139742e23ce7a75449c2b35fdc4cbd5cbf5f",
+    "experiments/fixed_camera_pilot/visual_drafts.json": "fa477c1d9f56647ca2274c2f64d594f4267c0f3711e71c50e277f7ca2d42db0e",
+    "experiments/bulgogi_tracked/reference.json": "3e99e69ca5604c6eaab999cf8416a67d155a65c04e7c5b3bb39439d70803ba65"
+  }
+}

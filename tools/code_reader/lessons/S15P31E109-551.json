@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-551",
+  "title": "설정·공유 화면에 내 목소리 링크와 칩 추가",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-551",
+  "snapshot": {
+    "head": "b6b1acef22c4fa4f21c60395994b463ea4817dc3",
+    "dirty": false,
+    "digest": "6203a98f8cddd17ff606b247e3650ee6839ec6a8218c80d193f67714e06e7a08",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "settings-row": {
+      "path": "apps/cooking_app/src/app/(tabs)/settings.tsx",
+      "sha256": "8cf1a8117d1347d9d418e7b1ceb5450b9517a3a4e3b9aaee8bc2f698adfcb158",
+      "start_line": 232,
+      "end_line": 238,
+      "commit": "b6b1acef22c4fa4f21c60395994b463ea4817dc3"
+    },
+    "chips": {
+      "path": "apps/cooking_app/src/app/share/[kind].tsx",
+      "sha256": "8612bd5080a4e7081364ae1185e5b33fc29f6984b34c1b7fa1efc3bb79499eed",
+      "start_line": 136,
+      "end_line": 147,
+      "commit": "b6b1acef22c4fa4f21c60395994b463ea4817dc3"
+    },
+    "reload": {
+      "path": "apps/cooking_app/src/app/share/[kind].tsx",
+      "sha256": "8612bd5080a4e7081364ae1185e5b33fc29f6984b34c1b7fa1efc3bb79499eed",
+      "start_line": 86,
+      "end_line": 90,
+      "commit": "b6b1acef22c4fa4f21c60395994b463ea4817dc3"
+    },
+    "notice": {
+      "path": "apps/cooking_app/src/app/share/[kind].tsx",
+      "sha256": "8612bd5080a4e7081364ae1185e5b33fc29f6984b34c1b7fa1efc3bb79499eed",
+      "start_line": 94,
+      "end_line": 100,
+      "commit": "b6b1acef22c4fa4f21c60395994b463ea4817dc3"
+    },
+    "mine-rules": {
+      "path": "apps/cooking_app/src/lib/shortvoice.ts",
+      "sha256": "2abe08c32f883d4cc02b79e4e9b291b68508f69320374c89a0b4172b9e14660d",
+      "start_line": 52,
+      "end_line": 65,
+      "commit": "b6b1acef22c4fa4f21c60395994b463ea4817dc3"
+    },
+    "notice-fn": {
+      "path": "apps/cooking_app/src/lib/shortvoice.ts",
+      "sha256": "2abe08c32f883d4cc02b79e4e9b291b68508f69320374c89a0b4172b9e14660d",
+      "start_line": 84,
+      "end_line": 88,
+      "commit": "b6b1acef22c4fa4f21c60395994b463ea4817dc3"
+    },
+    "myvoice-toggle": {
+      "path": "apps/cooking_app/src/app/myvoice.tsx",
+      "sha256": "2464f1bebd523bc3b8574a16b5b84e1269ead46875289bce2277b8f15678a6ea",
+      "start_line": 50,
+      "end_line": 69,
+      "commit": "b6b1acef22c4fa4f21c60395994b463ea4817dc3"
+    }
+  },
+  "steps": [
+    {
+      "id": "settings-row",
+      "title": "1. 설정에서 내 목소리 화면으로 가는 줄",
+      "source_ids": [
+        "settings-row"
+      ],
+      "explanation": "설정 \"공유와 학습\" 묶음에 \"숏폼을 내 목소리로\" 줄을 넣었습니다. 누르면 router.push(\"/myvoice\")로 이예승 님의 내 목소리 화면을 엽니다. 목소리는 서버에 보관되므로 로그인하고 서버에 연결된 경우(loggedIn && svc.registered)에만 보입니다.",
+      "question": "로그인하지 않으면 왜 안 보이나요?",
+      "answer": "/myvoice 화면이 서버의 /publish/voice/mine을 불러야 동작하기 때문입니다. 로그인 전에 보이면 눌러도 \"로그인하고 서버에 연결해야 쓸 수 있어요\"만 뜹니다.",
+      "next": [
+        "chips"
+      ]
+    },
+    {
+      "id": "chips",
+      "title": "2. 공유 화면 목소리 칩: 내 목소리를 맨 앞에",
+      "source_ids": [
+        "chips"
+      ],
+      "explanation": "숏폼 영상 공유의 \"목소리 넣기\" 칩 줄 맨 앞에 \"내 목소리\" 칩을 넣었습니다. 이 칩은 켜고 끄는 스위치가 아니라 내 목소리 화면으로 가는 입구이고, pref.mine이 true면 켜진 모양으로 보입니다. 기본 목소리 칩을 누르면 withMine(withPick(...), false)로 그 목소리를 고르면서 내 목소리를 끕니다. 아래 안내 문구도 mine일 때는 \"내가 올린 목소리로 읽어요\"로 바뀝니다.",
+      "question": "내 목소리 칩을 눌러 바로 켜지 않고 화면을 여는 이유는?",
+      "answer": "등록하지 않은 사람이 켜면 서버가 조용히 기본 목소리로 바꿔 읽습니다. 등록·켜기·지우기를 한 화면(/myvoice)에서만 하게 해서 상태가 어긋나지 않게 했습니다.",
+      "next": [
+        "mine-rules"
+      ]
+    },
+    {
+      "id": "mine-rules",
+      "title": "3. 선택 값이 서버로 가는 규칙 (기존 549 코드)",
+      "source_ids": [
+        "mine-rules"
+      ],
+      "explanation": "VoicePref의 mine이 true이고 목소리가 켜져 있으면 voiceField가 서버에 \"mine\"을 보냅니다. withMine(p,true)는 목소리 넣기도 함께 켭니다. 이번 작업은 이 규칙을 바꾸지 않고 화면에서 쓰기만 했습니다.",
+      "question": "목소리 넣기를 끄면 내 목소리는?",
+      "answer": "voiceField가 빈 문자열을 보내 소리 없이 만듭니다. mine 값은 남아 있어 다시 켜면 내 목소리로 돌아옵니다.",
+      "next": [
+        "myvoice-toggle"
+      ]
+    },
+    {
+      "id": "myvoice-toggle",
+      "title": "4. 내 목소리 화면이 선택을 바꾸는 곳 (기존 549 코드)",
+      "source_ids": [
+        "myvoice-toggle"
+      ],
+      "explanation": "/myvoice에서 녹음을 올리면 mine을 켜고, 토글로 켜고 끄거나 지우면 mine을 바꿔 saveVoice로 저장합니다. 공유 화면은 이 저장값을 다시 읽어야 칩이 맞게 보입니다.",
+      "question": "저장은 어디에?",
+      "answer": "lib/voice.ts의 saveVoice가 기기 저장소(웹은 localStorage의 recipick-short-voice)에 둡니다.",
+      "next": [
+        "reload"
+      ]
+    },
+    {
+      "id": "reload",
+      "title": "5. 공유 화면으로 돌아오면 선택 다시 읽기",
+      "source_ids": [
+        "reload"
+      ],
+      "explanation": "예전에는 useEffect로 처음 한 번만 loadVoice를 읽어서, /myvoice에서 켜고 돌아와도 칩이 그대로였습니다. useFocusEffect로 바꿔 화면에 다시 들어올 때마다 읽습니다.",
+      "question": "웹에서 실제로 확인했나요?",
+      "answer": "네. 웹 미리보기에서 칩 → /myvoice → 토글 켜기 → 뒤로 가기 후 칩이 켜지고 문구가 바뀌는 것을 봤습니다(서버 응답은 브라우저에서 흉내).",
+      "next": [
+        "notice"
+      ]
+    },
+    {
+      "id": "notice",
+      "title": "6. 기본 목소리로 대체됐을 때 안내",
+      "source_ids": [
+        "notice",
+        "notice-fn"
+      ],
+      "explanation": "voiceNotice는 요청값(wanted)이 \"mine\"인데 실제 읽은 목소리(voiceName)가 다르면 \"내 목소리 작업기가 꺼져 있어 기본 목소리로 만들었어요\"를 냅니다. 그런데 공유 화면이 인자 3개만 넘겨서 이 안내가 뜰 수 없었습니다. out.voice_name과 voice를 함께 넘기도록 고쳤습니다.",
+      "question": "다른 경우의 안내도 바뀌나요?",
+      "answer": "아니요. 앞 세 인자는 그대로라 사용량 초과·오류 안내는 예전과 같습니다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "chips",
+      "to": "mine-rules",
+      "kind": "calls",
+      "source_ids": [
+        "chips"
+      ]
+    },
+    {
+      "from": "chips",
+      "to": "myvoice-toggle",
+      "kind": "reading_order",
+      "source_ids": [
+        "chips"
+      ]
+    },
+    {
+      "from": "myvoice-toggle",
+      "to": "reload",
+      "kind": "data_flow",
+      "source_ids": [
+        "myvoice-toggle",
+        "reload"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-551",
+    "walkthrough_id": "S15P31E109-551",
+    "snapshot_digest": "6203a98f8cddd17ff606b247e3650ee6839ec6a8218c80d193f67714e06e7a08"
+  },
+  "issues": [
+    {
+      "key": "S15P31E109-551",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-551",
+      "relation": "이 작업"
+    },
+    {
+      "key": "S15P31E109-549",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-549",
+      "relation": "내 목소리 화면·서버(이예승)"
+    }
+  ],
+  "limitations": [
+    "휴대폰 실기기에서는 확인하지 않았습니다. 웹 미리보기에서 서버 응답을 브라우저로 흉내 내어 화면 이동과 칩 상태만 봤습니다.",
+    "실제 GPU 작업기로 내 목소리 숏폼을 만드는 경로는 실행하지 않았습니다."
+  ]
+}

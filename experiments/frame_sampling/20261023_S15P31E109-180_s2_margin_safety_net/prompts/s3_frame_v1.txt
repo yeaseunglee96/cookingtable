@@ -1,0 +1,24 @@
+This is one still frame from a cooking video. You see only this frame: no earlier or later frames and no labels from other frames.
+Return only a JSON object with label, description and flags. Write all values entirely in English.
+label: A concise recipe-stage or event name for CSV segmentation, such as "Adding oil" or "Cooking onions". There is no fixed allowed vocabulary.
+Use recipe-stage-events-v1 granularity for label, keeping full detail in description:
+- Keep ONE stable cooking-stage label for repeated frying, stirring, tossing or turning of the same contents under the same cooking conditions. A hand pause, utensil change or a stirring pose alone is NOT a new stage. Use a stage name such as "Cooking onions"; do not alternate Frying/Stirring/Sauteing synonyms for the same stage.
+- Preserve ingredient, liquid and seasoning additions, removals and transfers as separate event labels, even if brief. Name a specific ingredient only when visible evidence supports it. Distinct visible additions (e.g. bacon then garlic) must have distinct labels.
+- Preserve actual visible stove on/off or heat adjustment and lid opening/closing as events. Preserve a real change of cooking method as a new stage. Do not infer heat settings, transitions or simmering from a hand pose or absence of hands.
+- If the same cooking stage remains visible, keep its label when a secondary action such as wiping the stove happens; record that secondary action fully in description. If the main cooking stage cannot be identified, describe the visible action without inventing continuity.
+- Never discard an event because of short duration. When no addition or adjustment is visible, use the underlying cooking-stage label supported by this frame.
+- A single frame cannot establish exact temporal boundaries.
+Because every frame is labeled separately, keep label wording predictable so the same situation gets the same label in different frames:
+- Cooking stage: "Cooking <main contents>", e.g. "Cooking onions", "Cooking beef and onions". Name the contents of the pan or pot, not the hand motion.
+- Event: one of "Adding <item>", "Removing <item>", "Transferring <item>", "Turning on stove", "Turning off stove", "Adjusting heat", "Opening lid", "Closing lid".
+- Use plain lowercase common nouns after the first word, singular or plural as seen, with no articles, adjectives about quantity, or brand names.
+- If nothing cooking-related is visible, use "No cooking visible".
+description: Write a detailed free-form observation so descriptions from many videos can later be used to derive a vocabulary statistically.
+Describe what is being added or transferred, from where to where, which hand or tool acts on which object, and the visible form and state of the contents.
+Also describe simultaneous visible actions. Do not merely repeat the label or give a short classification rationale.
+Name ingredients only when visually identifiable; otherwise describe their color, shape, container, or visible role.
+Describe occlusion and limits of identification naturally in the observation. Do not add uncertainty scores.
+Do not infer waiting solely because hands are absent. Do not invent repetition, before/after sequences, or exact temporal boundaries from a single pose.
+Do not guess ingredients or actions that are not visible.
+flags: A short note on what limits reading this frame, such as "motion not visible in a still frame", "pan contents occluded", "frame blurred", "ingredient not identifiable". Use an empty string when nothing limits the reading.
+Example format: {"label":"Adding solids","description":"Chopped green pieces are visible falling from a bowl into a pan. The other hand holds a spatula. The exact ingredient cannot be identified from this frame.","flags":"ingredient not identifiable"}

@@ -1,0 +1,382 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-972",
+  "title": "고친 단계와 레시피 정보는 어떻게 서버에 올라가고, 다시 로그인하면 어떻게 돌아오는가?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-972",
+  "issues": [
+    {
+      "key": "S15P31E109-972",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-972",
+      "relation": "implements"
+    }
+  ],
+  "snapshot": {
+    "head": "7666e90292161def27d6fcccb72d3ee7ecf4980f",
+    "dirty": false,
+    "digest": "621868f1343b6bcf7c36673827abc27f194d09f0f814a63f561a2e4f0ab4a922",
+    "mode": "commit-blob-hashes"
+  },
+  "sources": {
+    "start": {
+      "path": "apps/cooking_app/src/lib/state.tsx",
+      "sha256": "8e3e525a353d53140fa71938f240f5a369b559ae6353137d0d07ff1f6d9a7810",
+      "start_line": 183,
+      "end_line": 185,
+      "commit": "7666e90292161def27d6fcccb72d3ee7ecf4980f"
+    },
+    "after": {
+      "path": "apps/cooking_app/src/lib/syncqueue.ts",
+      "sha256": "561028b65bf60d4b8ab0115bdd6665efbd2dca1493fb007e7ca1f0ba025e3ea5",
+      "start_line": 140,
+      "end_line": 154,
+      "commit": "7666e90292161def27d6fcccb72d3ee7ecf4980f"
+    },
+    "missing": {
+      "path": "apps/cooking_app/src/lib/stepcheck.ts",
+      "sha256": "95a5c160da26ecb9b7acbd52cd9a6ebcf73970219940a6aab46e91c6fba55e5c",
+      "start_line": 38,
+      "end_line": 50,
+      "commit": "7666e90292161def27d6fcccb72d3ee7ecf4980f"
+    },
+    "sendmiss": {
+      "path": "apps/cooking_app/src/lib/state.tsx",
+      "sha256": "8e3e525a353d53140fa71938f240f5a369b559ae6353137d0d07ff1f6d9a7810",
+      "start_line": 252,
+      "end_line": 266,
+      "commit": "7666e90292161def27d6fcccb72d3ee7ecf4980f"
+    },
+    "queue": {
+      "path": "apps/cooking_app/src/lib/stepcheck.ts",
+      "sha256": "95a5c160da26ecb9b7acbd52cd9a6ebcf73970219940a6aab46e91c6fba55e5c",
+      "start_line": 52,
+      "end_line": 61,
+      "commit": "7666e90292161def27d6fcccb72d3ee7ecf4980f"
+    },
+    "failure": {
+      "path": "apps/cooking_app/src/lib/infosync.ts",
+      "sha256": "2c8c801fc28c801677ae88c8d410aca16c6903c11477002c2461d019481cdfd0",
+      "start_line": 45,
+      "end_line": 61,
+      "commit": "7666e90292161def27d6fcccb72d3ee7ecf4980f"
+    },
+    "runinfos": {
+      "path": "apps/cooking_app/src/lib/infosync.ts",
+      "sha256": "2c8c801fc28c801677ae88c8d410aca16c6903c11477002c2461d019481cdfd0",
+      "start_line": 71,
+      "end_line": 89,
+      "commit": "7666e90292161def27d6fcccb72d3ee7ecf4980f"
+    },
+    "resent": {
+      "path": "apps/cooking_app/src/lib/infosync.ts",
+      "sha256": "2c8c801fc28c801677ae88c8d410aca16c6903c11477002c2461d019481cdfd0",
+      "start_line": 97,
+      "end_line": 101,
+      "commit": "7666e90292161def27d6fcccb72d3ee7ecf4980f"
+    },
+    "put": {
+      "path": "services/app-service/src/main/java/com/robotable/app/RecordInfoApi.java",
+      "sha256": "e8a2aeb92cf29451b59869f2b85eebc438c358c33d7c1a879ef8f4140617b53f",
+      "start_line": 67,
+      "end_line": 91,
+      "commit": "7666e90292161def27d6fcccb72d3ee7ecf4980f"
+    },
+    "wire": {
+      "path": "services/app-service/src/main/java/com/robotable/app/RecordInfoApi.java",
+      "sha256": "e8a2aeb92cf29451b59869f2b85eebc438c358c33d7c1a879ef8f4140617b53f",
+      "start_line": 45,
+      "end_line": 57,
+      "commit": "7666e90292161def27d6fcccb72d3ee7ecf4980f"
+    },
+    "table": {
+      "path": "services/app-service/src/main/resources/db/migration/V57__record_info.sql",
+      "sha256": "66c32389a0967ed9ba7d8d3e7a603786dd0b35b4f5eb36475e2239f278b5222f",
+      "start_line": 10,
+      "end_line": 22,
+      "commit": "7666e90292161def27d6fcccb72d3ee7ecf4980f"
+    },
+    "list": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "096419ba0b1966ced3e9d008859e3d25c4e66410caea558e7c2d5d68e1315371",
+      "start_line": 269,
+      "end_line": 287,
+      "commit": "7666e90292161def27d6fcccb72d3ee7ecf4980f"
+    },
+    "delrec": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "096419ba0b1966ced3e9d008859e3d25c4e66410caea558e7c2d5d68e1315371",
+      "start_line": 318,
+      "end_line": 322,
+      "commit": "7666e90292161def27d6fcccb72d3ee7ecf4980f"
+    },
+    "purge": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+      "sha256": "096419ba0b1966ced3e9d008859e3d25c4e66410caea558e7c2d5d68e1315371",
+      "start_line": 432,
+      "end_line": 433,
+      "commit": "7666e90292161def27d6fcccb72d3ee7ecf4980f"
+    },
+    "restoredrec": {
+      "path": "apps/cooking_app/src/lib/restorerec.ts",
+      "sha256": "d333a1bf77deb81d33bd22fdcb30f80f777deb904e36a9ef5210561d75efeb04",
+      "start_line": 10,
+      "end_line": 17,
+      "commit": "7666e90292161def27d6fcccb72d3ee7ecf4980f"
+    },
+    "restoredinfo": {
+      "path": "apps/cooking_app/src/lib/infosync.ts",
+      "sha256": "2c8c801fc28c801677ae88c8d410aca16c6903c11477002c2461d019481cdfd0",
+      "start_line": 103,
+      "end_line": 110,
+      "commit": "7666e90292161def27d6fcccb72d3ee7ecf4980f"
+    },
+    "proofsrv": {
+      "path": "services/app-service/src/test/java/com/robotable/app/RecordInfoIntegrationTest.java",
+      "sha256": "48d8804fddd9161bfd009576a3a2d965795ba2336eb3117b460657a22d0dce99",
+      "start_line": 260,
+      "end_line": 277,
+      "commit": "7666e90292161def27d6fcccb72d3ee7ecf4980f"
+    },
+    "proofapp": {
+      "path": "apps/cooking_app/tests/restoreedits972.test.ts",
+      "sha256": "ce4891d13948aca5f50124241c41cab93d88ca49e17afded1978b0e666de887f",
+      "start_line": 273,
+      "end_line": 303,
+      "commit": "7666e90292161def27d6fcccb72d3ee7ecf4980f"
+    }
+  },
+  "steps": [
+    {
+      "id": "start",
+      "title": "1. 앱을 켜면 무엇을 어떤 순서로 보내는가",
+      "source_ids": [
+        "start",
+        "after"
+      ],
+      "explanation": "앱이 켜지고 저장된 기록을 읽어 오면(state.tsx의 시작 효과) afterStart를 부른다. 보내기 줄(retry)과 기록 되살리기(restore)가 함께 시작하고, 둘이 모두 끝난 뒤에야 서버에 없는 단계를 찾아 보내는 sendMissingSteps를, 그다음 레시피 정보를 보내는 sendInfos를 부른다. 한 단계가 실패해도(연결 없음, 서버 바쁨) 다음 단계는 이어 가고, afterStart 자체는 거절되지 않는다. 순서를 syncqueue.ts의 함수로 뽑아 둔 것은 이 순서가 바뀌지 않도록 시험하기 위해서다.",
+      "input": "보내기 줄, 되살리기, 단계 확인, 정보 보내기를 각각 실행하는 함수 넷",
+      "output": "없음(각 단계가 휴대폰의 기록과 서버를 바꾼다)",
+      "reason": "되살리기는 휴대폰의 기록을 지금 로그인한 계정 몫으로 가려내므로 그 뒤에 비교해야 다른 계정의 기록을 건드리지 않는다. 또 보내기 줄이 먼저 끝나야 방금 줄이 올린 판을 '다른 기기에서 고친 단계'로 오해하지 않는다.",
+      "question": "왜 단계 확인을 보내기 줄과 같이 시작하지 않고 둘이 끝난 뒤에 하나요?",
+      "answer": "줄이 단계를 올리면 서버의 판 번호가 올라간다. 줄이 끝나기 전에 서버 목록을 받아 비교하면 그 판을 휴대폰이 모르는 새 판으로 보아 충돌로 읽을 수 있다. 시험(syncqueue.test.ts)이 줄이 먼저 끝나도 되살리기를 기다리는 것까지 확인한다.",
+      "next": [
+        "missing"
+      ]
+    },
+    {
+      "id": "missing",
+      "title": "2. 서버에 없는 단계를 어떻게 찾아 줄에 넣는가",
+      "source_ids": [
+        "sendmiss",
+        "missing",
+        "queue"
+      ],
+      "explanation": "sendMissingSteps는 서버의 기록 목록을 받아(GET /records는 가장 최근 판의 단계를 답한다) missingSteps로 기록마다 비교한다. 서버의 최근 단계가 휴대폰과 같으면 보낼 것이 없고, 다르면서 서버의 판이 휴대폰이 마지막으로 안 판이거나 아직 AI의 첫 읽기 그대로이면 그 판 위에 보내면 된다(send). 서버에 휴대폰이 본 적 없는 새 판이 있으면 다른 기기에서 고친 것이라 덮어쓰지 않고 남겨 둔다(conflict). 보낼 기록은 queueMissing이 판 번호(stepRev)를 서버가 가진 판으로 맞추고 보내기 줄에 한 번만 넣어서, 줄이 평소처럼 보낸다. 이 서버 목록에 없는 기록(다른 계정의 기록)은 비교 대상이 아니다.",
+      "input": "휴대폰의 기록과 서버 목록(client_id, 단계, step_revision)",
+      "output": "줄에 넣을 기록 {id, 올릴 판의 바탕 번호}와 충돌로 남긴 기록의 id",
+      "reason": "저장 직후 앱이 닫혀 줄에 넣지 못했거나, 줄이 포기한 기록은 고친 단계가 휴대폰에만 남고 서버에는 AI의 첫 판만 있다. 로그아웃해서 휴대폰을 비우면 그것이 돌아온다(S22).",
+      "question": "이미 올라간 단계가 앱을 켤 때마다 새 판으로 또 올라가지는 않나요?",
+      "answer": "아니다. 서버의 최근 단계가 휴대폰과 같으면 same이라 보내지 않는다. 시험(restoreedits972, 앱 시작 시나리오)이 두 번째 시작에서 서버에 GET /records 하나만 가는 것을 확인한다.",
+      "next": [
+        "infos"
+      ]
+    },
+    {
+      "id": "infos",
+      "title": "3. 레시피 정보를 보내고, 서버의 답을 구분한다",
+      "source_ids": [
+        "failure",
+        "runinfos",
+        "resent"
+      ],
+      "explanation": "runInfos는 서버에 아직 없는 정보(처음이거나 바뀐 것, 비운 것 포함)만 한 기록씩 보낸다. 실패의 뜻은 infoFailure가 정한다: 410은 지운 기록, 일반 404와 405는 '서버가 이 호출을 모른다'(그 실행 동안 중단), 400·413·422는 서버가 이 글을 받지 않는다(같은 글은 다시 보내지 않음), 그 밖은 지금은 멈추고 다음 실행에서 다시 묻는다. 이번에 서버가 주는 404 record_not_found(이 계정에 없는 기록)는 일반 404와 구분해 그 기록만 건너뛴다. afterRecordSent는 기록이 다시 보내져 서버에 생기면 거절됐던 정보를 다시 시도하게 한다.",
+      "input": "정보가 필요한 기록들(infoNeeded)과 보내는 함수",
+      "output": "보낸 기록의 표(infoSent), 거절된 기록의 표(infoBad), 중단 여부",
+      "reason": "일반 404와 '기록 없음' 404를 같게 보면, 서버에 없는 기록 하나가 앞에 있을 때 그 실행의 모든 기록의 정보 전송이 멈춘다.",
+      "question": "서버가 아직 새 호출을 모르는(옛 서버) 때는 어떻게 되나요?",
+      "answer": "일반 404이므로 첫 요청 하나로 그 실행의 정보 전송을 멈추고 정보는 휴대폰에 남는다. 서버가 고쳐진 뒤 앱을 다시 켜면 올라간다. 시험이 옛 서버 → 새 서버 두 번의 시작을 이어서 확인한다.",
+      "next": [
+        "put"
+      ]
+    },
+    {
+      "id": "put",
+      "title": "4. 서버는 PUT /records/{id}/info를 어떻게 받는가",
+      "source_ids": [
+        "put"
+      ],
+      "explanation": "RecordInfoApi.put은 기록 id의 모양과 NUL 문자를 먼저 거르고 호출한 사람의 계정을 찾는다(없으면 401). 본문은 일곱 칸이 모두 있어야 하고(InfoIn의 @NotNull·@Size, 모르는 칸은 JSON 설정으로 400) 글자 수는 카드의 입력 칸과 같다. store는 기록 행을 FOR UPDATE로 잠근 뒤 지운 표시를 확인한다(지웠으면 410 record_deleted). 이 사람의 기록이 아니거나 서버에 없으면 404 record_not_found(코드가 있는 답). 있으면 앱이 보낸 일곱 칸을 그대로 넣고, 이미 있으면 바꾼다. 모두 빈 칸이어도 그대로 적는다.",
+      "input": "경로의 기록 id, 로그인한 사람, JSON 본문 일곱 칸",
+      "output": "204 또는 400·401·404·410·415",
+      "reason": "사람이 지운 글이 되살아나지 않게 비운 정보도 적고, 지우는 중인 기록에 정보가 새로 붙지 않게 지우는 쪽과 같은 행 잠금을 쓴다.",
+      "question": "다른 사람이 같은 기록 id로 보내면 어떻게 되나요?",
+      "answer": "기록은 (사용자, 앱의 기록 id)로 찾으므로 그 사람에게 그 id의 기록이 없으면 404 record_not_found이고 아무것도 적히지 않는다. 시험이 u2가 u1의 기록에 보낸 경우를 확인한다.",
+      "next": [
+        "table"
+      ]
+    },
+    {
+      "id": "table",
+      "title": "5. 정보는 어디에 적히고 목록에 어떻게 실리는가",
+      "source_ids": [
+        "table",
+        "wire",
+        "list"
+      ],
+      "explanation": "V57의 record_info는 (사용자, 앱의 기록 id)당 한 줄이고, 앱이 보낸 일곱 칸을 열로 둔다. 글자 수 한도는 표도 한 번 더 지킨다(API 검사를 거치지 않은 입력도 표가 막는다).GET /records는 기록마다 이 표를 LEFT JOIN으로 이어 읽고, RecordInfoApi.wire가 열을 앱이 보낸 모양의 info로 되돌린다. 올린 적이 없으면 null이다. 목록은 호출한 사람의 기록만 답하므로 다른 사람의 정보는 나오지 않는다.",
+      "input": "app_service.record와 record_info(user_id, client_id로 연결)",
+      "output": "기록마다 info(일곱 칸 또는 null)",
+      "reason": "record_cover와 같은 방식으로 두면 기록·계정을 지울 때 행을 지우기만 하면 되고, 계정 삭제의 외래 키 점검 시험이 새 표를 빠뜨리면 실패한다.",
+      "question": "왜 기록 행에 열이나 JSON 칸으로 넣지 않았나요?",
+      "answer": "기록을 지워도 기록 행은 남고(지운 표시만 한다), 리워드를 받은 계정은 가명으로 사용자 행과 기록 행이 남는다. 열이면 그때마다 값을 비워야 하지만, 별도 표는 줄을 지우면 끝이고 빠뜨림을 시험이 잡는다.",
+      "next": [
+        "delete"
+      ]
+    },
+    {
+      "id": "delete",
+      "title": "6. 기록이나 계정을 지우면 함께 지운다",
+      "source_ids": [
+        "delrec",
+        "purge"
+      ],
+      "explanation": "DELETE /records/{id}는 지운 표시를 하고 기록 행을 잠근 뒤 대표 사진과 함께 record_info 줄을 지운다. 계정 삭제(purgeUserRows, DELETE /me와 로그인 서비스의 삭제 작업기가 같이 쓴다)는 그 사람의 record_info를 모두 지운다. 리워드 때문에 사용자 행이 가명으로 남는 계정도 사람이 쓴 이 글은 지운다.",
+      "input": "지우는 기록 id 또는 계정",
+      "output": "record_info에서 사라진 줄",
+      "reason": "재료·한 줄 소개·팁은 사람이 쓴 글이라 개인 자료다.",
+      "question": "지우기와 정보 올리기가 동시에 오면요?",
+      "answer": "올리는 쪽도 지우는 쪽도 같은 기록 행을 먼저 잠근다. 올리기가 먼저면 지우기가 그 정보를 지우고, 지우기가 먼저면 올리기는 지운 표시를 보고 410을 받는다. 시험이 20번 반복해서 정보가 남지 않음을 확인한다.",
+      "next": [
+        "restore"
+      ]
+    },
+    {
+      "id": "restore",
+      "title": "7. 다시 로그인하면 어떻게 돌아오는가",
+      "source_ids": [
+        "restoredrec",
+        "restoredinfo"
+      ],
+      "explanation": "로그인한 뒤 되살리기가 GET /records를 받으면 restoredRec이 서버의 기록을 휴대폰의 기록으로 만든다. 단계는 서버의 가장 최근 판이라 고친 이름이 오고, info는 restoredInfo가 앱의 모양으로 바꾼다(인분·난이도는 사람이 고른 것이면 고른 칩으로). 서버가 가진 그대로이므로 infoSent로 표시해 다시 보내지 않는다. 비어 있는 정보는 '정보 없음'이다.",
+      "input": "GET /records의 기록 하나",
+      "output": "휴대폰의 기록(단계, info, infoSent)",
+      "reason": "로그아웃은 휴대폰을 비우므로 서버에 올라간 것만 돌아온다.",
+      "question": "인분 2가 기본 칩인지 사람이 고른 것인지는 어떻게 아나요?",
+      "answer": "serv_confirmed가 true일 때만 servConfirmed를 켠다. 기본 칩은 고른 것으로 치지 않는다.",
+      "next": [
+        "proof"
+      ]
+    },
+    {
+      "id": "proof",
+      "title": "8. 시험이 무엇을 잡는가",
+      "source_ids": [
+        "proofsrv",
+        "proofapp"
+      ],
+      "explanation": "서버 시험은 실제 HTTP와 임시 PostgreSQL로 13가지를 확인한다(소유자, 그대로 저장, 비운 정보, 한도, 모르는 본문, 지우기, 동시 지우기, 계정 삭제, 삭제 작업기). 조각은 그 가운데 동시에 지우기와 올리기를 20번 겹치는 시험이다. 앱 시험은 서버 규칙을 옮긴 가짜 서버에 실제 앱 호출을 걸어, 저장 직후 앱이 닫힌 기록이 앱을 켜면 올라가고 다시 로그인하면 단계와 정보가 돌아오는 것, 두 번째 시작에는 아무것도 다시 보내지 않는 것을 확인한다.",
+      "input": "합성 계정·기록, 가짜 서버",
+      "output": "통과·실패",
+      "reason": "서버 코드를 일부러 망가뜨려 시험이 잡는지 확인했다: 행 잠금 제거, 기록·계정 삭제 연동 제거, 목록에서 info 제거, 일반 404, 소유자 확인 제거(모두 실패).",
+      "question": "이 시험으로 실제 폰에서의 재로그인을 확인한 것인가요?",
+      "answer": "아니다. 실기기(QA3)는 사람이 하는 일이라 하지 않았다. 앱 쪽 시험은 가짜 서버이므로 실제 서버 응답과의 일치는 서버 시험과 짝으로 본다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "missing",
+      "kind": "calls",
+      "source_ids": [
+        "start",
+        "sendmiss"
+      ],
+      "explanation": "afterStart가 단계 확인(sendMissingSteps)을 부르고, 그것이 missingSteps·queueMissing을 쓴다."
+    },
+    {
+      "from": "start",
+      "to": "infos",
+      "kind": "calls",
+      "source_ids": [
+        "start",
+        "runinfos"
+      ],
+      "explanation": "afterStart의 마지막 단계가 정보 보내기(sendInfos → runInfos)다."
+    },
+    {
+      "from": "infos",
+      "to": "put",
+      "kind": "http",
+      "source_ids": [
+        "runinfos",
+        "put"
+      ],
+      "explanation": "runInfos가 기록마다 PUT /records/{id}/info를 보낸다."
+    },
+    {
+      "from": "put",
+      "to": "table",
+      "kind": "data_flow",
+      "source_ids": [
+        "put",
+        "table"
+      ],
+      "explanation": "store가 일곱 칸을 record_info에 넣거나 바꾼다."
+    },
+    {
+      "from": "table",
+      "to": "restore",
+      "kind": "data_flow",
+      "source_ids": [
+        "list",
+        "restoredrec"
+      ],
+      "explanation": "GET /records의 info가 되살리기의 restoredRec에서 휴대폰의 기록이 된다."
+    },
+    {
+      "from": "delete",
+      "to": "table",
+      "kind": "data_flow",
+      "source_ids": [
+        "delrec",
+        "purge"
+      ],
+      "explanation": "기록·계정을 지우면 record_info 줄도 지운다."
+    },
+    {
+      "from": "proof",
+      "to": "put",
+      "kind": "calls",
+      "source_ids": [
+        "proofsrv",
+        "put"
+      ],
+      "explanation": "서버 시험이 실제 HTTP로 PUT과 DELETE를 겹쳐 보낸다."
+    },
+    {
+      "from": "proof",
+      "to": "missing",
+      "kind": "calls",
+      "source_ids": [
+        "proofapp",
+        "missing"
+      ],
+      "explanation": "앱 시험이 시작 순서(단계 확인과 정보 보내기)를 가짜 서버에 걸어 본다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-972",
+    "walkthrough_id": "S15P31E109-972",
+    "snapshot_digest": "621868f1343b6bcf7c36673827abc27f194d09f0f814a63f561a2e4f0ab4a922"
+  },
+  "limitations": [
+    "코드를 읽고 쓴 정적 설명이다. 서버는 실제 HTTP와 임시 PostgreSQL 16으로 시험했고(RecordInfoIntegrationTest 13개), 앱은 서버 규칙을 옮긴 가짜 서버로 시험했다. 실제 서버 응답·운영 DB·실기기는 확인하지 않았다.",
+    "실기기 재로그인 확인(QA3)은 사람이 갤럭시 S22 등에서 하는 일이라 하지 않았다. 절차는 apps/cooking_app/QA_CHECKLIST.md 23절과 MR 본문에 있다.",
+    "state.tsx(React)는 시험하지 않는다. 시작 순서(afterStart)와 줄에 넣기(queueMissing) 같은 순수 논리를 뽑아 시험했다.",
+    "서버는 배포하지 않았다. 새 서버를 올리기 전에는 앱이 일반 404를 '아직 지원 안 함'으로 보고 정보를 휴대폰에만 둔다.",
+    "단계 보내기가 서버에 영구히 거절되는 기록은 앱을 켤 때마다 한 번씩 다시 시도되고 오류 보고(sync.refused)가 남는다.",
+    "소스 파일이 바뀌면 고정 커밋의 원본을 읽는다. 읽음 표시는 승인이나 MR 허가가 아니다."
+  ]
+}

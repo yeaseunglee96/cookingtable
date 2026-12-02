@@ -1,0 +1,104 @@
+{
+  "type": "object",
+  "properties": {
+    "terms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "label_ko": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "action",
+              "state"
+            ]
+          },
+          "broad_stage": {
+            "type": "string"
+          },
+          "definition_ko": {
+            "type": "string"
+          },
+          "aliases_ko": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "visual_cues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "distinguish_from": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_candidate_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_frame_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "uncertainty": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "label_ko",
+          "kind",
+          "broad_stage",
+          "definition_ko",
+          "aliases_ko",
+          "visual_cues",
+          "distinguish_from",
+          "source_candidate_ids",
+          "evidence_frame_ids",
+          "uncertainty"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "design_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unresolved_distinctions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "coverage_limits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "terms",
+    "design_notes",
+    "unresolved_distinctions",
+    "coverage_limits"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,80 @@
+{
+  "status": "original_producer_verified_live_not_complete",
+  "observed_utc": "2026-10-20T17:40:49.912069+00:00",
+  "execution_code_commit": "ecfedb9d5cb5187d0660dac655cf3aba4a49670e",
+  "source_hashes": {
+    "temporal_boundary_model.py": "a45b506bc25c25c37310d09cf958281f186f5c2643cdbb9156f0b80b7a70b7d9",
+    "temporal_boundary_grid.py": "2fbf60eac4211b0fa335894e420003a81f27569972b02f69a193856e2d625661",
+    "temporal_boundary_inputs.py": "636f311fb95ebd5b3b38c9fa69553fdd66c9864e5b750f97c96fb3d7192a8a44",
+    "temporal_boundary_banks.py": "6d80ff9f4fe7ec35112995cb468dc1760700b59747bc6c962c7e732580800907",
+    "temporal_bin_features.py": "1e448263ba0fc5172e4fc74c78183616abf47abf3b1450891985d9b7e3ebc0af",
+    "segment_template_energy.py": "76c293aceb4bd08a177274087ca859093e25c128fed829de1f7d6c63874a5108",
+    "border_change_model.py": "59fc85e1b17a8c0abae41bc5e285a234c74708100a9d5ff3b66072ab0921beb2",
+    "event_profile_model.py": "9fcc730313ec258b46b912dff40658768ebdc9ac1f615af586df2b438148d941",
+    "query_score_archive.py": "6a6c76a01195f4d6d80fd827014373d280c6044e3eb32551d9467eb138f7c76c",
+    "relative_context.py": "777342ad6de5be9c705b6322b59a957a223f621a62a9b17b7d3d764c07b76838",
+    "proposal_context.py": "5f15679c458ee04bc8eaaffd33c898b51fa18a0c1287a2942baa4f34758f623a",
+    "temporal_boundary_search.py": "df908e52ae3622c1fd2e03dc4325dec89c09754f06d8e8422eac67786e9c5cc8",
+    "config_temporal_boundary_search.json": "1a47c799cbd928ee925696beaa451b3c07428ea382c715a59632bfeaa614e38f",
+    "TEMPORAL_BOUNDARY_SEARCH_PROTOCOL.md": "6d4ef632687f8142155d133d928785d01f63f07308c9764971b6951a696cb3ff",
+    "test_temporal_bins.py": "ca11206091d88a27d56bb28848d6da60550ac12de3cc9ded503862b9cbd26fd9",
+    "test_temporal_boundary_banks.py": "0541269e55e34b497a410d17229f64ea72881280026ed366b4e4ef76685e3c63",
+    "test_temporal_boundary_model.py": "fc1d724d859a557a89508b1fafbc8a9d2a9e0e2fed4109a49bdaba69a52d9824",
+    "probe_temporal_boundary_adapter.py": "4526a19276f75eb5424f939739f5856bcf46cd70f3d5161df1facf916750f912",
+    "verify_calibrated_selection.py": "8f641e23833e98095e1146990515f27d025ce251a6abde3ebab8b1aa494b8da5",
+    "run_temporal_boundary_search.py": "ef0987aafff0104de5b6510feab1cfd22069c4b2f157d1d1ad81169bedfd1f41"
+  },
+  "producer_pid": 6404,
+  "producer_create_time": 1792517994.4615316,
+  "producer_command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "temporal_boundary_search.py",
+    "--run-id",
+    "20261021_wave57_temporal_boundaries32"
+  ],
+  "wrapper_pid": 29604,
+  "wrapper_create_time": 1792517910.4060118,
+  "wrapper_command": [
+    "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-u",
+    "run_temporal_boundary_search.py"
+  ],
+  "closed_prelaunch_steps": [
+    {
+      "name": "tests",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "test_temporal_bins",
+        "test_temporal_boundary_banks",
+        "test_temporal_boundary_model",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.7446501000085846,
+      "stdout": "pipeline_receipts/w57_tests_stdout.txt",
+      "stderr": "pipeline_receipts/w57_tests_stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "d9276926e7e218491bc5b2a0265490d63fb62c4022c1bcc3d087f6450c822aaf"
+    },
+    {
+      "name": "adapter",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "probe_temporal_boundary_adapter.py"
+      ],
+      "exit_code": 0,
+      "seconds": 81.38866009999765,
+      "stdout": "pipeline_receipts/w57_adapter_stdout.txt",
+      "stderr": "pipeline_receipts/w57_adapter_stderr.txt",
+      "stdout_sha256": "4effe29e656f80be4926c4f994735c7a1ec6ea76188a745a1799b81100d513f9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "adapter_receipt_sha256": "d2f3d5bc66cb493ca8741bfbca5d7da65e847e7dd6f045dd9386fb2d5afa9db9",
+  "protocol_sha256": "9f09f229a2ce4af0690ad767c4baaec4a4ce7024b20f7959ea3a31d4844546ab",
+  "paid_calls": 0
+}

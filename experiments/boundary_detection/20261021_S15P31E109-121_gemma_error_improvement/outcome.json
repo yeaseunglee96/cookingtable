@@ -1,0 +1,139 @@
+{
+  "status": "analysis_complete_improvement_not_achieved",
+  "adopted": false,
+  "baseline_retained": true,
+  "original_errors": 89,
+  "visual_counts": {
+    "FN_low": 4,
+    "FN_timing": 5,
+    "FN_quiet": 5,
+    "FN_competition": 3,
+    "FP_start": 4,
+    "FP_repeat": 55,
+    "FP_timing": 7,
+    "FP_quiet": 6
+  },
+  "methods": [
+    {
+      "name": "기존 Gemma TCN",
+      "validation": {
+        "tp": 42,
+        "fp": 46,
+        "fn": 42,
+        "precision": 0.4772727272727273,
+        "recall": 0.5,
+        "f1": 0.4883720930232558
+      },
+      "test": {
+        "tp": 29,
+        "fp": 72,
+        "fn": 17,
+        "precision": 0.2871287128712871,
+        "recall": 0.6304347826086957,
+        "f1": 0.3945578231292517
+      }
+    },
+    {
+      "name": "검출 규칙 조절",
+      "validation": {
+        "tp": 44,
+        "fp": 42,
+        "fn": 40,
+        "precision": 0.5116279069767442,
+        "recall": 0.5238095238095238,
+        "f1": 0.5176470588235295
+      },
+      "test": {
+        "tp": 19,
+        "fp": 26,
+        "fn": 27,
+        "precision": 0.4222222222222222,
+        "recall": 0.41304347826086957,
+        "f1": 0.4175824175824176
+      }
+    },
+    {
+      "name": "차분 TCN",
+      "validation": {
+        "tp": 50,
+        "fp": 45,
+        "fn": 34,
+        "precision": 0.5263157894736842,
+        "recall": 0.5952380952380952,
+        "f1": 0.5586592178770949
+      },
+      "test": {
+        "tp": 24,
+        "fp": 65,
+        "fn": 22,
+        "precision": 0.2696629213483146,
+        "recall": 0.5217391304347826,
+        "f1": 0.35555555555555557
+      }
+    },
+    {
+      "name": "시간 보정 공동 학습",
+      "validation": {
+        "tp": 47,
+        "fp": 43,
+        "fn": 37,
+        "precision": 0.5222222222222223,
+        "recall": 0.5595238095238095,
+        "f1": 0.5402298850574713
+      },
+      "test": {
+        "tp": 25,
+        "fp": 58,
+        "fn": 21,
+        "precision": 0.30120481927710846,
+        "recall": 0.5434782608695652,
+        "f1": 0.3875968992248062
+      }
+    },
+    {
+      "name": "전역 구간 분할 + TCN",
+      "validation": {
+        "tp": 47,
+        "fp": 43,
+        "fn": 37,
+        "precision": 0.5222222222222223,
+        "recall": 0.5595238095238095,
+        "f1": 0.5402298850574713
+      },
+      "test": {
+        "tp": 22,
+        "fp": 59,
+        "fn": 24,
+        "precision": 0.2716049382716049,
+        "recall": 0.4782608695652174,
+        "f1": 0.3464566929133858
+      }
+    }
+  ],
+  "split_density": [
+    {
+      "split": "train",
+      "videos": 22,
+      "duration_s": 6044.000442,
+      "boundaries": 289
+    },
+    {
+      "split": "validation",
+      "videos": 4,
+      "duration_s": 1327.325999,
+      "boundaries": 84
+    },
+    {
+      "split": "test",
+      "videos": 6,
+      "duration_s": 1509.4702670000001,
+      "boundaries": 46
+    }
+  ],
+  "new_models": 45,
+  "updates": 10500,
+  "paid_calls": 0,
+  "jira": "S15P31E109-121",
+  "remaining": "Simultaneous recall increase and FP decrease; Jira remains in progress.",
+  "report_sha256": "d0d4d4d1810a00a945091d5167b50cbc6e02302802cb943f2d1ff2aab75aad08"
+}

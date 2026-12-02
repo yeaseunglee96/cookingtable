@@ -1,0 +1,101 @@
+{
+  "expo": {
+    "name": "쿠킹테이블",
+    "slug": "cooking-record",
+    "version": "0.4.18",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "cooking-record",
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSCameraUsageDescription": "요리 과정을 영상으로 기록하려면 카메라가 필요해요.",
+        "NSPhotoLibraryUsageDescription": "이미 찍어 둔 요리 영상을 고르려면 사진 보관함 접근이 필요해요.",
+        "NSPhotoLibraryAddUsageDescription": "SNS 카드를 사진 보관함에 저장하려면 접근이 필요해요."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FBF7F3",
+        "foregroundImage": "./assets/adaptive-icon.png"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+        "android.permission.WAKE_LOCK",
+        "android.permission.POST_NOTIFICATIONS"
+      ],
+      "package": "com.robotable.cooking",
+      "versionCode": 20,
+      "blockedPermissions": [
+        "android.permission.READ_MEDIA_AUDIO"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/icon.png",
+      "output": "single",
+      "name": "쿠킹테이블",
+      "themeColor": "#fbf7f3"
+    },
+    "experiments": {
+      "baseUrl": "/app",
+      "reactCompiler": true
+    },
+    "plugins": [
+      "expo-router",
+      "./plugins/withBarcodeR8",
+      "expo-video",
+      "expo-sharing",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "요리 과정을 영상으로 기록하려면 카메라가 필요해요.",
+          "microphonePermission": "요리 영상을 찍을 때 소리도 함께 담으려면 마이크가 필요해요.",
+          "recordAudioAndroid": true,
+          "barcodeScannerEnabled": false
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "내 목소리를 앱 안에서 녹음하려면 마이크가 필요해요. 마이크는 녹음하는 동안만 쓰고, 등록하기 전에는 녹음이 휴대폰 밖으로 나가지 않아요.",
+          "recordAudioAndroid": true,
+          "enableBackgroundRecording": false,
+          "enableBackgroundPlayback": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "이미 찍어 둔 요리 영상을 고르려면 사진 보관함 접근이 필요해요."
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "SNS 카드를 사진 보관함에 저장하려면 접근이 필요해요.",
+          "savePhotosPermission": "SNS 카드를 사진 보관함에 저장하려면 접근이 필요해요.",
+          "isAccessMediaLocationEnabled": false
+        }
+      ],
+      "expo-web-browser",
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/adaptive-icon.png",
+          "imageWidth": 220,
+          "resizeMode": "contain",
+          "backgroundColor": "#FBF7F3"
+        }
+      ]
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "source_sha256": "2cd98fa5aa4b89482ee3016ef8c426e3a93882ce76be385c6c668561c729c0ec",
+  "matching": "independent scipy Hungarian cardinality for3methods x3tolerances x16clips",
+  "source_artifacts": {
+    "runs\\paper_rtp_v1\\results.json": "9cba276d7e8f2faa245aaa3ae6552c0d9e24078d3e58e3f57818fa3ce2441418",
+    "runs\\paper_rescue_v1\\results.json": "767788fdc6efac87ac651c6ec5f45e82235299078d8ced455e4738962978aeb4"
+  },
+  "reference_denominator": 286,
+  "checks": [
+    "all prediction counts and group splits",
+    "mobile rescue preserves every original baseline prediction",
+    "fit-only rescue selection does not decrease fit P/R"
+  ],
+  "scope": "saved predictions and split/selection consistency; does not prove independent generalization or fresh video decode"
+}

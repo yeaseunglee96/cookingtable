@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-310",
+  "title": "app-service 401 원인: 거절 이유 기록과 로그인 후 자동 연결",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-310",
+  "snapshot": {
+    "head": "95c40f36ac7cab69ea338379db3aeb3229f2e544",
+    "dirty": true,
+    "digest": "cb90494d32841d9d4eb2402c9154fea1e9075d949bde6ae98069cd6b8e162824",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "why": {
+      "path": "services/app-service/src/main/java/com/robotable/app/ProdJwt.java",
+      "sha256": "e016a5c08099f7aa2073b9acd4634d9c9ba7a9cc6ca33170c2a7d34c18f1102c",
+      "start_line": 55,
+      "end_line": 55
+    },
+    "login": {
+      "path": "apps/cooking_app/src/app/(tabs)/settings.tsx",
+      "sha256": "73a20c99e58b82c962ba301ea47bbd8859cc181e9b9f01d75282c4a03e515424",
+      "start_line": 52,
+      "end_line": 52
+    },
+    "auto": {
+      "path": "apps/cooking_app/src/app/(tabs)/settings.tsx",
+      "sha256": "73a20c99e58b82c962ba301ea47bbd8859cc181e9b9f01d75282c4a03e515424",
+      "start_line": 54,
+      "end_line": 54
+    },
+    "once": {
+      "path": "apps/cooking_app/src/lib/state.tsx",
+      "sha256": "ac705cefd2f7540667bfda168252e7fca9e1581d2635e7a96b11cc96bea39a0f",
+      "start_line": 51,
+      "end_line": 51
+    }
+  },
+  "steps": [
+    {
+      "id": "why",
+      "title": "거절 이유 기록",
+      "source_ids": [
+        "why"
+      ],
+      "explanation": "토큰 검사가 실패하면 예외 종류와 이유(서명·키·iss·aud·sub 중 무엇인지)를 서버 로그에 경고로 남기고 전처럼 401을 돌려줍니다. 토큰 문자열은 로그에 쓰지 않습니다.",
+      "input": "Authorization 헤더",
+      "output": "로그 한 줄 + 401",
+      "reason": "실제 카카오 토큰이 request-service는 통과하고 app-service만 401인 원인을 서버에서 보려고",
+      "question": "토큰이 로그에 새지 않나요?",
+      "answer": "Spring의 예외 메시지는 실패 이유만 담고 토큰 값은 담지 않습니다. 테스트 로그에서도 이유 문장만 나옵니다.",
+      "next": [
+        "login"
+      ]
+    },
+    {
+      "id": "login",
+      "title": "로그인 버튼을 스위치 밖으로",
+      "source_ids": [
+        "login"
+      ],
+      "explanation": "웹에서 로그인 전이면 '팀 앱 서비스' 스위치를 켜지 않아도 카카오·구글 로그인 버튼이 보입니다. 누르면 팀 서비스를 켠 설정을 먼저 저장하고 로그인 페이지로 갑니다.",
+      "input": "로그인 버튼",
+      "output": "enabled=true 저장 후 이동",
+      "reason": "스위치 뒤에 버튼이 숨어 사용자가 찾지 못함(10-29 사용자 확인)",
+      "question": "로그아웃하면요?",
+      "answer": "로그아웃 버튼은 그대로 팀 서비스 칸 안에 있습니다.",
+      "next": [
+        "auto"
+      ]
+    },
+    {
+      "id": "auto",
+      "title": "돌아오면 자동 연결",
+      "source_ids": [
+        "auto"
+      ],
+      "explanation": "로그인 상태이고 팀 서비스가 켜져 있는데 아직 가입 전이면 바로 '연결하기'를 실행합니다. 닉네임이 비어 있으면 '요리사1234' 같은 임시 닉네임을 넣습니다.",
+      "input": "loggedIn·svc 설정",
+      "output": "POST /users → GET /me",
+      "reason": "연결하기를 누르지 않은 사용자는 app-service가 401을 돌려 기록이 서버에 가지 않았음(S15P31E109-310 원인)",
+      "question": "닉네임이 이미 있으면요?",
+      "answer": "같은 사람이면 409를 무시하고 이어 갑니다. 다른 사람이 쓰는 이름이면 오류 문구가 보이고 닉네임을 바꿔 연결하기를 누르면 됩니다.",
+      "next": [
+        "once"
+      ]
+    },
+    {
+      "id": "once",
+      "title": "보내기 큐 한 번에 하나만",
+      "source_ids": [
+        "once"
+      ],
+      "explanation": "앱 시작과 저장이 동시에 큐 보내기를 부르면 같은 단계가 두 번 가서 두 번째가 409가 났습니다. 이미 도는 중이면 끝난 뒤 한 번 더 돌도록 표시만 하고 같은 Promise를 돌려줍니다.",
+      "input": "retry 호출",
+      "output": "큐 실행 1개",
+      "reason": "10-29 15:17 서버 로그에 steps POST 201 다음 409",
+      "question": "새로 저장한 기록이 빠지지 않나요?",
+      "answer": "도는 중에 들어온 요청은 again 표시로 한 바퀴 더 돌아 새 기록까지 보냅니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-310",
+    "walkthrough_id": "S15P31E109-310",
+    "snapshot_digest": "cb90494d32841d9d4eb2402c9154fea1e9075d949bde6ae98069cd6b8e162824"
+  },
+  "limitations": [
+    "닉네임 중복(다른 사람)은 자동으로 바꾸지 않음",
+    "휴대폰 앱 로그인은 별도 작업",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

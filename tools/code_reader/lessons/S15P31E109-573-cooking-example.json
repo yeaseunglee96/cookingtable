@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-573-cooking-example",
+  "title": "촬영 방법을 움직이는 카드와 실제 영상으로 안내한다",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-573",
+  "snapshot": {
+    "head": "efdce99e8a89f9c4ea7203c003f21974f46650a8",
+    "dirty": false,
+    "digest": "84bb83f105a304d37a070a9879edc96d55aa841de434bd2a39fa85d13b6e7766",
+    "mode": "commit-blob-hashes"
+  },
+  "sources": {
+    "guide": {
+      "path": "apps/participant-guide-preview/capture-guide.js",
+      "commit": "efdce99e8a89f9c4ea7203c003f21974f46650a8",
+      "sha256": "84bb83f105a304d37a070a9879edc96d55aa841de434bd2a39fa85d13b6e7766",
+      "start_line": 1,
+      "end_line": 160
+    }
+  },
+  "steps": [
+    {
+      "id": "guide",
+      "title": "촬영 조건을 넘겨 보고 예시 영상을 재생한다",
+      "source_ids": [
+        "guide"
+      ],
+      "explanation": "참여 조건 아래에 다섯 가지 촬영 방법을 카드로 표시한다. 좌우 버튼·스와이프·키보드로 이동하며 실제 화면에 보이는 카드 범위를 안내한다. 그림만 반복해서 움직이고 카드가 자동으로 넘어가지는 않는다. 아래 예시 영상은 직접 재생할 때 불러온다.",
+      "input": "촬영 가이드를 읽는 참여자와 사용자가 제공한 41초 요리 영상",
+      "output": "고정 구도·흔들림 최소화·핵심 조리도구 노출·연속 촬영·개인정보 제외 안내. 작업대는 선택이며 담으려고 카메라를 움직이지 않는다.",
+      "reason": "참여자가 글만 읽지 않고 촬영 구도와 흔들림 차이를 눈으로 이해할 수 있게 한다.",
+      "question": "이 41초 영상을 제출 길이 기준으로 이해해도 되나요?",
+      "answer": "아닙니다. 구도를 참고하는 예시이며 제출 영상은 최소10분,10~20분 권장 문구를 유지한다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "limitations": [
+    "움직임 감소 설정은 기본 정지하며 일시정지 버튼을 제공한다.",
+    "로컬 Chrome1440/390폭에서 슬라이드·키보드·일시정지·화면넘침없음·영상재생을 확인했다. 실제영상41.433초,1280×720 H.264.",
+    "앱서버·가입DB·분석설정은 수정하지 않는다."
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-573-cooking-example",
+    "walkthrough_id": "S15P31E109-573-cooking-example",
+    "snapshot_digest": "84bb83f105a304d37a070a9879edc96d55aa841de434bd2a39fa85d13b6e7766"
+  }
+}

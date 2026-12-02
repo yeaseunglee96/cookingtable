@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-198",
+  "title": "운영 규칙과 S2 교체 영향은 어떻게 화면으로 이어지나요?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-198",
+  "snapshot": {
+    "head": "6fb8d4ed3d28f5dd03a6e5895f0fd7e2eefd46c1",
+    "dirty": true,
+    "digest": "f46c7056511468b3fd368250a0504ff14d5b1ef3086abbd007005b8d63ef8ece",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "policy": {
+      "path": "docs/handoffs/20261026_S15P31E109-198_coordination_v2/operating_policy.json",
+      "sha256": "c4267a9977f965f43d1e2802c2a024785d1160403f48f40831ce65dfc0ce318c",
+      "start_line": 4,
+      "end_line": 28
+    },
+    "render": {
+      "path": "tools/coordination_dashboard/app.js",
+      "sha256": "2f375c5327b4e30dc58bb6736351cbda5afeca57f4779abfed25ad4eea4d654c",
+      "start_line": 64,
+      "end_line": 78
+    },
+    "pipeline": {
+      "path": "tools/coordination_dashboard/app.js",
+      "sha256": "2f375c5327b4e30dc58bb6736351cbda5afeca57f4779abfed25ad4eea4d654c",
+      "start_line": 77,
+      "end_line": 89
+    },
+    "contract": {
+      "path": "docs/handoffs/20261026_S15P31E109-198_coordination_v2/pipeline_contract.json",
+      "sha256": "39df56b6e869a4361d51331de5b7b7386c987534381c8d5730efcda5d1b5d863",
+      "start_line": 23,
+      "end_line": 50
+    },
+    "incremental-publication": {
+      "path": "docs/pr-writing-standard.md",
+      "sha256": "fa27b4e03b503052af7754509b983fdb3034baa13f458f9c1fd9d90de49af2e0",
+      "start_line": 46,
+      "end_line": 53
+    }
+  },
+  "steps": [
+    {
+      "id": "policy",
+      "title": "1. 사람이 읽는 정책 원본",
+      "source_ids": [
+        "policy"
+      ],
+      "explanation": "상시 승인·현행 유지·추천안·미설정을 구분하고 PR 유형을 포함한 일곱 주제의 규칙을 설명합니다. 토스 공개 원칙과 우리 제안도 분리합니다.",
+      "input": "사용자 지시와 실제 팀 컨벤션",
+      "output": "구조화 운영 정책",
+      "reason": "자동 생성된 화면을 읽고 실제 적용 상태를 판단하게 합니다.",
+      "question": "모든 제안이 서버 설정으로 적용됐나요?",
+      "answer": "아니요. 보호 규칙·자동 병합·배포 등은 미설정입니다.",
+      "next": [
+        "render"
+      ]
+    },
+    {
+      "id": "render",
+      "title": "2. 탭으로 운영 규칙 표시",
+      "source_ids": [
+        "render"
+      ],
+      "explanation": "plan의 정책을 읽어 선택한 탭의 표·규칙·출처를 표시합니다. 문자열을 escape해 문서 내용을 코드로 실행하지 않습니다.",
+      "input": "plan.operating_policy와 선택 탭",
+      "output": "정책 패널",
+      "reason": "자동 갱신 후에도 사람이 읽던 주제를 유지합니다.",
+      "question": "탭을 바꾸면 GitLab 정책이 바뀌나요?",
+      "answer": "아니요. 설명 화면입니다.",
+      "next": [
+        "pipeline"
+      ]
+    },
+    {
+      "id": "pipeline",
+      "title": "3. 단계 교체의 영향 설명",
+      "source_ids": [
+        "pipeline"
+      ],
+      "explanation": "S1·S2·판독·S4 교체에 따른 재계산 범위를 표시합니다. 실제 실행 spec은 바꾸지 않습니다.",
+      "input": "변경할 단계 선택",
+      "output": "영향 범위 미리보기",
+      "reason": "S2와 판독기의 피드백 의존성을 놓치지 않습니다.",
+      "question": "판독 모델만 바꾸면 S2를 그대로 쓸 수 있나요?",
+      "answer": "판독에 의존하는 이분 탐색은 다시 계산해야 합니다.",
+      "next": [
+        "contract"
+      ]
+    },
+    {
+      "id": "contract",
+      "title": "4. 실제 연결 전에 확인할 계약",
+      "source_ids": [
+        "contract"
+      ],
+      "explanation": "원본/클립/시간 좌표·단계별 identity·adaptive trace를 고정하고 교체/복귀 규칙을 정의합니다. 실제 runtime adapter는 미구현입니다.",
+      "input": "팀원 S2 규격과 새 작업의 resolved spec",
+      "output": "연계 제안 계약",
+      "reason": "과거 결과를 덮어쓰지 않고 다음 작업부터 호환 버전을 선택합니다.",
+      "question": "지금 AI100과 S2가 바로 연결되나요?",
+      "answer": "직접 호환과 실행 adapter는 아직 검증 전입니다.",
+      "next": [
+        "incremental-publication"
+      ]
+    },
+    {
+      "id": "incremental-publication",
+      "title": "5. Jira 단위의 지속 공유",
+      "source_ids": [
+        "incremental-publication"
+      ],
+      "explanation": "처음 검토 가능한 변경부터 Draft PR로 공유하고 이후 체크포인트마다 같은 브랜치에 추가 push합니다.",
+      "input": "Jira 작업과 검토 가능한 변경",
+      "output": "원격 브랜치·Draft PR·체크포인트 근거",
+      "reason": "작업 완료까지 큰 변경을 로컬에 쌓지 않습니다.",
+      "question": "체크포인트마다 PR을 새로 만드나요?",
+      "answer": "아니요. 같은 작업 PR에 추가 커밋하고 실제 검증과 남은 일을 갱신합니다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-198",
+    "walkthrough_id": "S15P31E109-198",
+    "snapshot_digest": "f46c7056511468b3fd368250a0504ff14d5b1ef3086abbd007005b8d63ef8ece"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

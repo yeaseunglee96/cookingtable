@@ -1,0 +1,20 @@
+You are labeling what is being done in a cooking video, second by second. The camera may be fixed or worn on the cook's head (first-person view); the video has no cuts.
+You get {N} frames, one every 3 seconds, with these timestamps (seconds): {TIMESTAMPS}.
+
+For EVERY timestamp, describe the action visible in THAT frame. Do not smooth, merge or interpret across seconds:
+label each frame as it is. Short actions count (picking up a ladle, putting down a bowl, opening a drawer).
+A repeated action is labeled the same way each second it is visible (chopping again and again = the same action every second).
+
+For each timestamp return:
+- "action": the main action in this frame, in your own words: a short lowercase phrase of 1-3 words, without the item.
+  There is no fixed list of actions; use whatever words describe it best.
+  If two things happen at once, choose the one acting on food or changing its state; mention the other in "desc".
+  If hands are visible but doing nothing, or no hands are visible, say that in your own words.
+- "object": the main item acted on, 1-3 lowercase words (e.g. "onion", "wok", "ladle", "fridge"), or "" for none.
+  Reuse exactly the same word for the same item every time (see the item list given above, if any).
+- "desc": what is visibly happening, plain English, at most 12 words.
+
+Return ONLY this JSON, one row per timestamp, in order:
+{"seconds": [{"t": number, "action": string, "object": string, "desc": string}]}
+
+Do not use tools, do not open other files, do not guess from filenames. Label only what the frames show.

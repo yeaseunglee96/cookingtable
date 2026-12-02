@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "queue_state_sha256": "30d0806365df480d0f342e2366a22b31070cbef4cae01aa064678becb1544ab9",
+  "steps": [
+    {
+      "name": "raw_readiness",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "finalize_letterbox_cache.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.6846804000015254,
+      "stdout_sha256": "fcccabffba86920e91e54311aa98cccc5e59d8096b161fc253b6ef3f59859f93",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "derive",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "letterbox_content_features.py",
+        "--cache-id",
+        "20261020_letterbox_content_profiles_v1"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 102.15014299999893,
+      "stdout_sha256": "ab9d7b2c332578d17521d5f8dc04bf1b19c7c9ca3e54dfc165433ca53e4ccc3d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "independent",
+      "command": [
+        "C:\\Users\\rlead\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "verify_letterbox_content.py",
+        "20261020_letterbox_content_profiles_v1"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 62.071492499999295,
+      "stdout_sha256": "d36015b6e9aa667dbcea764b4b1d749a4e77b661935f06d4f5bdcd8b3c2c8aa5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "source_hashes": {
+    "postprocess_letterbox_content_job.py": "74190241ca99e15800581fcefbab26b3dc44f741adfef6d17abaf452bba1160a",
+    "finalize_letterbox_cache.py": "0cc377aa17327afa25d029830277f3c41b0d8966f0acb527c8b714bd50ec9580",
+    "letterbox_content_features.py": "b5fcba4ab45e0b14a9a2dd7f562a97e6337dee8e22be1ab4984cc5f5f6e12447",
+    "verify_letterbox_content.py": "9393f66730b7fb3d8bc9b590efb21ce68bc1d36c7f090da7619637850fa61aca",
+    "tile_content_features.py": "58f5c6493c3681ea698e2940f232bc211d5cf6702a4296e9ce72da0db2295836",
+    "activity_profile_features.py": "df94fc8a164d3ff75edabb0fc5059d309504655d49eb428e425ece641ad9972e",
+    "verify_assignment_cycles.py": "019e16347bb3f5c156de4ef79a4d53e8c395ec685561b0a7a88faea626197b4f",
+    "search.py": "bd0f63510a7fb0adc0401e8c7e815d1a85e76e41dede28ee4167714b2b4a4eab",
+    "config_letterbox_content.json": "d34c0cddfe13e7bc712fdef0cc3c90cd483038990f8002c6f6db25314c599982"
+  },
+  "scope": "Raw readiness,unlabeled derivation and independent formula audit;not detector performance or new manual review.",
+  "new_model_forwards_in_queue": 0,
+  "paid_calls": 0
+}

@@ -1,0 +1,17 @@
+You check photos for a recipe card. Each photo is one frame from a home cooking video, and each photo is meant to illustrate
+one recipe step. The attached images are in this order:
+{LAYOUT}
+
+For EVERY image return:
+- "id": the image id.
+- "shows": "yes" if the photo clearly shows that step being done (the work of the step is visible, e.g. the knife cutting,
+  the spoon stirring, the ingredient going into the pan) or its unmistakable result right after it;
+  "partial" if the photo is related to the step but does not show it clearly (the ingredients or tools are there but nobody is
+  doing the step, the hands block the view, the work is too small or blurred to tell);
+  "no" if the photo does not show that step.
+- "hands": true if a person's hands are visibly working on food or a cooking tool, false otherwise.
+
+Judge each photo on its own. Return ONLY this JSON, one row per image, in order:
+{"photos": [{"id": number, "shows": "yes" | "partial" | "no", "hands": boolean}]}
+
+Do not use tools, do not open other files, do not guess from filenames. Judge only what each photo shows.

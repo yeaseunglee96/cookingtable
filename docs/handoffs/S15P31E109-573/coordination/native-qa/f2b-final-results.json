@@ -1,0 +1,29 @@
+{
+  "observed_at_kst": "2026-11-12T00:17:00+09:00",
+  "plan": "f2b-final-plan.json",
+  "source": "f2b308a4b657ca58013112162b7af7d8342fc0bb",
+  "apk_sha256": "fdb391c4d6ba7766b337cbaec0eac8845ef4fae7464b553f1e42bdc8c19aed28",
+  "font200": {
+    "result": "통과",
+    "observation": "1080×2340 density480, font_scale2.0에서 단계 1_RESTORE 전체가 두 줄로 표시됨. 미선택 맞아요와 0/1 유지. 수정 단어도 줄바꿈되지만 겹침은 관측하지 않음.",
+    "evidence": ["61-final-font200.png", "62-final-font200-step.png"]
+  },
+  "name_undo": {
+    "result": "통과",
+    "observation": "font_scale1.0 복원 후 패널 열기 시 이름 단계 1_RESTORE에 _UNDO 추가. 이름만 되돌리기 누르면 단계 1_RESTORE로 복구. 0/1 미확인 유지.",
+    "evidence": ["66-final-editor.png", "67-final-name-edited.png", "68-final-undo-button.png", "69-final-name-undone.png", "70-final-undo-unconfirmed.png"]
+  },
+  "manual_progress": {
+    "result": "준비 화면 수정 통과, 앞 화면 별도 결함 발견",
+    "observation": "오프라인 합성 31초 영상을 이름 없이 직접 나누기로 진행. 직접 나눌 준비·영상 확인·다음 화면 직접 단계 나누기 표시 후 1단계 0/1로 진입. 자동 장면 탐지나 남은 초를 준비 화면에서 표시하지 않음.",
+    "additional_issue": "앞의 촬영 완료 화면에는 근거 없는 약 5초 추정과 단계 이름 정확도 문구가 남음. 앱 담당이 waitS의 길이 기반 추정임을 확인했고 후속 수정 중. 이 수정의 native 재검증은 본 결과에 포함하지 않음.",
+    "evidence": ["74-final-new-video.png", "75-final-manual-prep.png", "76-final-manual-ready.png"]
+  },
+  "environment_notes": [
+    "부팅 직후 System UI ANR에서 Wait를 선택한 후 복구. 앱 ANR로 분류하지 않음.",
+    "63 UI XML idle 수집 실패; PNG만 유효하며 이전 XML 재사용 없음.",
+    "설치 -r 후 이전 오프라인 초안·수정 이름·미확인 상태 복원. 59는 부팅 환경, 60은 복원 근거.",
+    "73 Android picker에서 테스트 소유 합성 영상만 선택. 개인 영상·운영 API·모델 호출 없음.",
+    "실기기, ARM64 실행, 운영 OAuth 및 이메일 전달은 미검증."
+  ]
+}

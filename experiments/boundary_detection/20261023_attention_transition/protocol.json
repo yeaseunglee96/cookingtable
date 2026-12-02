@@ -1,0 +1,121 @@
+{
+  "status": "verified_complete",
+  "created_date_kst": "2026-10-23",
+  "question": "Does temporal change in encoder attention improve S1 transition detection, including second-stage TCN/KTS curve learning?",
+  "user_requested_encoders": {
+    "gemma": {
+      "id": "google/embeddinggemma-2",
+      "revision": "914f7f89142e33e77833254d9c9b90c3cef7303b"
+    },
+    "internvideo": {
+      "id": "revliter/internvideo_next_large_p14_res224_f16",
+      "revision": "b14495944fe821fbc2fbdd7f01404508ba0d5a6f"
+    }
+  },
+  "model_policy": "The user explicitly selected these historical encoders for attention inspection and S1 tests. No replacement model or new label generation is authorized. Any new generative labeling must use workspace .env Gemini settings without exposing credentials.",
+  "historical_reference": {
+    "experiment": "20261022_S15P31E109-134_ai50_best_embedding_signals",
+    "run": "ai50_signals_v1",
+    "gemma_tcn_development_f1_percent": 37.54,
+    "fusion7_context_development_f1_percent": 46.64,
+    "fusion7_channels": "Gemma TCN probability + five KTS numeric curves + AI50 difference TCN probability",
+    "context": "plus/minus 7 seconds on input curves; offline, noncausal",
+    "caveat": "Unreviewed AI reference agreement on an already exposed development set; not independent human accuracy. The 32-video experiment 133 did not show the same improvement."
+  },
+  "comparison_matrix": {
+    "encoders": [
+      "gemma",
+      "internvideo"
+    ],
+    "representations": [
+      "historical_embedding_control",
+      "attention_numeric_features",
+      "embedding_plus_attention_ablation"
+    ],
+    "downstream_methods": [
+      "tcn_base",
+      "kts_curve",
+      "kts_dp",
+      "tcn_curve_context",
+      "kts_curve_context",
+      "tcn_kts_point_fusion",
+      "tcn_kts_context_fusion",
+      "tcn_kts_difference_context_fusion7"
+    ],
+    "curve_input": "Numeric signals, never rasterized graph pixels. The seven-channel control must preserve all seven historical channel definitions. Attention-derived models are separate arms, not relabeled historical results."
+  },
+  "attention_extraction_contract": {
+    "required_before_training": [
+      "Confirm actual model module names, attention formula, token layout, masking, layer/head counts and pooling in pinned model source",
+      "Distinguish backbone self-attention from clip_projector pooling attention",
+      "Verify reconstructed or returned probabilities against the actual forward attention computation",
+      "Record selected layers, heads, image token masks, precision, preprocessing, timestamps, weight and input hashes",
+      "Check that capturing attention leaves model outputs within recorded numerical tolerance"
+    ],
+    "candidate_numeric_features": [
+      "normalized entropy by layer/head",
+      "spatial attention mass on a normalized grid",
+      "temporal attention mass by relative frame offset where the architecture supports it",
+      "temporal differences of fixed-shape attention descriptors"
+    ],
+    "candidate_selection": "Use training and validation only; fix before development evaluation. No assumption that attention is position invariant or explains causality.",
+    "visualizations": [
+      "same source moment and documented crop for both encoders",
+      "spatial heatmaps",
+      "InternVideo temporal profile if supported by the actual architecture",
+      "aligned ground-reference boundaries and downstream score curves"
+    ],
+    "compute": "Run the encoder through each requested layer. Attention-only does not imply skipped backbone computation or lower memory/time. Report extraction separately from head training."
+  },
+  "evaluation": {
+    "dataset": "Historical AI50 50 originals / 65 clips; preserve 30 train / 16 validation / 4 development-test originals and source-group separation",
+    "reference_status": "unreviewed_ai_only",
+    "review_flags": "Preserve reviewed:false; no human accuracy or consensus claim",
+    "independent_human_evaluation": "Separate follow-up when suitable held-out reviewed references are available; never silently mix old32 into AI50 training",
+    "meta_training": "Four-fold out-of-fold base scores by original SHA256; exclude every clip of held originals from fitting, scaling and checkpoint selection. No in-sample base predictions for meta training.",
+    "selection": "Validation only; freeze source, features, weights, thresholds and selected arm before development evaluation",
+    "primary_metric": "micro boundary F1 within plus/minus 1 second, validation-selected threshold, 2-second NMS",
+    "secondary": [
+      "plus/minus 3-second F1",
+      "precision",
+      "recall",
+      "TP/FP/FN",
+      "fixed 4 candidates per minute",
+      "per-original results",
+      "encoder and downstream compute separately"
+    ],
+    "historical_training_budget": {
+      "seeds": [
+        104,
+        205
+      ],
+      "base_updates": 400,
+      "meta_updates": 400
+    },
+    "usage": "Record actual local device, timings, memory and execution settings; no fabricated API token counts. No paid API calls planned."
+  },
+  "local_readiness_initial": {
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": false,
+    "nvidia_smi": "Failed to initialize NVML: Not Found",
+    "gemma_historical_runtime_weights_present": false,
+    "internvideo_historical_cache_directory_present": false,
+    "default_huggingface_cache_contains_requested_models": false,
+    "execution_state": "No attention extraction or new model training has run. GPU historical scripts cannot run unchanged on this PC. Model source and weight acquisition, compatible execution device, then extraction validation remain required."
+  },
+  "execution": {
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "cuda_available": true,
+    "run": "attention_v1",
+    "driver_status": "execution/status.json",
+    "gemma_smoke": "gemma-smoke.json",
+    "internvideo_smoke": "internvideo-smoke.json",
+    "note": "User explicitly requested these two encoders and TCN/KTS experiments; no new generative model calls or labels."
+  },
+  "completion_artifacts": {
+    "run": "attention_v1",
+    "report": "runs/attention_v1/report.html",
+    "verification": "runs/attention_v1/verification.json",
+    "bundle": "runs/attention_v1/report-bundle.zip"
+  }
+}

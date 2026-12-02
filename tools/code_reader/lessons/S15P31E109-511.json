@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-511",
+  "title": "시연 전 단계 출처 표시·고치는 중 내용 보관·저장 실패 알림·사진 없는 기록 올리기",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-511",
+  "snapshot": {
+    "head": "45c467cfe539f03f086923e9de0713ab943a391d",
+    "dirty": false,
+    "digest": "25baf59375de9b5da53a3330dfd12857f8116c2335aafe245e5afaa8a08691bb",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "origin": {
+      "path": "apps/cooking_app/src/lib/origin.ts",
+      "sha256": "a5da7f7c567d1f51028b711efddc540d419da7cb7f9de3469ffee3920fe0e20c",
+      "start_line": 1,
+      "end_line": 27,
+      "commit": "45c467cfe539f03f086923e9de0713ab943a391d"
+    },
+    "types": {
+      "path": "apps/cooking_app/src/lib/types.ts",
+      "sha256": "3bc2e15fb760331bfd012c601782a793b4d3c2d2a2fe876d4653f89e724f63a2",
+      "start_line": 18,
+      "end_line": 24,
+      "commit": "45c467cfe539f03f086923e9de0713ab943a391d"
+    },
+    "analyze": {
+      "path": "apps/cooking_app/src/app/analyze.tsx",
+      "sha256": "b145b71cb14568f4ba4e32309758976daea29a93cd3dcb1d3776e1816c52a55d",
+      "start_line": 88,
+      "end_line": 98,
+      "commit": "45c467cfe539f03f086923e9de0713ab943a391d"
+    },
+    "result": {
+      "path": "apps/cooking_app/src/app/result.tsx",
+      "sha256": "7f463faec5f7004cb9fcf4732025078f1f83707ee1e3f3bdbfec19cf52ba746c",
+      "start_line": 44,
+      "end_line": 49,
+      "commit": "45c467cfe539f03f086923e9de0713ab943a391d"
+    },
+    "keep": {
+      "path": "apps/cooking_app/src/lib/state.tsx",
+      "sha256": "411e4ac2febfac7a6b5e502bad074b68e5bc0a7c2acbbc208968d424b774be64",
+      "start_line": 44,
+      "end_line": 56,
+      "commit": "45c467cfe539f03f086923e9de0713ab943a391d"
+    },
+    "setdraft": {
+      "path": "apps/cooking_app/src/lib/state.tsx",
+      "sha256": "411e4ac2febfac7a6b5e502bad074b68e5bc0a7c2acbbc208968d424b774be64",
+      "start_line": 112,
+      "end_line": 121,
+      "commit": "45c467cfe539f03f086923e9de0713ab943a391d"
+    },
+    "commit": {
+      "path": "apps/cooking_app/src/lib/state.tsx",
+      "sha256": "411e4ac2febfac7a6b5e502bad074b68e5bc0a7c2acbbc208968d424b774be64",
+      "start_line": 97,
+      "end_line": 106,
+      "commit": "45c467cfe539f03f086923e9de0713ab943a391d"
+    },
+    "store": {
+      "path": "apps/cooking_app/src/lib/store.ts",
+      "sha256": "8d5ac409341dc4998b04c3179d0bab5ec7377880d2ee29bd199ced6e88365c8a",
+      "start_line": 22,
+      "end_line": 41,
+      "commit": "45c467cfe539f03f086923e9de0713ab943a391d"
+    },
+    "reopen": {
+      "path": "apps/cooking_app/src/app/_layout.tsx",
+      "sha256": "52768d0099884b1c312d4dadc2296a1356aacb8507b8dc9475f8f7e283db7439",
+      "start_line": 13,
+      "end_line": 25,
+      "commit": "45c467cfe539f03f086923e9de0713ab943a391d"
+    },
+    "photohere": {
+      "path": "apps/cooking_app/src/lib/publish.ts",
+      "sha256": "dec3d9a7556f103a9101af75328ca080c4dfc511c2e6723da01219e32cb2451b",
+      "start_line": 13,
+      "end_line": 19,
+      "commit": "45c467cfe539f03f086923e9de0713ab943a391d"
+    },
+    "cafepost": {
+      "path": "apps/cooking_app/src/lib/publish.ts",
+      "sha256": "dec3d9a7556f103a9101af75328ca080c4dfc511c2e6723da01219e32cb2451b",
+      "start_line": 58,
+      "end_line": 70,
+      "commit": "45c467cfe539f03f086923e9de0713ab943a391d"
+    },
+    "cafesheet": {
+      "path": "apps/cooking_app/src/components/CafePublish.tsx",
+      "sha256": "f49d235125cd7b2f93a09d1acd590c50455ea206d8b5738cbb12153fe405f8c2",
+      "start_line": 27,
+      "end_line": 33,
+      "commit": "45c467cfe539f03f086923e9de0713ab943a391d"
+    }
+  },
+  "steps": [
+    {
+      "id": "origin",
+      "title": "1. 단계가 어디서 왔는지 정하는 규칙",
+      "source_ids": [
+        "origin",
+        "types"
+      ],
+      "explanation": "origin.ts의 originOf가 미리 분석한 예시(sample), 서버 판독 성공(read), 그 밖(manual: 직접 나누기 또는 판독 실패)을 고릅니다. Rec에는 origin과 made(만든 시각)가 새로 붙고, Step의 edited가 사용자가 고친 단계를 표시합니다. originLine은 결과 화면 한 줄 문구를 만듭니다.",
+      "input": "샘플 여부, 판독 결과",
+      "output": "origin 값과 안내 문구",
+      "reason": "장효준 11-06 시연 부탁 1번: AI 결과인지 예시인지 알 수 있어야 함",
+      "question": "예전에 저장한 기록은 어떻게 보이나요?",
+      "answer": "origin이 없어서 originLine이 빈 문자열을 돌려주고, 문구가 나오지 않습니다.",
+      "next": [
+        "analyze"
+      ]
+    },
+    {
+      "id": "analyze",
+      "title": "2. 분석이 끝날 때 출처와 시각을 기록",
+      "source_ids": [
+        "analyze",
+        "result"
+      ],
+      "explanation": "analyze.tsx가 setDraft를 부를 때 origin과 made를 함께 넣습니다. result.tsx는 제목 아래에 originLine(draft)을 보여 줍니다.",
+      "input": "판독 결과(read), byHand, sampleCard",
+      "output": "draft.origin, draft.made",
+      "reason": "출처는 분석 시점에만 정확히 알 수 있음",
+      "question": "판독이 실패하면 출처는?",
+      "answer": "byHand가 참이 되어 manual이고 '직접 나누는 단계예요' 문구가 나옵니다(-467의 실패 안내 토스트는 그대로).",
+      "next": [
+        "keep"
+      ]
+    },
+    {
+      "id": "keep",
+      "title": "3. 고치는 중인 내용을 바로 보관하고 다시 열기",
+      "source_ids": [
+        "setdraft",
+        "store",
+        "keep",
+        "reopen"
+      ],
+      "explanation": "setDraft가 바뀔 때마다 Store.keepDraft로 기록과 영상 경로를 휴대폰 저장소(cooking-app-draft-v1)에 씁니다. 앱이 다시 켜지면 keptDraft를 읽고, 영상이 아직 있으면(reopenable) draft로 되살린 뒤 _layout의 ReopenDraft가 결과 화면을 한 번 열고 '고치던 단계를 이어서 열었어요'를 띄웁니다.",
+      "input": "draft 변경, 앱 시작",
+      "output": "보관된 draft, 결과 화면 이어 열기",
+      "reason": "시연 부탁 3번: 강제 종료해도 고치던 내용이 남아야 함",
+      "question": "샘플 영상으로 고치던 중이면?",
+      "answer": "sample 기록은 보관하지 않습니다(reopenable도 sample을 거절).",
+      "next": [
+        "save"
+      ]
+    },
+    {
+      "id": "save",
+      "title": "4. 저장 실패를 알리고 성공한 척하지 않기",
+      "source_ids": [
+        "commit"
+      ],
+      "explanation": "commit이 Store.save의 true/false를 보고, 실패하면 '저장하지 못했어요' 알림을 띄우고 false를 돌려줍니다. saveRecord는 실패 시 예외를 던져 카드 화면이 '저장했어요'를 띄우지 않게 합니다.",
+      "input": "AsyncStorage 쓰기 결과",
+      "output": "알림 또는 저장 완료",
+      "reason": "시연 부탁 3번 뒷부분: 저장 공간 부족을 조용히 넘기지 않기",
+      "question": "실패하면 데이터는 사라지나요?",
+      "answer": "이번 실행 동안은 메모리에 남아 있고, 휴대폰에는 저장되지 않았다고 알립니다.",
+      "next": [
+        "photos"
+      ]
+    },
+    {
+      "id": "photos",
+      "title": "5. 휴대폰에 없는 단계 사진은 빼고 올리기",
+      "source_ids": [
+        "photohere",
+        "cafepost",
+        "cafesheet"
+      ],
+      "explanation": "publish.ts의 photoHere가 file:// 사진이 실제로 있는지 확인합니다. 카페·블로거·숏폼·인스타 캐러셀 모두 있는 사진만 붙입니다. CafePublish는 붙일 사진이 0장이면 확인 창에 '이 휴대폰에 단계 사진이 없어서 글만 올라가요'라고 먼저 알립니다.",
+      "input": "rec.steps[].thumb",
+      "output": "실제로 붙일 사진 목록",
+      "reason": "2026-11-09 실기기 시험에서 11-03 파스타 기록이 사진 파일이 없어 요청 전 실패(서버 로그 없음)",
+      "question": "웹에서는요?",
+      "answer": "웹은 data:/blob: 주소를 그대로 씁니다(photoHere가 true).",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "origin",
+      "to": "analyze",
+      "kind": "calls",
+      "source_ids": [
+        "analyze",
+        "origin"
+      ],
+      "explanation": "analyze.tsx가 originOf를 부릅니다."
+    },
+    {
+      "from": "analyze",
+      "to": "keep",
+      "kind": "data_flow",
+      "source_ids": [
+        "analyze",
+        "setdraft"
+      ],
+      "explanation": "setDraft가 draft를 보관합니다."
+    },
+    {
+      "from": "keep",
+      "to": "save",
+      "kind": "reading_order",
+      "source_ids": [
+        "keep",
+        "commit"
+      ],
+      "explanation": "저장할 때 commit이 결과를 확인합니다."
+    },
+    {
+      "from": "save",
+      "to": "photos",
+      "kind": "reading_order",
+      "source_ids": [
+        "commit",
+        "cafepost"
+      ],
+      "explanation": "저장한 기록을 공유할 때 사진을 고릅니다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-511",
+    "walkthrough_id": "S15P31E109-511",
+    "snapshot_digest": "25baf59375de9b5da53a3330dfd12857f8116c2335aafe245e5afaa8a08691bb"
+  },
+  "issues": [
+    {
+      "key": "S15P31E109-511",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-511",
+      "relation": "이 작업"
+    },
+    {
+      "key": "S15P31E109-467",
+      "url": "https://ssafy.atlassian.net/browse/S15P31E109-467",
+      "relation": "판독 실패 시 직접 나누기"
+    }
+  ],
+  "limitations": [
+    "새 APK로 실기기 확인을 아직 하지 못했습니다(Docker APK 빌드가 Kotlin 단계에서 멈춤). 단위 테스트 78개만 통과했습니다.",
+    "2번(나누기·경계 옮기기 뒤 사진 다시 뽑기)은 진미리가 맡아 이 작업에 없습니다."
+  ]
+}

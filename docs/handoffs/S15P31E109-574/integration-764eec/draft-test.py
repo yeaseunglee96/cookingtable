@@ -1,0 +1,16 @@
+import json,os
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+out=Path(__file__).parent/'evidence'; steps=[{'label':'재료 손질','start':0,'end':5},{'label':'볶기','start':5,'end':10}]
+a={'id':'back-replace-synthetic-A','dish':'시험 요리 A','date':'2026-11-11','duration':10,'steps':steps,'firstSteps':steps,'train':False,'mark':False,'mime':'video/mp4','origin':'manual'}; seed={'rec':a,'uri':'http://localhost:18980/fixture-10s.mp4','deferred':True}
+with sync_playwright() as p:
+ b=p.chromium.launch(channel='msedge',headless=True);c=b.new_context(viewport={'width':360,'height':780});c.add_init_script("if(!sessionStorage.seeded){sessionStorage.seeded='1';localStorage.setItem('recipick-onboarded','1');localStorage.setItem('cooking-app-draft-v1',%s)}"%json.dumps(json.dumps(seed)));c.route('**/api/**',lambda r:r.abort());c.route('**/fixture-10s.mp4',lambda r:r.fulfill(path=str(out/'fixture-10s.mp4'),content_type='video/mp4'));page=c.new_page();page.goto('http://localhost:18980/',wait_until='domcontentloaded',timeout=120000);page.get_by_role('button',name='단계 이어서 확인하기').click(timeout=60000);page.wait_for_url('**/result',timeout=60000);page.get_by_role('button',name='1단계 재료 손질').click();page.get_by_label('1단계 이름').fill('A에서 수정한 이름');page.wait_for_function("JSON.parse(localStorage.getItem('cooking-app-draft-v1')).rec.steps[0].label==='A에서 수정한 이름'",timeout=30000)
+ page.go_back(wait_until='domcontentloaded',timeout=120000);page.wait_for_url('http://localhost:18980/',timeout=60000);page.get_by_role('button',name='단계 이어서 확인하기').wait_for(timeout=30000)
+ with page.expect_file_chooser() as chooser:page.get_by_text('찍어 둔 영상 고르기',exact=False).first.click()
+ chooser.value.set_files(str(out/'fixture-31s.mp4'));page.get_by_text('새 영상을 시작할까요?',exact=True).wait_for(timeout=30000);page.get_by_role('button',name='기존 단계 유지').click();page.wait_for_timeout(500)
+ kept=json.loads(page.evaluate("localStorage.getItem('cooking-app-draft-v1')"));assert kept['rec']['steps'][0]['label']=='A에서 수정한 이름'
+ page.get_by_role('button',name='샘플로 먼저 해 보기 ›').click();page.get_by_text('새 영상을 시작할까요?',exact=True).wait_for(timeout=30000);page.get_by_role('button',name='기존 단계 유지').click();page.wait_for_timeout(500)
+ assert json.loads(page.evaluate("localStorage.getItem('cooking-app-draft-v1')"))['rec']['steps'][0]['label']=='A에서 수정한 이름'
+ with page.expect_file_chooser() as chooser:page.get_by_text('찍어 둔 영상 고르기',exact=False).first.click()
+ chooser.value.set_files(str(out/'fixture-31s.mp4'));page.get_by_role('button',name='새 영상 시작').click(timeout=30000);page.wait_for_url('**/analyze**',timeout=60000);page.wait_for_function("localStorage.getItem('cooking-app-draft-v1')===null",timeout=30000)
+ evidence={'case':'622','platform':'Edge 360x780 browser back; API blocked; synthetic A/B','resume_visible':True,'gallery_cancel_preserved_A_label':kept['rec']['steps'][0]['label'],'sample_cancel_preserved_A':True,'explicit_replace_removed_old_local_draft':True,'server_history':'not exercised','native_capture_and_follow':'not exercised'};(out/'draft-back-replace-after.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2),encoding='utf-8');print(json.dumps(evidence,ensure_ascii=False));c.close();b.close()

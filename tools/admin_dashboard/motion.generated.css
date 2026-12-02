@@ -1,0 +1,13 @@
+/* 공통 motion.js에서 생성. build_motion.cjs로 갱신하세요. */
+
+.motion-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;font:14px/1.5 sans-serif}
+.motion-controls button{font:inherit;color:var(--ink);background:var(--paper,var(--bg));border:1px solid var(--line);border-radius:5px;padding:6px 12px;cursor:pointer}
+.motion-controls button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+figure [data-step]{transition:opacity .3s,filter .3s}
+figure.motion-running [data-step]{opacity:1}
+figure.motion-running [data-step].motion-active rect{fill:#eee5ff;stroke:#8050d0;stroke-width:2.5;filter:drop-shadow(0 0 2px #c8adeb)}
+figure.motion-running .flow-line{stroke-dasharray:8 7;animation:report-flow 1.2s linear infinite}
+figure.motion-paused .flow-line{animation-play-state:paused}
+@keyframes report-flow{to{stroke-dashoffset:-30}}
+@media(prefers-reduced-motion:reduce){figure [data-step]{transition:none}figure .flow-line{animation:none!important}}
+@media print{.motion-controls{display:none}figure [data-step]{opacity:1!important;filter:none!important}figure .flow-line{animation:none!important}}

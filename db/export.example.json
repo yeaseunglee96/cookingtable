@@ -1,0 +1,384 @@
+{
+  "schema_version": "1.1.0-draft",
+  "export_kind": "offline_annotation_exchange",
+  "fixture_only": true,
+  "vocabulary": {
+    "id": "draft-v1",
+    "version": "0.1.0",
+    "approval_state": "draft"
+  },
+  "video": {
+    "id": "fixture-video",
+    "uri": "fixture://video",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "duration_s": 240,
+    "source_offset_s": 0,
+    "width_px": 1280,
+    "height_px": 720,
+    "recipe_version_id": "recipe-fixture-v1",
+    "dataset_split": "development"
+  },
+  "annotation_sets": [
+    {
+      "id": "correction-fixture",
+      "kind": "review_correction",
+      "parent_set_id": "proposal-fixture",
+      "sealed": true,
+      "reviewed_full_video": true,
+      "active_seconds": 25
+    },
+    {
+      "id": "human-fixture",
+      "kind": "independent_human",
+      "parent_set_id": null,
+      "sealed": true,
+      "reviewed_full_video": true,
+      "active_seconds": 60
+    },
+    {
+      "id": "proposal-fixture",
+      "kind": "proposal",
+      "parent_set_id": null,
+      "sealed": true,
+      "reviewed_full_video": false,
+      "active_seconds": null
+    }
+  ],
+  "samples": [
+    {
+      "id": "f20",
+      "uri": "fixture://f20",
+      "clip_time_s": 20,
+      "native_pts": null,
+      "time_base_num": null,
+      "time_base_den": null
+    },
+    {
+      "id": "f23",
+      "uri": "fixture://f23",
+      "clip_time_s": 23,
+      "native_pts": null,
+      "time_base_num": null,
+      "time_base_den": null
+    },
+    {
+      "id": "f80",
+      "uri": "fixture://f80",
+      "clip_time_s": 80,
+      "native_pts": null,
+      "time_base_num": null,
+      "time_base_den": null
+    }
+  ],
+  "observations": [
+    {
+      "id": "human-add",
+      "source_kind": "human",
+      "evidence_kind": "direct_visible",
+      "from_s": 22,
+      "to_s": 24,
+      "description": "합성 정답: 팬 안으로 재료 이동",
+      "sample_ids": [
+        "f23"
+      ]
+    },
+    {
+      "id": "human-mix",
+      "source_kind": "human",
+      "evidence_kind": "direct_visible",
+      "from_s": 25,
+      "to_s": 85,
+      "description": "합성 정답: 내용물 혼합",
+      "sample_ids": [
+        "f80"
+      ]
+    },
+    {
+      "id": "model-add",
+      "source_kind": "model",
+      "evidence_kind": "direct_visible",
+      "from_s": 22,
+      "to_s": 24,
+      "description": "시뮬레이션 관찰: 밝은 조각이 팬에 들어옴",
+      "sample_ids": [
+        "f23"
+      ]
+    },
+    {
+      "id": "model-mix",
+      "source_kind": "model",
+      "evidence_kind": "direct_visible",
+      "from_s": 25,
+      "to_s": 85,
+      "description": "시뮬레이션 관찰: 도구가 팬 내용물을 혼합",
+      "sample_ids": [
+        "f80"
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "id": "c-add",
+      "set_id": "correction-fixture",
+      "fact_id": "add-fact",
+      "term_code": "ingredient_addition",
+      "track": "event",
+      "observation_status": "observed",
+      "unknown_reason": null,
+      "subject_id": "pan-1",
+      "start": {
+        "lo_s": 22,
+        "estimate_s": 22,
+        "hi_s": 22,
+        "truncated": false
+      },
+      "end": {
+        "lo_s": 24,
+        "estimate_s": 24,
+        "hi_s": 24,
+        "truncated": false
+      },
+      "confidence": "unassessed",
+      "reason_summary": "Synthetic reviewer correction",
+      "evidence_observation_ids": [
+        "human-add"
+      ],
+      "run_id": null,
+      "supersedes_annotation_id": "p-add"
+    },
+    {
+      "id": "h-add",
+      "set_id": "human-fixture",
+      "fact_id": "add-fact",
+      "term_code": "ingredient_addition",
+      "track": "event",
+      "observation_status": "observed",
+      "unknown_reason": null,
+      "subject_id": "pan-1",
+      "start": {
+        "lo_s": 22,
+        "estimate_s": 22,
+        "hi_s": 22,
+        "truncated": false
+      },
+      "end": {
+        "lo_s": 24,
+        "estimate_s": 24,
+        "hi_s": 24,
+        "truncated": false
+      },
+      "confidence": "unassessed",
+      "reason_summary": "Synthetic human reference",
+      "evidence_observation_ids": [
+        "human-add"
+      ],
+      "run_id": null,
+      "supersedes_annotation_id": null
+    },
+    {
+      "id": "h-mix",
+      "set_id": "human-fixture",
+      "fact_id": "mix-fact",
+      "term_code": "stir_mix",
+      "track": "segment",
+      "observation_status": "observed",
+      "unknown_reason": null,
+      "subject_id": "pan-1",
+      "start": {
+        "lo_s": 25,
+        "estimate_s": 25,
+        "hi_s": 25,
+        "truncated": false
+      },
+      "end": {
+        "lo_s": 85,
+        "estimate_s": 85,
+        "hi_s": 85,
+        "truncated": false
+      },
+      "confidence": "unassessed",
+      "reason_summary": "Synthetic human reference",
+      "evidence_observation_ids": [
+        "human-mix"
+      ],
+      "run_id": null,
+      "supersedes_annotation_id": null
+    },
+    {
+      "id": "p-add",
+      "set_id": "proposal-fixture",
+      "fact_id": "add-fact",
+      "term_code": "ingredient_addition",
+      "track": "event",
+      "observation_status": "observed",
+      "unknown_reason": null,
+      "subject_id": "pan-1",
+      "start": {
+        "lo_s": 22,
+        "estimate_s": 22.5,
+        "hi_s": 23,
+        "truncated": false
+      },
+      "end": {
+        "lo_s": 23,
+        "estimate_s": 23.5,
+        "hi_s": 24,
+        "truncated": false
+      },
+      "confidence": "unassessed",
+      "reason_summary": "Synthetic addition proposal",
+      "evidence_observation_ids": [
+        "model-add"
+      ],
+      "run_id": "fixture-run",
+      "supersedes_annotation_id": null
+    },
+    {
+      "id": "p-add-segment",
+      "set_id": "proposal-fixture",
+      "fact_id": "add-fact",
+      "term_code": "ingredient_addition",
+      "track": "segment",
+      "observation_status": "observed",
+      "unknown_reason": null,
+      "subject_id": "pan-1",
+      "start": {
+        "lo_s": 22,
+        "estimate_s": 22.5,
+        "hi_s": 23,
+        "truncated": false
+      },
+      "end": {
+        "lo_s": 23,
+        "estimate_s": 23.5,
+        "hi_s": 24,
+        "truncated": false
+      },
+      "confidence": "unassessed",
+      "reason_summary": "Same synthetic fact, another track",
+      "evidence_observation_ids": [
+        "model-add"
+      ],
+      "run_id": "fixture-run",
+      "supersedes_annotation_id": null
+    },
+    {
+      "id": "p-mix",
+      "set_id": "proposal-fixture",
+      "fact_id": "mix-fact",
+      "term_code": "stir_mix",
+      "track": "segment",
+      "observation_status": "observed",
+      "unknown_reason": null,
+      "subject_id": "pan-1",
+      "start": {
+        "lo_s": 25,
+        "estimate_s": 25,
+        "hi_s": 26,
+        "truncated": false
+      },
+      "end": {
+        "lo_s": 84,
+        "estimate_s": 85,
+        "hi_s": 85,
+        "truncated": false
+      },
+      "confidence": "unassessed",
+      "reason_summary": "Synthetic mixing proposal",
+      "evidence_observation_ids": [
+        "model-mix"
+      ],
+      "run_id": "fixture-run",
+      "supersedes_annotation_id": null
+    }
+  ],
+  "alignments": [
+    {
+      "id": "align-add",
+      "set_id": "proposal-fixture",
+      "recipe_version_id": "recipe-fixture-v1",
+      "step_id": "add",
+      "annotation_id": "p-add",
+      "occurrence_no": 1,
+      "match_status": "proposed"
+    },
+    {
+      "id": "align-add-segment",
+      "set_id": "proposal-fixture",
+      "recipe_version_id": "recipe-fixture-v1",
+      "step_id": "add",
+      "annotation_id": "p-add-segment",
+      "occurrence_no": 1,
+      "match_status": "proposed"
+    },
+    {
+      "id": "align-mix",
+      "set_id": "proposal-fixture",
+      "recipe_version_id": "recipe-fixture-v1",
+      "step_id": "mix",
+      "annotation_id": "p-mix",
+      "occurrence_no": 1,
+      "match_status": "proposed"
+    }
+  ],
+  "assessments": [
+    {
+      "id": "assess-extra",
+      "set_id": "proposal-fixture",
+      "recipe_version_id": "recipe-fixture-v1",
+      "step_id": "extra_add",
+      "applicability": "unknown",
+      "performance_status": "indeterminate",
+      "compliance_status": "uncertain",
+      "reason_code": "condition_unknown",
+      "reason": "No evidence that the conditional step was required; do not invent a missing action",
+      "reviewer_confirmed": false
+    },
+    {
+      "id": "assess-mix",
+      "set_id": "proposal-fixture",
+      "recipe_version_id": "recipe-fixture-v1",
+      "step_id": "mix",
+      "applicability": "expected",
+      "performance_status": "performed",
+      "compliance_status": "violates",
+      "reason_code": "duration_mismatch",
+      "reason": "Synthetic recipe requires 180 seconds; observed interval supports only about 60 seconds",
+      "reviewer_confirmed": false
+    },
+    {
+      "id": "assess-optional",
+      "set_id": "proposal-fixture",
+      "recipe_version_id": "recipe-fixture-v1",
+      "step_id": "remove",
+      "applicability": "not_expected",
+      "performance_status": "not_applicable",
+      "compliance_status": "not_assessed",
+      "reason_code": "optional_not_taken",
+      "reason": "Synthetic optional branch not selected",
+      "reviewer_confirmed": false
+    }
+  ],
+  "review_decisions": [
+    {
+      "id": "accept-h-add",
+      "annotation_id": "h-add",
+      "set_id": "human-fixture",
+      "reviewer_id": "fixture-reviewer",
+      "decision": "accept",
+      "created_at": "2026-10-11T00:01:30.000Z"
+    }
+  ],
+  "training_examples": [
+    {
+      "id": "export-fixture",
+      "set_id": "human-fixture",
+      "target_annotation_id": "h-add",
+      "label_target": "next_action",
+      "input_cutoff_s": 20,
+      "input_sample_ids": [
+        "f20"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-231",
+  "title": "How are an existing unreviewed AI draft and the last received media response observed safely?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-231",
+  "snapshot": {
+    "head": "cff706bfcb1fc5bfa711e5c811c4ab4cf5011875",
+    "dirty": true,
+    "digest": "476ef2e66d9e35fdbf26578aa98466caf7702d8336d99dd43123ba5c330872c8",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "normalize": {
+      "path": "tools/admin_dashboard/runtime_contract.js",
+      "sha256": "cc02f0a1d61c14cae5efe956796d9bae18a09b073be72685859f8900af52ff36",
+      "start_line": 23,
+      "end_line": 38
+    },
+    "revision": {
+      "path": "tools/admin_dashboard/runtime_contract.js",
+      "sha256": "cc02f0a1d61c14cae5efe956796d9bae18a09b073be72685859f8900af52ff36",
+      "start_line": 39,
+      "end_line": 99
+    },
+    "publication": {
+      "path": "tools/admin_dashboard/runtime.js",
+      "sha256": "df243fa4e218009af059e6dc8f537dd0676f7f3932a2f73c04410480a2f60afc",
+      "start_line": 70,
+      "end_line": 81
+    },
+    "last-response": {
+      "path": "tools/admin_dashboard/runtime.js",
+      "sha256": "df243fa4e218009af059e6dc8f537dd0676f7f3932a2f73c04410480a2f60afc",
+      "start_line": 82,
+      "end_line": 110
+    },
+    "layout": {
+      "path": "tools/admin_dashboard/dashboard.css",
+      "sha256": "feaa0aeef5ae4121015d071596a8ce88e727ccde67939b697cd0b98eff00f403",
+      "start_line": 60,
+      "end_line": 60
+    },
+    "tests": {
+      "path": "tools/admin_dashboard/test_contextual_publication.js",
+      "sha256": "fbf02b9decef6b1414e38a2a560b6b4c5bd6bed44675b9a1b625da8a5b2b3d6c",
+      "start_line": 1,
+      "end_line": 34
+    },
+    "checks": {
+      "path": "tools/admin_dashboard/verification/task231-checks.json",
+      "sha256": "3ea3d5691556c34fa7af554afc14521697eacec6e1a2ad647331a0cba594db05",
+      "start_line": 1,
+      "end_line": 75
+    }
+  },
+  "steps": [
+    {
+      "id": "normalize",
+      "title": "1. Allow only the agreed safe publication metadata",
+      "source_ids": [
+        "normalize"
+      ],
+      "explanation": "Validated13fields, distinct unknown/unavailable/notpublished, sourceSHA check",
+      "input": "Untrusted optional nested projection",
+      "output": "Validated13fields, distinct unknown/unavailable/notpublished, sourceSHA check",
+      "reason": "Preserve independent provenance, revision and measured scope",
+      "question": "Does publication metadata prove new inference, human review or a global performance gain?",
+      "answer": "No. Existing research draft, media processing, connection freshness and metric-specific scientific evidence are distinct.",
+      "next": [
+        "revision"
+      ]
+    },
+    {
+      "id": "revision",
+      "title": "2. Merge independent publication and media revisions",
+      "source_ids": [
+        "revision"
+      ],
+      "explanation": "New publication can advance without media revision; conflicts stay unknown",
+      "input": "Previous and next media/publication observations",
+      "output": "New publication can advance without media revision; conflicts stay unknown",
+      "reason": "Preserve independent provenance, revision and measured scope",
+      "question": "Does publication metadata prove new inference, human review or a global performance gain?",
+      "answer": "No. Existing research draft, media processing, connection freshness and metric-specific scientific evidence are distinct.",
+      "next": [
+        "publication"
+      ]
+    },
+    {
+      "id": "publication",
+      "title": "3. Render unreviewed research draft separately from media",
+      "source_ids": [
+        "publication"
+      ],
+      "explanation": "Separate35sample AI draft metadata, never120frame inference or humanreview",
+      "input": "Selected normalized request",
+      "output": "Separate35sample AI draft metadata, never120frame inference or humanreview",
+      "reason": "Preserve independent provenance, revision and measured scope",
+      "question": "Does publication metadata prove new inference, human review or a global performance gain?",
+      "answer": "No. Existing research draft, media processing, connection freshness and metric-specific scientific evidence are distinct.",
+      "next": [
+        "last-response"
+      ]
+    },
+    {
+      "id": "last-response",
+      "title": "4. Keep last successful response visible on connection failure",
+      "source_ids": [
+        "last-response"
+      ],
+      "explanation": "Timestamped lastresponse, canonical state preserved, no backend mutation",
+      "input": "Memory authentication, response snapshot and connection mode",
+      "output": "Timestamped lastresponse, canonical state preserved, no backend mutation",
+      "reason": "Preserve independent provenance, revision and measured scope",
+      "question": "Does publication metadata prove new inference, human review or a global performance gain?",
+      "answer": "No. Existing research draft, media processing, connection freshness and metric-specific scientific evidence are distinct.",
+      "next": [
+        "layout"
+      ]
+    },
+    {
+      "id": "layout",
+      "title": "5. Keep metadata readable on narrow screens",
+      "source_ids": [
+        "layout"
+      ],
+      "explanation": "Four desktop and two mobile columns, safe hash wrapping",
+      "input": "Black/neutral publication card facts",
+      "output": "Four desktop and two mobile columns, safe hash wrapping",
+      "reason": "Preserve independent provenance, revision and measured scope",
+      "question": "Does publication metadata prove new inference, human review or a global performance gain?",
+      "answer": "No. Existing research draft, media processing, connection freshness and metric-specific scientific evidence are distinct.",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "6. Check privacy, null semantics, revisions and auth failure",
+      "source_ids": [
+        "tests"
+      ],
+      "explanation": "Eight focused tests; faults are fixtures only",
+      "input": "Closed schema fixtures and GET-only renderer harness",
+      "output": "Eight focused tests; faults are fixtures only",
+      "reason": "Preserve independent provenance, revision and measured scope",
+      "question": "Does publication metadata prove new inference, human review or a global performance gain?",
+      "answer": "No. Existing research draft, media processing, connection freshness and metric-specific scientific evidence are distinct.",
+      "next": [
+        "checks"
+      ]
+    },
+    {
+      "id": "checks",
+      "title": "7. Read actual evidence and limits",
+      "source_ids": [
+        "checks"
+      ],
+      "explanation": "Dated actual10g18r capture, separate currentv11 notice; no new execution",
+      "input": "67checks, actual existingrequest desktop/mobile GET evidence",
+      "output": "Dated actual10g18r capture, separate currentv11 notice; no new execution",
+      "reason": "Preserve independent provenance, revision and measured scope",
+      "question": "Does publication metadata prove new inference, human review or a global performance gain?",
+      "answer": "No. Existing research draft, media processing, connection freshness and metric-specific scientific evidence are distinct.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "normalize",
+      "to": "revision",
+      "kind": "reading_order",
+      "source_ids": [
+        "normalize",
+        "revision"
+      ],
+      "explanation": "Follow validation, state merge, rendering and evidence."
+    },
+    {
+      "from": "revision",
+      "to": "publication",
+      "kind": "reading_order",
+      "source_ids": [
+        "revision",
+        "publication"
+      ],
+      "explanation": "Follow validation, state merge, rendering and evidence."
+    },
+    {
+      "from": "publication",
+      "to": "last-response",
+      "kind": "reading_order",
+      "source_ids": [
+        "publication",
+        "last-response"
+      ],
+      "explanation": "Follow validation, state merge, rendering and evidence."
+    },
+    {
+      "from": "last-response",
+      "to": "layout",
+      "kind": "reading_order",
+      "source_ids": [
+        "last-response",
+        "layout"
+      ],
+      "explanation": "Follow validation, state merge, rendering and evidence."
+    },
+    {
+      "from": "layout",
+      "to": "tests",
+      "kind": "reading_order",
+      "source_ids": [
+        "layout",
+        "tests"
+      ],
+      "explanation": "Follow validation, state merge, rendering and evidence."
+    },
+    {
+      "from": "tests",
+      "to": "checks",
+      "kind": "reading_order",
+      "source_ids": [
+        "tests",
+        "checks"
+      ],
+      "explanation": "Follow validation, state merge, rendering and evidence."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-231",
+    "walkthrough_id": "S15P31E109-231",
+    "snapshot_digest": "476ef2e66d9e35fdbf26578aa98466caf7702d8336d99dd43123ba5c330872c8"
+  },
+  "limitations": [
+    "Agent-authored map, not automatic callgraph.",
+    "Actual10groups18records capture is timestamped evidence; subsequent v11 has11snapshotgroups22records and13registrygroups24keys.",
+    "Invalid/unavailable/conflict/auth401 cases are fixtures, not injected live failures.",
+    "No new job/publication/model/worker command or auth bypass."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "method": "Codex author readout against predeclared criteria; not a human review or independent score",
+  "assets": {
+    "pipeline": {
+      "receipt": "baseline-pipeline-recovery",
+      "statuses": [
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "excerpt": "영상 분석 과정을 S1(변화 후보 찾기), S2(프레임 선별), S3(VLM 판독), S4(구간·경계 정리)의 4단계 역할로 설명하는 도식이다.",
+      "notes": "핵심 역할·순서는 이미 읽혔습니다. VLM과 기호의 구체적 의미는 불명확하다고 답했습니다."
+    },
+    "context": {
+      "receipt": "baseline-context",
+      "statuses": [
+        "partial",
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "excerpt": "각 프레임(t, t+1, t+2)을 독립적으로 관찰하면서 생성된 요약 정보를 다음 시점의 관찰로 전달",
+      "notes": "세부 읽기 순서에는 이전 요약+현재 프레임을 함께 쓴다고 적었지만 요약 문장의 독립적 관찰 표현은 혼동 여지가 있습니다. 프레임 아이콘을 데이터 그래프인지 불분명하다고 지적했습니다."
+    },
+    "comparison": {
+      "receipt": "baseline-comparison",
+      "statuses": [
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "excerpt": "동일한 입력 및 정답 데이터를 서로 다른 방법(방법 A, 방법 B)에 적용하더라도",
+      "notes": "원래 고정한4기준은 읽혔지만, 정답도 방법 입력으로 읽힐 수 있는 그림 문제를 발견했습니다. 이 새 진단을 기존 기준의 사후 점수 감점·향상 수치에 섞지 않습니다."
+    },
+    "review": {
+      "receipt": "baseline-review",
+      "statuses": [
+        "pass",
+        "pass",
+        "partial",
+        "pass"
+      ],
+      "excerpt": "검수가 적용되는 대상 콘텐츠(영상 자막, 스크립트 등)의 정확한 형태 및 도구 사양",
+      "notes": "구간별 검수와 false→true는 읽혔지만, 수집 조건을 명시적으로 설명하지 않았고 대상이 조리 영상 구간인지 분명하지 않았습니다."
+    }
+  },
+  "counts": {
+    "pass_count": 14,
+    "partial_count": 2,
+    "fail_count": 0,
+    "total": 16
+  },
+  "warning": "한 관측씩의 개발 자료입니다. 성공률·인간 이해도·일반화 성능으로 해석하지 않습니다."
+}

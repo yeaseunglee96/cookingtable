@@ -1,0 +1,17 @@
+Below is a second-by-second log of what happens in one cooking video (fixed camera, no cuts), produced by an earlier step.
+Each line is: second | verb | object | short description.
+
+Split the whole video into SEGMENTS for a cooking short-video app. A segment is a continuous stretch where the cook works
+toward one goal on the same food or dish (for example: preparing one ingredient, cooking something in a pan, plating).
+Rules:
+- Base the split only on this log. Brief interruptions (reaching for a tool, a pause, wiping hands, a few seconds of a
+  different verb) stay inside the surrounding segment.
+- A segment should normally be at least 5 seconds long.
+- Segments must cover the whole video in time order without gaps or overlaps: the first starts at 0 and the last ends at {DURATION}.
+- Use whole seconds.
+
+Return ONLY this JSON:
+{"segments": [{"start_s": number, "end_s": number, "title": string}]}
+
+LOG:
+{LOG}

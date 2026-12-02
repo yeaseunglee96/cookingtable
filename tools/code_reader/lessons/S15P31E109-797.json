@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-797",
+  "title": "영상보다 긴 음성 끝부분 때문에 1fps 분석이 실패한 경로",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-797",
+  "snapshot": {
+    "head": "25ae28e397de7de62bca02412001a4075188f1c7",
+    "dirty": false,
+    "digest": "f050fc8928f326308ce0b4eecff7efe6fc7d521e288a5f4c953debd9eda1fdd5",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "entry": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AnalysisOriginalProcessor.java",
+      "sha256": "0ffdf3c2c30c210897699c3066ac8cc88be06acfa7d7553ff42c77c57752bc86",
+      "start_line": 150,
+      "end_line": 179
+    },
+    "duration": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AnalysisOriginalProcessor.java",
+      "sha256": "0ffdf3c2c30c210897699c3066ac8cc88be06acfa7d7553ff42c77c57752bc86",
+      "start_line": 353,
+      "end_line": 376
+    },
+    "frames": {
+      "path": "services/app-service/src/main/java/com/robotable/app/AnalysisOriginalProcessor.java",
+      "sha256": "0ffdf3c2c30c210897699c3066ac8cc88be06acfa7d7553ff42c77c57752bc86",
+      "start_line": 377,
+      "end_line": 391
+    },
+    "test": {
+      "path": "services/app-service/src/test/java/com/robotable/app/AnalysisOriginalProcessorTest.java",
+      "sha256": "f896825778202e0d3f3876c041053d5b6b9bd2b371aef5e664eebee76a2a2f37",
+      "start_line": 105,
+      "end_line": 130
+    }
+  },
+  "steps": [
+    {
+      "id": "entry",
+      "title": "1. 업로드된 원본의 두 길이를 구분한다",
+      "source_ids": ["entry"],
+      "explanation": "앱이 기록한 길이는 파일 전체 길이와 대조해 원본 일치 여부를 확인한다. 1초마다 뽑을 사진 수는 별도로 영상 스트림 길이에서 계산한다. 음성이 영상보다 0.013초 더 길어도 없는 마지막 사진을 요구하지 않는다.",
+      "input": "AWS에 저장된 원본 영상과 앱 기록 길이",
+      "output": "검증된 원본과 1fps 분석에 사용할 영상 길이",
+      "reason": "실제 업로드에서 전체 205.013초와 영상 205.000초가 달라 기존 계산이 206장을 요구했다.",
+      "question": "음성만 남은 끝부분을 사진으로 분석해야 하는가?",
+      "answer": "아니다. 원본 일치 여부는 전체 길이로 확인하되 사진 수는 영상 스트림 길이로 정한다.",
+      "next": ["duration"]
+    },
+    {
+      "id": "duration",
+      "title": "2. 영상 스트림 길이를 읽는다",
+      "source_ids": ["duration"],
+      "explanation": "ffprobe에서 첫 영상 스트림의 길이를 읽는다. 컨테이너가 스트림 길이를 제공하지 않으면 기존 파일 전체 길이를 사용한다. 비정상 종료는 분석 오류로 남긴다.",
+      "input": "원본 MP4와 파일 전체 길이",
+      "output": "영상 스트림 길이 또는 기존 길이 대체값",
+      "reason": "영상 데이터가 없는 음성 꼬리로 인해 정상 추출을 누락으로 오판하지 않기 위해서다.",
+      "question": "영상 길이 메타데이터가 없으면 어떤 값을 쓰는가?",
+      "answer": "기존 파일 전체 길이를 사용한다.",
+      "next": ["frames"]
+    },
+    {
+      "id": "frames",
+      "title": "3. 실제 추출 장수를 확인한다",
+      "source_ids": ["frames"],
+      "explanation": "ffmpeg가 설정 간격에 맞춰 사진을 만든 뒤 영상 길이에서 계산한 기대 장수와 비교한다. 기대보다 적거나 많으면 계속 오류로 처리한다.",
+      "input": "영상 길이, 샘플 간격, 원본 프레임",
+      "output": "1fps 사진 목록 또는 누락 오류",
+      "reason": "음성 꼬리 오판은 없애되 실제 영상 디코딩 누락은 숨기지 않는다.",
+      "question": "정말 사진이 빠져도 성공으로 처리하는가?",
+      "answer": "아니다. 영상 길이에서 계산한 장수와 다르면 실패한다.",
+      "next": ["test"]
+    },
+    {
+      "id": "test",
+      "title": "4. 같은 경계 조건을 시험한다",
+      "source_ids": ["test"],
+      "explanation": "영상 7.000초와 음성까지 포함한 전체 7.013초인 MP4를 생성한다. 기존 계산은 8장을 기대하지만 수정 뒤에는 정상 영상 사진 7장을 기대하고 실제 7장을 확인한다.",
+      "input": "시험용 합성 영상과 음성",
+      "output": "프레임 수 회귀 시험 통과",
+      "reason": "사용자가 올린 파일에서 발생한 205.000초와 205.013초 차이를 작은 사례로 재현한다.",
+      "question": "이 시험만으로 실제 앱 분석이 완료됐다고 볼 수 있는가?",
+      "answer": "아니다. AWS 서버 배포와 앱→Runpod→DB 전체 경로는 별도 확인이 필요하다.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {"from": "entry", "to": "duration", "kind": "calls", "source_ids": ["entry"], "explanation": "원본 검증 뒤 영상 스트림 길이를 조회한다."},
+    {"from": "duration", "to": "frames", "kind": "data_flow", "source_ids": ["duration"], "explanation": "영상 길이로 추출 기대 장수를 계산한다."},
+    {"from": "frames", "to": "test", "kind": "reading_order", "source_ids": ["test"], "explanation": "합성 MP4에서 기대 장수와 실제 장수를 확인한다."}
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-797",
+    "walkthrough_id": "S15P31E109-797",
+    "snapshot_digest": "f050fc8928f326308ce0b4eecff7efe6fc7d521e288a5f4c953debd9eda1fdd5"
+  },
+  "limitations": [
+    "코드와 합성 MP4 시험의 근거다. 실제 사용자 영상의 27B 요청과 결과 저장은 아직 다시 시험하지 않았다.",
+    "실패 화면의 초록 체크와 35% 막대는 다른 작업 세션이 점유한 앱 화면 문제로 이 변경에 포함되지 않았다."
+  ]
+}

@@ -1,0 +1,2672 @@
+{
+  "format": "robotable-recipe-compression-review-v1",
+  "jira": "S15P31E109-23",
+  "policy": "recipe-steps-with-event-evidence-v1",
+  "created_at": "2026-10-15T23:14:35.064006+00:00",
+  "base_head": "347abe9e18f612b4c6f8089fdbe744a423568506",
+  "reviewer": "Codex assistant",
+  "review_model": null,
+  "external_model_calls": 0,
+  "human_reviewed": false,
+  "validation_status": "passed",
+  "source_model": "gpt-6-luna",
+  "source_thinking_level": "medium",
+  "sampling_fps": 2,
+  "scope": "All 28 current interval tracks; 24 source frames per video (672 total), plus selected boundary observations. Raw 14,125 frame observations retained unchanged. This is not exhaustive visual re-inference or human approval.",
+  "granularity": "A recipe step may contain ingredient additions followed by cooking. Atomic additions, transfers and condition events remain in event_evidence and the unchanged original AI track.",
+  "builtin_grouping": {
+    "version": "recipe-synonym-groups-v1",
+    "recommended_groups": 4,
+    "limitation": "Conservative adjacent aliases cannot compress ingredient-event barriers or serving micro-actions; program rule itself was not changed."
+  },
+  "totals": {
+    "videos": 28,
+    "before_segments": 976,
+    "after_segments": 237,
+    "samples": 14125,
+    "source_event_candidates": 431,
+    "contact_frames": 672
+  },
+  "reason_categories": {
+    "prep": "Combine wok preparation, coating, utensil positioning and pauses belonging to one preparation step.",
+    "cook": "Keep repeated stirring, tossing, turning and pauses of the same cooking phase in one recipe step.",
+    "add": "Treat ingredient addition and the following cooking as one recipe instruction; retain every original addition in event evidence.",
+    "season": "Combine seasoning, sauce or finishing greens with the continuing cooking phase; retain distinct additions and their times in event evidence.",
+    "drain": "Combine lifting, draining, scraping into a strainer and setting aside the same cooked ingredient.",
+    "serve": "Combine repeated scoops, gathering food and filling containers in one serving workflow; preserve every transfer event.",
+    "clean": "Combine clearing, scraping, wiping, handling the empty wok and related waiting after cooking.",
+    "other": "Keep this separate visible activity or batch transition distinct from the surrounding recipe.",
+    "unknown": "Keep the unidentifiable frames separate; do not infer that the previous cooking phase continues."
+  },
+  "videos": [
+    {
+      "order": 1,
+      "path": "video/TRASH/볶음밥_720p_04m03s_add5e7e923a2/볶음밥_720p_04m03s_add5e7e923a2.mp4",
+      "before": 33,
+      "after": 8,
+      "samples": 486,
+      "project_sha256": "fc54a578e4351055267823112f79477b0c953910cbfb4ad1bcfec77acff8ddc9",
+      "original_project_sha256": "60cd4fbbd7d1c3e6bc16981e681d6d3e94a6a32581b18a8f223085101b899410",
+      "original_events": 15,
+      "audit_event_id": "b1043e5f-4998-4172-b06f-809929783466",
+      "contact_sample_indices": [
+        0,
+        21,
+        42,
+        63,
+        84,
+        105,
+        127,
+        148,
+        169,
+        190,
+        211,
+        232,
+        253,
+        274,
+        295,
+        316,
+        337,
+        358,
+        380,
+        401,
+        422,
+        443,
+        464,
+        485
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 9.0,
+          "label": "Heat oil in the wok",
+          "kind": "prep"
+        },
+        {
+          "start_s": 9.0,
+          "end_s": 22.0,
+          "label": "Add and cook Chinese sausage",
+          "kind": "add"
+        },
+        {
+          "start_s": 22.0,
+          "end_s": 51.5,
+          "label": "Drain and set aside the cooked sausage",
+          "kind": "drain"
+        },
+        {
+          "start_s": 51.5,
+          "end_s": 80.0,
+          "label": "Add eggs and scramble",
+          "kind": "add"
+        },
+        {
+          "start_s": 80.0,
+          "end_s": 136.5,
+          "label": "Add rice and stir-fry with the eggs",
+          "kind": "add"
+        },
+        {
+          "start_s": 136.5,
+          "end_s": 153.0,
+          "label": "Return the sausage and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 153.0,
+          "end_s": 236.0,
+          "label": "Season the rice and finish with green onions",
+          "kind": "season"
+        },
+        {
+          "start_s": 236.0,
+          "end_s": 243.0,
+          "label": "Remove the finished rice from the heat",
+          "kind": "other"
+        }
+      ],
+      "notes": [],
+      "request_repo_path": "video/TRASH/볶음밥_720p_04m03s_add5e7e923a2/볶음밥_720p_04m03s_add5e7e923a2.terminal-requests/a12719f0-fb5e-460a-832f-092664a39429/request.json"
+    },
+    {
+      "order": 2,
+      "path": "video/0. 박재현/청경채볶음_720p_03m36s_03c4a9ca683f/청경채볶음_720p_03m36s_03c4a9ca683f.mp4",
+      "before": 18,
+      "after": 5,
+      "samples": 432,
+      "project_sha256": "ff5937346382161f13d23fdcb85363c050ef227324dd1879d51b4c07207e1e9c",
+      "original_project_sha256": "4af602a42c77c9167b857b37f7eb2e242ad46939d2dc7727dd358d4b2c4414f7",
+      "original_events": 9,
+      "audit_event_id": "fb18db0c-59bc-41f5-a9c8-22f2e6e0e7cc",
+      "contact_sample_indices": [
+        0,
+        19,
+        37,
+        56,
+        75,
+        94,
+        112,
+        131,
+        150,
+        169,
+        187,
+        206,
+        225,
+        244,
+        262,
+        281,
+        300,
+        319,
+        337,
+        356,
+        375,
+        394,
+        412,
+        431
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 21.5,
+          "label": "Heat and oil the wok",
+          "kind": "prep"
+        },
+        {
+          "start_s": 21.5,
+          "end_s": 72.5,
+          "label": "Stir-fry the garlic",
+          "kind": "add"
+        },
+        {
+          "start_s": 72.5,
+          "end_s": 110.5,
+          "label": "Add bok choy and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 110.5,
+          "end_s": 212.0,
+          "label": "Season and finish the bok choy",
+          "kind": "season"
+        },
+        {
+          "start_s": 212.0,
+          "end_s": 216.0,
+          "label": "Transfer the bok choy to a plate",
+          "kind": "serve"
+        }
+      ],
+      "notes": [],
+      "request_repo_path": "video/0. 박재현/청경채볶음_720p_03m36s_03c4a9ca683f/청경채볶음_720p_03m36s_03c4a9ca683f.terminal-requests/3da0744f-83f9-425f-8b9f-1f846a5acae6/request.json"
+    },
+    {
+      "order": 3,
+      "path": "video/0. 모진성/닭고기볶음세가지_720p_02m25s_565a35402049/닭고기볶음세가지_720p_02m25s_565a35402049.mp4",
+      "before": 1,
+      "after": 1,
+      "samples": 290,
+      "project_sha256": "7a52d50e6184f84cc34c2639f1fc918716d6b72c4f33b735c4f2d3271295dc9e",
+      "original_project_sha256": "102ecd8371bc372dc656daad010883ad589b57a7e37af882b864eb8062a1b1fd",
+      "original_events": 0,
+      "audit_event_id": "263ee078-f1b6-4cb6-b7e9-2e0596c47fec",
+      "contact_sample_indices": [
+        0,
+        13,
+        25,
+        38,
+        50,
+        63,
+        75,
+        88,
+        101,
+        113,
+        126,
+        138,
+        151,
+        163,
+        176,
+        188,
+        201,
+        214,
+        226,
+        239,
+        251,
+        264,
+        276,
+        289
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 145.0,
+          "label": "Cooking chicken",
+          "kind": "cook"
+        }
+      ],
+      "notes": [],
+      "request_repo_path": "video/0. 모진성/닭고기볶음세가지_720p_02m25s_565a35402049/닭고기볶음세가지_720p_02m25s_565a35402049.terminal-requests/3acf1c0e-e52c-4657-aab5-ca98936bf78f/request.json"
+    },
+    {
+      "order": 4,
+      "path": "video/0. 박재현/전분입힌닭고기볶음_1080p_02m00s_714664eea0a8/전분입힌닭고기볶음_1080p_02m00s_714664eea0a8.mp4",
+      "before": 11,
+      "after": 4,
+      "samples": 240,
+      "project_sha256": "1fa59d812005e12ebeca92483f3d6e7aef023524823aac6ff5beac801a8752da",
+      "original_project_sha256": "6c3ab79f770b5d227d12124f9f4e37051ee98ed2af4fefe681bfc9f703823340",
+      "original_events": 3,
+      "audit_event_id": "b527a4a9-5d83-4ca2-a75b-1cdd671aa005",
+      "contact_sample_indices": [
+        0,
+        10,
+        21,
+        31,
+        42,
+        52,
+        62,
+        73,
+        83,
+        94,
+        104,
+        114,
+        125,
+        135,
+        145,
+        156,
+        166,
+        177,
+        187,
+        197,
+        208,
+        218,
+        229,
+        239
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 4.0,
+          "label": "Cook the chicken",
+          "kind": "cook"
+        },
+        {
+          "start_s": 4.0,
+          "end_s": 53.5,
+          "label": "Add peppercorns and cook the chicken",
+          "kind": "add"
+        },
+        {
+          "start_s": 53.5,
+          "end_s": 109.0,
+          "label": "Add liquid and continue cooking the chicken",
+          "kind": "add"
+        },
+        {
+          "start_s": 109.0,
+          "end_s": 120.0,
+          "label": "Add scallions and finish the chicken",
+          "kind": "add"
+        }
+      ],
+      "notes": [],
+      "request_repo_path": "video/0. 박재현/전분입힌닭고기볶음_1080p_02m00s_714664eea0a8/전분입힌닭고기볶음_1080p_02m00s_714664eea0a8.terminal-requests/eafee8c0-a7c0-4b48-abd9-31f32e81b990/request.json"
+    },
+    {
+      "order": 5,
+      "path": "video/0. 모진성/닭고기채소볶음_1080p_08m07s_1e2f5314482b/닭고기채소볶음_1080p_08m07s_1e2f5314482b.mp4",
+      "before": 29,
+      "after": 9,
+      "samples": 975,
+      "project_sha256": "e232c54f653e38383f98af5fbeb196cccc1cda4dc6185e89d0831753f5889805",
+      "original_project_sha256": "3fe0bd564a9e0074cef0d828538e5cbc42d27c20fa9c5d1919bceebd69b4efd3",
+      "original_events": 10,
+      "audit_event_id": "571f29e4-47c9-44ca-b2f8-0b2537833d4c",
+      "contact_sample_indices": [
+        0,
+        42,
+        85,
+        127,
+        169,
+        212,
+        254,
+        296,
+        339,
+        381,
+        423,
+        466,
+        508,
+        551,
+        593,
+        635,
+        678,
+        720,
+        762,
+        805,
+        847,
+        889,
+        932,
+        974
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 62.0,
+          "label": "Heat and coat the wok with oil",
+          "kind": "prep"
+        },
+        {
+          "start_s": 62.0,
+          "end_s": 166.5,
+          "label": "Add and cook the chicken",
+          "kind": "add"
+        },
+        {
+          "start_s": 166.5,
+          "end_s": 224.5,
+          "label": "Reheat and oil the empty wok",
+          "kind": "prep"
+        },
+        {
+          "start_s": 224.5,
+          "end_s": 279.5,
+          "label": "Add and cook the onions",
+          "kind": "add"
+        },
+        {
+          "start_s": 279.5,
+          "end_s": 329.5,
+          "label": "Add garlic and stir-fry the onions",
+          "kind": "add"
+        },
+        {
+          "start_s": 329.5,
+          "end_s": 413.0,
+          "label": "Add the mixed vegetables and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 413.0,
+          "end_s": 425.5,
+          "label": "Return the chicken and combine with the vegetables",
+          "kind": "add"
+        },
+        {
+          "start_s": 425.5,
+          "end_s": 480.0,
+          "label": "Add sauce and stir-fry the chicken and vegetables",
+          "kind": "season"
+        },
+        {
+          "start_s": 480.0,
+          "end_s": 487.008216,
+          "label": "Season and finish the stir-fry",
+          "kind": "season"
+        }
+      ],
+      "notes": [
+        "The chicken is absent from the wok during onion cooking; do not carry the old chicken label into that phase. The later return of chicken remains a separate recipe step."
+      ],
+      "request_repo_path": "video/0. 모진성/닭고기채소볶음_1080p_08m07s_1e2f5314482b/닭고기채소볶음_1080p_08m07s_1e2f5314482b.terminal-requests/42f026f8-9b09-46d8-aed4-13a2fbef3417/request.json"
+    },
+    {
+      "order": 6,
+      "path": "video/0. 모진성/닭고기굽기_1080p_03m14s_a031af9bdba1/닭고기굽기_1080p_03m14s_a031af9bdba1.mp4",
+      "before": 3,
+      "after": 2,
+      "samples": 388,
+      "project_sha256": "a22b07e7f7437b8a088e9bb6ab9867fc987bce526c93650a793c966619d8098d",
+      "original_project_sha256": "785be69a93ab4b62dd0664f82e6e8d5904829d210e86100bcf470612ea0b7d8a",
+      "original_events": 1,
+      "audit_event_id": "443c83e7-9e83-4ecf-9bbc-eeb04588005b",
+      "contact_sample_indices": [
+        0,
+        17,
+        34,
+        50,
+        67,
+        84,
+        101,
+        118,
+        135,
+        151,
+        168,
+        185,
+        202,
+        219,
+        236,
+        252,
+        269,
+        286,
+        303,
+        320,
+        337,
+        353,
+        370,
+        387
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 10.0,
+          "label": "Prepare the oiled pan",
+          "kind": "prep"
+        },
+        {
+          "start_s": 10.0,
+          "end_s": 194.0,
+          "label": "Add the chicken and pan-fry",
+          "kind": "add"
+        }
+      ],
+      "notes": [],
+      "request_repo_path": "video/0. 모진성/닭고기굽기_1080p_03m14s_a031af9bdba1/닭고기굽기_1080p_03m14s_a031af9bdba1.terminal-requests/40e3cbef-f46d-4ac9-a53c-cbf402d86b64/request.json"
+    },
+    {
+      "order": 7,
+      "path": "video/0. 모진성/볶음밥_720p_03m05s_7b6b66bd766b/볶음밥_720p_03m05s_7b6b66bd766b.mp4",
+      "before": 28,
+      "after": 8,
+      "samples": 370,
+      "project_sha256": "711dd5ff5fa72f69f7e73376f1accfa528fa6000a2b2eeb1a2900c555c40ca9c",
+      "original_project_sha256": "4fbba48516800debb59ed7b2c679d86daca341d2869bb1beb384defb271db1d6",
+      "original_events": 14,
+      "audit_event_id": "6dcf4a7f-cd39-4a76-8678-a425b3ccd0f4",
+      "contact_sample_indices": [
+        0,
+        16,
+        32,
+        48,
+        64,
+        80,
+        96,
+        112,
+        128,
+        144,
+        160,
+        176,
+        193,
+        209,
+        225,
+        241,
+        257,
+        273,
+        289,
+        305,
+        321,
+        337,
+        353,
+        369
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 5.0,
+          "label": "Oil and coat the wok",
+          "kind": "prep"
+        },
+        {
+          "start_s": 5.0,
+          "end_s": 43.5,
+          "label": "Add and cook the diced meat",
+          "kind": "add"
+        },
+        {
+          "start_s": 43.5,
+          "end_s": 50.5,
+          "label": "Add egg and scramble",
+          "kind": "add"
+        },
+        {
+          "start_s": 50.5,
+          "end_s": 68.0,
+          "label": "Add vegetables and stir-fry with the egg",
+          "kind": "add"
+        },
+        {
+          "start_s": 68.0,
+          "end_s": 87.5,
+          "label": "Return the cooked mixture and combine",
+          "kind": "add"
+        },
+        {
+          "start_s": 87.5,
+          "end_s": 122.0,
+          "label": "Add rice and stir-fry the mixture",
+          "kind": "add"
+        },
+        {
+          "start_s": 122.0,
+          "end_s": 159.5,
+          "label": "Season the rice and finish with greens",
+          "kind": "season"
+        },
+        {
+          "start_s": 159.5,
+          "end_s": 185.0,
+          "label": "Serve the fried rice and gather the remaining portion",
+          "kind": "serve"
+        }
+      ],
+      "notes": [],
+      "request_repo_path": "video/0. 모진성/볶음밥_720p_03m05s_7b6b66bd766b/볶음밥_720p_03m05s_7b6b66bd766b.terminal-requests/fbd6993b-8bfa-43c1-bf31-c6609baa0b65/request.json"
+    },
+    {
+      "order": 8,
+      "path": "video/0. 박재현/볶음밥_720p_03m43s_e423d5a17307/볶음밥_720p_03m43s_e423d5a17307.mp4",
+      "before": 20,
+      "after": 7,
+      "samples": 446,
+      "project_sha256": "56c758d4ff50298527e9cd8c319da09b12d80afff92140d2d487b1eb7cfa8db1",
+      "original_project_sha256": "3d770137cdab015715dddeb76911d5107a4559f0f64a52acb27f55bcc2efd83c",
+      "original_events": 8,
+      "audit_event_id": "090b955d-2326-4a9b-8ca7-bf4bf3bfcf34",
+      "contact_sample_indices": [
+        0,
+        19,
+        39,
+        58,
+        77,
+        97,
+        116,
+        135,
+        155,
+        174,
+        193,
+        213,
+        232,
+        252,
+        271,
+        290,
+        310,
+        329,
+        348,
+        368,
+        387,
+        406,
+        426,
+        445
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 6.0,
+          "label": "Oil and prepare the wok",
+          "kind": "prep"
+        },
+        {
+          "start_s": 6.0,
+          "end_s": 24.0,
+          "label": "Add egg and scramble",
+          "kind": "add"
+        },
+        {
+          "start_s": 24.0,
+          "end_s": 53.5,
+          "label": "Cook the egg with vegetables",
+          "kind": "add"
+        },
+        {
+          "start_s": 53.5,
+          "end_s": 84.0,
+          "label": "Add diced ingredients and stir-fry the mixture",
+          "kind": "add"
+        },
+        {
+          "start_s": 84.0,
+          "end_s": 154.0,
+          "label": "Add rice and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 154.0,
+          "end_s": 188.5,
+          "label": "Season and finish the fried rice with greens",
+          "kind": "season"
+        },
+        {
+          "start_s": 188.5,
+          "end_s": 223.0,
+          "label": "Serve the fried rice and clear the wok",
+          "kind": "serve"
+        }
+      ],
+      "notes": [],
+      "request_repo_path": "video/0. 박재현/볶음밥_720p_03m43s_e423d5a17307/볶음밥_720p_03m43s_e423d5a17307.terminal-requests/cad00102-5a31-4634-9bee-c8a1136a519e/request.json"
+    },
+    {
+      "order": 9,
+      "path": "video/0. 모진성/볶음밥_720p_03m39s_6ab41cfcdba4/볶음밥_720p_03m39s_6ab41cfcdba4.mp4",
+      "before": 40,
+      "after": 9,
+      "samples": 438,
+      "project_sha256": "102e5499f7d9285507c78b778ab62eb139c426062cb12a48015337aabc8395ee",
+      "original_project_sha256": "a3813f3e2ff145b2c5fc0ffa1ca30cc68c08b4033794d24c148486584660f407",
+      "original_events": 16,
+      "audit_event_id": "073d917a-0151-46eb-9783-7e232dd8d70f",
+      "contact_sample_indices": [
+        0,
+        19,
+        38,
+        57,
+        76,
+        95,
+        114,
+        133,
+        152,
+        171,
+        190,
+        209,
+        228,
+        247,
+        266,
+        285,
+        304,
+        323,
+        342,
+        361,
+        380,
+        399,
+        418,
+        437
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 3.0,
+          "label": "Cook the chopped mixture",
+          "kind": "cook"
+        },
+        {
+          "start_s": 3.0,
+          "end_s": 13.5,
+          "label": "Drain and rinse the mixture in a strainer",
+          "kind": "drain"
+        },
+        {
+          "start_s": 13.5,
+          "end_s": 27.5,
+          "label": "Prepare the wok and scramble the eggs",
+          "kind": "add"
+        },
+        {
+          "start_s": 27.5,
+          "end_s": 56.0,
+          "label": "Add browned and chopped ingredients and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 56.0,
+          "end_s": 90.0,
+          "label": "Add rice and stir-fry with the mixture",
+          "kind": "add"
+        },
+        {
+          "start_s": 90.0,
+          "end_s": 149.0,
+          "label": "Season and stir-fry the rice",
+          "kind": "season"
+        },
+        {
+          "start_s": 149.0,
+          "end_s": 168.0,
+          "label": "Add shrimp and greens and finish the rice",
+          "kind": "add"
+        },
+        {
+          "start_s": 168.0,
+          "end_s": 210.0,
+          "label": "Serve the fried rice",
+          "kind": "serve"
+        },
+        {
+          "start_s": 210.0,
+          "end_s": 219.0,
+          "label": "Clear the wok",
+          "kind": "clean"
+        }
+      ],
+      "notes": [],
+      "request_repo_path": "video/0. 모진성/볶음밥_720p_03m39s_6ab41cfcdba4/볶음밥_720p_03m39s_6ab41cfcdba4.terminal-requests/4290ed68-7bea-4310-bba3-957d82e21125/request.json"
+    },
+    {
+      "order": 10,
+      "path": "video/0. 박재현/볶음밥_720p_04m21s_f33ff2f89802/볶음밥_720p_04m21s_f33ff2f89802.mp4",
+      "before": 36,
+      "after": 11,
+      "samples": 522,
+      "project_sha256": "ad248e735582f0a2003c381ee751fe55e8b8620a9d60cf82507fab817831fed7",
+      "original_project_sha256": "636d3c2775d7c069df29b81dc1551b9cc9bbebd3c506e5a760c8ffd276a7403b",
+      "original_events": 16,
+      "audit_event_id": "21b59a23-d4bc-4145-9bb3-e5a9e8135880",
+      "contact_sample_indices": [
+        0,
+        23,
+        45,
+        68,
+        91,
+        113,
+        136,
+        159,
+        181,
+        204,
+        227,
+        249,
+        272,
+        294,
+        317,
+        340,
+        362,
+        385,
+        408,
+        430,
+        453,
+        476,
+        498,
+        521
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 9.5,
+          "label": "Oil and coat the wok",
+          "kind": "prep"
+        },
+        {
+          "start_s": 9.5,
+          "end_s": 33.5,
+          "label": "Add and cook the minced meat",
+          "kind": "add"
+        },
+        {
+          "start_s": 33.5,
+          "end_s": 48.0,
+          "label": "Remove and set aside the cooked meat",
+          "kind": "drain"
+        },
+        {
+          "start_s": 48.0,
+          "end_s": 63.5,
+          "label": "Reheat and oil the wok for the eggs",
+          "kind": "prep"
+        },
+        {
+          "start_s": 63.5,
+          "end_s": 73.0,
+          "label": "Add eggs and scramble",
+          "kind": "add"
+        },
+        {
+          "start_s": 73.0,
+          "end_s": 100.5,
+          "label": "Add vegetables and stir-fry with the eggs",
+          "kind": "add"
+        },
+        {
+          "start_s": 100.5,
+          "end_s": 134.0,
+          "label": "Add rice and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 134.0,
+          "end_s": 207.0,
+          "label": "Season the rice and finish with greens",
+          "kind": "season"
+        },
+        {
+          "start_s": 207.0,
+          "end_s": 223.0,
+          "label": "Add the browned pieces and combine",
+          "kind": "add"
+        },
+        {
+          "start_s": 223.0,
+          "end_s": 248.0,
+          "label": "Serve the fried rice",
+          "kind": "serve"
+        },
+        {
+          "start_s": 248.0,
+          "end_s": 261.0,
+          "label": "Clear the wok after serving",
+          "kind": "clean"
+        }
+      ],
+      "notes": [],
+      "request_repo_path": "video/0. 박재현/볶음밥_720p_04m21s_f33ff2f89802/볶음밥_720p_04m21s_f33ff2f89802.terminal-requests/ff0f674b-6031-4377-b825-e8c7e4c625dc/request.json"
+    },
+    {
+      "order": 11,
+      "path": "video/0. 장효준/볶음밥_720p_05m19s_379f8c1ca4fe/볶음밥_720p_05m19s_379f8c1ca4fe.mp4",
+      "before": 41,
+      "after": 10,
+      "samples": 638,
+      "project_sha256": "7e0d8546f585353bdc1de09687dff1ab6242506b5751a4729f3b8435dc5beca0",
+      "original_project_sha256": "87dace8b2518555f581466e7a7ee0cde114ee3c3cdcd2c82e292334535639f73",
+      "original_events": 16,
+      "audit_event_id": "729ccab4-0f47-4c9b-99f4-6c67215fec09",
+      "contact_sample_indices": [
+        0,
+        28,
+        55,
+        83,
+        111,
+        138,
+        166,
+        194,
+        222,
+        249,
+        277,
+        305,
+        332,
+        360,
+        388,
+        415,
+        443,
+        471,
+        499,
+        526,
+        554,
+        582,
+        609,
+        637
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 5.5,
+          "label": "Prepare and coat the wok",
+          "kind": "prep"
+        },
+        {
+          "start_s": 5.5,
+          "end_s": 22.5,
+          "label": "Add eggs and scramble",
+          "kind": "add"
+        },
+        {
+          "start_s": 22.5,
+          "end_s": 51.5,
+          "label": "Add vegetables and aromatics and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 51.5,
+          "end_s": 92.5,
+          "label": "Add the browned pieces and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 92.5,
+          "end_s": 181.0,
+          "label": "Add rice and stir-fry with the mixture",
+          "kind": "add"
+        },
+        {
+          "start_s": 181.0,
+          "end_s": 239.5,
+          "label": "Season the rice and finish with greens",
+          "kind": "season"
+        },
+        {
+          "start_s": 239.5,
+          "end_s": 264.5,
+          "label": "Serve the first portion of rice",
+          "kind": "serve"
+        },
+        {
+          "start_s": 264.5,
+          "end_s": 296.5,
+          "label": "Season and finish the remaining rice",
+          "kind": "season"
+        },
+        {
+          "start_s": 296.5,
+          "end_s": 304.5,
+          "label": "Serve the remaining rice",
+          "kind": "serve"
+        },
+        {
+          "start_s": 304.5,
+          "end_s": 319.0,
+          "label": "Clear the wok",
+          "kind": "clean"
+        }
+      ],
+      "notes": [],
+      "request_repo_path": "video/0. 장효준/볶음밥_720p_05m19s_379f8c1ca4fe/볶음밥_720p_05m19s_379f8c1ca4fe.terminal-requests/dc901bae-ca2a-487f-947f-68827d7c498a/request.json"
+    },
+    {
+      "order": 12,
+      "path": "video/0. 박재현/볶음밥_720p_04m27s_4c842639d8f5/볶음밥_720p_04m27s_4c842639d8f5.mp4",
+      "before": 41,
+      "after": 13,
+      "samples": 534,
+      "project_sha256": "b60b13e5afbc46f1662cd2e9b743e5f3327a3d3966f1bbb47947e3dd7644579c",
+      "original_project_sha256": "de72cd79147339768ca61e5b7e314e56beae309883e3940f20c5dea21b9895e3",
+      "original_events": 17,
+      "audit_event_id": "2572b655-9a12-41c4-a380-380e61bea92b",
+      "contact_sample_indices": [
+        0,
+        23,
+        46,
+        70,
+        93,
+        116,
+        139,
+        162,
+        185,
+        209,
+        232,
+        255,
+        278,
+        301,
+        324,
+        348,
+        371,
+        394,
+        417,
+        440,
+        463,
+        487,
+        510,
+        533
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 5.0,
+          "label": "Prepare and oil the wok",
+          "kind": "prep"
+        },
+        {
+          "start_s": 5.0,
+          "end_s": 33.0,
+          "label": "Add and cook the ground meat",
+          "kind": "add"
+        },
+        {
+          "start_s": 33.0,
+          "end_s": 48.0,
+          "label": "Remove and set aside the cooked meat",
+          "kind": "drain"
+        },
+        {
+          "start_s": 48.0,
+          "end_s": 62.0,
+          "label": "Prepare the wok for the eggs",
+          "kind": "prep"
+        },
+        {
+          "start_s": 62.0,
+          "end_s": 72.0,
+          "label": "Add eggs and scramble",
+          "kind": "add"
+        },
+        {
+          "start_s": 72.0,
+          "end_s": 95.0,
+          "label": "Cook the eggs with the vegetables",
+          "kind": "add"
+        },
+        {
+          "start_s": 95.0,
+          "end_s": 132.5,
+          "label": "Add rice and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 132.5,
+          "end_s": 190.5,
+          "label": "Season and stir-fry the rice",
+          "kind": "season"
+        },
+        {
+          "start_s": 190.5,
+          "end_s": 206.5,
+          "label": "Add the diced pieces and combine",
+          "kind": "add"
+        },
+        {
+          "start_s": 206.5,
+          "end_s": 215.5,
+          "label": "Serve the first portion of rice",
+          "kind": "serve"
+        },
+        {
+          "start_s": 215.5,
+          "end_s": 236.0,
+          "label": "Add greens and finish the remaining rice",
+          "kind": "add"
+        },
+        {
+          "start_s": 236.0,
+          "end_s": 263.5,
+          "label": "Serve the remaining rice",
+          "kind": "serve"
+        },
+        {
+          "start_s": 263.5,
+          "end_s": 267.0,
+          "label": "Clear the wok",
+          "kind": "clean"
+        }
+      ],
+      "notes": [],
+      "request_repo_path": "video/0. 박재현/볶음밥_720p_04m27s_4c842639d8f5/볶음밥_720p_04m27s_4c842639d8f5.terminal-requests/4113a856-9a52-4642-ade6-f74cb6b9ffe4/request.json"
+    },
+    {
+      "order": 13,
+      "path": "video/0. 박재현/볶음밥_720p_03m53s_bcc32180ef0c/볶음밥_720p_03m53s_bcc32180ef0c.mp4",
+      "before": 36,
+      "after": 10,
+      "samples": 466,
+      "project_sha256": "91defb92780d5ce89db7dfc93d364050d643129b8927e17f46db37c7d5d6e754",
+      "original_project_sha256": "0e48e7d2e96ff0059c139821b48fe286d57524a57adc805c566219efd89c00dd",
+      "original_events": 17,
+      "audit_event_id": "38feeebd-8641-4f67-8e31-51033905fa24",
+      "contact_sample_indices": [
+        0,
+        20,
+        40,
+        61,
+        81,
+        101,
+        121,
+        142,
+        162,
+        182,
+        202,
+        222,
+        243,
+        263,
+        283,
+        303,
+        323,
+        344,
+        364,
+        384,
+        404,
+        425,
+        445,
+        465
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 4.5,
+          "label": "Oil and prepare the wok",
+          "kind": "prep"
+        },
+        {
+          "start_s": 4.5,
+          "end_s": 15.0,
+          "label": "Add eggs and scramble",
+          "kind": "add"
+        },
+        {
+          "start_s": 15.0,
+          "end_s": 58.5,
+          "label": "Add vegetables and stir-fry with the eggs",
+          "kind": "add"
+        },
+        {
+          "start_s": 58.5,
+          "end_s": 86.5,
+          "label": "Add the diced and browned pieces and combine",
+          "kind": "add"
+        },
+        {
+          "start_s": 86.5,
+          "end_s": 146.0,
+          "label": "Add rice and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 146.0,
+          "end_s": 180.5,
+          "label": "Season the rice and finish with greens",
+          "kind": "season"
+        },
+        {
+          "start_s": 180.5,
+          "end_s": 194.0,
+          "label": "Serve the first portion of rice",
+          "kind": "serve"
+        },
+        {
+          "start_s": 194.0,
+          "end_s": 210.0,
+          "label": "Add the sliced pieces and finish the remaining rice",
+          "kind": "add"
+        },
+        {
+          "start_s": 210.0,
+          "end_s": 225.0,
+          "label": "Serve the remaining rice",
+          "kind": "serve"
+        },
+        {
+          "start_s": 225.0,
+          "end_s": 233.0,
+          "label": "Clear the wok",
+          "kind": "clean"
+        }
+      ],
+      "notes": [
+        "First plating is visible in samples 361 onward (180.5s); the previous grouped cooking interval hid it. Keep the later sliced-piece addition separate from first serving."
+      ],
+      "request_repo_path": "video/0. 박재현/볶음밥_720p_03m53s_bcc32180ef0c/볶음밥_720p_03m53s_bcc32180ef0c.terminal-requests/907e03e0-3b2e-4d56-bb3e-12039abd6db1/request.json"
+    },
+    {
+      "order": 14,
+      "path": "video/0. 박재현/볶음밥_720p_04m21s_96ffb03004b1/볶음밥_720p_04m21s_96ffb03004b1.mp4",
+      "before": 40,
+      "after": 7,
+      "samples": 522,
+      "project_sha256": "b1ce841114bd37ba8cbd3ba927ac8391c19dca0e5861177a26fc2cf769cdcb2e",
+      "original_project_sha256": "ce50cf6e506502ae3bed79b6eb9a7fc880d746d016a13e898f07a785fef7366f",
+      "original_events": 16,
+      "audit_event_id": "9ef78cb1-8257-4652-944c-e257e4cb0022",
+      "contact_sample_indices": [
+        0,
+        23,
+        45,
+        68,
+        91,
+        113,
+        136,
+        159,
+        181,
+        204,
+        227,
+        249,
+        272,
+        294,
+        317,
+        340,
+        362,
+        385,
+        408,
+        430,
+        453,
+        476,
+        498,
+        521
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 4.5,
+          "label": "Oil and prepare the wok",
+          "kind": "prep"
+        },
+        {
+          "start_s": 4.5,
+          "end_s": 16.5,
+          "label": "Add eggs and scramble",
+          "kind": "add"
+        },
+        {
+          "start_s": 16.5,
+          "end_s": 33.5,
+          "label": "Add vegetables and stir-fry with the eggs",
+          "kind": "add"
+        },
+        {
+          "start_s": 33.5,
+          "end_s": 68.5,
+          "label": "Add the diced and browned pieces and combine",
+          "kind": "add"
+        },
+        {
+          "start_s": 68.5,
+          "end_s": 160.5,
+          "label": "Add rice and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 160.5,
+          "end_s": 227.5,
+          "label": "Season the rice and finish with greens",
+          "kind": "season"
+        },
+        {
+          "start_s": 227.5,
+          "end_s": 261.0,
+          "label": "Serve the fried rice in containers",
+          "kind": "serve"
+        }
+      ],
+      "notes": [],
+      "request_repo_path": "video/0. 박재현/볶음밥_720p_04m21s_96ffb03004b1/볶음밥_720p_04m21s_96ffb03004b1.terminal-requests/bc647741-8825-4954-ad9d-e91b8d35d911/request.json"
+    },
+    {
+      "order": 15,
+      "path": "video/0. 박재현/볶음밥_720p_04m30s_cd3537d8be76/볶음밥_720p_04m30s_cd3537d8be76.mp4",
+      "before": 52,
+      "after": 8,
+      "samples": 540,
+      "project_sha256": "5d72c1c8354b058b2abeaf2205c9fb3e007414f0244c470907e53787516153b0",
+      "original_project_sha256": "54457fd5514f198e4d2ca27f89bcd12566bb93904cbd41fbb001d13b869054d2",
+      "original_events": 25,
+      "audit_event_id": "12f76ddb-15d9-4d8e-aed0-4e88a376f605",
+      "contact_sample_indices": [
+        0,
+        23,
+        47,
+        70,
+        94,
+        117,
+        141,
+        164,
+        187,
+        211,
+        234,
+        258,
+        281,
+        305,
+        328,
+        352,
+        375,
+        398,
+        422,
+        445,
+        469,
+        492,
+        516,
+        539
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 5.5,
+          "label": "Oil and prepare the wok",
+          "kind": "prep"
+        },
+        {
+          "start_s": 5.5,
+          "end_s": 25.0,
+          "label": "Add eggs and scramble",
+          "kind": "add"
+        },
+        {
+          "start_s": 25.0,
+          "end_s": 52.5,
+          "label": "Add vegetables and stir-fry with the eggs",
+          "kind": "add"
+        },
+        {
+          "start_s": 52.5,
+          "end_s": 88.0,
+          "label": "Add the remaining diced ingredients and cooked meat",
+          "kind": "add"
+        },
+        {
+          "start_s": 88.0,
+          "end_s": 138.5,
+          "label": "Add rice and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 138.5,
+          "end_s": 199.5,
+          "label": "Season the rice and finish with greens",
+          "kind": "season"
+        },
+        {
+          "start_s": 199.5,
+          "end_s": 243.0,
+          "label": "Serve the fried rice",
+          "kind": "serve"
+        },
+        {
+          "start_s": 243.0,
+          "end_s": 270.0,
+          "label": "Clear the wok after serving",
+          "kind": "clean"
+        }
+      ],
+      "notes": [
+        "First plating starts at the existing observation at 199.5s, earlier than the previous review interval."
+      ],
+      "request_repo_path": "video/0. 박재현/볶음밥_720p_04m30s_cd3537d8be76/볶음밥_720p_04m30s_cd3537d8be76.terminal-requests/c23f0713-d3b1-40f2-a837-bd755bf9e4b6/request.json"
+    },
+    {
+      "order": 16,
+      "path": "video/0. 장효준/볶음밥_720p_05m26s_186b1f42f355/볶음밥_720p_05m26s_186b1f42f355.mp4",
+      "before": 41,
+      "after": 8,
+      "samples": 652,
+      "project_sha256": "2d5c70c1bbde2848f9ce2b94a0a7ce8e13ddc2cb86a427c4719fb170ded616d8",
+      "original_project_sha256": "fa51ed9ec7c8224c7646d7470e2bbf8d454234958791b57fc2bb9f50906b9cd0",
+      "original_events": 21,
+      "audit_event_id": "15f286c8-01ba-4f27-bcce-e64ebe1eb98a",
+      "contact_sample_indices": [
+        0,
+        28,
+        57,
+        85,
+        113,
+        142,
+        170,
+        198,
+        226,
+        255,
+        283,
+        311,
+        340,
+        368,
+        396,
+        425,
+        453,
+        481,
+        509,
+        538,
+        566,
+        594,
+        623,
+        651
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 6.0,
+          "label": "Prepare and coat the wok",
+          "kind": "prep"
+        },
+        {
+          "start_s": 6.0,
+          "end_s": 22.5,
+          "label": "Add eggs and scramble",
+          "kind": "add"
+        },
+        {
+          "start_s": 22.5,
+          "end_s": 51.0,
+          "label": "Add vegetables and stir-fry with the eggs",
+          "kind": "add"
+        },
+        {
+          "start_s": 51.0,
+          "end_s": 83.0,
+          "label": "Add the browned pieces and combine",
+          "kind": "add"
+        },
+        {
+          "start_s": 83.0,
+          "end_s": 142.5,
+          "label": "Add rice and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 142.5,
+          "end_s": 226.0,
+          "label": "Season the rice and finish with greens",
+          "kind": "season"
+        },
+        {
+          "start_s": 226.0,
+          "end_s": 321.0,
+          "label": "Serve the fried rice in containers",
+          "kind": "serve"
+        },
+        {
+          "start_s": 321.0,
+          "end_s": 326.0,
+          "label": "Stir the liquid in the side pot",
+          "kind": "other"
+        }
+      ],
+      "notes": [
+        "Container filling is visible from 226.0s. Later stirring of the side pot is a separate activity."
+      ],
+      "request_repo_path": "video/0. 장효준/볶음밥_720p_05m26s_186b1f42f355/볶음밥_720p_05m26s_186b1f42f355.terminal-requests/4dfa8630-fe33-45ba-a439-f8a7b2b70935/request.json"
+    },
+    {
+      "order": 17,
+      "path": "video/0. 박재현/볶음밥_720p_04m16s_f8e7f7b814e3/볶음밥_720p_04m16s_f8e7f7b814e3.mp4",
+      "before": 40,
+      "after": 10,
+      "samples": 512,
+      "project_sha256": "38bc1f6c9d35788579106d1612f36bdfc3288febe3efd7b74fb9f2e22bbaee2a",
+      "original_project_sha256": "69e5cbc35f60038df876909936860ee9c5c2448025fdd72d94da589bd40498aa",
+      "original_events": 19,
+      "audit_event_id": "c2a24026-895c-4779-a8bc-3ac847b1d71b",
+      "contact_sample_indices": [
+        0,
+        22,
+        44,
+        67,
+        89,
+        111,
+        133,
+        156,
+        178,
+        200,
+        222,
+        244,
+        267,
+        289,
+        311,
+        333,
+        355,
+        378,
+        400,
+        422,
+        444,
+        467,
+        489,
+        511
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 4.0,
+          "label": "Prepare and coat the wok",
+          "kind": "prep"
+        },
+        {
+          "start_s": 4.0,
+          "end_s": 14.0,
+          "label": "Add eggs and scramble",
+          "kind": "add"
+        },
+        {
+          "start_s": 14.0,
+          "end_s": 41.5,
+          "label": "Add vegetables and stir-fry with the eggs",
+          "kind": "add"
+        },
+        {
+          "start_s": 41.5,
+          "end_s": 69.5,
+          "label": "Add the diced meat and combine the mixture",
+          "kind": "add"
+        },
+        {
+          "start_s": 69.5,
+          "end_s": 115.5,
+          "label": "Add rice and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 115.5,
+          "end_s": 145.5,
+          "label": "Add sauce and stir-fry the rice",
+          "kind": "season"
+        },
+        {
+          "start_s": 145.5,
+          "end_s": 154.5,
+          "label": "Add the sliced pieces and combine",
+          "kind": "add"
+        },
+        {
+          "start_s": 154.5,
+          "end_s": 168.5,
+          "label": "Add greens and seasoning and finish the rice",
+          "kind": "season"
+        },
+        {
+          "start_s": 168.5,
+          "end_s": 244.5,
+          "label": "Serve the fried rice",
+          "kind": "serve"
+        },
+        {
+          "start_s": 244.5,
+          "end_s": 256.0,
+          "label": "Clear the wok",
+          "kind": "clean"
+        }
+      ],
+      "notes": [
+        "Serving is visible from 168.5s, earlier than the previous review interval."
+      ],
+      "request_repo_path": "video/0. 박재현/볶음밥_720p_04m16s_f8e7f7b814e3/볶음밥_720p_04m16s_f8e7f7b814e3.terminal-requests/3504ebae-ac44-4f27-9922-91390cfd0ec4/request.json"
+    },
+    {
+      "order": 18,
+      "path": "video/0. 모진성/볶음밥_720p_03m02s_6d5024125036/볶음밥_720p_03m02s_6d5024125036.mp4",
+      "before": 36,
+      "after": 9,
+      "samples": 364,
+      "project_sha256": "6c4aead36bb8c7498f467cb04f7d5f8f49d19da1d86b6e011c3ea7d6b5ef2bf6",
+      "original_project_sha256": "31dcf3e8acc695c4cb89a5ff0e981fcfecd701a23399fa2cc7419661f813075e",
+      "original_events": 14,
+      "audit_event_id": "580e3bef-1372-41b8-829e-f55809c89c26",
+      "contact_sample_indices": [
+        0,
+        16,
+        32,
+        47,
+        63,
+        79,
+        95,
+        110,
+        126,
+        142,
+        158,
+        174,
+        189,
+        205,
+        221,
+        237,
+        253,
+        268,
+        284,
+        300,
+        316,
+        331,
+        347,
+        363
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 5.5,
+          "label": "Rinse and prepare the wok",
+          "kind": "prep"
+        },
+        {
+          "start_s": 5.5,
+          "end_s": 25.5,
+          "label": "Cook the diced meat",
+          "kind": "cook"
+        },
+        {
+          "start_s": 25.5,
+          "end_s": 35.0,
+          "label": "Set aside the meat and clear the wok",
+          "kind": "drain"
+        },
+        {
+          "start_s": 35.0,
+          "end_s": 44.5,
+          "label": "Prepare the wok for the egg",
+          "kind": "prep"
+        },
+        {
+          "start_s": 44.5,
+          "end_s": 73.5,
+          "label": "Add egg and cook the egg mixture",
+          "kind": "add"
+        },
+        {
+          "start_s": 73.5,
+          "end_s": 87.0,
+          "label": "Add rice and stir-fry with the mixture",
+          "kind": "add"
+        },
+        {
+          "start_s": 87.0,
+          "end_s": 156.5,
+          "label": "Season the rice and finish with greens",
+          "kind": "season"
+        },
+        {
+          "start_s": 156.5,
+          "end_s": 171.5,
+          "label": "Serve the fried rice",
+          "kind": "serve"
+        },
+        {
+          "start_s": 171.5,
+          "end_s": 182.0,
+          "label": "Rinse and clear the wok",
+          "kind": "clean"
+        }
+      ],
+      "notes": [
+        "Serving is visible from 156.5s, earlier than the previous review interval."
+      ],
+      "request_repo_path": "video/0. 모진성/볶음밥_720p_03m02s_6d5024125036/볶음밥_720p_03m02s_6d5024125036.terminal-requests/827ba79f-99dc-43d2-bb21-6822af9243a9/request.json"
+    },
+    {
+      "order": 19,
+      "path": "video/0. 장효준/볶음밥_720p_05m47s_085047651fea/볶음밥_720p_05m47s_085047651fea.mp4",
+      "before": 52,
+      "after": 8,
+      "samples": 694,
+      "project_sha256": "9fbcb83526242f5fa92c1c06b30516f3cfc4166aca34e92acf382b57a2000c74",
+      "original_project_sha256": "a7127f3906c7c44db6fec9568fe84c7728554d34198310a0d963f0fedc76cf71",
+      "original_events": 22,
+      "audit_event_id": "88d61308-1835-4548-b132-e9a0c331feb5",
+      "contact_sample_indices": [
+        0,
+        30,
+        60,
+        90,
+        121,
+        151,
+        181,
+        211,
+        241,
+        271,
+        301,
+        331,
+        362,
+        392,
+        422,
+        452,
+        482,
+        512,
+        542,
+        572,
+        603,
+        633,
+        663,
+        693
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 29.0,
+          "label": "Rinse and prepare the wok",
+          "kind": "prep"
+        },
+        {
+          "start_s": 29.0,
+          "end_s": 52.0,
+          "label": "Add eggs and scramble",
+          "kind": "add"
+        },
+        {
+          "start_s": 52.0,
+          "end_s": 84.5,
+          "label": "Add vegetables and stir-fry with the eggs",
+          "kind": "add"
+        },
+        {
+          "start_s": 84.5,
+          "end_s": 108.0,
+          "label": "Add the browned pieces and combine",
+          "kind": "add"
+        },
+        {
+          "start_s": 108.0,
+          "end_s": 155.0,
+          "label": "Add rice and bean sprouts and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 155.0,
+          "end_s": 244.0,
+          "label": "Season the rice and finish with greens",
+          "kind": "season"
+        },
+        {
+          "start_s": 244.0,
+          "end_s": 340.5,
+          "label": "Serve the fried rice in portions",
+          "kind": "serve"
+        },
+        {
+          "start_s": 340.5,
+          "end_s": 347.0,
+          "label": "Clean the wok",
+          "kind": "clean"
+        }
+      ],
+      "notes": [
+        "Other-wok seasoning is a secondary activity inside the primary serving phase; its original event evidence is retained."
+      ],
+      "request_repo_path": "video/0. 장효준/볶음밥_720p_05m47s_085047651fea/볶음밥_720p_05m47s_085047651fea.terminal-requests/5fb36d80-156b-411b-b362-fcea10143165/request.json"
+    },
+    {
+      "order": 20,
+      "path": "video/0. 모진성/볶음밥_720p_02m13s_2c3d42b71b0e/볶음밥_720p_02m13s_2c3d42b71b0e.mp4",
+      "before": 26,
+      "after": 7,
+      "samples": 266,
+      "project_sha256": "e73461e951791ba956a834381d8d27052bc2f5e88342fd1a1089926f0094e85d",
+      "original_project_sha256": "da7dc226c744894ba813392d457e00d6d06a8545d4d28b8d71088be9f6b3bba4",
+      "original_events": 12,
+      "audit_event_id": "657d2da7-7dbb-4cbd-83a6-db6597f223c7",
+      "contact_sample_indices": [
+        0,
+        12,
+        23,
+        35,
+        46,
+        58,
+        69,
+        81,
+        92,
+        104,
+        115,
+        127,
+        138,
+        150,
+        161,
+        173,
+        184,
+        196,
+        207,
+        219,
+        230,
+        242,
+        253,
+        265
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 6.0,
+          "label": "Oil and prepare the wok",
+          "kind": "prep"
+        },
+        {
+          "start_s": 6.0,
+          "end_s": 34.0,
+          "label": "Add eggs and scramble",
+          "kind": "add"
+        },
+        {
+          "start_s": 34.0,
+          "end_s": 52.0,
+          "label": "Add shredded vegetables and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 52.0,
+          "end_s": 86.0,
+          "label": "Add glass noodles and stir-fry with the mixture",
+          "kind": "add"
+        },
+        {
+          "start_s": 86.0,
+          "end_s": 122.5,
+          "label": "Season the noodles and finish with greens",
+          "kind": "season"
+        },
+        {
+          "start_s": 122.5,
+          "end_s": 131.0,
+          "label": "Remove the finished noodles from the heat",
+          "kind": "other"
+        },
+        {
+          "start_s": 131.0,
+          "end_s": 133.0,
+          "label": "Return and clear the empty wok",
+          "kind": "clean"
+        }
+      ],
+      "notes": [
+        "The filename says fried rice but the source frames visibly show glass noodles. Only the recipe labels use noodles; original observations and filename are untouched."
+      ],
+      "request_repo_path": "video/0. 모진성/볶음밥_720p_02m13s_2c3d42b71b0e/볶음밥_720p_02m13s_2c3d42b71b0e.terminal-requests/7f2a126b-8b50-4a5f-9cbf-e27ddbad6367/request.json"
+    },
+    {
+      "order": 21,
+      "path": "video/0. 장효준/잡채_720p_03m54s_6d874b80721c/잡채_720p_03m54s_6d874b80721c.mp4",
+      "before": 42,
+      "after": 9,
+      "samples": 468,
+      "project_sha256": "5fc7bf90e9fdd93d78148f7d313b4ff6f0f20061ce83e781c7610175abbfdbb1",
+      "original_project_sha256": "a1f1fb800fa8db8d4fdb2c2f4485b259c5efe720744b72ae3f15916aec6ac7f5",
+      "original_events": 19,
+      "audit_event_id": "52a94324-254a-47b5-aba7-f47f299e9b1b",
+      "contact_sample_indices": [
+        0,
+        20,
+        41,
+        61,
+        81,
+        102,
+        122,
+        142,
+        162,
+        183,
+        203,
+        223,
+        244,
+        264,
+        284,
+        305,
+        325,
+        345,
+        365,
+        386,
+        406,
+        426,
+        447,
+        467
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 11.0,
+          "label": "Prepare and coat the wok",
+          "kind": "prep"
+        },
+        {
+          "start_s": 11.0,
+          "end_s": 21.5,
+          "label": "Add and cook the shrimp",
+          "kind": "add"
+        },
+        {
+          "start_s": 21.5,
+          "end_s": 44.0,
+          "label": "Add eggs and scramble with the shrimp",
+          "kind": "add"
+        },
+        {
+          "start_s": 44.0,
+          "end_s": 67.0,
+          "label": "Add meat and stir-fry the mixture",
+          "kind": "add"
+        },
+        {
+          "start_s": 67.0,
+          "end_s": 82.5,
+          "label": "Add shredded vegetables and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 82.5,
+          "end_s": 130.5,
+          "label": "Add noodles and stir-fry with the mixture",
+          "kind": "add"
+        },
+        {
+          "start_s": 130.5,
+          "end_s": 163.0,
+          "label": "Season the noodles and finish with greens",
+          "kind": "season"
+        },
+        {
+          "start_s": 163.0,
+          "end_s": 201.0,
+          "label": "Transfer the noodles to a plate",
+          "kind": "serve"
+        },
+        {
+          "start_s": 201.0,
+          "end_s": 234.0,
+          "label": "Clear the wok after serving",
+          "kind": "clean"
+        }
+      ],
+      "notes": [],
+      "request_repo_path": "video/0. 장효준/잡채_720p_03m54s_6d874b80721c/잡채_720p_03m54s_6d874b80721c.terminal-requests/cf3d788e-3287-40f2-bab3-7e61c1963dfd/request.json"
+    },
+    {
+      "order": 22,
+      "path": "video/0. 장효준/볶음밥_720p_06m24s_88e8fadb0580/볶음밥_720p_06m24s_88e8fadb0580.mp4",
+      "before": 47,
+      "after": 13,
+      "samples": 768,
+      "project_sha256": "0d21d0c8dff5dafa2e267b543358b9295fa6f52f1ba59b78be4eb49f3a882fec",
+      "original_project_sha256": "117f5bb0244f2261895acfb2d7d422aa01bb46bc95d43fe3fa757f2129684e53",
+      "original_events": 25,
+      "audit_event_id": "f6d9585d-3c4f-4025-a0c5-a04342075e67",
+      "contact_sample_indices": [
+        0,
+        33,
+        67,
+        100,
+        133,
+        167,
+        200,
+        233,
+        267,
+        300,
+        333,
+        367,
+        400,
+        434,
+        467,
+        500,
+        534,
+        567,
+        600,
+        634,
+        667,
+        700,
+        734,
+        767
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 8.5,
+          "label": "Rinse and prepare the wok",
+          "kind": "prep"
+        },
+        {
+          "start_s": 8.5,
+          "end_s": 33.5,
+          "label": "Add eggs and scramble",
+          "kind": "add"
+        },
+        {
+          "start_s": 33.5,
+          "end_s": 82.5,
+          "label": "Add vegetables and stir-fry with the eggs",
+          "kind": "add"
+        },
+        {
+          "start_s": 82.5,
+          "end_s": 100.5,
+          "label": "Add the diced ingredients and combine",
+          "kind": "add"
+        },
+        {
+          "start_s": 100.5,
+          "end_s": 130.0,
+          "label": "Add the browned pieces and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 130.0,
+          "end_s": 178.5,
+          "label": "Add rice and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 178.5,
+          "end_s": 248.0,
+          "label": "Season the rice and finish with greens",
+          "kind": "season"
+        },
+        {
+          "start_s": 248.0,
+          "end_s": 297.0,
+          "label": "Serve portions of the fried rice",
+          "kind": "serve"
+        },
+        {
+          "start_s": 297.0,
+          "end_s": 306.5,
+          "label": "Add the sliced pieces and cook the remaining rice",
+          "kind": "add"
+        },
+        {
+          "start_s": 306.5,
+          "end_s": 320.0,
+          "label": "Finish the remaining rice",
+          "kind": "cook"
+        },
+        {
+          "start_s": 320.0,
+          "end_s": 353.0,
+          "label": "Serve the remaining rice and clear the wok",
+          "kind": "serve"
+        },
+        {
+          "start_s": 353.0,
+          "end_s": 371.0,
+          "label": "Season and cook another visible portion of rice",
+          "kind": "other"
+        },
+        {
+          "start_s": 371.0,
+          "end_s": 384.0,
+          "label": "Serve the final portion of rice",
+          "kind": "serve"
+        }
+      ],
+      "notes": [
+        "Parallel woks and multiple portions require human boundary review. Seafood is held near the wok at 306.5-308s but transfer is not established by those frames, so the coarse label does not assert it. The foreground wok is nearly empty at 352.5s and contains another rice portion at 353s; keep this visible transition without inventing an unseen rice addition."
+      ],
+      "request_repo_path": "video/0. 장효준/볶음밥_720p_06m24s_88e8fadb0580/볶음밥_720p_06m24s_88e8fadb0580.terminal-requests/37e69372-24d3-48fb-9ebc-95377afab7d0/request.json"
+    },
+    {
+      "order": 23,
+      "path": "video/0. 모진성/볶음밥_720p_03m25s_cb17d5707819/볶음밥_720p_03m25s_cb17d5707819.mp4",
+      "before": 42,
+      "after": 11,
+      "samples": 410,
+      "project_sha256": "94238100111ed344fbfc78e086a72fc88d4af925ef50b912d2a07c1762a77b92",
+      "original_project_sha256": "61684dedf70bbe830003ac79c951b1e6cab166fbd04d13860995779a6d4c2207",
+      "original_events": 17,
+      "audit_event_id": "4ad5d2ba-9e6c-4c1d-8530-0d14ac59f5ac",
+      "contact_sample_indices": [
+        0,
+        18,
+        36,
+        53,
+        71,
+        89,
+        107,
+        124,
+        142,
+        160,
+        178,
+        196,
+        213,
+        231,
+        249,
+        267,
+        285,
+        302,
+        320,
+        338,
+        356,
+        373,
+        391,
+        409
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 3.5,
+          "label": "Prepare and coat the wok",
+          "kind": "prep"
+        },
+        {
+          "start_s": 3.5,
+          "end_s": 20.0,
+          "label": "Cook the minced meat",
+          "kind": "cook"
+        },
+        {
+          "start_s": 20.0,
+          "end_s": 32.0,
+          "label": "Drain and set aside the cooked meat",
+          "kind": "drain"
+        },
+        {
+          "start_s": 32.0,
+          "end_s": 33.5,
+          "label": "Prepare the wok for the egg",
+          "kind": "prep"
+        },
+        {
+          "start_s": 33.5,
+          "end_s": 39.5,
+          "label": "Add egg and scramble",
+          "kind": "add"
+        },
+        {
+          "start_s": 39.5,
+          "end_s": 56.5,
+          "label": "Add vegetables and stir-fry with the egg",
+          "kind": "add"
+        },
+        {
+          "start_s": 56.5,
+          "end_s": 78.5,
+          "label": "Add rice and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 78.5,
+          "end_s": 129.5,
+          "label": "Season the rice and finish with greens",
+          "kind": "season"
+        },
+        {
+          "start_s": 129.5,
+          "end_s": 140.0,
+          "label": "Add the dark ingredients and combine",
+          "kind": "add"
+        },
+        {
+          "start_s": 140.0,
+          "end_s": 147.0,
+          "label": "Serve the fried rice",
+          "kind": "serve"
+        },
+        {
+          "start_s": 147.0,
+          "end_s": 205.0,
+          "label": "Clear the wok and finish cooking",
+          "kind": "clean"
+        }
+      ],
+      "notes": [],
+      "request_repo_path": "video/0. 모진성/볶음밥_720p_03m25s_cb17d5707819/볶음밥_720p_03m25s_cb17d5707819.terminal-requests/bfe9dea4-2b33-4739-8176-798762540603/request.json"
+    },
+    {
+      "order": 24,
+      "path": "video/0. 장효준/잡채_720p_05m05s_6cf7b104c50e/잡채_720p_05m05s_6cf7b104c50e.mp4",
+      "before": 52,
+      "after": 15,
+      "samples": 610,
+      "project_sha256": "60e432a9ec843e931a86039cfa06cad263b79e25d35246fdbc0a582b0153e3cb",
+      "original_project_sha256": "d4dae2a9c95c705c4fe62904506720020931862afdc11a2f98acaa61756374b6",
+      "original_events": 20,
+      "audit_event_id": "9c8d04e0-4b07-417d-ba25-df7649d7e370",
+      "contact_sample_indices": [
+        0,
+        26,
+        53,
+        79,
+        106,
+        132,
+        159,
+        185,
+        212,
+        238,
+        265,
+        291,
+        318,
+        344,
+        371,
+        397,
+        424,
+        450,
+        477,
+        503,
+        530,
+        556,
+        583,
+        609
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 8.0,
+          "label": "Rinse and prepare the wok",
+          "kind": "prep"
+        },
+        {
+          "start_s": 8.0,
+          "end_s": 14.0,
+          "label": "Cook the small pieces",
+          "kind": "cook"
+        },
+        {
+          "start_s": 14.0,
+          "end_s": 43.0,
+          "label": "Add egg and cook with the small pieces",
+          "kind": "add"
+        },
+        {
+          "start_s": 43.0,
+          "end_s": 60.0,
+          "label": "Add shredded vegetables and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 60.0,
+          "end_s": 94.0,
+          "label": "Add noodles and stir-fry with the filling",
+          "kind": "add"
+        },
+        {
+          "start_s": 94.0,
+          "end_s": 135.5,
+          "label": "Season and finish the first batch of noodles",
+          "kind": "season"
+        },
+        {
+          "start_s": 135.5,
+          "end_s": 142.5,
+          "label": "Remove the first batch from the heat",
+          "kind": "other"
+        },
+        {
+          "start_s": 142.5,
+          "end_s": 156.5,
+          "label": "Prepare the wok for the next batch",
+          "kind": "prep"
+        },
+        {
+          "start_s": 156.5,
+          "end_s": 167.0,
+          "label": "Add egg and scramble for the next batch",
+          "kind": "add"
+        },
+        {
+          "start_s": 167.0,
+          "end_s": 185.5,
+          "label": "Add meat and stir-fry with the egg",
+          "kind": "add"
+        },
+        {
+          "start_s": 185.5,
+          "end_s": 204.5,
+          "label": "Add shredded vegetables and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 204.5,
+          "end_s": 237.5,
+          "label": "Add noodles and stir-fry the next batch",
+          "kind": "add"
+        },
+        {
+          "start_s": 237.5,
+          "end_s": 270.5,
+          "label": "Season and finish the second batch of noodles",
+          "kind": "season"
+        },
+        {
+          "start_s": 270.5,
+          "end_s": 279.0,
+          "label": "Remove the finished batch from the heat",
+          "kind": "other"
+        },
+        {
+          "start_s": 279.0,
+          "end_s": 305.0,
+          "label": "Clean and clear the wok",
+          "kind": "clean"
+        }
+      ],
+      "notes": [
+        "Two distinct noodle batches are retained rather than merged into one uninterrupted stir-fry."
+      ],
+      "request_repo_path": "video/0. 장효준/잡채_720p_05m05s_6cf7b104c50e/잡채_720p_05m05s_6cf7b104c50e.terminal-requests/534c2f37-9c8e-4576-9aaf-93d9c3ecaf17/request.json"
+    },
+    {
+      "order": 25,
+      "path": "video/0. 장효준/볶음밥_720p_04m40s_3b1c20a6a780/볶음밥_720p_04m40s_3b1c20a6a780.mp4",
+      "before": 49,
+      "after": 8,
+      "samples": 560,
+      "project_sha256": "9726f71ee7841c047a75ac07f701c220e184d5bbf0311a377b932e4bd743a3d5",
+      "original_project_sha256": "bd1420800c6e3894e73bf3c651f2dbd28b81f0b5d29afd2a103de55cb93483b6",
+      "original_events": 23,
+      "audit_event_id": "905bacd7-e8fe-4d21-8daf-b1974e3cbf94",
+      "contact_sample_indices": [
+        0,
+        24,
+        49,
+        73,
+        97,
+        122,
+        146,
+        170,
+        194,
+        219,
+        243,
+        267,
+        292,
+        316,
+        340,
+        365,
+        389,
+        413,
+        437,
+        462,
+        486,
+        510,
+        535,
+        559
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 58.5,
+          "label": "Prepare and clear the wok",
+          "kind": "prep"
+        },
+        {
+          "start_s": 58.5,
+          "end_s": 75.0,
+          "label": "Add eggs and scramble",
+          "kind": "add"
+        },
+        {
+          "start_s": 75.0,
+          "end_s": 97.5,
+          "label": "Add vegetables and stir-fry with the eggs",
+          "kind": "add"
+        },
+        {
+          "start_s": 97.5,
+          "end_s": 157.0,
+          "label": "Add the diced and browned ingredients and combine",
+          "kind": "add"
+        },
+        {
+          "start_s": 157.0,
+          "end_s": 218.0,
+          "label": "Add rice and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 218.0,
+          "end_s": 266.5,
+          "label": "Season and stir-fry the rice",
+          "kind": "season"
+        },
+        {
+          "start_s": 266.5,
+          "end_s": 277.0,
+          "label": "Add greens and finish seasoning the rice",
+          "kind": "season"
+        },
+        {
+          "start_s": 277.0,
+          "end_s": 280.0,
+          "label": "Unidentifiable black frames",
+          "kind": "unknown"
+        }
+      ],
+      "notes": [
+        "Black frames at 277-280s remain unidentifiable and are not absorbed into cooking."
+      ],
+      "request_repo_path": "video/0. 장효준/볶음밥_720p_04m40s_3b1c20a6a780/볶음밥_720p_04m40s_3b1c20a6a780.terminal-requests/6ad4275f-111d-44c5-a35a-3fbfaab3d7e8/request.json"
+    },
+    {
+      "order": 26,
+      "path": "video/0. 박재현/볶음면_720p_03m47s_1664b84896bf/볶음면_720p_03m47s_1664b84896bf.mp4",
+      "before": 32,
+      "after": 8,
+      "samples": 454,
+      "project_sha256": "03319a1740b1d62462fa87293320ceb78a6d3c7fc80cd636579327acbb5be3d3",
+      "original_project_sha256": "ce72f68e004406b601fef2d085ae0b738b73bd7c3b396f6fc369387dfe3c568d",
+      "original_events": 14,
+      "audit_event_id": "129ba66c-426f-4f40-a2bf-cafd1262f7db",
+      "contact_sample_indices": [
+        0,
+        20,
+        39,
+        59,
+        79,
+        98,
+        118,
+        138,
+        158,
+        177,
+        197,
+        217,
+        236,
+        256,
+        276,
+        295,
+        315,
+        335,
+        355,
+        374,
+        394,
+        414,
+        433,
+        453
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 14.5,
+          "label": "Prepare the wok",
+          "kind": "prep"
+        },
+        {
+          "start_s": 14.5,
+          "end_s": 36.0,
+          "label": "Add eggs and cook with the visible ingredients",
+          "kind": "add"
+        },
+        {
+          "start_s": 36.0,
+          "end_s": 61.5,
+          "label": "Add the pink pieces and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 61.5,
+          "end_s": 79.0,
+          "label": "Season and cook the mixture",
+          "kind": "season"
+        },
+        {
+          "start_s": 79.0,
+          "end_s": 137.0,
+          "label": "Add noodles and stir-fry with the mixture",
+          "kind": "add"
+        },
+        {
+          "start_s": 137.0,
+          "end_s": 187.0,
+          "label": "Season the noodles and finish with greens",
+          "kind": "season"
+        },
+        {
+          "start_s": 187.0,
+          "end_s": 216.0,
+          "label": "Transfer the noodles to serving containers",
+          "kind": "serve"
+        },
+        {
+          "start_s": 216.0,
+          "end_s": 227.0,
+          "label": "Clear the wok after serving",
+          "kind": "clean"
+        }
+      ],
+      "notes": [
+        "The filename says fried rice but source frames show noodles. Recipe labels use noodles; original observations and filename are untouched."
+      ],
+      "request_repo_path": "video/0. 박재현/볶음면_720p_03m47s_1664b84896bf/볶음면_720p_03m47s_1664b84896bf.terminal-requests/dae6acd5-95cc-43a5-9f13-18bc286cc5e9/request.json"
+    },
+    {
+      "order": 27,
+      "path": "video/0. 모진성/볶음밥_720p_03m16s_7b2d09353c1e/볶음밥_720p_03m16s_7b2d09353c1e.mp4",
+      "before": 32,
+      "after": 8,
+      "samples": 392,
+      "project_sha256": "7a45d5dbfa4068bfb25f6e9846e5ed37e93805161736187b2876bb8be33050f9",
+      "original_project_sha256": "e86c7090d9e2c9e4d180edd018267f6f0689c8210dad54634c99992ad5a6e2c4",
+      "original_events": 13,
+      "audit_event_id": "040032e5-fc09-4568-bffa-0eb1f1a22f21",
+      "contact_sample_indices": [
+        0,
+        17,
+        34,
+        51,
+        68,
+        85,
+        102,
+        119,
+        136,
+        153,
+        170,
+        187,
+        204,
+        221,
+        238,
+        255,
+        272,
+        289,
+        306,
+        323,
+        340,
+        357,
+        374,
+        391
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 4.5,
+          "label": "Prepare the wok",
+          "kind": "prep"
+        },
+        {
+          "start_s": 4.5,
+          "end_s": 14.0,
+          "label": "Add eggs and scramble",
+          "kind": "add"
+        },
+        {
+          "start_s": 14.0,
+          "end_s": 35.5,
+          "label": "Add vegetables and stir-fry with the eggs",
+          "kind": "add"
+        },
+        {
+          "start_s": 35.5,
+          "end_s": 63.5,
+          "label": "Add the diced pieces and cooked meat and combine",
+          "kind": "add"
+        },
+        {
+          "start_s": 63.5,
+          "end_s": 114.0,
+          "label": "Add rice and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 114.0,
+          "end_s": 158.0,
+          "label": "Season the rice and finish with greens",
+          "kind": "season"
+        },
+        {
+          "start_s": 158.0,
+          "end_s": 190.0,
+          "label": "Serve the fried rice",
+          "kind": "serve"
+        },
+        {
+          "start_s": 190.0,
+          "end_s": 196.0,
+          "label": "Clear and wipe the wok",
+          "kind": "clean"
+        }
+      ],
+      "notes": [],
+      "request_repo_path": "video/0. 모진성/볶음밥_720p_03m16s_7b2d09353c1e/볶음밥_720p_03m16s_7b2d09353c1e.terminal-requests/79f11161-8364-4280-b6e1-c9aa9a1cf056/request.json"
+    },
+    {
+      "order": 28,
+      "path": "video/볶음밥_720p_05m44s_d150f27349b9/볶음밥_720p_05m44s_d150f27349b9.mp4",
+      "before": 56,
+      "after": 11,
+      "samples": 688,
+      "project_sha256": "1b517efb613c50cdfcd5dec11991b0d04e596999af999e7a519a52864d4ce785",
+      "original_project_sha256": "2ce68dd2b1accf0689298a5ffc20078790fc835886c088fd97139829183acd70",
+      "original_events": 29,
+      "audit_event_id": "8137fff4-6abe-4591-8664-a5e4547d9d75",
+      "contact_sample_indices": [
+        0,
+        30,
+        60,
+        90,
+        119,
+        149,
+        179,
+        209,
+        239,
+        269,
+        299,
+        329,
+        358,
+        388,
+        418,
+        448,
+        478,
+        508,
+        538,
+        568,
+        597,
+        627,
+        657,
+        687
+      ],
+      "steps": [
+        {
+          "start_s": 0.0,
+          "end_s": 14.0,
+          "label": "Prepare and coat the wok",
+          "kind": "prep"
+        },
+        {
+          "start_s": 14.0,
+          "end_s": 34.5,
+          "label": "Cook the minced meat",
+          "kind": "add"
+        },
+        {
+          "start_s": 34.5,
+          "end_s": 47.5,
+          "label": "Drain and set aside the cooked meat",
+          "kind": "drain"
+        },
+        {
+          "start_s": 47.5,
+          "end_s": 63.0,
+          "label": "Prepare the wok for the eggs",
+          "kind": "prep"
+        },
+        {
+          "start_s": 63.0,
+          "end_s": 78.5,
+          "label": "Add eggs and scramble",
+          "kind": "add"
+        },
+        {
+          "start_s": 78.5,
+          "end_s": 181.5,
+          "label": "Add vegetables and seasoning and stir-fry with the eggs",
+          "kind": "add"
+        },
+        {
+          "start_s": 181.5,
+          "end_s": 237.5,
+          "label": "Add rice and stir-fry",
+          "kind": "add"
+        },
+        {
+          "start_s": 237.5,
+          "end_s": 271.5,
+          "label": "Season the rice and finish with greens",
+          "kind": "season"
+        },
+        {
+          "start_s": 271.5,
+          "end_s": 301.5,
+          "label": "Add the diced ingredient and finish the rice",
+          "kind": "add"
+        },
+        {
+          "start_s": 301.5,
+          "end_s": 320.0,
+          "label": "Serve the fried rice",
+          "kind": "serve"
+        },
+        {
+          "start_s": 320.0,
+          "end_s": 344.0,
+          "label": "Clear the wok after serving",
+          "kind": "clean"
+        }
+      ],
+      "notes": [],
+      "request_repo_path": "video/볶음밥_720p_05m44s_d150f27349b9/볶음밥_720p_05m44s_d150f27349b9.terminal-requests/b2a3a460-901b-4ed2-9de0-a208df11ed67/request.json"
+    }
+  ],
+  "validation_summary": {
+    "valid": true,
+    "policy": "recipe-steps-with-event-evidence-v1",
+    "totals": {
+      "videos": 28,
+      "samples": 14125,
+      "before_segments": 976,
+      "after_segments": 237,
+      "events_preserved": 431,
+      "verified_contact_frames": 672
+    },
+    "previous_run_protected_files": 69,
+    "unchanged_since_previous_run": 67,
+    "independent_committed_updates": [
+      {
+        "path": "video/0. 진미리/리조또_1080p_07m10s_ca2f567d41c9/리조또_1080p_07m10s_ca2f567d41c9.audit.jsonl",
+        "previous_run_sha256": "976b58d44e2d81d868668c1dfca26dfbe1e39892d01ca3337a96229c77440776",
+        "current_sha256": "b087c84066f30b15c6240bee0509c7aa51965a432926485615cf09050dff8b8f",
+        "commit": "ae01708f",
+        "status": "Independent committed update outside this 28-video review; not modified by this task"
+      },
+      {
+        "path": "video/0. 진미리/리조또_1080p_07m10s_ca2f567d41c9/리조또_1080p_07m10s_ca2f567d41c9.project.json",
+        "previous_run_sha256": "729dd2e6dd8d96e2d180ee9a9ae8eefe40ff742ef3cebc251cb7c5c9c56800da",
+        "current_sha256": "bfff6b9ba410ee7cfbce8a0f4de82be2a666963e4f0d850e5fcf18f1737ff8fd",
+        "commit": "ae01708f",
+        "status": "Independent committed update outside this 28-video review; not modified by this task"
+      }
+    ],
+    "source_observations_model": "gpt-6-luna",
+    "source_sampling_fps": 2,
+    "external_model_calls": 0,
+    "human_reviewed": false,
+    "limitations": "All 28 current interval tracks; 24 source frames per video (672 total), plus selected boundary observations. Raw 14,125 frame observations retained unchanged. This is not exhaustive visual re-inference or human approval."
+  }
+}

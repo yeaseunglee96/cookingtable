@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "job_id": "dccab305e722_0000_1c9fcd957f",
+  "requested_model": "gpt-6-luna",
+  "actual_model": null,
+  "actual_model_source": "unknown",
+  "segments": [
+    {"start_s": 0, "end_s": 2, "description": "A shiny metal pan is shown with a few droplets inside; no clear cooking action is visible.", "reviewed": false},
+    {"start_s": 2, "end_s": 5, "description": "The view shifts to a closer framing of the empty pan; a hand or its shadow approaches near the end, but no ingredient is yet clearly visible.", "reviewed": false},
+    {"start_s": 5, "end_s": 10, "description": "A hand cracks an egg into the pan; one yolk and its white spread and bubble in the liquid.", "reviewed": false},
+    {"start_s": 10, "end_s": 18, "description": "A second egg is cracked into the pan; two yolks remain visible as the whites bubble and spread.", "reviewed": false},
+    {"start_s": 18, "end_s": 23, "description": "A third egg is cracked into the pan, leaving three visible yolks among the bubbling whites.", "reviewed": false},
+    {"start_s": 23, "end_s": 30, "description": "A fourth egg is cracked into the pan; four yolks are visible while the whites continue bubbling.", "reviewed": false}
+  ],
+  "boundaries": [
+    {"time_s": 2, "kind": "shot_change", "confidence": 0.84, "uncertain": false},
+    {"time_s": 5, "kind": "cooking_event", "confidence": 0.99, "uncertain": false},
+    {"time_s": 10, "kind": "cooking_event", "confidence": 0.96, "uncertain": false},
+    {"time_s": 18, "kind": "cooking_event", "confidence": 0.98, "uncertain": false},
+    {"time_s": 23, "kind": "cooking_event", "confidence": 0.98, "uncertain": false}
+  ],
+  "quality_notes": [
+    "All 32 request frames were visually inspected, readable, SHA-256 verified, and 1280x720; a fixed close-up pan view follows the framing change at 2 seconds.",
+    "The hand and egg cracking are briefly visible at 5, 10, 18, and 23 seconds; the 1 fps sampling limits onset timing to sampled seconds.",
+    "The eggs are described by visible count and appearance; no claim is made about heat, doneness, or the liquid identity.",
+    "A fifth egg begins to enter at 31 seconds, outside the [0,30) core window, and is excluded."
+  ],
+  "created_utc": "2026-10-20T08:06:18Z"
+}

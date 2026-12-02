@@ -1,0 +1,235 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-804",
+  "title": "아이폰 참여자가 웹앱에서 영상을 보내는 경로",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-804",
+  "snapshot": {
+    "head": "1bf02cfec997c06c7fcf881745d3da42aeda6ac6",
+    "dirty": false,
+    "digest": "791649c5ebebda982203e669ce1c42237863e195ff4dc2b2f1e8f3b3e93b1e7a",
+    "mode": "commit-file-hashes"
+  },
+  "sources": {
+    "entry": {
+      "path": "apps/participant-guide-preview/a-participation.js",
+      "sha256": "2f9fd79dd778462e0a6868edfe9c918a6d64a317f082dbbaddf5b32e75a3dfbc",
+      "start_line": 32,
+      "end_line": 56
+    },
+    "gate": {
+      "path": "apps/cooking_app/src/app/send.tsx",
+      "sha256": "19293957caad0cd7eb8c9c8e2a0ccf0fc788c089a64bcda7a8f9d108f08bfd39",
+      "start_line": 55,
+      "end_line": 79
+    },
+    "pick": {
+      "path": "apps/cooking_app/src/app/send.tsx",
+      "sha256": "19293957caad0cd7eb8c9c8e2a0ccf0fc788c089a64bcda7a8f9d108f08bfd39",
+      "start_line": 82,
+      "end_line": 106
+    },
+    "send": {
+      "path": "apps/cooking_app/src/app/send.tsx",
+      "sha256": "19293957caad0cd7eb8c9c8e2a0ccf0fc788c089a64bcda7a8f9d108f08bfd39",
+      "start_line": 99,
+      "end_line": 123
+    },
+    "shared": {
+      "path": "apps/cooking_app/src/lib/sendOriginal.ts",
+      "sha256": "7ab11bbd6c1bd0e42eddabe4a2a9d16d0f36be6763872275e403e0998fac7764",
+      "start_line": 19,
+      "end_line": 40
+    },
+    "progress": {
+      "path": "apps/cooking_app/src/lib/sendflow.ts",
+      "sha256": "124d900da9208827e650fed7bb9c363abc21f6e77e09d7f3fef31cb1f821d568",
+      "start_line": 8,
+      "end_line": 32
+    },
+    "tests": {
+      "path": "apps/cooking_app/tests/sendflow.test.ts",
+      "sha256": "cf124184e607c8a4ff7ec41a3c9204503e3ccc1d43e9b7db968b7bfb20d4746a",
+      "start_line": 5,
+      "end_line": 29
+    }
+  },
+  "steps": [
+    {
+      "id": "entry",
+      "title": "1. 모집 페이지가 아이폰을 웹으로 보낸다",
+      "source_ids": [
+        "entry"
+      ],
+      "explanation": "사용자 에이전트로 아이폰(아이패드 포함)을 알아내고, 신청 완료 화면에서 '아이폰에서 영상 보내기'(/app/send)를 넓은 버튼으로, Android 앱은 글자 링크로 둔다. 다른 휴대폰은 반대다. 열리는 시각 규칙은 APK 버튼과 같다.",
+      "input": "신청 완료 상태, 서버 시각, 휴대폰 종류",
+      "output": "/app/send 링크",
+      "reason": "아이폰은 앱스토어 없이 앱을 설치할 수 없다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "/app/send 링크",
+      "next": [
+        "gate"
+      ]
+    },
+    {
+      "id": "gate",
+      "title": "2. 로그인과 팀 서비스 연결 확인",
+      "source_ids": [
+        "gate"
+      ],
+      "explanation": "토큰이 없거나 팀 서비스가 꺼져 있으면 기존 로그인 화면(/login?next=/send)으로 보낸다. 로그인 화면의 finish()가 joinAfterLogin으로 서비스를 켜고 돌아온다.",
+      "input": "로그인 쿠키, 저장된 서비스 설정",
+      "output": "1/3 고르기 화면 또는 로그인 화면",
+      "reason": "모집 신청 계정과 같은 계정으로 영상이 저장돼야 리워드에 연결된다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "1/3 고르기 화면 또는 로그인 화면",
+      "next": [
+        "pick"
+      ]
+    },
+    {
+      "id": "pick",
+      "title": "3. 1/3 고르기와 2/3 확인",
+      "source_ids": [
+        "pick"
+      ],
+      "explanation": "사진 앱에서 고른 영상의 길이를 재고 30초 미만·서버 상한 초과·열리지 않는 파일을 그 자리에서 이유와 함께 막는다. 통과하면 표지 사진과 길이, 요리 이름 입력을 보여 준다.",
+      "input": "고른 파일(blob URL), 길이 힌트",
+      "output": "확인된 영상과 요리 이름",
+      "reason": "잘못된 파일을 보낸 뒤가 아니라 보내기 전에 알린다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "확인된 영상과 요리 이름",
+      "next": [
+        "send"
+      ]
+    },
+    {
+      "id": "send",
+      "title": "4. 3/3 보내기와 이어서 보내기",
+      "source_ids": [
+        "send"
+      ],
+      "explanation": "같은 기록 id로 splitJobs를 시작하고 화면 꺼짐 방지를 건 뒤 sendWholeOriginal을 부른다. 실패하면 화면이 숨겨졌는지와 오류 문구로 이유를 고르고, '이어서 보내기'는 같은 id로 다시 불러 남은 부분만 보낸다.",
+      "input": "영상, 요리 이름, 기록 id",
+      "output": "sent / stopped / blocked 화면",
+      "reason": "사파리는 화면이 꺼지면 전송을 멈춘다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "sent / stopped / blocked 화면",
+      "next": [
+        "shared"
+      ]
+    },
+    {
+      "id": "shared",
+      "title": "5. 앱과 같은 원본 보내기 코드",
+      "source_ids": [
+        "shared"
+      ],
+      "explanation": "로그인·분석 가능 길이 확인 → 기기에 영상 보관(웹은 IndexedDB) → 서버 기록 저장 → sendRecipeAnalysis(나눠 보내기와 27B 요청). analyze.tsx에 있던 코드를 옮겼고 앱 분석 화면도 이 함수를 쓴다.",
+      "input": "기록 id, 영상, 길이",
+      "output": "sent / unread(login·off) / stopped",
+      "reason": "앱과 웹이 같은 저장·전송 규칙을 쓰게 한다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "sent / unread(login·off) / stopped",
+      "next": [
+        "progress"
+      ]
+    },
+    {
+      "id": "progress",
+      "title": "6. 큰 숫자와 남은 시간",
+      "source_ids": [
+        "progress"
+      ],
+      "explanation": "전송 문구를 0~100 하나로 바꾼다(확인 0~10, 보내기 10~98, 분석 요청 99). 남은 시간은 8초·2점 이상 지켜본 뒤에만 말한다.",
+      "input": "sendRecipeAnalysis의 진행 문구",
+      "output": "퍼센트와 한 줄 안내",
+      "reason": "5060 참여자에게 단계 이름 대신 하나의 숫자를 보여 준다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "퍼센트와 한 줄 안내",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "7. 시험",
+      "source_ids": [
+        "tests"
+      ],
+      "explanation": "진행 문구 변환, 남은 시간, 멈춘 이유, 길이 표기를 고정값으로 확인한다.",
+      "input": "고정 문구와 시각",
+      "output": "기대 값",
+      "reason": "브라우저 없이 확인할 수 있는 범위를 남긴다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "기대 값",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "entry",
+      "to": "gate",
+      "kind": "data_flow",
+      "source_ids": [
+        "entry"
+      ],
+      "explanation": "모집 페이지가 아이폰을 웹으로 보낸다의 결과가 로그인과 팀 서비스 연결 확인로 이어진다."
+    },
+    {
+      "from": "gate",
+      "to": "pick",
+      "kind": "data_flow",
+      "source_ids": [
+        "gate"
+      ],
+      "explanation": "로그인과 팀 서비스 연결 확인의 결과가 1/3 고르기와 2/3 확인로 이어진다."
+    },
+    {
+      "from": "pick",
+      "to": "send",
+      "kind": "data_flow",
+      "source_ids": [
+        "pick"
+      ],
+      "explanation": "1/3 고르기와 2/3 확인의 결과가 3/3 보내기와 이어서 보내기로 이어진다."
+    },
+    {
+      "from": "send",
+      "to": "shared",
+      "kind": "data_flow",
+      "source_ids": [
+        "send"
+      ],
+      "explanation": "3/3 보내기와 이어서 보내기의 결과가 앱과 같은 원본 보내기 코드로 이어진다."
+    },
+    {
+      "from": "shared",
+      "to": "progress",
+      "kind": "data_flow",
+      "source_ids": [
+        "shared"
+      ],
+      "explanation": "앱과 같은 원본 보내기 코드의 결과가 큰 숫자와 남은 시간로 이어진다."
+    },
+    {
+      "from": "progress",
+      "to": "tests",
+      "kind": "data_flow",
+      "source_ids": [
+        "progress"
+      ],
+      "explanation": "큰 숫자와 남은 시간의 결과가 시험로 이어진다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-804",
+    "walkthrough_id": "S15P31E109-804",
+    "snapshot_digest": "791649c5ebebda982203e669ce1c42237863e195ff4dc2b2f1e8f3b3e93b1e7a"
+  },
+  "limitations": [
+    "로컬 가짜 서버와 아이폰 크기 크롬(Playwright)으로 고르기→보내기→끊김→이어서 보내기→다 보냄을 확인했다. 실제 아이폰 사파리, HEVC(.mov) 영상, 운영 서버의 27B 분석·단계 확인·리워드 신청은 배포 뒤 확인이 남았다.",
+    "다 보낸 뒤의 분석 상태·단계 확인·리워드 화면은 앱과 같은 기존 코드를 그대로 쓴다. 이 변경은 그 화면을 바꾸지 않았다."
+  ]
+}

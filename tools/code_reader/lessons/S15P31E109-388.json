@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-388",
+  "title": "웹 알림 스위치 고치기",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-388",
+  "snapshot": {
+    "head": "ea88ce4e17c26c32c56b2149bc1aee899d45aecc",
+    "dirty": false,
+    "digest": "059c518c29ca06acf8792d8c087431336c88d5d2fc63a7d758204eb547b901f9",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "remind": {
+      "path": "apps/cooking_app/src/lib/remind.ts",
+      "sha256": "a9dec2370a7b760fcd8decaadd96b06be5493390d8389989022e14216498e231",
+      "start_line": 13,
+      "end_line": 31,
+      "commit": "ea88ce4e17c26c32c56b2149bc1aee899d45aecc"
+    },
+    "settings": {
+      "path": "apps/cooking_app/src/app/(tabs)/settings.tsx",
+      "sha256": "57654ff651d5ffd020010348bb8be9d0beadd9222cb8fb1ffdc3f8915f2b90f8",
+      "start_line": 36,
+      "end_line": 40,
+      "commit": "ea88ce4e17c26c32c56b2149bc1aee899d45aecc"
+    },
+    "nudge": {
+      "path": "apps/cooking_app/src/app/(tabs)/index.tsx",
+      "sha256": "8592bb5b675cd9e9ac1d92c05a228cfa298bdfccab9c3f220a579de3f52300ad",
+      "start_line": 41,
+      "end_line": 73,
+      "commit": "ea88ce4e17c26c32c56b2149bc1aee899d45aecc"
+    },
+    "toggle": {
+      "path": "apps/cooking_app/src/components/ui.tsx",
+      "sha256": "56ed1cbe99d463e626bc4dcbc5305e4519e447b1bd4fb0d98a300d2cef8f3057",
+      "start_line": 255,
+      "end_line": 261,
+      "commit": "ea88ce4e17c26c32c56b2149bc1aee899d45aecc"
+    }
+  },
+  "steps": [
+    {
+      "id": "remind",
+      "title": "웹에서도 켤 수 있는 알림",
+      "source_ids": [
+        "remind"
+      ],
+      "explanation": "예전에는 remindSupported(휴대폰 예약 알림)가 거짓이면 스위치를 막았습니다. 웹은 늘 거짓이라 스위치가 눌리지 않았습니다. remindInApp(웹)과 canRemind를 두어 웹에서도 켤 수 있게 하고, setReminder는 웹에서 고른 값만 그대로 돌려줍니다. 안내 문구(remindNote)와 완료 문구(remindDone)도 웹·휴대폰에 맞게 한 곳에서 만듭니다.",
+      "input": "켜기/끄기, 시간",
+      "output": "저장된 알림 설정",
+      "reason": "설정과 홈 종 알림 시트의 스위치가 웹에서 아무 반응이 없었습니다(진미리).",
+      "question": "웹에서 정한 시간에 소리로 울리나요?",
+      "answer": "아니요. 웹은 예약 알림을 보낼 수 없어서, 그 시간이 지나 앱을 열면 홈에서 알려 줍니다. 휴대폰 앱은 예전처럼 정한 시간에 알림이 옵니다."
+    },
+    {
+      "id": "settings",
+      "title": "설정의 결과 문구",
+      "source_ids": [
+        "settings"
+      ],
+      "explanation": "스위치를 켜면 웹에서는 \"오후 6시가 지나면 홈에서 알려 드릴게요\", 휴대폰에서는 \"매일 오후 6시에 알려 드릴게요\"가 나옵니다. 홈 종 알림 시트도 같은 함수를 씁니다.",
+      "input": "켜기",
+      "output": "상황에 맞는 문구",
+      "reason": "무엇이 켜졌는지 바로 알 수 있어야 합니다.",
+      "question": "알림 시트에도 똑같이 적용됐나요?",
+      "answer": "네. RemindSheet도 canRemind, remindNote, remindDone을 씁니다."
+    },
+    {
+      "id": "nudge",
+      "title": "홈의 한 줄 알림",
+      "source_ids": [
+        "nudge"
+      ],
+      "explanation": "웹에서 알림이 켜져 있고, 지금 시각이 정한 시간 이후이고, 오늘 기록이 없고, 오늘 닫지 않았으면 홈 제목 아래에 \"오늘 요리는 아직 기록하지 않았어요\" 한 줄을 보여 줍니다. ✕를 누르면 오늘 날짜를 저장해 그날은 다시 뜨지 않습니다.",
+      "input": "알림 설정, 오늘 기록, 닫은 날짜",
+      "output": "한 줄 알림 / 없음",
+      "reason": "웹에서 켠 알림이 실제로 무언가를 해야 합니다. 화면을 가리지 않게 내용 사이에 두고 닫을 수 있게 했습니다.",
+      "question": "내일은 다시 뜨나요?",
+      "answer": "네. 닫은 날짜와 오늘이 다르면 다시 뜹니다."
+    },
+    {
+      "id": "toggle",
+      "title": "비활성 스위치는 흐리게",
+      "source_ids": [
+        "toggle"
+      ],
+      "explanation": "공통 Toggle에 disabled면 투명도 0.4를 줍니다. 버튼은 원래 비활성일 때 흐렸지만 스위치는 똑같이 보여 고장처럼 보였습니다.",
+      "input": "disabled",
+      "output": "흐린 스위치",
+      "reason": "눌리지 않는 이유를 모양으로 알려 줍니다.",
+      "question": "지금 비활성 스위치가 있나요?",
+      "answer": "알림을 전혀 지원하지 않는 환경에서만 비활성입니다. 웹과 휴대폰 앱은 모두 켤 수 있습니다."
+    }
+  ],
+  "edges": [
+    {
+      "from": "remind",
+      "to": "settings",
+      "kind": "reading_order",
+      "source_ids": [
+        "remind",
+        "settings"
+      ]
+    },
+    {
+      "from": "settings",
+      "to": "nudge",
+      "kind": "reading_order",
+      "source_ids": [
+        "settings",
+        "nudge"
+      ]
+    },
+    {
+      "from": "nudge",
+      "to": "toggle",
+      "kind": "reading_order",
+      "source_ids": [
+        "nudge",
+        "toggle"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-388",
+    "walkthrough_id": "S15P31E109-388",
+    "snapshot_digest": "059c518c29ca06acf8792d8c087431336c88d5d2fc63a7d758204eb547b901f9"
+  },
+  "limitations": [
+    "개발 서버 웹 390×844에서 확인했습니다. 휴대폰 앱의 예약 알림은 바꾸지 않았고 실기기에서 다시 보지 않았습니다."
+  ]
+}

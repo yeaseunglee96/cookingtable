@@ -1,0 +1,442 @@
+{
+ "gemma": [
+  {
+   "method_id": "egemma_grouping_1fps",
+   "name": "Gemma · K-means grouping",
+   "segmenter": "Clustering",
+   "catch3_dataset": 0.3842,
+   "catch3_sheet": 0.2659,
+   "ds_f1@5": 0.3941
+  },
+  {
+   "method_id": "egemma_kts_1fps",
+   "name": "Gemma · KTS",
+   "segmenter": "Optimal segmentation",
+   "catch3_dataset": 0.7303,
+   "catch3_sheet": 0.7122,
+   "ds_f1@5": 0.5776
+  },
+  {
+   "method_id": "egemma_local_similarity_1fps",
+   "name": "Gemma · local similarity",
+   "segmenter": "Local change score + peaks",
+   "catch3_dataset": 0.6993,
+   "catch3_sheet": 0.6878,
+   "ds_f1@5": 0.55
+  },
+  {
+   "method_id": "egemma_tree_1fps",
+   "name": "Gemma · VideoTree",
+   "segmenter": "Clustering",
+   "catch3_dataset": 0.6587,
+   "catch3_sheet": 0.6463,
+   "ds_f1@5": 0.5321
+  },
+  {
+   "method_id": "egemma_window_change_1fps",
+   "name": "Gemma · window change",
+   "segmenter": "Local change score + peaks",
+   "catch3_dataset": 0.6969,
+   "catch3_sheet": 0.6756,
+   "ds_f1@5": 0.5519
+  },
+  {
+   "method_id": "ptt_flat_kmeans_ranked",
+   "name": "Gemma · K-means switches",
+   "segmenter": "Clustering",
+   "catch3_dataset": 0.5298,
+   "catch3_sheet": 0.4976,
+   "ds_f1@5": 0.4372
+  },
+  {
+   "method_id": "ptt_kmeans_tree",
+   "name": "Gemma · split tree (K-means)",
+   "segmenter": "Greedy split tree",
+   "catch3_dataset": 0.6492,
+   "catch3_sheet": 0.5805,
+   "ds_f1@5": 0.5302
+  },
+  {
+   "method_id": "ptt_l2_pelt_budget",
+   "name": "Gemma · PELT (L2)",
+   "segmenter": "Optimal segmentation",
+   "catch3_dataset": 0.7255,
+   "catch3_sheet": 0.6976,
+   "ds_f1@5": 0.5751
+  },
+  {
+   "method_id": "ptt_l2_tree",
+   "name": "Gemma · split tree (L2)",
+   "segmenter": "Greedy split tree",
+   "catch3_dataset": 0.716,
+   "catch3_sheet": 0.678,
+   "ds_f1@5": 0.5678
+  },
+  {
+   "method_id": "ptt_rbf_pelt_budget",
+   "name": "Gemma · PELT (RBF)",
+   "segmenter": "Optimal segmentation",
+   "catch3_dataset": 0.7232,
+   "catch3_sheet": 0.7049,
+   "ds_f1@5": 0.5743
+  },
+  {
+   "method_id": "ptt_rbf_tree",
+   "name": "Gemma · split tree (RBF)",
+   "segmenter": "Greedy split tree",
+   "catch3_dataset": 0.7255,
+   "catch3_sheet": 0.6854,
+   "ds_f1@5": 0.5776
+  },
+  {
+   "method_id": "ptt_twfinch",
+   "name": "Gemma · TW-FINCH",
+   "segmenter": "Clustering",
+   "catch3_dataset": 0.6826,
+   "catch3_sheet": 0.6634,
+   "ds_f1@5": 0.5264
+  },
+  {
+   "method_id": "ptt_visual_peaks",
+   "name": "Gemma · change peaks",
+   "segmenter": "Local change score + peaks",
+   "catch3_dataset": 0.5943,
+   "catch3_sheet": 0.5805,
+   "ds_f1@5": 0.4787
+  }
+ ],
+ "clip": [
+  {
+   "method_id": "clip_kts_1fps",
+   "name": "CLIP · KTS",
+   "segmenter": "Optimal segmentation",
+   "catch3_dataset": 0.6205,
+   "catch3_sheet": 0.6561,
+   "ds_f1@5": 0.5223
+  },
+  {
+   "method_id": "clip_local_similarity_1fps",
+   "name": "CLIP · local similarity",
+   "segmenter": "Local change score + peaks",
+   "catch3_dataset": 0.58,
+   "catch3_sheet": 0.6073,
+   "ds_f1@5": 0.4926
+  },
+  {
+   "method_id": "clip_pelt_budget",
+   "name": "CLIP · PELT (L2)",
+   "segmenter": "Optimal segmentation",
+   "catch3_dataset": 0.6158,
+   "catch3_sheet": 0.6463,
+   "ds_f1@5": 0.5223
+  },
+  {
+   "method_id": "clip_rbf_pelt_budget",
+   "name": "CLIP · PELT (RBF)",
+   "segmenter": "Optimal segmentation",
+   "catch3_dataset": 0.6229,
+   "catch3_sheet": 0.6561,
+   "ds_f1@5": 0.5254
+  }
+ ],
+ "frame_diff": [
+  {
+   "method_id": "frame_difference_1fps",
+   "name": "Frame diff · 1 fps",
+   "segmenter": "Signal peaks",
+   "catch3_dataset": 0.5513,
+   "catch3_sheet": 0.6122,
+   "ds_f1@5": 0.4728
+  },
+  {
+   "method_id": "frame_difference_4fps",
+   "name": "Frame diff · 4 fps",
+   "segmenter": "Signal peaks",
+   "catch3_dataset": 0.5823,
+   "catch3_sheet": 0.6,
+   "ds_f1@5": 0.4965
+  },
+  {
+   "method_id": "frame_difference_4fps_160",
+   "name": "Frame diff · 4 fps, 160 px",
+   "segmenter": "Signal peaks",
+   "catch3_dataset": 0.5895,
+   "catch3_sheet": 0.6024,
+   "ds_f1@5": 0.5005
+  },
+  {
+   "method_id": "frame_difference_6fps_160",
+   "name": "Frame diff · 6 fps, 160 px",
+   "segmenter": "Signal peaks",
+   "catch3_dataset": 0.5752,
+   "catch3_sheet": 0.6,
+   "ds_f1@5": 0.4866
+  },
+  {
+   "method_id": "frame_difference_4fps_refined",
+   "name": "Frame diff · 4 fps + refine",
+   "segmenter": "Signal peaks",
+   "catch3_dataset": 0.5776,
+   "catch3_sheet": 0.5829,
+   "ds_f1@5": 0.5005
+  },
+  {
+   "method_id": "multiscale_hybrid_4fps",
+   "name": "Frame diff + colour shift · hybrid",
+   "segmenter": "Signal peaks",
+   "catch3_dataset": 0.537,
+   "catch3_sheet": 0.578,
+   "ds_f1@5": 0.4728
+  },
+  {
+   "method_id": "optical_flow_4fps",
+   "name": "Optical flow · 4 fps",
+   "segmenter": "Signal peaks",
+   "catch3_dataset": 0.4869,
+   "catch3_sheet": 0.5122,
+   "ds_f1@5": 0.4233
+  },
+  {
+   "method_id": "flowgebd_fn",
+   "name": "FlowGEBD · flow magnitude",
+   "segmenter": "Signal peaks",
+   "catch3_dataset": 0.5036,
+   "catch3_sheet": 0.5341,
+   "ds_f1@5": 0.453
+  },
+  {
+   "method_id": "flowgebd_pt",
+   "name": "FlowGEBD · point-track loss",
+   "segmenter": "Signal peaks",
+   "catch3_dataset": 0.3556,
+   "catch3_sheet": 0.4463,
+   "ds_f1@5": 0.3482
+  },
+  {
+   "method_id": "flowgebd_ensemble",
+   "name": "FlowGEBD · combined",
+   "segmenter": "Signal peaks",
+   "catch3_dataset": 0.4248,
+   "catch3_sheet": 0.5,
+   "ds_f1@5": 0.3996
+  }
+ ],
+ "colour": [
+  {
+   "method_id": "e109_abd_style_lab",
+   "name": "Lab colour · ABD-style adjacent change",
+   "segmenter": "Signal peaks",
+   "catch3_dataset": 0.5274,
+   "catch3_sheet": 0.5463,
+   "ds_f1@5": 0.4392
+  },
+  {
+   "method_id": "e109_feature_color",
+   "name": "Centre colour · 5 s window change",
+   "segmenter": "Local change score + peaks",
+   "catch3_dataset": 0.5442,
+   "catch3_sheet": 0.522,
+   "ds_f1@5": 0.4787
+  },
+  {
+   "method_id": "e109_feature_fusion",
+   "name": "Centre features · rank fusion",
+   "segmenter": "Local change score + peaks",
+   "catch3_dataset": 0.4988,
+   "catch3_sheet": 0.5976,
+   "ds_f1@5": 0.4609
+  },
+  {
+   "method_id": "e109_feature_shape",
+   "name": "Centre edges · 5 s window change",
+   "segmenter": "Local change score + peaks",
+   "catch3_dataset": 0.4368,
+   "catch3_sheet": 0.5195,
+   "ds_f1@5": 0.4095
+  },
+  {
+   "method_id": "e109_feature_texture",
+   "name": "Centre texture (LBP) · 5 s window change",
+   "segmenter": "Local change score + peaks",
+   "catch3_dataset": 0.494,
+   "catch3_sheet": 0.6024,
+   "ds_f1@5": 0.4431
+  },
+  {
+   "method_id": "e109_foote_style_lab",
+   "name": "Lab colour · Foote-style 5 s contrast",
+   "segmenter": "Local change score + peaks",
+   "catch3_dataset": 0.5322,
+   "catch3_sheet": 0.522,
+   "ds_f1@5": 0.457
+  },
+  {
+   "method_id": "e109_hsv_center_proxy",
+   "name": "HSV histogram · adjacent change (centre)",
+   "segmenter": "Signal peaks",
+   "catch3_dataset": 0.5036,
+   "catch3_sheet": 0.5902,
+   "ds_f1@5": 0.457
+  },
+  {
+   "method_id": "e109_hsv_full",
+   "name": "HSV histogram · adjacent change",
+   "segmenter": "Signal peaks",
+   "catch3_dataset": 0.5823,
+   "catch3_sheet": 0.678,
+   "ds_f1@5": 0.4886
+  },
+  {
+   "method_id": "e109_hsv_tw5",
+   "name": "HSV histogram · 5 s window change",
+   "segmenter": "Local change score + peaks",
+   "catch3_dataset": 0.599,
+   "catch3_sheet": 0.6415,
+   "ds_f1@5": 0.5104
+  },
+  {
+   "method_id": "e109_lab_center_tw5",
+   "name": "Lab colour · 5 s window change (centre)",
+   "segmenter": "Local change score + peaks",
+   "catch3_dataset": 0.5442,
+   "catch3_sheet": 0.522,
+   "ds_f1@5": 0.4787
+  },
+  {
+   "method_id": "e109_lab_tw5",
+   "name": "Lab colour · 5 s window change",
+   "segmenter": "Local change score + peaks",
+   "catch3_dataset": 0.6014,
+   "catch3_sheet": 0.5902,
+   "ds_f1@5": 0.5143
+  },
+  {
+   "method_id": "e109_pelt_lab_fixed_grid",
+   "name": "Lab colour · PELT (penalty grid)",
+   "segmenter": "Penalized segmentation",
+   "catch3_dataset": 0.4415,
+   "catch3_sheet": 0.378,
+   "ds_f1@5": 0.4612
+  },
+  {
+   "method_id": "e109_pmsc_color_w5",
+   "name": "PMSC · colour only, 5 s",
+   "segmenter": "Local change score + peaks",
+   "catch3_dataset": 0.599,
+   "catch3_sheet": 0.5878,
+   "ds_f1@5": 0.5124
+  },
+  {
+   "method_id": "e109_pmsc_full_no_persistence",
+   "name": "PMSC · 5 s, no smoothing",
+   "segmenter": "Local change score + peaks",
+   "catch3_dataset": 0.5656,
+   "catch3_sheet": 0.6732,
+   "ds_f1@5": 0.4906
+  },
+  {
+   "method_id": "e109_pmsc_full_w3",
+   "name": "PMSC · 3 s",
+   "segmenter": "Local change score + peaks",
+   "catch3_dataset": 0.5561,
+   "catch3_sheet": 0.6561,
+   "ds_f1@5": 0.4946
+  },
+  {
+   "method_id": "e109_pmsc_full_w5",
+   "name": "PMSC · 5 s",
+   "segmenter": "Local change score + peaks",
+   "catch3_dataset": 0.5561,
+   "catch3_sheet": 0.6561,
+   "ds_f1@5": 0.4886
+  },
+  {
+   "method_id": "e109_pmsc_full_w8",
+   "name": "PMSC · 8 s",
+   "segmenter": "Local change score + peaks",
+   "catch3_dataset": 0.5012,
+   "catch3_sheet": 0.5927,
+   "ds_f1@5": 0.4431
+  }
+ ],
+ "gemma_input_ablation": [
+  {
+   "method_id": "egemma_grouping_1fps",
+   "name": "Gemma · K-means grouping",
+   "crop_bf16_f1@5": 0.3584,
+   "full_fp32_f1@5": 0.3941
+  },
+  {
+   "method_id": "egemma_kts_1fps",
+   "name": "Gemma · KTS",
+   "crop_bf16_f1@5": 0.5598,
+   "full_fp32_f1@5": 0.5776
+  },
+  {
+   "method_id": "egemma_local_similarity_1fps",
+   "name": "Gemma · local similarity",
+   "crop_bf16_f1@5": 0.5757,
+   "full_fp32_f1@5": 0.55
+  },
+  {
+   "method_id": "egemma_tree_1fps",
+   "name": "Gemma · VideoTree",
+   "crop_bf16_f1@5": 0.5163,
+   "full_fp32_f1@5": 0.5321
+  },
+  {
+   "method_id": "egemma_window_change_1fps",
+   "name": "Gemma · window change",
+   "crop_bf16_f1@5": 0.5282,
+   "full_fp32_f1@5": 0.5519
+  },
+  {
+   "method_id": "ptt_flat_kmeans_ranked",
+   "name": "Gemma · K-means switches",
+   "crop_bf16_f1@5": 0.4214,
+   "full_fp32_f1@5": 0.4372
+  },
+  {
+   "method_id": "ptt_kmeans_tree",
+   "name": "Gemma · split tree (K-means)",
+   "crop_bf16_f1@5": 0.546,
+   "full_fp32_f1@5": 0.5302
+  },
+  {
+   "method_id": "ptt_l2_pelt_budget",
+   "name": "Gemma · PELT (L2)",
+   "crop_bf16_f1@5": 0.5641,
+   "full_fp32_f1@5": 0.5751
+  },
+  {
+   "method_id": "ptt_l2_tree",
+   "name": "Gemma · split tree (L2)",
+   "crop_bf16_f1@5": 0.5658,
+   "full_fp32_f1@5": 0.5678
+  },
+  {
+   "method_id": "ptt_rbf_pelt_budget",
+   "name": "Gemma · PELT (RBF)",
+   "crop_bf16_f1@5": 0.5686,
+   "full_fp32_f1@5": 0.5743
+  },
+  {
+   "method_id": "ptt_rbf_tree",
+   "name": "Gemma · split tree (RBF)",
+   "crop_bf16_f1@5": 0.5579,
+   "full_fp32_f1@5": 0.5776
+  },
+  {
+   "method_id": "ptt_twfinch",
+   "name": "Gemma · TW-FINCH",
+   "crop_bf16_f1@5": 0.5049,
+   "full_fp32_f1@5": 0.5264
+  },
+  {
+   "method_id": "ptt_visual_peaks",
+   "name": "Gemma · change peaks",
+   "crop_bf16_f1@5": 0.4728,
+   "full_fp32_f1@5": 0.4787
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+  "type": "object",
+  "properties": {
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "frame_id": {
+            "type": "string"
+          },
+          "visible_action": {
+            "type": "string"
+          },
+          "visible_state": {
+            "type": "string"
+          },
+          "term_codes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "ambiguity": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "frame_id",
+          "visible_action",
+          "visible_state",
+          "term_codes",
+          "confidence",
+          "ambiguity"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "label_ko": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "action",
+              "state"
+            ]
+          },
+          "definition_ko": {
+            "type": "string"
+          },
+          "evidence_frame_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "distinguish_from": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "uncertainty": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "label_ko",
+          "kind",
+          "definition_ko",
+          "evidence_frame_ids",
+          "distinguish_from",
+          "uncertainty"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "non_cooking_frame_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "coverage_note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "frames",
+    "candidates",
+    "non_cooking_frame_ids",
+    "coverage_note"
+  ],
+  "additionalProperties": false
+}

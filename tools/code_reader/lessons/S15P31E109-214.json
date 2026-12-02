@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-214",
+  "title": "How does a safe research report become an owner registry and honest OPS observation?",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-214",
+  "sources": {
+    "api": {
+      "path": "services/request-service/src/main/java/com/robotable/service/ResearchApi.java",
+      "sha256": "5e6f07854d86f879d8fddda0660f0ae11a66eaacce447c6f682de3a05f97f12c",
+      "start_line": 1,
+      "end_line": 31
+    },
+    "domain": {
+      "path": "services/request-service/src/main/java/com/robotable/service/ResearchDto.java",
+      "sha256": "163dace541af76785865dfc36156d883af1867e9bfed6b78e96fa226b665ca39",
+      "start_line": 1,
+      "end_line": 104
+    },
+    "registry": {
+      "path": "services/request-service/src/main/java/com/robotable/service/ResearchRegistry.java",
+      "sha256": "d0d9400a7ad42d874d97454776374ef2583a0d78efc3c5f1a9e0b352ad614793",
+      "start_line": 1,
+      "end_line": 119
+    },
+    "migration": {
+      "path": "services/request-service/src/main/resources/db/migration/V3__research_registry.sql",
+      "sha256": "e86c5d5f72a0c341c25bd82b9485354d9d74c6f9df76e608f22abf1b757a1a5a",
+      "start_line": 1,
+      "end_line": 74
+    },
+    "security": {
+      "path": "services/request-service/src/main/java/com/robotable/service/LocalSecurity.java",
+      "sha256": "fb48be5ff0a0650db24176f75cb7709e527029ded0f19d793639ad34da62c04d",
+      "start_line": 1,
+      "end_line": 54
+    },
+    "importer": {
+      "path": "services/request-service/scripts/import_research_observation.py",
+      "sha256": "5407b2598f60441cd8e9e2b989a0972c3ae42923e43c45c06b7b515e85a6a7d2",
+      "start_line": 1,
+      "end_line": 58
+    },
+    "tests": {
+      "path": "services/request-service/src/test/java/com/robotable/service/ResearchIntegrationTest.java",
+      "sha256": "774ea4b6a75a9608058577ab3a9eb5e5ea2aa8be36833ca6ee8178410c9e62b2",
+      "start_line": 1,
+      "end_line": 88
+    },
+    "contract": {
+      "path": "services/request-service/RESEARCH_API.md",
+      "sha256": "6a2ebcfcc778cb2884fd18613d6065d72e27d177812c9b70754a991a2c0b33c6",
+      "start_line": 1,
+      "end_line": 64
+    }
+  },
+  "steps": [
+    {
+      "id": "api",
+      "title": "1. Separate metadata routes and bounded input",
+      "source_ids": [
+        "api"
+      ],
+      "explanation": "Read only the declared byte limit before strict parsing. RESEARCH writes internal metadata; OPS only reads a safe projection.",
+      "question": "Can CUSTOMER call research draft APIs?",
+      "answer": "No. CUSTOMER, WORKER, OPS and RESEARCH remain separate roles.",
+      "input": "Pinned public source and closed typed contracts",
+      "output": "Verified local boundary",
+      "reason": "Preserve ownership, provenance and meaningful source clocks",
+      "next": [
+        "domain"
+      ]
+    },
+    {
+      "id": "domain",
+      "title": "2. Closed provenance and honest measurements",
+      "source_ids": [
+        "domain"
+      ],
+      "explanation": "Reject unknown/private fields, duplicate keys and unverifiable actual model claims. Keep nulls, source clocks and cumulative usage semantics.",
+      "question": "Does comparison_eligible prove model improvement?",
+      "answer": "No. It is a necessary condition identity gate; independent trust, matched metric boundaries and evaluation remain required.",
+      "input": "Pinned public source and closed typed contracts",
+      "output": "Verified local boundary",
+      "reason": "Preserve ownership, provenance and meaningful source clocks",
+      "next": [
+        "migration"
+      ]
+    },
+    {
+      "id": "migration",
+      "title": "3. Add research tables without changing media history",
+      "source_ids": [
+        "migration"
+      ],
+      "explanation": "V3 adds13 tables for campaign/run/hypothesis/config/version/metrics/usage/status/evidence/feedback/drafts. V1/V2 stay unchanged.",
+      "question": "Does this migration target the existing label DB?",
+      "answer": "No. It targets only the explicitly configured dedicated local service database.",
+      "input": "Pinned public source and closed typed contracts",
+      "output": "Verified local boundary",
+      "reason": "Preserve ownership, provenance and meaningful source clocks",
+      "next": [
+        "registry"
+      ]
+    },
+    {
+      "id": "registry",
+      "title": "4. Owner transactions, immutable groups and replay",
+      "source_ids": [
+        "registry"
+      ],
+      "explanation": "Derive owner from principal; compare digest on replay. An incompatible condition/method or older source timestamp rolls back the whole observation.",
+      "question": "Can a mismatched condition partially update the campaign?",
+      "answer": "No. The transaction rolls back observation and all normalized writes.",
+      "input": "Pinned public source and closed typed contracts",
+      "output": "Verified local boundary",
+      "reason": "Preserve ownership, provenance and meaningful source clocks",
+      "next": [
+        "security"
+      ]
+    },
+    {
+      "id": "security",
+      "title": "5. Preserve local role and origin boundaries",
+      "source_ids": [
+        "security"
+      ],
+      "explanation": "Local fixture identities have distinct roles. Production profile denies access and the existing exact-origin allowlist is unchanged.",
+      "question": "Does this grant deployment or production authentication?",
+      "answer": "No. This remains local-only fixture authentication.",
+      "input": "Pinned public source and closed typed contracts",
+      "output": "Verified local boundary",
+      "reason": "Preserve ownership, provenance and meaningful source clocks",
+      "next": [
+        "importer"
+      ]
+    },
+    {
+      "id": "importer",
+      "title": "6. Import only the approved safe observation",
+      "source_ids": [
+        "importer"
+      ],
+      "explanation": "Owner-operated CLI imports only body.observation with digest idempotency, exact loopback origin, no proxy or redirects. It never calls models.",
+      "question": "Are raw producer messages served through HTTP?",
+      "answer": "No. Private message siblings and source files are excluded.",
+      "input": "Pinned public source and closed typed contracts",
+      "output": "Verified local boundary",
+      "reason": "Preserve ownership, provenance and meaningful source clocks",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "7. Verify actual DB, HTTP and107s boundary",
+      "source_ids": [
+        "tests"
+      ],
+      "explanation": "Six focused tests use real isolated PostgreSQL and generated ffmpeg media. They verify roles, privacy, typedv2, recovery and unchanged60s finalize limit.",
+      "question": "Does a107s research draft become a finalized input?",
+      "answer": "No. Metadata has a separate domain; actual107s media finalize returns422.",
+      "input": "Pinned public source and closed typed contracts",
+      "output": "Verified local boundary",
+      "reason": "Preserve ownership, provenance and meaningful source clocks",
+      "next": [
+        "contract"
+      ]
+    },
+    {
+      "id": "contract",
+      "title": "8. Read actual results and remaining scope",
+      "source_ids": [
+        "contract"
+      ],
+      "explanation": "Read measured rollout preservation and observation evidence, clocks, quotas and separate draft semantics. Producer values are reported evidence, not independent model quality.",
+      "question": "What remains before customer AI-draft publication?",
+      "answer": "A separate owner/request/source-linked publication transition and CUSTOMER projection; internal storage is not publication.",
+      "input": "Pinned public source and closed typed contracts",
+      "output": "Verified local boundary",
+      "reason": "Preserve ownership, provenance and meaningful source clocks",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "limitations": [
+    "Local fixture identity only; no merge/EC2/deployment/CI authority.",
+    "Producer-reported evidence is not independently verified provider identity or semantic accuracy.",
+    "Internal RESEARCH draft storage is not CUSTOMER publication.",
+    "Existing media input60s cap and artifact1MiB remain distinct."
+  ],
+  "snapshot": {
+    "head": "2a335cbd2edee3e81e78f5d80024ddf20769c75c",
+    "dirty": false,
+    "digest": "1ea3ee5448d59addd499d22d428803d05b08e2fa4faa53111e762ebe89d737ea",
+    "mode": "worktree-file-hashes"
+  },
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-214",
+    "walkthrough_id": "S15P31E109-214",
+    "snapshot_digest": "1ea3ee5448d59addd499d22d428803d05b08e2fa4faa53111e762ebe89d737ea"
+  }
+}

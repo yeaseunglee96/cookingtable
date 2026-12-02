@@ -1,0 +1,340 @@
+{
+ "schema_version": "1.0",
+ "id": "S15P31E109-484",
+ "title": "리워드 포인트 앱 서버 구현 (V10·API·운영자·계정 삭제)",
+ "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-484",
+ "issues": [
+  {
+   "key": "S15P31E109-484",
+   "url": "https://ssafy.atlassian.net/browse/S15P31E109-484",
+   "relation": "implements"
+  },
+  {
+   "key": "S15P31E109-471",
+   "url": "https://ssafy.atlassian.net/browse/S15P31E109-471",
+   "relation": "design"
+  }
+ ],
+ "snapshot": {
+  "head": "9b53aba37ff5e49a649ecc5f4d27a1a01f7d98d4",
+  "dirty": false,
+  "digest": "d5e48874b254c40966b136f6558bfe0e122530930d545c3eccb1d4f9a9978886",
+  "mode": "commit-blob-hashes"
+ },
+ "sources": {
+  "migration": {
+   "path": "services/app-service/src/main/resources/db/migration/V10__reward.sql",
+   "sha256": "08907db9321838971d7e9a0199c3c3e8e6966c30ad678f70d15db21389f9761c",
+   "start_line": 1,
+   "end_line": 27
+  },
+  "submit": {
+   "path": "services/app-service/src/main/java/com/robotable/app/RewardApi.java",
+   "sha256": "b72558b66ee037bc97ffe3d29d37ce4523689d0d25ce3fd2c85d12d0c02c46d4",
+   "start_line": 73,
+   "end_line": 102
+  },
+  "facts": {
+   "path": "services/app-service/src/main/java/com/robotable/app/VideoFacts.java",
+   "sha256": "7f6b8ea084e86c12bdfd0fdfa6e576f1dba7ffa010aaec89a8c245e7fda75f03",
+   "start_line": 16,
+   "end_line": 53
+  },
+  "refusal": {
+   "path": "services/app-service/src/main/java/com/robotable/app/Reward.java",
+   "sha256": "fedcd5e066432d4322f11f66dc3b8abb0b77c279ea6901f493394c79b662f456",
+   "start_line": 76,
+   "end_line": 101
+  },
+  "payout": {
+   "path": "services/app-service/src/main/java/com/robotable/app/RewardApi.java",
+   "sha256": "b72558b66ee037bc97ffe3d29d37ce4523689d0d25ce3fd2c85d12d0c02c46d4",
+   "start_line": 104,
+   "end_line": 140
+  },
+  "admin-auth": {
+   "path": "services/app-service/src/main/java/com/robotable/app/Caller.java",
+   "sha256": "dfe209d9a198a9ad9b0c3506e76ca0a5fdd541833266eceb9148dc646a079131",
+   "start_line": 54,
+   "end_line": 84
+  },
+  "approve": {
+   "path": "services/app-service/src/main/java/com/robotable/app/RewardAdmin.java",
+   "sha256": "ea09c16396ca210cfdb34de0dc26338a0f463ac4d8281b417e5bd13db5b41059",
+   "start_line": 74,
+   "end_line": 115
+  },
+  "jobs": {
+   "path": "services/app-service/src/main/java/com/robotable/app/RewardJobs.java",
+   "sha256": "0a775d208efa30d1b10461feecc2efdcb36bc63d57a7348cbcfd394b1f6805d0",
+   "start_line": 26,
+   "end_line": 87
+  },
+  "delete": {
+   "path": "services/app-service/src/main/java/com/robotable/app/AppApi.java",
+   "sha256": "3b92b7ae5c7dd692e843d70ea381df320f41cbcbcb9bc9dd990a1c931a349129",
+   "start_line": 205,
+   "end_line": 243
+  },
+  "tests": {
+   "path": "services/app-service/src/test/java/com/robotable/app/RewardIntegrationTest.java",
+   "sha256": "b32dc0e88a6bf728477b9df9e52b34ca4b2ce75177cf6f24c3dc378c9ec7a078",
+   "start_line": 159,
+   "end_line": 203
+  }
+ },
+ "steps": [
+  {
+   "id": "migration",
+   "title": "V10: 검증한 설계를 그대로 마이그레이션으로",
+   "source_ids": [
+    "migration"
+   ],
+   "explanation": "V10__reward.sql은 S15P31E109-471에서 PGlite·PostgreSQL 16으로 검증한 schema.sql과 본문이 같고 머리말만 다릅니다. reward 스키마의 테이블·함수가 지급 규칙(관문, 예산, 원장 추가만, 출금 상태 전이)을 지키고, Java는 함수를 부르고 응답만 만듭니다.",
+   "input": "app-service V1~V9",
+   "output": "reward 스키마(테이블 9, 함수 8, 대사 뷰)",
+   "reason": "돈이 걸린 규칙을 앱 서버 코드와 DB에 나눠 두면 어긋날 수 있어서, 규칙은 DB 한 곳에 두었습니다.",
+   "question": "기능을 켜지 않아도 V10이 적용되나요?",
+   "answer": "네. 표와 함수는 만들어지지만 app.reward.enabled=false(기본)이면 모든 리워드 API가 503 rewards_closed로 답해서 아무 행도 생기지 않습니다.",
+   "next": [
+    "submit"
+   ]
+  },
+  {
+   "id": "submit",
+   "title": "제출: 앱이 아니라 서버가 본 영상으로 판정",
+   "source_ids": [
+    "submit"
+   ],
+   "explanation": "POST /rewards/submissions는 client_id로 내 기록과 request_id를 찾습니다. 같은 기록에 살아 있는 제출이 있으면 그것을 돌려줍니다. 업로드가 없으면 422 upload_required, 열린 캠페인이 없으면 409입니다. VideoFacts로 영상 sha256과 길이를 받은 뒤 reward.submit을 부르고, 관문 6개 결과와 함께 답합니다.",
+   "input": "client_id, 로그인",
+   "output": "submission_id, state(in_review / screened_out), checks",
+   "reason": "앱이 보낸 해시·길이를 믿으면 리워드를 조작할 수 있어서, 서버가 request-service에서 직접 읽습니다.",
+   "question": "같은 영상을 동시에 두 사람이 내면?",
+   "answer": "DB 부분 유니크 인덱스가 하나만 통과시키고, 다른 하나는 DuplicateKeyException이 되어 Reward.refusal이 409 duplicate_video로 바꿉니다.",
+   "next": [
+    "facts"
+   ]
+  },
+  {
+   "id": "facts",
+   "title": "VideoFacts: request-service에 사용자 토큰을 그대로 전달",
+   "source_ids": [
+    "facts"
+   ],
+   "explanation": "두 서비스는 DB가 따로라 SQL로 읽을 수 없습니다. GET /api/v1/requests/{id}를 호출하면서 받은 Authorization 헤더를 그대로 넘깁니다. 로그인 토큰의 aud에 robotable-app과 robotable-request가 함께 있어서 request-service가 소유자를 직접 확인합니다. 성공 상태가 아니면 409 analysis_not_finished, 남의 요청이면 403입니다.",
+   "input": "request_id, Authorization",
+   "output": "sha256, duration_s",
+   "reason": "서버끼리 쓸 별도 비밀을 새로 만들지 않고, 이미 있는 소유권 검사를 재사용했습니다.",
+   "question": "request-service가 꺼져 있으면?",
+   "answer": "연결 실패는 502 request_service_unreachable로 답하고 제출 행은 만들지 않습니다. 사용자는 나중에 다시 내면 됩니다.",
+   "next": [
+    "refusal"
+   ]
+  },
+  {
+   "id": "refusal",
+   "title": "DB의 거절을 앱이 읽을 수 있는 코드로",
+   "source_ids": [
+    "refusal"
+   ],
+   "explanation": "함수가 RAISE한 문구(insufficient points, budget exhausted 등)는 우리가 쓴 문장이라 그대로 비교합니다. 표의 CHECK 위반은 서버 언어 설정에 따라 문구가 한국어로 바뀌므로 SQLSTATE 23514로 판정해 422 rule_violation으로 답합니다. 시험 중 실제로 한국어 메시지 때문에 500이 났던 것을 이렇게 고쳤습니다.",
+   "input": "DataAccessException",
+   "output": "HTTP 상태와 {error: 코드}",
+   "reason": "앱이 오류 문장을 해석하지 않고 코드로 안내 문구를 고를 수 있게 하려는 것입니다.",
+   "question": "모르는 DB 오류는 어떻게 되나요?",
+   "answer": "그대로 다시 던져 500이 됩니다. 알지 못하는 실패를 정상 거절처럼 숨기지 않습니다.",
+   "next": [
+    "payout"
+   ]
+  },
+  {
+   "id": "payout",
+   "title": "출금 계좌와 출금 요청",
+   "source_ids": [
+    "payout"
+   ],
+   "explanation": "PUT /rewards/payout-method는 계좌번호·예금주를 AES-GCM으로 봉인해 저장하고, 계좌가 바뀌면 verified_at을 비워 다시 확인받게 합니다. POST /rewards/payouts는 Idempotency-Key 헤더가 필수이고 reward.request_payout이 잔액 잠금·차감·출금 행을 한 번에 처리합니다. 같은 키로 다른 금액을 보내면 409 idempotency_key_reused입니다.",
+   "input": "은행 코드·계좌·예금주 / 금액·멱등키",
+   "output": "확인 상태 / payout_id, state=requested",
+   "reason": "계좌 정보는 평문으로 남기지 않고, 재전송으로 두 번 출금되지 않게 하려는 것입니다.",
+   "question": "출금 요청 뒤에 계좌를 바꾸면?",
+   "answer": "송금 작업이 보내기 직전에 계좌·성인 확인을 다시 보고, 확인이 비어 있으면 payout_method_unverified로 실패 처리해 포인트를 돌려줍니다.",
+   "next": [
+    "admin-auth"
+   ]
+  },
+  {
+   "id": "admin-auth",
+   "title": "운영자: 로그인 토큰의 ADMIN 역할",
+   "source_ids": [
+    "admin-auth"
+   ],
+   "explanation": "@Caller.Admin 파라미터는 prod-jwt에서 ProdJwt.admin으로 roles에 ADMIN이 있는지 봅니다(팀 공용 관리자 로그인, S15P31E109-284). dev-header 로컬 시험에서는 app.dev-admin-owners 목록에 있는 X-Owner-Id만 운영자입니다. 결과 값 admin:<owner_id>가 원장·운영 기록의 실행자로 남습니다.",
+   "input": "Authorization 또는 X-Owner-Id",
+   "output": "admin:<owner_id> 또는 401/403",
+   "reason": "별도 관리자 비밀번호를 새로 만들지 않고 이미 있는 로그인·역할을 썼습니다.",
+   "question": "일반 사용자가 운영자 API를 부르면?",
+   "answer": "로그인은 맞으니 401이 아니라 403입니다. 통합 시험과 ProdJwtTest.onlyTheAdminRoleIsAnOperator로 확인했습니다.",
+   "next": [
+    "approve"
+   ]
+  },
+  {
+   "id": "approve",
+   "title": "운영자 결정과 수동 확인 기록",
+   "source_ids": [
+    "approve"
+   ],
+   "explanation": "승인·거절·회수는 reward.approve/reject/revoke를 그대로 부릅니다. 계좌·성인 확인은 본인인증 연동 전까지 운영자가 사유와 함께 기록하며, admin_action에 남습니다.",
+   "input": "submission_id / user_id·사유",
+   "output": "적립 포인트 / 확인 상태",
+   "reason": "실제 본인인증 상품이 정해지기 전에도 흐름 전체를 시험하고 운영할 수 있게 하려는 것입니다.",
+   "question": "확인 기록은 나중에 실제 본인인증으로 바뀌나요?",
+   "answer": "네. verified_at·adult_verified_at을 채우는 주체만 바뀌고 출금 규칙(둘 다 있어야 출금)은 그대로입니다.",
+   "next": [
+    "jobs"
+   ]
+  },
+  {
+   "id": "jobs",
+   "title": "매일 보류 해제와 1분마다 송금",
+   "source_ids": [
+    "jobs"
+   ],
+   "explanation": "releaseDue는 reward.release_due를 부릅니다. sendApproved는 승인된 출금을 approved→sending으로 먼저 바꾼 뒤 지급사에 보내고, 결과로 paid 또는 failed로 바꿉니다. failed는 같은 트랜잭션에서 포인트를 돌려줍니다. 지급사는 mock뿐이고 기본값 none이면 아무것도 보내지 않습니다. 지급사 호출이 예외로 끝나면 sending으로 남겨 대사 화면에 보이게 합니다.",
+   "input": "승인된 출금",
+   "output": "paid / failed, 보낸 건수",
+   "reason": "송금은 외부 시스템이라 결과가 늦거나 유실될 수 있어, 먼저 sending으로 선점하고 출금 id를 지급사 멱등키로 씁니다.",
+   "question": "서버가 sending 상태에서 죽으면?",
+   "answer": "그 출금은 sending에 남고 /admin/rewards/reconcile의 stuck_sending에 나옵니다. 실제 지급사를 붙일 때 출금 id로 결과를 다시 조회하는 절차가 필요합니다(아직 없음).",
+   "next": [
+    "delete"
+   ]
+  },
+  {
+   "id": "delete",
+   "title": "계정 삭제: 지급 근거는 남기고 이름은 지운다",
+   "source_ids": [
+    "delete"
+   ],
+   "explanation": "리워드 기록이 없으면 예전처럼 전부 지웁니다. 있으면 진행 중 출금이 있을 때 409로 멈추고, 아니면 원장·제출과 그 기록(동의 이력 포함)은 남깁니다. 닉네임·owner_id·기록 이름은 deleted-…로 바꾸고 계좌는 지웁니다. 그래서 같은 로그인으로 새 빈 계정을 만들 수 있습니다.",
+   "input": "로그인",
+   "output": "204 / 409",
+   "reason": "471 시험에서 리워드 기록이 있으면 기존 DELETE가 외래 키에 막히는 것을 확인했고, 지급 기록은 보존이 필요할 수 있어서입니다.",
+   "question": "남은 포인트는 어떻게 되나요?",
+   "answer": "잔액 행은 남지만 계정에 다시 들어올 방법이 없으므로 사실상 소멸합니다. 약관에 탈퇴 시 미출금 포인트 처리를 적어야 합니다(LEGAL_TAX.md 6절).",
+   "next": [
+    "tests"
+   ]
+  },
+  {
+   "id": "tests",
+   "title": "통합 시험이 확인하는 것",
+   "source_ids": [
+    "tests"
+   ],
+   "explanation": "내장 PostgreSQL 16과 가짜 request-service로 실제 HTTP를 보냅니다. 운영자 권한, 50,000P 초과 캠페인 거절, 서버가 본 영상으로 하는 관문 판정, 승인 두 번에도 한 번 적립, 계좌·성인 확인 없이는 출금 불가, 같은 멱등키는 같은 출금, 송금 실패 시 한 번만 되돌림, 대사 일치, 계정 삭제 가명 처리를 봅니다.",
+   "input": "mvnw test",
+   "output": "전체 55/55 (리워드 8, 운영자 판정 단위 2 포함)",
+   "reason": "돈과 계정 삭제가 걸린 변경이라 기존 시험 45개와 함께 매번 돌릴 수 있게 했습니다.",
+   "question": "이 시험이 확인하지 않는 것은?",
+   "answer": "실제 지급사·본인인증, 실제 request-service와의 연결, 운영 PostgreSQL 권한(reward 스키마 생성), 동시 요청 부하는 시험하지 않았습니다. DB 동시성은 471에서 PostgreSQL 두 연결로 따로 확인했습니다.",
+   "next": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "submit",
+   "to": "facts",
+   "kind": "calls",
+   "source_ids": [
+    "submit",
+    "facts"
+   ],
+   "explanation": "RewardApi.submit이 VideoFacts.of를 부릅니다."
+  },
+  {
+   "from": "facts",
+   "to": "submit",
+   "kind": "http",
+   "source_ids": [
+    "facts"
+   ],
+   "explanation": "GET request-service /api/v1/requests/{id}"
+  },
+  {
+   "from": "submit",
+   "to": "migration",
+   "kind": "calls",
+   "source_ids": [
+    "submit",
+    "migration"
+   ],
+   "explanation": "SELECT reward.submit(...)"
+  },
+  {
+   "from": "submit",
+   "to": "refusal",
+   "kind": "calls",
+   "source_ids": [
+    "submit",
+    "refusal"
+   ],
+   "explanation": "DB 거절을 Reward.refusal로 바꿉니다."
+  },
+  {
+   "from": "payout",
+   "to": "refusal",
+   "kind": "calls",
+   "source_ids": [
+    "payout",
+    "refusal"
+   ],
+   "explanation": "출금 거절 코드 변환"
+  },
+  {
+   "from": "approve",
+   "to": "admin-auth",
+   "kind": "data_flow",
+   "source_ids": [
+    "approve",
+    "admin-auth"
+   ],
+   "explanation": "@Caller.Admin 값이 실행자로 기록됩니다."
+  },
+  {
+   "from": "approve",
+   "to": "jobs",
+   "kind": "calls",
+   "source_ids": [
+    "approve",
+    "jobs"
+   ],
+   "explanation": "운영자 즉시 실행 API가 RewardJobs를 부릅니다."
+  },
+  {
+   "from": "delete",
+   "to": "migration",
+   "kind": "data_flow",
+   "source_ids": [
+    "delete",
+    "migration"
+   ],
+   "explanation": "reward 표를 보고 삭제 방식을 고릅니다."
+  }
+ ],
+ "action": {
+  "type": "code_reading.open",
+  "method": "GET",
+  "href": "/read/S15P31E109-484",
+  "walkthrough_id": "S15P31E109-484",
+  "snapshot_digest": "d5e48874b254c40966b136f6558bfe0e122530930d545c3eccb1d4f9a9978886"
+ },
+ "limitations": [
+  "실제 지급사·본인인증은 연결하지 않았습니다. 지급사는 mock만 있고 기본값 none입니다.",
+  "실제 request-service와 붙여 보지 않았습니다. 시험은 같은 응답 모양을 내는 가짜 서버로 했습니다.",
+  "운영 DB 계정(robotable_app)이 V10의 CREATE SCHEMA reward를 실행할 수 있는지는 운영 서버에서 확인하지 않았습니다(postgres-setup.sql은 DB CREATE 권한을 줌).",
+  "법·세무 자문 전이라 실제 돈을 보내면 안 됩니다."
+ ]
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>홈 5060안 반응형</title>
+<!-- Responsive 5060 home mock. Variants by URL: ?wide=one|two (inner screen 600px+), ?nav=bottom|rail (840px+).
+     Breakpoints follow Android window size classes: compact <600, medium 600-839, expanded >=840 (dp).
+     Type sizes are fixed in dp and never shrink with width; only layout changes. -->
+<style>
+@font-face{font-family:"Pretendard";src:url(../assets/PretendardVariable.woff2) format("woff2");font-weight:100 900}
+:root{--bg:#fbf7f3;--card:#fff;--sunk:#f4eee8;--ink:#2b1d14;--ink2:#5e4a3f;--line:#ede3da;--brand:#c9440d;--brandSoft:#fdece2;--pad:20px;--tabH:84px}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+button,a{font-family:inherit;color:inherit;text-decoration:none}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard",sans-serif;word-break:keep-all;overflow:hidden}
+.app{height:100%;display:flex;flex-direction:column}
+.main{flex:1;overflow:auto;padding:14px var(--pad) 16px}
+.inner{max-width:560px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;height:48px}
+.top img{height:34px}
+.bell{width:48px;height:48px;border:0;background:none;font-size:22px}
+h1{font-size:29px;line-height:1.3;letter-spacing:-.6px;margin:12px 0 8px}
+.pts{font-size:18px;font-weight:600;color:var(--ink2);margin:0 0 16px}.pts b{color:var(--brand)}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px;position:relative}
+.cta p{margin:0;font-size:19px;font-weight:600;line-height:1.45;padding-right:84px;min-height:84px}
+.cta img{position:absolute;right:12px;top:10px;width:74px}
+.go{height:64px;border-radius:16px;background:var(--brand);color:#fff;font-size:21px;font-weight:700;border:0;width:100%}
+.alt{height:48px;font-size:17px;font-weight:600;color:var(--ink2);border:0;background:none;width:100%}
+.mission{margin-top:8px;min-height:64px;border-radius:16px;background:var(--brandSoft);display:flex;align-items:center;padding:0 18px;font-size:18px;font-weight:600;justify-content:space-between;gap:10px}
+.mission b{color:var(--brand);white-space:nowrap}
+h2{font-size:20px;margin:22px 0 4px;display:flex;justify-content:space-between;align-items:center}
+h2 a{font-size:16px;font-weight:600;color:var(--ink2);min-height:48px;display:flex;align-items:center}
+.rec{display:flex;align-items:center;gap:14px;min-height:76px;border-bottom:1px solid var(--line)}
+.rec i{width:56px;height:56px;border-radius:14px;background:var(--sunk);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px;flex:none}
+.rec b{display:block;font-size:19px}.rec span{font-size:16px;color:var(--ink2)}
+.rec.more{display:none}
+.rank{display:none !important}body.rankhome .rank{display:flex !important}
+.tabs{height:var(--tabH);background:#fff;border-top:1px solid var(--line);display:flex;flex:none}
+.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:var(--ink2);gap:2px;min-width:0}
+.tabs a.on{color:var(--brand)}
+.tabs a.cap{color:#fff;background:var(--brand);margin:10px 12px;border-radius:16px;flex:.9}
+.tabs a span{font-size:24px;line-height:1}
+
+/* compact, narrow (Galaxy S base 360): slightly smaller side padding, type unchanged */
+@media (max-width:370px){:root{--pad:16px}.cta p{padding-right:70px}.cta img{width:62px}}
+/* short screens (Fold cover 10:16, ~751 tall): keep the record button above the fold */
+@media (max-height:780px) and (max-width:599px){
+  h1{font-size:27px;margin:6px 0 6px}.pts{margin-bottom:12px}.cta{padding:16px;gap:10px}.cta p{min-height:0}
+  .main{padding-top:8px}h2{margin-top:14px}}
+/* medium+ (Fold inner 600+): two variants */
+@media (min-width:600px){
+  .rec.more{display:flex}
+  body.one .inner{max-width:600px}
+  body.one h1{font-size:32px}
+  body.two .inner{max-width:none;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+  body.two .top{grid-column:1/-1}
+  body.two .right h2{margin-top:6px}
+}
+/* expanded (Fold inner landscape 840+): optional left rail instead of the bottom bar */
+@media (min-width:840px){
+  body.rail .app{flex-direction:row-reverse}
+  body.rail .tabs{flex-direction:column;width:112px;height:auto;border-top:0;border-right:1px solid var(--line);padding:16px 0}
+  body.rail .tabs a{flex:none;height:84px}
+  body.rail .tabs a.cap{height:88px;margin:12px 14px}
+  body.two .inner{max-width:1040px}
+}
+</style></head><body>
+<div class="app">
+<div class="main"><div class="inner">
+  <div class="top"><img src="logo.png" alt="쿠킹테이블"><button class="bell" aria-label="알림">🔔</button></div>
+  <div class="left">
+    <h1>오늘은 무엇을<br>만드세요?</h1>
+    <p class="pts" data-pt="home">모은 포인트 <b>1,250P</b> · 오늘 찍으면 <b>+100P</b></p>
+    <div class="cta"><img src="chef-happy.png" alt=""><p>휴대폰을 세워 두고<br>평소처럼 요리하세요</p>
+      <button class="go">▶ 요리 찍기 시작</button></div>
+    <button class="alt">찍어 둔 영상 올리기 ›</button>
+    <a class="mission" role="button">이번 주: 고기 볶음 1번 찍기 <b data-pt="mission">+200P</b></a>
+    <a class="mission rank" role="button" style="background:#fff;border:1px solid var(--line)">이번 주 순위 <b>5위</b></a>
+  </div>
+  <div class="right">
+    <h2>최근 기록 <a href="#">전체 보기 ›</a></h2>
+    <a class="rec" role="button"><i>🍲</i><div><b>된장찌개</b><span>4단계 · 11월 6일</span></div></a>
+    <a class="rec" role="button"><i>🍳</i><div><b>계란말이</b><span>3단계 · 11월 5일</span></div></a>
+    <a class="rec more" role="button"><i>🥔</i><div><b>감자조림</b><span>3단계 · 11월 3일</span></div></a>
+  </div>
+</div></div>
+<nav class="tabs"><a class="on" href="#"><span>⌂</span>홈</a><a href="#"><span>☰</span>기록장</a><a href="#"><span>◎</span>둘러보기</a><a href="#" class="cap"><span>▶</span>찍기</a></nav>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+document.body.classList.add(q.get('wide') || 'two', q.get('nav') === 'rail' ? 'rail' : 'bottom');
+if (q.get('rank') === 'home') document.body.classList.add('rankhome');
+</script>
+<script src="opts.js"></script>
+</body></html>

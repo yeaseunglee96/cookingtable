@@ -1,0 +1,297 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-839",
+  "title": "영상 길이에 비례하는 포인트(1시간 1,000p)를 원화와 다른 장부에 쌓는 경로",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-839",
+  "snapshot": {
+    "head": "c6d6362befb14a1c4f9a4e35c762cb3db64f9ee6",
+    "dirty": false,
+    "digest": "603b9ba2248698a4665fe2ec7e03926ccbbc90c25a8fa385b900439c7d3ce802",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "campaign": {
+      "path": "services/app-service/src/main/resources/db/migration/V52__time_points.sql",
+      "sha256": "e9498f61af368e133913a3f3687309caf202675bf89bb284f36a0b8c47b3fe0f",
+      "start_line": 20,
+      "end_line": 44
+    },
+    "ledger": {
+      "path": "services/app-service/src/main/resources/db/migration/V52__time_points.sql",
+      "sha256": "e9498f61af368e133913a3f3687309caf202675bf89bb284f36a0b8c47b3fe0f",
+      "start_line": 73,
+      "end_line": 97
+    },
+    "approve": {
+      "path": "services/app-service/src/main/resources/db/migration/V52__time_points.sql",
+      "sha256": "e9498f61af368e133913a3f3687309caf202675bf89bb284f36a0b8c47b3fe0f",
+      "start_line": 120,
+      "end_line": 144
+    },
+    "release": {
+      "path": "services/app-service/src/main/resources/db/migration/V52__time_points.sql",
+      "sha256": "e9498f61af368e133913a3f3687309caf202675bf89bb284f36a0b8c47b3fe0f",
+      "start_line": 178,
+      "end_line": 202
+    },
+    "api": {
+      "path": "services/app-service/src/main/java/com/robotable/app/RewardApi.java",
+      "sha256": "133c91230a90c1b4be5d161836ee1594aa05c8ebc9fa47046c90280a9d332848",
+      "start_line": 99,
+      "end_line": 123
+    },
+    "admin": {
+      "path": "services/app-service/src/main/java/com/robotable/app/RewardAdmin.java",
+      "sha256": "6245985c4e25a56e3872b418a9dcf7ada642c68fca99f32dc2782498e7e7d468",
+      "start_line": 52,
+      "end_line": 76
+    },
+    "app": {
+      "path": "apps/cooking_app/src/lib/timepoints.ts",
+      "sha256": "252ae57dd91dc9980c31109a24f9258426ea8fc42a78251a2c31b0e91b4c219b",
+      "start_line": 26,
+      "end_line": 50
+    },
+    "screen": {
+      "path": "apps/cooking_app/src/app/points.tsx",
+      "sha256": "3ced8d95902387853eb4ce08431f9120f51eebf412db5fc717587accb36ca385",
+      "start_line": 32,
+      "end_line": 56
+    },
+    "tests": {
+      "path": "services/app-service/src/test/java/com/robotable/app/TimePointsIntegrationTest.java",
+      "sha256": "0eb2255f035c1f893ebb8ce46c2db4e3724a6e2be66f4eb9a7af1108d30b8e46",
+      "start_line": 125,
+      "end_line": 149
+    }
+  },
+  "steps": [
+    {
+      "id": "campaign",
+      "title": "1. 캠페인에 금액 방식 칸을 더한다",
+      "source_ids": [
+        "campaign"
+      ],
+      "explanation": "reward_unit(won_per_video / points_per_hour)과 points_per_hour, points_spent를 더한다. 기존 캠페인은 기본값 won_per_video라 그대로다. 시간 비례 캠페인은 base_points·step_bonus가 0이어야 하고 budget은 포인트 상한이다.",
+      "input": "기존 reward.campaign 행",
+      "output": "금액 방식이 고정된 캠페인",
+      "reason": "원화가 움직이지 않는 캠페인을 DB 제약으로 보장한다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "금액 방식이 고정된 캠페인",
+      "next": [
+        "ledger"
+      ]
+    },
+    {
+      "id": "ledger",
+      "title": "2. 원화와 다른 포인트 장부",
+      "source_ids": [
+        "ledger"
+      ],
+      "explanation": "point_account(pending·confirmed)와 행 추가만 되는 point_ledger를 새로 만든다. 출금·이전 종류는 없다.",
+      "input": "없음(새 표)",
+      "output": "사람별 포인트 잔액과 이동 기록",
+      "reason": "원화 장부 reward.account·reward.ledger와 섞이지 않게 한다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "사람별 포인트 잔액과 이동 기록",
+      "next": [
+        "approve"
+      ]
+    },
+    {
+      "id": "approve",
+      "title": "3. 승인 때 영상 길이로 포인트 계산",
+      "source_ids": [
+        "approve"
+      ],
+      "explanation": "시간 비례 캠페인이면 reward.time_points(duration_s, points_per_hour) = round(초 × 비율 / 3600, 6)을 point_ledger에 적립하고 submission.time_points에 남긴다. 원화 캠페인은 V11 본문 그대로 간다.",
+      "input": "심사 중 제출(duration_s는 서버가 request-service에서 옮겨 적은 길이)",
+      "output": "time_points, 캠페인 points_spent",
+      "reason": "21분 영상은 350p가 된다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "time_points, 캠페인 points_spent",
+      "next": [
+        "release"
+      ]
+    },
+    {
+      "id": "release",
+      "title": "4. 보류가 끝나면 확정, 동의 철회면 회수",
+      "source_ids": [
+        "release"
+      ],
+      "explanation": "V37 본문에 갈래 하나를 더한다. 시간 비례 제출은 pending → confirmed로 옮기고, 학습 동의가 철회됐으면 revoke가 포인트와 캠페인 사용량을 돌려놓는다.",
+      "input": "승인 뒤 hold_days가 지난 제출",
+      "output": "확정 포인트 또는 회수",
+      "reason": "원화와 같은 보류·회수 규칙을 따른다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "확정 포인트 또는 회수",
+      "next": [
+        "api"
+      ]
+    },
+    {
+      "id": "api",
+      "title": "5. 앱이 받는 포인트 요약",
+      "source_ids": [
+        "api"
+      ],
+      "explanation": "GET /rewards/me 에 time_points{pending, confirmed, video_seconds, exchange_rate:null}을 더하고, 제출 행마다 duration_s·time_points·reward_unit을 붙인다.",
+      "input": "로그인한 사용자",
+      "output": "JSON time_points",
+      "reason": "환산 비율은 아직 없으므로 null로 명시한다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "JSON time_points",
+      "next": [
+        "admin"
+      ]
+    },
+    {
+      "id": "admin",
+      "title": "6. 운영자가 시간 비례 캠페인을 만든다",
+      "source_ids": [
+        "admin"
+      ],
+      "explanation": "POST /admin/rewards/campaigns 에 reward_unit=points_per_hour를 주면 base_points 없이 만들고 비율은 기본 1000이다. 승인 응답은 points(원)와 time_points(p)를 따로 준다.",
+      "input": "운영자 요청 본문",
+      "output": "캠페인 행, 승인 결과",
+      "reason": "편당 원 캠페인을 만드는 기존 요청은 그대로 동작한다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "캠페인 행, 승인 결과",
+      "next": [
+        "app"
+      ]
+    },
+    {
+      "id": "app",
+      "title": "7. 앱이 p로만 보여 주는 셈",
+      "source_ids": [
+        "app"
+      ],
+      "explanation": "서버와 같은 셈으로 미리보기를 만들고, 화면에는 반올림한 p만 쓴다. TIME_POINTS_DESIGN 한 줄로 디자인 안 A·B·C를 바꾼다.",
+      "input": "/rewards/me 응답",
+      "output": "요약·내역 줄·안내 문구",
+      "reason": "원(₩) 표시와 받기 버튼은 시간 비례 포인트에 붙지 않는다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "요약·내역 줄·안내 문구",
+      "next": [
+        "screen"
+      ]
+    },
+    {
+      "id": "screen",
+      "title": "8. 내 포인트 화면",
+      "source_ids": [
+        "screen"
+      ],
+      "explanation": "시간 비례 포인트가 있으면 요약·환산 미정 안내·영상별 내역을 그린다. 원화가 남은 사람만 기존 원화 카드와 받기를 계속 본다.",
+      "input": "요약 값",
+      "output": "화면",
+      "reason": "진행 중 모집(원) 사용자의 화면은 바뀌지 않는다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "화면",
+      "next": [
+        "tests"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "9. 서버 시험",
+      "source_ids": [
+        "tests"
+      ],
+      "explanation": "임시 PostgreSQL에서 실제 HTTP로 21분=350p, 125.5초=34.861111p, 동의 철회 회수, 포인트 상한, 원화 장부 무변화, 대사 정상을 확인한다.",
+      "input": "가짜 request-service가 알려 준 영상 길이",
+      "output": "통과/실패",
+      "reason": "기존 원화 시험(RewardIntegrationTest 등)도 그대로 돌린다.",
+      "question": "이 단계에서 어떤 값이 다음 단계로 넘어가나요?",
+      "answer": "통과/실패",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "campaign",
+      "to": "ledger",
+      "kind": "data_flow",
+      "source_ids": [
+        "campaign"
+      ],
+      "explanation": "캠페인에 금액 방식 칸을 더한다의 결과가 원화와 다른 포인트 장부로 이어진다."
+    },
+    {
+      "from": "ledger",
+      "to": "approve",
+      "kind": "data_flow",
+      "source_ids": [
+        "ledger"
+      ],
+      "explanation": "원화와 다른 포인트 장부의 결과가 승인 때 영상 길이로 포인트 계산로 이어진다."
+    },
+    {
+      "from": "approve",
+      "to": "release",
+      "kind": "data_flow",
+      "source_ids": [
+        "approve"
+      ],
+      "explanation": "승인 때 영상 길이로 포인트 계산의 결과가 보류가 끝나면 확정, 동의 철회면 회수로 이어진다."
+    },
+    {
+      "from": "release",
+      "to": "api",
+      "kind": "data_flow",
+      "source_ids": [
+        "release"
+      ],
+      "explanation": "보류가 끝나면 확정, 동의 철회면 회수의 결과가 앱이 받는 포인트 요약로 이어진다."
+    },
+    {
+      "from": "api",
+      "to": "admin",
+      "kind": "data_flow",
+      "source_ids": [
+        "api"
+      ],
+      "explanation": "앱이 받는 포인트 요약의 결과가 운영자가 시간 비례 캠페인을 만든다로 이어진다."
+    },
+    {
+      "from": "admin",
+      "to": "app",
+      "kind": "data_flow",
+      "source_ids": [
+        "admin"
+      ],
+      "explanation": "운영자가 시간 비례 캠페인을 만든다의 결과가 앱이 p로만 보여 주는 셈로 이어진다."
+    },
+    {
+      "from": "app",
+      "to": "screen",
+      "kind": "data_flow",
+      "source_ids": [
+        "app"
+      ],
+      "explanation": "앱이 p로만 보여 주는 셈의 결과가 내 포인트 화면로 이어진다."
+    },
+    {
+      "from": "screen",
+      "to": "tests",
+      "kind": "data_flow",
+      "source_ids": [
+        "screen"
+      ],
+      "explanation": "내 포인트 화면의 결과가 서버 시험로 이어진다."
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-839",
+    "walkthrough_id": "S15P31E109-839",
+    "snapshot_digest": "603b9ba2248698a4665fe2ec7e03926ccbbc90c25a8fa385b900439c7d3ce802"
+  },
+  "limitations": [
+    "임시 DB 시험과 앱 단위 시험에 근거한 설명이다. 운영 DB에 V52를 적용하지 않았고, APK·실기기 화면은 확인하지 않았다.",
+    "디자인 안은 사용자가 11/16에 골랐다(요약 C, 내역 A, 안내 B, 신청 C)."
+  ]
+}

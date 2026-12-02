@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HSV 이후의 자동 라벨링 방법론</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#20272a;font-family:system-ui,"Malgun Gothic",sans-serif;line-height:1.7;letter-spacing:0}main{max-width:1080px;margin:auto;padding:24px}h1{font-size:27px;line-height:1.35}h2{font-size:21px;margin-top:0}h3{font-size:17px}p{max-width:950px}a{color:#006a63;overflow-wrap:anywhere}section{padding:26px 0;border-bottom:1px solid #d8dfe1}.muted{color:#59636a}.status{border-left:4px solid #b93a49;padding-left:14px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid #d8dfe1;overflow-wrap:anywhere}th{background:#eef4f3}.scroll{overflow-x:auto}figure{margin:20px 0}img{display:block;width:100%;height:auto}figcaption{font-size:14px;color:#59636a}.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.flow div{border-top:3px solid #24796e;padding-top:8px}.flow div:nth-child(2){border-color:#bb3e55}.flow div:nth-child(3){border-color:#53644a}code{overflow-wrap:anywhere}li{margin-bottom:8px}nav{display:flex;gap:18px;flex-wrap:wrap}details{padding:12px 0;border-bottom:1px solid #d8dfe1}summary{font-weight:600;cursor:pointer}.matrix td:first-child{width:21%}@media(max-width:650px){main{padding:16px}h1{font-size:24px}.flow{grid-template-columns:1fr}.scroll table{min-width:720px}th,td{padding:8px}}
+</style>
+</head>
+<body><main>
+<header>
+<h1>HSV 이후의 자동 라벨링 방법론</h1>
+<p class="muted">2026-10-11 조사 · 기존 논문 4편 재확인 · 후속 연구 4편 검토 · 새 실험·VLM 호출·DB 변경 없음</p>
+<nav><a href="../../../db/prototypes/recipe_schema_v1/report.html">DB 스키마</a><a href="../../../db/prototypes/recipe_schema_v1/requirements/postgresql_learning.html">PostgreSQL 학습 정리</a><a href="../../../experiments/frame_sampling/fc06_budget_diagnosis/report.html">FC06 실패 진단</a></nav>
+</header>
+<section>
+<h2>판단: HSV는 유지하고, 탐색의 중심은 옮긴다</h2>
+<p><strong>HSV가 충분한 특징이라는 결론은 아니다. HSV 조합만 더 바꾸는 실험보다, 시간 구조·객체 상호작용·판독 후 재탐색을 비교할 근거가 충분히 쌓였다는 판단이다.</strong> HS/V 조합, 전체/팬 ROI, 지속 변화, 간격 제한, 예산 분산을 이미 살펴봤다. 지금의 색 히스토그램은 색의 양을 요약하지만, 재료가 어디서 어디로 이동했는지나 같은 색의 물체가 바뀌었는지를 직접 표현하지 못한다.</p>
+<p>FC06의 기존 전체+추적 평균 신호에서 22.75초는 431개 비교 중 우선순위 194였고, 예산 114장이 이미 찼다. 지속 변화+20초 예산 분산은 22~23.5초를 남겼지만 FC01 시작과 FC09 경계 관측은 악화됐다. 한 사례 복구는 일반적인 개선의 증거가 아니다. <a href="../../../experiments/frame_sampling/fc06_budget_diagnosis/summary.json">로컬 측정 원자료</a></p>
+<p class="status">현재는 독립적인 전체 영상 정답이 없어 자동 라벨링 F1, 전체 중요 동작 누락률, 안전한 API 생략 확률을 계산할 수 없다. 프레임 관측 기회와 최종 라벨 정확도를 계속 분리한다.</p>
+<figure><img src="../../../experiments/frame_sampling/fc06_budget_diagnosis/fc06_plans.png" alt="FC06 동일 프레임 예산에서 선택 방식별 프레임 배치 비교"><figcaption>이미 측정한 선택 결과. 같은 프레임 수여도 어디에 배정하는지에 따라 짧은 동작의 관측 기회가 달라진다.</figcaption></figure>
+</section>
+<section>
+<h2>예전에 주신 논문을 찾았다</h2>
+<p>이전 ‘논문 비교 읽기’의 첫 사용자 메시지에서 아래 네 링크를 확인했다. 기존 답변을 근거로 확정하지 않고 원문·공식 자료를 재확인했다. Du 원문 직접 열기는 접근 오류가 있었으며, 공식 CVF 검색에 제공된 초록·방법 부분을 확인했다. 해당 논문의 세부 실험 조건·전체 코드는 이번 조사에서 완전히 검증하지 않았다.</p>
+<div class="scroll"><table><thead><tr><th>논문</th><th>핵심 방법</th><th>우리 적용과 조건</th></tr></thead><tbody>
+<tr><td><a href="https://arxiv.org/html/2408.17422">Wake · T-PIVOT</a><br>Open-Vocabulary Action Localization with Iterative Visual Prompting</td><td>번호가 붙은 시간순 프레임을 VLM에 보여주고, 선택 시점 주변으로 탐색 구간을 반복해서 좁힌다.</td><td>경계 재탐색 기준선에 적합. Breakfast 평가는 동작 목록·순서를 미리 제공했다. 모든 동작 자동 발견과는 다르다. S1에서 시작해 반복 횟수를 줄이는 것은 우리 가설이며, 틀린 초기 구간을 좁히면 복구하지 못할 수 있다.</td></tr>
+<tr><td><a href="https://openaccess.thecvf.com/content/CVPR2022/papers/Du_Fast_and_Unsupervised_Action_Boundary_Detection_for_Action_Segmentation_CVPR_2022_paper.pdf">Du · ABD</a><br>Fast and Unsupervised Action Boundary Detection</td><td>시간축에서 특징을 평활화한 뒤 인접 특징의 유사도가 낮은 지점을 지역 창에서 고르고, 구간 유사도를 이용해 초기 분할을 정리한다.</td><td>S1 후보 검출 방식. 단순 전역 변화량 순위와 다른 지역·구간 구조가 있다. 특징을 HSV로 바꾼 버전은 변형 기준선이지 논문 성능의 재현이 아니다. 긴 평활화·억제 창은 짧은 투입을 지울 수 있다.</td></tr>
+<tr><td><a href="https://arxiv.org/html/1801.00718">Truong · 변화점 검출 리뷰</a><br>Selective review of offline change point detection methods</td><td>구간 내부의 동질성을 측정하는 비용 함수, 분할 탐색, 변화점 수 제약/벌점을 구분한다. 구현 라이브러리는 ruptures.</td><td>가장 먼저 붙일 수 있는 통계 기준선. 인접 차분의 큰 값만 고르는 대신 전후 구간의 분포를 본다. 변화점 수와 API 호출 수는 같지 않다. 창 중복·프레임 수·배치·재시도까지 별도로 세어야 한다.</td></tr>
+<tr><td><a href="https://arxiv.org/pdf/2101.10511">Shou · GEBD</a><br>Generic Event Boundary Detection</td><td>여러 사람이 정의한 사건 경계와 검출 시점을 허용 오차로 일대일 매칭한다.</td><td>평가 설계의 근거. 원문 주평가는 동작 길이로 나눈 상대 오차이며, 평가자별 점수 중 최고 F1을 쓴다. 우리 회사용 절대 초 오차·합의 정답은 별도 프로토콜로 명시해야 한다. 일반 사건 경계가 곧 필요한 조리 라벨은 아니다.</td></tr>
+</tbody></table></div>
+<h3>이전 설명에서 보완할 점</h3>
+<ul><li>‘Du의 특징을 히스토그램으로 바꾸면 된다’는 구현 아이디어는 가능하지만 같은 동작 정보나 같은 성능이 보존된다는 보장은 없다.</li><li>‘변화점 상한 = API 호출 예산’은 정확하지 않다. 후보 수와 실제 판독 비용은 따로 제약한다.</li><li>‘Wake는 넓게 시작하면 짧은 사건을 항상 복구한다’는 보장이 없다. 원문도 짧은 사건을 위해 지역 시간창을 순차 탐색하는 사례를 제시한다.</li></ul>
+</section>
+<section>
+<h2>추가로 검토한 방법</h2>
+<div class="scroll"><table><thead><tr><th>연구</th><th>가져올 아이디어</th><th>바로 가져오면 안 되는 가정</th></tr></thead><tbody>
+<tr><td><a href="https://arxiv.org/html/2309.06276">OTAS</a><br>Object-Centric Temporal Action Segmentation</td><td>전체 장면 특징뿐 아니라 사람-객체 상호작용 영역과 객체 관계 특징을 함께 사용한다.</td><td>‘비지도’이지만 자기지도 특징 학습이 있다. 팬 히스토그램 추적만으로 OTAS를 구현했다고 할 수 없다. 객체 검출 실패·가림·관계 오판도 측정해야 한다.</td></tr>
+<tr><td><a href="https://arxiv.org/html/2502.21271">AKS · CVPR 2025</a><br>Adaptive Keyframe Sampling</td><td>질문 관련성과 시간축 커버리지를 함께 최적화하고, 필요에 따라 시간 구간을 재분할한다.</td><td>논문의 목표는 영상 질의응답. 한 질문을 잘 답하는 프레임이 모든 조리 동작을 빠짐없이 남기는 프레임은 아니다. 라벨별 질문으로 편향될 수 있다.</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2510.02262">F2C</a><br>From Frames to Clips</td><td>고립된 대표 프레임보다 짧고 시간적으로 이어지는 클립을 남겨 동작의 연속성을 보존한다.</td><td>해상도와 클립 길이를 바꿔 토큰 수를 제어한 연구다. 작은 재료를 확인해야 하는 우리는 축소를 무조건 늘리면 안 된다. 같은 프레임 수와 같은 토큰 수를 별도 비교해야 한다.</td></tr>
+<tr><td><a href="https://openaccess.thecvf.com/content/ICCV2025/html/Zameni_MOSCATO_Predicting_Multiple_Object_State_Change_Through_Actions_ICCV_2025_paper.html">MOSCATO · ICCV 2025</a><br>Multiple Object State Change</td><td>동작과 여러 객체의 전후 상태를 연결해 의사 라벨을 만들고 객체 상태 예측을 학습한다.</td><td>동작 구간 주석을 사용하는 약지도 학습이다. 무라벨·무학습 즉시 적용법이 아니다. 상태 변화가 없더라도 필요한 동작 라벨은 있을 수 있다.</td></tr>
+</tbody></table></div>
+<p class="muted">위 연구들의 다른 데이터셋 성능 수치를 우리 조리 영상의 예상 개선률로 전용하지 않았다. 아직 우리 조건에서 검증된 ‘더 좋은 방법’은 없으며, 비교할 가치가 높은 방법을 추린 것이다.</p>
+</section>
+<section>
+<h2>추천 실험 순서</h2>
+<div class="flow" aria-label="후속 실험 순서">
+<div><h3>1. 시간 구조</h3><p>저장된 특징으로 구간 분포 변화 검출<br>전역 상위 변화량과 비교</p></div>
+<div><h3>2. 객체·동작 정보</h3><p>동결된 사전학습 특징과 상호작용 영역<br>HSV와 같은 선택기로 비교</p></div>
+<div><h3>3. 판독 후 재탐색</h3><p>관측 불충분 구간을 짧은 클립으로 재확인<br>총 프레임·토큰·호출 예산 제한</p></div>
+</div>
+<h3>1단계: 저장된 특징으로 변화점 검출</h3>
+<p>분포 벡터의 전후 변화와 ‘변화량 점수의 변화’는 다른 대상이다. 우선 저장된 전체/팬 HS·V 히스토그램을 상태 벡터로 쓰고, 인접 차분 점수 입력은 별도 기준선으로 둔다. 큰 볶기 움직임과 재료가 추가된 지속 상태를 더 잘 구분하는지 비교한다. 낮은 변화량을 ‘아무 일 없음’으로 확정하지 않는다.</p>
+<p><a href="https://centre-borelli.github.io/ruptures-docs/user-guide/detection/dynp/">Dynp/KernelCPD</a>의 고정 변화점 수 비교와 <a href="https://github.com/deepcharles/ruptures/blob/master/docs/user-guide/detection/pelt.md">PELT</a>의 벌점 방식이 후보이다. PELT 벌점이 곧 정확한 후보 수 상한은 아니다. <code>min_size</code>는 최소 구간 길이, <code>jump</code>는 가능한 경계의 격자다. 2fps에서 jump=5는 2.5초 격자가 되므로 짧은 투입 실험에서는 기본값을 그대로 쓰지 않는다. 기존 최소 6초 간격 문제를 다른 설정으로 되살리지 않아야 한다.</p>
+<p><strong>가설:</strong> 같은 특징·같은 프레임 예산에서 시간 분할만 교체했을 때 짧은 투입의 후보 관측이 좋아지는가? 결론은 아직 없다.</p>
+<h3>2단계: RTX 5060에서 특징 추출을 측정</h3>
+<p>특징 벡터는 이미지/짧은 클립의 모양·배치·동작 정보를 숫자로 압축한 표현이다. 단일 이미지 특징과 시간 정보를 보는 동작 특징을 구분한다. 학습된 이미지 특징이 자동으로 ‘마늘 투입’을 이해한다는 보장은 없다.</p>
+<p>작은 사전학습 인코더를 동결한 실험부터 시작하고, 전체 화면과 상호작용 영역을 비교한다. 새 모델의 설치·가중치·라이선스·GPU 메모리 사용량을 확인한 뒤 모델과 입력 조건을 고정한다. 이 조사에서는 특정 모델의 8GB 적합성이나 속도를 실측하지 않았다. 기존 NVDEC 차분 속도를 모델 특징 추출 속도로 인용하지 않는다.</p>
+<p>전체 디코딩부터 후보 선택까지 처리 시간, 초기 로딩/준비 시간, GPU 최대 메모리, 배치별 지연을 기록한다. 기존 HSV와 같은 선택기로 비교해 ‘좋은 특징’의 효과부터 분리하고, 이후 선택기와 결합한다.</p>
+<h3>3단계: 확대 재판독과 짧은 클립</h3>
+<p>한 번 고른 프레임이 최종 입력이라는 제한을 풀고, VLM이 ‘전후 상태는 다르지만 동작이 안 보임’, ‘가림으로 확인 불가’, ‘시작·끝 범위가 넓음’이라고 보고한 구간을 재관측한다. 이는 Wake/F2C에서 착안한 우리 설계 가설이다.</p>
+<p>동일 총 예산 B에서 최초 판독과 재탐색의 몫을 미리 나누고, 사용하지 않은 몫의 처리 규칙도 고정한다. 같은 프레임 수만으로 비용이 같다고 하지 않는다. 모델·입력 해상도·프롬프트·배치·중복 프레임 토큰·재시도를 기록한다. 모델 자신감 숫자는 실제 정답 확률이 아니므로 사람 정답으로 보정하기 전까지 안전 생략 확률로 쓰지 않는다.</p>
+<p>2fps 후보 풀 자체가 보지 못한 더 짧은 사건은 어떤 선택기도 복구할 수 없다. 이 한계와 후보 풀 시간 간격을 고정 예산 비교에서 명시한다. 필요하면 가벼운 고빈도 스캔을 별도 조건으로 비교한다.</p>
+</section>
+<section>
+<h2>목표에 맞는 검증</h2>
+<div class="scroll"><table class="matrix"><thead><tr><th>단계</th><th>지표의 뜻</th><th>조건</th></tr></thead><tbody>
+<tr><td>전처리·후보</td><td>예산별 경계 후보 재현율: 실제 경계 중 후보가 허용 오차 안에 온 비율. 짧은 동작의 실제 가시 프레임 확보율도 별도 측정.</td><td>초기 후보와 S2 선택 후를 분리. 현재 3개 초안만으로 전체 재현율을 주장하지 않음.</td></tr>
+<tr><td>최종 자동 라벨</td><td>Precision: 출력 중 맞은 구간 비율. Recall: 실제 구간 중 찾은 비율. F1: 둘의 조화평균. 같은 라벨이고 시간 IoU 기준 이상이면 일대일 매칭.</td><td>IoU는 겹친 시간/합친 시간. F1@IoU 0.1/0.25/0.5와 짧은 동작의 라벨별 Recall을 함께 보고, 기준은 사전에 고정.</td></tr>
+<tr><td>경계·순서</td><td>경계 F1은 시간 허용 오차 안에서 시작·끝을 찾았는지 평가. Edit Score는 라벨 순서의 누락·삽입·오분류를 평가.</td><td>절대 1/3/5초는 잠정 비교 기준. IoU만으로 짧은 구간 경계 품질을 숨기지 않음. 사람 경계 불일치도 측정.</td></tr>
+<tr><td>실제 비용</td><td>호출 수, 입력/출력 토큰, 실제 처리 시간, 사람이 수정하는 시간과 누락 추가·오탐 삭제 수.</td><td>프레임 감소율은 대리지표. 실제 요금은 청구 자료가 있을 때만 산출.</td></tr>
+</tbody></table></div>
+<p>독립적인 두 사람의 전체 영상 주석을 먼저 확보하고, 불일치는 별도로 합의한다. 선택되지 않은 구간도 검토해 누락을 찾는다. 같은 제작자의 비슷한 클립·인접 프레임을 개발/평가로 나누지 않고 제작자·영상 단위로 분리한다. FC06은 이미 알고 튜닝한 개발 사례이므로 최종 평가는 새 영상에서 한다.</p>
+</section>
+<section>
+<h2>DB에는 어떻게 이어지는가</h2>
+<p>관측 사실, 모델 제안, 사람 정답, 레시피의 기대를 분리한다는 기존 PostgreSQL 구조와 맞는다. 새 방법을 선택했다고 DB 종류를 바꿀 필요는 없다.</p>
+<ul>
+<li><code>scan_signal</code> / <code>transition_candidate</code>: 어떤 특징·방법으로 후보를 생성했는지.</li>
+<li><code>selected_sample</code> / <code>sample_roi</code>: 실제 선택한 시각과 영역. 후보 생성과 최종 선택을 구별.</li>
+<li><code>model_response</code> / <code>observation</code>: 모델 원응답과 관측한 객체 상태·동작.</li>
+<li><code>annotation_evidence</code> / <code>review_decision</code>: 근거 프레임, 지지되는 짧은 판단 요약, 사람이 수정한 내역.</li>
+<li><code>evaluation_result</code>: 정답·실험 버전·매칭 기준과 점수.</li>
+</ul>
+<p>다회 재탐색의 부모 탐색, 이전 관측 범위, 새 범위, 중단 이유, 누적 비용은 구현 전에 기존 실행·응답 관계가 충분한지 확인한다. 충분하지 않으면 버전 관리된 별도 관계를 추가한다. 이 보고서는 DDL을 변경하지 않았다. 전후 상태가 달라져도 영상에서 확인하지 못한 동작을 확정 사실로 채우지 않는다.</p>
+</section>
+<section>
+<h2>다음 비교의 출발점</h2>
+<p><strong>우선순위는 저장 특징 기반 변화점 검출 대 현재 전역 선택이다.</strong> 선택 규칙을 바꾸는 효과를 먼저 분리한 뒤, 동결된 학습 특징을 같은 선택기에 넣어 특징의 효과를 본다. 그다음 같은 총 비용 예산에서 VLM 재탐색을 비교한다. 순수 색 히스토그램의 추가 조합은 새로운 실패 가설이 생겼을 때만 다시 연다.</p>
+<p>각 방법의 후보 수, 실제 프레임 수, 제외 이유, 전후 근거, 경계 불확실성을 남긴다. 구현에 들어가기 전 독립 정답 준비 여부와 회사의 필요한 라벨 범위를 확인한다. 정답이 없는 실험은 관측 기회·동작 사례 진단으로만 표시한다.</p>
+</section>
+</main></body></html>

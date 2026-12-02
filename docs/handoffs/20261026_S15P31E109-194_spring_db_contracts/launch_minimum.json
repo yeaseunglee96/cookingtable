@@ -1,0 +1,325 @@
+{
+  "schema_version": "1.0",
+  "jira_key": "S15P31E109-194",
+  "state": "proposal_not_implemented",
+  "source_contracts_unchanged": [
+    "body.md",
+    "contract_cases.json"
+  ],
+  "assumptions": {
+    "deployment_form": "undecided; shared server API contract for web or connected desktop only",
+    "audience": "undecided; authenticated principal is a provisional common contract",
+    "authentication_method": null,
+    "release_date": null,
+    "release_version": null,
+    "release_model_quality_acceptance": null,
+    "null_reason": "User launch form/auth decisions pending with coordinator; no product/version/quality identity invented"
+  },
+  "user_flow": [
+    "주체 확인",
+    "내 영상 등록/선택",
+    "분석 요청",
+    "진행/오류 확인",
+    "구간 결과/내보내기"
+  ],
+  "dtos": {
+    "VideoCreate": {
+      "source": "exactly one of upload_id owned by caller or authorized existing_video_ref",
+      "idempotency_key": "actor/operation scoped request identity",
+      "owner_id": "not accepted from client; derived from verified principal",
+      "local_filesystem_path": "not accepted from client",
+      "limits": "media types/bytes/duration and transfer protocol undecided"
+    },
+    "JobCreate": {
+      "video_id": "required; verified availability and same owner",
+      "method_version": "explicit supported immutable version or server-resolved supported default",
+      "idempotency_key": "required; same canonical payload returns same job, changed payload conflicts",
+      "owner_id": "not accepted; actor cannot assign another owner",
+      "resolved_spec": "server pins input hash/model/policy/code/artifact schema identity"
+    },
+    "JobRead": {
+      "id": "job identity",
+      "state": "queued|running|succeeded|failed|cancelled",
+      "revision": "monotonic conditional mutation revision",
+      "attempt": "current attempt identity/state, not historical attempts overwritten",
+      "last_progress": "producer event plus recorded/observed time; not authoritative terminal state",
+      "status_projection": "projected_at/source_event_revision/lag/error separate from authoritative job/attempt revision; stale projection cannot authorize lease or success",
+      "terminal_evidence": "manifest/source identity or null with reason",
+      "error": "error_code/request_id/user_message/retryable; no raw traceback or secrets",
+      "available_actions": "derived from current state, ownership and supported policy"
+    },
+    "JobMutation": {
+      "expected_revision": "required",
+      "idempotency_key": "required",
+      "reason": "required for cancel",
+      "resume_from": "optional artifact reference only if explicit compatibility and verified resume scope permit"
+    },
+    "ResultRead": {
+      "result_schema_version": "supported immutable format",
+      "artifact_id_hash": "published validated identity from successful attempt",
+      "model_policy_input_identity": "resolved spec identity retained",
+      "time_reference": "actual video-relative seconds and source/clip mapping when applicable",
+      "segments": "predicted intervals; not human consensus labels",
+      "reference_status": "model_prediction",
+      "human_reviewed": false,
+      "availability": "current file availability distinct from historical success"
+    }
+  },
+  "routes": [
+    {
+      "operation": "authentication session",
+      "uri": null,
+      "reason": "auth mechanism undecided",
+      "principal": "authentication layer must establish a stable identity"
+    },
+    {
+      "operation": "POST",
+      "uri": "/api/videos",
+      "dto": "VideoCreate",
+      "success": "201 or existing idempotent registration",
+      "errors": [
+        "401",
+        "403",
+        "409",
+        "422"
+      ]
+    },
+    {
+      "operation": "GET",
+      "uri": "/api/videos/{id}",
+      "ownership": "caller owner only; other owner resource404 proposal"
+    },
+    {
+      "operation": "POST",
+      "uri": "/api/jobs",
+      "dto": "JobCreate",
+      "success": "201 or existing idempotent job",
+      "errors": [
+        "401",
+        "404",
+        "409",
+        "422"
+      ]
+    },
+    {
+      "operation": "GET",
+      "uri": "/api/jobs/{id}",
+      "dto": "JobRead",
+      "ownership": "caller owner only"
+    },
+    {
+      "operation": "POST",
+      "uri": "/api/jobs/{id}/cancel",
+      "dto": "JobMutation",
+      "condition": "expected revision and allowed transition; request acknowledgment is not worker termination"
+    },
+    {
+      "operation": "POST",
+      "uri": "/api/jobs/{id}/retries",
+      "dto": "JobMutation",
+      "condition": "same immutable spec, new attempt, old evidence retained; resume scope must be verified"
+    },
+    {
+      "operation": "GET",
+      "uri": "/api/jobs/{id}/result",
+      "dto": "ResultRead",
+      "condition": "same owner and validated published success manifest; unavailable result explicit409/not_ready proposal"
+    },
+    {
+      "operation": "export",
+      "uri": null,
+      "reason": "format/delivery choice pending",
+      "condition": "same identity/ownership and prediction review status as ResultRead"
+    },
+    {
+      "operation": "GET",
+      "uri": "/api/healthz",
+      "condition": "process liveness without exposing secrets"
+    },
+    {
+      "operation": "GET",
+      "uri": "/api/readyz",
+      "condition": "supported schema plus selected model/DB dependencies ready;503 otherwise"
+    }
+  ],
+  "logical_relations": [
+    {
+      "name": "app_principal",
+      "node": "api",
+      "identity": "stable auth issuer/subject mapping and local principal id; auth protocol undecided",
+      "state": "logical proposal, no DDL"
+    },
+    {
+      "name": "app_video",
+      "node": "db",
+      "owner": "principal FK",
+      "identity": "verified media hash/bytes, availability, optional research_video_id",
+      "state": "logical proposal, no DDL"
+    },
+    {
+      "name": "app_job",
+      "node": "job",
+      "owner": "principal FK; video_id+owner_id references matching video owner",
+      "identity": "immutable spec/resolved versions, state/revision",
+      "state": "logical proposal, no DDL"
+    },
+    {
+      "name": "app_attempt",
+      "node": "job",
+      "identity": "job FK, ordinal, worker, lease epoch/expiry, attempt state and lineage",
+      "state": "logical proposal, no DDL"
+    },
+    {
+      "name": "app_artifact",
+      "node": "artifact",
+      "identity": "producer attempt/epoch, immutable storage key/hash/bytes/schema; publish/availability and current pointer",
+      "state": "logical proposal, no DDL"
+    },
+    {
+      "name": "app_event",
+      "node": "db",
+      "identity": "job/attempt, source/ingestion identity, occurred/recorded time, kind/raw reference/correction",
+      "state": "logical proposal, no DDL"
+    }
+  ],
+  "existing_schema_adapter": {
+    "video": "optional explicit mapping; never derive ownership from annotation author/reviewer",
+    "pipeline_run": "validated single-video completed results with genuine vocabulary/stage/time/FK compatibility only",
+    "unsupported_result": "retain versioned app artifact and explicit unmapped reason; do not fabricate vocabulary/completed_at",
+    "retry_mapping": "same successful app result uses same adapter identity, preventing duplicate result imports",
+    "historical_data": "preserve current research labels/history; no bulk owner backfill or DB restoration performed"
+  },
+  "compatibility": {
+    "identities": [
+      "build",
+      "app contract",
+      "DB schema",
+      "result schema",
+      "model",
+      "policy",
+      "input"
+    ],
+    "supported_schema_range": null,
+    "range_reason": "implementation and initial migration version undecided",
+    "readiness": "unsupported schema/model readiness fails explicitly rather than silently misreading data",
+    "migration": "additive first; preserve existing research tables; concrete constraints/DDL follow ownership/auth/storage decision",
+    "rollback": "app rollback is not DB rollback; restore boundary, file manifest reconciliation and responsible operator undecided",
+    "verification": "old/new app and schema/result compatibility matrix plus real local migration/read-path evidence required; not executed"
+  },
+  "status_io_boundary": {
+    "authoritative_control": "lease heartbeat and canonical completion must obey conditional persistence; failure does not authorize a stale worker to publish",
+    "status_projection": "noncanonical dashboard export failure preserves last good view with lag/error and separate evidence; must not fabricate job success/failure or lease state",
+    "retry_policy": "bounded projection retries and control-plane failure policy need separate acceptance tests; not yet implemented",
+    "actual_source_case": "Task200 frozen_compare_v1 stopped after82/125 on live_status.json PermissionError; v2 preserved core/policy and completed125 with an IO-only wrapper",
+    "source_retry_events": 0,
+    "validation_limit": "wrapper presence and successful v2 do not prove fault injection or actual retries; reader/writer cause not determined by traceback",
+    "related_launch_cases": [
+      "L04",
+      "L05"
+    ],
+    "schema_change_applied": false
+  },
+  "acceptance_cases": [
+    {
+      "id": "L01",
+      "name": "로그인과 내 자료 권한",
+      "scenario": "caller spoofs owner or requests another principal video/job/result",
+      "expected": "identity derived from auth; cross-owner registration/read/export denied",
+      "related_original_cases": [
+        "C02"
+      ],
+      "status": "proposed_test_not_executed",
+      "acceptance_evidence": null
+    },
+    {
+      "id": "L02",
+      "name": "영상 한 건 완주",
+      "scenario": "partial upload then verified video, create job, observe progress and retrieve result",
+      "expected": "no job on unverified input; verified one-video flow yields only validated complete result",
+      "related_original_cases": [
+        "C01",
+        "C14"
+      ],
+      "status": "proposed_test_not_executed",
+      "acceptance_evidence": null
+    },
+    {
+      "id": "L03",
+      "name": "중복 클릭과 연결 유실",
+      "scenario": "same create request twice or lost response; same key with changed payload",
+      "expected": "same payload same job, changed payload409; no exactly-once compute claim",
+      "related_original_cases": [
+        "C02",
+        "C08"
+      ],
+      "status": "proposed_test_not_executed",
+      "acceptance_evidence": null
+    },
+    {
+      "id": "L04",
+      "name": "중단·실패 후 재시도",
+      "scenario": "worker expires or job cancellation races completion, followed by authorized retry",
+      "expected": "stale epoch cannot publish current result; prior attempt evidence retained; request and termination separated",
+      "related_original_cases": [
+        "C03",
+        "C04",
+        "C06",
+        "C15"
+      ],
+      "status": "proposed_test_not_executed",
+      "acceptance_evidence": null
+    },
+    {
+      "id": "L05",
+      "name": "부분 결과와 파일 누락",
+      "scenario": "published file before DB failure or result later unavailable",
+      "expected": "no partial success exposure; manifest reconciliation and historical success/current availability kept distinct",
+      "related_original_cases": [
+        "C07",
+        "C08",
+        "C19"
+      ],
+      "status": "proposed_test_not_executed",
+      "acceptance_evidence": null
+    },
+    {
+      "id": "L06",
+      "name": "앱·스키마 버전 호환",
+      "scenario": "old/new app, supported/unsupported DB and result schema, model not ready",
+      "expected": "declared compatibility or readiness rejection, existing data preserved; no implicit DB rollback",
+      "related_original_cases": [
+        "C13",
+        "C16"
+      ],
+      "status": "proposed_test_not_executed",
+      "acceptance_evidence": null
+    },
+    {
+      "id": "L07",
+      "name": "결과 내보내기와 검수 성격",
+      "scenario": "authorized result read/export with model predictions and unknown review status",
+      "expected": "same artifact/version/ownership preserved; no promotion to human-reviewed or consensus",
+      "related_original_cases": [
+        "C17",
+        "C18"
+      ],
+      "status": "proposed_test_not_executed",
+      "acceptance_evidence": null
+    }
+  ],
+  "later": [
+    "multi-method automated training/orchestration",
+    "advanced usage/paper metadata and admin UI expansion"
+  ],
+  "implementation": false,
+  "server_or_db_application": false,
+  "migration_executed": false,
+  "http_db_recovery_tests_executed": 0,
+  "stage_adapter_contract": {
+    "path": "stage_adapter_contract.json",
+    "source_observation": "s2_observed_contract.json",
+    "runtime_adapter_implemented": false,
+    "acceptance_tests_executed": 0,
+    "proposed_cases": 8
+  }
+}

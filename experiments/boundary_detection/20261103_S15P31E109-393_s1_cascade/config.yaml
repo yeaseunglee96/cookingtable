@@ -1,0 +1,20 @@
+# S15P31E109-393 cascade, stage 1 check. Feature and KTS settings come unchanged from S15P31E109-301 config.yaml.
+stage1:
+  method: N12_lowlevel_kts            # 301 methods.py: low-level 36d at 1 Hz, z-score, KTS (min length 3 s)
+  source: experiments/boundary_detection/20261028_S15P31E109-301_s1_method_families
+  saved_candidates: families_v1
+  environment: Robotable/.venv-e109run  # Python 3.10.18, opencv 4.11.0, imageio-ffmpeg 7.1
+  budgets_per_minute: [2, 4, 8]
+  cascade_budget_per_minute: 8
+  radii_s: [2, 3]
+benchmarks:
+  A: Dataset/manifest.csv (16 videos, none labelled by 박재현 or 장효준)
+  B: robotable spreadsheet (experiments/boundary_detection/20261020_s1bench_unified/references/spreadsheet), minus 필라프3 e65db103d9c6
+  boundaries: starts (every interval start except the first)
+matching: {method: s1bench one-to-one, tolerances_s: [1, 3, 5]}
+ivn_reference:
+  features: [20261021_ivn_large_v1, 20261021_ivn_sheets13_v1]   # original extractor, clip vectors
+  method: window change w=2 s, ranked_peaks gap 3 s
+  hit_budget_per_minute: 4
+  hit_tolerance_s: 3
+paid_model_calls: 0

@@ -1,0 +1,19 @@
+experiment: S15P31E109-89
+run_id: 20261019_local_pilot
+input_video_oid: sha256:dbb9161874869f339b6be19fb283d6382fc57d55b2c28faa0c6e6a188ca9bd6c
+reference_label_sha256: 561abada5d617f08cbd8a6a7563bfdb8cfce2dc95df2966a37bb200da0c0deac
+reference_status: provisional_segment_starts_not_release_frame_gold
+sampling_fps: 4
+frame_size: [320, 180]
+stage1_roi_xyxy: [26, 12, 275, 165]
+candidate_budget: 20
+minimum_candidate_gap_s: 3
+vlm_budget: 6
+models:
+  objects: yolov8n_COCO
+  tracker: ByteTrack
+  hand: MediaPipe_Hands_landmarks
+  action: S3D_Kinetics400_V1
+  vlm: HuggingFaceTB/SmolVLM2-500M-Video-Instruct
+confidence_gate_calibrated: false
+release_start_gold_available: false

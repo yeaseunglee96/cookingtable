@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-419",
+  "title": "레시피 카드 공유를 위로, 공유 화면 복사 버튼 고정",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-419",
+  "snapshot": {
+    "head": "f0929d4b6c5708ce86c218eba4fe395250cf9da2",
+    "dirty": false,
+    "digest": "963865dc930ebfc6400625663ff449f9c38b8f3af442cf52527e25de471278fc",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "block": {
+      "path": "apps/cooking_app/src/app/card.tsx",
+      "sha256": "75124bf76613c510105736cbc0f406f5aeeecfd0c3b7b4756d3322ec2edf1478",
+      "start_line": 121,
+      "end_line": 137,
+      "commit": "f0929d4b6c5708ce86c218eba4fe395250cf9da2"
+    },
+    "place": {
+      "path": "apps/cooking_app/src/app/card.tsx",
+      "sha256": "75124bf76613c510105736cbc0f406f5aeeecfd0c3b7b4756d3322ec2edf1478",
+      "start_line": 197,
+      "end_line": 200,
+      "commit": "f0929d4b6c5708ce86c218eba4fe395250cf9da2"
+    },
+    "old": {
+      "path": "apps/cooking_app/src/app/card.tsx",
+      "sha256": "75124bf76613c510105736cbc0f406f5aeeecfd0c3b7b4756d3322ec2edf1478",
+      "start_line": 225,
+      "end_line": 237,
+      "commit": "f0929d4b6c5708ce86c218eba4fe395250cf9da2"
+    },
+    "bar": {
+      "path": "apps/cooking_app/src/app/share/[kind].tsx",
+      "sha256": "bd622f22ff72ce39bd370ec122784c80c384ac943bda9097b5623510012d37ac",
+      "start_line": 265,
+      "end_line": 278,
+      "commit": "f0929d4b6c5708ce86c218eba4fe395250cf9da2"
+    }
+  },
+  "steps": [
+    {
+      "id": "block",
+      "title": "공유 묶음 하나(shareBlock)",
+      "source_ids": [
+        "block"
+      ],
+      "explanation": "예전에 맨 아래에 있던 공유하기(CHANNELS 4개, share(k) 호출)를 shareBlock 하나로 묶었어요. 칸은 주황(brandSoft) 타일이고, gain이 있으면(방금 저장) 제목이 \"이제 공유해 볼까요?\", 아니면 \"공유하기\"예요. accessibilityLabel(\"블로그 글에 공유\" 등)은 그대로라 dead-taps 흐름이 같은 버튼을 찾아요.",
+      "input": "done, gain, rec.sample",
+      "output": "공유 카드",
+      "reason": "와이어프레임 v5 11·12: 공유가 저장된 카드를 여는 이유",
+      "question": "share(k)는 바뀌었나요?",
+      "answer": "아니요. 저장 전이면 먼저 저장하고 공유 화면으로 가는 예전 함수 그대로예요.",
+      "next": [
+        "place"
+      ]
+    },
+    {
+      "id": "place",
+      "title": "저장된 카드: 레시피 바로 아래",
+      "source_ids": [
+        "place",
+        "old"
+      ],
+      "explanation": "done(저장됨)이고 샘플이 아니면 레시피 카드 바로 다음에 shareBlock을 그려요. 저장 전에는 예전 자리(레시피 정보·토글·저장 버튼 다음)에 그려요. 그래서 저장 전 흐름(정보를 적고 저장)은 바뀌지 않아요.",
+      "input": "done",
+      "output": "공유 위치",
+      "reason": "저장 전에는 저장이, 저장 뒤에는 공유가 먼저",
+      "question": "샘플 카드는요?",
+      "answer": "두 자리 모두 !rec.sample 조건이라 예전처럼 공유가 나오지 않아요.",
+      "next": [
+        "bar"
+      ]
+    },
+    {
+      "id": "bar",
+      "title": "공유 화면: 글 복사하기 고정",
+      "source_ids": [
+        "bar"
+      ],
+      "explanation": "글 복사하기(숏폼은 캡션 복사하기)와 다른 앱으로 공유를 ScrollView 밖 아래 막대로 옮겼어요. 복사가 넓은 주 버튼, 공유 시트는 옆 52px 아이콘(accessibilityLabel 다른 앱으로 공유하기)이에요. 위에 한 줄 안내를 둬요.",
+      "input": "kind",
+      "output": "아래 고정 막대",
+      "reason": "와이어프레임 v5 13: 긴 미리 보기를 내려도 주 버튼이 손 닿는 곳에",
+      "question": "블로그 바로 올리기 버튼은요?",
+      "answer": "BlogPublish 컴포넌트는 그대로 두었어요. 다른 화면과 공유하는 부품이라 이번 범위에서 바꾸지 않았어요.",
+      "next": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "block",
+      "to": "place",
+      "kind": "data_flow",
+      "source_ids": [
+        "block",
+        "place"
+      ]
+    },
+    {
+      "from": "place",
+      "to": "bar",
+      "kind": "reading_order",
+      "source_ids": [
+        "place",
+        "bar"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-419",
+    "walkthrough_id": "S15P31E109-419",
+    "snapshot_digest": "963865dc930ebfc6400625663ff449f9c38b8f3af442cf52527e25de471278fc"
+  },
+  "limitations": [
+    "웹 390×844에서 저장된 카드(공유 주황 칸이 레시피 아래)와 블로그 공유 화면(아래 고정 버튼)을 확인했어요. 저장 직후 제목(이제 공유해 볼까요?)과 휴대폰 앱은 눈으로 보지 못했어요.",
+    "typecheck·npm test 50개·dead-taps 흐름 7개 통과. 17 기록장의 공유 여부 표시는 데이터가 없어 범위 밖이에요."
+  ]
+}

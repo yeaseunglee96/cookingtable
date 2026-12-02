@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-316",
+  "title": "촬영 준비 화면",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-316",
+  "snapshot": {
+    "head": "e5fad985bf0cc7acdecdcf2db91328727353c6ac",
+    "dirty": true,
+    "digest": "5f98fe56ea577707078139ae24440e6b8bf9205eb4ee34c58a205f9706dffb6d",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "prep": {
+      "path": "apps/cooking_app/src/app/capture.tsx",
+      "sha256": "e7ad437cf3953116676394695a72b11f046fc09d63f84d6dd69186ff44b1dcf5",
+      "start_line": 74,
+      "end_line": 74
+    },
+    "skip": {
+      "path": "apps/cooking_app/src/app/capture.tsx",
+      "sha256": "e7ad437cf3953116676394695a72b11f046fc09d63f84d6dd69186ff44b1dcf5",
+      "start_line": 40,
+      "end_line": 40
+    }
+  },
+  "steps": [
+    {
+      "id": "prep",
+      "title": "촬영 준비 화면",
+      "source_ids": [
+        "prep"
+      ],
+      "explanation": "카메라를 켜기 전에 휴대폰 위치 3가지 중 하나를 고르고, 단계가 잘 나뉘는 요령 3가지와 얼굴이 나오지 않아도 된다는 안내를 보여 줍니다. '촬영 준비 완료'를 누르면 기존 권한·카메라 화면으로 갑니다.",
+      "input": "없음",
+      "output": "준비 화면",
+      "reason": "분석이 잘 되려면 촬영 습관이 가장 중요해서(와이어프레임 02a)",
+      "question": "웹에서는요?",
+      "answer": "웹은 카메라 녹화가 없어 이 화면 대신 갤러리 안내가 그대로 나옵니다.",
+      "next": [
+        "skip"
+      ]
+    },
+    {
+      "id": "skip",
+      "title": "다음부터 건너뛰기",
+      "source_ids": [
+        "skip"
+      ],
+      "explanation": "체크하면 이 기기에 저장해 다음 촬영부터 준비 화면 없이 바로 카메라가 열립니다. 저장 값을 읽는 동안(prep=null)은 검은 화면만 그려 깜빡임을 줄입니다.",
+      "input": "skipNext",
+      "output": "AsyncStorage 값",
+      "reason": "자주 찍는 사람에게는 매번 안내가 번거로워서",
+      "question": "고른 위치는 어디에 쓰나요?",
+      "answer": "지금은 화면에서만 씁니다. 장효준 님 capture 칸이 정해지면 기록에 함께 보낼 수 있습니다."
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-316",
+    "walkthrough_id": "S15P31E109-316",
+    "snapshot_digest": "5f98fe56ea577707078139ae24440e6b8bf9205eb4ee34c58a205f9706dffb6d"
+  },
+  "limitations": [
+    "휴대폰 화면 확인은 다음 APK 빌드 때",
+    "고른 위치는 아직 저장·전송하지 않음",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ]
+}

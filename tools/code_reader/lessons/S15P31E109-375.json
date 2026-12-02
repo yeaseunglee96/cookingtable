@@ -1,0 +1,428 @@
+{
+ "schema_version": "1.0",
+ "id": "S15P31E109-375",
+ "title": "강도 점수형 S1과 S1→S4(Luna 라벨 결합) 따라 읽기",
+ "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-375",
+ "snapshot": {
+  "head": "03b5ee98a943f794c48976503038e6e660241ffd",
+  "dirty": false,
+  "digest": "b93fa11a5736f467ded6787cf03ca01481669393bc6dc970671ff3ab9efee6c7",
+  "mode": "worktree-file-hashes"
+ },
+ "sources": {
+  "dataset": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-375_s1_strength/lab.py",
+   "sha256": "3e7be04da227400e0296009eaae10f92703d93f782527bf35913a5580508f32b",
+   "start_line": 45,
+   "end_line": 55
+  },
+  "pick": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-375_s1_strength/lab.py",
+   "sha256": "3e7be04da227400e0296009eaae10f92703d93f782527bf35913a5580508f32b",
+   "start_line": 62,
+   "end_line": 75
+  },
+  "curve": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-375_s1_strength/lab.py",
+   "sha256": "3e7be04da227400e0296009eaae10f92703d93f782527bf35913a5580508f32b",
+   "start_line": 122,
+   "end_line": 133
+  },
+  "cos": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-375_s1_strength/scorers.py",
+   "sha256": "6e4a2a35c151043629ea0326ce1c96c067d4c67647d2a41e39f97a0cc4f2afa1",
+   "start_line": 6,
+   "end_line": 16
+  },
+  "luna-change": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-375_s1_strength/lab.py",
+   "sha256": "3e7be04da227400e0296009eaae10f92703d93f782527bf35913a5580508f32b",
+   "start_line": 176,
+   "end_line": 184
+  },
+  "text-change": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-375_s1_strength/zeroshot.py",
+   "sha256": "ed22c062f56087fcc3a82bc5d4cbd7529c4a45bc3d0b71175f1806ed3fcd0e23",
+   "start_line": 81,
+   "end_line": 93
+  },
+  "lfuse": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-375_s1_strength/run_iter.py",
+   "sha256": "1e31683a7effa09eee373ddaa3a76b60508db761422e7fa32b6f6eb954942c26",
+   "start_line": 211,
+   "end_line": 218
+  },
+  "locked": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-375_s1_strength/locked_eval.py",
+   "sha256": "f7f2056e279e4feafe801ff48547e256425ecf05380aabcb662fc69d76ff7427",
+   "start_line": 30,
+   "end_line": 63
+  },
+  "motion": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-375_s1_strength/motion.py",
+   "sha256": "8553461104d0e2a92ea09daed463ff44d3afaeb19cd2f4bad1ad0a348c1a3fac",
+   "start_line": 21,
+   "end_line": 48
+  },
+  "channels": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-375_s1_strength/shape_learn.py",
+   "sha256": "8aa8c647bdb45c4198d818a1d9839fcd795e2956cb46cb2a31902d38b38bdf0b",
+   "start_line": 44,
+   "end_line": 74
+  },
+  "fit": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-375_s1_strength/shape_learn.py",
+   "sha256": "8aa8c647bdb45c4198d818a1d9839fcd795e2956cb46cb2a31902d38b38bdf0b",
+   "start_line": 91,
+   "end_line": 100
+  },
+  "export": {
+   "path": "experiments/boundary_detection/20261102_S15P31E109-375_s1_strength/export_ai100.py",
+   "sha256": "e615181cfbbbfade388ca5124397145f2501b75cebf39448e926dbf33ce58b2b",
+   "start_line": 17,
+   "end_line": 38
+  }
+ },
+ "steps": [
+  {
+   "id": "dataset",
+   "title": "개발·잠금 자료와 사람 정답 만들기",
+   "source_ids": [
+    "dataset"
+   ],
+   "explanation": "EK100 공식 주석에서 행위 시작(action)과 대상 바뀜(object) 두 층의 정답 시각을 만들고, 개발 23개와 잠금 35개를 나눕니다. 371 구간은 원본 시각에서 창 시작을 빼서 클립 시각으로 옮깁니다.",
+   "input": "369 selection_*.json, 371 selection_stable_*.json, EPIC_100_*.csv",
+   "output": "{영상: {duration, refs{action, object}, participant}}",
+   "reason": "모든 방법을 같은 정답·같은 분할로 비교하려고",
+   "next": [
+    "cos"
+   ],
+   "question": "잠금 세트는 왜 함수만 있고 개발 중에 부르지 않나요?",
+   "answer": "사전 등록 규칙상 적용 대상을 커밋한 뒤 한 번만 점수를 계산하기 때문입니다."
+  },
+  {
+   "id": "cos",
+   "title": "S1 강도: 앞뒤 평균 임베딩의 코사인 거리",
+   "source_ids": [
+    "cos"
+   ],
+   "explanation": "초 i-0.5의 강도는 앞 w초 평균과 뒤 w초 평균 임베딩의 코사인 거리입니다. 누적합으로 계산해 영상 길이에 비례하는 시간으로 끝납니다.",
+   "input": "1fps CLIP B/16 임베딩 [n, 512]",
+   "output": "초별 강도 s[n]",
+   "reason": "토큰 없이 로컬에서 도는 출발점(371과 같음)",
+   "next": [
+    "pick"
+   ],
+   "question": "창 w를 3으로 늘리면 무엇이 바뀌나요?",
+   "answer": "짧은 흔들림보다 몇 초 이어지는 바뀜에 강도가 실립니다(개발 0.533→0.541)."
+  },
+  {
+   "id": "pick",
+   "title": "굵기 파라미터: 분당 d개 봉우리 고르기",
+   "source_ids": [
+    "pick"
+   ],
+   "explanation": "강도가 높은 초부터 2초 간격 억제를 지키며 d×분 개를 고릅니다. 이 d가 앱이 고르는 굵기입니다.",
+   "input": "강도 s, 개수 k, 간격 gap",
+   "output": "경계 시각 목록(초-0.5)",
+   "reason": "모델은 강도만 내고 굵기는 앱이 정하도록",
+   "next": [
+    "curve"
+   ],
+   "question": "최소 간격을 굵기에 비례해 키우면?",
+   "answer": "EK100 점수는 내려갔습니다(16회차). 쇼츠 표시 규칙으로만 씁니다."
+  },
+  {
+   "id": "curve",
+   "title": "굵기 곡선과 주 점수",
+   "source_ids": [
+    "curve"
+   ],
+   "explanation": "d ∈ {2…20}마다 ±2초 일대일 매칭 F1을 두 층에서 재고, 각 층 최고값의 평균을 주 점수로 씁니다. 같은 개수 무작위 기준선도 함께 냅니다.",
+   "input": "영상별 강도, 자료",
+   "output": "요약(F_action, F_object, main, 고른 d)과 곡선",
+   "reason": "굵기와 상관없이 방법을 비교하려고",
+   "next": [
+    "luna-change"
+   ],
+   "question": "왜 무작위 기준선이 높게 나오나요?",
+   "answer": "EK100 행위 경계가 분당 9개로 촘촘해 ±2초에서 우연히 맞기 쉽기 때문입니다."
+  },
+  {
+   "id": "luna-change",
+   "title": "S3 결과를 바뀜 지시로",
+   "source_ids": [
+    "luna-change"
+   ],
+   "explanation": "Luna 1초 라벨(verb·object)을 369 규칙의 키로 바꾸고, 앞 초와 다르면 1을 둡니다. 0.5fps 판독은 가까운 초 라벨로 채웁니다.",
+   "input": "runs/<판독>/<영상>/labels.json",
+   "output": "바뀜 지시 c[n]",
+   "reason": "S1이 못 보는 '무엇을 하는지'의 바뀜을 쓰려고",
+   "next": [
+    "text-change"
+   ],
+   "question": "왜 대상(object) 바뀜에 더 큰 가중을 주나요?",
+   "answer": "굵은 층 정답이 대상 바뀜이고, 개발에서 대상 2 : 행위 1이 가장 좋았기 때문입니다."
+  },
+  {
+   "id": "text-change",
+   "title": "라벨 문장의 의미 거리",
+   "source_ids": [
+    "text-change"
+   ],
+   "explanation": "verb·object 문장을 CLIP 글 인코더로 임베딩해 앞뒤 2초 코사인 거리를 냅니다. 'pan'과 'frying pan' 같은 동의어 바뀜은 작게 잡힙니다.",
+   "input": "Luna 라벨 문장",
+   "output": "의미 거리 강도",
+   "reason": "이진 바뀜의 잡음을 줄이려고(개발 +0.004)",
+   "next": [
+    "lfuse"
+   ],
+   "question": "설명(desc) 문장 전체를 쓰면 어떻게 됐나요?",
+   "answer": "더 나빴습니다(개발 0.567 대 대상 이름 0.585). 설명은 같은 동작에서도 표현이 자주 바뀌기 때문입니다."
+  },
+  {
+   "id": "lfuse",
+   "title": "S4 결합: 최종 강도",
+   "source_ids": [
+    "lfuse"
+   ],
+   "explanation": "S1 z점수 + 2×3×(평활한 대상 바뀜 + 0.5×행위 바뀜) + 라벨 의미 거리 두 개. kinds로 판독 종류(120장 1fps·0.5fps·18장)를 고릅니다.",
+   "input": "S1 강도, 바뀜 지시, 의미 거리",
+   "output": "초별 최종 강도",
+   "reason": "잠금 세트에서 출발점 대비 +0.041로 확인된 방식",
+   "next": [
+    "locked"
+   ],
+   "question": "Luna 라벨만 쓰면 안 되나요?",
+   "answer": "S1이 위치를 1초 단위로 잡아 주고, 라벨이 없는 곳의 순서를 정해 줍니다. S1을 빼거나 반으로 줄이면 개발 점수가 내려갔습니다."
+  },
+  {
+   "id": "locked",
+   "title": "잠금 세트 한 번 적용",
+   "source_ids": [
+    "locked"
+   ],
+   "explanation": "선언 파일(final_A·A2)에 고정한 방법과 d로 잠금 세트를 채점하고, 출발점 대비 영상 단위 쌍 부트스트랩 2,000회 95% 구간을 냅니다.",
+   "input": "final_A.json 등",
+   "output": "runs/locked_final_*.json",
+   "reason": "개발 반복 노출과 분리된 판정",
+   "next": [
+    "motion"
+   ],
+   "question": "잠금 세트를 여러 번 썼는데 괜찮나요?",
+   "answer": "판정마다 대상을 먼저 커밋했고(A·A2·B), 각 판정은 서로 다른 질문(최고 방법·비용 절감·토큰 0 S1)입니다. 결과를 보고 고른 설정은 없습니다."
+  },
+  {
+   "id": "motion",
+   "title": "토큰 0 S1 개선: 4fps 움직임 특징",
+   "source_ids": [
+    "motion"
+   ],
+   "explanation": "4fps 320px 흑백 프레임의 이웃 차이(4×4 칸)와 Farneback 광류 크기·방향을 초 단위로 평균합니다.",
+   "input": "frames_4fps_320g/<영상>",
+   "output": "초당 27차원",
+   "reason": "1초 사진에 없는 손 움직임 시작·멈춤",
+   "next": [
+    "channels"
+   ],
+   "question": "왜 원본 영상을 다시 받았나요?",
+   "answer": "1fps 사진에는 움직임이 없어 4fps 프레임이 필요했고, 원본은 다 쓰고 지운 뒤였기 때문입니다. 처리 후 다시 지웠습니다."
+  },
+  {
+   "id": "channels",
+   "title": "학습 특징 묶기",
+   "source_ids": [
+    "channels"
+   ],
+   "explanation": "변화 곡선(창 1~4, z·순위), 선택적으로 KTS·Luna·움직임 채널을 쌓고 ±3초 문맥을 붙입니다.",
+   "input": "임베딩·움직임",
+   "output": "[n, D] 특징",
+   "reason": "곡선 모양과 움직임을 함께 학습하려고",
+   "next": [
+    "fit"
+   ],
+   "question": "값의 크기가 다른 곡선을 어떻게 섞나요?",
+   "answer": "영상 안에서 z점수와 순위(백분위)로 바꿔 크기를 맞춘 뒤 쌓습니다."
+  },
+  {
+   "id": "fit",
+   "title": "LightGBM 학습(final_B)",
+   "source_ids": [
+    "fit"
+   ],
+   "explanation": "학습 구간의 사람 정답 ±1초를 양성으로 두 머리(action·object)를 학습합니다. obj_first = p_object + 0.5 p_action을 강도로 씁니다.",
+   "input": "학습 구간 72개",
+   "output": "두 부스터",
+   "reason": "잠금 B에서 +0.016(움직임 없으면 0)",
+   "next": [
+    "export"
+   ],
+   "question": "학습 구간을 더 모으면?",
+   "answer": "약 50개에서 포화했습니다(20회차)."
+  },
+  {
+   "id": "export",
+   "title": "AI100 적용 내보내기",
+   "source_ids": [
+    "export"
+   ],
+   "explanation": "370의 120장 라벨을 재사용해 129클립 강도와 분당 1·2·4·6·8·12개 경계를 JSON으로 씁니다. 새 판독 호출은 없습니다.",
+   "input": "AI100 프레임·370 라벨",
+   "output": "runs/ai100_strength/<clip>.json",
+   "reason": "앱 굵기 슬라이더에 바로 쓸 형식",
+   "next": [],
+   "question": "AI100 결과는 맞는지 확인했나요?",
+   "answer": "아닙니다. AI100에는 사람 정답이 없어 정확도 주장은 없습니다. EK100 잠금 세트에서 확인한 방식을 그대로 적용만 했습니다."
+  }
+ ],
+ "edges": [
+  {
+   "from": "dataset",
+   "to": "cos",
+   "kind": "reading_order",
+   "source_ids": [
+    "dataset"
+   ]
+  },
+  {
+   "from": "cos",
+   "to": "pick",
+   "kind": "reading_order",
+   "source_ids": [
+    "cos"
+   ]
+  },
+  {
+   "from": "pick",
+   "to": "curve",
+   "kind": "reading_order",
+   "source_ids": [
+    "pick"
+   ]
+  },
+  {
+   "from": "curve",
+   "to": "luna-change",
+   "kind": "reading_order",
+   "source_ids": [
+    "curve"
+   ]
+  },
+  {
+   "from": "luna-change",
+   "to": "text-change",
+   "kind": "reading_order",
+   "source_ids": [
+    "luna-change"
+   ]
+  },
+  {
+   "from": "text-change",
+   "to": "lfuse",
+   "kind": "reading_order",
+   "source_ids": [
+    "text-change"
+   ]
+  },
+  {
+   "from": "lfuse",
+   "to": "locked",
+   "kind": "reading_order",
+   "source_ids": [
+    "lfuse"
+   ]
+  },
+  {
+   "from": "locked",
+   "to": "motion",
+   "kind": "reading_order",
+   "source_ids": [
+    "locked"
+   ]
+  },
+  {
+   "from": "motion",
+   "to": "channels",
+   "kind": "reading_order",
+   "source_ids": [
+    "motion"
+   ]
+  },
+  {
+   "from": "channels",
+   "to": "fit",
+   "kind": "reading_order",
+   "source_ids": [
+    "channels"
+   ]
+  },
+  {
+   "from": "fit",
+   "to": "export",
+   "kind": "reading_order",
+   "source_ids": [
+    "fit"
+   ]
+  },
+  {
+   "from": "lfuse",
+   "to": "cos",
+   "kind": "calls",
+   "source_ids": [
+    "lfuse"
+   ]
+  },
+  {
+   "from": "lfuse",
+   "to": "luna-change",
+   "kind": "calls",
+   "source_ids": [
+    "lfuse"
+   ]
+  },
+  {
+   "from": "lfuse",
+   "to": "text-change",
+   "kind": "calls",
+   "source_ids": [
+    "lfuse"
+   ]
+  },
+  {
+   "from": "curve",
+   "to": "pick",
+   "kind": "calls",
+   "source_ids": [
+    "curve"
+   ]
+  },
+  {
+   "from": "channels",
+   "to": "motion",
+   "kind": "calls",
+   "source_ids": [
+    "channels"
+   ]
+  },
+  {
+   "from": "export",
+   "to": "lfuse",
+   "kind": "calls",
+   "source_ids": [
+    "export"
+   ]
+  }
+ ],
+ "action": {
+  "type": "code_reading.open",
+  "method": "GET",
+  "href": "/read/S15P31E109-375",
+  "walkthrough_id": "S15P31E109-375",
+  "snapshot_digest": "b93fa11a5736f467ded6787cf03ca01481669393bc6dc970671ff3ab9efee6c7"
+ },
+ "limitations": [
+  "코드를 실행 관찰해 만든 자료가 아니라 정적 읽기 순서와 실험 기록(README·iterations.jsonl)을 근거로 했습니다.",
+  "verify.py(S2·S3 후보 검증), s4_llm.py, learn.py(TCN), zeroshot 대상 이름 확률 등 채택하지 않은 경로는 단계에서 뺐습니다.",
+  "프레임·임베딩·움직임 특징은 저장소 밖(local-data)이라 이 자료만으로 재실행할 수 없습니다."
+ ]
+}

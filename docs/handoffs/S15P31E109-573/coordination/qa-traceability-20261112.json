@@ -1,0 +1,21 @@
+{
+  "recorded_at_kst": "2026-11-12T00:11:00+09:00",
+  "purpose": "팀원이 QA 수행 여부와 재현 조건을 항목별로 검색하고 이어갈 수 있게 한다.",
+  "task": "S15P31E109-575",
+  "branch": "docs/S15P31E109-575-qa-traceability",
+  "draft_mr": "https://lab.ssafy.com/s15-final/S15P31E109/-/merge_requests/500",
+  "target_branch": "feat/S15P31E109-573-review-ir-qa",
+  "status": "별도 Terra medium 세션에서 기존 QA 근거 이관과 프로젝트별 미검증 항목 정리 진행 중",
+  "rules": [
+    "독립적인 QA 질문별 일반 Task를 만들고 반복 실행은 같은 항목의 실행 기록으로 남긴다.",
+    "새 실행 전 전제 조건·입력·조작·기대 결과를 기록한다.",
+    "이전에 끝낸 시험의 기록 이관과 새로운 재시험을 구분한다.",
+    "소스 커밋·환경·실행 결과·근거·미검증 조건을 연결한다.",
+    "소스 검토·격리 API·화면 크기 모사·에뮬레이터·실기기·운영 시험을 구분한다."
+  ],
+  "remote_verification": {
+    "method": "기존 로그인 브라우저에서 앱 담당 에이전트가 직접 조회",
+    "observed": "MR500의 Open/Draft와 대상 브랜치를 확인. 진행 중인 Task575를 닫는 Closes 문구 한 줄을 제거하고 저장 후 원격 재조회에서 부재 확인",
+    "limits": "API 교차 확인 및 PNG 파일 보존은 하지 못함. 승인·병합·담당 변경 없음"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-287-review-score",
+  "title": "검수 경계와 S1 점수를 연결하는 오프라인 분석 따라 읽기",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-287",
+  "snapshot": {
+    "head": "111041b4654334b0dac540fc2a238fbf52d6058c",
+    "dirty": false,
+    "digest": "1848bcab9be0483dc18e713ffc0888951d77ee8f2ffc061d3c5b057472bc1247",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "join": {
+      "path": "experiments/boundary_detection/20261101_S15P31E109-287_review_score_audit/analyze.py",
+      "sha256": "fd22d2b6cdb17a58b796bca259345a6b0ac107a4e75b496a07160dd7583cab2c",
+      "start_line": 36,
+      "end_line": 65
+    },
+    "inputs": {
+      "path": "experiments/boundary_detection/20261101_S15P31E109-287_review_score_audit/analyze.py",
+      "sha256": "fd22d2b6cdb17a58b796bca259345a6b0ac107a4e75b496a07160dd7583cab2c",
+      "start_line": 120,
+      "end_line": 153
+    },
+    "score": {
+      "path": "experiments/boundary_detection/20261101_S15P31E109-287_review_score_audit/analyze.py",
+      "sha256": "fd22d2b6cdb17a58b796bca259345a6b0ac107a4e75b496a07160dd7583cab2c",
+      "start_line": 64,
+      "end_line": 81
+    },
+    "budget": {
+      "path": "experiments/boundary_detection/20261101_S15P31E109-287_review_score_audit/analyze.py",
+      "sha256": "fd22d2b6cdb17a58b796bca259345a6b0ac107a4e75b496a07160dd7583cab2c",
+      "start_line": 78,
+      "end_line": 92
+    },
+    "verify": {
+      "path": "experiments/boundary_detection/20261101_S15P31E109-287_review_score_audit/verify.py",
+      "sha256": "807951d59b49afb14c6bdf93884766e85b855a6bf53bc5223cca451aa0577441",
+      "start_line": 36,
+      "end_line": 67
+    }
+  },
+  "steps": [
+    {
+      "id": "join",
+      "title": "1. 검수 답안을 실제 표본과 연결",
+      "source_ids": [
+        "join"
+      ],
+      "explanation": "번호뿐 아니라 클립·시각·출처를 대조하고 중복·미완료·누락 답안을 거부합니다. 애매 답안은 이진 구분에서만 제외합니다.",
+      "input": "검수 50개와 원래 표본",
+      "output": "식별자가 확인된 답안 50행",
+      "reason": "사람 답안을 잘못된 영상이나 시점에 붙이지 않습니다.",
+      "question": "번호만 같으면 연결하나요?",
+      "answer": "아니요. 클립 SHA·경계 시각·출처가 모두 같아야 합니다.",
+      "next": [
+        "inputs"
+      ]
+    },
+    {
+      "id": "inputs",
+      "title": "2. 저장된 실행의 이력과 지원 구간 검사",
+      "source_ids": [
+        "inputs"
+      ],
+      "explanation": "실행의 라벨 해시와 현재 파일을 대조하고 원본·fold·연속 지원 초를 확인합니다. 결측을 0점으로 처리하지 않습니다.",
+      "input": "기존 예측·점수와 라벨 파일",
+      "output": "방법별 지원 상태와 백분위",
+      "reason": "이력이 다른 결과를 같은 조건의 결과처럼 비교하지 않습니다.",
+      "question": "R4_core 실행은 왜 제외했나요?",
+      "answer": "기록된 라벨 해시와 현재 파일이 달라 입력 이력을 확인하지 못했기 때문입니다.",
+      "next": [
+        "score"
+      ]
+    },
+    {
+      "id": "score",
+      "title": "3. 의미 판단과 점수 순위의 관계",
+      "source_ids": [
+        "score"
+      ],
+      "explanation": "클립 내부 점수의 백분위로 크기를 맞추고 의미 있음과 의미 없음의 순위 구분 AUC를 계산합니다. 동점은 0.5입니다.",
+      "input": "48개 이진 답안과 점수",
+      "output": "AUC와 원본 재표집 범위",
+      "reason": "이 값은 전체 경계 정확도나 누락률이 아닙니다.",
+      "question": "AUC 0.5는 무엇인가요?",
+      "answer": "이 표본의 두 분류를 무작위 순위 수준으로 구분한다는 뜻입니다.",
+      "next": [
+        "budget"
+      ]
+    },
+    {
+      "id": "budget",
+      "title": "4. 같은 후보 수에서 검수 경계 유지",
+      "source_ids": [
+        "budget"
+      ],
+      "explanation": "유효 지원 시간에 비례한 후보 수를 2초 간격으로 선택합니다. 균일 기준과 같은 후보 수를 사용합니다.",
+      "input": "분당 후보 수 목표와 저장 점수",
+      "output": "각 검수 경계 주변의 후보 유지 여부",
+      "reason": "후보 수를 토큰이나 최종 프레임 수로 오해하지 않습니다.",
+      "question": "이 결과가 토큰 절감량인가요?",
+      "answer": "아니요. 실제 판독과 S2 프레임 선택을 실행하지 않았습니다.",
+      "next": [
+        "verify"
+      ]
+    },
+    {
+      "id": "verify",
+      "title": "5. 별도 구현으로 결과 확인",
+      "source_ids": [
+        "verify"
+      ],
+      "explanation": "입력 해시와 식별자 보존을 검사하고 SciPy 백분위 300개, scikit-learn AUC 6개와 대조합니다.",
+      "input": "보존 결과와 원래 입력",
+      "output": "verification.json",
+      "reason": "분석 코드와 다른 라이브러리 계산으로 값을 확인합니다.",
+      "question": "검증 통과가 독립 시험을 뜻하나요?",
+      "answer": "아니요. 계산 검증이며 개발 노출·표본 선택의 한계는 남습니다.",
+      "next": []
+    }
+  ],
+  "edges": [],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-287-review-score",
+    "walkthrough_id": "S15P31E109-287-review-score",
+    "snapshot_digest": "1848bcab9be0483dc18e713ffc0888951d77ee8f2ffc061d3c5b057472bc1247"
+  },
+  "limitations": [
+    "설명과 호출 관계는 에이전트가 코드 근거를 보고 작성한 읽기 지도입니다. 전체 저장소를 분석한 자동 호출 그래프가 아닙니다.",
+    "코드 파일이 바뀌면 409로 중단합니다. 읽음 표시는 승인·MR 허가가 아닙니다."
+  ],
+  "issues": [
+    {
+      "key": "S15P31E109-287"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="로보터블 Git LFS 저장공간 지도와 서버 배포 준비">
+  <title>Robotable · Storage map</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">r<span>·</span></span>robotable<span class="brand-divider">/</span><span class="brand-sub">Storage map</span></a>
+    <span class="read-only" id="liveStatus"><i></i>스냅샷</span>
+    <button id="refreshButton" class="button ghost">변경 반영 ↻</button>
+    <button id="importButton" class="button ghost">스캔 파일 열기 <span>↗</span></button>
+    <input id="importFile" type="file" accept="application/json,.json" hidden>
+  </header>
+  <main>
+    <div class="heading"><div><div class="eyebrow">REPOSITORY INTELLIGENCE</div><h1>공간을 보고, 다음을 준비하세요<span>.</span></h1><p id="scanMeta">저장소 스캔을 불러오는 중입니다.</p></div><button id="exportInventory" class="button">목록 내보내기 <span>↓</span></button></div>
+    <div id="loadError" class="notice" hidden></div>
+    <section class="metrics" aria-label="LFS 용량 요약" id="metrics"></section>
+    <nav class="view-tabs" aria-label="보기"><button class="active" data-view="map">저장공간 지도</button><button data-view="assets">에셋 내부</button><button data-view="cache">로컬 캐시</button><button data-view="deploy">서버 배포 준비</button><span id="fileCount"></span></nav>
+    <section id="view-map">
+      <div class="workspace">
+        <section class="panel explorer">
+          <div class="panel-heading"><div><h2>Explorer</h2><p>파일 변경을 반영하는 용량 지도 · 폴더를 눌러 자세히 보기</p></div><div class="segmented"><button class="active" data-group="folder">폴더별</button><button data-group="category">종류별</button></div></div>
+          <div class="size-mode"><label>면적 기준 <select id="sizeMode"><option value="local">이 PC 실제 파일</option><option value="tracked">Git의 LFS 참조</option></select></label><span id="sizeModeNote">삭제한 파일은 로컬 지도에서 빠집니다.</span></div>
+          <div class="map-toolbar"><div id="breadcrumbs" class="breadcrumbs"></div><span id="mapTotal"></span></div>
+          <div id="treemap" class="treemap" aria-label="폴더별 LFS 용량 지도"></div>
+          <div id="legend" class="legend"></div>
+          <p class="small-note">파일을 지워도 Git 참조와 LFS 객체 캐시는 남을 수 있습니다. 면적 기준을 바꿔 비교하세요. 경로별 논리 크기이며 실제 디스크 할당량과 다를 수 있습니다.</p>
+        </section>
+        <aside class="panel recommendations"><div class="panel-heading"><div><h2>검토할 항목</h2><p>보존·분리 계획에 넣을 자료를 선택하세요</p></div><span class="tiny-badge">자동 삭제 없음</span></div><div id="recommendations"></div><div class="plan-footer"><div><strong id="selectedBytes">0 B</strong><span id="selectedCount">선택한 항목 없음</span></div><button id="exportPlan" class="button dark" disabled>계획 내보내기 ↗</button></div></aside>
+      </div>
+      <section class="panel file-panel"><div class="panel-heading"><div><h2>파일 목록 <span id="tableCount" class="count"></span></h2><p>선택한 범위에서 큰 파일부터 · 경로 또는 SHA256으로 검색</p></div><div class="file-controls"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="파일·폴더 검색" aria-label="파일·폴더 검색"></label><select id="stateFilter" aria-label="파일 상태"><option value="all">모든 상태</option><option value="hydrated">다운로드 완료</option><option value="pointer">포인터만 있음</option><option value="missing">로컬 파일 없음</option><option value="duplicate">중복 OID 경로</option></select></div></div><div class="table-scroll"><table><thead><tr><th>파일 / 경로</th><th>종류</th><th>상태</th><th class="number">이 PC</th><th class="number">LFS 참조</th></tr></thead><tbody id="fileRows"></tbody></table></div><div class="pagination"><span id="pageInfo"></span><div><button id="previousPage" class="button ghost">← 이전</button><button id="nextPage" class="button ghost">다음 →</button></div></div></section>
+    </section>
+    <section id="view-assets" hidden><section class="panel explanation"><div class="eyebrow">RESEARCH ARCHIVE CONTENTS</div><h2>에셋은 어디에 쓰였을까요?</h2><p>ZIP 안의 SHA256를 기존 asset_index와 연결했습니다. 압축을 풀거나 이미지 전체를 읽지 않고 보관된 자료의 종류와 실험별 크기를 확인합니다.</p><div id="assetMetrics" class="cache-grid asset-metrics"></div><div id="assetNote" class="notice"></div><div id="assetGroups"></div><div id="assetExtensions" class="legend"></div></section></section>
+    <section id="view-cache" hidden><div class="cache-grid" id="cacheCards"></div><section class="panel explanation"><h2>같은 파일이 두 곳에 존재할 수 있습니다</h2><div class="flow"><div>작업 폴더<strong>실제 영상·이미지</strong><small>포인터만 있는 파일은 원본 용량을 차지하지 않습니다</small></div><span>＋</span><div>.git/lfs/objects<strong>LFS 로컬 객체 캐시</strong><small>작업 폴더와 별도로 측정되는 저장 공간입니다</small></div></div><p>합계는 파일 길이를 기준으로 한 논리 용량입니다. 파일시스템 압축·하드링크·중복 제거가 적용되면 실제 디스크 할당량과 다를 수 있습니다.</p><p>현재 체크아웃에서 사용하지 않는 객체도 다른 브랜치, stash, 이전 작업에서 필요할 수 있습니다. 이 화면은 삭제 가능량을 계산하지 않습니다.</p><div id="historyInfo" class="notice"></div></section><section class="panel explanation"><h2>동일한 OID를 가진 여러 경로</h2><p>아래 용량은 추가 경로의 논리 크기입니다. LFS 객체는 OID로 공유되므로 경로를 지워도 그만큼 원격 저장 용량이 줄어들지는 않습니다.</p><div id="duplicateList"></div></section></section>
+    <section id="view-deploy" hidden><section class="panel deploy-intro"><div><div class="eyebrow">DEPLOYMENT PLAN</div><h2>서비스는 가볍게.<br>데이터는 역할에 맞게.</h2><p>이 대시보드는 정적 파일로 배포할 수 있습니다.<br>조리 서비스의 영상·라벨·DB는 별도 저장 계층으로 준비합니다.</p></div><div class="architecture"><div><span>서비스 이미지</span><strong>코드 + 설정 템플릿</strong><small>미디어·LFS 캐시·개인 키 제외</small></div><div><span>데이터 계층</span><strong>PostgreSQL · 미디어 저장소</strong><small>영구 볼륨 · 비공개 접근 · OID 연결</small></div><div><span>연구와 작업</span><strong>연구 보관소 · 작업 캐시</strong><small>실험 근거 보존 · 검증 후 보존 주기 설정</small></div></div></section><div id="deployGroups" class="deploy-grid"></div><section class="panel explanation"><h2>서버 인수 시 확인할 항목</h2><div class="checklist"><label><input type="checkbox">원본 OID와 라벨·프로젝트·관측·요청/응답 기록의 연결 유지</label><label><input type="checkbox">미디어 저장소와 PostgreSQL 백업의 복원 검증</label><label><input type="checkbox">접근 인증·TLS·비공개 키의 서버 주입</label><label><input type="checkbox">코드만 배포하고 필요한 미디어만 선택적으로 받기</label><label><input type="checkbox">스캔 담당 호스트·갱신 주기·캐시 보존 책임자 지정</label></div><p>체크 항목은 이 화면에서 검토를 돕기 위한 메모이며 서버 배포 완료를 의미하지 않습니다. 새로고침하면 초기화됩니다.</p><a class="text-link" href="https://github.com/git-lfs/git-lfs/blob/main/docs/man/git-lfs-prune.adoc" target="_blank" rel="noreferrer">Git LFS 보존 규칙 ↗</a></section></section>
+    <footer><span><i></i>관측한 수치만 표시합니다. 파일 삭제·이동·다운로드는 실행하지 않습니다.</span><span id="footerCommit"></span></footer>
+  </main>
+</div>
+</body></html>

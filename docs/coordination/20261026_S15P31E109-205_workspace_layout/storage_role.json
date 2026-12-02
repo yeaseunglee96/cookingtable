@@ -1,0 +1,44 @@
+{
+  "task": "S15P31E109-205",
+  "designated_by": "user",
+  "date": "2026-10-26",
+  "thread_id": "01a1764c-5eac-7410-a1e3-e8d47628c22a",
+  "role": "storage_management",
+  "scope": ["local_workspace", "git_lfs", "runpod_s3_and_storage", "ec2_storage"],
+  "responsibilities": ["inventory", "canonical_and_replica_locations", "transfers", "integrity", "backup_and_restore", "retention_and_cleanup_plans", "usage_and_cost_evidence", "coordination_with_research_and_spring_sessions"],
+  "target_layout": {
+    "video": "Original videos and original media catalog",
+    "human_reviewed": "Only explicitly reviewed annotation segments with review JSON, export audit and author/revision identity",
+    "ai_generated": "AI drafts and annotations with processing receipts and provenance"
+  },
+  "review_policy": {
+    "quality_weight": "Human review does not automatically confer higher quality, training weight or priority",
+    "classification_meaning": "Provenance and work status only; not a quality ranking",
+    "split_policy": "Do not resplit or restrict to the 16 reviewed videos based on review status alone. Preserve existing manifests, source groups and exposure histories; assess label definitions, consistency and versions separately.",
+    "human_reviewed_requires": "Individual segment reviewed:true in existing review JSON",
+    "ai_assisted_reviewed_export": "Retain the AI draft and provenance; link the reviewed export to its source, without erasing processing history",
+    "partial_review": "Do not promote unchecked segments or whole files",
+    "authors": "Keep separate; superseded same-author exports are not independent references",
+    "unknown_review": "Do not promote company-provided or ambiguous references without explicit evidence"
+  },
+  "remote_inventory_status": "not_inspected_this_turn",
+  "physical_migration_status": "not_started",
+  "notification": {
+    "coordination": "01a1758d-9fae-7992-8e72-18f9e2c192ce",
+    "research": "01a17590-6392-7eb2-b420-2a3af7e7926c",
+    "spring_db": "01a17590-3167-7951-a8f8-b785e2f8c457",
+    "status": "role_update_sent"
+  },
+  "coordination_handoff": {
+    "received_from": ["coordination", "research"],
+    "feature_manifest": "experiments/boundary_detection/20261026_S15P31E109-200_ai100/runs/feature_verification_v1/feature_manifest.json",
+    "reported_scope_not_independently_audited": "129 MobileNet NPZ artifacts; shared method-by-clip coverage and missing-feature queue requested in coordination context",
+    "cache_identity_inputs": ["original_oid", "crop", "pts", "fps", "preprocessing", "encoder_weights", "schema", "dtype", "support"],
+    "protect": "Active research receipts may reference exact .git/lfs/objects paths; runtime includes private indexes/browser profiles/transfer logs",
+    "endpoint_identity": "tools/runpod_upload targets Runpod S3-compatible storage; do not infer an AWS S3 bucket",
+    "ai100_policy": "User-authorized AI pseudo-label training/evaluation remains reviewed:false; do not promote to human GT",
+    "future_contract_coordination": "Storage artifact URI/SHA/coverage to be coordinated with Spring194 job/attempt and CPU worker contract"
+  },
+  "next_step": "Read-only cross-storage inventory and path/replica map, including shared feature manifests and method-by-clip coverage; preserve active claims and current consumers",
+  "not_implied_by_role_designation": ["create_paid_resources", "bulk_delete_remote_data", "rewrite_git_history", "change_human_review_flags", "move_active_experiment_inputs"]
+}

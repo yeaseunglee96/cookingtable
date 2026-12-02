@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "id": "S15P31E109-364",
+  "title": "로그인 서비스 계정 삭제",
+  "jira_url": "https://ssafy.atlassian.net/browse/S15P31E109-364",
+  "snapshot": {
+    "head": "e0717ba708d36ec527ef89d3f8b865358c8fe098",
+    "dirty": false,
+    "digest": "a7a7609af0a1fef898d231effe8b83698041ff9f9f8a9ea4f01819942873ba07",
+    "mode": "worktree-file-hashes"
+  },
+  "sources": {
+    "api": {
+      "path": "services/auth-service/src/main/java/com/robotable/auth/AuthApi.java",
+      "sha256": "b0886b7bb984eeff2fad71fa2e5a2af0cbce434ce5b852283c3e2378faefb3db",
+      "start_line": 62,
+      "end_line": 74,
+      "commit": "e0717ba708d36ec527ef89d3f8b865358c8fe098"
+    },
+    "delete": {
+      "path": "services/auth-service/src/main/java/com/robotable/auth/Sessions.java",
+      "sha256": "4feb1364386529d12d415752b9de4fa8ae674b7894af630aa43c9b3a6bc51b37",
+      "start_line": 89,
+      "end_line": 103,
+      "commit": "e0717ba708d36ec527ef89d3f8b865358c8fe098"
+    },
+    "live": {
+      "path": "services/auth-service/src/main/java/com/robotable/auth/Sessions.java",
+      "sha256": "4feb1364386529d12d415752b9de4fa8ae674b7894af630aa43c9b3a6bc51b37",
+      "start_line": 104,
+      "end_line": 120,
+      "commit": "e0717ba708d36ec527ef89d3f8b865358c8fe098"
+    },
+    "test": {
+      "path": "services/auth-service/src/test/java/com/robotable/auth/AuthServiceIntegrationTest.java",
+      "sha256": "e6414608aab2295abda89ed780e47f4926c82615e6011bc0985c0c2c2a14304b",
+      "start_line": 220,
+      "end_line": 263,
+      "commit": "e0717ba708d36ec527ef89d3f8b865358c8fe098"
+    }
+  },
+  "steps": [
+    {
+      "id": "api",
+      "title": "입구: DELETE /api/auth/me",
+      "source_ids": [
+        "api"
+      ],
+      "explanation": "로그아웃과 같은 방식으로 갱신 토큰을 받습니다. 웹은 robotable_rt 쿠키(SameSite=Strict라 다른 사이트가 보낼 수 없음), 앱은 JSON 본문입니다. 성공하면 204와 함께 쿠키를 지우고 캐시를 막습니다.",
+      "input": "갱신 토큰",
+      "output": "204, 쿠키 삭제",
+      "reason": "계정 삭제 뒤에도 카카오·구글 번호 연결이 남았음(-357 방침에 \"메일로 요청\"이라 적은 부분)",
+      "question": "접근 토큰(JWT)으로 확인하지 않는 이유는?",
+      "answer": "로그인 서비스는 접근 토큰을 발급만 하고 검증하는 코드가 없습니다. 이미 갖고 있는 갱신 토큰 확인을 그대로 쓰면 새 검증 경로를 만들지 않아도 됩니다."
+    },
+    {
+      "id": "delete",
+      "title": "지우는 것",
+      "source_ids": [
+        "delete"
+      ],
+      "explanation": "토큰이 살아 있으면 그 owner의 안 쓴 앱 code, 모든 갱신 토큰(다른 기기 로그인 포함), 카카오·구글 연결을 지웁니다. 한 트랜잭션입니다.",
+      "input": "살아 있는 토큰의 owner_id",
+      "output": "auth_service의 그 owner 행 0개",
+      "reason": "다시 로그인하면 새 owner로 시작해 예전 앱 데이터와 이어지지 않게",
+      "question": "이미 발급된 접근 토큰은요?",
+      "answer": "만료(최대 1시간)까지 남습니다. 앱이 자기 데이터를 먼저 지운 뒤 이걸 부르므로 그 토큰으로 할 수 있는 일이 없습니다."
+    },
+    {
+      "id": "live",
+      "title": "갱신과 같은 토큰 확인",
+      "source_ids": [
+        "live"
+      ],
+      "explanation": "refresh에 있던 확인(없음·만료·끊김은 401, 은퇴한 토큰은 그 로그인 전체를 끊고 401)을 live()로 빼서 refresh와 deleteOwner가 함께 씁니다.",
+      "input": "토큰 해시",
+      "output": "잠근 토큰 행 또는 InvalidRefreshToken",
+      "reason": "두 곳의 규칙이 갈라지지 않게",
+      "question": "은퇴한 토큰으로 삭제를 시도하면?",
+      "answer": "지우지 않고, 복사본이 새었다고 보고 그 로그인을 끊습니다. 시험 deleteMeOnTheWeb…이 확인합니다."
+    },
+    {
+      "id": "test",
+      "title": "시험",
+      "source_ids": [
+        "test"
+      ],
+      "explanation": "두 로그인과 두 연결을 가진 사용자를 지운 뒤 세 표에 그 owner 행이 0인지, 다른 기기 로그인도 끊겼는지, 다른 사람은 그대로인지, 다시 로그인하면 새 owner인지 봅니다. 잘못된 토큰·토큰 없음은 401이고 아무것도 지우지 않습니다. 웹 쿠키로도 지워집니다.",
+      "input": "내장 PostgreSQL 16, 실제 HTTP",
+      "output": "전체 20개 통과",
+      "reason": "지우는 기능은 너무 많이 지우는 실수가 가장 위험",
+      "question": "다른 사용자가 지워지지 않는 걸 어떻게 아나요?",
+      "answer": "bystander의 갱신이 삭제 뒤에도 200인지 확인합니다."
+    }
+  ],
+  "edges": [
+    {
+      "from": "api",
+      "to": "delete",
+      "kind": "reading_order",
+      "source_ids": [
+        "api",
+        "delete"
+      ]
+    },
+    {
+      "from": "delete",
+      "to": "live",
+      "kind": "reading_order",
+      "source_ids": [
+        "delete",
+        "live"
+      ]
+    },
+    {
+      "from": "live",
+      "to": "test",
+      "kind": "reading_order",
+      "source_ids": [
+        "live",
+        "test"
+      ]
+    }
+  ],
+  "action": {
+    "type": "code_reading.open",
+    "method": "GET",
+    "href": "/read/S15P31E109-364",
+    "walkthrough_id": "S15P31E109-364",
+    "snapshot_digest": "a7a7609af0a1fef898d231effe8b83698041ff9f9f8a9ea4f01819942873ba07"
+  },
+  "limitations": [
+    "서버 미배포. 앱 연결(auth.ts)은 이예승님 담당이라 아직 없습니다."
+  ]
+}

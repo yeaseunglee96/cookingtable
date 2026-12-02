@@ -1,0 +1,9 @@
+# W60 original-process continuation contracts
+
+No W60 worker is launched by these source files alone. Require published W59 and completed real fusion preparation;run the committed W60wrapper once. It executes actual adapter then producer with closed logs. No restart or overwrite is automatic.
+
+When the original producer is verified live after its adapter exits0,record immutable pipeline_receipts/20261021_wave60_multiscale_fusion32_launch.json. Required fields:status original_producer_verified_live_not_complete;producer_pid/producer_create_time/producer_command;wrapper_pid/wrapper_create_time/wrapper_command;source_hashes copied exactly from the mutable search receipt;closed_prelaunch_steps copied exactly from its one closed adapter step;protocol and adapter hashes. Confirm PID,creation time and actual command against psutil before writing;do not fabricate live identities from a state file.
+
+Start watch_multiscale_fusion_checks.py only against that immutable launch. It waits for the exact original wrapper and its terminal two-step0receipt,checks unchanged sources and closed logs,then runs four independent checks once. Three consecutive missing-wrapper observations without valid completion fail and preserve evidence. It never restarts the worker.
+
+Record the actual checker supervisor?s immutable continuation_launch.json with verified pid/create_time/command. The post supervisor waits for this exact checker and four successful numeric steps,then executes27analysis steps plus exact published-W58image reuse inventory. Record its verified post_continuation_launch.json separately for optional posthoc extra-F1 analysis. Automatic terminal status remains actual-agent-frame-review-pending. Manual original-frame/plot inspection and the final publication gate are required independently;no source plan or image creation proves review completion.
